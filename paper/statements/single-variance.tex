@@ -1,0 +1,15 @@
+\begin{theorem}[Two bounds for all fractions]\label{T:single-variance}
+  Start with height zero at each site of $\Z$. Use independent
+  rate-one Poisson clocks at the sites. Each arrival brings one
+  cell. Independently of the clocks and of the other cells, it
+  is sticky with probability $\alpha$. When the clock at $i$ rings,
+  increase the height there by one. If the cell is sticky, take
+  the maximum of this new value and the two neighbouring heights.
+  All other heights stay the same.
+  There are absolute constants $0<c\le C<\infty$ and $\gamma > 0$ such that
+  \[
+    c\,\frac{t}{\sqrt{1+\alpha t}}\le\Var H_t(0)
+    \le C\,\frac{t}{(1+\alpha t)^{2\gamma}}
+    \qquad(t\ge0,\ 0\le\alpha\le1).
+  \]
+\end{theorem}

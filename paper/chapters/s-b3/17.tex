@@ -1,0 +1,80 @@
+\section{Changing just the contact probability}\label{S:sim-sweep}
+
+When does the width first depart from random deposition?
+How much later might all three tests agree with KPZ scaling?
+
+At each launch choose E with probability $\alpha$ and S otherwise,
+independently of the uniform anchor and earlier choices. Every piece
+has area one, so $m=\counttime=n/L$ by~\eqref{E:observed-clocks}.
+For this family $\alpha$ is also the probability $p$ of an
+interacting mark in~\eqref{E:jar-masses}.
+
+Let $N_{\rm E}(n)$ count the E draws by launch $n$, including those for which
+both landing rules give the same height. At fixed count $N_{\rm E}(n)$ is
+binomial with parameters $n, \alpha$. Thus,
+\begin{equation}\label{E:exposure}
+  \E(N_{\rm E}(n)/L)=\alpha m,\qquad \Var(N_{\rm E}(n)/L)=m\alpha(1-\alpha)/L .
+\end{equation}
+The horizontal coordinate $\alpha m$ counts expected opportunities for
+edge-first attachment per column. A draw of E can leave the profile
+exactly as S would have done. Recording draws alone therefore does
+not measure the fraction of landings changed by adhesion.
+
+If all fractions are observed up to the same terminal mass
+$m_{\rm end}$, the largest expected exposure is
+$\alpha m_{\rm end}$. Reducing $\alpha$ shortens the interval
+on this clock even when the number of launches is unchanged.
+
+\section{Comparison with random deposition}\label{S:sim-departure}
+
+At the first crossing of a mass label $x>0$ the count is
+$n=\lceil Lx\rceil$ and $m=n/L$. Square the root mean square
+width in~\eqref{E:sim-octaves} and divide by the expected
+squared width for random deposition,
+\begin{equation}\label{E:observed-ratio}
+  \mathcal{R}_L(m,\alpha)=\frac{\runwidth_L(m)^2}{m(1-1/L)} .
+\end{equation}
+
+At $\alpha = 0$ its expectation is one by Section~\ref{S:sim-rd}.
+
+Fix $\alpha>0$ and $x>0$ and let $L$ tend to infinity
+through odd values. Since $n/L\to x$, Theorem~\ref{T:width-limit} gives
+convergence of each squared width in first mean to $V_\alpha(x)$.
+By the triangle inequality the average has the same limit.
+The denominator in~\eqref{E:observed-ratio} tends to $x$.
+The ratio therefore converges in first mean to
+$V_\alpha(x)/x=R_\alpha(\alpha x)$ by~\eqref{E:exit-ratios}.
+This links the width measurement to the line ratio of
+Theorem~\ref{T:exit-up} at one time. It gives no first
+exit time on a finite ring.
+
+Plot the ratio against the attained mass $m$ and, for
+$\alpha>0$, against the exposure $\alpha m$ in~\eqref{E:exposure}.
+At fixed $\alpha$ the change
+translates the horizontal log coordinate by $\log\alpha$.
+It leaves the octave slope at corresponding observations
+unchanged. To compare different fractions at the same exposure
+requires masses proportional to $1/\alpha$. Compare only the
+overlapping ranges. The supported cell belongs on the mass
+plot, since its exposure is zero at every age. At each mass compare the
+mean height too. An increase in thickness per unit mass can
+change a slope on the height clock.
+
+\section{What would distinguish a slow transient?}\label{S:sim-transient}
+
+Read each growth curve together with the moment trajectories of
+Chapter~\ref{S:growth}. A change in slope can precede a visible
+change in skewness or excess kurtosis. A long transient on
+the rings used for calibration can distort the extrapolated
+speed even when the larger rings still have room to grow.
+
+Chapter~\ref{S:saturation} distinguishes $\alpha=0$ from
+$\alpha>0$ on a fixed ring. The bounds in Chapter~\ref{S:neighbours}
+weaken as $\alpha$ decreases. Neither these bounds nor the
+Poisson step estimates of Chapter~\ref{S:moments} give a time
+to reach the flat law at fixed count. The binomial calculation
+cannot tell us whether curves will align on the exposure axis.
+
+A last slope between $1/2$ and $1/3$ cannot identify a new
+exponent. An unresolved comparison in Section~\ref{S:sim-agreement}
+at a small positive fraction cannot locate a positive threshold.

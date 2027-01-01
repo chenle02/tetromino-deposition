@@ -1,0 +1,373 @@
+\pdfsuppressptexinfo=1
+% Page and type
+\usepackage[
+paperwidth=7.5in, paperheight=10in,
+left=1in, right=1in, top=1.05in, bottom=1.05in,
+headheight=15pt
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxmath}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage{wrapfig}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\input{index/setup}
+\usepackage[pdfusetitle]{hyperref}
+\usepackage{bookmark}
+% A figure or table link should show the object above the caption.
+\usepackage[figure,table]{hypcap}
+
+\definecolor{ink}{HTML}{142F43}
+\definecolor{sea}{HTML}{116763}
+\definecolor{clay}{HTML}{B95127}
+
+\hypersetup{
+colorlinks=true, linkcolor=ink, citecolor=sea, urlcolor=sea,
+pdfdisplaydoctitle=true, bookmarksnumbered=true
+}
+\setcounter{tocdepth}{0}
+\titlecontents{part}[0pt]
+{\addvspace{9pt}\color{sea}\bfseries}
+{}{}{\hfill\contentspage}
+\titlecontents{chapter}[2.3em]
+{\addvspace{7pt}\bfseries}
+{\contentslabel{1.8em}}{\hspace*{-1.8em}}{\hfill\contentspage}
+\newcommand{\BookContentsPage}{%
+\enspace{\color{black!45}\titlerule*[.7em]{.}}\contentspage}
+\titlecontents{section}[5.6em]
+{\fontsize{10}{12.5}\selectfont}
+{\contentslabel{3.3em}}{}{\BookContentsPage}
+\titlecontents{localsection}[3.3em]
+{}{\contentslabel{3.3em}}{}{\BookContentsPage}
+\newcommand{\BookChapterContents}{}
+\newcommand{\BookSectionList}{%
+\startcontents
+\par\medskip
+\begingroup
+\normalfont\small
+\printcontents{local}{1}[1]{}
+\endgroup}
+\newcounter{bookheading}
+\newcommand{\BookAppendixHead}[1]{%
+\BookReadingHead{%
+\stepcounter{bookheading}%
+\MakeLinkTarget*{bookheading.\arabic{bookheading}}%
+\addcontentsline{toc}{section}{#1}#1}}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\titleformat{\chapter}[display]
+{\raggedright\color{ink}\huge\bfseries}
+{\large\normalfont\color{sea}\scshape\chaptername\enspace\thechapter}
+{6pt}{}[\BookChapterContents]
+\titlespacing*{\chapter}{0pt}{10pt}{20pt}
+\titleformat{\part}[display]
+{\centering\color{ink}\Huge\bfseries}
+{\Large\normalfont\color{sea}\scshape\partname\enspace\thepart}
+{16pt}{}
+\assignpagestyle{\part}{plain}
+% Place each target in its printed number. A break above a heading
+% can otherwise leave the target on the previous page.
+\makeatletter
+\let\booksectionanchor\@empty
+\def\ttl@sectionout{%
+\let\booksectionanchor\ttl@Hy@saveanchor
+\let\ttl@Hy@saveanchor\@empty
+}
+\let\ttl@subsectionout\ttl@sectionout
+\makeatother
+\titleformat{\section}{\color{ink}\Large\bfseries}{\booksectionanchor\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}{\booksectionanchor\thesubsection}{0.6em}{}
+
+% The same unit squares draw the title-page pieces and the catalogue.
+\newcommand{\drawpiece}[2]{%
+\foreach \col/\row in {#2}{
+\fill[#1] (\col,\row) rectangle ++(0.94,0.94);
+}%
+}
+\makeatletter
+\newcommand*{\BookLeanSource}{%
+The Lean development%
+\ifx\BookLeanRepository\@empty
+\space for this book%
+\else
+\ifx\BookLeanVersion\@empty
+\space\href{\BookLeanRepository}{\texttt{tetromino-deposition-lean}}%
+\else
+\space\href{\BookLeanRepository/tree/\BookLeanVersion}{\texttt{tetromino-deposition-lean}
+(tag \texttt{\BookLeanVersion})}%
+\fi
+\fi
+}
+\renewcommand{\maketitle}{%
+\begin{titlepage}
+  \raggedright
+  \vspace*{0.65in}
+  {\color{ink}\bfseries\fontsize{31}{38}\selectfont
+  \rightskip=0.75in plus 1fil\@title\par}
+  \vspace{2em}
+  {\color{sea}\LARGE\@author\par}
+  \ifx\BookVersion\@empty\else
+  \medskip
+  {\large Version \BookVersion\par}
+  \fi
+  \ifx\BookDate\@empty\else
+  {\large\@date\par}
+  \fi
+  \ifx\BookDOI\@empty
+  \ifx\BookRepository\@empty\else
+  \smallskip
+  \expandafter\url\expandafter{\BookRepository}\par
+  \fi
+  \else
+  \smallskip
+  \href{https://doi.org/\BookDOI}{\texttt{https://doi.org/\BookDOI}}\par
+  \fi
+  \vfill
+  \begin{tikzpicture}[x=0.32in,y=0.32in]
+    \drawpiece{ink}{0/0,0/1,1/0,1/1,5/0,6/0,7/0,8/0,12/0,13/0,14/0,14/1}
+    \drawpiece{sea}{2/0,2/1,2/2,3/0,6/1,7/1,7/2,8/2,10/0,10/1,11/0,11/1}
+    \drawpiece{clay}{3/5,4/5,5/5,4/4}
+  \end{tikzpicture}
+  \par
+  \ifx\BookLicence\@empty\else
+  \bigskip
+  {\footnotesize\BookLicence\par}
+  \fi
+  \vspace{0.5in}
+\end{titlepage}%
+}
+\makeatother
+
+% Keep each main result with its first display.
+\AddToHook{env/mainresult/before}{\Needspace{10\baselineskip}}
+
+% The guide in Chapter 1 links the theorem numbers to the statements
+% and the page numbers to the proofs. Write the page at shipout.
+\makeatletter
+\newcommand{\BookProofAt}[2]{\expandafter\gdef\csname bookproof@#1\endcsname{#2}}
+\newcommand{\proofmark}[1]{%
+\hypertarget{proof.#1}{}%
+\protected@write\@auxout{}{\string\BookProofAt{#1}{\thepage}}}
+\newcommand{\proofpage}[1]{%
+\hyperlink{proof.#1}{\ifcsname bookproof@#1\endcsname
+\csname bookproof@#1\endcsname\else??\fi}}
+\makeatother
+
+% With amsthm the head can wait for the following paragraph, or
+% for a display. Put the target in the head and keep the label with it.
+\makeatletter
+\AddToHook{begindocument/end}{%
+\@ifundefined{Hy@theorem@makelinktarget}{}{%
+\renewcommand*\Hy@theorem@makelinktarget[1]{%
+\AddToHookNext{cmd/thmhead/before}{\MakeLinkTarget*{#1}}%
+\AddToHookNext{cmd/deferred@thm@head/after}{\@nobreaktrue}%
+}%
+}%
+}
+\makeatother
+
+% Place a destination just above the first line of a step or assertion.
+\newcommand{\jumpmark}[1]{\leavevmode\raisebox{.92\baselineskip}[0pt][0pt]{\hypertarget{jump.#1}{}}}
+
+% A link to a part of an estimate lands on its statement, including
+% when several estimates share the same lemma.
+\newcommand{\mpoint}[1]{\leavevmode\raisebox{.88\baselineskip}[0pt][0pt]{\hypertarget{mix.part.#1}{}}}
+\newcommand{\mstart}[1]{\mpoint{#1}A#1}
+\newcommand{\mest}[1]{\hyperlink{mix.part.#1}{A#1}}
+\newcommand{\mrange}[2]{\mest{#1}--\hyperlink{mix.part.#2}{#2}}
+
+% Each part number leads to its own assertion in the chapter on four cells.
+\newcommand{\shstart}[1]{\leavevmode\raisebox{.88\baselineskip}[0pt][0pt]{\hypertarget{shape.part.#1}{}}#1}
+\newcommand{\shpart}[1]{\hyperlink{shape.part.#1}{#1}}
+\newcommand{\shrange}[3]{\shpart{#1#2}--\hyperlink{shape.part.#1#3}{#3}}
+
+\newcommand{\shgroup}[3]{\shpart{#1.#2}--\hyperlink{shape.part.#1.#3}{#3}}
+\newcommand{\barstart}[1]{\leavevmode\raisebox{.88\baselineskip}[0pt][0pt]{\hypertarget{upright.part.#1}{}}#1}
+\newcommand{\barpart}[1]{\hyperlink{upright.part.#1}{#1}}
+
+% Short names of hypotheses and of the two-age comparison.
+\DeclareRobustCommand{\bookcond}[1]{\hyperlink{book.condition.#1}{(#1)}}
+\newcommand{\bookcondat}[1]{%
+\leavevmode\raisebox{.9\baselineskip}[0pt][0pt]{\hypertarget{book.condition.#1}{}}}
+
+% Label prefixes: T, L, P, C, R, D, E (equations), S (chapters and sections).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prooflemma}{Lemma}[theorem]
+\renewcommand{\theprooflemma}{\thetheorem\alph{prooflemma}}
+% A postponed proof may follow a different result. Use its own parent.
+\newenvironment{helpersfor}[1]{%
+\setcounter{prooflemma}{0}%
+\renewcommand{\theprooflemma}{\getrefnumber{#1}\alph{prooflemma}}%
+\renewcommand{\theHprooflemma}{#1.\arabic{prooflemma}}%
+}{}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+% The definition style gives remarks upright headings and upright text.
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{chapter}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% One symbol for each quantity throughout the book.
+\newcommand{\tailradius}{{r_{\mathrm{tail}}}}
+\newcommand{\subspan}{{m_{\mathrm{sub}}}}
+\newcommand{\segduration}{{r_{\mathrm{seg}}}}
+\newcommand{\cutslack}{{d_{\mathrm{cut}}}}
+\newcommand{\linespan}{\ell}
+\newcommand{\stickyspan}{{\widehat{\ell}}}
+\newcommand{\stickyratio}{{\widehat{u}}}
+\newcommand{\scaledvar}{\Sigma}
+\newcommand{\edgelag}{{j_{\mathrm{lag}}}}
+\newcommand{\supratio}{{R_{\mathrm{sup}}}}
+\newcommand{\compradius}{{R_{\mathrm{cmp}}}}
+\newcommand{\meanabs}{{M_{\mathrm{abs},\alpha}}}
+\newcommand{\stickydev}{M^{\mathrm{st}}}
+\newcommand{\cellvar}{{V_\alpha}}
+\newcommand{\jarvar}{{V_\mu}}
+\newcommand{\tentheight}{{R_{\mathrm{tent}}}}
+\newcommand{\heightvar}{{L_{\mathrm{var}}}}
+\newcommand{\backreward}{\Pi}
+\newcommand{\widthmean}{{D_{\mathrm{wid}}}}
+\newcommand{\sitevariance}{{V_{\mathrm{site}}}}
+\newcommand{\meanvariance}{{V_{\mathrm{mean}}}}
+\newcommand{\scaledjump}{{X_{\mathrm{st}}}}
+\newcommand{\noiseosc}{{Z_{\mathrm{osc}}}}
+\newcommand{\counttime}{{t_{\mathrm{cnt}}}}
+\newcommand{\roughness}{{\chi_{\mathrm r}}}
+\newcommand{\contactrule}{{q_{\mathrm{rule}}}}
+\newcommand{\logpower}{{d_\mu}}
+\newcommand{\anchoroff}{{d_{\mathrm{off}}}}
+\newcommand{\rectheight}{{d_{\mathrm{rec}}}}
+\newcommand{\kernelunit}{{a_{\mathrm{ker}}}}
+\newcommand{\tipreward}{{a_{\mathrm{tip}}}}
+\newcommand{\testorder}{{r_{\mathrm{test}}}}
+\newcommand{\priceorder}{{p_{\mathrm w}}}
+\newcommand{\pricemoment}{{M_{\mathrm{wt}}}}
+\newcommand{\bintol}{{p_{\mathrm{bin}}}}
+\newcommand{\seedshape}{{g_{\mathrm{seed}}}}
+\newcommand{\seededge}{{g_{\mathrm{seed},*}}}
+\newcommand{\edgetilt}{{\kappa_{\mathrm e}}}
+\newcommand{\compshape}{{g_{\mathrm{cmp}}}}
+\newcommand{\stickyvelocity}{{g_\alpha}}
+\newcommand{\stickyvalue}{{v_{\mathrm{st}}}}
+\newcommand{\stickygap}{{\kappa_{\mathrm{st}}}}
+\newcommand{\laplacecoef}{{\nu_{\mathrm{lap}}}}
+\newcommand{\physicalmeasure}{{\nu_{\mathrm{phys}}}}
+\newcommand{\speedmeasure}{{\nu_{\mathrm{vel}}}}
+\newcommand{\speedinterval}{{I_{\mathrm{vel}}}}
+\newcommand{\firstage}{{s_{\min}}}
+\newcommand{\auxage}{{s_{\mathrm{aux}}}}
+\newcommand{\envelopeheight}{{B_{\mathrm{env}}}}
+\newcommand{\envelopetilt}{{h_{\mathrm{env}}}}
+\newcommand{\envelopereach}{{R_{\mathrm{env}}}}
+\newcommand{\hitlevel}{{b_{\mathrm{hit}}}}
+\newcommand{\curvaturebound}{{b_{\mathrm{curv}}}}
+\newcommand{\speedfit}{{b_{\mathrm{fit}}}}
+\newcommand{\testspan}{{R_{\mathrm{win}}}}
+\newcommand{\leveldiam}{{D_{\mathrm{lev}}}}
+\newcommand{\drivenoise}{{Z_{\mathrm{drv}}}}
+\newcommand{\resetword}{{w_{\mathrm{seq}}}}
+\newcommand{\runwidth}{{W_{\mathrm{rms}}}}
+\newcommand{\heightgenerator}{{A_{\mathrm{gen}}}}
+\newcommand{\orderloss}{{L_{\mathrm{loss}}}}
+\newcommand{\listevent}{{E_{\mathrm{list}}}}
+\newcommand{\bitinfluence}{{I_{\mathrm{bit}}}}
+\newcommand{\stripvar}{{V_{\mathrm{str}}}}
+\newcommand{\profilevariation}{\operatorname{TV}}
+\newcommand{\pinheight}{{H_{\mathrm{pin}}}}
+\newcommand{\driftbudget}{{B_{\mathrm{dr}}}}
+\newcommand{\contactscore}{{h_{\mathrm{in}}}}
+\newcommand{\blockreward}{{J_{\mathrm{blk}}}}
+\newcommand{\failtile}{{E_{\mathrm{bad}}}}
+\newcommand{\gausswalk}{{Z_{\mathrm{gau}}}}
+\newcommand{\partcost}{{V_{\mathrm{part}}}}
+\newcommand{\timeportion}{{f_{\mathrm{res}}}}
+\newcommand{\resetlevel}{{Y_{\mathrm{res}}}}
+\newcommand{\wordprob}{{P_{\mathrm{word}}}}
+\newcommand{\markprob}{{P_{\mathrm{mark}}}}
+\newcommand{\curvepower}{{r_{\mathrm{cv}}}}
+\newcommand{\tiltstep}{{\delta_{\mathrm u}}}
+\newcommand{\sitetail}{{F_{\mathrm{tail}}}}
+\newcommand{\biasmean}{{m_{\mathrm A}}}
+\newcommand{\lineoffset}{{c_{\mathrm{int}}}}
+\newcommand{\shellpower}{{r_{\mathrm{sh}}}}
+\newcommand{\piecebottom}{r^{-}}
+\newcommand{\piecetop}{r^{+}}
+\newcommand{\logsize}{{x_{\log}}}
+\newcommand{\satwidth}{{D_{\mathrm{sat}}}}
+\newcommand{\freshlength}{{s_{\mathrm{new}}}}
+\newcommand{\blockdistance}{{r_{\mathrm{step}}}}
+\newcommand{\lagmean}{{m_{\mathrm{lag}}}}
+\newcommand{\slablength}{{t_{\mathrm{slab}}}}
+\newcommand{\stripcentre}{{x_{\mathrm{str}}}}
+\newcommand{\tiltmin}{{h_{\mathrm{min}}}}
+\newcommand{\armlength}{{m_{\mathrm{arm}}}}
+\newcommand{\seplag}{{j_{\mathrm{sep}}}}
+\newcommand{\arrivalweight}{{a_{\mathrm{wt}}}}
+\newcommand{\interactingwidth}{{m_{\mathrm{int}}}}
+\newcommand{\tiltvariance}{{V_{\mathrm{tilt}}}}
+\newcommand{\bondsum}{{Y_{\mathrm{sum}}}}
+\newcommand{\timepiece}{{I_{\mathrm{blk}}}}
+\newcommand{\dyadicreach}{{R_{\mathrm{dy}}}}
+\newcommand{\physicalreach}{{R_{\mathrm{ph}}}}
+\newcommand{\sitewindow}{{I_{\mathrm{loc}}}}
+\newcommand{\staycount}{{N_{\mathrm{stay}}}}
+\newcommand{\sitedistance}{{r_{\mathrm{geo}}}}
+\newcommand{\resetlength}{{n_{\mathrm{res}}}}
+\newcommand{\laggain}{{g_{\mathrm{lag}}}}
+\newcommand{\stripshift}{{j_{\mathrm{str}}}}
+\newcommand{\uppertilt}{{u_{\mathrm{hi}}}}
+\newcommand{\profiletilt}{{u_{\mathrm{in}}}}
+\newcommand{\velocitylo}{{\xi_{\mathrm{lo}}}}
+\newcommand{\velocityhi}{{\xi_{\mathrm{hi}}}}
+\newcommand{\edgeorder}{{r_{\mathrm{edge}}}}
+\newcommand{\suffixage}{{s_{\mathrm{suf}}}}
+\newcommand{\innerdiam}{{D_{\mathrm{in}}}}
+\newcommand{\pathmove}{{z_{\mathrm{net}}}}
+\newcommand{\scaledmove}{{z_{\mathrm{sc}}}}
+\newcommand{\pathtilt}{{u_{\mathrm{sc}}}}
+\newcommand{\gaussslope}{{u_{\mathrm G}}}
+\newcommand{\shellstart}{{a_{\mathrm{lo}}}}
+\newcommand{\gaussradius}{{a_{\mathrm{G}}}}
+\newcommand{\offershift}{{c_{\mathrm{add}}}}
+\newcommand{\lossradius}{{a_{\mathrm{loss}}}}
+\newcommand{\spacedimension}{{n_{\mathrm{dim}}}}
+\newcommand{\octavecoef}{{c_{\mathrm{oct}}}}
+\newcommand{\slopefit}{{c_{\mathrm{slope}}}}
+\newcommand{\satcoef}{{c_{\mathrm{sat}}}}
+\newcommand{\testtarget}{{a_{\mathrm{tar}}}}
+\newcommand{\pricephys}{{a_{\mathrm p}}}
+\newcommand{\pricesticky}{{a_{\mathrm s}}}
+\newcommand{\velradius}{{a_{\mathrm{vel}}}}
+\newcommand{\convexradius}{{a_{\mathrm c}}}
+\newcommand{\modradius}{{a_{\mathrm m}}}
+\newcommand{\slopebound}{{U_{\mathrm{sl}}}}
+\newcommand{\velthreshold}{{Y_{\mathrm{vel}}}}
+\newcommand{\launchrow}{{y_{\mathrm{row}}}}
+\newcommand{\pairdist}{{n_{\mathrm d}}}
+\newcommand{\exchangeindex}{{n_{\mathrm x}}}
+\newcommand{\ringage}{{\tau_{\mathrm{obs}}}}
+
+% Unnumbered headings for the reading path and the closing paragraph.
+\newcommand{\readinghead}[1]{%
+\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip
+\noindent\ignorespaces
+}

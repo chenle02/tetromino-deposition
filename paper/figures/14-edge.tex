@@ -1,0 +1,35 @@
+% speed.tex, between L:power-edge-two and its proof.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \draw[->] (-.6,0) -- (-.6,-2.87)
+    node[midway,above,rotate=90] {sticky time};
+    \node[left] at (-.6,0) {$0$};
+    \node[left] at (-.6,-2.67) {$r$};
+    \draw[->] (-.13,0) -- (11.87,0) node[right] {site};
+    \foreach \x/\out in {2.1/x,9.1/y}{
+    \draw[sea,very thick,fill=sea!9] (\x-2.1,-.03) rectangle (\x+2.1,-2.67);
+    \draw[gray,dashed] (\x,-.14) -- (\x,-2.67);
+    \fill (\x,0) circle (2.4pt);
+    \node[above] at (\x,.02) {$\out$};
+    \draw[<->] (\x-2.1,-1.25) -- node[midway,fill=white,inner sep=2pt]
+    {$3r$} (\x,-1.25);
+    \draw[<->] (\x,-1.25) -- node[midway,fill=white,inner sep=2pt]
+    {$3r$} (\x+2.1,-1.25);
+    }
+    \draw[<->] (2.1,.83) -- node[fill=white] {$y-x\ge Ar,\quad A\ge10$} (9.1,.83);
+    \draw[<->] (4.23,-1.25) -- node[fill=white] {$\ge4r$} (6.97,-1.25);
+    \node[below] at (5.6,-2.85)
+    {one fair choice of leftmost or rightmost for both full searches};
+  \end{tikzpicture}
+  \caption[Two outputs on a fresh interval]{%
+    Read backwards on the sticky clock from the two outputs in
+    Lemma~\ref{L:power-edge-two}. Stop a search if it leaves
+    its box and then use the score of staying at its output.
+    The two truncated scores are independent. For the full paths
+    use a fresh fair coin at each step, shared by both paths.
+    Reflection in
+    the midpoint exchanges the two tie rules and reverses the sign of
+    the reward difference.}
+  \label{F:power-edge}
+\end{figure}

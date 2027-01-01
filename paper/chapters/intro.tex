@@ -1,0 +1,286 @@
+\section{The law at one column}\label{S:intro-further}
+
+Return to the line and keep the fraction fixed and positive.
+Theorem~\ref{T:tt-order} gives the size of a fluctuation.
+What is its distribution? We centre the height at $tv(0)$.
+The difference between this centre and the mean has the same
+order as the standard deviation
+(Theorem~\ref{T:mix-order}). The choice matters even in the limit.
+
+Two quantities set the units. One describes the height
+differences in a stationary profile. The other measures the
+change in mean height when we tilt a random starting profile.
+
+\paragraph*{Variance per step.}
+Use the same clocks and marks on the whole time line.
+Start flat at time $-r$ and observe the differences of heights
+at neighbouring columns at time zero. As $r \to \infty$, each
+such difference converges in first mean. Call the profile
+with these limiting differences $P$ and fix $P(0)=0$.
+The differences have mean zero and their joint law is
+stationary under the growth rule. Put
+\begin{equation}\label{E:intro-step-variance}
+  D=\lim_{l\to\infty}\frac{\E P(l)^2}{l},
+  \qquad l\in\mathbb{N}.
+\end{equation}
+This limit exists and is positive and finite
+(Proposition~\ref{P:fixed-stationary} and~\eqref{E:tt-step-variance}).
+
+\paragraph*{Response to a slope.}
+Let $\gausswalk$ be a two-sided walk on $\Z$, pinned at zero,
+with independent $N(0,D)$ increments. Start at
+$\gausswalk_i+zi$ at each site $i$ and use fresh clocks and
+marks independent of the walk. Write $H_m^{\mathrm{gau},z}(0)$
+for the height at zero at time $m$, with no floor. Average
+over both the walk and the arrivals. For large integers $m$
+put
+\begin{equation}\label{E:intro-response}
+  \mathcal{R}(m)=
+  \left.\frac{d^2}{dz^2}\E H_m^{\mathrm{gau},z}(0)\right|_{z=0},
+  \qquad
+  \Lambda=\lim_{j\to\infty}2^{-j}\mathcal{R}(2^j).
+\end{equation}
+The comparison at times $m$ and $2m$ in the proof of
+Theorem~\ref{T:tt-order} gives $0 < \Lambda < \infty$.
+Lemma~\ref{L:goe-lattice} records both the choice of $D$ and
+this limit.
+
+\paragraph*{The flat start.}
+We return to initial height zero. The random walk above
+enters only through the scale.
+
+\begin{mainresult}{goe-flat}{Flat height}
+  Fix $0<\alpha\le1$. Use the single cell of
+  Theorem~\ref{T:tt-order} from height zero on $\Z$.
+  Write $v=v(0)$ for the flat speed. Take $D$ and $\Lambda$
+  as above.
+  For $\sigma=(\Lambda D^2/2)^{1/3}$ and real $t \to \infty$,
+  \[
+    \frac{H_t(0)-vt}{\sigma t^{1/3}}
+    \ \Longrightarrow\ 4^{-1/3}X_{\mathrm{GOE}},
+  \]
+  where $X_{\mathrm{GOE}}$ has the Tracy--Widom distribution for the Gaussian
+  orthogonal ensemble (GOE).
+\end{mainresult}
+\goeproofnote{goe-flat}
+
+Convergence in law alone gives no bound on the contribution
+of large heights to the variance. An exponential tail in the
+proof of the scale comparison gives the following limit.
+
+\openresultbox
+\begin{corollary}[Variance at a fixed positive fraction]\label{C:goe-variance}
+  Under the assumptions of Theorem~\ref{T:goe-flat}, with the
+  same $D, \Lambda, \sigma$ and $X_{\mathrm{GOE}}$,
+  \[
+    \lim_{t\to\infty}t^{-2/3}\Var H_t(0)
+    =\sigma^2 4^{-2/3}\Var X_{\mathrm{GOE}}
+    =\left(\frac{\Lambda D^2}{8}\right)^{2/3}\Var X_{\mathrm{GOE}}
+    \in(0,\infty).
+  \]
+\end{corollary}
+\closeresultbox
+\goeproofnote{goe-variance}
+
+At $\alpha=1$ the coefficient of the GOE variable agrees with
+the one proposed in the draft directed by Stephens
+\cite[Theorem~1.1 and Section~39]{ballistic-kpz:26:draft}.
+The draft writes $V_*$ for the variance per step $D$ and
+$\kappa$ for the response per unit time in the limit along
+integer times. Here the dyadic times suffice to define
+$\Lambda$. For the coefficient $a$ in the draft this gives
+\[
+  a^3=\frac{\kappa V_*^2}{8}
+  =\frac{\Lambda D^2}{8}
+  =\bigl(4^{-1/3}\sigma\bigr)^3 .
+\]
+Here $\kappa$ is the draft's scalar, distinct from the speed
+increment $\kappa(x)$ in~\eqref{E:fixed-inverse}.
+
+Corollary~\ref{C:goe-variance} gives the leading coefficient in
+Theorem~\ref{T:tt-order}. The direct proof of
+the order supplies estimates on the paths used for both the
+ring and the limiting law.
+
+To see several columns at once, pass from one height to a
+whole profile in~\eqref{E:intro-profile-law} of
+Section~\ref{S:intro-ring-line}.
+
+\section{Bounds uniform in the sticky fraction}\label{S:intro-uniform}
+
+Now choose the sticky fraction for each duration $t$, keeping
+it fixed within each run. On the line the expected number of
+sticky arrivals per site is $s=\alpha t$. How does the
+variance change as this number passes through one?
+
+For $0 < \alpha < 1$, Braunstein and
+Lam~\cite[Sections~I and~II]{braunstein.lam:05:exact}
+use the same two updates. They credit Horowitz and
+Albano~\cite{horowitz.albano:01:dynamic} for the competition
+between ballistic and random deposition. For small $\alpha$
+their scaling argument for surface width uses a time interval
+of length $1/\alpha$, the mean wait at a site for a sticky
+arrival. Over a fixed interval of this length, the count of
+other arrivals fluctuates on the scale $1/\sqrt\alpha$.
+
+\paragraph*{The physical clock.}
+Use the single-cell rule on $\Z$ with independent rate-one
+Poisson clocks, one per site. Each arrival uses the sticky
+rule E of~\eqref{E:cell-landing} with probability $\alpha$
+and the supported rule S otherwise, independently
+of the other arrivals and of the clocks. Write $H_t^z$ for the
+heights from the line $i\mapsto zi$ without a floor. Use the
+zero profile for the variance and slope $z$ for the speed,
+\begin{equation}\label{E:mix-physical}
+  H_t=H_t^0,\qquad V_\alpha(t)=\Var H_t(0),\qquad
+  v(z)=\lim_{t\to\infty}\frac{\E H_t^z(0)}{t}.
+\end{equation}
+At $\alpha=0$ the flat height $H_t(0)$ counts arrivals at zero.
+
+\paragraph*{The sticky clock.}
+For $\alpha>0$ choose time units so that each site receives
+one E arrival per unit time on average. Put
+\begin{equation}\label{E:intro-units}
+  s=\alpha t,\qquad d=\sqrt\alpha,\qquad \lambda=(1-\alpha)/\alpha .
+\end{equation}
+Multiply heights by $d$. Each site now has independent Poisson
+clocks of rates one for E and $\lambda$ for S.
+An S arrival adds $d$. An E arrival takes the maximum of the
+site's height plus $d$ and the two neighbouring heights.
+A physical slope $u/d$ becomes $u$. At the origin we subtract
+the mean S reward, writing
+\begin{equation}\label{E:mix-score}
+  G_s(u,0)=dH_{s/\alpha}^{u/d}(0)-d\lambda s .
+\end{equation}
+At $\alpha=1$ the time and height units are unchanged.
+
+\paragraph*{The Brownian model.}
+On bounded intervals of sticky time the centred S noise
+approaches Brownian motion as $\alpha\downarrow0$
+(Lemmas~\ref{L:sticky-noise} and~\ref{L:sticky-window}).
+At $\alpha=0$ we keep the Poisson count for $V_0$ and use a
+second process in sticky time $s$. Start at height $ui$ at
+site $i$. Give each site a standard Brownian motion and a
+rate-one Poisson clock, all independent.
+Between rings of its clock each height follows its Brownian
+increments. At a ring at $i$ use the heights $h$ just before
+the ring to update only site $i$,
+\begin{equation}\label{E:mix-brownian}
+  h(i)\longleftarrow\max\{h(i-1),h(i),h(i+1)\}.
+\end{equation}
+Here $G_s(u,0)$ is the Brownian model's height at zero at
+time $s$ (Figure~\ref{F:sticky-clock}).
+
+\input{figures/01-sticky-clock}
+
+\paragraph*{Variance and speed.}
+On the sticky clock define, for every $0\le\alpha\le1$,
+the flat variance, the speed and its gain over the flat speed,
+\begin{equation}\label{E:mix-quantities}
+  \Sigma_\alpha(s)=\Var G_s(0,0),\quad
+  g_\alpha(u)=\lim_{s\to\infty}\frac{\E G_s(u,0)}{s},\quad
+  K_\alpha(u)=g_\alpha(u)-g_\alpha(0).
+\end{equation}
+
+\Needspace{8\baselineskip}
+\begin{mainresult}{mix-order}{Uniform order}
+  Use the model and notation of~\eqref{E:mix-physical}--\eqref{E:mix-quantities}.
+  There are absolute constants $0<c<C<\infty$, $s_*\ge1$ and
+  $h_*>0$ such that, for $0\le\alpha\le1$,
+  \begin{equation}\resultnumber{mix-conclusion-U}
+    \begin{aligned}
+      c t(1+\alpha t)^{-1/3}&\le V_\alpha(t)\le C t(1+\alpha t)^{-1/3}
+      &&(t\ge0),\\
+      c s(1+s)^{-1/3}&\le\Sigma_\alpha(s)\le C s(1+s)^{-1/3}
+      &&(s\ge0),\\
+      c u^2&\le K_\alpha(u)\le C u^2 &&(|u|\le h_*).
+    \end{aligned}
+  \end{equation}
+  For $\alpha>0$ and $|dz|\le h_*$ the gain in physical speed satisfies
+  \[
+    c\alpha^{3/2}z^2\le v(z)-v(0)\le C\alpha^{3/2}z^2 .
+  \]
+
+  For $s\ge s_*$ both the lag $sg_\alpha(0)-\E G_s(0,0)$ and
+  the mean absolute deviation of $G_s(0,0)$ lie in
+  $[cs^{1/3},Cs^{1/3}]$. At these times, for every $a>0$,
+  \[
+    \mathbb{P}\{|G_s(0,0)-sg_\alpha(0)|>as^{1/3}\}\le C e^{-ca}.
+  \]
+  For $s\ge s_*$ and $1\le q<\infty$, the $L^q$ norms of $G_s(0,0)$
+  centred at its mean or at $sg_\alpha(0)$ are of order $s^{1/3}$
+  with constants depending only on $q$.
+\end{mainresult}
+\proofnote{S:mix-chapter}{mix-order}
+
+The first line of~\eqref{E:mix-conclusion-U} gives the two
+powers in Figure~\ref{F:variance-orders}. The physical variance
+has order $t$ for $\alpha t\le1$ and order
+$\alpha^{-1/3}t^{2/3}$ for $\alpha t\ge1$.
+For example, with $\alpha=t^{-1/2}$ and $t\ge1$ it has order
+$t^{5/6}$. At every fixed positive fraction we recover
+Theorem~\ref{T:tt-order}. The convergence in
+Theorem~\ref{T:goe-flat} is asserted at a fixed fraction.
+
+\input{figures/01-variance-orders}
+
+\Needspace{.68\textheight}
+\paragraph*{Which way does the variance ratio move first?}
+For random deposition $V_0(t)/t=1$ for $t>0$. At every fixed
+positive fraction $V_\alpha(t)/t$ tends to zero. Yet the ratio
+can rise first. We distinguish the first departure in either
+direction from the first drop. Both times are deterministic
+because the variance averages over runs.
+
+\enlargethispage{.5\baselineskip}
+\input{statements/exit-up}
+
+\proofnote{S:discrepancy}{exit-up}
+
+For $\alpha>0$ and $t>0$ we have $R_\alpha(\alpha t)=V_\alpha(t)/t$.
+On bounded intervals of the sticky clock, $R_\alpha$ converges
+uniformly to $R_0$ by Lemma~\ref{L:exit-band}. Its limit starts
+with positive slope. In the opening example a thousand arrivals
+per site on average correspond to sticky time one.
+Theorem~\ref{T:exit-up} follows the rise only up to one part
+in $4000$, at a limiting sticky time $s_\epsilon<1/400$.
+For each such fixed $\epsilon$, the first exit takes time of
+order $1/\alpha$ as $\alpha\downarrow0$. The sign result gives
+no numerical threshold on $\alpha$.
+For every fixed $0<\epsilon<1$, the first drop by $\epsilon$
+also takes time of order $1/\alpha$ by~\eqref{E:exit-band}
+and~\eqref{E:mix-conclusion-U}. We do not determine the
+time or height of the peak.
+
+\paragraph*{What happens between neighbouring columns?}
+The Brownian model still has one site for each integer.
+Can we bring the sites closer together and obtain a continuous
+surface on this same time scale? Two neighbours have a positive
+chance of seeing no sticky arrival at either site. On that
+event their independent counts can still differ on the scale
+of the fluctuations.
+
+\input{statements/no-spatial-limit}
+
+\proofnote{S:discrepancy}{no-spatial-limit}
+
+\paragraph*{Two estimates used in the proof of Theorem~\ref{T:mix-order}.}
+At short sticky times we need bounds in physical units. At
+long sticky times we first need a strict saving over the linear
+upper bound. The following pair of estimates serves both purposes.
+
+\openresultbox
+\input{statements/single-variance}
+\closeresultbox
+
+\proofnote{}{lower bound in Chapter~\ref{S:fixed-fraction},
+p.~\proofpage{uniform-lower}, upper bound in
+Chapter~\ref{S:power-speed}, p.~\proofpage{power-upper}}
+
+For $\alpha t\le1$ both bounds have order $t$. For fixed
+$\alpha > 0$ their orders at large times are $\sqrt t$ and
+$t^{1-2\gamma}$. By Theorem~\ref{T:tt-order} we must have
+$\gamma\le1/6$. The upper bound in Theorem~\ref{T:power-upper}
+helps prove strict convexity of the speed near zero
+(Proposition~\ref{P:power-strict}), which enters the proof of
+the lower bound in Theorem~\ref{T:uniform-lower}.

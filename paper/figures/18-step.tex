@@ -1,0 +1,25 @@
+% Chapter 18, the time telescope for T:goe-flat.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\a in {0/0,1.7/{\epsilon},5.1/{s_i},6.8/{s_{i+1}},10.2/{1-\epsilon},11.9/1}{
+    \node[above,text height=1.8ex,text depth=.55ex] at (\x,2.37) {$\a$};
+    \draw[gray,densely dotted] (\x,-.07) -- (\x,2.33);
+    }
+    \foreach \y/\a/\b in {1.22/i/P,0/{i+1}/Q}{
+    \node[left] at (-.12,\y+.43) {$\a$};
+    \draw (0,\y) rectangle (5.1,\y+.86);
+    \draw (6.8,\y) rectangle (11.9,\y+.86);
+    \filldraw[fill=sea!16,draw=black,very thick] (5.1,\y) rectangle (6.8,\y+.86);
+    \node at (2.55,\y+.43) {$Q_{s_i}$};
+    \node at (5.95,\y+.43) {$\b_h$};
+    \node at (9.35,\y+.43) {$P_{1-s_{i+1}}$};
+    }
+    \draw[<->] (1.7,-.39) -- node[fill=white] {range of the sum} (10.2,-.39);
+  \end{tikzpicture}
+  \caption[One time step in the comparison]{%
+    Subtract the lower row from the upper one. Only the step
+    from $s_i$ to $s_{i+1}=s_i+h$ changes. Summing over
+    $0\le i<2^k$ leaves the terms at $\epsilon$ and $1-\epsilon$.}
+  \label{F:goe-step}
+\end{figure}

@@ -1,0 +1,280 @@
+%
+\section{How the speed depends on the width}\label{S:ring-sign}
+
+Equation~\eqref{E:flat-bias} compares the speed on a ring with
+the speed on the line. To find the sign of the difference, we
+give a ring one more column. The cut of Lemma~\ref{L:jar-cut}
+tells us where to put the extra launch.
+For the sticky cell on the line compare the insertion of
+a clock in Section~25 of the all-sticky draft~\cite{ballistic-kpz:26:draft}.
+On the cycle we use only the order of the winning offers
+across a cut.
+
+\begin{proof}[\proofmark{ring-sign}Proof of Theorem~\ref{T:ring-sign}]
+  Compare successive widths in reverse time. A moving
+  interval of $L$ sites will preserve the score comparison.
+  A prescribed block of launches will improve it by one.
+
+  \medskip
+  \noindent\textit{Step 1.~}Compare the two maxima.
+  Run the transposed update in~\eqref{E:transpose} with score
+  zero at every site. After $n$ launches the largest score is
+  the largest entry of the product of the transposed matrices.
+  Transposition reverses the order. Conditional on the
+  count, reversing the independent launches of common law
+  preserves their joint law. Thus, the largest score at time
+  $t$ has the law of $\max_x H_{L,t}(x)$.
+  By Lemma~\ref{L:ring-speed},
+  \[
+    \E\left|\frac{\max_x H_{L,t}(x)}t-v_L\right|
+    \le\sum_{x\in C_L}\E\left|\frac{H_{L,t}(x)}t-v_L\right|
+    \longrightarrow0.
+  \]
+  We can therefore compare speeds by comparing the means of
+  the two transposed maxima.
+
+  \medskip
+  \noindent\textit{Step 2.~}Choose the common anchors.
+  Extend the scores $P_x,\widetilde{P}_x$ to the integers with
+  periods $L,L+1$, respectively. We shall keep an integer $k$
+  and a gain $B$, both initially zero, such that
+  \begin{equation}\label{E:ring-cut}
+    \widetilde{P}_x\ge P_x+B
+    \quad\text{for }x\in I_k=[k-L+1,k]\cap\Z.
+  \end{equation}
+  For a mark $g$ of width $w=w(G_g)$ use \eqref{E:jar-offer},
+  \[
+    \mathcal{M}(a)=\max_{0\le j<w}(P_{a+j}+\piecetop_j),\qquad
+    a+c\ \text{receives}\ \mathcal{M}(a)+1+b_g(c)
+  \]
+  for each finite offset. Write $\widetilde{\mathcal{M}}$ for
+  the maximum with $\widetilde{P}$. Keep the maximum of the old
+  score and all offers at each residue. Indeed, the diagonal
+  gains at least one on the footprint by Lemma~\ref{L:jar-reward},
+  and~\eqref{E:launch-matrix} keeps the old score off it.
+
+  For the periodic scores on the smaller ring put
+  \[
+    r=\min\big(\{a\in[k-w+2,k]\cap\Z:
+    \mathcal{M}_{\mathrm{R}}(a)>\mathcal{M}_{\mathrm{L}}(a)\}
+    \cup\{k+1\}\big)
+  \]
+  with left and right taken at $k$ as in Lemma~\ref{L:jar-cut}.
+  We use only the comparison of integer scores in its proof.
+  At width at most two, at most one footprint crosses the cut.
+  At widths three and four a strict right win followed by a
+  strict left win would give~\eqref{E:jar-reversal}, impossible
+  for these tops by Lemma~\ref{L:jar-reward}. Thus, among
+  footprints crossing
+  the cut we can choose a left winner before $r$ and a
+  right winner from $r$ on. No paths of given colours are needed.
+
+  At each tick of a clock of rate $L + 1$, draw a fresh
+  mark, find $r$ and choose uniformly from
+  \[
+    \underbrace{r-L,\ldots,r-1}_{\text{both rings}},
+    \quad\underbrace{r}_{\text{larger ring only}} .
+  \]
+  Given the past and the mark, the full list represents
+  each larger residue once and the first $L$ each smaller
+  residue once. The smaller ring keeps a tick with probability
+  $L/(L+1)$ and then has a uniform anchor, independently of
+  the past and the mark. Poisson thinning gives the required laws.
+
+  \medskip
+  \noindent\textit{Step 3.~}Move the interval.
+  A common anchor $r - L \le a < r$ has a maximizing departure
+  in $I_k$. If $a \le k - L$, then $a+L\in[r,k]$ straddles
+  the cut. Translate its right winner back by $L$. This
+  gives a winner in $I_k$ since $a+w-1\le k-2$.
+  If $a\ge k-L+1$ and $a+w-1\le k$, the whole footprint
+  lies in $I_k$. In the remaining case $a$ straddles the
+  cut before $r$, so we take a left winner. Consequently,
+  for each finite offset,
+  \[
+    \widetilde{\mathcal{M}}(a)+1+b_g(c)
+    \ge\mathcal{M}(a)+1+b_g(c)+B .
+  \]
+
+  On the smaller ring the strictly improving offers fill
+  an integer interval $[d,e]$ containing the footprint.
+  If $L = w + 1$ under E, the two exterior offsets $-1,w$
+  give the same residue. Use only the better offer there,
+  breaking ties to the left, and include its site only if
+  the offer improves the score. Thus, $e - d < L$. Put
+  \[
+    k'=\min\{\max\{k,e\},d+L-1\}.
+  \]
+  This places $[d,e]\cap\Z$ inside $I_{k'}$. The two intervals
+  $[d,e]$ and $I_k$ meet at the departure, so
+  \[
+    I_{k'}\setminus I_k\subseteq[d,e].
+  \]
+  On $[d,e]$ use the offer comparison. Elsewhere in $I_{k'}$
+  the smaller score is unchanged since each smaller residue
+  occurs just once, and the larger score cannot decrease.
+  Thus, \eqref{E:ring-cut} holds at $k'$. A tick on the larger
+  ring alone preserves it at $k$.
+
+  \medskip
+  \noindent\textit{Step 4.~}Gain a unit in a block.
+  Fix $g$ of mass $p_g > 0$ with $w > 1$ or rule E.
+  By Lemma~\ref{L:jar-reward}, $g$ can send the score at
+  its anchor one site to the right without loss. At the
+  start write $m_0=\max_x P_x$. By~\eqref{E:ring-cut},
+  \[
+    \max_x\widetilde{P}_x\ge m_0+B.
+  \]
+  Start at the least maximizing residue on the larger ring.
+  Prescribe $L$ launches of $g$, one there and each next
+  one a site farther right. All $L + 1$ scores now reach
+  at least $m_0 + B$.
+
+  Use $8L+1$ extra ticks of $g$ at $r$, which stays fixed
+  since $P, k, g$ do. Each adds at least one at $r$.
+  Send the score around with $L$ more launches as before.
+  There were at most $2L$
+  smaller updates, each raising the maximum by at most four.
+  Indeed, $\piecetop_j\le3$ since each piece in Theorem~\ref{T:line-variance}
+  has at most four cells, and $b_g(c)\le0$ by~\eqref{E:contact-offsets}.
+  At the end of the block,
+  \[
+    \min_x\widetilde{P}_x\ge m_0+B+8L+1,\qquad
+    \max_x P_x\le m_0+8L.
+  \]
+  We may therefore increase $B$ by one at the current cut.
+
+  Each prescribed larger residue corresponds to one choice.
+  Given the past and the tick times the prescription for
+  $m=10L+1$ ticks succeeds with probability $(p_g/(L+1))^m$.
+  Use disjoint blocks, keeping $B$ unchanged on failure.
+  With $N_t$ ticks by time $t$, the expected difference of
+  maxima is at least $(p_g/(L+1))^m\E\lfloor N_t/m\rfloor$.
+  Divide by $t$ and pass to the limit to obtain
+  \[
+    v_{L+1}-v_L\ge
+    \frac{L+1}{m}\left(\frac{p_g}{L+1}\right)^m>0.
+  \]
+  Iterate and use \eqref{E:flat-bias} as the width tends to
+  infinity. In the remaining case every mark has width one
+  and rule S. Each column on either domain is a compound
+  Poisson sum with mean $t\E_\mu|G|$ by Lemma~\ref{L:landing}.
+  This proves Theorem~\ref{T:ring-sign}.
+\end{proof}
+
+\input{figures/13-insertion}
+
+We compute the speeds for widths three and four.
+
+\begin{proposition}[Two small rings]\label{P:small-ring-speeds}
+  For the single cell under E,
+  \[
+    v_3=\frac{27}{17},\qquad v_4=\frac{3744-1444\sqrt3}{723}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  The speed is the stationary mean number of maxima.
+  At width three we can follow that count alone. At width
+  four we also need the relative positions and one integer from the deficits.
+
+  \medskip
+  \noindent\textit{Step 1.~}Return to the flat state.
+  With $j$ maxima a launch raises the maximum by one
+  precisely when it hits one of them. This leaves one maximum.
+  From a nonflat profile repeatedly hit a lower neighbour
+  of a maximum. All sites tie after at most $L - 1$ such
+  hits, an event of probability at least $L^{-(L-1)}$.
+
+  Up to vertical shifts the return time in launches thus
+  has a geometric tail. The profile has a unique stationary
+  law, say $\pi$. The conditional mean gain is $j/L$.
+  Average over independent return cycles from the flat start
+  and use Lemma~\ref{L:ring-speed} to get
+  \[
+    v_L=L\,\E_\pi[j/L]=\E_\pi j .
+  \]
+
+  At width three, $j$ becomes one with probability $j/3$
+  and otherwise increases by one. Hence,
+  \[
+    \begin{aligned}
+      \pi\{j=1\}:\pi\{j=2\}:\pi\{j=3\}&=1:\tfrac23:\tfrac29,\\
+      v_3&=\frac{1+2(2/3)+3(2/9)}{1+2/3+2/9}=\frac{27}{17}.
+    \end{aligned}
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Record the states at width four.
+  Write $A, O$ for two adjacent and two
+  opposite maxima, respectively, and $T, F$ for three and
+  four maxima. For a unique maximum at $i$, let $g_x$ be
+  the deficit of site $x$ below it. Record the integer
+  \[
+    d=\min\{g_{i-1},g_{i+1},g_{i+2}-1\}.
+  \]
+  Hitting the opposite site sets its deficit to $d$. If
+  $d = 0$ there are now two opposite maxima. Otherwise the
+  new recorded integer is $d - 1$. A hit at $i$ adds one to
+  each positive deficit. A hit at either neighbour of $i$
+  gives $A$. Counting the four possible hits in each state
+  gives the following equally likely successors, with $-1$
+  read as $O$ in the first row.
+  \[
+    \begin{array}{c|cccc}
+      d & d+1&A&A&d-1\\
+      A & 1&1&T&T\\
+      O & 0&0&T&T\\
+      T & 0&0&1&F\\
+      F & 0&0&0&0
+    \end{array}
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Solve the balance equations.
+  Write $p_d$ for the stationary mass at $d$, put
+  $S=\sum_{d\ge0}p_d$ and use $A, O, T, F$ also for their
+  masses. Balance gives
+  \[
+    A=S/2,\quad O=p_0/4,\quad T=(A+O)/2,\quad F=T/4,
+  \]
+  \[
+    4p_0=p_1+2O+2T+4F,\qquad
+    4p_d=p_{d-1}+p_{d+1}\quad(d\ge2).
+  \]
+  The balance $4p_1=p_0+p_2+2A+T$ at one follows from
+  these equations since the balance differences sum to zero.
+  The summable solution has $p_d=p_1 r^{d-1}$ for $d\ge1$,
+  with $r=2-\sqrt3$. Substitute $p_1=(1-r)(S-p_0)$ in
+  the balance at zero and normalize. This gives
+  \[
+    \frac{p_0}{S}=\frac{14-8r}{33-8r},\qquad 58S+13p_0=32.
+  \]
+  The mean $S+2(A+O)+3T+4F=3S+p_0$ gives the stated $v_4$.
+  This proves Proposition~\ref{P:small-ring-speeds}.
+\end{proof}
+
+\Needspace{19\baselineskip}
+The value $27/17$ also appears in Braun's table for the complete
+graph~\cite[Section~7, table for $\widetilde{\gamma}(\mathcal{K}_n)$]{braun:22:on}.
+We use the numbering of arXiv \texttt{2001.09836v1}.
+His nearest-neighbour rule uses the same unit clocks and the
+same update as the single cell under E. At width three the
+cycle is complete. At width four the two graphs differ.
+
+\readinghead{Two uses of the extra clock}
+On the line, Lemma~\ref{L:jar-variance} gives the power bound
+\eqref{E:every-jar} for every jar. On admissible rings,
+Theorem~\ref{T:ring-sign} gives $v_L<v_{L+1}<v(0)$ whenever
+an interacting mark has positive probability. For one cell at
+fixed $\alpha > 0$, Theorem~\ref{T:rc-powers} gives the order
+$1/L$ of $v(0)-v_L$ at large widths. Its proof in
+Chapter~\ref{S:rc-chapter} uses the fluctuation scale on the line.
+
+For one cell the lower bound \eqref{E:power-uniform} holds even
+as the sticky fraction tends to zero. Theorem~\ref{T:uniform-lower}
+removes the $\epsilon$ and Theorem~\ref{T:mix-order} gives the order.
+To bound fluctuations from above for the same range of fractions,
+Chapter~\ref{S:power-speed} uses the sticky clock and height
+units of~\eqref{E:power-units}. It also allows the starting
+line to tilt.

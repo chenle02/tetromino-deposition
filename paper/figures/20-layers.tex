@@ -1,0 +1,30 @@
+% Chapter 20, the two layers at a decision in S:sh-bar-count.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \y in {0,1,2}
+    \draw[gray!65] (0,\y) -- (12.7,\y);
+    \foreach \x/\op/\q in {1/stay/1,3.3/wait/0,5.65/move/{3/4},
+    8.68/translation/0,11.5/move/{3/4}}{
+    \draw[dotted] (\x,-.24) -- (\x,2.18);
+    \node at (\x,2.65) {\strut\op};
+    \node at (\x,-.77) {$\q$};
+    }
+    \draw[sea,line width=1.55pt] (0,0) -- (5.65,0) -- (5.65,1) -- (8.68,1);
+    \draw[dashed,thick,->] (8.68,1) -- (8.68,2);
+    \draw[sea,line width=1.55pt,->] (8.68,2) -- (11.5,2) -- (11.5,1) -- (12.7,1);
+    \foreach \x/\y in {1/0,3.3/1,5.65/0,11.5/2}
+    \fill (\x,\y) circle (2.3pt);
+    \draw[fill=white,thick] (5.65,1) circle (2.3pt);
+    \node[below right] at (5.74,0) {before};
+    \node[above left] at (5.56,1) {after};
+    \draw[|-|] (5.65,3.21) -- node[above] {one age} (8.68,3.21);
+  \end{tikzpicture}
+  \caption[Splitting a path at a ring]{%
+    Read from left to right in backward age. Filled dots are rings.
+    Only three call for decisions on the path, giving
+    $Q=1+3/4+3/4=5/2$. A split at the open circle gives the
+    first move to the preceding piece. The imposed translation
+    (dashed) has its own layer at the same age and earns zero.}
+  \label{F:sh-layers}
+\end{figure}

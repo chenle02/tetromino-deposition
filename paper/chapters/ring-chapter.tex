@@ -1,0 +1,2659 @@
+\chapter{The speed and the crossover on a ring}\label{S:rc-chapter}
+
+The height at one column keeps fluctuating after the width of
+the surface has settled down. At late times most of its variance
+comes from the motion of the whole surface. When does this
+happen? We shall find the time by matching a length on the line
+to the circumference of the ring. At this time the loss of
+height due to the difference of the two speeds is of the order
+of one height fluctuation.
+This is the finite-size question of Family and Vicsek
+\cite{family.vicsek:85:scaling} for the width, with the variance of the spatial
+mean kept as a separate term.
+
+\readinghead{A first reading}
+Keep the single cell and the fixed positive sticky fraction
+of Theorem~\ref{T:tt-order}. Start with the variance identity
+of Proposition~\ref{P:ring-variance}. In Figure~\ref{F:rc-scales}
+the two contributions to the column variance have the same
+order when the length $\linespan(t)$ of~\eqref{E:tt-scales} reaches $L$.
+Theorem~\ref{T:rc-scales} gives the estimates in terms of that
+length. Theorem~\ref{T:rc-powers} puts in the powers of time.
+
+For the speed difference follow the pairs of clocks in
+Figure~\ref{F:rc-split}. For the width look at the two columns
+in Figure~\ref{F:rc-apart}. To pass from Poisson time to a
+fixed number of launches use Lemma~\ref{L:rc-word}. For the
+first few launches see Proposition~\ref{P:rc-short}.
+
+Sections~\ref{S:rc-speed-limit} and~\ref{S:rc-bridge} go
+beyond orders. The first asks how much tilt compensates for
+closing the line into a ring. The second identifies the random
+profile after the width has saturated.
+
+\section{Two scales}\label{S:rc-scales}
+
+Start at height zero on $C_L=\Z/L\Z$. Each arrival brings one
+cell, independently sticky with probability $0<\alpha\le1$.
+At a launch at $x$ increase $H(x)$ by one and, for a sticky
+cell, take the maximum of this value and the heights at $x - 1$
+and $x + 1$. Other heights stay the same. We use either the height
+$H_{L,t}$ with independent rate-one Poisson clocks or the height
+$H_L^{[n]}$ after $n$ independent uniform launches. In the latter
+case the time per column is $\counttime=n/L$.
+The observation time $\ringage$ in the tables~\eqref{E:rc-powers}
+and~\eqref{E:rc-table} is the one in~\eqref{E:observation-time},
+$t$ on the Poisson clock and $\counttime$ at fixed count.
+In both experiments the marks are independent of the
+launch times and sites.
+
+For a profile $H$ use the spatial mean $\bar H$ and squared
+width $W^2(H)$ of~\eqref{E:spatial-width}. Recall the three
+quantities in~\eqref{E:intro-ring-variances},
+\begin{equation}\label{E:rc-three}
+  \widthmean=\E W^2(H),\qquad \sitevariance=\Var H(0),\qquad \meanvariance=\Var\bar{H} .
+\end{equation}
+Thus, $\sitevariance=\widthmean+\meanvariance$ by Proposition~\ref{P:ring-variance}.
+When the distinction matters we write $\widthmean^{[n]},\sitevariance^{[n]},\meanvariance^{[n]}$
+at fixed count and reserve $\widthmean,\sitevariance,\meanvariance$ for Poisson time.
+
+\input{figures/17-scales}
+
+Write $v_L$ and $v(0)$ for the speeds in~\eqref{E:flat-speeds}. We use the two scales of~\eqref{E:tt-scales} on the line,
+\[
+  \kappa(u)=v(u)-v(0),\qquad
+  t\kappa(1/b(t))=b(t),\qquad \linespan(t)=b(t)^2 .
+\]
+In particular, $\linespan(t)$ is a deterministic length. Theorem~\ref{T:fixed-comparison}
+gives $\Var H_t(0)\asymp \linespan(t)$ on the line at large times.
+By~\eqref{E:fixed-inverse}, $b(t)$ increases continuously from
+zero to infinity. Match the length to the circumference as in
+\eqref{E:intro-crossover}. Define $T=T(L)$ and $A_L$ by
+\begin{equation}\label{E:rc-match}
+  \linespan(T)=L,\qquad A_L=b(T)=\sqrt L,\qquad A_L/T=\kappa(1/\sqrt L).
+\end{equation}
+Throughout, $\asymp$ gives upper and lower bounds by positive
+constant multiples. Constants and starting scales may depend
+on the fixed $\alpha$.
+
+For Theorem~\ref{T:rc-scales} we need to compare $b(t)$ with $b(s)$
+at every pair of ages down to $t_0$. By~\eqref{E:tt-first-ratios}
+and Proposition~\ref{P:tt-ratios} we have \eqref{E:tt-R}
+of Section~\ref{S:tt-ages}. We call this estimate \bookcondat{R}(R) in
+this chapter,
+\[
+  c(t/s)^{a_*}\le b(t)/b(s)\le C(t/s)^{b_*}
+  \qquad(0<{a_*}<{b_*}<1/2,\ t\ge s\ge t_0).
+\]
+The comparison on the line in Section~\ref{S:tt-ages}
+adapts Section~18 of the all-sticky
+draft~\cite{ballistic-kpz:26:draft}. We use it to compare
+the line with the ring. We use no outside estimate on a ring.
+At fixed count we also use
+Theorems~\ref{T:position} and~\ref{T:fixed-comparison}
+to control the effect of the random number of launches
+in Poisson time, even on the variance of the spatial mean.
+
+We prove \eqref{E:rc-table} using \bookcond{R} before substituting
+$b(t)\asymp t^{1/3}$. The substitution gives the powers in
+Figure~\ref{F:rc-scales}. The same bound gives \bookcond{R} with any
+$0<{a_*}<1/3<{b_*}<1/2$.
+
+Theorem~\ref{T:rc-powers} compares orders on the ring. It
+does not estimate how fast the relative profile converges
+in law to equilibrium. For the three quantities
+in~\eqref{E:rc-three} it gives orders without limiting
+coefficients or distributions. Proposition~\ref{P:rc-speed-limit}
+gives the coefficient of the speed loss. For the law of the
+saturated width and its moments, Proposition~\ref{P:rc-bridge}
+allows a plane start as soon as $t/L^{3/2}\to\infty$ or
+$n/L^{5/2}\to\infty$, according to the clock.
+The theorem gives no uniformity as $\alpha$ tends to zero.
+Two parts of the argument apply also to wider pieces.
+They are the speed comparison on admissible rings and the
+first part of Lemma~\ref{L:rc-split} for $L\ge5$.
+
+\section{Splitting clocks}\label{S:rc-split}
+
+For every jar and every admissible $L$, Section~\ref{S:ring-sign},
+Theorem~\ref{T:ring-sign}, gives
+\[
+  v_L\le v_{2L}\le v(0).
+\]
+Both inequalities are strict when an interacting mark
+has positive probability.
+To estimate how much is gained on doubling the circumference, we need
+a comparison at finite time, even with the clocks in part of
+the ring given.
+
+Read a path from the output towards the past, as in
+Section~\ref{S:tt-paths}. Denote its first and last sites in
+this order by $x, y$, and its reward by $Q(\pi)$. On a ring
+the path formula \eqref{E:path-maximum} follows by induction
+over the launches from~\eqref{E:launch-matrix}. In particular,
+for an input profile $h$ the height at $x$ is the largest
+$Q(\pi)+h(y)$ over paths from $x$. Use both layers at a launch.
+A cut counts its decision on just one side.
+
+Pair each anchor on $C_{2L}$ with its translate by $L$. In a
+given pair use a common clock of rate $1 - \theta$, with identical
+marks at the two anchors, and a private clock of rate $\theta$
+at each anchor. All the sources are independent. We call the
+two choices $\theta=0,1$ duplication and splitting, respectively.
+
+\begin{lemma}[Splitting a set of pairs]\label{L:rc-split}
+  Fix $L\ge5$, a jar, a finite duration and any set of pairs.
+  Use the construction above on these pairs. At the other
+  anchors fix a finite list of launches at distinct times,
+  allowing also a launch with its identical twin at the same
+  time. For any real functions $f, g$ on $C_{2L}$ and any real
+  $s$, the probability that some path satisfies
+  \begin{equation}\label{E:rc-prices}
+    f(x)+Q(\pi)+g(y)>s
+  \end{equation}
+  is nondecreasing in $\theta$. For one cell this holds for
+  $L\ge3$, also with the following restrictions. Start at any
+  of a given finite list of integer lifts and, following the
+  steps on $\Z$, require a visit to distance at least $d\ge0$
+  from a given centre.
+\end{lemma}
+
+\begin{proof}
+  A launch at $i$ writes only in $[i,i+3]$ and reads only in
+  $[i-1,i+4]$, by Lemma~\ref{L:landing}. At separation $L\ge5$
+  the two footprints are disjoint and neither launch reads the
+  other's footprint. For one cell the same holds at $L\ge3$.
+  A path uses at most one launch of a simultaneous pair.
+
+  Write $F$ for the indicator of success. At a fresh time insert
+  a given mark at the first anchor, the second, or both, and
+  write $F_1, F_2, F_{12}$ for the resulting indicators. A path
+  witnessing $F_{12} = 1$ still works on deletion of the unused
+  launch. Conversely one can stay at any extra launch, keeping
+  the same sites and gaining a nonnegative reward. This also
+  preserves the visit in the lift. Thus,
+  \[
+    F_{12}=\max(F_1,F_2),\qquad
+    F_1+F_2-F_{12}-F=\min(F_1,F_2)-F\ge0.
+  \]
+
+  Let $a$ denote the duration and $\mu$ the mark law.
+  Increasing one clock rate by $\epsilon$ adds exactly one
+  point with probability $\epsilon a+O(\epsilon^2)$, at a
+  uniform time with an independent mark of law $\mu$. Further
+  points cost $O(\epsilon^2)$ for this bounded test.
+  These couplings also give continuity of the probability
+  and of each first variation as the rates vary.
+
+  The two private rates have derivative one, the common
+  rate has derivative $-1$. Thus, for $0 < \theta < 1$,
+  \[
+    \frac{d}{d\theta}\E F
+    =\sum_{\text{chosen pairs}}\int_0^a\!\int
+    \E\big[(F_1-F)+(F_2-F)-(F_{12}-F)\big]\,d\mu\,du
+    \ge0 ,
+  \]
+  where the insertion is at time $u$ for the indicated
+  pair. Continuity includes both endpoints.
+  This proves Lemma~\ref{L:rc-split}.
+\end{proof}
+
+From now on we use one cell. For a path of duration $s$ put
+\begin{equation}\label{E:ring-centred-reward}
+  R(\pi)=Q(\pi)-v(0)s .
+\end{equation}
+This is the negative of the cost in Section~\ref{S:tt-paths}.
+It adds over cuts. At its current site the path earns one for
+staying at a launch. At a sticky launch it can instead take a
+step of either sign for zero. Thus, a path confined to an
+interval of sites reads only the clocks in that interval.
+
+We shall remove the boundary by the ordered path count
+\eqref{E:tt-count}.
+
+\begin{corollary}[Comparison with the line]\label{C:rc-lift}
+  Fix $L\ge3$, finitely many integer starts, a duration $s$ and
+  a real threshold. The probability on $C_L$ that some path
+  from these starts has $R(\pi)$ above the threshold is at most
+  the corresponding probability on $\Z$. One may require the
+  visit in Lemma~\ref{L:rc-split} in both events.
+\end{corollary}
+
+\begin{proof}
+  Under duplication the launches seen in the lift have period
+  $L$. This gives exactly the event on $C_L$, even if a path
+  winds around it. Split every pair, using zero prices and
+  shifting the threshold by $v(0)s$. For the probabilities
+  $p_l$ on the successive rings, Lemma~\ref{L:rc-split}
+  gives
+  \[
+    p_L\le p_{2L}\le\cdots\le p_{2^jL}.
+  \]
+  Use the line clocks in a period of length $2^jL$ centred
+  at zero. The two searches agree up to exit, including the
+  visit test. For fixed starts and duration the exit
+  probability tends to zero by~\eqref{E:tt-count}. Thus,
+  $p_{2^jL}$ tends to the line probability.
+  This proves Corollary~\ref{C:rc-lift}.
+\end{proof}
+
+\section{Paths in an interval}\label{S:rc-interval}
+
+A path on the line that stays in an interval of diameter less
+than $L$ can be used on the ring. We first bound the reward
+lost by paths that go far. This will also tell us how much
+space to allow for a path between two prescribed sites.
+
+\begin{lemma}[A bound on every subinterval]\label{L:rc-box}
+  On the line fix a time interval of length $s \ge t_0$ and a
+  spatial interval of radius $D_0\linespan(s)$, $D_0\ge1$. For $u\ge1$,
+  except with probability $Ce^{-u}$, every path confined to
+  this spatial interval on any subinterval of time satisfies
+  \begin{equation}\label{E:rc-box}
+    R(\pi)\le C b(s)\bigl(u+\log(2+D_0)\bigr)
+    -\frac{|x-y|}{2b(s)}.
+  \end{equation}
+  Here $t_0$ and the constants are independent of $D_0$.
+\end{lemma}
+
+\begin{proof}
+  We choose the error at each dyadic level before fitting
+  an arbitrary subinterval to the grid.
+  Use the dyadic intervals of lengths $r=s2^{-j}$ down to the
+  last level with $r \ge t_0$. For each time interval of length
+  $r$ cover the starts by intervals of diameter at most $2\linespan(r)$.
+  By~\eqref{E:fixed-penalty}, translated in time and used for
+  the whole duration $r$, each test gives
+  \[
+    R(\pi)\le z b(r)-|x-y|/(2b(r))
+  \]
+  except with probability $Ce^{-cz}$, with no restriction on
+  the final site. By~\eqref{E:fixed-ratios} the number of
+  tests at level $j$ is at most
+  \[
+    C2^j(1+D_0\linespan(s)/\linespan(r))\le C'(1+D_0)2^{2j}.
+  \]
+  Take $z=C_1(u+\log(2+D_0)+j)$ with $C_1$ large enough
+  that the sum of the failure probabilities is at most
+  $Ce^{-u}$, uniformly in $D_0$.
+
+  Extend a path outwards by stays to the nearest grid times at
+  the last level. This costs at most $4v(0)t_0$ in the centring
+  and changes neither endpoint site. Decompose the enlarged
+  interval into maximal dyadic intervals, at most two per
+  level. Put $u_*=u+\log(2+D_0)$. By~\eqref{E:fixed-ratios}
+  we have $b(r) \le b(s)$ and $b(r)/b(s)\le C2^{-a_0 j}$.
+  Add the bounds and use the triangle inequality for the
+  displacements to get
+  \[
+    R(\pi)+\frac{|x-y|}{2b(s)}
+    \le 4v(0)t_0+C b(s)\sum_{j\ge0}2^{-a_0j}(u_*+j)
+    \le C' b(s) u_* .
+  \]
+  The argument includes either layer at a launch. In a
+  bounded box we can take limits from rational times on
+  either side of each of the finitely many launches.
+  This proves Lemma~\ref{L:rc-box}.
+\end{proof}
+
+\begin{lemma}[A visit far from the start]\label{L:rc-exit}
+  On the line or in a lift of the ring $C_L$, $L\ge3$,
+  start within $\linespan(s)$ of
+  zero. For all large $s$ and $d \ge d_0$,
+  \begin{equation}\label{E:rc-exit}
+    \mathbb{P}\left\{\begin{array}{l}
+      \text{some path of duration }s\text{ visits distance at least }d\linespan(s)\\
+      \text{from zero and has }R(\pi)>-c_0d b(s)
+    \end{array}\right\}\le Ce^{-cd}
+  \end{equation}
+  for some $c_0 > 0$.
+\end{lemma}
+
+\begin{proof}
+  By Corollary~\ref{C:rc-lift} it suffices to work on the line.
+  Group paths by their largest distance from zero, in
+  $[j\linespan(s),2j\linespan(s)]$ for $j=d,2d,4d,\ldots$. Cut at a farthest
+  visit. Use \eqref{E:rc-box} on both pieces with $D_0=2j+1$
+  and $u=c_1 j$. The first displacement costs at least
+  $(j-1)b(s)/2$. For small $c_1$ and then large $d_0$ the two
+  allowances together are at most $j b(s)/4$. Sum the exceptional
+  probabilities. This proves Lemma~\ref{L:rc-exit}.
+\end{proof}
+
+We now use \bookcond{R}. A time interval may start at any deterministic
+time. The path between two given sites must use just the
+clocks available in the region where we will place it.
+
+We adapt the connection argument of Lemma~\ref{L:tt-join}
+to a region projecting injectively to the ring.
+
+\begin{lemma}[Confined connections]\label{L:rc-join}
+  Fix $D_0\ge1$. There are $C, P$ such that, for $u\ge1$ and
+  $s\ge C u^P$, the following holds with probability at least
+  $1-Ce^{-u}$ on the line. For every pair of sites in
+  $[z-D_0\linespan(s),z+D_0\linespan(s)]$ there is a path from the first to the
+  second over the given interval of duration $s$, with
+  \begin{equation}\label{E:rc-join}
+    R(\pi)\ge-C b(s) u^P,\qquad
+    \max_{0\le j\le s}|x_\pi(j)-z|\le C \linespan(s) u^P .
+  \end{equation}
+  Here $z$ is fixed and $x_\pi(j)$ is the site at backward
+  duration $j$. The same bound holds on the ring if the larger
+  interval projects injectively to $C_L$.
+\end{lemma}
+
+\begin{proof}
+  First take the two times $0, s$ in Lemma~\ref{L:tt-join},
+  with $t = s$ and $D = D_0$. Their difference is $s$ and both
+  are in $[0,D_0s]$. Its construction uses the two choices
+  of Lemma~\ref{L:tt-directions} and the ratios \eqref{E:tt-R}.
+  We get the reward bound simultaneously for all pairs, without
+  a restriction on where the paths go.
+
+  Impose \eqref{E:rc-box} also on the intervals about $z$ of
+  radii $2^iD_0\linespan(s)$, $i\ge0$, at parameter $u + i$. The extra
+  failure probability is at most $Ce^{-u}$. For each of the
+  chosen paths take the first interval containing it. If $i\ge2$,
+  cut at a farthest visit to obtain
+  \[
+    -Cu^P\le R(\pi)/b(s)\le C_{D_0}(u+i)-c2^iD_0 .
+  \]
+  This gives the radius in~\eqref{E:rc-join} after increasing
+  $C$ and taking $P\ge1$. The event that all the required
+  confined paths exist is measurable in the larger interval
+  alone. When the projection is injective these clocks have
+  precisely their line law. This last step also works on
+  $C_{2L}$ with duplicated clocks if the interval projects
+  injectively modulo $L$. This proves Lemma~\ref{L:rc-join}.
+\end{proof}
+
+\begin{lemma}[Returns at a given site]\label{L:rc-local}
+  Given $\epsilon > 0$, for all large $s$, with probability at
+  least $1 - \epsilon$ a specified site has a return to itself
+  on every subinterval of $[0,s]$, inside distance $\linespan(s)$,
+  with $R(\pi)\ge-K_\epsilon b(s)$. This holds on the line and
+  whenever the neighbourhood projects injectively modulo $L$.
+\end{lemma}
+
+\begin{proof}
+  Divide the time into $k$ equal intervals and use their dyadic
+  subdivisions of lengths $r=s/(k2^j)$. For each interval ask for
+  \eqref{E:rc-join} with both sites at the centre, $D_0 = 1$ and
+  $u=C_1(\log k+j)$, while $r\ge C u^P$. The sum of failure
+  probabilities over $k2^j$ intervals per level is $O(k^{-2})$ for
+  large $C_1$. The required radii are at most
+  \[
+    C \linespan(s) k^{-2{a_*}}\sup_{j\ge0}2^{-2{a_*}j}(\log k+j)^P\le \linespan(s)
+  \]
+  for large $k$. Fix $k$ giving both this inequality and the
+  required probability, then take $s$ large.
+
+  Round the two ends of a requested interval inwards on the
+  finest grid. Use stays on the uncovered parts, or throughout
+  if no interval fits. Their total duration is at most twice the
+  last mesh, which is $O_k((1+\log s)^P)$ by failure of the
+  next duration test. Within each of the $k$ initial intervals
+  concatenate returns on at most two intervals per level. The loss
+  is at most
+  \[
+    C k b(s)\sum_{j\ge0}(k2^j)^{-{a_*}}(\log k+j)^P
+    +C_k(1+\log s)^P\le K_\epsilon b(s) ,
+  \]
+  since $b(s)\ge c s^{a_*}$. This proves Lemma~\ref{L:rc-local}.
+\end{proof}
+
+We shall use Harris's inequality, Lemma~\ref{L:tt-association},
+also for monotone
+functions of the clocks. For bounded functions integrate the
+inequality for level sets. For heights use truncation and finite
+second moments. All the comparisons concern insertion of launches.
+A path may stay at a new launch, preserving confinement or a
+required visit.
+
+\begin{lemma}[A common shortfall]\label{L:rc-low}
+  Fix $D_0,K\ge1$. Consider all paths of duration $s$ starting in
+  $[-D_0\linespan(s),D_0\linespan(s)]$ on the line, or in its projection
+  on $C_L$ for $L \ge 6$. For all large $s$, uniformly in $L$,
+  \begin{equation}\label{E:rc-low}
+    \mathbb{P}\{R(\pi)\le-K b(s)\text{ for every such path }\pi\}
+    \ge p(D_0,K)>0 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Corollary~\ref{C:rc-lift} reduces the proof to the line.
+  Choose $d > D_0 + 1$ so large that, with
+  probability at least $1/2$, every path in question reaching
+  distance $d\linespan(s)$ from zero has $R(\pi)\le-K b(s)$. Apply
+  Lemma~\ref{L:rc-exit} to finitely many translates covering
+  the starts, using the distance from each new centre.
+
+  Divide $s$ into $k$ equal intervals of length $r = s/k$. By
+  \bookcond{R} we can fix $k$ with $k\delta b(r)\ge K b(s)$, where
+  $\delta$ is from Lemma~\ref{L:tt-shortfall}. In each interval
+  use that lemma with all starts within $d\linespan(s)$ of zero. The
+  ratio $d\linespan(s)/\linespan(r)$ is bounded for this fixed $k$. Adding the
+  shortfalls gives the required loss on paths staying inside.
+  All the events imposed are decreasing. Lemma~\ref{L:tt-association}
+  gives a positive lower bound on their joint probability.
+  This proves Lemma~\ref{L:rc-low}.
+\end{proof}
+
+\section{Passages on the ring}\label{S:rc-passages}
+
+Use Poisson clocks on a given interval of duration $s$.
+Start at the output $x$ and read a path backwards to $y$.
+In the notation of~\eqref{E:ring-centred-reward}, put
+\begin{equation}\label{E:ring-passage}
+  Q_s(x,y)=\max_{\pi:x\to y}Q(\pi),\qquad\max\varnothing=-\infty.
+\end{equation}
+In Section~\ref{S:greedy-edge} the search from $x$ went
+forwards. A return to $x$ is always possible by staying.
+The superscript $\circ$ restricts a return to distance at most
+$\linespan(s)/16$ from $x$. We take any fixed $1 \le q < \infty$.
+
+\begin{lemma}[A return and one height]\label{L:rc-return}
+  For $t_0 \le s \le T$ and any $x \in C_L$,
+  \begin{equation}\label{E:rc-return}
+    \|(v(0)s-Q_s^\circ(x,x))_+\|_q+\|H_{L,s}(x)-v(0)s\|_q
+    \le C_q b(s) .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Fix $N>4q+8$. For dyadic $k$, $k_0\le k\le\sqrt s$, divide
+  $s$ into $k$ equal parts. On each use Lemma~\ref{L:rc-join}
+  at $x$ with $u=C_N\log k$. The time requirement holds for
+  large $s$ since $s/k\ge\sqrt s$. The radius required is at most
+  \[
+    C \linespan(s) k^{-2{a_*}}(C_N\log k)^P<\linespan(s)/16
+  \]
+  for large $k_0$, and $\linespan(s)\le L$. Except with probability
+  $C_N k^{-N}$, concatenating gives a return at cost at most
+  $C_N k b(s/k)\,(\log k)^P\le C'_N k^2 b(s)$.
+
+  Sum the $q$th moment over the successive thresholds
+  $C'_N k^2 b(s)$. After division by $b(s)^q$ the bound up to
+  the last threshold is $C_q(1+\sum_k k^{2q-N})$. Above that
+  threshold use the cost $v(0)s$ of staying as an upper bound
+  and the last failure probability $O_N(s^{-N/2})$.
+  Increase the constant on a bounded range of $s$. The return
+  gives the lower tail estimate for $H_{L,s}(x)$. For the
+  upper tail use Corollary~\ref{C:rc-lift} and~\eqref{E:fixed-penalty}. This proves Lemma~\ref{L:rc-return}.
+\end{proof}
+
+To compare the effects of different time intervals, we need
+to allow a path to choose its site after seeing the clocks.
+Using the best rewards $Q_s(x,y)$ from~\eqref{E:ring-passage},
+add the largest excess over $v(0)s$ to the largest shortfall
+on a return,
+\begin{equation}\label{E:rc-M}
+  M_s=\max_{x,y}(Q_s(x,y)-v(0)s)_+
+  +\max_x(v(0)s-Q_s(x,x))_+ .
+\end{equation}
+
+\begin{lemma}[Passages across an interval]\label{L:rc-array}
+  On $C_L$ for all sufficiently large $L$,
+  \begin{equation}\label{E:rc-array}
+    \|M_s\|_q\le C_q A_L\qquad(0\le s\le T).
+  \end{equation}
+  Given $\epsilon > 0$, for $T/2 \le s \le T$ and all large $L$,
+  \begin{equation}\label{E:rc-all}
+    \mathbb{P}\{|Q_s(x,y)-v(0)s|\le C_\epsilon A_L
+    \text{ for all }x,y\}\ge1-\epsilon .
+  \end{equation}
+  Estimate \eqref{E:rc-all} holds also on $C_{2L}$ with
+  duplicated clocks, with the same $T$ and $A_L$.
+\end{lemma}
+
+\begin{proof}
+  Bound the largest reward first. For returns we must
+  control all sites down to a short final interval. For
+  two given ends a single division of time suffices.
+
+  \medskip
+  \noindent\textit{Step 1.~}Allow both ends to vary.
+  For $t_0 \le s \le T$ cover one period of starts by at most
+  $C(1+L/\linespan(s))$ intervals of diameter at most $2\linespan(s)$.
+  Corollary~\ref{C:rc-lift} and~\eqref{E:fixed-penalty}
+  give, for $z\ge1$,
+  \[
+    \mathbb{P}\{\max_{x,y}(Q_s(x,y)-v(0)s)>z b(s)\}
+    \le C(1+L/\linespan(s))e^{-cz}.
+  \]
+  Integrate from a large multiple of $1+\log(L/\linespan(s))$.
+  The first maximum in~\eqref{E:rc-M} has $L^q$ norm at most
+  \[
+    C_q b(s)\,(1+\log(L/\linespan(s)))\le C'_q A_L ,
+  \]
+  since $L/\linespan(s)=(A_L/b(s))^2$. At shorter times extend to $t_0$
+  by stays. This costs at most $v(0)t_0$ in the centring.
+  The same maximum on the double ring with duplicated clocks
+  is unchanged, since each projected path lifts with a free end.
+
+  \medskip
+  \noindent\jumpmark{step.L-rc-array.2}\textit{Step 2.~}Return to any specified site.
+  Take dyadic $k$ between $k_0$ and $\sqrt T$. Divide $[0,T]$
+  into $k$ equal intervals, then subdivide each dyadically.
+  At level $j$ put $r=T/(k2^j)$ and $u=C_N(\log k+j)$, with
+  $N>4q+8$. While $r\ge Cu^P$, use Lemma~\ref{L:rc-join}
+  in each time interval on a spatial cover by intervals of
+  radius $3\linespan(r)$, with integer centres at gaps at most $\linespan(r)$.
+  Take $C$ large enough also for $r \ge t_0$ and $\linespan(r)\ge 2$.
+  By \bookcond{R}, the number of centres and the radius of each
+  test at level $j$ satisfy
+  \[
+    \begin{aligned}
+      \#\text{centres}&\le CL/\linespan(r)\le C'(k2^j)^{2b_*},\\
+      C\linespan(r) u^P&\le C'L(k2^j)^{-2a_*}u^P<L/8 .
+    \end{aligned}
+  \]
+  Indeed, take $C_N$ large, then $k_0$ large for the radius.
+  The sum of the failure probabilities is bounded by
+  \[
+    C\sum_{j\ge0}(k2^j)^{1+2b_*}e^{-C_N(\log k+j)}
+    \le C'_N k^{-N}.
+  \]
+  The first level fits for large $T$ since $T/k\ge\sqrt T$.
+  By the stopping condition at the next level, the last
+  mesh is $O_N((1+\log T)^P)$.
+
+  On success, return to any specified site over $[0,s]$.
+  Use complete intervals at the first level and maximal dyadic
+  intervals thereafter. Stay for the last uncovered part. The cost
+  for every site is bounded by
+  \[
+    C_N k A_L\sum_{j\ge0}(k2^j)^{-{a_*}}(\log k+j)^P
+    +C_N(1+\log T)^P\le C'_N k^2 A_L
+  \]
+  since $A_L\ge cT^{a_*}$. As in Lemma~\ref{L:rc-return},
+  sum over dyadic thresholds. With the cost $v(0)T$ on
+  the last failure, the $q$th moment of the shortfall
+  divided by $A_L^q$ is at most
+  \[
+    C_q\left(1+\sum_k k^{2q-N}+(T/A_L)^q T^{-N/2}\right)\le C'_q .
+  \]
+  This proves~\eqref{E:rc-array}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Join two ends for~\eqref{E:rc-all}.
+  For $T/2 \le s \le T$ use a single level of \hyperlink{jump.step.L-rc-array.2}{Step~2} with
+  $k$ large, $r = s/k$ and $u=C'_\epsilon\log k$. On $C_{2L}$
+  we need twice as many centres. The enlarged intervals
+  project injectively modulo $L$. With probability at least
+  $1-\epsilon/2$, in each time interval we can join any two
+  sites at distance at most $\linespan(r)$, since a common
+  interval of the cover contains them.
+
+  The shorter arc on $C_{2L}$ has length at most $L$.
+  Since $2b_*<1$,
+  \[
+    \linespan(r)\ge cL k^{-2{b_*}}\ge L/k+1
+  \]
+  for large $k$ and then large $L$. Subdivide the shorter arc
+  into $k$ steps, rounding to integer sites. The total cost is
+  at most $C_\epsilon A_L$. Apply the largest reward bound for
+  the other tail. This proves Lemma~\ref{L:rc-array}.
+\end{proof}
+
+\begin{lemma}[Range from a flat start]\label{L:rc-range}
+  With $\operatorname{osc}(h)=\max h-\min h$, for each fixed
+  $1 \le q < \infty$ and all large $L$,
+  \begin{equation}\label{E:rc-range}
+    \sup_{s\ge0}\|\operatorname{osc}(H_{L,s})\|_q\le C_q A_L .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  A block of duration $s \le T$ increases the range by at most
+  $M_s$. Use the largest reward for the maximum and returns
+  for the minimum. On the event in~\eqref{E:rc-all}, every
+  output lies within $C_\epsilon A_L$ of $\max h+v(0)s$ for any
+  input $h$, by using a path to a maximizer of $h$.
+
+  Take a remainder of length less than $T$ first, then complete
+  blocks of length $T$. With $\epsilon = 1/4$, if $X$ and $X'$
+  are the ranges before and after a complete block, then
+  \[
+    \|X'\|_q\le 2C_\epsilon A_L+\|M_T\|_q+4^{-1/q}\|X\|_q .
+  \]
+  Indeed, the old range enters only on failure, which depends
+  on the fresh block alone. Sum the geometric series using~\eqref{E:rc-array} also for the remainder. This proves
+  Lemma~\ref{L:rc-range}.
+\end{proof}
+
+\section{The gain on doubling the circumference}\label{S:rc-gain}
+
+A return over time $T$ will give the upper bound on $v(0)-v_L$.
+For the lower bound on $v_{2L} - v_L$ we start with duplicated
+clocks on $C_{2L}$. We shall split only two short arcs at first.
+We need paths on one arc to have a second chance on the other
+arc, but a path that tries to use both must pay for the trip.
+
+\subsection{Four sites outside the two arcs}
+
+\begin{lemma}[A shortfall with returns]\label{L:rc-four}
+  Fix four sites on $C_{2L}$ with duplicated clocks. Put $B = b(\zeta)$
+  and $\linespan=B^2$. For $\zeta$ and $L/\linespan$ large enough, with probability
+  at least $\exp(-CL/\linespan)$ all three properties below hold on an
+  interval of duration $\zeta$.
+  \begin{enumerate}
+    \item Every path over the full interval has $R(\pi)\le-\delta B$.
+    \item On every subinterval, every path with endpoints $x, y$
+      in the lift satisfies
+      \begin{equation}\label{E:rc-four}
+        R(\pi)\le M B-|x-y|/(4B).
+      \end{equation}
+    \item At each of the four sites there is a return on every
+      subinterval, within distance $\linespan$, with $R(\pi)\ge-K_0B$.
+  \end{enumerate}
+  The constants $\delta > 0$, $M$, $K_0$ and $C$ do not depend on
+  the sites, $\zeta$ or $L$.
+\end{lemma}
+
+\begin{proof}
+  We first impose two decreasing events on intervals
+  of a cover. Cutting a path gives the two upper bounds.
+  To include the increasing return event we separate the
+  intervals that read its clocks.
+
+  \medskip
+  \noindent\textit{Step 1.~}Choose the cover.
+  On an interval of radius $D_0 \linespan$ require the first property
+  and~\eqref{E:rc-box}, both for paths confined to that interval.
+  Fix the parameter $u$ in~\eqref{E:rc-box} to give probability
+  at least $1/2$, independently of $D_0$. On the line the first
+  property has probability at least $p_{D_0}$ by
+  Lemma~\ref{L:tt-shortfall}, with $\delta$ independent of $D_0$.
+  Both events are decreasing. Thus, their intersection has
+  probability at least $p_{D_0}/2$ by Lemma~\ref{L:tt-association}.
+  The same holds on each interval projecting injectively
+  modulo $L$.
+
+  Write $M=C(u+\log(2+D_0))$. Take $D_0$ large enough that
+  \[
+    \frac{\lfloor D_0 \linespan/2\rfloor}{4\linespan}\ge 2M+\delta
+  \]
+  for all large $\zeta$. This is possible since $M$ grows only
+  logarithmically. Place the centres round the double ring
+  at gaps between $\linespan/2$ and $\linespan$, rounding equally spaced
+  centres to sites. Take $L/\linespan$ large enough for injectivity
+  on each interval. Require the two events on every interval.
+
+  \medskip
+  \noindent\textit{Step 2.~}Keep a displacement penalty.
+  Cut a path each time it first moves $\lfloor D_0 \linespan/2\rfloor$
+  from the site at the preceding cut, starting at its first
+  site. Each piece lies in an interval of the cover. For each
+  completed piece~\eqref{E:rc-box} gives
+  \[
+    R(\pi)+\frac{|x-y|}{4B}
+    \le MB-\frac{\lfloor D_0\linespan/2\rfloor}{4B}
+    \le-(M+\delta)B .
+  \]
+  For the last piece the left side is at most $MB$.
+  Summing and using the triangle inequality in the lift
+  gives~\eqref{E:rc-four}. One completed piece pays for
+  the last piece and leaves the full shortfall. With no
+  completed piece, use the shortfall in the first interval.
+
+  \medskip
+  \noindent\textit{Step 3.~}Require the four returns.
+  The return event $F$ in the third property is increasing.
+  Group the intervals of the cover according as they meet one
+  of the four neighbourhoods modulo $L$ or miss all four.
+  Write $A_1, A_2$ for the intersections of the decreasing
+  requirements in the respective groups. At most $N_{D_0}$
+  intervals are in the first group, with $N_{D_0}$ fixed.
+  By Lemma~\ref{L:rc-local} and a union bound choose $K_0$
+  with $\mathbb{P}(F^c)\le(p_{D_0}/2)^{N_{D_0}}/2$.
+  Apply association to the decreasing events. The events
+  $A_2$ and $F$ are independent since they use disjoint
+  clocks. Thus,
+  \[
+    \begin{aligned}
+      \mathbb{P}(A_1\cap A_2\cap F)
+      &\ge\mathbb{P}(A_1\cap A_2)-\mathbb{P}(A_2\cap F^c)\\
+      &\ge\mathbb{P}(A_2)\big(\mathbb{P}(A_1)-\mathbb{P}(F^c)\big)\\
+      &\ge\tfrac12\mathbb{P}(A_2)(p_{D_0}/2)^{N_{D_0}} .
+    \end{aligned}
+  \]
+  Apply Lemma~\ref{L:tt-association} to the $O(L/\linespan)$ intervals
+  of the second group. This proves Lemma~\ref{L:rc-four}.
+\end{proof}
+
+\subsection{Splitting the two arcs}
+
+Write
+\[
+  I_0=\{x\in C_{2L}:\operatorname{dist}(x,0)\le\lfloor L/16\rfloor\},
+  \qquad I_1=I_0+L .
+\]
+Use duplicated clocks outside these arcs. Inside them compare
+duplication with splitting, always using fresh clocks independent
+of the exterior.
+
+\begin{lemma}[A gain with endpoint prices]\label{L:rc-gain}
+  Given $K\ge1$, for all large $L$ there is a duration $r \le T$
+  for which the following holds. For any two prices $f, g$
+  with values in $[-KA_L,0]$ let
+  \[
+    Y=\max_\pi\{f(x)+R(\pi)+g(y)\}
+  \]
+  over paths of duration $r$ on $C_{2L}$. Then
+  \begin{equation}\label{E:rc-gain}
+    \E_{\rm split}Y-\E_{\rm dup}Y\ge c_K A_L ,
+  \end{equation}
+  including the average over the exterior, with $c_K > 0$
+  independent of $L$ and the prices.
+\end{lemma}
+
+\begin{proof}
+  For some exterior clocks and levels, if a path beats the
+  level then one missing an arc does too. Splitting gives
+  two independent chances to do so. We must find an
+  interval of levels on which this pays for both prices.
+
+  Fix $K, \alpha$ and the constants in \bookcond{R}. Take
+  $\delta, M, K_0, C$ from Lemma~\ref{L:rc-four}, then fix $u$
+  in Lemma~\ref{L:rc-join} at $D_0 = 1$ for success probability
+  at least $3/4$. Write $C_0$ for its cost and radius
+  constant at this $u$. Choose $d$ large for these constants
+  and $K$, then $L$ large for $d$. Put
+  \[
+    \zeta=T/d,\qquad B=b(\zeta),\qquad \linespan=B^2,\qquad
+    \rho=A_L/B,\qquad m=\lceil\rho^{3/2}\rceil,\qquad r=m\zeta .
+  \]
+  By \bookcond{R}, $cd^{a_*}\le\rho\le Cd^{b_*}$, so $m \le d$ for large $d$.
+  Since $L/\linespan=\rho^2$,
+  \begin{equation}\label{E:rc-balance}
+    mB/A_L\ge\sqrt\rho,\qquad L/(mB^2)\ge\tfrac12\sqrt\rho .
+  \end{equation}
+  The first bound lets the shortfalls exceed the prices.
+  The second pays for crossing between arcs.
+
+  \medskip
+  \noindent\textit{Step 1.~}Choose the exterior.
+  Mark the sites $\lfloor L/4\rfloor,\lfloor3L/4\rfloor$ and
+  their translates by $L$. Their $\linespan$-neighbourhoods lie in
+  the exterior for large $d$. Under duplication impose
+  Lemma~\ref{L:rc-four} on all $m$ successive intervals of
+  duration $\zeta$. Call the event $G$. By independence in time
+  its probability is at least $p_G=\exp(-Cm\rho^2)$.
+  Condition on the duplicated clocks and marks outside
+  $I_0\cup I_1$. Leave both interiors free, still duplicated
+  for the moment. For $p=\mathbb{P}_{\rm dup}(G\mid\text{exterior})$,
+  \[
+    p_G\le\E p\le p_G/2+\mathbb{P}\{p\ge p_G/2\}.
+  \]
+  Fix an exterior with $p \ge p_G/2$. On $G$, cutting at
+  the $m$ interval boundaries gives
+  \[
+    \begin{array}{ll}
+      R(\pi)\le MmB-|x-y|/(4B) &\text{on any exterior segment},\\
+      R(\pi)\ge-K_0mB &\text{for a suitable exterior return}\\
+      &\text{at each marked site on any subinterval},\\
+      R(\pi)\le-\delta mB &\text{on every full path}.
+    \end{array}
+  \]
+  The first two properties depend only on the exterior,
+  so $p > 0$ makes them available for either choice of
+  interior clocks. We use the third only on $G$.
+
+  \medskip
+  \noindent\jumpmark{step.L-rc-gain.2}\textit{Step 2.~}Remove crossings.
+  Let $Y_*$ be the same maximum with the path required
+  to miss at least one arc. For either choice of interior
+  clocks we claim
+  \[
+    -\delta mB\le s\le0,\quad Y_*\le s\quad\Longrightarrow\quad Y\le s.
+  \]
+  Take a path switching arcs $j\ge1$ times. From its last
+  visit to one arc to its first visit to the other, it must
+  traverse a gap. Cut on arrival at each of the two marked
+  sites there. These $j$ disjoint portions lie in the
+  exterior. Each travels at least $L/3$, so contributes
+  at most $MmB-L/(12B)$.
+
+  Each remaining piece misses an arc. Extend it to the
+  full time by exterior returns at its cut ends, still
+  missing that arc. Each return costs at most $K_0mB$
+  and each new price is at least $-KA_L$. Thus, $Y_*\le s$
+  bounds the original score by
+  \[
+    (j+1)(s+2KA_L+2K_0mB)+j\bigl(MmB-L/(12B)\bigr)\le s .
+  \]
+  Indeed, $s\le0$, $j+1\le2j$ and~\eqref{E:rc-balance} gives
+  \[
+    \frac{L}{12B}\ge\frac{\sqrt\rho}{24}mB
+    \ge 4K A_L+(4K_0+M)mB
+  \]
+  for large $d$, since $A_L\le mB/\sqrt\rho$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Compare the two chances.
+  With the exterior still fixed, let $\Phi$ be the distribution
+  function of the maximum of $R(\pi)$ over full paths avoiding
+  $I_1$, with zero prices. This maximum reads no clock in
+  $I_1$. Its translate by $L$ is the corresponding maximum
+  avoiding $I_0$. The exterior is duplicated, so the two
+  maxima coincide under duplication and are independent with
+  common distribution function $\Phi$ under splitting.
+
+  For the actual prices and $-\delta mB\le s\le0$, it follows
+  that
+  \begin{equation}\label{E:rc-two}
+    \begin{aligned}
+      &\mathbb{P}_{\rm dup}(Y\le s\mid\text{exterior})
+      -\mathbb{P}_{\rm split}(Y\le s\mid\text{exterior})\\
+      &\hspace{4em}\ge \Phi(s)-\Phi(s+2KA_L)^2 .
+    \end{aligned}
+  \end{equation}
+  With duplication it suffices that the common maximum be
+  at most $s$, by \hyperlink{jump.step.L-rc-gain.2}{Step~2}. With splitting both maxima must
+  be at most $s+2KA_L$.
+
+  We have
+  \begin{equation}\label{E:rc-levels}
+    \Phi(-\delta mB)\ge p_G/2,\qquad \Phi(-\delta mB/2)\le 1/4 .
+  \end{equation}
+  The first bound follows from $G$. For the second take a
+  return to zero in time $r$ inside $I_0$. Our choice of
+  $u$ in Lemma~\ref{L:rc-join} gives cost at most $C_0b(r)$
+  within radius $C_0\linespan(r)$ with probability at least
+  $3/4$. For the radius and cost, \bookcond{R} gives
+  \[
+    \frac{b(r)}{mB}\le C m^{{b_*}-1},\qquad
+    \frac{\linespan(r)}L\le C m^{2{b_*}}/\rho^2 .
+  \]
+  Both bounds tend to zero as $d$ grows, uniformly for
+  sufficiently large $L$ depending on $d$. Thus, the radius
+  fits and $C_0b(r)<\delta mB/2$. The confined return uses
+  only clocks independent of the exterior.
+
+  \medskip
+  \noindent\textit{Step 4.~}Choose the level and integrate.
+  Take $s_i=-\delta mB+i(2K+1)A_L$ from $i = 0$ up to the last
+  level at most $-\delta mB/2$. There are at least
+  $c_K\sqrt\rho$ steps by~\eqref{E:rc-balance}, for large $d$.
+  At some step $\Phi(s_{i+1})\le\Phi(s_i)^{3/4}$. Otherwise
+  at the last level $s_J$,~\eqref{E:rc-levels} would give
+  \[
+    \log 4\le-\log\Phi(s_J)
+    \le(3/4)^{c_K\sqrt\rho}(\log 2+Cm\rho^2)<\log 4
+  \]
+  for large $d$. For $s_i \le s \le s_i + A_L$ we have
+  $s+2KA_L\le s_{i+1}$. Also $\Phi(s_i)\le1/4$ by monotonicity
+  and~\eqref{E:rc-levels}. Thus, the right side of~\eqref{E:rc-two}
+  is at least
+  \[
+    \Phi(s_i)-\Phi(s_i)^{3/2}\ge\tfrac12\Phi(s_i)\ge p_G/4 .
+  \]
+  At every level and for every exterior the left side of~\eqref{E:rc-two} is nonnegative by Lemma~\ref{L:rc-split}.
+  Integrate over levels at fixed exterior, then average.
+  The gain is at least
+  \[
+    (p_G/2)\,A_L(p_G/4).
+  \]
+  With $d$ fixed, $\rho\le Cd^{b_*}$ keeps $p_G$ bounded
+  below independently of $L$ and the prices.
+  This proves Lemma~\ref{L:rc-gain}.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\input{figures/17-split}
+
+\subsection{Repeating the gain}
+
+\begin{proposition}[The two speed differences]\label{P:rc-speed}
+  The bounds \eqref{E:rc-loss} hold. Each of the estimates
+  $v(0)-v_L\asymp 1/L$ and $v_{2L}-v_L \asymp 1/L$ is equivalent
+  to the line variance bound \eqref{E:tt-result}.
+\end{proposition}
+
+\begin{proof}
+  Returns control the loss from the line. For the gain
+  on doubling, we insert a split between two intervals
+  that put the prices in the range of Lemma~\ref{L:rc-gain}.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bound the loss.
+  On $C_L$ concatenate returns to zero over successive intervals
+  of duration $T$. By~\eqref{E:rc-return} each has expected
+  reward at least $v(0)T-CA_L$. Divide by elapsed time and use
+  Lemma~\ref{L:ring-speed} at fixed $L$ to get $v_L\ge v(0)-CA_L/T$.
+
+  \medskip
+  \noindent\jumpmark{step.P-rc-speed.2}\textit{Step 2.~}Control the prices on $C_{2L}$.
+  Take $K_1\ge1$ in~\eqref{E:rc-all} at $\epsilon = 1/10$.
+  Choose $r$ in Lemma~\ref{L:rc-gain} at $K=2K_1$.
+  Condition on all clocks outside a block of length $2T+r$.
+  The best outside rewards give prices at both ends.
+  They are finite since there are finitely many launches
+  and a path may stay. Subtract each maximum separately,
+  a common shift of the two totals being compared.
+
+  Begin with duplicated clocks. With probability at least
+  $4/5$ both outer intervals of duration $T$ satisfy
+  \eqref{E:rc-all}. The price $a(y)$ at an inner end,
+  including the reward through the outer interval, satisfies
+  \[
+    v(0)T-K_1 A_L\le a(y)\le v(0)T+K_1 A_L,\qquad
+    -K A_L\le a(y)-\max_z a(z)\le0 .
+  \]
+  Indeed, we can use the outer site of price zero, and
+  no outer price is positive. The two new sets of prices
+  are independent of the middle clocks.
+
+  \medskip
+  \noindent\textit{Step 3.~}Change one block at a time.
+  Split the middle arcs. On success in \hyperlink{jump.step.P-rc-speed.2}{Step~2} the
+  conditional expected gain is at least $c_K A_L$ by
+  Lemma~\ref{L:rc-gain}. On failure it is nonnegative by
+  Lemma~\ref{L:rc-split}. The latter lemma applies also to
+  splitting the other pairs. At each change condition
+  afresh on the clocks outside that interval and form
+  the prices again. Given the clocks outside the block,
+  its expected gain is at least $(4/5)c_K A_L=cA_L$.
+
+  Start flat and let $U_l(k)$ be the largest height on
+  $C_l$ after $k$ blocks. With duplication throughout, the
+  maximum on the double ring is the one on $C_L$. Splitting
+  successively therefore gives
+  \[
+    \E U_{2L}(k)-\E U_L(k)\ge kcA_L .
+  \]
+  Divide by elapsed time. At fixed circumference the maxima divided
+  by time converge in first mean to the speeds by summing
+  the column errors in Lemma~\ref{L:ring-speed}. Hence,
+  \[
+    v_{2L}-v_L\ge\frac{cA_L}{2T+r}\ge\frac{cA_L}{3T}.
+  \]
+  Use Theorem~\ref{T:ring-sign} and~\eqref{E:rc-match} to
+  conclude \eqref{E:rc-loss}.
+
+  \medskip
+  \noindent\textit{Step 4.~}Interpolate between circumferences.
+  Both differences are comparable to $\kappa(1/\sqrt L)$.
+  As shown just before \eqref{E:fixed-inverse}, $\kappa$ is
+  increasing on the positive half-line. Thus,
+  \[
+    \frac1{\sqrt{L+1}}\le x\le\frac1{\sqrt L}
+    \quad\Longrightarrow\quad
+    \kappa(1/\sqrt{L+1})\le\kappa(x)\le\kappa(1/\sqrt L).
+  \]
+  Since $1/(L+1)\asymp 1/L$, the order $1/L$ at the endpoints
+  is equivalent to the order $x^2$ for all small $x > 0$.
+  Apply Theorem~\ref{T:fixed-comparison} in both directions.
+  This proves Proposition~\ref{P:rc-speed}.
+\end{proof}
+Theorem~\ref{T:tt-order} gives \eqref{E:tt-result}, so both speed
+differences have order $1/L$, as in Theorem~\ref{T:rc-powers}.
+
+\section{The three quantities in Poisson time}\label{S:rc-poisson}
+
+For the three quantities in~\eqref{E:rc-three}, the time $T$
+at which $\linespan(T)=L$ in~\eqref{E:rc-match} separates
+two arguments. Before $T$ we average over space.
+After $T$ we use independent intervals of time. In estimating
+a variance from above we keep a fourth moment bound as well,
+for use when we fix the count.
+
+\begin{lemma}[Averaging over space]\label{L:rc-early}
+  In Poisson time, for $t_0 \le t \le T$, put $B = b(t)$ and $\linespan=\linespan(t)$.
+  Then
+  \begin{equation}\label{E:rc-early}
+    \begin{aligned}
+      cB&\le\sqrt \sitevariance\le\|H(0)-\E H(0)\|_4\le CB,\\
+      c\linespan/\sqrt L&\le\sqrt \meanvariance\le\|\bar{H}-\E\bar{H}\|_4\le C\linespan/\sqrt L .
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  A common shortfall gives both lower bounds. For the upper
+  bound on the mean we average first over sites whose searches
+  use disjoint clocks.
+
+  \medskip
+  \noindent\textit{Step 1.~}Take $t_0$ so large that
+  $\linespan(t_0)\ge6$. By~\eqref{E:rc-return}, for some fixed $K\ge1$,
+  \[
+    \|H(0)-\E H(0)\|_4\le CB,\qquad
+    \E H(0)\ge v(0)t-(K-1)B .
+  \]
+  Increase $t_0$ if necessary so that Lemma~\ref{L:rc-low}
+  applies at $s = t$ with $D_0 = 2$ and this $K$. Since
+  $L=\linespan(T)\ge\linespan(t)\ge6$, the lemma on $C_L$
+  gives $H(0)\le v(0)t-KB$ with probability at least $c$.
+  Thus, $\sitevariance\ge cB^2$.
+
+  Divide the ring into $m=\lceil L/\linespan\rceil$ intervals of sizes
+  $\lfloor L/m\rfloor$ or $\lceil L/m\rceil$. We have
+  $\linespan/2\le L/m\le \linespan$. Thus, each size is between
+  $\linespan/4$ and $2\linespan$. By Lemma~\ref{L:rc-low}
+  with $D_0 = 2$, each interval average $Y_i$ falls at least $B$
+  below its mean with probability at least $c$. Write $w_i$
+  for the fraction of the ring in interval $i$. By the
+  nonnegative covariances of Lemma~\ref{L:tt-association},
+  \[
+    \meanvariance=\Var\Big(\sum_i w_iY_i\Big)
+    \ge\sum_i w_i^2\Var Y_i
+    \ge cB^2/m\ge c'\linespan^2/L .
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}We bound the cost of confining a search.
+  Restrict paths from $x$ to distance $j\linespan$ from $x$.
+  Write $H_j(x)$ for the restricted maximum.
+  Use the full search as soon as $j\linespan\ge L/4$.
+  For $j\ge1$ and every $N > 0$,
+  \begin{equation}\label{E:rc-restrict}
+    \|H(x)-H_j(x)\|_4\le C_N B j^{-N}.
+  \end{equation}
+  Indeed, if $H_j(x)>v(0)t-c_0jB$, a strict improvement requires
+  an exit as in~\eqref{E:rc-exit}. For the other case use the
+  confined return in~\eqref{E:rc-return} with an arbitrarily
+  high moment. For $\Delta_j=H(x)-H_j(x)$ this gives
+  \[
+    \mathbb{P}(\Delta_j>0)\le C_N j^{-8N},\qquad
+    \|\Delta_j\|_4\le\|\Delta_j\|_8\,\mathbb{P}(\Delta_j>0)^{1/8}.
+  \]
+  Increase $C_N$ for bounded $j$. Since $H_j(x)$ lies between
+  the confined return and $H(x)$, $\|\Delta_j\|_8\le CB$. This proves
+  \eqref{E:rc-restrict}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Now sum over the radii.
+  Denote centring by a tilde and write
+  \[
+    \widetilde{H}=\widetilde{H}_1+
+    \sum_{j=1,2,4,\ldots}(\widetilde{H}_{2j}-\widetilde{H}_j).
+  \]
+  At radii $j,2j$ the searches at sites more than $4j\linespan$
+  apart read disjoint clocks if confined. Use $j = 1$ for
+  the first term too. Colour successively, avoiding earlier
+  colours within $4j\linespan$. This takes at most $Cj\linespan$
+  colours, even using one per site when $2j\linespan\ge L/4$.
+
+  For a centred term with individual $L^4$ norms at most $b$,
+  the sum over one colour of size $n_i$ has $L^4$ norm at
+  most $Cb\sqrt{n_i}$ by independence and expansion of the
+  fourth power. By Cauchy--Schwarz the $L^4$ norm of the
+  spatial average is at most
+  \[
+    \frac{Cb}L\sum_i\sqrt{n_i}
+    \le Cb\sqrt{j\linespan/L}.
+  \]
+  Use $b=CB$ for the first term by~\eqref{E:rc-return}
+  and $b=C_N B j^{-N}$ for the differences by~\eqref{E:rc-restrict}. For $N > 1/2$ we obtain
+  \[
+    \|\bar{H}-\E\bar{H}\|_4
+    \le C_N B\sqrt{\linespan/L}\Big(1+\sum_{j=1,2,4,\ldots} j^{1/2-N}\Big)
+    \le C\linespan/\sqrt L .
+  \]
+  This proves Lemma~\ref{L:rc-early}.
+\end{proof}
+
+\begin{lemma}[Independent intervals in time]\label{L:rc-late}
+  In Poisson time, for all large $L$, $t \ge T$ and
+  $F=H(0)$ or $\bar{H}$,
+  \begin{equation}\label{E:rc-late}
+    c A_L\sqrt{t/T}\le\sqrt{\Var F}
+    \le\|F-\E F\|_4\le C A_L\sqrt{t/T}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  For the upper bound we replace one block at a time.
+  For the lower bound we measure the effect of a shortfall
+  in each complete block.
+
+  \medskip
+  \noindent\textit{Step 1.~}We compare with a quantity independent of the block.
+  Divide $t$ into $\lfloor t/T\rfloor$ complete blocks of
+  duration $T$ and a possible remainder. Consider one block,
+  of length $s$, with input $h$. For a final output site $z$
+  let $g_z(y)$ be the best reward going back from $z$ to $y$
+  at the later end of the block. Its maximum is finite by
+  staying. Put
+  \[
+    P_z=\max h+v(0)s+\max_y g_z(y).
+  \]
+  The variable $P_z$ depends only on the other blocks, and
+  \begin{equation}\label{E:rc-replace}
+    |H(z)-P_z|\le\operatorname{osc}(h)+M_s .
+  \end{equation}
+  The first term of $M_s$ in~\eqref{E:rc-M} bounds the excess
+  of the largest reward. For the lower bound use the second
+  term with a return at a maximizer of $g_z$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Resample this block, keeping $P_z$ fixed.
+  By~\eqref{E:rc-array} and~\eqref{E:rc-range} the change has
+  $L^4$ norm at most $CA_L$ at every $z$, hence also for the
+  mean. Reveal the blocks in order. Each new difference $Y$
+  of conditional expectations of $F$ is a conditional mean of
+  the change under resampling, so $\|Y\|_4\le CA_L$.
+
+  With $S$ the sum so far, $x=\|S\|_4$ and $y=\|Y\|_4$, use
+  $\E S^3Y=0$ and H\"older's inequality to obtain
+  \[
+    \E(S+Y)^4\le x^4+6x^2y^2+4xy^3+y^4\le (x^2+4y^2)^2 .
+  \]
+  Thus, $\|F-\E F\|_4^2\le 4\lceil t/T\rceil C^2 A_L^2$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Use only complete blocks now.
+  In each let $E$ be the event that all paths have reward
+  at most $v(0)T-KA_L$. Since $\linespan(T)=L$, Lemma~\ref{L:rc-low}
+  gives $p=\mathbb{P}(E)\ge p_K>0$. By independence of $P_z$
+  and $E$, and then by~\eqref{E:rc-replace},
+  \[
+    \E[H(z)\mid E]\le \E P_z-KA_L
+    \le \E H(z)-(K-C)A_L .
+  \]
+  Here $C$ is independent of $K$. Choose $K > C + 1$. For either
+  $F$ we get $\E[F\mid E]\le\E F-A_L$, so
+  $p < 1$. The centred indicators of these events are orthogonal
+  by independence of the blocks. Projecting $F-\E F$ on them
+  gives
+  \[
+    \Var F\ge\lfloor t/T\rfloor\,\frac{p^2 A_L^2}{p(1-p)}
+    \ge p_K\lfloor t/T\rfloor A_L^2 .
+  \]
+  This proves Lemma~\ref{L:rc-late}.
+\end{proof}
+
+\subsection{Two distant columns}
+
+When $\meanvariance$ and $\sitevariance$ have the same order, their difference needs
+a separate estimate. Use a short last interval in which the
+two columns can still see different clocks.
+
+\begin{lemma}[Separation in the last interval]\label{L:rc-apart}
+  Let $h$ be independent of a Poisson interval of length $r$
+  and satisfy $\E\operatorname{osc}(h)\le C_* A_L$. For every
+  sufficiently small fixed $\lambda > 0$, for $\lambda/2\le r/T
+  \le\lambda$ and all large $L$, the output from $h$ satisfies
+  \begin{equation}\label{E:rc-apart}
+    \E|H(x)-H(y)|\ge c_\lambda A_L
+    \qquad\text{if }\operatorname{dist}(x,y)\ge L/3 .
+  \end{equation}
+  The constants may depend on $C_*$.
+\end{lemma}
+
+\begin{proof}
+  Take $K\ge1$ so that each of the following events has
+  probability at least $9/10$. The input range is at most
+  $KA_L$, and there is a return at $y$ within radius $\linespan(r)/16$
+  of reward at least $v(0)r-KA_L$. Use \eqref{E:rc-return} and
+  $b(r) \le A_L$ to fix $K$ before choosing $\lambda$.
+
+  At $x$ require all paths confined to radius $L/8$ to earn
+  at most $v(0)r-3KA_L$. The event of Lemma~\ref{L:rc-low} implies
+  this decreasing event, so its probability is at least
+  $p_\lambda > 0$ since $A_L/b(r)\le C(2/\lambda)^{b_*}$. The confined
+  event reads only the new clocks within $L/8$ of $x$.
+  Since $r \le T$, we have $\linespan(r)\le L$ and hence
+  $L/8+\linespan(r)/16<L/3\le\operatorname{dist}(x,y)$.
+  Thus, the event is independent of the input and of the return
+  test at $y$. Put $d=L/(8\linespan(r))$. Since $A_L/b(r)\ge c\lambda^{-{a_*}}$,
+  \[
+    c_0d b(r)=\frac{c_0 A_L^2}{8 b(r)}\ge 3KA_L
+  \]
+  for small $\lambda$. By~\eqref{E:rc-exit}, the probability
+  of a path leaving this interval and beating $v(0)r-3KA_L$ is
+  at most $1/10$. This last event is increasing, so conditioning
+  on the decreasing event at $x$ cannot raise its probability,
+  by Lemma~\ref{L:tt-association}. Thus, with probability at
+  least $7p_\lambda/10$,
+  \[
+    H(x)\le\max h+v(0)r-3KA_L,\qquad
+    H(y)\ge\min h+v(0)r-KA_L,\qquad \operatorname{osc}(h)\le KA_L .
+  \]
+  The difference is at least $KA_L$ in absolute value. This
+  proves Lemma~\ref{L:rc-apart}.
+\end{proof}
+
+\input{figures/17-apart}
+
+\begin{proposition}[The Poisson estimates]\label{P:rc-poisson}
+  In Poisson time \eqref{E:rc-table} holds. The stationary
+  expected squared width is of order $L$.
+\end{proposition}
+
+\begin{proof}
+  Take $L$ sufficiently large as in Theorem~\ref{T:rc-scales}.
+  Lemmas~\ref{L:rc-early} and~\ref{L:rc-late} give both
+  variances. For $t_0 \le t \le T$ and $\linespan(t)\le c_*L$ with $c_*>0$
+  sufficiently small, $\widthmean=\sitevariance-\meanvariance\asymp \linespan(t)$ by~\eqref{E:rc-early}.
+  All remaining times satisfy $t\ge\epsilon_*T$ for some fixed
+  $\epsilon_*>0$, since $\linespan(t)/L\le C(t/T)^{2{a_*}}$ up to $T$.
+
+  By~\eqref{E:rc-range}, $\widthmean\le CL$. Take the last interval of
+  length $\lambda T$ with $\lambda<\epsilon_*$ small enough
+  for Lemma~\ref{L:rc-apart}, using~\eqref{E:rc-range} for the
+  input. In the identity
+  \begin{equation}\label{E:rc-pairs}
+    \widthmean=\frac1{2L^2}\sum_{x,y\in C_L}\E\bigl(H(x)-H(y)\bigr)^2
+  \end{equation}
+  at least $L^2/4$ ordered pairs are at distance at least $L/3$
+  for large $L$. By Jensen's inequality and~\eqref{E:rc-apart}
+  they give $\widthmean\ge c_\lambda^2 L/8$. For
+  $\epsilon_*T\le t\le T$ we have $\linespan(t)\asymp L$ by \bookcond{R}.
+  Finally, let $t$ tend to infinity at fixed $L$ in~\eqref{E:width-convergence} of Lemma~\ref{L:stationary-width}.
+  The bounds just obtained have constants uniform in large $L$.
+  This proves Proposition~\ref{P:rc-poisson}.
+\end{proof}
+
+\section{Fixing the number of launches}\label{S:rc-count}
+
+Use a single word of independent uniform sites and independent
+marks, starting from zero. Write $N_t$ for an independent
+Poisson count of mean $Lt$. The first $N_t$ launches give the
+Poisson profile at time $t$ in law. We will compare it with
+the profile after exactly $n$ launches at the same time per
+column, $\ringage=n/L$ in~\eqref{E:observation-time}.
+
+\begin{lemma}[The cost of changing the count]\label{L:rc-word}
+  For $F$ a column height or the spatial mean, put
+  $f(j)=\E F^{[j]}$. Uniformly in $j\ge0$ and $L\ge3$,
+  \begin{equation}\label{E:rc-step}
+    1/L\le f(j+1)-f(j)\le C/L .
+  \end{equation}
+  For $t = n/L$ and $j\ge0$,
+  \begin{equation}\label{E:rc-word}
+    \E|F^{[j+n]}-F^{[j+N_t]}|\le C\sqrt{t/L},\qquad
+    t/L\le\Var f(N_t)\le C^2t/L .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We bound the mean rise at the selected site by comparing
+  slopes with a stationary copy. We then vary only the count.
+
+  \medskip
+  \noindent\textit{Step 1.~}Start a second copy with the invariant
+  relative profile of Lemma~\ref{L:stationary-width}. Keep
+  absolute heights thereafter. By stationarity of the
+  differences, the expected rise $a$ at the selected site is
+  the same at every step. The expected increase of the spatial
+  mean per step is $a/L$.
+  By Lemma~\ref{L:one-map} the spatial means of the two copies
+  run on the same word differ by at most the initial range.
+  This is integrable at fixed $L$, so \eqref{E:height-rate} gives
+  \[
+    a/L=\lim_{j\to\infty}\E\bar{H}_L^{[j]}/j=v_L/L .
+  \]
+  The stationary differences are rotation invariant by uniqueness.
+  For $G=h(1)-h(0)$ in this copy, consider sticky launches
+  at $0$ and $1$. Each can take the height of its neighbour,
+  so the gains are at least $G_+$ and $(-G)_+$, respectively.
+  We get
+  \[
+    \alpha\E G_+\le v_L,\qquad \alpha\E(-G)_+\le v_L,
+    \qquad \E|G|\le 2v_L/\alpha\le C
+  \]
+  by Theorem~\ref{T:ring-sign}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Write $G_j,\widehat{G}_j$ for the signed
+  slopes on this bond after $j$ launches from flat and from
+  stationarity. Use \eqref{E:variation} of Lemma~\ref{L:slope-ages}
+  on the sum over all bonds. Divide by $L$ and use rotation
+  invariance to get
+  \[
+    \E|G_j-\widehat{G}_j|\le\E|G|,\qquad
+    \E|G_j|\le 2\E|G| .
+  \]
+  The selected column rises by at least one and at most one
+  plus the two incident absolute slopes. Its uniform choice
+  gives \eqref{E:rc-step} for the mean and for each column.
+
+  \medskip
+  \noindent\textit{Step 3.~}By monotonicity along the word,
+  \[
+    \E\bigl[|F^{[j+n]}-F^{[j+N_t]}|\mid N_t\bigr]
+    =|f(j+n)-f(j+N_t)|\le C|n-N_t|/L .
+  \]
+  Use $\E|n-N_t|\le\sqrt n$. For an independent copy $N'_t$,
+  \[
+    2\Var f(N_t)=\E\big(f(N_t)-f(N'_t)\big)^2,\qquad
+    \E(N_t-N'_t)^2=2n .
+  \]
+  Apply both bounds in~\eqref{E:rc-step} between these counts.
+  This proves Lemma~\ref{L:rc-word}.
+\end{proof}
+
+\begin{lemma}[The range at fixed count]\label{L:rc-count-range}
+  For each fixed $1 \le q < \infty$ and all large $L$,
+  \begin{equation}\label{E:rc-count-range}
+    \sup_{j\ge0}\|\operatorname{osc}(H_L^{[j]})\|_q\le C_q A_L .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We compare the passage rewards first, then use the
+  recursion for the range.
+
+  Appending one launch cannot lower a reward with given
+  endpoints, since one can stay. For any such nondecreasing
+  statistic $X_j$ of the first $j$ letters, at $t = n/L$,
+  \[
+    \mathbb{P}(X_n>a)\le 2\mathbb{P}(X_{N_t}>a),\qquad
+    \mathbb{P}(X_n<a)\le 2\mathbb{P}(X_{N_t}<a).
+  \]
+  Indeed, $N_t$ is independent of the word and each of
+  $N_t \ge n$, $N_t \le n$ has probability at least $1/2$
+  by Lemma~\ref{L:count-comparison}. This also covers $-\infty$.
+
+  Put $m=\lfloor LT\rfloor$. For $n \le m$ form $M$ as in~\eqref{E:rc-M} with centring $v(0)n/L$. Compare the upper
+  tail of the largest reward and the lower tail of the
+  smallest return separately. By~\eqref{E:rc-array},
+  $\|M\|_q\le C_q A_L$.
+
+  At $n = m$ use \eqref{E:rc-all} at $s=m/L\in[T/2,T]$
+  with $\epsilon = 1/16$. Compare the two extremes over
+  \emph{all} pairs. At fixed count the probability of success
+  is at least $1-2\epsilon-2\epsilon=3/4$.
+  Take the remainder first, then independent blocks of $m$
+  launches. For the ranges $X, X'$ before and after one full
+  block the recursion of Lemma~\ref{L:rc-range} gives
+  \[
+    \|X'\|_q\le 2C_\epsilon A_L+\|M\|_q+4^{-1/q}\|X\|_q .
+  \]
+  Sum the geometric series from the bound for the remainder.
+  This proves Lemma~\ref{L:rc-count-range}.
+\end{proof}
+
+\begin{proof}[\proofmark{rc-scales}Proof of Theorem~\ref{T:rc-scales}]
+  Fix the fraction and take $L$ sufficiently large.
+  Proposition~\ref{P:rc-speed} proves \eqref{E:rc-loss}, and
+  Proposition~\ref{P:rc-poisson} gives the Poisson part of~\eqref{E:rc-table} and the stationary assertion.
+  We transfer the two variances to fixed count, treat the
+  width separately and then let time tend to infinity.
+
+  \medskip
+  \noindent\textit{Step 1.~}We first compare the count error
+  with the fluctuations on the ring.
+  Theorems~\ref{T:position} and~\ref{T:fixed-comparison} give, for the
+  line at this same $\alpha$,
+  \begin{equation}\label{E:rc-noise}
+    c_\alpha t^{1/2+\eta_\alpha}\le\Var H_t(0)\le C_\alpha \linespan(t) ,
+    \qquad \eta_\alpha>0 .
+  \end{equation}
+  In particular,
+  \[
+    \frac{\sqrt t}{\linespan(t)}\le C t^{-\eta_\alpha},\qquad
+    \frac{\sqrt T}L\longrightarrow0 .
+  \]
+  The variance estimate in~\eqref{E:rc-word} holds also
+  at $T$, since its proof uses only $\Var N_T=LT$. Hence,
+  $\Var f(N_T)\asymp T/L=o(L)$, while $\meanvariance\asymp L$ at $T$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Take $F$ to be one column or the spatial mean.
+  At $t = n/L$, Lemma~\ref{L:count-comparison} gives
+  $\Var F^{[n]}\le2\Var F^{[N_t]}$. For the lower bound put
+  $X=F^{[N_t]}-\E F^{[N_t]}$ and $Y=F^{[n]}-\E F^{[n]}$.
+  By~\eqref{E:rc-early} and~\eqref{E:rc-late},
+  $\|X\|_4\le C\|X\|_2$. Thus, by interpolation and~\eqref{E:rc-word},
+  \[
+    \|Y\|_2\ge\|Y\|_1\ge\|X\|_1-2C\sqrt{t/L}
+    \ge \frac{\|X\|_2^3}{\|X\|_4^2}-2C\sqrt{t/L}.
+  \]
+  The smaller standard deviation has order $\linespan(t)/\sqrt L$
+  up to $T$. Thereafter both have order $\sqrt{Lt/T}$.
+  The relative errors are bounded by
+  \[
+    C'\sqrt t/\linespan(t)\quad(t_0\le t\le T),\qquad
+    C'\sqrt T/L\quad(t\ge T).
+  \]
+  Increase $t_0$ and then $L$ to make these small by~\eqref{E:rc-noise}. This gives the matching lower bounds.
+
+  \medskip
+  \noindent\textit{Step 3.~}For the width use $\widthmean^{[n]}\le\sitevariance^{[n]}$
+  up to $T$ and~\eqref{E:rc-count-range} thereafter. For the
+  lower bound for $t \ge t_0$ and $\linespan(t)\le c_*L$, subtract as in
+  Proposition~\ref{P:rc-poisson}. For sufficiently small $c_*>0$,
+  \[
+    \widthmean^{[n]}=\sitevariance^{[n]}-\meanvariance^{[n]}
+    \ge c\linespan(t)-C\linespan(t)^2/L\ge c\linespan(t)/2 .
+  \]
+  In the remaining range $t\ge\epsilon_* T$ for some fixed
+  $\epsilon_*>0$ by \bookcond{R}.
+  Reserve the last $m'=\lfloor\lambda LT\rfloor$ launches with
+  $0<\lambda<\epsilon_*$ small. By~\eqref{E:rc-count-range}
+  the input has mean range at most $C_*A_L$. Replace just this
+  last count by an independent Poisson variable of mean $m'$.
+  Lemma~\ref{L:rc-apart} applies at $r = m'/L$. Changing back
+  costs at most $2C\sqrt{T/L}=o(A_L)$ in~\eqref{E:rc-apart} by~\eqref{E:rc-word} with $j = n - m'$ and by~\eqref{E:rc-noise}.
+  Use \eqref{E:rc-pairs} at fixed count. This completes
+  \eqref{E:rc-table}.
+
+  \medskip
+  \noindent\textit{Step 4.~}Take the two limits in order.
+  At fixed $L$, \eqref{E:height-rate} and~\eqref{E:clock-rates}
+  give the two variance rates for one column. The bounded
+  expected squared width at fixed $L$ gives the same rates
+  for the spatial mean by~\eqref{E:ring-variance}. Letting
+  time tend to infinity in~\eqref{E:rc-table} and using
+  $1\le v_L\le v(0)$ and~\eqref{E:rc-noise}, we have
+  \[
+    L(\sigma^2(L)+\gamma_L^2)\asymp L/T,\qquad
+    L\gamma_L^2=v_L^2/L\asymp1/L=o(L/T).
+  \]
+  Subtract to get $\sigma^2(L)\asymp1/T$, completing
+  \eqref{E:rc-rates}. This proves Theorem~\ref{T:rc-scales}.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\readinghead{Putting in the powers}
+Take $t_0 \ge t_\alpha$ so that Theorem~\ref{T:tt-order}
+applies on the line throughout the first row of~\eqref{E:rc-table}.
+
+\begin{proof}[\proofmark{rc-powers}Proof of Theorem~\ref{T:rc-powers}]
+  Theorems~\ref{T:fixed-comparison} and~\ref{T:tt-order}
+  give $b(t)\asymp t^{1/3}$. Hence, $T\asymp L^{3/2}$ and
+  $A_L/T\asymp L^{-1}$ by~\eqref{E:rc-match}. Substitute in
+  Theorem~\ref{T:rc-scales}. Between $T$ and $L^{3/2}$, in
+  either order, both rows give order $L$ for all three quantities.
+  This proves Theorem~\ref{T:rc-powers}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Bounded times}\label{S:rc-short}
+
+The count makes a difference at the beginning of a run. At
+fixed count the first two cells make a deterministic contribution
+to the total height. Three cells near each other can already
+give two different totals. We use neither \bookcond{R} nor
+Theorem~\ref{T:tt-order} here.
+We count ordered paths as in~\eqref{E:tt-count}, also
+giving the fixed count version. We use association under
+insertion only on the Poisson clock.
+
+\begin{proposition}[The first range of times]\label{P:rc-short}
+  Fix $t_0 > 0$. For all sufficiently large $L$ and $0\le \ringage\le t_0$,
+  $\widthmean\asymp \ringage$ and $\sitevariance\asymp \ringage$ with either clock. In Poisson
+  time $\meanvariance\asymp t/L$. At fixed count, with $\counttime=n/L$,
+  \begin{equation}\label{E:rc-short}
+    \meanvariance^{[n]}=0\quad(n=0,1,2),\qquad
+    \meanvariance^{[n]}\asymp \counttime^3/L\quad(3\le n\le Lt_0).
+  \end{equation}
+  The constants may depend on $t_0$ and $\alpha$.
+\end{proposition}
+
+\begin{proof}
+  For a column we count the decisions on a path. The count
+  also controls the spatial mean in Poisson time. At fixed
+  count we show why the first contribution to the variance
+  of the mean requires three launches close together.
+
+  \medskip
+  \noindent\jumpmark{step.P-rc-short.1}\textit{Step 1.~}We treat the column and width for both clocks.
+  Let $Z$ be the largest number of launch decisions along a
+  path from a given site. In either experiment
+  \[
+    \mathbb{P}\{Z\ge k\}\le (3\ringage)^k/k!\qquad(k\ge1).
+  \]
+  At fixed count sum over decreasing lists of $k$ indices and
+  at most $3^k$ prescriptions of the moves. Each specified list
+  of sites costs $L^{-k}$. In Poisson time average the binomial
+  coefficient $\binom{N_t}k$, as in~\eqref{E:tt-count}. Thus,
+  $\E H(x)^2\le\E Z^2\le C_{t_0}\ringage$.
+
+  For distinct $x, y$, consider a launch at $x$ and none at $y$.
+  This has probability $(1-e^{-t})e^{-t}$ in Poisson time
+  and, for $n\ge1$ at fixed count,
+  \[
+    (1-1/L)^n-(1-2/L)^n\ge(n/L)(1-2/L)^{n-1}.
+  \]
+  Both are at least $c_{t_0}\ringage$. On this event
+  $H(x)-H(y)\ge1$, so \eqref{E:rc-pairs} gives
+  \[
+    c\ringage\le\widthmean\le\sitevariance\le C\ringage .
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Consider the spatial mean in Poisson time.
+  Nonnegative covariances by Lemma~\ref{L:tt-association}
+  give $\meanvariance\ge \sitevariance/L$. For the upper bound restrict a search
+  to radius $j\ge1$, using the full search when $j \ge L/4$.
+  For the restricted height $H_j(x)$, \hyperlink{jump.step.P-rc-short.1}{Step~1} gives
+  \[
+    \E(H(x)-H_j(x))^2\le\E[Z^2\mathbf1_{\{Z\ge j\}}]
+    \le C_N t j^{-N}\qquad(N>0).
+  \]
+  Centre the first search and the
+  differences between successive dyadic radii. As in the
+  colouring argument of Lemma~\ref{L:rc-early}, at radii $j,2j$
+  use at most $Cj$ colours with independence within each.
+  For individual $L^2$ norms bounded by $b$, the norm of the
+  spatial average is at most $Cb\sqrt{j/L}$, by adding the
+  variances within each colour and summing the norms.
+  Take $b=C\sqrt t$ at radius one and $b=C_N\sqrt t\,j^{-N/2}$
+  for the differences. For $N > 1$ this gives
+  \[
+    \sqrt{\meanvariance}\le C_N\sqrt{t/L}
+    \Big(1+\sum_{j=1,2,4,\ldots}j^{(1-N)/2}\Big).
+  \]
+  The dyadic sum converges. Squaring gives $\meanvariance\le Ct/L$.
+
+  \medskip
+  \noindent\jumpmark{step.P-rc-short.3}\textit{Step 3.~}We bound the variance from below at fixed count.
+  Put $S=\sum_x H(x)$. For $n \le 2$ we have
+  $S = n$. For $n\ge3$ partition the ring into disjoint boxes
+  of five sites and a possible remainder. Reveal the box of
+  each launch and all the marks. In each full box with exactly
+  three launches and a sticky third launch, reveal whether
+  their sites in order are one of
+  \[
+    (x,x,x),\qquad (x,x,x+1),
+  \]
+  where $x$ is the centre. Retain just the boxes passing this
+  test and reveal all the other sites. In each retained box
+  the two outer sites stay empty. Thus, the box contributes
+  either $3$ or $4$, with independent fair choices and with
+  the exterior total unchanged. The probability of retaining
+  a given full box is
+  \[
+    \binom n3(5/L)^3(1-5/L)^{n-3}\frac{2\alpha}{5^3}
+    \ge c_{\alpha,t_0}\counttime^3 .
+  \]
+  If $J$ boxes are retained, the conditional variance of
+  $S$ is $J/4$. Thus, $\Var S\ge\E J/4\ge cL\counttime^3$.
+
+  \medskip
+  \noindent\textit{Step 4.~}Delete one letter. Reinsert at site $x$
+  at the same time. Mark $x$ and all sites of remaining launches
+  as occupied. Write $K$ for the number of remaining letters in
+  the occupied component of $x$. Empty columns stay at zero.
+  Only this component can change.
+
+  By monotonicity the increase $\Delta$
+  of $S$ is nonnegative. It can vanish. For example, insert
+  at $x$ before $y, y, x$ with $y$ a neighbour and the last
+  letter sticky. Both words give height two at $x$ and $y$.
+
+  In general the component has size and maximum height at most
+  $K + 1$. For $K\le1$ the increase is exactly one. Hence,
+  \[
+    |\Delta-1|\le(K+1)^2\mathbf1_{\{K\ge2\}} .
+  \]
+  To use this estimate we need, uniformly in $x$,
+  \begin{equation}\label{E:rc-component}
+    \E\bigl[(K+1)^4\mathbf1_{\{K\ge2\}}\bigr]\le C\counttime^2 .
+  \end{equation}
+
+  On $K\ge2$, two remaining letters lie within distance two of $x$.
+  Summing over their indices costs at most
+  $\binom{n-1}2(5/L)^2\le C\counttime^2$. Fix these indices
+  and their sites. Write $a_j$ for the expectation of $(K+1)^4$
+  with $j$ further free letters. It is nondecreasing, so
+  for $N$ Poisson of mean $n$, Lemma~\ref{L:count-comparison} gives
+  \[
+    a_{n-3}\le a_n\le\frac{\E a_N}{\mathbb{P}(N\ge n)}
+    \le2\E a_N .
+  \]
+  With $N$ free letters, their counts are independent Poisson
+  variables of mean $\counttime\le t_0$ per site. Let $N_{\rm occ}$
+  be the component size. If $N_{\rm occ}\ge r$, $1 \le r \le L$, one
+  side of $x$ has an occupied run of length at least
+  $\lfloor(r-1)/2\rfloor$, even if the component wraps around.
+  Only the two fixed sites need no free letter. Thus,
+  \[
+    \mathbb{P}(N_{\rm occ}\ge r)
+    \le 2(1-e^{-t_0})^{(\lfloor(r-1)/2\rfloor-2)_+}
+    \le Ce^{-cr}.
+  \]
+  On $N_{\rm occ}=r$, $K \le 2 + Z_r$, where $Z_r$ counts free letters
+  within distance $r$ of $x$. Then $\E(3+Z_r)^8\le C(1+r)^8$.
+  By Cauchy--Schwarz,
+  \[
+    \E a_N\le\sum_{r=1}^L\|(3+Z_r)^4\|_2\,
+    \mathbb{P}(N_{\rm occ}=r)^{1/2}\le C\sum_{r\ge1}(1+r)^4e^{-cr/2}\le C' .
+  \]
+  This proves \eqref{E:rc-component}.
+
+  \medskip
+  \noindent\textit{Step 5.~}Resample the letter at each index $i$ in turn.
+  With $S^{(i)}$ the new total and $\Delta'$ the corresponding
+  increase from the same deleted word, \eqref{E:rc-component} gives
+  \[
+    \E(S-S^{(i)})^2=\E\big((\Delta-1)-(\Delta'-1)\big)^2
+    \le C\counttime^2 .
+  \]
+  Reveal the letters in order. Each difference of conditional
+  expectations of $S$ is a conditional mean of $S-S^{(i)}$.
+  By orthogonality and Jensen's inequality,
+  \[
+    \Var S\le\sum_{i=1}^n\E(S-S^{(i)})^2
+    \le Cn\counttime^2=CL\counttime^3 .
+  \]
+  Divide by $L^2$ and use \hyperlink{jump.step.P-rc-short.3}{Step~3} to get \eqref{E:rc-short}.
+  This proves Proposition~\ref{P:rc-short}.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\readinghead{The speed loss at the crossover}
+For one cell at each fixed $0<\alpha\le1$, the loss in speed
+on a ring has order $1/L$. Take $\ringage=t$ in Poisson time
+or $\ringage=n/L$ at fixed count. By Theorem~\ref{T:rc-powers},
+at age of order $L^{3/2}$ the speed loss costs order $\sqrt L$
+in height. The expected squared width and the variance of
+the spatial mean then both have order $L$. When
+$\ringage/L^{3/2}\to\infty$, the second accounts for a fraction
+of the column variance tending to one.
+
+The limiting rates in~\eqref{E:rc-rates} take time to infinity
+at fixed $L$. For large $L$ their orders are $L^{-1/2}$ per
+unit of Poisson time and $L^{-3/2}$ per launch at fixed count.
+To see why the piece and the clock matter, try the supported
+square in Section~\ref{S:obs-count} of
+\hyperref[S:obstructions]{Where comparisons fail}. Compare
+the two rates on just three sites.
+
+\section{The leading correction to the speed}\label{S:rc-speed-limit}
+
+Closing the line into a ring slows the growth. Tilting the surface
+speeds it up. How much tilt would make up for the loss?
+
+For the KPZ equation with periodic boundary, Krug and
+Meakin~\cite[Eqs.~(4)--(7) and~(13)]{krug.meakin:90:universal}
+relate the finite-size correction to the fluctuations of the slope.
+The increments sum to zero. This removes one mode. In one dimension
+their formula for the change of speed is $-\lambda\chi/(2L)$.
+Here $\lambda$ is the second derivative of the speed at
+zero tilt and $\chi$ is the compressibility of the surface
+steps, the variance per unit length of their sum.
+They check the coefficient against the exact rates of the
+single-step and polynuclear growth models
+\cite[p.~L991, Eq.~(14) and the following discussion]{krug.meakin:90:universal}.
+Starting from the periodic KPZ equation, Krug, Meakin and Halpin-Healy
+\cite[Eqs.~(7), (11), (14) and (15)]{krug.meakin.ea:92:amplitude}
+take time to infinity before size and write the coefficient as
+$b_v=-\lambda A/2$. Their $A$ is the coefficient of distance
+in the stationary mean square height difference. For the
+single-step model they check the formula at zero tilt by
+counting the sites at which growth is possible
+\cite[Appendix, Eqs.~(A1)--(A3)]{krug.meakin.ea:92:amplitude}.
+
+For nearest-neighbour ballistic deposition, the fully sticky cell
+here, their numerical study gives two estimates of $\lambda$.
+They find $1.54$ from the finite-size correction and $1.30$ by
+varying the inclination. They repeat the comparison for
+particles that stick to both nearest and next-nearest
+neighbour columns. They estimate the uncertainties in $A$
+and $\lambda$ at more than $10\%$ for both models
+\cite[Section~IV and Table~I]{krug.meakin.ea:92:amplitude}.
+For the two measurements and the shifted periodic boundary condition
+see also Takeuchi~\cite[Eqs.~(51), (52) and (54)]{takeuchi:18:appetizer}.
+Alves, Oliveira and Ferreira~\cite[Eqs.~(6)--(7)]{alves.oliveira.ea:14:origins}
+discuss the scaling of the correction for a two-dimensional substrate.
+
+Keep $0<\alpha\le1$ fixed. We use the rate-one clocks and marks
+of Section~\ref{S:rc-scales}. On the line start from $H_0(i)=ui$
+without a floor. For the ring of length $L\ge3$, start in the same
+way and repeat the clocks and marks with period $L$. Thus
+\[
+  H_t(i+L)=H_t(i)+Lu .
+\]
+Write $v(u)$ and $v_L(u)$ for the limits of $\E H_t(0)/t$ as
+$t\to\infty$ on the line and on this ring. In particular
+$v_L(0)=v_L$. In the notation of the line, $A$ is $D$
+by~\eqref{E:intro-step-variance} and~\eqref{E:tt-step-variance}.
+The curvature $\lambda$ is the response $\Lambda$
+of~\eqref{E:intro-response} by Proposition~\ref{P:goe-small-slopes}.
+
+\begin{proposition}[The speed at a small tilt]\label{P:rc-speed-limit}
+  Take the limit in time at each length first. As $L\to\infty$,
+  locally uniformly for $p\in\mathbb R$,
+  \begin{equation}\label{E:rc-speed-limit}
+    L\left[v_L(p/\sqrt L)-v(0)\right]
+    \longrightarrow \frac{\Lambda}{2}(p^2-D).
+  \end{equation}
+  In particular $L(v(0)-v_L)\to\Lambda D/2$. At equal slopes,
+  locally uniformly in $p$,
+  \begin{equation}\label{E:rc-speed-loss}
+    L\left[v(p/\sqrt L)-v_L(p/\sqrt L)\right]
+    \longrightarrow \frac{\Lambda D}{2}.
+  \end{equation}
+  \par\nobreak\noindent\hfill
+  {\normalfont\footnotesize\sffamily\color{black!55}%
+  proved on paper; Lean proof in progress}
+\end{proposition}
+
+Thus either slope $\pm\sqrt{D/L}$ makes up for the loss to first
+order in $1/L$. The height difference in one turn then has
+magnitude $\sqrt{DL}$, the size of a Brownian increment over $L$
+sites.
+
+We shall use the estimates for the line in the next chapter,
+through Lemma~\ref{L:goe-drift}, and the small-slope expansion in
+Proposition~\ref{P:goe-small-slopes} for~\eqref{E:rc-speed-loss}.
+Their proofs use the path estimates of Chapter~\ref{S:tt-chapter}
+and the definition of the matching time. They do not use the
+speed correction on the ring.
+
+\begin{proof}
+  \textit{One interval of growth.}\enspace
+  First fix $L,u$ and subtract $ui$ from the heights. The residual
+  profile is periodic. A move now pays its old reward plus $u$
+  times the displacement from the output to the input. Write
+  $\mu(t)=\E H_t(0)$ on the tilted ring. Then
+  \[
+    0\le\mu(t)\le L(1+|u|)t,\qquad
+    \mu(s+t)\ge\mu(s)+\mu(t).
+  \]
+  Indeed the path staying at zero gives the lower bound. A path
+  uses at most the total number of arrivals on the ring, each
+  paying at most $1+|u|$. For the last inequality condition on
+  the last interval of length $t$ and choose a winning path there
+  from zero residual heights. At its starting site the earlier
+  residual height has mean $\mu(s)$ by independence and cyclic
+  invariance. Splitting time into equal intervals and a remainder
+  gives $v_L(u)=\sup_{t>0}\mu(t)/t$. Changing the initial residual
+  profile changes every later height by at most the uniform norm
+  of the change.
+
+  In what follows $v=v(0)$, $u=p/\sqrt L$ and $|p|\le P$.
+  Use units $L$ for distance, $L^{3/2}$ for time and $\sqrt L$
+  for height. Subtract the growth at the physical rate $v$.
+  From here on $A$ denotes the operator for an interval of
+  length $h$ in these units. It acts on the mesh
+  $\mathcal C_L=L^{-1}\Z/\Z$ by
+  \begin{equation}\label{E:rc-tilted-step}
+    (Af)(y)=\max_\pi\left\{f(x\bmod1)
+    +\frac{Q(\pi)-vhL^{3/2}}{\sqrt L}+p(x-y)\right\}.
+  \end{equation}
+  Follow the path backwards from any lift of $y$ to its input $x$,
+  earning the original reward $Q(\pi)$. We keep the same lift
+  throughout, so $x-y$ includes every winding.
+
+  Take an independent Brownian bridge $\beta$ of variance parameter
+  $D$ on $[0,1]$, pinned at zero and repeated periodically.
+  We test it on the mesh. Put
+  \begin{equation}\label{E:rc-bridge-tests}
+    \begin{aligned}
+      c_{L,h}(p)&=\E(A\beta)(0),\qquad Y=A\beta-(A\beta)(0),\\
+      e_{L,h}(p)&=\sup_g\left|
+      \E\max_i(Y_i+g_i)-\E\max_i(\beta_i+g_i)\right|.
+    \end{aligned}
+  \end{equation}
+  The offers $g$ on the mesh are deterministic, $\max_i g_i=0$,
+  and $-\infty$ is allowed. Why test these particular functions?
+  Whatever the future arrivals, the height at one site will be
+  just such a maximum, up to an additive constant.
+
+  Indeed let $\nu_n$ be the mean at zero after $n$ independent
+  steps from the bridge. Of $n+1$ steps fix the last $n$. Subtract
+  their largest offer in both experiments. The first step adds
+  its value at zero and leaves the profile $Y$. Hence
+  \[
+    |\nu_{n+1}-\nu_n-c_{L,h}(p)|\le e_{L,h}(p).
+  \]
+  The value at zero may depend on $Y$. Summing the inequalities
+  and using $\E\|\beta\|_\infty<\infty$ to change the initial
+  heights once, we obtain
+  \begin{equation}\label{E:rc-bridge-speed}
+    \left|hL[v_L(p/\sqrt L)-v]-c_{L,h}(p)\right|
+    \le e_{L,h}(p).
+  \end{equation}
+  We shall compute the gain $c_{L,h}$ to order $h$ and show that
+  the cost $e_{L,h}$ of starting afresh from a bridge is $o(h)$.
+  This implements the missing mode argument of Krug and Meakin
+  \cite[Eqs.~(6) and (13)]{krug.meakin:90:universal} without
+  assuming a form for the stationary law of the finite ring.
+
+  Take $L\to\infty$ at fixed $h$ before letting $h\downarrow0$.
+  All bounds below are uniform over $|p|\le P$. We write
+  $O(h^\infty)$ for a quantity bounded in absolute value by
+  $C_j h^j$ for every integer $j\ge1$. For an estimate of this
+  kind after passing to an upper limit, that limit is always in $L$.
+
+
+  \medskip
+  \noindent\textit{Using the line inside the ring.}\enspace
+  Let $0<h\le1$ and $T_0=hL^{3/2}\ge1$. On a line fix a centre
+  $z$ in lattice units. Consider all subintervals of this slab
+  and all pairs of endpoints with at least one within $L$ sites
+  of $z$. For a path on such an interval put
+  \[
+    \tau=\frac{\text{duration}}{L^{3/2}},\qquad
+    d=|x-y|,\qquad
+    S=\frac{Q-v\tau L^{3/2}}{\sqrt L}+p(x-y).
+  \]
+  Here $x,y$ are in scaled units. For $\zeta\ge1$, except with
+  probability $Ce^{-\zeta}$, simultaneously for these intervals
+  and sites,
+  \begin{equation}\label{E:rc-arc-cost}
+    \begin{gathered}
+      S\le E-c\min\{d^2/\tau,\sqrt L\,d\},\qquad
+      \max_{\pi:y\to y} S\ge-E,\\
+      E=C_P h^{1/3}\big(\zeta+\log(2+h^{-2/3})\big)^k .
+    \end{gathered}
+  \end{equation}
+  The first inequality holds for every path and $L$ sufficiently
+  large. At zero duration we use the linear cost. A piece then
+  contains at most one decision on a boundary layer and
+  $h^{1/3}\ge L^{-1/2}$.
+
+  Indeed reflect the containing slab once as in the proof of
+  Lemma~\ref{L:goe-lattice}. Use Proposition~\ref{P:tt-cost}
+  with relative error $1/8$ at both layers of each endpoint,
+  counting a decision at a cut just once. In~\eqref{E:tt-lower-cost}
+  the continuation satisfies $\phi_*(w)\ge c\min\{w^2,|w|\}$.
+  Half of the resulting linear cost absorbs $Pd$ for large $L$.
+  In the quadratic range use $Pd\le c d^2/(2\tau)+C_P\tau$.
+  For $r=\tau L^{3/2}$ and $r_0=1\vee r$, the error
+  in~\eqref{E:tt-budget}--\eqref{E:tt-upper-cost} before division
+  by $\sqrt L$ is bounded by
+  \[
+    C r_0^{1/3}
+    \big(\zeta+\log(2+L/T_0^{2/3})+\log(2+T_0/r_0)\big)^k .
+  \]
+  Here we used the distance of the nearer endpoint and
+  $b(T_0)^2\asymp T_0^{2/3}$ for $T_0\ge1$. The latter follows
+  from Lemma~\ref{L:goe-lattice} for large times and from
+  positivity and monotonicity of $b$ in between. Maximizing over
+  $1\le r_0\le T_0$ gives the error in~\eqref{E:rc-arc-cost},
+  since $x^{-1/3}\log^k(2+x)$ is bounded for $x\ge1$.
+  On the diagonal, use~\eqref{E:tt-upper-cost} when $r\ge C U^k$
+  with $U$ of~\eqref{E:tt-budget}. Otherwise stay at the site,
+  earning a nonnegative reward, and absorb the loss $vr\le C' U^k$
+  in the same error.
+
+  \medskip
+  \noindent\textit{Paths that wind around the ring.}\enspace
+  About the nearest integers to $jL/16$, $0\le j<16$, keep the
+  ring clocks and marks to distance $\lfloor L/4\rfloor$ and
+  continue independently outside. Each of these sixteen copies
+  is a genuine line. For large $L$ any path staying within
+  $\lceil L/16\rceil$ of its starting point on a lift fits in
+  one of these intervals after a translation by a multiple of $L$.
+  We may include one further line with any prescribed block of $L$
+  representatives. Apply~\eqref{E:rc-arc-cost} on all the lines by
+  one union bound.
+
+  Cut a path at each first displacement of $\lceil L/16\rceil$
+  from its last cut, including the jump in the piece just completed.
+  In a time interval of scaled length $h/N$, each complete piece
+  and the final incomplete piece satisfy respectively
+  \[
+    S_{\rm complete}\le E-c_1\min\{N/h,\sqrt L\},\qquad
+    S_{\rm last}\le E.
+  \]
+  Choose $N=\lceil C_0(1+\zeta)^k\rceil$ with $C_0$ so large that
+  if $\sqrt L\ge N$ the deduction on a complete piece is at least
+  $4E$. This is possible since $E\le C'_P(1+\zeta)^k$.
+  The whole path scores at most $E$, whatever its winding.
+  Moreover the best return on the line about any given site cannot
+  leave this radius. After its first exit the remaining piece has
+  one endpoint at the original site and hence scores at most $E$.
+  The total would be below $-E$, contrary to~\eqref{E:rc-arc-cost}.
+  This supplies a return on the ring with score at least $-E$.
+
+  Divide the full interval into $N$ equal parts. Concatenating
+  the returns for the lower bound gives
+  \[
+    \|A\beta\|_\infty\le\|\beta\|_\infty+NE.
+  \]
+  If $\sqrt L<N$ or $L$ is bounded, the total number of arrivals
+  has Poisson mean at most $L^{5/2}\le C(1+\zeta)^{5k}$.
+  Its exponential moment at one bounds the count by a polynomial
+  in $1+\zeta$ except with probability $e^{-\zeta}$. Each lifted
+  path uses at most one copy of each arrival and we can always
+  stay at a site. Integration of the bounds, using
+  $\beta(x)\stackrel{\rm law}{=}B(x)-xB(1)$ on $[0,1]$ for
+  Brownian motion $B$ of variance rate $D$, gives for every
+  finite $j\ge1$
+  \begin{equation}\label{E:rc-arc-moments}
+    \sup_{\substack{0<h\le1,\ L\ge3\\ hL^{3/2}\ge1,\ |p|\le P}}
+    \E\|A\beta\|_\infty^j<\infty .
+  \end{equation}
+
+  \medskip
+  \noindent\textit{Leave out a small arc.}\enspace
+  For $h$ small put
+  \[
+    l=\log(1/h),\qquad m=\lceil l^2\rceil,\qquad \gamma=1/m .
+  \]
+  Remove an open arc of length $\gamma$ and let $J$ be the
+  complementary closed interval on a lift. Extend $J$ by $\gamma/4$
+  at both ends to make $J'$. For the extra line put the cut in the
+  middle of the omitted arc. At fixed $h$ and large $L$ its block
+  of representatives covers $J'$ even after rounding. See
+  Figure~\ref{F:rc-arc}.
+
+  \input{figures/17-arc}
+
+  For outputs in $J$ compare~\eqref{E:rc-tilted-step} with the
+  maximum on the line restricted to inputs in $J'$. Take
+  $\zeta=h^{-1/(12k)}$, so $E=O(h^{1/4})$. Cut now at each
+  displacement $\lceil\gamma L/8\rceil$. For sufficiently large
+  $L$ at fixed $h$ each complete piece scores at most
+  $E-c\gamma^2/h$. After the first such exit on the line the
+  remaining path scores at most $E$ by its endpoint at the cut.
+  On the ring add the bounds for all complete pieces and the last
+  piece. In either case a path making the excursion scores at most
+  $2E-c\gamma^2/h$. The line supplies a confined return as before.
+  Except with probability $O(h^\infty)$,
+  $\|\beta\|_\infty\le c\gamma^2/(4h)$. Thus the two maxima
+  agree simultaneously on $J$ outside an event of probability
+  $O(h^\infty)$. The same argument works for a fixed omitted
+  arc of length $1/2$.
+
+  At fixed $h$ take any sequence $L\to\infty$, $p\to p_0$.
+  Use Lemma~\ref{L:goe-compact} at $n=L^{3/2}$ to extract a line
+  limit $K$ in the original units, before~\eqref{E:goe-new-units}.
+  Interpolate the restricted line output linearly on $J$, extending
+  it constantly to any endpoint beyond the mesh. In the uniform
+  norm it converges in law to
+  \begin{equation}\label{E:rc-arc-action}
+    Y_{J'}(y)=\max_{x\in J'}\{\beta(x)+p_0(x-y)+K(0,x;h,y)\},
+    \qquad y\in J .
+  \end{equation}
+  Indeed~\eqref{E:goe-compact-1} controls the actual entries on
+  this compact rectangle. The independent input is continuous
+  and rounding the endpoints costs a vanishing modulus of continuity.
+  The uniform norms before pinning have bounded moments of every
+  fixed order by~\eqref{E:rc-arc-cost}, \eqref{E:rc-arc-moments}
+  and~\eqref{E:goe-compact-3}. We use this convergence only at
+  fixed $h$.
+
+
+  \medskip
+  \noindent\textit{The gain from a bridge.}\enspace
+  Write $p$ for the limiting slope $p_0$ in~\eqref{E:rc-arc-action}.
+  Let $B$ be independent two-sided Brownian motion of variance rate
+  $D$, pinned at zero. Put
+  \[
+    T_h f(y)=\max_x\{f(x)+K(0,x;h,y)\}.
+  \]
+  By Lemmas~\ref{L:goe-tilt} and~\ref{L:goe-drift},
+  $T_h(B+p\,\cdot)$ has the increments of Brownian motion with
+  drift $p$ and
+  \begin{equation}\label{E:rc-line-current}
+    \E T_h(B+p\,\cdot)(0)=h\Lambda p^2/2.
+  \end{equation}
+  For any added function of bounded Lipschitz constant,
+  Lemma~\ref{L:goe-current} gives an $L^2$ bound $Ch^{1/3}$ on
+  the gain at a site. It holds also if we restrict the inputs to
+  a closed set containing that site. On a bounded interval of outputs
+  the maximizing distances are at most $h^{1/2}$ except with
+  probability $O(h^\infty)$. Indeed use~\eqref{E:goe-drift-3}
+  with $u=h^{-1/(12k)}$ on $O(h^{-2/3})$ intervals of length
+  $h^{2/3}$. Then $Ch^{2/3}u^k=Ch^{7/12}<h^{1/2}$ for small $h$.
+
+  A bridge with slope $p$ added has total increment $p$ over
+  one turn. On any lifted interval of length $a<1$ its increments
+  have the law of the increments of $B$ weighted by
+  \begin{equation}\label{E:rc-arc-density}
+    \frac{\rho_{1-a}(p-X)}{\rho_1(p)},\qquad
+    \rho_s(z)=\frac{1}{\sqrt{2\pi Ds}}\exp\left(-\frac{z^2}{2Ds}\right),
+  \end{equation}
+  where $X$ is the increment of $B$ over the interval.
+  Indeed on a partition of the circle condition the independent
+  centred normals of variances $D$ times the lengths to sum to $p$.
+  Projecting on the sum gives conditional means $p$ times the
+  lengths and the bridge covariances. Integrating the complementary
+  increment gives~\eqref{E:rc-arc-density}. We can include the
+  pin and both endpoints in the partition and then use continuity.
+
+  To calculate the mean at zero omit the half circle centred
+  opposite zero. The input interval in~\eqref{E:rc-arc-action}
+  is $[-3/8,3/8]$. On it the bridge relative to Brownian motion
+  of the same drift has density at most two, by
+  \eqref{E:rc-arc-density} after subtracting the drift. We can
+  therefore reduce the interval to $[-r,r]$, $r=h^{1/2}$,
+  at cost $O(h^\infty)$ in expectation by the distance estimate
+  and Cauchy--Schwarz. The same reduction works for Brownian
+  input at slopes $p,p+1,p-1$.
+
+  Let $U_p$ be the restricted output at zero from $B(x)+px$,
+  and put $Z_0=B(r)-B(-r)$. To turn the input into a bridge, or
+  to change its slope by one in either direction, the factors
+  in the density are respectively
+  \[
+    W=\frac{1}{\sqrt{1-2r}}\exp\left(-\frac{Z_0^2}{2D(1-2r)}\right),
+    \qquad W_\pm=\exp(\pm Z_0/D-r/D).
+  \]
+  The two changes of slope act also on the negative half of
+  the interval. By~\eqref{E:rc-line-current},
+  \[
+    \begin{aligned}
+      \E U_p&=\tfrac12h\Lambda p^2+O(h^\infty),\\
+      \E[U_p(W_++W_--2)]
+      &=\tfrac12 h\Lambda\big((p+1)^2+(p-1)^2-2p^2\big)
+      +O(h^\infty)\\
+      &=h\Lambda+O(h^\infty).
+    \end{aligned}
+  \]
+  The bridge removes exactly the quadratic term measured by
+  this second difference. Indeed in $L^2$,
+  \[
+    \begin{aligned}
+      W&=1+r-Z_0^2/(2D)+O_{L^2}(r^2),\\
+      W_++W_--2&=Z_0^2/D^2-2r/D+O_{L^2}(r^2).
+    \end{aligned}
+  \]
+  Use $|e^{-s}-1+s|\le s^2/2$ for $s\ge0$, and expand the
+  hyperbolic cosine with remainder at most $C_D Z_0^4 e^{|Z_0|/D}$.
+  In both estimates $Z_0/\sqrt{2Dr}$ is standard normal.
+  Since $\|U_p\|_2\le Ch^{1/3}$, we get
+  \begin{equation}\label{E:rc-bridge-gain}
+    \begin{aligned}
+      \E[U_p W]
+      &=\E U_p-\tfrac D2\E[U_p(W_++W_--2)]+O(h^{1/3}r^2)\\
+      &=\tfrac12 h\Lambda(p^2-D)+O(h^{4/3}).
+    \end{aligned}
+  \end{equation}
+  The negative sign comes from fixing the sum of the increments.
+  No derivative of a limiting approximation was taken.
+
+  The constants are independent of the line limit. The cost in
+  expectation of leaving the common region is $O(h^\infty)$
+  by~\eqref{E:rc-arc-moments}. From any sequence of slopes in
+  $[-P,P]$ we may extract a convergent one and then the refinement
+  of~\eqref{E:rc-arc-action}. Consequently
+  \begin{equation}\label{E:rc-mean-error}
+    \limsup_{L\to\infty}\sup_{|p|\le P}
+    \left|c_{L,h}(p)-\tfrac12 h\Lambda(p^2-D)\right|
+    \le C_P h^{4/3}.
+  \end{equation}
+
+  \medskip
+  \noindent\textit{The increments off one arc.}\enspace
+  We still have to justify using a fresh bridge after each step.
+  First leave out the arc of length $\gamma$. On its complement
+  we can test \emph{all} increments. The small missing arc supplies
+  an independent Gaussian increment before we condition the sum.
+
+  Use $J,J'$ as in~\eqref{E:rc-arc-action}, of lengths
+  $a=1-\gamma$, $a'=1-\gamma/2$. Let $\Delta_I H$ denote the
+  increment from left to right on $I$ and $\nabla_I H$ the
+  restriction to $I$ minus its left endpoint value. On the line set
+  \[
+    H'=T_h B,\qquad X=\Delta_{J'} B,\qquad Z=\Delta_J H'.
+  \]
+  The two marginal laws are centred normal of variances $Da',Da$.
+  A real drift changes the mean increment. To fix the increment
+  itself we shall use Fourier inversion, which needs imaginary
+  drifts. For a measurable test $|F|\le1$ put $U=F(\nabla_J H')$ and
+  \[
+    Q(z)=\E[Ue^{zX-Da'z^2/2}]-\E[Ue^{zZ-Daz^2/2}].
+  \]
+  We use the drift change of Lemma~\ref{L:goe-tilt} and compare
+  imaginary arguments as in Section~\ref{S:goe-gap}. For the use
+  of a spare Brownian interval in that section see also
+  \cite[proofs of Lemma~35.1 and Proposition~35.2]{ballistic-kpz:26:draft}.
+  Here both expectations refer to a single evolution on the line.
+
+  For real $|z|\le1$ the second expectation tests Brownian increments
+  of drift $Dz$. In the first, the input acquires derivative $Dz$
+  in its mean on $J'$ and zero outside, with the added function
+  pinned at zero. On $J'$ it differs from $x\mapsto Dzx$ by a
+  constant. Except with probability $C\exp(-h^{-c})$ for some
+  $c>0$, both evolutions at every output in $J$ use only $J'$.
+  Indeed $\gamma/4>h^{1/2}$ for small $h$, and the estimate after
+  \eqref{E:rc-line-current} applies also to the drift restricted
+  to $J'$. The constant disappears on taking increments. The full
+  linear drift gives exactly the law used on the output side.
+  Thus
+  \begin{equation}\label{E:rc-real-drift}
+    \sup_{-1\le z\le1}|Q(z)|\le C\exp(-h^{-c}).
+  \end{equation}
+
+
+  \medskip
+  \noindent\textit{From real drifts to a prescribed increment.}\enspace
+  We need a bound small enough to survive the passage from
+  real to imaginary arguments. The normal marginals make $Q$
+  entire, with
+  \[
+    |Q(z)|\le 2\exp\big(D(\Im z)^2/2\big).
+  \]
+  Indeed absolute values inside the expectation leave the normal
+  moment at $\Re z$, which cancels the corresponding part of the
+  quadratic normalization. Exponential moments times any polynomial
+  justify differentiation on compact disks.
+
+  We need~\eqref{E:rc-real-drift} on a growing imaginary interval.
+  Interpolate at $N_0=\lceil l^5\rceil$ equally spaced real nodes
+  $z_j$ in $[-1,1]$, including both endpoints. On $|z|\le l^2$ the
+  Lagrange formula with spacing $2/(N_0-1)$ bounds the modulus of
+  the interpolating polynomial by
+  \[
+    C N_0(C N_0l^2)^{N_0}\exp(-h^{-c})=O(h^\infty).
+  \]
+  With $\omega(w)=\prod_j(w-z_j)$, the remainder equals
+  \[
+    \frac{1}{2\pi i}\int_{|w|=4l^2}
+    \frac{Q(w)\omega(z)}{(w-z)\omega(w)}\,dw .
+  \]
+  Indeed partial fractions give the evaluation at $z$ minus
+  the Lagrange sum at the nodes, with equality at a node by
+  continuity. The absolute value is at most
+  \[
+    Ce^{8Dl^4}\left(\frac{l^2+1}{4l^2-1}\right)^{N_0}
+    \le Ce^{8Dl^4}2^{-N_0}=O(h^\infty).
+  \]
+  Thus $Q(i\xi)=O(h^\infty)$ for $|\xi|\le l^2$.
+
+  Multiply $Q(i\xi)$ by $\exp(-D\xi^2/2-i\xi p)$.
+  For $|\xi|>l^2$ the product has modulus at most
+  $2e^{-D\gamma\xi^2/4}$, whose integral there is $O(h^\infty)$
+  because $\gamma=1/\lceil l^2\rceil$. Integrating on the line
+  with factor $1/(2\pi)$ and using the Gaussian Fourier transform,
+  \begin{equation}\label{E:rc-arc-smoothing}
+    \left|\E[U\rho_{1-a'}(p-X)]-\E[U\rho_{1-a}(p-Z)]\right|
+    =O(h^\infty).
+  \end{equation}
+
+  Divide by $\rho_1(p)$, bounded away from zero on $[-P,P]$.
+  On the input side restrict the starts to $J'$ first. The error
+  remains $O(h^\infty)$ since the density ratio is at most
+  $C_P/\sqrt\gamma$. Now the output increments use just the input
+  increments on $J'$ and the independent kernel. On the output
+  side the increments on $J$ are already Brownian.
+  Apply~\eqref{E:rc-arc-density} on each side. In the test subtract
+  the deterministic slope $p$. On the left
+  we have the output in~\eqref{E:rc-arc-action}, on the right
+  the centred bridge. This proves
+  \begin{equation}\label{E:rc-arc-bridge}
+    \sup_{|F|\le1}
+    \big|\E F(\nabla_J Y_{J'})-\E F(\nabla_J\beta)\big|
+    =O(h^\infty).
+  \end{equation}
+  We can pin at any point of $J$ by subtracting the value there.
+  The smoothing in~\eqref{E:rc-arc-smoothing} avoids conditioning
+  an error event on an exact value of a continuous random variable.
+
+  \medskip
+  \noindent\textit{Recovering a maximum on the whole ring.}\enspace
+  Divide the circle into $m$ open arcs
+  $I_j=(j/m,(j+1)/m)$, $0\le j<m$, keeping the division points
+  separately. Each closed complement $J_j$ contains the pin
+  $0\bmod1$. We first transfer~\eqref{E:rc-arc-bridge} to the mesh.
+  Interpolate $Y$ of~\eqref{E:rc-bridge-tests} on a lift of $J_j$
+  with constant extension at either end beyond the last mesh value.
+  For tests $F$ of the restriction to $J_j$ bounded by $B_h$,
+  with Lipschitz constant at most $C_h$ for the uniform norm,
+  \begin{equation}\label{E:rc-arc-test}
+    \limsup_{L\to\infty}\sup_{|p|\le P,\,j,\,F}
+    |\E F(Y)-\E F(\beta)|\le B_h\,O(h^\infty).
+  \end{equation}
+  Here $B_h,C_h$ are finite at fixed $h$. We use only $B_h$
+  growing at most polynomially in $1/h$.
+
+  Indeed take a sequence approaching the upper limit and refine
+  it at a fixed arc with $p$ converging. Change to the restricted
+  line calculation at cost $B_h O(h^\infty)$ and use
+  \eqref{E:rc-arc-action} after pinning at zero. The tests may
+  change with $L$. On a compact set of common probability at
+  least $1-\eta$, take a finite uniform net of their restrictions,
+  using a finite mesh of the compact set and rounding the function
+  values. Choose representatives from the test family. Weak
+  convergence applies to these finitely many tests. Send the net
+  error and $\eta$ to zero. The required tightness follows from
+  the convergence on $J_j$. Apply~\eqref{E:rc-arc-bridge} to the
+  limit. We may evaluate the continuous bridge directly at the
+  mesh sites. Thus~\eqref{E:rc-arc-test} compares expectations of
+  continuous tests on the mesh, even though the estimate for all
+  bounded measurable tests was made only after taking a line limit.
+
+  One term remains invisible on every proper arc complement.
+  The following identity gives it a small coefficient. For the
+  offers $g$ in~\eqref{E:rc-bridge-tests} let $M(f)=\max_i(f_i+g_i)$.
+  Let $M_j$ restrict this maximum to $I_j$ and $M_*$ to the
+  division points, with an unavailable maximum equal to $-\infty$.
+  For real $z$ write
+  \[
+    \theta_*=\mathbf1_{\{M_*(f)\le z\}},\qquad
+    \theta_j=2\mathbf1_{\{M_j(f)\le z\}}-1 .
+  \]
+  Each arc indicator is the average of one and a sign.
+  Expanding the product, we get
+  \begin{equation}\label{E:rc-signed-arcs}
+    \mathbf1_{\{M(f)\le z\}}
+    =2^{-m}\sum_{\mathcal I\subseteq\{0,\ldots,m-1\}}\theta_*
+    \prod_{j\in \mathcal I}\theta_j .
+  \end{equation}
+  The coefficients sum to one. Only one term needs every arc,
+  and its coefficient is $2^{-m}$. No independence is needed.
+
+  Integrate in $z$ from $-R$ to $R$, with $R=h^{-1}$.
+  Every proper term becomes a test of one $J_j$, bounded by
+  $2R$ and with Lipschitz constant at most $2(m+1)$. Indeed a
+  change of uniform size $\varepsilon$ moves each available maximum
+  by at most $\varepsilon$. Its factor changes by at most two on
+  an interval of length at most $\varepsilon$. An unavailable factor
+  is constant. This bound is uniform in the offers and in the
+  number of mesh sites. Apply~\eqref{E:rc-arc-test} to these tests.
+  Their weighted error is $O(h^\infty)$. The term requiring every
+  arc costs at most $4R\,2^{-m}=O(h^\infty)$.
+
+  The integral on the left is $R$ minus $M(f)$ clipped to
+  $[-R,R]$. Since $\max_i g_i=0$, $|M(f)|\le\|f\|_\infty$.
+  The cost of clipping the means is $O(h^\infty)$ by
+  \eqref{E:rc-arc-moments} and the bridge moments, using arbitrarily
+  high fixed orders. We have proved
+  \begin{equation}\label{E:rc-bridge-error}
+    \limsup_{L\to\infty}\sup_{|p|\le P}e_{L,h}(p)=O(h^\infty).
+  \end{equation}
+  Combining~\eqref{E:rc-bridge-speed} and~\eqref{E:rc-mean-error}
+  now gives
+  \[
+    \limsup_{L\to\infty}\sup_{|p|\le P}
+    \left|L[v_L(p/\sqrt L)-v]-\tfrac12\Lambda(p^2-D)\right|
+    \le C_P h^{1/3}+O(h^\infty).
+  \]
+  Let $h\downarrow0$ and then take $p=0$ for the untilted ring.
+  Finally~\eqref{E:goe-small-slopes} gives
+  $L[v(p/\sqrt L)-v]=\Lambda p^2/2+o(1)$ uniformly for $|p|\le P$.
+  Subtraction yields~\eqref{E:rc-speed-loss}.
+  This proves Proposition~\ref{P:rc-speed-limit}.
+\end{proof}
+
+\section{The stationary profile and the saturated width}\label{S:rc-bridge}
+
+For the KPZ equation on a periodic interval, Krug, Meakin and
+Halpin-Healy~\cite[Eqs.~(4), (11) and (13)]{krug.meakin.ea:92:amplitude}
+obtain the width $(AL/12)^{1/2}$ from the Gaussian stationary
+law. They take time to infinity first and use this formula as
+a prediction for growing surfaces. Here $A$ is the coefficient
+of distance in the mean squared height difference, our $D$ in
+Section~\ref{S:rc-speed-limit}.
+Foltin, Oerding, R\'acz, Workman and Zia~\cite[abstract]{foltin.oerding.ea:94:width}
+give the distribution of the squared width of a periodic random
+walk divided by its mean. They compare it with exact counts for
+a discrete model and with simulations of equilibrium and driven
+interfaces.
+
+Why should a random walk describe the surface left by falling cells?
+In Section~\ref{S:rc-speed-limit} we started the ring from a Brownian
+bridge to compute a speed. We shall now start the growth from a
+plane and find the bridge in the surface itself.
+
+Keep $0<\alpha\le1$, $u=p/\sqrt L$ and $H(i+L)=H(i)+Lu$.
+Remove the slope and pin the height at zero. Write
+\[
+  R_i=H(i)-ui,\qquad Z_L(i/L)=\frac{R_i-R_0}{\sqrt L},\qquad
+  W_L^2=W^2(R).
+\]
+Interpolate $Z_L$ linearly on the unit circle. At $p=0$ the width
+is the one in~\eqref{E:rc-three}. For Brownian motion $B$ with
+variance rate $D$ put $\beta(x)=B(x)-xB(1)$, $0\le x\le1$, and
+$\bar\beta=\int_0^1\beta(x)\,dx$.
+
+\begin{proposition}[The Brownian bridge on a large ring]\label{P:rc-bridge}
+  At each $L\ge3$ and real $p$ the pinned profile has a unique
+  stationary law, the same on both clocks. Use either this law or
+  the start $H_0(i)=ui$ observed at
+  \[
+    t/L^{3/2}\to\infty\quad\text{in Poisson time},\qquad
+    n/L^{5/2}\to\infty\quad\text{at fixed count}.
+  \]
+  As $L\to\infty$, for every bounded sequence of $p$,
+  \begin{align}
+    Z_L&\ \Longrightarrow\ \beta
+    \quad\text{in }C(\mathbb R/\Z),\label{E:rc-bridge-limit}\\
+    \frac{W_L^2}{L}&\ \Longrightarrow\
+    \int_0^1(\beta(x)-\bar\beta)^2\,dx .\label{E:rc-width-limit}
+  \end{align}
+  All fixed positive moments of $\|Z_L\|_\infty$ and $W_L^2/L$
+  converge. In particular,
+  \begin{equation}\label{E:rc-width-moments}
+    \frac{\E W_L^2}{L}\to\frac D{12},\qquad
+    \frac{\Var(W_L^2)}{L^2}\to\frac{D^2}{360},\qquad
+    \frac{\Var(W_L^2)}{(\E W_L^2)^2}\to\frac25 .
+  \end{equation}
+  \par\nobreak\noindent\hfill
+  {\normalfont\footnotesize\sffamily\color{black!55}%
+  proved on paper; Lean proof in progress}
+\end{proposition}
+
+Thus the squared width still has fluctuations of the order of
+its mean when the surface has reached stationarity.
+
+\begin{proof}
+  \textit{At fixed size.}\enspace
+  For the untilted ring see Lemma~\ref{L:stationary-width}. Here is
+  a construction that also works at nonzero slope. In a word of
+  sticky launches first visit $L-1,L-2,\ldots,1,0$ in this order.
+  The value at zero can now read every initial column. In residual
+  heights each launch adds at most $1+|u|$ to the maximum and
+  a step to a neighbour costs at most $|u|$. Hence
+  \[
+    \max_i R_i-R_0\le 2L(1+|u|).
+  \]
+  Repeat the launch at zero more than $5L(1+|u|)$ times.
+  Now zero leads every other column by more than $3L(1+|u|)$.
+  Finally visit $1,\ldots,L-1$ in order. Every final column can
+  read the high value at zero. No competing path that missed
+  it can catch up in $L-1$ steps. Pinning removes this common
+  value. The word alone determines the result.
+
+  In a two-sided sequence of launches look back in disjoint
+  blocks for this word. The number of trials has a geometric
+  law. Starting anywhere before a successful word gives the
+  same pinned profile today. This constructs a stationary law,
+  and coupling by the same launches gives uniqueness. All
+  moments are finite at fixed size since the oscillation grows
+  by at most $1+|u|$ per launch. The Poisson count is independent
+  of the word of sites and marks and tends to infinity. Thus
+  the same law is stationary and unique in Poisson time.
+
+  \medskip
+  \noindent\textit{Recognizing the bridge.}\enspace
+  We use Poisson time until we return to the fixed count below.
+  In the units of~\eqref{E:rc-tilted-step} write $A_s$ for the
+  operator over time $s$, $\Pi f=f-f(0)$ and $U_s=\Pi A_s$.
+  We may pin at each time cut since adding a constant to the
+  input adds the same constant to the output. With $\omega f$
+  the oscillation of $f$ we have
+  \begin{equation}\label{E:rc-pin-osc}
+    \omega(U_s f-U_s f')\le\omega(f-f'),\qquad
+    \omega(U_s f)\le\omega f+\omega(A_s0).
+  \end{equation}
+  Indeed every difference before pinning lies between the
+  minimum and maximum of $f-f'$.
+
+  The future uses the initial profile through maxima. One
+  maximum can test several sites at once. We shall recover its
+  law from expectations.
+  Put $M_g(f)=\max_i(f_i+g_i)$ for the offers
+  in~\eqref{E:rc-bridge-tests}. Given all the future arrivals,
+  let $a_{ij}$ be the best score from input $i$ to output $j$
+  in that interval. Write $U$ for its pinned operator. Then
+  \[
+    M_g(Uf)=M_{g'}(f)-M_{g''}(f),\qquad
+    g'_i=\max_j(a_{ij}+g_j),\qquad g''_i=a_{i0}.
+  \]
+  Both lists have a finite maximum. Constant shifts of offers
+  disappear in differences of expectations.
+
+  Start from the mesh restriction $\beta_L$ of an independent
+  bridge. For fixed $\tau\ge1$ cut the time into $n$ pieces of
+  length $h=\tau/n$. Compare starting from $\beta_L$ at time zero
+  and at time $h$, using the same later intervals. Conditioning
+  on these later intervals, the two lists above cost at most
+  $2e_{L,h}(p)$ in expectation. Move the starting time one
+  piece at a time up to $\tau$. Thus
+  \[
+    \sup_g\big|\E M_g(U_{\tau}\beta_L)-\E M_g(\beta_L)\big|
+    \le 2n e_{L,h}(p).
+  \]
+  By~\eqref{E:rc-bridge-error} the left side tends to zero.
+  Take the upper limit in $L$ first and then let $n\to\infty$.
+  This is where the uniformity in all offers matters.
+
+  To recover the joint distribution at finitely many sites take
+  $M=\max_j(f_{i_j}-z_j)$ and offer $w$ also at the pin.
+  The resulting maximum is $w\vee M$. For $b>0$,
+  \[
+    \frac{(0\vee M)-((-b)\vee M)}{b}
+    \le \mathbf1_{\{M\le0\}}
+    \le\frac{(b\vee M)-(0\vee M)}{b}
+    \le \mathbf1_{\{M\le b\}} .
+  \]
+  Take sites tending to distinct points away from zero. Each
+  bridge marginal there has a density, so $\max_j(\beta(x_j)-z_j)$
+  has no atom at zero. Take expectations, let $L\to\infty$ and
+  then $b\downarrow0$. This gives the joint laws of the bridge
+  in the limit. We can adjoin the value zero at the pin.
+
+  \medskip
+  \noindent\textit{One unit of time.}\enspace
+  The word at fixed size may take a long time to occur. After
+  one unit of time, with high probability, all the pinned outputs
+  are bounded and close at nearby sites, however rough the input.
+  Fix $|p|\le P$.
+  Given $\varepsilon>0$, choose $K<\infty$ and then, for each
+  $\eta>0$, choose $0<\delta<1/16$. We claim that for large $L$,
+  with probability at least $1-\varepsilon$,
+  \begin{equation}\label{E:rc-unit-profile}
+    \begin{gathered}
+      -K\le a_{ij}\le K\quad\text{for all pairs over one unit},\\
+      \omega(U_1 f)\le2K,\qquad
+      \sup_{\operatorname{dist}(y,y')\le2\delta}
+      |U_1 f(y)-U_1 f(y')|\le\eta
+      \quad\text{for every }f .
+    \end{gathered}
+  \end{equation}
+  Here $y,y'$ are mesh points. At distance $\delta$ the same
+  bound holds after interpolation.
+
+  Divide the unit into $k_0$ intervals of length $h=1/k_0$.
+  In the sixteen copies of the line used for~\eqref{E:rc-arc-cost}
+  take $\zeta=3\log k_0+C_\varepsilon$. Use both directions
+  of Proposition~\ref{P:tt-cost} on all intervals. The total
+  exceptional probability is at most $\varepsilon/2$. For fixed
+  $k_0$ and large $L$ the best line scores between sites at
+  distance at most $2h$ in one such interval are at least
+  \[
+    -E-C_P h .
+  \]
+  Indeed the physical velocity is at most $2/\sqrt L$, so
+  the quadratic cost divided by $\sqrt L$ is at most
+  $C hL^{3/2}/(L\sqrt L)=Ch$, and the tilt costs at most $2Ph$.
+  The duration condition in~\eqref{E:tt-upper-cost} holds
+  for large $L$.
+
+  For fixed $0<r\le1/16$, cut at successive displacements
+  $\lceil rL\rceil$ as in Section~\ref{S:rc-speed-limit}.
+  If $cr^2/h\ge3E$, all ring paths score at most $E$.
+  On the ring and on a line copy the score of any path
+  reaching distance $r$ from its output satisfies
+  \begin{equation}\label{E:rc-bridge-exit}
+    S\le 2E-cr^2/h .
+  \end{equation}
+  On the ring add the costs of the complete pieces and the
+  last piece. On the line use~\eqref{E:rc-arc-cost} on the
+  two sides of the first cut, with the cut inside the copy.
+  We take $L$ large after fixing $h,r$.
+
+  Set $r=1/16$ and $K=k_0(E+C_Ph)$. As $k_0\to\infty$,
+  $E\to0$. Fix $k_0$ so large that
+  \[
+    cr^2/h-2E>4K,\qquad 2h<r .
+  \]
+  All the short connections just obtained can be made in the
+  ring. A line path leaving its copy would violate the lower
+  bound on its score. Joining any two sites by rounding equal
+  steps along a shortest arc gives hops of length at most $2h$.
+  Thus $-K\le a_{ij}\le k_0E\le K$. Taking maxima gives the
+  oscillation bound in~\eqref{E:rc-unit-profile}.
+
+  For continuity it suffices to control the entries of the last
+  interval that can win. In each small interval raise all entries
+  below $-3K$ to $-3K$,
+  including missing entries. This leaves the scores over one
+  unit unchanged, since a path using one such entry has score
+  at most $-3K+(k_0-1)E<-K$. In the last interval, for two
+  close outputs choose lifts in one copy with both within $1/24$
+  of its centre. Fix an input. If either entry exceeds $-3K$,
+  \eqref{E:rc-bridge-exit} puts a lift of this input within
+  $r+2\delta$ of both outputs. With $\delta$ small these lifts
+  and the $r$-neighbourhoods lie inside the copy. For both
+  outputs the entries raised to the floor agree with those
+  on the line, since any path scoring above the floor stays
+  inside, with this same lift of the input. If both entries
+  equal the floor there is nothing to estimate.
+
+  Lemma~\ref{L:goe-compact} and~\eqref{E:goe-compact-1}, with
+  time scale $L^{3/2}$ and fixed duration $h$ in scaled units,
+  give a common modulus in probability for these line entries.
+  The tilt adds at most $P|y-y'|$ to the modulus. Taking the
+  maximum with a constant preserves the bound. Choose $\delta$
+  so the modulus is at most $\eta$ except with probability at
+  most $\varepsilon/2$ over all sixteen copies. The maximum
+  over inputs with any initial heights has the same modulus.
+  This proves~\eqref{E:rc-unit-profile}.
+
+  \medskip
+  \noindent\textit{A common short arc.}\enspace
+  With positive probability every best path passes close to zero
+  in the middle interval. The past then matters only on a short
+  arc, where the profile varies little.
+  Given $\eta>0$ we claim that some $\tau_0$ and $\gamma>0$ satisfy,
+  for all large $L$,
+  \begin{equation}\label{E:rc-bridge-block}
+    \mathbb P\{\omega(U_{\tau_0} f-U_{\tau_0} f')\le\eta
+    \text{ for every }f,f'\}\ge\gamma .
+  \end{equation}
+  Use~\eqref{E:rc-unit-profile} with $\varepsilon=1/4$ and
+  modulus $\eta/2$. Let $I$ and $I'$ be the closed arcs about
+  zero of radii $\delta$ and $\delta/3$. Take $M_*>4K+2$.
+  Use three intervals of lengths $1,h,1$. In the middle one
+  require the events shown in Figure~\ref{F:rc-return}.
+  \[
+    \begin{array}{ll}
+      E_1 & \text{Every path avoiding }I'\text{ scores at most }-M_*.\\
+      E_2 & \text{Some return from zero to zero in }I'
+      \text{ scores at least }-1.\\
+      E_3 & \text{Every path of lifted diameter at least }\delta/2
+      \text{ scores at most }-M_*.
+    \end{array}
+  \]
+
+  \input{figures/17-return}
+
+  First fix $h$ small enough that $E_2,E_3$ each have probability
+  at least $7/8$. Indeed use~\eqref{E:rc-arc-cost} with fixed
+  large $\zeta$ on the sixteen copies. Then $E\to0$ as $h\to0$.
+  In~\eqref{E:rc-bridge-exit} take $r=\delta/4$. A path of
+  diameter at least $\delta/2$ reaches this distance from the
+  output. The same estimate on a line confines a return of
+  score at least $-E$ to $I'$.
+
+  Next put $s=hL^{3/2}$. At this fixed $h$ take $D_0,K_0$
+  so large that
+  \[
+    D_0\linespan(s)\ge L,\qquad K_0 b(s)\ge(M_*+P)\sqrt L .
+  \]
+  This is possible since $b(s)\asymp s^{1/3}$. Apply
+  Lemma~\ref{L:rc-low}, which amplifies the shortfall of
+  Lemma~\ref{L:tt-shortfall}. Every path avoiding $I'$ lifts
+  into one interval of length at most one, so its tilt term
+  is at most $P$. Hence
+  $\mathbb P(E_1)\ge p(D_0,K_0)>0$.
+  We used the shortfall for all paths only to bound this
+  probability. The event $E_1$ itself reads only the exterior
+  clocks and is independent of $E_2$.
+
+  Both $E_1$ and $E_3$ are decreasing under insertion. A path
+  may stay at a new arrival without changing its range or losing
+  reward. By Lemma~\ref{L:tt-association},
+  \[
+    \mathbb P(E_1\cap E_2\cap E_3)
+    \ge \mathbb P(E_1)
+    \big[1-\mathbb P(E_2^c)-\mathbb P(E_3^c)\big]
+    \ge\tfrac34 p(D_0,K_0).
+  \]
+  Require also~\eqref{E:rc-unit-profile} on both outer intervals,
+  independently of the middle one. Pin after the first unit.
+  The middle return through zero and the last unit give every
+  final output a score at least $-1-K$. A path whose input to
+  the middle interval lies outside $I$ either avoids $I'$ there
+  or has diameter at least $\delta/2$. Including the other
+  intervals its score is at most
+  \[
+    2K-M_*+K<-1-K .
+  \]
+  Thus every final maximum reads the profile after the first
+  unit only on $I$. For two initial profiles the difference
+  before the final pin lies between the extremes on $I$ of
+  their difference after the first unit. Each profile varies
+  there by at most $\eta/2$. This proves~\eqref{E:rc-bridge-block}
+  with $\tau_0=2+h$.
+
+  \medskip
+  \noindent\textit{Stationarity and late observation.}\enspace
+  Take a stationary pinned profile $Z$ independent of the next
+  unit. By~\eqref{E:rc-unit-profile}, with probability at least
+  $3/4$ the oscillation after that unit is at most $2K$. On
+  the remaining event apply~\eqref{E:rc-pin-osc}. For $j\ge1$,
+  independence and stationarity give
+  \[
+    \|\omega Z\|_j
+    \le 2K+4^{-1/j}\|\omega Z\|_j
+    +2\big\|\|A_1 0\|_\infty\big\|_j .
+  \]
+  The last term is bounded uniformly in $L,p$ by
+  \eqref{E:rc-arc-moments}, since
+  $\|A_1 0\|_\infty\le\|A_1\beta_L\|_\infty+\|\beta_L\|_\infty$.
+  Thus all fixed moments of $\|Z\|_\infty\le\omega Z$ are
+  uniformly bounded. Also~\eqref{E:rc-unit-profile} with
+  arbitrary $\varepsilon,\eta$ gives tightness at any scaled
+  time at least one, by applying it on the last unit. In
+  particular the joint laws already found give
+  $U_{\tau}\beta_L\Rightarrow\beta$ for fixed $\tau\ge1$.
+
+  Evolve $Z$ and $\beta_L$ with the same clocks over $N$ blocks
+  of length $\tau_0$. A single success in~\eqref{E:rc-bridge-block}
+  keeps the profiles within $\eta$ from then on, by
+  \eqref{E:rc-pin-osc} and the pin at zero. For any test $\Psi$
+  bounded by one with Lipschitz constant one in the uniform norm,
+  take $\tau=N\tau_0$ fixed while $L\to\infty$. Then
+  \[
+    \limsup_{L\to\infty}
+    |\E\Psi(Z)-\E\Psi(\beta)|\le\eta+2(1-\gamma)^N .
+  \]
+  Let $N\to\infty$ and then $\eta\downarrow0$.
+  This proves~\eqref{E:rc-bridge-limit} at stationarity.
+
+  For the tilted plane start the residuals are zero.
+  Couple these residuals to the stationary profile. If
+  $t/L^{3/2}\to\infty$, there is room for any fixed $N$
+  blocks. At fixed count use the same sequence of sites and
+  marks as in the Poisson experiment. The probability of
+  failing to come within $\eta$ by launch $n$ is at most
+  \[
+    (1-\gamma)^N+
+    \mathbb P\{\operatorname{Poisson}(N\tau_0 L^{5/2})>n\}
+    \le (1-\gamma)^N+\frac{N\tau_0 L^{5/2}}n .
+  \]
+  A success persists at each subsequent launch. This bound
+  needs no independence of success and the count. Take limits
+  in the same order. This proves~\eqref{E:rc-bridge-limit}
+  for both clocks. By~\eqref{E:rc-pin-osc}, the oscillation
+  starting from zero is at most the sum of the initial and
+  final stationary oscillations. This gives the moment bounds
+  also for these two experiments.
+
+  \medskip
+  \noindent\textit{The width.}\enspace
+  Subtract the square of the mesh mean of $Z_L$ from the mesh
+  mean of $Z_L^2$. This gives $W_L^2/L$. The Riemann sums
+  converge under uniform convergence to a continuous profile.
+  Hence~\eqref{E:rc-bridge-limit} gives~\eqref{E:rc-width-limit},
+  and the higher moment bounds give convergence of moments.
+
+  To compute the constants in the periodic random walk law
+  of Foltin and coauthors~\cite[abstract]{foltin.oerding.ea:94:width},
+  put $Y=\beta-\bar\beta$. The increment variance at separation
+  $r\in[0,1]$ is $Dr(1-r)$. Integrate first in one endpoint
+  and then in both. Since $\int_0^1Y=0$,
+  \[
+    \E Y(x)^2+\int_0^1\E Y(y)^2\,dy=D/6,\qquad
+    \E Y(x)^2=D/12.
+  \]
+  Consequently $\E Y(x)Y(x+r)=D(r^2-r+1/6)/2$ on the circle.
+  For centred jointly Gaussian variables the covariance of their
+  squares is twice the square of their covariance, by comparing
+  fourth derivatives of the moment generating function. Thus
+  \[
+    \Var\left(\int_0^1Y(x)^2\,dx\right)
+    =\frac{D^2}{2}\int_0^1(r^2-r+1/6)^2\,dr
+    =\frac{D^2}{360}.
+  \]
+  Dividing by $(D/12)^2$ gives $2/5$. This proves
+  Proposition~\ref{P:rc-bridge}.
+\end{proof}
+
+Return to the line and keep the sticky fraction fixed. After
+subtracting $v(0)t$, what distribution do we see at a single
+column on the scale $t^{1/3}$?

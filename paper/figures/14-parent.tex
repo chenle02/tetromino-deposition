@@ -1,0 +1,42 @@
+% speed.tex, after the proof of L:power-translate.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \draw[->] (0,1.44) -- (10.7,1.44)
+    node[midway,above] {backward time on the sticky clock};
+    \foreach \l/\r/\title/\by in {0/2.18/later/0,4.14/6.36/{parent $I$}/c_h,8.32/10.5/earlier/2c_h}{
+    \draw (\l,.96) rectangle (\r,0);
+    \node at ({(\l+\r)/2},.48) {\title};
+    \node at ({(\l+\r)/2},-.44) {$\by$};
+    }
+    \node[anchor=east] at (-.16,.48) {clocks};
+    \node[anchor=east] at (-.16,-.44) {shift};
+    \foreach \x in {3.16,7.34}{
+    \draw[draw=sea,very thick,fill=sea!12] (\x-.98,0) rectangle (\x+.98,.96);
+    \node at (\x,.48) {new};
+    \draw[<->] (\x-.98,1.19) -- node[fill=white,inner sep=1pt] {$h$} (\x+.98,1.19);
+    \draw[gray,dashed] (\x-.98,-.06) -- (\x-.98,-2.73);
+    \draw[gray,dashed] (\x+.98,-.06) -- (\x+.98,-2.73);
+    }
+    \draw (0,-.85) -- (10.5,-.85);
+    \node[anchor=east] at (-.16,-1.39) {path for $F$};
+    \node[anchor=east] at (-.16,-2.31) {path for $F_{I,k}$};
+    \foreach \y/\one/\two in {-1.39/c_h/c_h,-2.31/{c_h-k}/{c_h+k}}{
+    \draw[->] (0,\y) -- (10.5,\y);
+    \node[fill=white] at (3.16,\y) {$\one$};
+    \node[fill=white] at (7.34,\y) {$\two$};
+    }
+    \draw (2.18,-2.78) -- (2.18,-2.95) -- (8.32,-2.95) -- (8.32,-2.78);
+    \node[below] at (5.25,-2.95) {sum of the two displacements $=2c_h$};
+  \end{tikzpicture}
+  \caption[Two ways through the inserted intervals]{%
+    Lemma~\ref{L:power-translate} fits two paths into one interval
+    of duration $T+2h$. The shifts apply to the original clocks.
+    Each heavy box contains fresh clocks for time $h$. The lower
+    rows give the spatial displacements required across those two
+    boxes, read from the output towards the past. The lengths in
+    the drawing are schematic. For averaging over translations
+    compare~\cite[Section~3]{benjamini.kalai.ea:03:first} and Section~17.4 of
+    the all-sticky draft~\cite{ballistic-kpz:26:draft}.}
+  \label{F:power-parent}
+\end{figure}

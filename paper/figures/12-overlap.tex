@@ -1,0 +1,47 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex,thick]
+    \node at (1.45,1.99) {\textbf{Past}};
+    \node at (4.35,1.99) {\textbf{At $s$}};
+    \node at (7.2,1.99) {\textbf{Future}};
+    \node at (11.04,1.99) {\textbf{Response at $t$}};
+    \draw[->] (.05,0) -- (3.05,0);
+    \fill (1.45,0) circle (2pt);
+    \node[above] at (1.45,.06) {Launch at $0$};
+    \node[below] at (1.45,-.06) {$F_s(0)=1$};
+    \node[draw=sea,fill=sea!8,align=center,inner sep=6pt] (past) at (4.35,0)
+    {Insert at $0$\\or omit};
+    \foreach \y/\site/\i in {.98/-1/1,-.98/1/2}{
+    \draw[->] (past.east) -- (6.12,\y) -- (8.77,\y);
+    \node[above] at (7.37,\y) {Launch at $\site$};
+    \node[below] at (7.37,\y) {Pair $\i$};
+    \node at (9.53,\y) {$\Delta^{(\i)}$};
+    \foreach \x in {-1,0,1}{
+    \draw[gray!65,thin] (11.72+.9*\x,\y-.35) -- (11.72+.9*\x,\y+.35);
+    \ifnum\x=\site
+    \fill[sea] (11.72+.9*\x,\y) circle (3.3pt);
+    \else
+    \ifnum\x=0
+    \fill[sea] (11.72,\y) circle (3.3pt);
+    \else
+    \draw[fill=white] (11.72+.9*\x,\y) circle (3.3pt);
+    \fi
+    \fi
+    }
+    }
+    \draw[sea,rounded corners=4pt] (11.39,-1.4) rectangle (12.05,1.4);
+    \foreach \x in {-1,0,1}{
+    \node at (11.72+.9*\x,0) {$\x$};
+    }
+    \node at (9.53,0) {$y$};
+  \end{tikzpicture}
+  \caption[Where the responses to an extra cell overlap]{One-cell E overlap in Lemma~\ref{L:overlap}.
+    Start from zero on a six-site ring.
+    Each pair uses the same launches with and without the extra cell.
+    The pairs share the past and draw their futures independently.
+    A filled point means one extra unit, an open point zero.
+    Only site $0$ contributes to the product in this example.
+    The two futures represent the two conditional expectations
+    in the covariance identity of Last and Penrose~\cite[Theorem~1.5]{last.penrose:11:poisson}.}
+  \label{F:future-overlap}
+\end{figure}

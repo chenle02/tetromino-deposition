@@ -1,0 +1,37 @@
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \foreach \x/\keep/\title/\v in {0/1/{With $e$}/5,6.84/0/{Delete $e$}/0}{
+    \begin{scope}[xshift=\x cm]
+      \node at (0,5.93) {\textbf{\title}};
+      \draw (-2.48,0) -- (2.48,0);
+      \foreach \j in {0,...,4}{
+      \draw (.5,\j) rectangle ++(1,1);
+      }
+      \foreach \i in {-1,0,1,2}{
+      \node[below] at (\i,-.06) {$\i$};
+      }
+      \ifnum\keep=1
+      \draw[very thick,fill=sea!18] (-.5,4) rectangle ++(1,1);
+      \node at (0,4.5) {$e$};
+      \draw[sea,very thick] (-.5,5) -- (.5,5);
+      \draw[gray,densely dashed] (-1.74,5) -- (-.5,5);
+      \draw[<->] (-1.68,.04) -- (-1.68,4.96);
+      \node[fill=white] at (-1.68,2.5) {$5$};
+      \else
+      \draw[sea,very thick] (-.5,0) -- (.5,0);
+      \fill (0,0) circle (2.3pt);
+      \fi
+      \node at (0,-1.04) {Height at $0$ is $\v$};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[The height lost on deleting one launch]{The deletion in Remark~\ref{R:loss-cap}. From flat,
+    with adjacent exterior columns silent, launch five single cells
+    under E at $1$, then one at $0$. The side contact of $e$ has
+    path weight zero, yet deleting $e$ costs five units of height.
+    The same construction works with any positive stack height.
+    This is the deletion cost we will have to control when adapting
+    the argument of Benjamini, Kalai and Schramm~\cite[Section~3]{benjamini.kalai.ea:03:first}.}
+  \label{F:deletion-loss}
+\end{figure}

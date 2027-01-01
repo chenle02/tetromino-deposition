@@ -1,0 +1,3957 @@
+\chapter{How can a moving discrepancy control the variance?}\label{S:discrepancy}
+
+Raise the surface one unit everywhere to the right of a bond.
+Drop the same pieces at the same anchors on the two surfaces.
+On integer profiles the difference remains a single step.
+Its location tells us whether any maximizing path to the height
+we see now started to the right of the original bond.
+
+\readinghead{A first reading}
+In Chapter~\ref{S:sublinear} we removed a launch. Now insert
+one and watch its effect in two independent futures. What
+changes if the initial slopes are random as well?
+
+\paragraph*{One extra piece.}
+Start with Sections~\ref{S:step-motion} and~\ref{S:overlap}.
+From a flat start, each unit of the increase from the extra
+piece affects an interval of columns on the line. The overlap
+of the intervals in the two futures gives the variance.
+Lemma~\ref{L:variance-constants} gives the two constants in~\eqref{E:line-variance} for every jar. For the power bound
+\eqref{E:every-jar} we use two competing paths in
+Section~\ref{S:every-jar}.
+For random starts, Sections~\ref{S:current-covariance}
+and~\ref{S:slope-exclusions} ask which covariance terms we must
+keep and which slope laws could be invariant. See~\ref{S:obs-distance}
+for a test of a proposed variance identity.
+
+\paragraph*{Two thirds from stationary slopes.}
+Use Figure~\ref{F:variance-routes} to read
+Sections~\ref{S:two-thirds} and~\ref{S:two-strips}.
+For a jar with $p > 0$, \bookcond{H1}--\bookcond{H3} give the upper bound
+of order $t^{2/3}$ for the flat variance. Adding \bookcond{H4} gives
+the matching lower bound. The hypotheses together remain
+open for every jar. The proofs of Theorem~\ref{T:tt-order}
+for the single cell and Theorem~\ref{T:sh-order} for two
+four-cell rules use no such assumptions.
+Section~\ref{S:exclusion-check} verifies them for a different
+growth rule.
+
+For one cell under E, the two strips give another upper bound
+under \bookcond{R3} and \bookcond{H3}. Both remain open on an interval of tilts.
+Read Lemma~\ref{L:strip-upper} and Remark~\ref{R:strip-tilts}
+first, then turn to the proposed tests for their inputs.
+Compare Proposition~\ref{P:unit-increments} with
+Proposition~\ref{P:unit-obstruction} before using the test at
+one bond. Entries~\ref{S:obs-centre}--\ref{S:obs-window} explain
+what can go wrong when we change a past launch or a sign on a ring.
+
+\paragraph*{Rare sticky arrivals.}
+Section~\ref{S:variance-exit} returns to the single cell and
+the clock of Section~\ref{S:rare-sticky}. Starting flat, which
+way does the column variance first depart from the random
+deposition value?
+
+Some comparisons use Chapters~\ref{S:power-speed}--\ref{S:tt-chapter}
+and~\ref{S:mix-chapter}. What those chapters take from here
+does not depend on these comparisons.
+
+\section{A step and the path that sees it}\label{S:step-motion}
+
+Unless we specify a ring, we work on $\Z$ with independent rate-one
+Poisson clocks at the anchors and independent marks of law $\mu$.
+The clocks and marks are independent of the initial data. Recall
+the mean area $\bar{a}$, mean width $\bar{w}$ and interacting mass
+$p$ from~\eqref{E:jar-means} and~\eqref{E:jar-masses}. We use
+the maps~\eqref{E:landing} on real profiles without a floor
+constraint. Write $U_{0,t}$ for the evolution up to time $t$.
+Use the same orientation of the bonds as in~\eqref{E:stationary-bonds}.
+For a start from $h$ and for a flat start put
+\begin{equation}\label{E:discrepancy-bonds}
+  H_t^h=U_{0,t}h,\qquad F_t=H_t^0,\qquad
+  G^h_t(i)=H^h_t(i+1)-H^h_t(i).
+\end{equation}
+We leave off $h$ when the start is understood. Given gradients,
+pin the initial height by $h(0)=0$. The rightmost starting site
+among maximizing paths in~\eqref{E:path-maximum} is $Z^h_t(y)$
+for an output at $(y,t)$. All these choices are finite by
+Lemma~\ref{L:graphical}.
+The analogue in exclusion is the second class particle
+of Bal\'azs and Sepp\"al\"ainen~\cite[Theorem~2.2]{balazs.seppalainen:07:exact}.
+We check that a step remains a single step even across a
+footprint.
+
+%
+\begin{lemma}[A moving discrepancy]\label{L:step-motion}
+  Common clocks preserve the order $G^h_0\le G^k_0$ of real gradients.
+  For integer gradients put $h^{[i]}(z)=h(z)+\mathbf1_{\{z>i\}}$.
+  There is a unique integer bond $Q^h_t(i)$ such that
+  \begin{equation}\label{E:step-motion}
+    H^{h^{[i]}}_t(y)-H^h_t(y)
+    =\mathbf1_{\{Q^h_t(i)<y\}}=\mathbf1_{\{Z^h_t(y)>i\}} .
+  \end{equation}
+  It starts at $i$ and moves by at most four sites at a time.
+  A Poisson variable of mean $(1+\bar{w})t$ stochastically
+  dominates the number of moves by time $t$.
+  For two integer gradient profiles,
+  \[
+    G^h_0\le G^k_0,\quad i\ge j
+    \quad\Longrightarrow\quad Q^h_t(i)\ge Q^k_t(j).
+  \]
+  In particular, $Q^0_t(0)$ has the law of $-Z^0_t(0)$.
+\end{lemma}
+
+\begin{proof}
+  The order means that $k - h$ is nondecreasing. At anchor $a$ the
+  new difference is constant on the written interval. Subtracting
+  the two landing maxima puts this value between the old differences
+  at $a - 1$ and $a + w$. The exterior values stay fixed. This argument
+  for finite words passes to the line by~\eqref{E:chain-bound}.
+
+  For the initial unit step the differences also stay in $\{0,1\}$
+  by integrality and Lemma~\ref{L:one-map}. A launch can move the
+  boundary only if the old boundary is in $[a-1,a+w-1]$, and the
+  new one is in the same interval. At any successive boundary the
+  candidate clocks thinned by mark have total rate $1+\bar{w}$.
+  By independent increments at successive candidate times we can
+  follow the boundary without explosion, counting even candidates
+  that leave it fixed. Between candidates the step is preserved,
+  as is seen on each finite search.
+
+  All path scores differ by integers. An old maximizer starting
+  to the right of $i$ gains one. If none starts there, any path
+  that gains can at best tie the old maximum. This proves
+  \eqref{E:step-motion}. Adding the nondecreasing function $k - h$
+  to initial path scores moves the rightmost maximizer weakly right,
+  which proves the comparison. For flat data, translation gives
+  $\mathbb{P}\{Q^0_t(0)<y\}=\mathbb{P}\{Z^0_t(0)>-y\}$.
+  This proves Lemma~\ref{L:step-motion}.
+\end{proof}
+
+\input{figures/12-step-motion}
+
+\begin{remark}[A single step for real gradients, refuted]\label{R:step-real}
+  For the one-cell E rule take heights $(0,0,1/2)$ at $i-1,i,i+1$.
+  A launch at $i$ gives height $1$ without the initial step at $i$
+  and $3/2$ with it. Both adjacent bonds now carry a difference
+  of $1/2$. On a periodic ring even an initial change of a single
+  bond is impossible because the gradients sum to zero.
+\end{remark}
+
+We locate the path by changing the tilt. Compare the change
+of density in Bal\'azs, Komj\'athy and
+Sepp\"al\"ainen~\cite[Section~3]{balazs.komjathy.ea:12:microscopic}. Here we can score
+the same path from each of two deterministic starts.
+
+%
+\begin{lemma}[Location from tilted speeds]\label{L:step-speed}
+  Let $p > 0$ and $Z=Z^0_t(0)$. For every $\varepsilon > 0$ there are
+  $c, C > 0$ such that for $t\ge1$,
+  \[
+    \mathbb{P}\{Z/t\notin
+    [v'_-(0)-\varepsilon,v'_+(0)+\varepsilon]\}\le Ce^{-ct}.
+  \]
+  Conditional on differentiability at zero,
+  $\E|Q^0_t(0)+tv'(0)|=o(t)$. Conditional on
+  $v(u)\le v(0)+du+Ku^2$ near zero for both signs of $u$, we have
+  $d=v'(0)$ and
+  \[
+    \E|Q^0_t(0)+td|=O\big(t^{3/4}\log^{1/4}(2+t)\big).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Write $A_t(u)$ for the height at zero from $h(z)=uz$.
+  Evaluating the flat maximizing path gives
+  $A_t(u)\ge A_t(0)+uZ$. By Lemma~\ref{L:tilt-dependence} choose
+  $u > 0$ with secant slope from zero below $v'_+(0)+\varepsilon/2$.
+  On the right tail at least one of $A_t(u),A_t(0)$ differs from
+  its linear asymptote by more than $u\varepsilon t/4$. Apply
+  \eqref{E:speed-deviation} twice. Use $u < 0$ with secant slope
+  above $v'_-(0)-\varepsilon/2$ for the other tail.
+  The depth bound \eqref{E:chain-bound} gives a bounded second
+  moment for $Z/t$ over $t\ge1$, so differentiability yields
+  convergence in mean. Use Lemma~\ref{L:step-motion}.
+
+  With the quadratic support, convexity forces both derivatives
+  to equal $d$. For small $\tiltstep>0$,
+  \[
+    \tiltstep|Z-dt|\le
+    \max_{\iota=\pm1}
+    \{A_t(\iota\tiltstep)-A_t(0)-\iota\tiltstep dt\}.
+  \]
+  By~\eqref{E:score-deficit} each term has mean at most
+  $Kt\tiltstep^2+C\sqrt{(1+t)\log(2+t)}$. Integrating
+  \eqref{E:score-tail} bounds the mean absolute centred errors
+  of the three scores by $C\sqrt{1+t}$ uniformly in $\tiltstep$.
+  Take $\tiltstep=(\log(2+t)/t)^{1/4}$ for large $t$ and divide by it.
+  This proves Lemma~\ref{L:step-speed}.
+\end{proof}
+
+\section{An extra piece and two independent futures}\label{S:overlap}
+
+Chapter~\ref{S:sublinear} considers deleting an arrival. Here we
+insert one, and keep track of all affected sites. Work from zero
+on the line or on an admissible ring. At a deterministic time
+$0 < s < t$ insert an independent mark $g$ at anchor zero, or leave
+the profile alone. Use the same future for the two profiles.
+Let $\Delta(y)$ be the inserted minus the original height at $y$
+at time $t$. Set
+\[
+  K(y)=\E[\Delta(y)\mid\text{past through }s,g],
+  \qquad \mathcal{O}_t(s)=\E\sum_y K(y)^2 .
+\]
+Two copies of this experiment share the past and $g$, and use
+conditionally independent futures. In each copy the inserted and
+original profiles still share all launches after $s$.
+The variance formula is the time-ordered case of the Poisson
+covariance identity of Last and Penrose~\cite[Theorem~1.5]{last.penrose:11:poisson}.
+We give the proof for these clocks and separate the units
+made by a single landing.
+
+%
+\begin{lemma}[Overlap formula]\label{L:overlap}
+  On either domain,
+  \begin{equation}\label{E:future-overlap}
+    \Var F_t(0)=\int_0^t\mathcal{O}_t(s)\,ds,\qquad
+    \mathcal{O}_t(s)=\E\sum_y\Delta^{(1)}(y)\Delta^{(2)}(y).
+  \end{equation}
+  On the line list the $m$ unit increases made by the insertion,
+  in increasing column order. For a unit at $z$, with profiles
+  $h$ just before that unit and $h'=h+\mathbf1_{\{z\}}$ just after,
+  form the interval
+  \[
+    I=(Q^h_{t-s}(z-1),Q^{h'}_{t-s}(z)]\cap\Z
+  \]
+  using each copy's future starting at $s$. Then
+  \begin{equation}\label{E:step-intervals}
+    \mathcal{O}_t(s)=\E\sum_{i,j=1}^m
+    |I_i^{(1)}\cap I_j^{(2)}|.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Average over the future on a ring, pass to the line, then
+  split the response into units. With height semigroup $P_s$,
+  generator $\heightgenerator$, $f(h)=h(0)$ and $u=P_{t-s}f$,
+  \begin{align*}
+    \frac{d}{ds}P_s[(P_{t-s}f)^2](0)
+    &=P_s[\heightgenerator(u^2)-2u\heightgenerator u](0)\\
+    &=\sum_{a,g}\mu(g)\E
+    \big(u(T_{a,g}F_s)-u(F_s)\big)^2 .
+  \end{align*}
+  Here $0$ denotes the zero profile and $T_{a,g}$ the launch
+  map. The bound $4n$ after $n$ launches justifies termwise
+  differentiation of the Poisson series. Translating $a$ to
+  zero sends the target to $-a$. The difference averages over
+  the future, so the derivative equals $\mathcal{O}_t(s)$.
+  Integrate from $0$ to $t$ and use conditional independence.
+
+  Take growing rings with centred representatives, padding by zero.
+  Couple the past and both futures as in Lemma~\ref{L:clock-coupling}.
+  All four searches agree eventually with the line at fixed $s, t, y$.
+  Insertion adds just one layer of inputs. By Lemma~\ref{L:one-map},
+  $0\le\Delta^{(i)}(y)\le M$, the largest immediate gain. By~\eqref{E:flat-depth} and the same chain count on rings,
+  $\E M^4\le C_t$ uniformly in $s$ and width.
+
+  A nonzero response requires a path to the footprint. With
+  $n=\lceil(|y|-3)_+/4\rceil$, Cauchy--Schwarz and~\eqref{E:chain-bound} give
+  \[
+    \E[\Delta^{(1)}(y)\Delta^{(2)}(y)]
+    \le(\E M^4)^{1/2}\big((24t)^n/n!\big)^{1/2}.
+  \]
+  This is summable in $y$. The fourth moments give convergence
+  of each expectation and of the variances. We may therefore
+  pass through the sum and integral.
+
+  Finally, $h^{[z-1]}=(h')^{[z]}$. Subtract the two step identities
+  \eqref{E:step-motion}. The response to the unit at $z$ is
+  nonnegative by order preservation, hence equals $\mathbf1_I$.
+  Telescope over the list, then multiply the two sums and sum over
+  sites. Different units can contribute to the same intersection.
+  This proves Lemma~\ref{L:overlap}.
+\end{proof}
+
+\input{figures/12-overlap}
+
+Keeping the square of the mean insertion gives the first
+term of the variance expansion of Last and Penrose~\cite[Theorem~1.1]{last.penrose:11:poisson}.
+For the expected sum we use the Mecke formula~\cite[(2.11)]{last.penrose:11:poisson}
+as in Lemma~\ref{L:loss-mass}. For the sticky cell compare the
+logarithmic bound of Penrose~\cite[Section~2]{penrose:08:growth}.
+
+%
+\begin{lemma}[A lower bound at small interacting mass]\label{L:overlap-lower}
+  Fix any jar. Let $r = t - s$, $R=\lceil28pr+64\rceil$ and let
+  $B_R$ be the ball about zero in the line or the cyclic distance.
+  For $0 < s < t$,
+  \begin{equation}\label{E:insertion-local}
+    \bar{a}\le\E\sum_y K(y)\le16+3840e,\qquad
+    \E\sum_{y\notin B_R}K(y)\le1/20 .
+  \end{equation}
+  On the line and every admissible ring, for $t\ge0$,
+  \begin{equation}\label{E:insertion-log}
+    \boxed{\displaystyle
+    \Var F_t(0)\ge\frac{\bar{a}^2}{150}\,
+    \frac{\log(1+pt)}p .}
+  \end{equation}
+  At $p = 0$ the quotient means $t$.
+\end{lemma}
+
+\begin{proof}
+  We compute the expected total gain. It will suffice to
+  keep all but $1/20$ of it within distance $R$.
+
+  \medskip
+  \noindent\textit{Step 1.~}On the ring let $\nu_n$ be the mean
+  at zero after $n$ launches. Translate the inserted anchor
+  uniformly around the ring. Conditional on the times, the letters
+  are independent with their usual law in every rank. Thus,
+  \[
+    \E\sum_y K(y)=L\E(\nu_{N+1}-\nu_N)
+    =\frac{d}{dt}\E F_t(0),\qquad N\sim\mathrm{Pois}(Lt).
+  \]
+  In the last rank the total increase is at least the area.
+  As in Lemma~\ref{L:loss-mass}, apply \eqref{E:slope-drift}
+  on short intervals and use \eqref{E:slope-first-upper}. For $p > 0$,
+  \[
+    \bar{a}\le L\E(\nu_{N+1}-\nu_N)
+    \le4(1-p)+16p+3840e\sqrt p\le16+3840e .
+  \]
+  At $p = 0$ the rate is $\bar{a}$. Let $M$ be the largest
+  immediate gain. For a single response the Cauchy--Schwarz
+  estimate in the proof of Lemma~\ref{L:overlap} uses
+  $(\E M^2)^{1/2}$ in place of $(\E M^4)^{1/2}$.
+  This passes the bounds to the line.
+
+  \medskip
+  \noindent\textit{Step 2.~}Follow the changes from $[0,w-1]$.
+  A width-one S launch preserves differences. For each interacting
+  launch with $[a-1,a+w(G_g)]$ meeting the current interval,
+  include the whole footprint, keeping the old sites.
+  The interval always contains all differences, since the
+  two copies write the same heights when their inputs agree.
+  With ends $l, b$, the possible extending anchors satisfy
+  \[
+    b-2\le a\le b+1\quad\text{on the right},\qquad
+    l-4\le a\le l-1\quad\text{on the left}.
+  \]
+  Each extension is at most four. On a ring use integer lifts
+  until coverage. Even if one launch extends both sides, at most
+  four clocks per side can extend the interval.
+
+  Given the past and inserted mark, count extensions $N_r$ on
+  one side. The rate is at most $4p$. Bounding the drift of
+  $e^{N_r}$, first stopped at a finite count, gives conditionally
+  \[
+    \E e^{N_r}\le e^{4pr(e-1)},\qquad
+    \mathbb{P}\{4N_r\ge d-3\}\le e^{7pr-(d-3)/4}.
+  \]
+  Reaching distance $d > 3$ on that side requires $4N_r\ge d-3$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Sum over both sides.
+  By~\eqref{E:landing} the immediate maximum gain $M$ is at
+  most four plus, for an interacting mark, at most five absolute
+  gradients. Independence and~\eqref{E:slope-first-upper} give
+  $\E M\le4+1920e\sqrt p\le5300$, also at $p = 0$.
+  Each affected residue outside the ball has a lift outside
+  $[-R,R]$, even at coverage. Thus,
+  \[
+    \E\sum_{y\notin B_R}K(y)
+    \le10600\sum_{d>R}e^{7pr-(d-3)/4}
+    \le\frac{10600e^{-61/4}}{e^{1/4}-1}<\frac1{20}.
+  \]
+  Cauchy--Schwarz on the ball and Jensen's inequality give
+  \[
+    \mathcal{O}_t(s)\ge\frac{(\bar{a}-1/20)^2}{2R+1}
+    \ge\frac{(19/20)^2\bar{a}^2}{56pr+131}
+    \ge\frac{\bar{a}^2}{150(1+pr)}.
+  \]
+  Integrate \eqref{E:future-overlap}.
+  This proves Lemma~\ref{L:overlap-lower}.
+\end{proof}
+
+Now apply the covariance identity of Last and Penrose in reverse
+time. We shall use the growth and gap comparison of
+Chapter~\ref{S:neighbours}, adapted there from
+Chatterjee~\cite[Section~2]{chatterjee:21:existence}.
+
+\begin{lemma}[Variance bounds uniform in the jar]\label{L:variance-constants}
+  Start flat on the line or an admissible ring with the Poisson
+  clocks. For every jar and $t\ge0$,
+  \[
+    \frac{\bar{a}^2}{146}\log(1+t)\le\Var F_t(0)\le240\,000t .
+  \]
+  For a jar of single cells alone, $\Var F_t(0)\le60t$.
+\end{lemma}
+
+For the upper bound we first reveal the last launches.
+This lets us choose a column before averaging over the past.
+Write $T_{a,g}h$ for the profile after a launch with anchor
+$a$ and mark $g$ acts on $h$ as in Lemma~\ref{L:landing}.
+
+\begin{prooflemma}[An insertion with the future fixed]\label{L:reverse-insertion}
+  Start flat on an admissible ring with Poisson clocks.
+  Write $m(s)=\E F_s(0)$, $\sigma_Y(s)=\E|F_s(1)-F_s(0)|$ and let
+  $\nu$ be the noninteracting growth rate of Chapter~\ref{S:neighbours}. For $0 < s < t$ run
+  the transposed process of~\eqref{E:transpose} from its seed
+  for time $t - s$ to get $f$. Independently take $h = F_s$.
+  For a launch $i=(a,g)$ put
+  \[
+    Z_f(h)=\max_x\{f(x)+h(x)\},\qquad
+    d_i(f)=\E_h[Z_f(T_{a,g}h)-Z_f(h)]\ge0 .
+  \]
+  Then
+  \begin{align*}
+    \Var F_t(0)&=\int_0^t\sum_{a,g}\mu(g)\E_f d_i(f)^2\,ds,\\
+    m'(t)&=\sum_{a,g}\mu(g)\E_f d_i(f).
+  \end{align*}
+  The noninteracting terms in $m'(t)$ contribute at least $\nu$.
+  For those terms $d_i(f)\le4$. For interacting marks of width $w$,
+  \[
+    d_i(f)\le4+(w+1)\sigma_Y(s)/2 .
+  \]
+  For single cells the two bounds are $1$ under S and the
+  expected rise at an E launch on $F_s$ under E.
+\end{prooflemma}
+
+\begin{proof}
+  Apply the differentiation in Lemma~\ref{L:overlap}
+  to the transposed process with the maximum as terminal value.
+  By Lemma~\ref{L:transpose} its variance is the one on the left.
+  Reversing the remaining word gives conditional mean $\E_h Z_f(h)$.
+  A transposed launch at $f$ changes this mean by $d_i(f)$, since
+  the launch can be applied to $h$ instead. The maximum after $k$
+  launches is at most $4k$, so the same differentiation is valid.
+  The second identity follows by inserting an independent letter
+  at time $s$ as in Lemma~\ref{L:overlap-lower}.
+
+  For a vertical addition the gain is at most its size, with
+  equality at an anchor maximizing $f + h$. Sum over anchors
+  before averaging to get the lower bound $\nu$.
+
+  For an interacting mark use $f$ alone to choose $j$ maximizing
+  $f(a+j)+\piecetop_j$ on the footprint. If the maximum is
+  $-\infty$, the gain is zero.
+  Otherwise the common landing row in~\eqref{E:landing} makes
+  $a + j$ a best new site on the footprint. The old score at that
+  site bounds the gain by the rise there. This gives the E
+  bound for one cell.
+
+  In general walk from $a + j$ to both ends of $[a-1,a+w]$.
+  The rise is at most four plus the sum of the positive
+  increments on these walks. Given $f$ the $w + 1$ edges are
+  fixed. Each positive part has mean $\sigma_Y(s)/2$ by translation.
+  This proves Lemma~\ref{L:reverse-insertion}.
+\end{proof}
+
+\begin{proof}[\proofmark{variance-constants}Proof of
+  Lemma~\ref{L:variance-constants}]
+  In the proof of Lemma~\ref{L:overlap-lower} we obtained
+  \[
+    \mathcal{O}_t(s)\ge\frac{(19/20)^2\bar{a}^2}{56p(t-s)+131}
+    \ge\frac{\bar{a}^2}{146(1+t-s)} .
+  \]
+  Integrate \eqref{E:future-overlap}.
+
+  For the upper bounds work on the ring. We use the mean
+  gap over time and the gap at $t$ for different factors.
+  If $p = 0$ the variance is $t\E J^2$ for a vertical addition
+  $J$. Suppose $p > 0$.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use Lemma~\ref{L:reverse-insertion}
+  and its notation. Let $N(s)\ge\nu$ be the noninteracting
+  contribution to $m'(t)$. Since $w\le4$, bounding one factor
+  of each square gives
+  \[
+    \sum_{a,g}\mu(g)\E_f d_i(f)^2
+    \le4N(s)+(4+5\sigma_Y(s)/2)\big(m'(t)-N(s)\big).
+  \]
+  The right side is nonincreasing in $N(s)$. Inserting $\nu$ and integrating gives
+  \[
+    \Var F_t(0)\le4\nu t+(m'(t)-\nu)
+    \left(4t+\frac52\int_0^t\sigma_Y(s)\,ds\right).
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Bound the two factors.
+  Write $\interactingwidth=\sum_{g\ \mathrm{interacting}}\mu(g)w(G_g)$,
+  so $p\le\interactingwidth\le4p$.
+  For the upper bound apply the same two walks at the
+  specified output for each of the $w$ covering anchors.
+  For the lower bound each written column reads at least
+  one neighbour without loss by~\eqref{E:landing}. For $w\ge2$
+  choose one sharing a row, possible by connectedness. For
+  $w = 1$ use rule E.
+  Each anchor therefore contributes at least $\sigma_Y(s)/2$
+  for that mark, giving
+  \[
+    \interactingwidth\sigma_Y(s)/2\le m'(s)-\nu\le \interactingwidth(4+5\sigma_Y(s)/2).
+  \]
+
+  Take $\theta=\sqrt p/4$. As in Lemma~\ref{L:slope-drift},
+  the vertical additions cost at most $16\theta^2=p$ per unit
+  time in $\log\E\exp\{\theta(F_s(0)-\nu s)\}$. A spanning tree
+  uses at least $w - 1$ horizontal edges, leaving at most $5 - w$
+  rows. By~\eqref{E:landing} add $5 - w$ to the largest of at most
+  $w + 2$ inputs. Summing their exponentials and using translation
+  bounds the cost per covering anchor per unit rate by
+  \[
+    (w+2)e^{(5-w)/4}-1\le15/2\qquad(1\le w\le4).
+  \]
+  Integration and Jensen's inequality give
+  \[
+    m(s)-\nu s\le(p+15\interactingwidth/2)s/\theta\le34\interactingwidth s/\sqrt p .
+  \]
+  Thus, the average of $\sigma_Y$ on any $[0,T]$ is at most $68/\sqrt p$.
+  By~\eqref{E:slope-ages}, $\sigma_Y(t)\le\sigma_Y(t+s)+\sigma_Y(s)$.
+  Average over $0 \le s \le T$ and let $T \to \infty$. Thus,
+  \[
+    \sigma_Y(t)\le136/\sqrt p,\qquad
+    m'(t)-\nu\le16p+1360\sqrt p\le1376\sqrt p .
+  \]
+  In the integral use the average bound, with $(5/2)\cdot68=170$. Thus,
+  \[
+    \Var F_t(0)
+    \le\big[16+(4\sqrt p+170)\cdot1376\big]t
+    \le239\,440t .
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}For single cells we can retain
+  the exact rate.
+  Write $a(s)$ for the expected rise at an E launch on $F_s$.
+  Then $\sigma_Y(s)/2\le a(s)\le1+\sigma_Y(s)$ and
+  $m'(s)=1-p+pa(s)$. Use the last assertion of
+  Lemma~\ref{L:reverse-insertion}.
+  Since $a(s)\ge1$ and $N(s)\ge1-p$, the integrand is now at most
+  \[
+    N(s)+a(s)\big(m'(t)-N(s)\big)\le1-p+pa(t)a(s).
+  \]
+  With $\theta=\sqrt p$ the centred exponential rate is at most
+  \[
+    (1-p)(e^\theta-1-\theta)+p(e^\theta+1)\le(e+1)p .
+  \]
+  Indeed, the E maximum has input weights $1, 0, 0$ in
+  Lemma~\ref{L:landing}. Use $e^\theta-1-\theta\le(e-2)\theta^2$
+  and $e-e^\theta\ge(1-\theta)(1+\theta)$.
+  Hence, the average of $a$ on $[0,T]$ is at most $(e+1)/\sqrt p$.
+  The same averaging of~\eqref{E:slope-ages} gives
+  $\sigma_Y(t)\le4(e+1)/\sqrt p$. Consequently,
+  \[
+    \Var F_t(0)\le\bigl(1-p+(e+1)(\sqrt p+4(e+1))\bigr)t\le60t ,
+  \]
+  where the coefficient is largest at $p = 1$.
+  Lemma~\ref{L:clock-moments} passes both upper bounds to the line.
+  This proves Lemma~\ref{L:variance-constants}.
+\end{proof}
+
+%
+\paragraph*{An overlap criterion (conditional).}
+For flat data on the line, \eqref{E:future-overlap} makes variance
+of order $t^{2/3}$ equivalent to
+\begin{equation}\label{E:overlap-condition}
+  c t^{-1/3}\le\frac1t\int_0^t\mathcal{O}_t(s)\,ds
+  \le C t^{-1/3}\qquad(t\ge1)
+\end{equation}
+for some $0<c\le C<\infty$. It suffices by integration to bound
+$\mathcal{O}_t(s)$ above by $C(1+t-s)^{-1/3}$ throughout and below
+by $ct^{-1/3}$ on $[t/3,2t/3]$. An average tending to zero is
+equivalent to $o(t)$ variance.
+
+For a single cell at each fixed $p = \alpha > 0$,
+Theorem~\ref{T:tt-order} and~\eqref{E:future-overlap} give
+\eqref{E:overlap-condition}. For the bounded range of $t\ge1$
+before the theorem applies, use \eqref{E:line-variance}.
+To see the dependence on $p$, divide the bounds in~\eqref{E:mix-conclusion-U} by $t$.
+
+\paragraph*{A shortcut from the average response (refuted).}
+A deterministic mass $1/k$ at each of $k$ sites and a unit mass
+at one uniformly chosen site have identical mean profiles. Their
+expected sums of squares are $1/k$ and one. This rules out deducing
+an upper bound of order $1/k$ from that mean alone. The example
+tests the inequality without assuming either profile occurs in
+deposition.
+
+\section{Current and spatial covariance}\label{S:current-covariance}
+
+There is another use for a moving step. Under a suitable initial
+law, changing one bond samples exactly the covariance between that
+bond and a later one. We first identify the terms in the variance
+that such a sampling rule would have to recover.
+
+%
+%
+\paragraph*{Stationary exclusion (imported for comparison).}
+In the asymmetric simple exclusion example of Bal\'azs and
+Sepp\"al\"ainen \cite[Theorem~2.1 and Corollary~2.4]{balazs.seppalainen:07:exact}
+we can start with independent Bernoulli occupations of density
+$\rho\in(0,1)$. In their notation $[Vt]$ rounds towards zero,
+$J^{(V)}(t)$ is the current through the moving observation point
+and $Q(t)$ tracks one extra particle in a coupling. For $t > 0$,
+\[
+  \Var J^{(V)}(t)=\rho(1-\rho)\,
+  \widehat{\E}|Q(t)-[Vt]|.
+\]
+Under the hat the lower configuration has a hole at zero and the
+other sites retain their product law. The numbering is that of
+\texttt{math/0608437v2}. The product law is invariant in this
+example. We will see exactly what survives for deposition.
+
+On the line with spatially stationary initial gradients, set
+\[
+  J_x=H_t(x)-H_0(0),\quad J_x^{(n)}=H_t(x+n)-H_0(n),
+  \qquad V_t(x)=\Var J_x .
+\]
+For $a,b\in\{0,t\}$ put
+$S_{ab}(j)=\operatorname{Cov}(G_a(j),G_b(0))$.
+Spatial stationarity means invariance under integer translations.
+We reserve \emph{invariant law} for invariance under the evolution
+of the gradients in time.
+For stationary TASEP compare Pr\"ahofer and Spohn~\cite[Section~4]{prahofer.spohn:02:current}
+and the article by Ferrari and
+Spohn~\cite[Section~1]{ferrari.spohn:06:scaling}.
+Passing from occupations $\eta$ to the signs $G=2\eta-1$ of
+Lemma~\ref{L:exclusion-check} multiplies the covariance
+by four. Here we keep both equal-time terms.
+
+%
+\begin{lemma}[The equal-time terms]\label{L:current-covariance}
+  Suppose $\E G_0(0)^2<\infty$. For every $x\in\Z$, $t\ge0$ and
+  $n\ge1$,
+  \begin{align}
+    V_t(x)-\operatorname{Cov}(J_x,J_x^{(n)})
+    &=\tfrac12\sum_{|j|<n}(n-|j|)A_x(j),\label{E:finite-current}\\
+    A_x(j)&=S_{tt}(j)+S_{00}(j)-2S_{t0}(x+j).\notag
+  \end{align}
+  Also $V_t(x+1)-2V_t(x)+V_t(x-1)=2S_{t0}(x)$.
+  If for fixed $x, t$ the covariance on the left of~\eqref{E:finite-current} tends to zero and the three kernels
+  are absolutely summable with weight $1+|j|$, then
+  \begin{equation}\label{E:current-sum}
+    V_t(x)=\sum_j|x-j|S_{t0}(j)
+    -\tfrac12\sum_j|j|\big(S_{tt}(j)+S_{00}(j)\big).
+  \end{equation}
+  Both decay conditions hold for independent identically distributed
+  initial gradients with finite second moment. In particular,
+  \[
+    \Var F_t(0)=-\tfrac12\sum_j|j|S_{tt}(j)
+    \qquad\text{from flat data}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  We subtract currents, then send the separation to infinity.
+  First condition on clocks and marks. By~\eqref{E:path-maximum}
+  the change at depth $D$ is bounded by $4D$ plus the absolute
+  initial gradients summed within distance $4D$. Its conditional
+  $L^2$ norm is $O(1+D)$. For a current add the increment over
+  $|x|$ bonds. The depth tail gives square integrability.
+
+  The currents have equal laws. Hence,
+  \[
+    2\big(V_t(x)-\operatorname{Cov}(J_x,J_x^{(n)})\big)
+    =\Var\sum_{i=0}^{n-1}\big(G_t(x+i)-G_0(i)\big).
+  \]
+  There are $n-|j|$ pairs of indices with difference $j$ for
+  $|j|<n$. Expansion gives \eqref{E:finite-current}. For the
+  second difference put $A=G_t(x)$ and $B=G_0(0)$. By translation
+  \[
+    \begin{aligned}
+      V_t(x+1)+V_t(x-1)-2V_t(x)
+      &=\Var(J_x+A)+\Var(J_x-B)\\
+      &\quad-\Var J_x-\Var(J_x+A-B)\\
+      &=2\operatorname{Cov}(A,B).
+    \end{aligned}
+  \]
+
+  Under the decay conditions divide \eqref{E:finite-current} by $n$
+  and pass to the limit, obtaining $\sum_j A_x(j)=0$.
+  Subtract $n\sum_j A_x(j)/2$ from the right side. The resulting
+  weights are $-\min(n,|j|)/2$. Dominated convergence and a change
+  of index give \eqref{E:current-sum}.
+
+  Now take independent initial gradients. To approximate a
+  current or gradient $Y$ by $Y_R$, keep only clocks within
+  $R+|x|+4$ of the output. Use initial gradients within
+  $R+|x|+8$ to include the initial increment and the inputs
+  of launches kept at the edge.
+  A change requires depth at least $(R-4)/4$. The chain count
+  allowing skips controls both depths. By the conditional norm
+  bound and~\eqref{E:chain-bound}, for $R\ge8$,
+  \[
+    \E|Y-Y_R|^2\le C_{x,t}\sum_{k\ge(R-4)/4}
+    (1+k)^2\frac{(24t)^k}{k!}.
+  \]
+  This decays faster than any power of $R^{-1}$. For outputs
+  at distance $d$ take $R=\lfloor d/4\rfloor$. For large $d$,
+  $2(R+|x|+8)<d$, so the windows are disjoint and the
+  approximations independent. Apply Cauchy--Schwarz to the
+  errors for the currents and the three kernels. For flat
+  data $S_{00} = S_{t0} = 0$.
+  This proves Lemma~\ref{L:current-covariance}.
+\end{proof}
+
+The change of law at zero is that of Bal\'azs and
+Sepp\"al\"ainen~\cite[after Theorem~2.2]{balazs.seppalainen:07:exact}, also used
+in~\cite[Section~2.5]{balazs.komjathy.ea:12:microscopic}. Compare the density in
+the zero bias identity of Goldstein and Reinert~\cite[Section~2]{goldstein.reinert:97:steins}.
+We check the integer formula for the moving step.
+
+%
+\begin{lemma}[A change at one initial bond]\label{L:iid-step}
+  Take independent identically distributed integer gradients of
+  mean $\rho$ and variance $0 < \chi < \infty$. In a second experiment
+  replace only the gradient at zero by an independent draw with law
+  \[
+    \widehat{p}(k)=\chi^{-1}
+    \E[(G_0(0)-\rho)\mathbf1_{\{G_0(0)>k\}}],\qquad k\in\Z .
+  \]
+  Start the discrepancy $Q_t$ at zero in this second experiment.
+  Expectations with a hat use its law. Then
+  \begin{equation}\label{E:iid-step}
+    \begin{aligned}
+      S_{t0}(j)&=\chi\widehat{\mathbb{P}}\{Q_t=j\},\\
+      V_t(x)&=\chi\widehat{\E}|Q_t-x|-\tfrac12\sum_j|j|S_{tt}(j).
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Let $X=G_0(0)$ and let $f(k)$ be the mean final gradient at $j$
+  with $X$ set to $k$, leaving all other inputs unchanged.
+  By~\eqref{E:step-motion}, $f(k+1)-f(k)$ equals the probability
+  of $Q_t = j$ with initial bond value $k$. For an independent copy
+  $X'$ expand $\E[(X-X')(f(X)-f(X'))]/2$ in the unit increments
+  of $f$. The coefficient at $k$ is
+  \[
+    \E[(X-X')\mathbf1_{\{X>k\ge X'\}}]=\chi\widehat{p}(k)\ge0 .
+  \]
+  All terms are nonnegative. Taking the identity function in
+  place of $f$ shows that the coefficients sum to $\chi$.
+  This gives the covariance in~\eqref{E:iid-step}. Apply
+  \eqref{E:current-sum}, since $S_{00}$ is supported at zero.
+  This proves Lemma~\ref{L:iid-step}.
+\end{proof}
+
+The equal-time correction matters if we try to extend the
+product equilibrium identity of~\cite[Corollary~2.4]{balazs.seppalainen:07:exact}.
+
+\begin{remark}[An extension without the equal-time correction, refuted]\label{R:step-correction}
+  With one-cell S, $Q_t = 0$ throughout but $V_t(0)=t$. More generally
+  $V_t(x)=\chi\E|Q_t-x|$ for all $x, t$ with $Q_0 = 0$ would force
+  $S_{00}(j)=\chi\mathbf1_{\{j=0\}}$ by second differences at zero
+  time. Flat data would force $\chi = 0$, yet at positive time a
+  column has positive probabilities both of no write and of a write.
+\end{remark}
+
+For a spatially stationary invariant integer gradient law $\pi$
+of mean $\rho$ and finite second moment, put
+$b=\E_\pi(G(0)-\rho)^+>0$ whenever the marginal is nonconstant.
+Write $\pi^\pm$ for the laws with densities $(G(0)-\rho)^\pm/b$
+relative to $\pi$, where $r^\pm=\max(\pm r,0)$.
+For Bernoulli occupations these laws give the pair of Ferrari
+and Fontes described in Section~\ref{S:exclusion-check}. Here
+the profiles can differ on several bonds.
+
+%
+\begin{lemma}[A random starting bond, conditional]\label{L:ordered-bias}
+  Assume $b > 0$ and the decay conditions of Lemma~\ref{L:current-covariance}.
+  Suppose a coupling $(\eta^-,\eta^+)$ of $\pi^-,\pi^+$ satisfies
+  \[
+    D_i=\eta^+(i)-\eta^-(i)\ge0,\qquad
+    \E\sum_i(1+|i|)D_i<\infty .
+  \]
+  Then $\chi_{\rm sp}=\sum_i S_{00}(i)=b\,\E\sum_iD_i>0$.
+  Weight the pair by $\sum_iD_i$ divided by its expectation.
+  Insert the extra units in increasing bond order. Select one
+  uniformly among them and follow its discrepancy in the profile
+  just before its insertion, with fresh clocks. For this experiment,
+  \begin{equation}\label{E:ordered-bias}
+    \begin{aligned}
+      S_{t0}(j)&=\chi_{\rm sp}\mathbb{P}\{Q_t=j\},\\
+      V_t(x)&=\chi_{\rm sp}\big(\E|Q_t-x|-\E|Q_0|\big).
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Let $D=\sum_iD_i$. For each successive unit $k$ write
+  $Q_k(t)$ for its position. Use the same future throughout.
+  The list is almost surely finite. The first equality below
+  follows from the densities of $\pi^\pm$ and square
+  integrability. The second follows from~\eqref{E:step-motion}.
+  \[
+    S_{t0}(j)=b\big(\E_{\pi^+}G_t(j)-\E_{\pi^-}G_t(j)\big)
+    =b\,\E\sum_{k=1}^D\mathbf1_{\{Q_k(t)=j\}}.
+  \]
+  At $t = 0$ the sum is $D_j$ and $D_0 > 0$ since the biased
+  bonds straddle $\rho$. Thus, $\chi_{\rm sp}=b\,\E D>0$.
+  Weight by $D/\E D$ and choose a uniform unit to obtain
+  the first line of~\eqref{E:ordered-bias}.
+
+  The coupling assumption and the move bound give finite
+  first absolute moments. For the second line substitute
+  the first at times $t$ and zero in~\eqref{E:current-sum},
+  using $S_{tt} = S_{00}$.
+  This proves Lemma~\ref{L:ordered-bias}.
+\end{proof}
+
+A negative initial covariance at any separation rules out this
+ordered coupling by~\eqref{E:ordered-bias} at $t = 0$.
+The conditional variance argument below allows both signs of change.
+
+\section{Which slope laws can be invariant?}\label{S:slope-exclusions}
+
+An independent invariant input as in the comparison with
+Bal\'azs and Sepp\"al\"ainen would give an especially simple
+version of~\eqref{E:iid-step}. For deposition gradients no such
+input exists, even if the one-bond laws can vary from site to
+site. To obtain an invariant
+law we follow the time average argument of
+Chatterjee~\cite[Section~2]{chatterjee:21:existence} used in Section~\ref{S:gradient-limits}.
+
+%
+\begin{lemma}[Invariant slopes and the product obstruction]\label{L:slope-invariance}
+  On the line for $p > 0$ the gradient laws from flat data averaged
+  over $[0,T]$ have subsequential limits as $T \to \infty$. Each is
+  spatially stationary and invariant, with
+  $\E|G(0)|\le384e/\sqrt p$. For reflection-invariant jars these
+  limits have mean zero and all absolute moments of orders
+  $0 < q < 3/2$. At $p = 0$ there is no invariant gradient probability
+  on the line.
+
+  For every jar there is no invariant product law on real or
+  integer gradients on the line or on any admissible periodic ring,
+  even with unequal marginals and no moment assumptions. On rings
+  this also holds at fixed event steps.
+\end{lemma}
+
+\begin{proof}
+  We construct limits by time averaging. To rule out products
+  on the line we test two bonds just far enough apart that
+  only the widest pieces can affect both.
+
+  \medskip
+  \noindent\textit{Step 1.~}For $p > 0$ use \eqref{E:slope-first-upper}
+  at distance one. At successive bonds choose finite integer
+  intervals with total escape probability below any given
+  tolerance. Their product is compact. By~\eqref{E:chain-bound}
+  the time-$s$ transition of a bounded cylinder function $f$
+  on integer gradients is a uniform limit of continuous local
+  functions. Shifting the average by $s$ costs at most
+  $2s\|f\|_\infty/T$. Thus, each limit is invariant. Translation
+  invariance passes directly.
+
+  Truncate the moments before passing to the limit. Under
+  reflection use \eqref{E:uniform-age} for $1 < q < 3/2$ and reflect
+  and translate to see that each bond has symmetric law.
+  For $p = 0$ one bond gains the difference of independent
+  compound Poisson sums. At $t > 0$ the characteristic function
+  $\phi$ of an invariant marginal would satisfy
+  \[
+    \phi(u)=\phi(u)\exp\{2t(\E\cos(uJ)-1)\}
+  \]
+  for one vertical addition $J$. Thus, $\phi$ vanishes near
+  zero except at zero, contradicting continuity.
+
+  \medskip
+  \noindent\textit{Step 2.~}On the line any invariant marginal
+  has unbounded support in both directions. Start with the
+  bond bounded on an event of positive probability. For one
+  time unit prescribe arbitrarily many copies of one mark of
+  positive weight starting at the right endpoint. Suppress
+  other writes to the pair. This has positive probability and
+  raises just the right column by at least one per launch.
+  Ending the footprint at the left endpoint gives the other sign.
+
+  For a product law with marginals $\pi_i$ take $w$ the largest
+  width of positive weight, and test
+  \[
+    A=\mathbf1_{\{G(0)\le-K\}},\qquad B=\mathbf1_{\{G(w)\ge K'\}},
+    \qquad \biasmean=\E A,\quad\beta=\E B.
+  \]
+  Choose $K, K' > 0$ such that $q_l(1),q_r(1)>0$, where
+  \[
+    q_l(d)=\pi_0((-K-d,-K]),\qquad q_r(d)=\pi_w([K',K'+d)).
+  \]
+  Invariance makes the mean generator of $(A-\biasmean)(B-\beta)$
+  zero. This bounded test needs no moments. Two launches in the
+  one-step enlargement of the relevant clocks cost $O(h^2)$ in
+  time $h$.
+
+  \medskip
+  \noindent\textit{Step 3.~}A launch at $a$ uses and changes bonds
+  only in $[a-1,a+w(G_g)-1]$. Unless both tested bonds lie
+  there, one centred factor remains independent with mean zero.
+  Thus, only $a = 1$ and width $w$ remain.
+
+  Under E the written endpoints reach at least the heights of their
+  exterior neighbours. Both indicators become zero. Under S
+  condition on the mark and interior gradients. They fix the
+  gains $D_l,D_r\ge1$ at $1, w$, equal at width one. Then
+  \[
+    (G(0),G(w))\longmapsto(G(0)+D_l,G(w)-D_r).
+  \]
+  The centred indicators are conditionally independent with
+  means $-q_l(D_l),-q_r(D_r)$. The mean generator is therefore
+  \[
+    \sum_{\substack{g:\,w(G_g)=w\\\mathrm{E}}}\mu(g)\biasmean\beta
+    +\sum_{\substack{g:\,w(G_g)=w\\\mathrm{S}}}\mu(g)
+    \E[q_l(D_l)q_r(D_r)]>0,
+  \]
+  a contradiction for every mixture.
+
+  On a periodic ring each bond is minus the sum of the others.
+  Independence would make it independent of itself, hence
+  deterministic. Every launch raises a nonempty proper subset
+  of the columns, changing the gradient vector. At one event step
+  this happens surely, and in any positive Poisson interval
+  exactly one event has positive probability.
+  This proves Lemma~\ref{L:slope-invariance}.
+\end{proof}
+
+%
+\begin{lemma}[Long runs]\label{L:steep-runs}
+  Let $p = 1$ and let $\pi$ be a spatially stationary invariant
+  probability on real line gradients. There is an integer $d > 3$
+  such that for every $n\ge1$,
+  \begin{equation}\label{E:steep-runs}
+    0<\pi\{G(0)=\cdots=G(n-1)=d\}
+    \le\pi\{\min_{0\le i<n}G(i)>3\}\le\frac{1}{(n+1)!}.
+  \end{equation}
+  A spatial Markov chain of any fixed finite order, a finite-state
+  hidden Markov chain with conditionally independent emissions
+  and positive association of the gradients are all ruled out.
+\end{lemma}
+
+\begin{proof}
+  First order the last launches. Then prescribe a word that
+  produces a steep run of any given length.
+
+  A launch at $i$ leaves $G(i)\le3$ by the two top offsets
+  at width at least two, and by rule E at width one. Only
+  anchor $i + 1$ can then raise this bond above three. Writing
+  both columns resets the difference. Writing the left alone
+  decreases it.
+
+  Run from $\pi$ for time $T$. If all anchors $0,\ldots,n$
+  ring, a steep run requires their last ring times to increase
+  strictly. Conditionally these are independent with the same
+  continuous law. By invariance
+  \[
+    \pi\{\min_{0\le i<n}G(i)>3\}\le(n+1)e^{-T}+\frac1{(n+1)!}.
+  \]
+  Let $T \to \infty$.
+
+  To force a constant run fix one positive-weight mark. Suppress
+  its rule subscript in~\eqref{E:contact-offsets} and define
+  \[
+    C_*=\max_{-1\le c\le w-2}(1+\piecetop_{c+1}+b(c)),\qquad
+    D_*=\max_{0\le c<w}(1+\piecetop_c+b(c)).
+  \]
+  We have $D_*\ge1$. Also $C_*\ge0$ by the left exterior input
+  at width one or the row shared by the first two columns at
+  larger widths. Choose an integer $r\ge0$ with $d=C_*+rD_*>3$.
+
+  On an event of positive probability the initial pinned
+  heights on $[-1,n+w]$ are bounded by $M$ in modulus.
+  In one time unit use the mark at zero often enough that
+  its last landing $y_0$ exceeds $M + 4$, then $1 + r$ times at
+  each anchor $i=1,\ldots,n$ in turn. Exclude all other writes
+  to the interval. This has positive probability.
+
+  At $i$ the last footprint supplies offsets $-1,\ldots,w-2$.
+  The other inputs are at most $M$. The first landing is
+  $y_{i-1}+C_*$. The exterior inputs have lost or tied and
+  stay fixed. Each repetition adds $D_*$. Thus,
+  \[
+    y_i=y_{i-1}+C_*+rD_*=y_{i-1}+d,\qquad
+    H_1(i)=y_i+1+\piecetop_0 .
+  \]
+  The height formula also holds at zero. Use invariance.
+
+  In a spatial Markov chain of order $k$ the probability of
+  extending the constant run would be fixed and positive once
+  its length reaches $k$. With finitely many hidden states,
+  arbitrarily long such runs require a reachable cycle with positive
+  transition and emission probabilities for $d$. Repeating the
+  cycle gives an exponential lower bound along a subsequence.
+  Positive association would give a lower bound $\pi\{G(0)>3\}^n$
+  for the steep run. Each contradicts \eqref{E:steep-runs}.
+  This proves Lemma~\ref{L:steep-runs}.
+\end{proof}
+
+\paragraph*{Scope of the refutation.}
+The independent vertical writers allowed when $0 < p < 1$ need
+not reset their right bond. Finite spatial memory in this range
+remains open here. Periodicity also changes the question. The
+next examples give explicit dependent laws.
+
+%
+\begin{lemma}[A single deficit]\label{L:single-deficit}
+  Use only the supported square at $L = 3$, or only the supported
+  horizontal bar at $L = 5$. Set $b = 2$ or $1$, respectively. In
+  the invariant relative profile for either clock all sites are
+  at the maximum except one uniform site $U$. Its deficit is
+  $bR$, where $R$ is independent of $U$ with
+  \[
+    \mathbb{P}\{R=k\}=(1-1/L)L^{-(k-1)},\qquad k\ge1 .
+  \]
+  The two nonzero slopes are $-bR,bR$ at $U-1,U$.
+\end{lemma}
+
+\begin{proof}
+  Each launch omits one uniform site. In a profile of the stated
+  form every footprint meets the old maximum set. The launch
+  puts all written columns at the old maximum
+  plus $b$. Repeating the omission increases $R$ by one and changing
+  it resets $R$ to one. In a two-sided independent sequence of
+  omissions the final run length has exactly the displayed law
+  conditional on any final site. This gives invariance. Uniqueness
+  and agreement of the clocks follow from Lemma~\ref{L:stationary-width}.
+  This proves Lemma~\ref{L:single-deficit}.
+\end{proof}
+
+\section{A conditional route to two thirds}\label{S:two-thirds}
+
+A bias at one bond may require changing several other bonds.
+We will count all the changes, including those with the opposite
+sign. The upper bound will use the distances travelled by those
+individual discrepancies. For a lower bound this loses too much
+information. Instead we compare the height differences at two
+nearby outputs, using a small negative tilt.
+The Bernoulli example behind \bookcond{H2} is the change at one
+occupation of Ferrari and Fontes in
+Section~\ref{S:exclusion-check}. See also
+\cite[Section~2.5]{balazs.komjathy.ea:12:microscopic}.
+
+\input{figures/12-roadmap}
+
+\subsection*{The four hypotheses}
+
+Fix a jar with $p > 0$ on the Poisson line and $0<U\le1$.
+Suppose that for every $|u|<U$ there is a spatially stationary
+invariant law $\pi_u$ on integer gradients of mean $u$. Sample
+the gradients independently of the future clocks and marks.
+We recover the initial heights by pinning the one at zero.
+In the notation of~\eqref{E:discrepancy-bonds},
+\begin{equation}\label{E:pinned-start}
+  G^h_0\sim\pi_u,\qquad h(0)=0,\qquad
+  \pinheight^u_t=H^h_t .
+\end{equation}
+The subscript $\mathrm{pin}$ distinguishes this random start from
+the deterministic tilt $H_t^u$ in~\eqref{E:tilt-subtraction}.
+All constants in the hypotheses are uniform over the indicated
+parameters.
+
+\begin{description}
+  \item[(H1)] \bookcondat{H1}%
+    Bounded cylinder functions of the gradients decorrelate
+    under translations to infinity. For some $C < \infty$,
+    \[
+      \E_{\pi_u}\max_{|z|\le n}|h(z)-uz|^4\le C n^2
+      \qquad(n\ge1).
+    \]
+  \item[(H2)] \bookcondat{H2}%
+    Put $b_u=\E_{\pi_u}(G(0)-u)^+>0$ and give $\pi_u^\pm$
+    the densities $(G(0)-u)^\pm/b_u$ relative to $\pi_u$. There
+    is a coupling $(\eta^-,\eta^+)$ of these two biased laws with
+    \[
+      D_i=|\eta^+(i)-\eta^-(i)|,\quad D=\sum_iD_i,\qquad
+      \E D^3+\E\sum_i|i|D_i\le C.
+    \]
+    Changes of either sign are allowed.
+  \item[(H3)] \bookcondat{H3}%
+    The speed $v$ from Lemma~\ref{L:line-speed} is
+    differentiable on $(-U,U)$ with
+    $|v'(u)-v'(u')|\le C|u-u'|$ there.
+  \item[(H4)] \bookcondat{H4}%
+    For some $c > 0$, $n_0 < \infty$ and $0 < h_0 < U/2$,
+    \[
+      \begin{aligned}
+        \Var_{\pi_u} h(n)&\ge c n
+        &&(|u|\le U/2,\ n\ge n_0),\\
+        v'(0)-v'(-\tiltstep)&\ge c\tiltstep
+        &&(0<\tiltstep<h_0).
+      \end{aligned}
+    \]
+\end{description}
+
+\paragraph*{What is open.}
+No jar is known here to meet these hypotheses together.
+For one-cell E, see Proposition~\ref{P:fixed-laws} for the
+fourth moment at $n = 1$ on a small interval and
+Proposition~\ref{P:fixed-zero} for \bookcond{H1} at zero.
+The coupling in \bookcond{H2} concerns only initial configurations.
+The speed conditions concern limits of means.
+None of the four hypotheses assumes a bound on the motion of a
+discrepancy or the variance at a growing time.
+The calculation below keeps track of every change in that
+coupling in the covariance with the initial bond.
+
+%
+\begin{lemma}[The spatial variance test, conditional]\label{L:spatial-test}
+  Under \bookcond{H1}--\bookcond{H2} let $S_u(i)=\operatorname{Cov}_{\pi_u}(G(0),G(i))$.
+  Then $\chi_u=\sum_i S_u(i)$ converges absolutely and uniformly
+  for $|u|<U$. For every such $u$ and $n\ge1$,
+  \begin{align*}
+    \sum_i|i|\,|S_u(i)|&\le b_u\E\sum_i|i|D_i\le C',\\
+    |\Var_{\pi_u}h(n)-n\chi_u|&\le C'.
+  \end{align*}
+  Thus, the spatial part of \bookcond{H4} is equivalent to
+  $\inf_{|u|\le U/2}\chi_u>0$.
+\end{lemma}
+
+\begin{proof}
+  The density change gives
+  $S_u(i)=b_u\E[\eta^+(i)-\eta^-(i)]$. Now $b_u$ is bounded
+  by \bookcond{H1}, so \bookcond{H2} gives the first bound, including absolute
+  summability off zero with uniform tail. The term at zero is
+  bounded by \bookcond{H1}. In the variance of the sum over $n$ bonds,
+  replacing the coefficients $(n-|i|)_+$ by $n$ costs at most
+  $\sum_i|i|\,|S_u(i)|$. Divide by $n$ for necessity. Conversely
+  take $n$ large enough that the uniform error is smaller than
+  half the proposed linear term.
+  This proves Lemma~\ref{L:spatial-test}.
+\end{proof}
+
+\begin{remark}[The coupling inequality for Markov signs]\label{R:markov-signs}
+  We check only the coupling inequality in \bookcond{H2} for a family of spatial laws.
+  Let $\nu_u$ be the law of stationary Markov signs of mean $u$ with transition probabilities
+  $r$ from minus to plus and $s$ from plus to minus, $0<r,s<1$. Suppose
+  $(1-r)(1-s)=qrs$, $0 < q < 1$, as in Prähofer and Spohn~\cite[Section~6]{prahofer.spohn:02:current}.
+  We use the numbering of arXiv \texttt{cond-mat/0101200v2}.
+
+  None of these laws can serve as a jar's $\pi_u$. By the proof of
+  Lemma~\ref{L:slope-invariance}, every bond under an invariant law
+  on the line has unbounded support.
+
+  Put $\delta=r+s-1=(1-q)rs$. Biasing $\nu_u$ as in \bookcond{H2} forces opposite signs
+  at zero. An ordered coupling is impossible since the probability of
+  plus at the next site is smaller by $\delta$ under $\nu_u^+$ than under $\nu_u^-$.
+
+  By reversibility run the same kernel independently on both sides given the origin.
+  At each step choose plus in each copy if a fresh shared uniform falls
+  below its plus probability. Unequal signs stay unequal with probability $\delta$.
+  Equal signs stay equal. Thus, $D/2$ is one plus two independent counts with tails $\delta^k$,
+  $k\ge1$. Hence, $\E D^3=8(1-\delta)^2\sum_{k\ge1}k^4\delta^{k-1}\le192/(1-\delta)^3$ and
+  $\E\sum_i |i|D_i=4\delta/(1-\delta)^2$. The latter is minimal
+  since the plus probabilities at distance $k$ differ by $\delta^k$.
+  Both costs are bounded uniformly in density at fixed $q$ since
+  $\delta\le1-q$. At $r=s=1/(1+\sqrt q)$ the minimum $1/q-1$
+  diverges as $q\downarrow0$.
+\end{remark}
+
+\subsection*{The upper bound}
+
+We follow the strategy of bounding a variance and a path
+location together. See Cator and Groeneboom~\cite[Theorem~2.1
+and Corollary~4.4]{cator.groeneboom:06:second} for Hammersley's process and
+Bal\'azs, Cator and Sepp\"al\"ainen~\cite[Sections~4 and~5]{balazs.cator.ea:06:cube}
+for corner growth. For the comparison of nearby tilts in~\eqref{E:near-path} see also the change of density in~\cite[Section~3]{balazs.komjathy.ea:12:microscopic}. Here we take the comparison start
+independently and use the same launches.
+
+For the resulting bound on starting positions compare
+the exit point estimate of Cator and Pimentel~\cite[Section~2]{cator.pimentel:15:on},
+which they draw from~\cite[Corollary~4.4]{cator.groeneboom:06:second}.
+
+Write $x_u$ for a nearest integer to $-tv'(u)$. The subscript
+zero means zero tilt. The centre $x_0$ can be away from the
+origin. Denote by $Z^{\pi_u}_t(y)$ the rightmost maximizing
+start for $\pinheight^u_t(y)$.
+
+%
+\begin{lemma}[The variance upper bound, conditional]\label{L:conditional-upper}
+  Under \bookcond{H1}--\bookcond{H3} there is $C' < \infty$ such that for $t\ge1$,
+  \begin{align}
+    \sup_{|u|\le U/2}\Var\pinheight^u_t(x_u)+\Var F_t(0)
+    &\le C't^{2/3},\label{E:conditional-upper}\\
+    \E|Z^0_t(x_0)|&\le C't^{2/3}.\label{E:flat-start-spread}
+  \end{align}
+  For $|u|\le U/2$ and $r\ge t^{2/3}$,
+  \begin{equation}\label{E:random-start-spread}
+    \mathbb{P}\{|Z^{\pi_u}_t(x_u)|\ge r\}\le C't^2/r^3 .
+  \end{equation}
+\end{lemma}
+
+First keep the signs in \bookcond{H2}.
+
+\begin{prooflemma}[Signed changes of initial data, conditional]\label{L:discrepancy-signed}
+  Fix a jar with $p > 0$ on the Poisson line and $0<U\le1$.
+  Assume \bookcond{H1}--\bookcond{H3} with spatially stationary invariant laws $\pi_u$
+  of integer gradients of mean $u$ for $|u|<U$.
+  The constant $C$ may depend only on the jar, $U$ and the
+  uniform bounds in these hypotheses.
+
+  For $|u|<U$ draw the gradients from $\pi_u$, pin $h(0)=0$
+  and run the process with clocks and marks independent of $h$.
+  For $t\ge1$ let $x_u$ be a nearest integer to $-tv'(u)$ and set
+  $V_u=\Var\pinheight^u_t(x_u)$.
+  Then $\sup_{|u|<U} V_u\le C(1+t)^2$ and for $y\in\Z$,
+  \begin{equation}\label{E:displaced-output}
+    \begin{aligned}
+      \E\pinheight^u_t(y)&=tv(u)+uy,\\
+      \Var\pinheight^u_t(y)&\le2V_u+C|y-x_u|.
+    \end{aligned}
+  \end{equation}
+  In the coupling of \bookcond{H2} go from $\eta^-$ to $\eta^+$ by
+  $D$ unit changes of signs $\epsilon_k=\pm1$ at bonds
+  $i_1\le\cdots\le i_D$. Use the same clocks and marks for all
+  the profiles. Start the discrepancy $Q_k$ of
+  Lemma~\ref{L:step-motion} at $i_k$ on the lower of the two
+  successive gradient profiles. For $j\in\Z$ put
+  $S_{t0}(j)=\operatorname{Cov}(G_t(j),G_0(0))$. Then
+  \begin{align}
+    S_{t0}(j)&=b_u\E\sum_{k=1}^{D}\epsilon_k
+    \mathbf1_{\{Q_k(t)=j\}},\label{E:signed-covariance}\\
+    V_u&=b_u\E\sum_{k=1}^{D}\epsilon_k
+    \big(|Q_k(t)-x_u|-|i_k|\big).\label{E:signed-variance}
+  \end{align}
+\end{prooflemma}
+
+\begin{proof}
+  The search depth $D_*$ at any fixed output has
+  $\mathbb{P}\{D_*\ge n\}\le2^{-n}$ for $n\ge48et$ by~\eqref{E:chain-bound} and $n!\ge(n/e)^n$. Thus,
+  $\E D_*^2\le C(1+t)^2$. At zero, replacing $h$ by the line
+  of slope $u$ costs in mean at most
+  \[
+    \E\max_{|z|\le4D_*}|h(z)-uz|
+    \le C\E\sqrt{1+4D_*}=O(\sqrt{1+t})
+  \]
+  by independence and \bookcond{H1}. The stationary mean at zero is
+  additive by invariance and fresh clocks. It is locally bounded
+  and has rate $v(u)$ by Lemma~\ref{L:line-speed}. Apply \bookcond{H1}
+  to the final increments to get \eqref{E:displaced-output}.
+  At $x_u$ the same comparison in $L^2$ costs $O(\sqrt t)$
+  since $|x_u|\le Ct$ by \bookcond{H3}. The line score differs from
+  $ux_u$ by at most $8D_*$, giving the claimed crude bound.
+
+  Telescope the biased means as in Lemma~\ref{L:ordered-bias}.
+  Repinning changes no gradient. A negative unit uses the
+  second background and subtracts its indicator in~\eqref{E:signed-covariance}. By Lemma~\ref{L:step-motion},
+  $\E[|Q_k(t)-i_k|\mid\eta^-,\eta^+]\le20t$. Thus, \bookcond{H2} gives
+  absolute summability with weight $1+|j|$ at times $t$ and
+  zero, and $S_{tt} = S_{00}$ by invariance.
+
+  Approximate both translated currents in $L^2$ as in
+  Lemma~\ref{L:current-covariance}. Its window error uses only
+  spatial stationarity and second moments. Clip at a finite level.
+  Disjoint windows give conditional independence given the
+  gradients. The conditional means are translates of a bounded
+  cylinder function since the height at the pin cancels.
+  Their covariance tends to zero by \bookcond{H1}. Cauchy--Schwarz
+  controls both approximation errors uniformly in translation.
+  Remove the clip and then the window. Now \eqref{E:current-sum}
+  gives \eqref{E:signed-variance}.
+  This proves Lemma~\ref{L:discrepancy-signed}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:conditional-upper}]
+  In Lemma~\ref{L:discrepancy-signed} bound the distances by
+  changing the tilt, sum over units, then pass to the flat start.
+  The constants have the same dependencies.
+
+  \medskip
+  \noindent\jumpmark{step.L-conditional-upper.1}\textit{Step 1.~}Test a path close to optimal.
+  Put
+  \[
+    \delta=U-|u|,\qquad
+    \tiltvariance=\sup_{|u|<U}(U-|u|)^{2/3}V_u<\infty .
+  \]
+  Choose $B > 1100$ with $|x_u|\le Bt/2$. Write $L_v$ for a
+  Lipschitz constant of $v'$. Choose $\lambda > 0$ with
+  $\lambda B\le1/2$ and $\lambda(1+L_v)\le1/8$.
+  For $8\le r\le Bt$ set $\tiltstep=\lambda\delta r/t$.
+  Let $A(y,r)$ be the event that a path to $y$ starts at least
+  $r$ from $y - x_u$ and scores within $\tiltstep r/8$ of optimal
+  under $\pi_u$. We claim
+  \begin{equation}\label{E:near-path}
+    \mathbb{P}_{\pi_u}(A(y,r))\le C\left(
+    \frac{t^2}{\delta^2r^3}+\frac{\tiltvariance t^2}{\delta^{8/3}r^4}\right).
+  \end{equation}
+
+  Translate to $x_u$ and repin. Take an independent start at
+  $w=u+\tiltstep$ on the same clocks, with margin at least $\delta/2$.
+  Both profiles are within $\tiltstep z/8$ of their mean lines
+  for all $z \ge r$ except at cost $C/(\tiltstep^2r)$.
+  Indeed, \bookcond{H1} costs $Cl/(\tiltstep l)^2$ on $[l,2l]$.
+  Sum over $l=2^jr$ rounding outwards.
+
+  A path witnessing $A(y,r)$ at such a translated start forces
+  $X=\pinheight_t^w(x_u)-\pinheight_t^u(x_u)\ge5\tiltstep r/8$.
+  By~\eqref{E:displaced-output} and $|x_w-x_u|\le1+tL_v\tiltstep$,
+  \[
+    \E X\le\tiltstep/2+tL_v\tiltstep^2/2\le\tiltstep r/4,\qquad
+    \Var X\le C(\delta^{-2/3}\tiltvariance+1+t\tiltstep).
+  \]
+  Divide the variance by $(3\tiltstep r/8)^2$, add the spatial
+  error and substitute $\tiltstep$. This gives \eqref{E:near-path}
+  on the right. Use $w=u-\tiltstep$ on the left.
+
+  \medskip
+  \noindent\textit{Step 2.~}Count the distant units.
+  In~\eqref{E:signed-variance} count $|Q_k(t)-x_u|>2r$
+  twice for each integer $r\ge0$. This bounds the distance.
+  Counts with $|i_k|>r$ and the initial terms together cost
+  at most $3b_u\E\sum_i|i|D_i$.
+
+  Take $|i_k|\le r$ and $8\le r\le Bt$. By~\eqref{E:step-motion},
+  a unit beyond $x_u+2r$ forces a rightmost start at most $i_k$
+  at output $x_u+2r$. A unit below $x_u-2r$ forces a
+  start above $i_k$ at $x_u-2r$. The pinned background differs
+  from $\eta^-$ by at most $D$ everywhere. For $D\le\tiltstep r/16$
+  the loss in using that start under $\eta^-$ is at most
+  $2D\le\tiltstep r/8$. Thus, a single event $A(x_u\pm2r,r)$
+  in the minus profile accounts for all such units on that side.
+
+  For an event $A$ of $\eta^-$ and the clocks, H\"older's
+  inequality gives
+  \[
+    b_u\E[D\mathbf1_A]\le
+    b_u\|D\|_3\mathbb{P}_{\pi_u^-}(A)^{2/3}
+    \le Cb_u^{1/3}\mathbb{P}_{\pi_u}(A)^{1/2}.
+  \]
+  Here \bookcond{H1} gives the fourth moment in the bias density and
+  bounds $b_u$ above. By \bookcond{H2} the remaining cost is
+  $b_u\E[D\mathbf1_{\{D>\tiltstep r/16\}}]\le C/(\tiltstep r)$.
+
+  For $r>Bt$ and $|i_k|\le r$, travel exceeds $r/2$.
+  Lemma~\ref{L:step-motion} gives a summable cost
+  $\exp(5t(e-1)-r/8)$ given the pair, with $b_u\E D$ bounded.
+
+  \medskip
+  \noindent\textit{Step 3.~}Close the variance estimate.
+  Below $R=\lceil8t^{2/3}\delta^{-2/3}\rceil$ use the full
+  expected count. From $R$ to $Bt$ sum the square root of~\eqref{E:near-path} and $C/(\tiltstep r)$. This gives
+  \[
+    V_u\le C\left(1+R+\frac{t}{\delta R}
+    +\frac{t}{\delta\sqrt R}
+    +\frac{t\sqrt \tiltvariance}{\delta^{4/3}R}\right),
+  \]
+  also valid for an empty middle range. Multiply by $\delta^{2/3}$
+  and take the supremum. Since $\tiltvariance$ is finite,
+  \[
+    \tiltvariance\le C(t^{2/3}+t^{1/3}\sqrt \tiltvariance)
+    \quad\Longrightarrow\quad \tiltvariance\le C't^{2/3}.
+  \]
+  For $|u|\le U/2$, $r\ge t^{2/3}$ the first term of~\eqref{E:near-path} now controls the second. Beyond $Bt$
+  the depth is at least $r/8$ since $|x_u|\le r/2$.
+  Use \eqref{E:chain-bound} there and enlarge constants for
+  $r < 8$ to obtain \eqref{E:random-start-spread}.
+
+  \medskip
+  \noindent\textit{Step 4.~}Pass to the flat start.
+  At $x = x_0$ let $Z=Z^{\pi_0}_t(x)$ and $Y=Z^0_t(x)$ with
+  common future. For the pinned profile $h$ of law $\pi_0$,
+  optimality gives
+  \begin{equation}\label{E:flat-sandwich}
+    h(Y)\le\pinheight^0_t(x)-F_t(x)\le h(Z).
+  \end{equation}
+  On each shell $l\le|Z|<2l$ with $l\ge t^{2/3}$,
+  Cauchy--Schwarz, \bookcond{H1} and~\eqref{E:random-start-spread}
+  bound the contribution to $\E h(Z)^2$ by $Cl(t^2/l^3)^{1/2}$.
+  Sum over dyadic shells and use \bookcond{H1} in the middle to obtain
+  $\E h(Z)^2\le Ct^{2/3}$.
+
+  For $Y \ge r$, $\max(8,t^{2/3})\le r\le Bt$, take
+  $\tiltstep=\lambda U r/t$. Except for the spatial error
+  in \hyperlink{jump.step.L-conditional-upper.1}{Step~1}, the flat path gives at least $F_t(x)+7\tiltstep r/8$
+  in the positive tilt. By~\eqref{E:flat-sandwich} this beats
+  $\pinheight_t^0(x)$ by at least $3\tiltstep r/4$ unless
+  \[
+    |h(Z)|>\tiltstep r/8,\qquad
+    \mathbb{P}\{|h(Z)|>\tiltstep r/8\}
+    \le Ct^{2/3}/(\tiltstep r)^2\le Ct^2/r^3.
+  \]
+  Use \hyperlink{jump.step.L-conditional-upper.1}{Step~1} again for the mean and variance and reverse the
+  tilt on the left. The same depth tail beyond $Bt$ gives
+  \begin{equation}\label{E:flat-start-tail}
+    \mathbb{P}\{|Y|\ge r\}\le Ct^2/r^3\qquad(r\ge t^{2/3}).
+  \end{equation}
+  Integrating proves \eqref{E:flat-start-spread}. Since $Y$ is
+  independent of $h$, \bookcond{H1} gives $\E h(Y)^2\le C\E|Y|$.
+  Apply \eqref{E:flat-sandwich} in second moment and use the
+  stationary variance bound at tilt zero. The flat height has
+  the same law at $x$ as at zero, proving \eqref{E:conditional-upper}.
+  This proves Lemma~\ref{L:conditional-upper}.
+\end{proof}
+
+\subsection*{The lower bound}
+
+For two profiles we need an ordering of selected starting sites.
+The profiles themselves may cross many times.
+Compare the crossing of paths in the increment bound of
+Cator and Pimentel~\cite[Section~2]{cator.pimentel:15:on}. We also check a
+crossing inside one footprint.
+
+%
+\begin{lemma}[The variance lower bound, conditional]\label{L:conditional-lower}
+  Under \bookcond{H1}--\bookcond{H4} there are $c' > 0$ and $t_0 < \infty$ such that
+  \[
+    \Var F_t(0)\ge c't^{2/3}\qquad(t\ge t_0).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Transfer a positive increment from a tilted profile to the
+  flat start. The transfer needs the two starts in the right order.
+
+  \medskip
+  \noindent\textit{Step 1.~}Exchange the paths.
+  For profiles $f, k$ and $x < y$ under common clocks we use
+  \begin{equation}\label{E:crossed-starts}
+    Z^f_t(x)\ge Z^k_t(y)
+    \quad\Longrightarrow\quad
+    H^f_t(y)-H^f_t(x)\ge H^k_t(y)-H^k_t(x).
+  \end{equation}
+  Exchange continuations when the two maximizers meet,
+  comparing positions on the same side of a launch.
+  At a strict crossing a moving path goes from the footprint
+  or an exterior neighbour into the footprint. It cannot pass
+  an unwritten column. Thus, both outputs $i, j$ are written
+  together. With relative inputs $c, d$, the exchange is legal
+  by~\eqref{E:launch-matrix} and preserves the weight since
+  \[
+    (1+\piecetop_i+b(c))+(1+\piecetop_j+b(d))
+    =(1+\piecetop_i+b(d))+(1+\piecetop_j+b(c)).
+  \]
+  Keep both pasts with their initial scores. The new paths
+  compete for $H^f_t(y)$ and $H^k_t(x)$ with the same total,
+  proving \eqref{E:crossed-starts}.
+
+  \medskip
+  \noindent\jumpmark{step.L-conditional-lower.2}\textit{Step 2.~}Find an increment to transfer.
+  For $X=(h(n)-un)/\sqrt n$, $|u|\le U/2$, $n \ge n_0$,
+  \bookcond{H1} and \bookcond{H4} give
+  \[
+    \E X=0,\quad \E X^2\ge c,\quad \E X^4\le C,\quad
+    \E X_+=\tfrac12\E|X|\ge c^{3/2}/(2\sqrt C)=:2a
+  \]
+  by interpolation. Cauchy--Schwarz now gives
+  $\mathbb{P}\{X\ge a\}\ge a^2/\sqrt C=:b_*$.
+  This holds for every such increment at time $t$ by stationarity.
+
+  \medskip
+  \noindent\textit{Step 3.~}Separate the starts.
+  Denote the derivative lower constant of \bookcond{H4} by $c_v$.
+  Fix $0 < \varepsilon \le a^2/4$ and put
+  \[
+    \tiltstep=Kt^{-1/3},\quad u=-\tiltstep,\quad
+    n=\lfloor\varepsilon K^{-2}t^{2/3}\rfloor,\quad
+    x=x_0,\quad y=x+n .
+  \]
+  Choose $K$ large with $c_v K\ge4$ and then $t$ large for
+  $\tiltstep<h_0$, $n \ge n_0$ and
+  \[
+    y-x_u\le n+1-c_vKt^{2/3}\le-(c_vK/2)t^{2/3}.
+  \]
+  Translate the stationary output and repin. At radius
+  $r=c_vKt^{2/3}/4$, \eqref{E:flat-start-tail} and~\eqref{E:random-start-spread} give
+  \[
+    \mathbb{P}\{|Z^0_t(x)|>r\text{ or }
+    |Z^{\pi_u}_t(y)-(y-x_u)|>r\}\le C_1/K^3 .
+  \]
+  Off this event the flat start lies weakly to the right.
+  Here $C_1$ is independent of $K$, so choose $K$ at the outset
+  with $C_1/K^3<b_*/2$.
+  Since $\tiltstep n\le(a/2)\sqrt n$, \hyperlink{jump.step.L-conditional-lower.2}{Step~2} gives a tilted
+  increment of at least $(a/2)\sqrt n$ with probability at least
+  $b_*$. Intersect with the ordering. By~\eqref{E:crossed-starts},
+  \[
+    a^2 b_* n/8\le \E(F_t(y)-F_t(x))^2\le4\Var F_t(0).
+  \]
+  The upper estimate uses translation and equal means. For fixed
+  $K, \varepsilon$ the integer $n$ is at least
+  $(\varepsilon/2)K^{-2}t^{2/3}$ at large $t$.
+  This proves Lemma~\ref{L:conditional-lower}.
+\end{proof}
+
+\section{Two strips of independent clocks}\label{S:two-strips}
+
+For the one-cell E rule there is a second way to get the upper
+bound. We trace a path from each of two outputs. If the paths
+stay in disjoint strips, we can give the strips independent clocks.
+The two outputs of a single surface are then useful for comparing
+two independent surfaces. We still have to pay for the change of
+initial heights. A third moment of spatial increments pays this
+cost.
+
+We work on $\Z$ with independent rate-one Poisson clocks. Write
+$H_t^u$ for the height from the deterministic profile $z\mapsto uz$
+as in~\eqref{E:tilt-subtraction}. Retain $\pinheight_t^u$ for a
+random start as in~\eqref{E:pinned-start}. Fix $0<U\le1$.
+
+\begin{hypothesis}[R3]\label{H:third-increment}
+  \bookcondat{R3}%
+  For each $|u|<U$ there is a spatially stationary invariant law
+  $\pi_u$ of integer gradients of mean $u$. Pin the initial profile
+  $h$ at $h(0)=0$ and take it independent of the future clocks.
+  For some $C < \infty$ independent of $u$ and $n$,
+  \begin{equation}\label{E:third-increment}
+    \E_{\pi_u}|h(n)-un|^3\le C n^{3/2}
+    \qquad(n\ge1).
+  \end{equation}
+\end{hypothesis}
+
+We use \bookcond{R3} together with \bookcond{H3} from Section~\ref{S:two-thirds},
+the Lipschitz bound on $v'$ on the same interval. Both are open
+here. The characteristic ends at $x_u(t)$, a nearest integer to
+$-tv'(u)$ with a fixed rule for ties. Write
+\begin{equation}\label{E:strip-distance}
+  \delta=U-|u|,\qquad r_t=(t/\delta)^{2/3},\qquad
+  \stripvar_T=
+  \sup_{\substack{|w|<U\\1\le s\le T}}
+  (U-|w|)^{2/3}\Var\pinheight_s^w(x_w(s)).
+\end{equation}
+The constants below can depend on $U$ and the bounds in the
+hypotheses. They are uniform in the tilt, site and times.
+
+\subsection*{Choosing the paths}
+
+%
+\begin{lemma}[Ordered paths]\label{L:strip-paths}
+  At a ring at $i$ the new height is
+  \[
+    \max\{H(i-1),H(i)+1,H(i+1)\}.
+  \]
+  For any initial heights trace the path $P$ back from $(y,t)$.
+  At a ring of the site being traced, choose the rightmost
+  maximizing parent using the heights just before the ring.
+  The final height equals the initial height at $P(0)$ plus the
+  number of such rings at which the path stays put. For one
+  evolution these backward maps preserve spatial order and
+  compose across time intervals.
+\end{lemma}
+
+\begin{proof}
+  The search is finite by Lemma~\ref{L:graphical}. In~\eqref{E:path-maximum} the scores of the left, middle and right
+  choices are $0, 1, 0$. Substitution gives the stated value.
+  At the ring only the map at $i$ can change, and its image is
+  between the two unchanged neighbours. Composing these maps
+  proves both assertions about the ancestry.
+  This proves Lemma~\ref{L:strip-paths}.
+\end{proof}
+
+For $\pinheight^u$ put $\stripcentre_y(s)=y+(t-s)v'(u)$, $0 \le s \le t$.
+Let $\rho_t^u(a)$ be the probability that $P$ from $(y,t)$ ever
+leaves the strip $|P(s)-\stripcentre_y(s)|\le a r_t$. Test both sides of
+each jump. The probability is independent of $y$ by translation
+and invariance of the parent choices under height shifts.
+We return to the change of tilt in~\eqref{E:near-path}.
+This time we use a third moment for each profile.
+
+%
+\begin{lemma}[Location of the path, conditional]\label{L:strip-location}
+  Under \bookcond{R3} and \bookcond{H3}, $\stripvar_T<\infty$ for finite $T\ge1$.
+  If $1 \le t \le T$ and $r\ge1$, then
+  \begin{equation}\label{E:strip-start}
+    \mathbb{P}\{|P(0)-\stripcentre_y(0)|>r\}
+    \le C\left(\frac{t^3}{\delta^3 r^{9/2}}
+    +\frac{t^2\stripvar_T}{\delta^{8/3}r^4}\right).
+  \end{equation}
+  For some fixed $a_0\ge1$ and all $a \ge a_0$,
+  \begin{equation}\label{E:strip-exit}
+    \rho_t^u(a)\le C\left(a^{-9/2}
+    +a^{-4}\stripvar_T t^{-2/3}\right).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Bound the starting site by changing the tilt. Path order
+  will extend the bound to all times without conditioning on
+  a site selected by the path.
+
+  \medskip
+  \noindent\textit{Step 1.~}Control the spatial error and the mean.
+  Write $g(z)=h(z)-uz$. By \bookcond{R3},
+  \begin{equation}\label{E:strip-maximal}
+    \left\|\max_{|z|\le n}|g(z)|\right\|_3\le C\sqrt n .
+  \end{equation}
+  Indeed, round $n$ up to a power of two. On either side of zero
+  the largest absolute increment on the $2^k$ equal subintervals
+  has $L^3$ norm at most $C2^{k/3}\sqrt{n2^{-k}}$ by summing cubes.
+  Each prefix uses at most one per level. Sum the norms.
+  Stationarity allows any deterministic pin and time.
+
+  For the search depth $D_*$ over time $t$, count the $3^m$
+  possible lists in~\eqref{E:chain-bound}. Then
+  \[
+    \mathbb{P}\{D_*\ge m\}\le(3t)^m/m!,\qquad
+    \E D_*^2\le C(1+t)^2.
+  \]
+  Steps and scores are at most one in absolute value.
+  In particular, $\stripvar_T<\infty$ by~\eqref{E:strip-maximal},
+  independence and $|x_u(t)|\le C(1+t)$
+  (Lemma~\ref{L:tilt-dependence}).
+  At zero the mean is additive by invariance and fresh clocks.
+  Replacing $h$ by the line costs at most $C\E\sqrt{1+D_*}$
+  in mean. Hence, by Lemma~\ref{L:line-speed}, under \bookcond{R3} alone,
+  \begin{equation}\label{E:strip-mean}
+    \E\pinheight_t^u(y)=tv(u)+uy .
+  \end{equation}
+
+  \medskip
+  \noindent\jumpmark{step.L-strip-location.2}\textit{Step 2.~}Test a distant start.
+  Translate to $x=x_u(t)$ and repin. The depth tail handles
+  $r>Bt$ for $B$ large. Enlarge $C$ for $r < 16$. Otherwise put
+  $\tiltstep=c\delta r/t$, $w=u+\tiltstep$ with $cB\le1/2$.
+  Take an independent $w$-profile with centred part $\widetilde{g}$.
+  By~\eqref{E:strip-maximal} on doubling shells from $r/2$,
+  except at cost $C\tiltstep^{-3}r^{-3/2}$ we have
+  $|g(j)|,|\widetilde{g}(j)|\le\tiltstep j/4$ for every $j \ge r/2$.
+  A start $k$ on the right in~\eqref{E:strip-start} has $k \ge r/2$.
+  On the same clocks its path gives
+  \[
+    \pinheight_t^w(x)-\pinheight_t^u(x)
+    \ge\tiltstep k+\widetilde{g}(k)-g(k)\ge\tiltstep r/4 .
+  \]
+  The mean difference is at most $\tiltstep/2+Ct\tiltstep^2
+  \le\tiltstep r/8$ by~\eqref{E:strip-mean} and \bookcond{H3}, for $c$ small.
+  Also $|x_w(t)-x|\le1+Ct\tiltstep\le Cr$. At threshold
+  $\tiltstep r/24$, \bookcond{R3} for this spatial increment and Chebyshev
+  for the two heights at their own characteristics cost in all
+  \[
+    C\tiltstep^{-3}r^{-3/2}
+    +C\delta^{-2/3}\stripvar_T/(\tiltstep r)^2 .
+  \]
+  Use $u-\tiltstep$ on the left. Substitution gives \eqref{E:strip-start}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Test intermediate times.
+  Put $r=a r_t$, $m=\lfloor\log_2 t\rfloor$ and
+  $b_k=c_0r2^{-k/8}$, with $\sum_{k\ge0}b_k\le r/4$.
+  Increase $a_0$ so that $b_m\ge4$. Test time zero from $t$
+  at level zero. At levels $1 \le k \le m$ test every new
+  dyadic midpoint from the right endpoint of its interval.
+  The backward step has duration $t2^{-k}\ge1$.
+
+  Round out the sites at distance $\sum_{i<k}b_i$ on either side
+  of the line at the right endpoint. Apply \eqref{E:strip-start}
+  with threshold $b_k/2$ to both sites, using stationarity and
+  fresh clocks. By Lemma~\ref{L:strip-paths} success keeps the path
+  within $\sum_{i\le k}b_i$ at the new time, rounding included.
+  The union bound over at most $2^{k+1}$ sites per level costs
+  \[
+    C\left(\frac{t^3}{\delta^3r^{9/2}}\sum_{k\ge0}2^{-23k/16}
+    +\frac{t^2\stripvar_T}{\delta^{8/3}r^4}
+    \sum_{k\ge0}2^{-k/2}\right).
+  \]
+  Each remaining interval has length below two. A further exit
+  takes at least $r/2$ jumps, allowing for the bounded motion of
+  the line by increasing $a_0$. There are at most $Ct(r+1)$
+  possible mesh sites to test. The depth bound with duration two
+  makes their total cost at most $Ca^{-9/2}$ since $t\le r^{3/2}$.
+  This gives \eqref{E:strip-exit}.
+  This proves Lemma~\ref{L:strip-location}.
+\end{proof}
+
+\subsection*{Comparing two independent heights}
+
+The change of density in~\cite[Section~3]{balazs.komjathy.ea:12:microscopic} motivates
+the path bound we use here. To compare the two heights
+we shall give the two strips separate clocks.
+
+%
+\begin{lemma}[Independent clocks in two strips, conditional]\label{L:strip-comparison}
+  Under \bookcond{R3} let $X, X'$ be independent copies of
+  $\pinheight_t^u(x_u(t))$. For $t\ge1$, $a \ge a_0$ and $z\ge1$,
+  \begin{equation}\label{E:strip-comparison}
+    \mathbb{P}\{|X-X'|>z\sqrt{r_t}\}
+    \le4\rho_t^u(a)+C a^{3/2}z^{-3}.
+  \end{equation}
+  Here one may replace $v'(u)$ throughout the definitions of the
+  line and its endpoint by any bounded function of $u$.
+
+  For the flat start let $q_t(r)$ be the probability that the
+  path from $(0,t)$ leaves $[-r,r]$. Without any hypothesis on
+  stationary laws or speeds, for $t, r > 0$, integers $\stripshift>2r$,
+  $z\ge0$ and an independent copy $\widehat{F}$,
+  \begin{equation}\label{E:strip-flat}
+    \begin{aligned}
+      \mathbb{P}\{|F_t(0)-\widehat{F}_t(0)|>z\}
+      &\le4q_t(r)\\
+      &\quad+\mathbb{P}\{|F_t(\stripshift)-F_t(0)|>z\}.
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Couple the two copies to one surface. With $x=x_u(t)$ and
+  $r_t$ from~\eqref{E:strip-distance}, separate the two outputs
+  by $\stripshift=\lceil4a r_t\rceil$. Use three independent profiles of law
+  $\pi_u$, the first and third pinned at zero, the second at
+  $\stripshift$ to height $u\stripshift$. Run the first two independently.
+  Translation gives the required $X, X'$ at $x,x+\stripshift$
+  respectively, subtracting $u\stripshift$ at the second output.
+
+  Give the third surface the first clocks in the strip of
+  radius $a r_t$ about $\stripcentre_x$, the second clocks in the
+  corresponding strip about $\stripcentre_{x+\stripshift}$ and fresh clocks
+  elsewhere. The strips are deterministic and disjoint.
+
+  Trace the first two paths and both paths in the third surface.
+  Except at cost $4\rho_t^u(a)$ all stay in their strips.
+  At either output both paths can then be scored in both processes,
+  since a path uses only rings at the sites it traces. Thus,
+  \[
+    |X-X'|\le M_1+M_2+
+    \big|\pinheight_t^u(x+\stripshift)-\pinheight_t^u(x)-u\stripshift\big|,
+  \]
+  with heights on the third surface and $M_i$ the largest
+  initial difference at the foot of strip $i$. Each term has
+  $L^3$ norm at most $C\sqrt{a r_t}$ by invariance, \bookcond{R3} and~\eqref{E:strip-maximal}. This includes reaching the second foot
+  from zero since $\stripshift\le5a r_t$ and rounding costs one site.
+  Markov's inequality gives \eqref{E:strip-comparison}.
+
+  With three zero starts use vertical strips of radius $r$
+  about $0,\stripshift$. Both initial errors vanish. Off the four exit
+  events the outputs agree in each comparison. This gives
+  \eqref{E:strip-flat}.
+  This proves Lemma~\ref{L:strip-comparison}.
+\end{proof}
+
+\input{figures/12-strips}
+
+%
+\begin{lemma}[Closing the variance estimate]\label{L:strip-bootstrap}
+  Suppose $\stripvar_T$ is finite for every $T\ge1$. Suppose also that
+  \eqref{E:strip-exit} and~\eqref{E:strip-comparison} hold for every $T\ge1$
+  and all $1 \le t \le T$, $a \ge a_0$, $z\ge1$, with constants
+  independent of $T$. Then
+  \begin{equation}\label{E:strip-closed}
+    \stripvar_T\le C'T^{2/3},\qquad
+    \rho_t^u(a)\le C'a^{-4}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Take $a=A z^{3/5}$ for $z\ge1$ with $A \ge a_0$.
+  Substitution into the two estimates gives three powers of $z$,
+  namely $-27/10$, $-12/5$ and $-21/10$. Each is integrable
+  against $z\,dz$ above one. Below one bound the probability
+  by one. Independence gives
+  \[
+    \frac{\Var X}{r_t}
+    =\int_0^\infty z\,\mathbb{P}\{|X-X'|>z\sqrt{r_t}\}\,dz .
+  \]
+  Since $\int_1^\infty z^{1-12/5}\,dz=5/2$, the term involving
+  $\stripvar_T$ gives
+  \[
+    \delta^{2/3}\Var X\le C_A t^{2/3}
+    +10C A^{-4}\stripvar_T ,
+  \]
+  where $C$ is the constant of~\eqref{E:strip-exit}.
+  Choose $A$ once so that $10C A^{-4}\le1/2$. Take the supremum
+  on the left and absorb the last term. Now set $T = t$ in~\eqref{E:strip-exit} to obtain the second bound.
+  This proves Lemma~\ref{L:strip-bootstrap}.
+\end{proof}
+
+\subsection*{From a stationary profile to a straight line}
+
+%
+\begin{lemma}[The one-cell E upper bound, conditional]\label{L:strip-upper}
+  Under \bookcond{R3} and \bookcond{H3}, for $t\ge1$ and $|u|<U$ the stationary
+  start satisfies
+  \begin{equation}\label{E:strip-stationary}
+    \Var\pinheight_t^u(x_u(t))\le C(t/\delta)^{2/3}.
+  \end{equation}
+  Here $x_0(t)=0$. For the deterministic start $z\mapsto uz$,
+  at every fixed $y\in\Z$,
+  \begin{equation}\label{E:strip-linear}
+    \E|H_t^u(y)-uy-tv(u)|^2\le C(t/\delta)^{2/3}.
+  \end{equation}
+  In particular, $\Var F_t(0)\le C_U t^{2/3}$.
+\end{lemma}
+
+\begin{proof}
+  Lemmas~\ref{L:strip-location}, \ref{L:strip-comparison}
+  and~\ref{L:strip-bootstrap} give \eqref{E:strip-stationary}.
+  Reflection and Lemma~\ref{L:tilt-dependence} give $v'(0)=0$.
+
+  At $x=x_u(t)$ use common clocks and let $Z, Y$ be the chosen
+  starting sites for the stationary and deterministic profiles,
+  respectively. With $g(j)=h(j)-uj$, score each path for the other
+  initial condition to get
+  \begin{equation}\label{E:strip-sandwich}
+    g(Y)\le\pinheight_t^u(x)-H_t^u(x)\le g(Z).
+  \end{equation}
+  For $a \ge a_0$, \eqref{E:strip-closed} gives
+  $\mathbb{P}\{|Z|>a r_t\}\le Ca^{-4}$, rounding included.
+  By H\"older and~\eqref{E:strip-maximal}, doubling $a$ from $a_0$,
+  \[
+    \E g(Z)^2\le C r_t+C\sum_a a r_t(a^{-4})^{1/3}\le C r_t .
+  \]
+
+  For $Y\ge r=a r_t$ repeat \hyperlink{jump.step.L-strip-location.2}{Step~2} of Lemma~\ref{L:strip-location}
+  with $a$ large and $r\le Bt$. Except at cost
+  $C\tiltstep^{-3}r^{-3/2}$, the linear path gives
+  $\pinheight_t^w(x)-H_t^u(x)\ge3\tiltstep r/4$.
+  By~\eqref{E:strip-sandwich} this forces
+  \[
+    \pinheight_t^w(x)-\pinheight_t^u(x)\ge5\tiltstep r/8
+    \quad\text{or}\quad g(Z)>\tiltstep r/8 .
+  \]
+  The first event costs $Ca^{-4}$ by the same mean and fluctuation
+  bounds with $\stripvar_t\le Ct^{2/3}$. The second costs at most
+  $C r_t/(\tiltstep r)^2\le Ca^{-4}$.
+  Use $u-\tiltstep$ for the left tail and the search depth for
+  $r>Bt$. Hence, $\E|Y|\le C r_t$.
+
+  The site $Y$ depends only on the clocks. Independence from
+  $h$ and \bookcond{R3} give $\E g(Y)^2\le C\E|Y|$. Apply
+  \eqref{E:strip-sandwich} in second moment, then use
+  \eqref{E:strip-mean} and~\eqref{E:strip-stationary}.
+  Finally, $H_t^u(y)-uy$ has the same law at every site.
+  This proves Lemma~\ref{L:strip-upper}.
+\end{proof}
+
+\begin{remark}[Scope of the two upper bounds]\label{R:strip-scope}
+  Lemma~\ref{L:conditional-upper} uses \bookcond{H1}--\bookcond{H3} for general jars.
+  For one-cell E, Lemma~\ref{L:strip-upper} needs \bookcond{R3} on an interval
+  and \bookcond{H3} for the tangent error and motion of the characteristic.
+  It needs neither \bookcond{H2}, mixing, a fourth moment nor a curvature
+  lower bound. Absorption gives the exit bound at scale $r_t$.
+  Lemma~\ref{L:conditional-lower} needs all its hypotheses.
+\end{remark}
+
+\begin{remark}[Almost every tilt, conditional]\label{R:strip-tilts}
+  Assume \bookcond{R3} on the whole interval $I=(-U,U)$. Without \bookcond{H3}
+  we can still treat almost every tilt. Write $\physicalmeasure=v''$ for
+  the second derivative of the speed on $\mathbb{R}$ as a measure.
+  For $u \in I$ put
+  \[
+    \curvaturebound(u)=\max\left\{\frac1{U-|u|},
+    \sup_{s>0}\frac{\physicalmeasure([u-s,u+s])}{s}\right\}.
+  \]
+  At every $u \in I$ with $\curvaturebound(u)<\infty$, $v'(u)$ exists and
+  for $t\ge1$, uniformly in these tilts,
+  \[
+    \Var\pinheight_t^u(x_u(t))+\E|H_t^u(0)-tv(u)|^2
+    \le C(t \curvaturebound(u))^{2/3}.
+  \]
+  Also $\int_I\E|H_t^u(0)-tv(u)|^2\,du\le Ct^{2/3}$.
+
+  \medskip
+  \noindent\textbf{The test at zero.}\enspace
+  By evenness, for $h>0$,
+  \[
+    \begin{aligned}
+      2(v(h)-v(0))
+      &=\int(h-|z|)_+\,d\physicalmeasure(z)\\
+      &\le h\physicalmeasure([-h,h])\\
+      &\le\int(2h-|z|)_+\,d\physicalmeasure(z)
+      =2(v(2h)-v(0)).
+    \end{aligned}
+  \]
+  Thus, $\curvaturebound(0)<\infty$ amounts to
+  $v(h)-v(0)=O(h^2)$ as $h\to0$.
+
+  \medskip
+  \noindent\textbf{Integration over the tilts.}\enspace
+  By Lemmas~\ref{L:tilt-dependence} and~\ref{L:second-path},
+  $\physicalmeasure$ is positive of mass at most two since each extreme
+  advances at rate one. For any finite positive measure of
+  mass $m$ the supremum above exceeds $K$ on a set of length
+  at most $6m/K$.
+  Indeed, it is open, by slightly enlarging a witnessing radius.
+  Cover a compact subset by finitely many witnessing intervals.
+  Keep disjoint ones longest first. Tripling them covers the subset.
+  The boundary term adds at most $2/K$, so
+  $|\{u\in I:\curvaturebound(u)>K\}|\le C/K$. Hence,
+  \[
+    \int_I\curvaturebound(u)^{2/3}\,du
+    \le |I|+\frac{2C}{3}\int_1^\infty K^{-4/3}\,dK<\infty .
+  \]
+  This gives the integral bound from the pointwise one.
+
+  \medskip
+  \noindent\textbf{The estimate at a fixed tilt.}\enspace
+  Fix $\beta=\curvaturebound(u)<\infty$. Absence of an atom gives $v'(u)$.
+  For $0<\tiltstep\le\delta/8$ choose $w$ on either side with
+  \[
+    \tiltstep\le |w-u|\le2\tiltstep,\qquad \curvaturebound(w)\le40\beta .
+  \]
+  Indeed, the boundary term is at most $2\beta$ and radii
+  $s\ge\tiltstep$ give at most $3\beta$ by inclusion in $[u-3s,u+3s]$.
+  For smaller radii use the covering bound on $[u-3\tiltstep,u+3\tiltstep]$.
+  Its mass is at most $3\tiltstep\beta$, excluding length at most
+  $18\tiltstep/40$.
+
+  Set $r_t=(t\beta)^{2/3}$ also in $\rho_t^u(a)$. In $\stripvar_T$
+  use weight $\curvaturebound(w)^{-2/3}$ at tilts of finite curvature bound.
+  The depth estimate still gives finiteness. For $16\le r\le Bt$
+  put $\tiltstep=cr/(t\beta)\le cB\delta\le\delta/8$ with $c$ small.
+  For $w$ on the side of the excursion, convexity gives
+  \[
+    |v'(w)-v'(u)|\le2\tiltstep\beta,\qquad
+    0\le v(w)-v(u)-(w-u)v'(u)\le4\tiltstep^2\beta .
+  \]
+  In \hyperlink{jump.step.L-strip-location.2}{Step~2} of Lemma~\ref{L:strip-location} the gain is still
+  at least $\tiltstep r/4$ off the initial error event. The mean
+  costs at most $\tiltstep+4t\tiltstep^2\beta\le\tiltstep r/8$ by~\eqref{E:strip-mean}.
+  The endpoints differ by at most $1+2t\tiltstep\beta$. Use threshold
+  $\tiltstep r/32$ for the increment and the two heights.
+  Thus, \eqref{E:strip-start} holds with $\delta^{-1}$ replaced by
+  $\beta$. Keep $\beta$ fixed in~\eqref{E:strip-exit} and apply
+  Lemmas~\ref{L:strip-comparison} and~\ref{L:strip-bootstrap}.
+  With the same choice of $w$ in Lemma~\ref{L:strip-upper},
+  \eqref{E:strip-sandwich} still costs $C r_t/(\tiltstep r)^2\le Ca^{-4}$.
+\end{remark}
+
+At tilt zero the condition $\curvaturebound(0)<\infty$ of
+Remark~\ref{R:strip-tilts} holds for one cell under E.
+Indeed, Theorems~\ref{T:fixed-comparison} and~\ref{T:tt-order}
+give $v(h)-v(0)\asymp h^2$ at zero. For the invariant law at zero,
+Proposition~\ref{P:fixed-zero} gives \eqref{E:third-increment}.
+The hypotheses \bookcond{H3} and \bookcond{R3} on a whole interval remain open.
+
+\subsection*{A test on spatial increments}
+
+The next estimate concerns a single random profile. We first ask
+how a large increment changes when we move the block by one site,
+and then when we move it by its full length.
+
+%
+\begin{lemma}[Clipped block sums]\label{L:spatial-clip}
+  Given $\lambda > 0$ and $1 \le M < \infty$, there is
+  $D_*=D_*(\lambda,M)>0$ with the following property.
+  Let $(G_i)_{i\in\Z}$ be spatially stationary integer gradients
+  with mean $u\in(-1,1)$ and $\E\exp(\lambda|G_0|)\le M$.
+  Fix $K\ge2$ and an integer $k_0\ge1$. For integers $n\ge1$,
+  $k\ge0$ and $\epsilon=\pm1$, set $z=K2^k$, $r=z\sqrt n$ and
+  \[
+    Y_i=\epsilon\sum_{j=i}^{i+n-1}(G_j-u),\qquad
+    X_i=\min\{(Y_i-r)_+,r\},\qquad J_i=X_{i+1}-X_i.
+  \]
+  Write $p_z=\Pr(Y_0>2r)$. For both signs and every $n$, whenever
+  $k \ge k_0$ and $p_z\ge z^{-4}$, assume $\E J_0^2>0$ and
+  \begin{equation}\label{E:spatial-F}
+    s=\Pr(Y_n\le r\mid Y_0>2r)>0,\qquad
+    B=\frac{\E(X_n-X_0)^2}{n\,\E J_0^2}
+    \le\frac{s z^2}{D_*\log^2(2+z)} .
+  \end{equation}
+  Then the profile pinned at $h(0)=0$ satisfies
+  \[
+    \E|h(n)-un|^3\le C n^{3/2},\qquad C=C(\lambda,M,K,k_0).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Fix $n$ and one sign. On $\{Y_0>2r,\,Y_n\le r\}$ we have
+  $X_0 = r$ and $X_n = 0$. Thus, at every level where the test applies,
+  \[
+    s r^2p_z\le\E(X_n-X_0)^2=nB\,\E J_0^2 .
+  \]
+  Clipping is $1$-Lipschitz, so $|J_0|\le |G_n-G_0|\le \bondsum$,
+  where $\bondsum=|G_0|+|G_n|$. Also $J_0\ne0$ requires
+  $\max(Y_0,Y_1)>r$, an event of probability at most $2p_{z/2}$
+  by spatial stationarity.
+
+  By Cauchy--Schwarz, $\E\exp(\lambda \bondsum/2)\le M$. Choose
+  $A > 0$ with $\lambda A/4\ge5$. On $\bondsum>A\log(2+z)$ we have
+  $\bondsum^2\le C_\lambda e^{\lambda \bondsum/2}(2+z)^{-5}$, since
+  $x^2 e^{-\lambda x/4}$ is bounded for $x\ge0$. Hence,
+  \[
+    \E J_0^2\le 2A^2\log^2(2+z)\,p_{z/2}+C z^{-5}.
+  \]
+  Take $D_*=32A^2$. Using~\eqref{E:spatial-F} and cancelling
+  $s n z^2$ gives $p_z\le p_{z/2}/16+C z^{-5}$.
+  If $p_z<z^{-4}$, we have $z^3p_z<1/z$ directly. In either case
+  \[
+    z^3p_z\le\tfrac12(z/2)^3p_{z/2}+C/z,\qquad k\ge k_0 .
+  \]
+  Sum to a finite last level and absorb half the sum on the left.
+  The initial term is at most $(K2^{k_0-1})^3$ and the terms $1/z$
+  sum geometrically. Thus, $\sum_{k\ge k_0}z^3p_z$ is bounded
+  uniformly in $n$. Each band $2r<Y_0\le4r$ contributes at most
+  $64n^{3/2}z^3p_z$ to the third moment. Use both signs and bound
+  the central part by $(2K2^{k_0}\sqrt n)^3$.
+  This proves Lemma~\ref{L:spatial-clip}.
+\end{proof}
+
+Say that a spatially stationary invariant law of integrable integer
+gradients \emph{attains} $x$ if
+\begin{equation}\label{E:attained-tilt}
+  \frac1n\sum_{i=0}^{n-1}G_i\longrightarrow x\quad\text{in }L^1.
+\end{equation}
+In particular, its mean gradient is $x$. Under \bookcond{R3} the error in
+this average even has $L^3$ norm at most $C n^{-1/2}$.
+For one-cell E we can order three profiles using just
+\eqref{E:attained-tilt}.
+We use the basic coupling of interacting particle systems.
+Compare the account of Liggett's coupling in
+G\"artner~\cite[Section~5]{gartner:88:convergence}
+and the deposition processes of~\cite[Section~2.3]{balazs.komjathy.ea:12:microscopic}.
+For the present rule we shall exclude differences of opposite
+signs by prescribing a finite sequence of launches.
+
+%
+\begin{lemma}[Three ordered profiles, conditional]\label{L:ordered-tilts}
+  For each $x\in I=(-U,U)$ let $G^x$ have a law $\pi_x$ attaining $x$.
+  For any $a<u<\uppertilt$ in $I$ the three laws admit a spatially
+  stationary coupling invariant under common clocks, with
+  $G_i^a\le G_i^u\le G_i^\uppertilt$ at every bond almost surely.
+\end{lemma}
+
+\begin{proof}
+  Average in time, then use a finite sequence of rings to
+  exclude differences of opposite signs.
+
+  Sample the three profiles independently and run them with
+  common clocks. Average over $[0,T]$. The fixed
+  marginals give tightness. Any limit as $T \to \infty$ is
+  spatially stationary and invariant. Indeed, for a bounded
+  cylinder test $\phi$ at time $s$, the clock searches of
+  Lemma~\ref{L:graphical} give uniform approximation of its
+  expectation by cylinder functions of the initial bonds.
+  These are continuous on integer bonds and shifting the average
+  costs at most $2s\|\phi\|_\infty/T$.
+
+  Take two consecutive tilts. Write $f$ for the higher tilt's
+  height minus the other's and $D_i=f(i+1)-f(i)$. Put $J$ equal
+  to the interval between $f(-1)$ and $f(1)$. At a ring at zero
+  Lemma~\ref{L:strip-paths} keeps $f(0)$ in the old range of
+  the three values. Hence,
+  \[
+    |D_{-1}|+|D_0|=|f(1)-f(-1)|+2\operatorname{dist}(f(0),J)
+  \]
+  cannot increase. Invariance gives zero mean change of $|D_0|$
+  from clocks zero and one together. Translate the second change
+  one site left. The displayed sum thus has zero mean loss.
+  Each gain is bounded by one plus the absolute incident gradients.
+  By Poisson compensation no strict loss occurs in a finite
+  window in unit time.
+
+  If both signs occur with positive probability, fix $j\ge2$
+  and $m$ so this holds on bonds $1,\ldots,j$ with both profiles
+  pinned at zero and bounded by $m$ in modulus on $[-1,j+1]$.
+  Prescribe in this window in unit time just
+  \[
+    \underbrace{0,\ldots,0}_{2m+3},1,\ldots,j .
+  \]
+  This has positive probability. Zero rises above $m + 1$ in both
+  profiles without changing $D_1,\ldots,D_j$. Each later ring
+  copies the left height, moving all the difference on bonds
+  $0,\ldots,j$ to $j$. The absolute sum drops, a contradiction.
+
+  Block averages converge in probability to the positive
+  difference of tilts. Thus, only the nonnegative sign is
+  possible for either pair.
+  This proves Lemma~\ref{L:ordered-tilts}.
+\end{proof}
+
+%
+\begin{lemma}[Strict convexity of the speed, conditional]\label{L:strict-tilts}
+  Suppose that for each $x \in I$ a law $\pi_x$ attains $x$
+  with $\E_{\pi_x}G_0^2<\infty$. Then $v$ is strictly convex
+  on $I$. For every $a<u<\uppertilt$ in $I$,
+  \[
+    (u-a)\bigl(v(\uppertilt)-v(u)\bigr)>(\uppertilt-u)\bigl(v(u)-v(a)\bigr).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Compute the speed from a single ring. Then identify the
+  difference in the assertion as a strictly positive mean loss.
+
+  \medskip
+  \noindent\jumpmark{step.L-strict-tilts.1}\textit{Step 1.~}Take the coupling of Lemma~\ref{L:ordered-tilts}.
+  For $x\in\{a,u,\uppertilt\}$ put
+  \[
+    q_i^x=\max\{1,-G_{i-1}^x,G_i^x\},\qquad
+    e(m)=\E\max_{|i|\le m}|h(i)-xi| .
+  \]
+  The averages in~\eqref{E:attained-tilt} also converge in $L^2$.
+  Indeed, truncation at $M$ costs at most
+  $\|G_0^x\mathbf1_{\{|G_0^x|>M\}}\|_2$ uniformly in length.
+  Thus, the squares are uniformly integrable.
+
+  Divide $[-m,m]$ into $k$ equal parts rounded to sites.
+  The expected maximum at the endpoints is $o(m)$ for fixed
+  $k$ by~\eqref{E:attained-tilt} and translation. Between them
+  Cauchy--Schwarz gives
+  \[
+    e(m)\le o(m)+\sqrt{\lceil 2m/k\rceil\,2m}\,\|G_0^x-x\|_2 .
+  \]
+  Let $m$, then $k$ grow. Since $e(m)=o(m)$, replacing the start
+  by $i\mapsto xi$ in~\eqref{E:path-maximum} at zero costs at most
+  $\E e(D)\le C_\epsilon+\epsilon\E D$ for each $\epsilon > 0$.
+  The clock depth $D$ is independent with $\E D=O(1+t)$ by
+  the depth estimate in Lemma~\ref{L:strip-location}. Invariance
+  gives mean gain $t\E q_0^x$, so $\E q_0^x=v(x)$ by
+  Lemma~\ref{L:line-speed}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Check a single loss.
+  Put $A_i=G_i^u-G_i^a$ and $B_i=G_i^\uppertilt-G_i^u$. Both are
+  nonnegative. A prime denotes the result of a ring at zero.
+  We claim that the loss
+  \[
+    \Lambda=A_{-1}B_0-A'_{-1}B'_0
+  \]
+  is nonnegative. At each tilt the left and right gradients
+  $(l,r)$ become
+  \[
+    P=\max\{l+1,0,l+r\},\qquad Q=l+r-P=\min\{r-1,l+r,0\}.
+  \]
+  Both maps are nondecreasing in each argument, with $P\ge0\ge Q$.
+  If $A'_{-1}B'_0>0$ then $P^u > 0 > Q^u$. Thus,
+  \[
+    P^u=l^u+1,\quad Q^u=r^u-1,\quad
+    P^a\ge l^a+1,\quad Q^\uppertilt\le r^\uppertilt-1 .
+  \]
+  Each factor can only decrease.
+
+  In two successive long blocks the averages of $A$ in the first
+  and $B$ in the second are both positive with probability tending
+  to one. Fix $1 \le i < j$ with $\mathbb{P}\{A_iB_j>0\}>0$.
+  Bound all three profiles and prescribe the sweep from
+  Lemma~\ref{L:ordered-tilts}. Each copy transfers the left bond
+  to the right, so just before the ring at $j$,
+  $A_{j-1}$ is at least the original $A_i$, and $B_j$ is unchanged.
+  That ring sets the left factor to zero. By stationarity and Poisson
+  compensation the expected loss at $j$ in unit time is
+  $\E\Lambda>0$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Compute the same loss at the boundaries.
+  In $I_n=\sum_{0\le i<j<n}A_iB_j$, $n\ge2$, an interior ring
+  preserves both incident sums. Thus, only the incident pair
+  contributes to the net change, losing a translate of $\Lambda$.
+  At zero only $A_0$ matters and at $n$ only $B_{n-1}$.
+  By invariance,
+  \[
+    (n-1)\E \Lambda=\E\left[
+    (q_n^\uppertilt-q_n^u)\sum_{i=0}^{n-2}A_i
+    -(q_0^u-q_0^a)\sum_{j=1}^{n-1}B_j\right].
+  \]
+  All products are integrable by the second moment assumption.
+  Divide by $n - 1$. The averages converge in $L^2$ by \hyperlink{jump.step.L-strict-tilts.1}{Step~1}.
+  The gains have finite $L^2$ norms. Hence, by Cauchy--Schwarz,
+  \[
+    0<\E \Lambda=(u-a)\bigl(v(\uppertilt)-v(u)\bigr)-(\uppertilt-u)\bigl(v(u)-v(a)\bigr).
+  \]
+  This proves Lemma~\ref{L:strict-tilts}.
+\end{proof}
+
+For one cell under E, Proposition~\ref{P:power-strict} proves
+strict convexity on an interval about zero without assuming
+the existence of these laws.
+
+%
+\begin{remark}[A spatial test, conditional]\label{R:spatial-F}
+  Fix $I=(-U,U)$ with $0 < U < 1$. For every $u \in I$ suppose
+  a spatially stationary invariant law of integer gradients
+  of mean $u$ meets the hypotheses of Lemma~\ref{L:spatial-clip}, including \eqref{E:spatial-F}, with
+  the same $\lambda, M, K, k_0$ and $D_*(\lambda,M)$. Pin at zero and sample independently
+  of future clocks. Existence remains open.
+
+  Then $v$ is strictly convex on $I$. Both estimates in
+  Remark~\ref{R:strip-tilts} hold with $C=C(\lambda,M,K,k_0,U)$.
+  The pointwise one applies wherever $\curvaturebound(u)<\infty$,
+  hence almost everywhere, with $x_u(t)$ nearest to $-tv'(u)$.
+  Under \bookcond{H3} it holds throughout $I$ with $(U-|u|)^{-1}$
+  replacing $\curvaturebound(u)$, and $x_0(t)=0$.
+
+  Indeed, Lemma~\ref{L:spatial-clip} gives \bookcond{R3}, and
+  Lemma~\ref{L:strict-tilts} then gives strict convexity.
+  Apply Remark~\ref{R:strip-tilts} for the two bounds and
+  Lemma~\ref{L:strip-upper} for the assertion under \bookcond{H3}.
+\end{remark}
+
+\subsection*{Can a difference of two heights bound the variance of one?}
+
+Lemma~\ref{L:strip-upper} uses third moments of spatial increments.
+We now ask for a covariance bound on maxima of a single profile,
+using two other tilts. The test below is open. It gives
+an upper bound for a stationary start along the characteristic.
+We begin with an identity which needs no covariance bound.
+
+Pin all starts at zero and use common future clocks independent
+of them. Write $h^\profiletilt$ for the initial profile at tilt $\profiletilt$ and
+$\pinheight_t^\profiletilt$ for its evolution. The first lemma works on the
+line for every jar.
+We follow Bal\'azs, Komj\'athy and
+Sepp\"al\"ainen~\cite[Sections~2.6 and~3]{balazs.komjathy.ea:12:microscopic} in labelling
+the excess units in order and counting their current by a
+difference. We check their motion under the jar update.
+
+%
+\begin{lemma}[Counting the excess units]\label{L:excess-count}
+  Take a jointly spatially stationary pair of integrable integer
+  gradients $G^a\le G^\uppertilt$ of means $a<\uppertilt$. At each bond $i$ put
+  $G_i^\uppertilt-G_i^a$ units, labelled in order along the line.
+  At a launch on $[i,i+w-1]$ redistribute the units on bonds
+  $i-1,\ldots,i+w-1$ in order to match the new differences.
+  Bias the initial law by $(G_0^\uppertilt-G_0^a)/(\uppertilt-a)$ and choose
+  a unit uniformly at zero.
+  Write $\E^*$ for this sampling and $X(t)$ for its bond at $t$.
+  For $x\in\Z$ and $t\ge0$, set
+  $C_t(x)=\pinheight_t^\uppertilt(x)-\pinheight_t^a(x)$. Then
+  \begin{equation}\label{E:excess-count}
+    \E C_t(x)=(\uppertilt-a)\E^*(x-X(t)),\qquad
+    \E|C_t(x)|=(\uppertilt-a)\E^*|x-X(t)|.
+  \end{equation}
+  If the mean gains at zero are $tv(\profiletilt)$ for $\profiletilt=a,\uppertilt$, then
+  \[
+    \E^* X(t)=-t\,\frac{v(\uppertilt)-v(a)}{\uppertilt-a}.
+  \]
+  At time $t$, if the two heights at $x$ have finite standard deviations
+  $\sigma_a,\sigma_\uppertilt$ under the original law, then
+  \begin{equation}\label{E:excess-spread}
+    (\uppertilt-a)\left(\E^*|X(t)-x|-|\E^*X(t)-x|\right)
+    \le \sigma_a+\sigma_\uppertilt .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Lemma~\ref{L:step-motion} preserves order, and the sum of the
+  incident differences is conserved at a launch. Write $X_k(t)$
+  for the bond of unit $k$. Its contribution to the difference
+  of heights, relative to the initial pin, is
+  \[
+    I_k=\mathbf1_{\{X_k(t)<x\}}-\mathbf1_{\{X_k(0)<0\}} .
+  \]
+  At zero time the sum gives the initial difference. Only a
+  launch covering $x$ can change it. For a launch at $i$, changes
+  on bonds $i-1,\ldots,x-1$ telescope to the change in $C_t(x)$.
+  This is local by Lemma~\ref{L:graphical}. Only finitely many
+  such launches occur, each moving finitely many units. Since
+  the two indicator sets are initial segments in the label order,
+  \[
+    C_t(x)=\sum_k I_k,\qquad |C_t(x)|=\sum_k|I_k| .
+  \]
+  For $\phi(y)=y$ or $\phi(y)=|y|$, translation gives
+  \[
+    \E\sum_{k:X_k(0)=i}\phi(I_k)
+    =(\uppertilt-a)\E^*\phi\left(
+    \mathbf1_{\{i+X(t)<x\}}-\mathbf1_{\{i<0\}}\right).
+  \]
+  The bias cancels uniform sampling. The absolute sum is
+  integrable since the chosen unit moves by at most four sites
+  at rate at most five. Summing gives \eqref{E:excess-count}.
+  Set $x = 0$ for the mean position. Finally,
+  $\E|C_t(x)|-|\E C_t(x)|\le\sqrt{\Var C_t(x)}\le\sigma_a+\sigma_\uppertilt$.
+  This proves Lemma~\ref{L:excess-count}.
+\end{proof}
+
+We now return to one-cell E.
+
+%
+%
+%
+%
+\begin{remark}[A variance identity, imported, and a refuted transfer]\label{R:excess-identity}
+  For their product equilibria Bal\'azs, Komj\'athy and Sepp\"al\"ainen
+  \cite[Section~2.5]{balazs.komjathy.ea:12:microscopic} restate
+  two identities of Bal\'azs and Sepp\"al\"ainen
+  \cite[Corollaries~2.4 and~2.5]{balazs.seppalainen:07:exact}.
+  The stationary current variance at $i$ equals the variance
+  of one occupation times $\E|Q(t)-i|$. The second class particle
+  $Q$ starts at zero with a modified initial law there. Its mean
+  position at time $t$ is $t$ times the characteristic speed.
+
+  Under their Assumptions~2.1 and~2.2, Bal\'azs, Komj\'athy
+  and Sepp\"al\"ainen \cite[Corollary~2.4]{balazs.komjathy.ea:12:microscopic}
+  obtain variance of order $t^{2/3}$ along the characteristic.
+
+  For one-cell E take any spatially stationary invariant law
+  with finite second bond moment. For every sufficiently small
+  $t\ge0$ there are no real $\lineoffset,\beta$, positive $c$ and
+  integrable random variable $Q$ such that the pinned start gives
+  \[
+    \Var\pinheight_t(x)=\lineoffset+\beta x+c\E|Q-x|
+    \qquad\text{for all }x\in\Z .
+  \]
+  To see this, write $l=G_{-1}$, $r = G_0$
+  and $q=\max(1,-l,r)$. Stationarity of $\E G_0^2$, translating
+  the contribution from site one, gives
+  \[
+    \E[(l+q)^2+(r-q)^2-l^2-r^2]=0,\qquad
+    -\E[lr]=\E[(l+q)(q-r)]\ge1 .
+  \]
+  Indeed, both factors are nonnegative. At time $T$ count the
+  final consecutive rings at zero among the rings at $-1,0,1$
+  since time zero. If the count is $j\ge1$, then $l,-r\ge j-1$
+  and the product is at least $j^2$. The probability of at least
+  $j$ tends to $3^{-j}$ as $T \to \infty$, and
+  $\sum_{j\ge1}(2j-1)3^{-j}=1$.
+
+  By Lemma~\ref{L:current-covariance} the second difference of
+  the height variance at $x = 1$ is $2\operatorname{Cov}(G_1(t),G_0(0))$.
+  It is strictly negative at zero time and for all sufficiently
+  small positive times. Indeed, the two squares have fixed laws
+  and bound twice the absolute product, giving uniform integrability.
+  The gradients are right continuous. A positive multiple of an
+  expected absolute distance is convex in $x$, even after adding
+  an affine function.
+\end{remark}
+
+We use the basic coupling of Lemma~\ref{L:ordered-tilts} again.
+In the covariance calculation compare~\cite[Theorem~2.1]{balazs.seppalainen:07:exact}.
+We keep the correlations that vanish in the product example.
+
+%
+\begin{lemma}[A covariance with the start]\label{L:initial-covariance}
+  An attaining law at $u$ is unique if it exists and is mixing
+  under spatial shifts. Suppose it has finite second bond moment.
+  Write $h = h^u$, $J=\pinheight_t^u(x)$, $V_u(t,x)=\Var J$ and
+  \[
+    J^{(N)}=\pinheight_t^u(x+N)-h(N),\qquad T_N=h(N)+h(-N).
+  \]
+  For every $t\ge0$, $x\in\Z$ and $N\ge1$,
+  \begin{equation}\label{E:initial-covariance}
+    V_u(t,x)-\operatorname{Cov}(J,J^{(N)})
+    =\operatorname{Cov}(J,T_N),\qquad
+    \operatorname{Cov}(J,J^{(N)})\longrightarrow0
+  \end{equation}
+  as $N \to \infty$ in the second assertion.
+\end{lemma}
+
+\begin{proof}
+  Couple two independent starts attaining $u$ by common clocks.
+  The proof of Lemma~\ref{L:ordered-tilts} up to exclusion of
+  opposite signs applies also at equal tilts. In a limit of
+  time averages, therefore,
+  \[
+    \E|D_0|=\E\left|n^{-1}\sum_{i=0}^{n-1}D_i\right|
+    \longrightarrow0
+  \]
+  by~\eqref{E:attained-tilt}. This gives uniqueness.
+
+  For bounded cylinder tests evaluate both at one deterministic
+  time by invariance. Choose that time so two copies disagree
+  in the second window with probability below $\epsilon$.
+  This is possible since the time averages give agreement in
+  the limit on integer bonds. By stationarity we may thus change
+  copies in the second test at cost $O(\epsilon)$ uniformly in
+  translation. Truncate the clock searches by Lemma~\ref{L:graphical}.
+  Distant tests now have independent starts and disjoint clocks.
+  Sending both errors to zero gives mixing by approximation.
+
+  For currents truncate in $L^2$ by Lemma~\ref{L:current-covariance}
+  and clip. Use the same argument with mixing of the initial
+  gradients in place of independence. This gives the limit in~\eqref{E:initial-covariance}.
+
+  For the identity use $c_j=\operatorname{Cov}(J^{(j)},G_0(0))$
+  for any signed translate $j$. Then
+  \[
+    S_{t0}(x+j)-S_{00}(j)=c_{j+1}-c_j,\qquad S_{tt}=S_{00}.
+  \]
+  Thus, \eqref{E:finite-current} gives
+  $\sum_{j=1-N}^0c_j-\sum_{j=1}^Nc_j$ by summation by parts.
+  Now $c_j=\operatorname{Cov}(J,G_{-j}(0))$, giving the identity.
+  This proves Lemma~\ref{L:initial-covariance}.
+\end{proof}
+
+%
+Fix $I=(-U,U)$ with $0<U\le1$. Suppose at every $\profiletilt\in I$ a law
+$\pi_\profiletilt$ attains $\profiletilt$ and has finite second bond moment.
+For $u \in I$ put $\delta=U-|u|$. Given $0<\tiltstep\le\delta/4$, write
+$a=u-\tiltstep$, $\uppertilt=u+\tiltstep$ and $R=\lfloor \tiltstep^{-3}\rfloor$.
+In an ordered, spatially stationary coupling of $\pi_a,\pi_u,\pi_\uppertilt$
+put
+\[
+  f_\profiletilt=\max_{i\in F}(h^\profiletilt(i)+k_i)
+\]
+for any nonempty subset $F$ of $[-R,R]\cap\Z$ and deterministic
+real scores $k_i$. The higher of the two outer profiles uses
+$h^a$ to the left of zero and $h^\uppertilt$ to the right. It dominates
+$h^u$ everywhere.
+
+\begin{hypothesis}[W]\label{H:initial-max}
+  \bookcondat{W}%
+  For each $u,\tiltstep$ one such coupling works for all scores, all $F$
+  and all $N\ge1$, with the same $K$ for all parameters, in
+  \begin{equation}\label{E:initial-max}
+    \operatorname{Cov}(f_u,T_N)
+    \le \frac K \tiltstep\,\E[\max(f_a,f_\uppertilt)-f_u]+K \tiltstep^{-2}.
+  \end{equation}
+\end{hypothesis}
+
+\begin{lemma}[From scores to heights, conditional]\label{L:initial-scores}
+  Under these assumptions and \bookcond{W}, uniformly for $n\in\Z$,
+  \begin{equation}\label{E:initial-spatial}
+    \Var h^u(n)\le C(|n|+\delta^{-2}).
+  \end{equation}
+  For $t\ge1$, $|x|\le t+1$ and $\tiltstep^{-3}\ge64t$ we have
+  \begin{equation}\label{E:initial-bound}
+    V_u(t,x)\le \frac K{2\tiltstep}
+    \left(\E|C_t(x)|+t[v(a)+v(\uppertilt)-2v(u)]\right)+C\tiltstep^{-2}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  For scores of radius $m$ use \bookcond{W} at the auxiliary value
+  $\tiltstep'=\min(\delta/4,m^{-1/3})$ ($\delta/4$ if $m = 0$).
+  Ordering bounds the gain by the sum of the two outermost
+  differences, of mean $2m\tiltstep'$. Thus,
+  \eqref{E:initial-max} bounds the covariance by
+  $C(m+\delta^{-2})$. Add the tests at $n,-n$ for $N = n > 0$.
+  With $\heightvar(n)=\Var h^u(n)$,
+  \[
+    4\heightvar(n)-\heightvar(2n)=\Var T_n\le C(n+\delta^{-2}).
+  \]
+  Iterate, using $\heightvar(n)/n^2\to0$ by the $L^2$ convergence in the
+  proof of Lemma~\ref{L:strict-tilts}. This gives
+  \eqref{E:initial-spatial} by stationarity of increments.
+
+  Return to the given $\tiltstep$. Condition on the clocks
+  and use~\eqref{E:path-maximum}.
+  With $D$ the search depth, Lemma~\ref{L:strip-location} gives
+  \[
+    m\le |x|+D,\qquad \mathbb{P}\{D\ge j\}\le(3et/j)^j.
+  \]
+  Since $\tiltstep^{-3}\ge64t$, the preceding covariance bound
+  costs $O(\tiltstep^{-2})$ in mean on $m>\tiltstep^{-3}$.
+  Otherwise use \bookcond{W} at $\tiltstep$. Extend the
+  nonnegative gain to all clocks. The scores are independent of
+  the initial laws, so averaging the covariance gives exactly
+  $\operatorname{Cov}(J,T_N)$. Let $N \to \infty$ in~\eqref{E:initial-covariance}. Finally, the mean at tilt $\profiletilt$ is
+  $tv(\profiletilt)+\profiletilt x$ by the proof of Lemma~\ref{L:strict-tilts} and
+  spatial stationarity. Twice the mean gain is therefore
+  $\E|C_t(x)|+t[v(a)+v(\uppertilt)-2v(u)]$.
+  This proves Lemma~\ref{L:initial-scores}.
+\end{proof}
+
+\begin{lemma}[An upper bound with second moments, conditional]\label{L:initial-upper}
+  Assume attainment with finite second bond moments throughout $I$
+  and \bookcond{W}. At every $u \in I$ with $\curvaturebound(u)<\infty$ in
+  Remark~\ref{R:strip-tilts}, hence almost everywhere, put
+  \[
+    B_u=(t \curvaturebound(u))^{2/3}+\delta^{-2},\qquad t\ge1 .
+  \]
+  Then $V_u(t,x_u(t))\le C B_u$. For some $\tiltstep$ between
+  $B_u^{-1/2}/16$ and $B_u^{-1/2}/8$, the excess unit in
+  Lemma~\ref{L:excess-count} also satisfies
+  $\E^*|X(t)-x_u(t)|\le C B_u$.
+  Under \bookcond{H3} both bounds are $O(t^{2/3})$ on compact subintervals.
+\end{lemma}
+
+\begin{proof}
+  Fix $t$ and write $x_u=x_u(t)$. The supremum
+  \[
+    \supratio(t)=\sup_{u:\,\curvaturebound(u)<\infty}V_u(t,x_u)/B_u
+  \]
+  is finite before we estimate it. Indeed, $|v'|\le1$ wherever
+  defined by Lemma~\ref{L:seed-speed}. Thus, $|x_u|\le t+1$.
+  Use \eqref{E:initial-spatial} at one bond and the independent
+  depth bound as in Lemma~\ref{L:current-covariance} to bound
+  the numerator by $C(t)(1+\delta^{-2})$.
+
+  Write $\beta=\curvaturebound(u)$ and $\tiltmin=B_u^{-1/2}/16$.
+  By the covering argument in Remark~\ref{R:strip-tilts} take
+  $\tiltstep\in[\tiltmin,2\tiltmin]$ good for both $w=u\pm\tiltstep$.
+  Indeed, the two intervals together lose at most $18\tiltmin/40$,
+  with large radii and the boundary term already controlled.
+  This uses only convexity and the unit Lipschitz bound. Thus,
+  \[
+    \curvaturebound(w)\le40\beta,\quad B_w\le C B_u,\quad
+    \tiltstep^{-3}\ge64t,\quad \tiltstep\le\delta/4,\quad t\beta\tiltstep\le C B_u .
+  \]
+  For $w=a,\uppertilt$ the slope changes by at most $\beta \tiltstep$ and the
+  tangent error is at most $\beta \tiltstep^2$. Hence,
+  \[
+    |x_w-x_u|\le1+t\beta \tiltstep,\qquad
+    \sqrt{V_w(t,x_u)}\le C\sqrt{(1+\supratio(t))B_u}.
+  \]
+  For the second inequality move the observation site from $x_w$
+  by~\eqref{E:initial-spatial} and invariance.
+
+  Use the mean position and~\eqref{E:excess-spread} to obtain
+  \[
+    \frac{\E|C_t(x_u)|}{2\tiltstep}=\E^*|X(t)-x_u|
+    \le 1+t\beta \tiltstep+\frac C \tiltstep\sqrt{(1+\supratio(t))B_u}.
+  \]
+  Substitute in~\eqref{E:initial-bound}, divide by $B_u$ and take
+  the supremum. This gives $\supratio(t)\le C(1+\sqrt{1+\supratio(t)})$ and proves
+  the two estimates. Under \bookcond{H3}, $\curvaturebound$ is bounded on each compact
+  subinterval by the Lipschitz bound on $v'$ for small radii and
+  the total mass bound on $v''$ for larger radii.
+  This proves Lemma~\ref{L:initial-upper}.
+\end{proof}
+
+A sufficient test on rings asks how much one past launch
+can change the profile. It does not require an attaining law
+on the line.
+For attainment with finite bond moments on a small interval,
+see Proposition~\ref{P:fixed-laws}.
+For each prescribed total we construct a word that resets
+the profile, as in the memory loss argument of
+Section~\ref{S:ring-reset}. The expansion by resampling
+one letter is a martingale difference calculation. For a
+Poisson analogue compare Last and Penrose~\cite[Theorem~1.5]{last.penrose:11:poisson}.
+
+%
+\begin{lemma}[Changing one past launch]\label{L:past-letter}
+  On a ring of width $L\ge6$ use integer gradients of total
+  $m_w=\lfloor Lw\rfloor$ for $w=a,u,\uppertilt$. Lift heights by
+  $h^w(i+L)=h^w(i)+m_w$ and pin them at zero. There is a unique
+  invariant gradient law for each total, with all moments at
+  fixed width. Common independent uniform past launch sites
+  $Z_1,Z_2,\ldots$, newest first, give a rotation invariant
+  ordered coupling.
+
+  Use the scores and $T_N$ above on these lifts. For integers
+  $N,b\ge1$ write $T=\max(-b,\min(T_N,b))$ and
+  $M_j=\E[T\mid Z_1,\ldots,Z_j]$. A superscript $(j)$ replaces
+  just $Z_j$ by an independent copy. With $h = h^u$ put
+  \begin{align}
+    A(i)&=\E\left[\sum_{j\ge1}(M_j-M_j^{(j)})_+
+    (h(i)-h^{(j)}(i))\,\middle|\,h\right],\label{E:past-response}\\
+    D(i)&=\E[\max(h^a(i),h^\uppertilt(i))-h(i)\mid h].\notag
+  \end{align}
+  The series converges absolutely in mean. For a maximizer
+  $Y$ of $f_u$ chosen from $h$,
+  \begin{equation}\label{E:past-winner}
+    \operatorname{Cov}(f_u,T)\le\E A(Y),\qquad
+    \E D(Y)\le\E[\max(f_a,f_\uppertilt)-f_u].
+  \end{equation}
+  Both are equalities for scores on a single site.
+  Without clipping, on any spatially stationary square integrable
+  gradients on the line or lifted ring,
+  \[
+    0\le\operatorname{Cov}(h(i),T_N)\le2\Var h(i).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Two sweeps $0,\ldots,L-1$ spread the period maximum with
+  loss at most $|m|$ across the seam. It rises by at most
+  $1+|m|$ per launch. Thus, the range is at most
+  $2L(1+|m|)+|m|$. Ring zero until it exceeds the old maximum
+  by $2|m|+2$, using a fixed count from this bound. A sweep
+  $1,\ldots,L-1$ copies zero, taking the maximum also with
+  its lift at $L$ in the last step. This fixes all gradients.
+
+  Disjoint trials give a geometric tail for the wait into
+  the past. This gives existence, uniqueness and all moments
+  at fixed width by the same range estimate. The total rate
+  is constant. Wait for all three words and start before them
+  with all three totals at one residue. Lemma~\ref{L:step-motion}
+  gives order. Forgetting the start gives rotation invariance.
+
+  For $f = f_u$ and $M_0=\E T$, independence and exchange give
+  \[
+    \E[f(M_j-M_{j-1})]=\E[f(M_j-M_j^{(j)})]
+    =\E[(M_j-M_j^{(j)})_+(f-f^{(j)})].
+  \]
+  Sum to get $\operatorname{Cov}(f,T)$ by martingale convergence.
+  Newer letters containing the prescribed word annul the term.
+  Its geometric waiting tail, bounded clipping and Cauchy--Schwarz
+  give absolute summability also in~\eqref{E:past-response}.
+  Use $f-f^{(j)}\le h(Y)-h^{(j)}(Y)$ and test the two outer
+  profiles at $Y$. Both comparisons are equalities for one site.
+  For the last assertion expand by stationary increments.
+  The covariance is
+  $\Var h(i)-\operatorname{Cov}(h(i),h(N+i)-h(N))$.
+  Use Cauchy--Schwarz and the equal increment variances.
+  This proves Lemma~\ref{L:past-letter}.
+\end{proof}
+
+\input{figures/12-past-letter}
+
+%
+\begingroup
+\theoremstyle{definition}
+\newtheorem*{pastbound}{Hypothesis on the two single sites}
+\begin{pastbound}
+  Along the chosen sequence of widths $L \to \infty$ there is
+  one constant $0<C_{\rm s}<\infty$, independent of $u, L, n, b$,
+  such that for each fixed $u \in I$, eventually in width,
+  \begin{equation}\label{E:past-single}
+    \E[T_n\max(-b,\min(T_n,b))]\le C_{\rm s}(n+\delta^{-2})
+  \end{equation}
+  simultaneously for all integers $1 \le n \le L$ and $b\ge1$.
+\end{pastbound}
+\endgroup
+
+%
+\begin{lemma}[Passing the ring test to the line, conditional]\label{L:past-limit}
+  Suppose along one sequence of widths tending to infinity,
+  eventually at each fixed $u,\tiltstep,N,b$, with uniform $K$,
+  \begin{equation}\label{E:past-test}
+    \E\max_{|i|\le R}\bigl(A(i)-K D(i)/\tiltstep\bigr)\le K \tiltstep^{-2}.
+  \end{equation}
+  Assume also one of the following.
+  \begin{enumerate}
+    \item For every fixed $u$, eventually in width, the clipped
+      version of~\eqref{E:initial-max}, with $T$ in place of $T_N$,
+      holds at each of the single sites $n,-n$, $N = n$,
+      $\tiltstep=\min(\delta/4,n^{-1/3})$, simultaneously for
+      $1 \le n \le L$ and all $b\ge1$, with the same $K$.
+    \item The speed $v$ is strictly convex on $I$.
+  \end{enumerate}
+  Then every tilt in $I$ is attained with finite second bond
+  moment and \bookcond{W} holds. Thus, Lemma~\ref{L:initial-upper} applies.
+\end{lemma}
+
+\begin{proof}
+  First obtain tightness and attainment by either hypothesis.
+  Only then pass the clipped estimate to the line.
+  In both cases local limits are invariant. Truncate clock
+  searches for a fixed time and window by Lemma~\ref{L:graphical}.
+  At large widths the truncated tests use line clocks and
+  depend continuously on finitely many integer bonds.
+
+  \medskip
+  \noindent\textit{First alternative.~}Order and rotation bound
+  the mean gain at each single site by $n(\tiltstep+1/L)$.
+  Since $1/L\le\tiltstep$ eventually for all these $n$, adding
+  and using $\E T_n=0$ gives \eqref{E:past-single} with
+  \[
+    4Kn+2K\tiltstep^{-2}\le32K(n+\delta^{-2}),\qquad C_{\rm s}=32K .
+  \]
+  Let $b \to \infty$. Periodicity extends the estimate to all
+  $n$ and bounds the variance at fixed width. Iterate the
+  variance identity of Lemma~\ref{L:initial-scores} to obtain
+  \eqref{E:initial-spatial} uniformly in width. This gives
+  tightness and uniform integrability of the gradients at
+  fixed tilt. Thus, every limit has mean $u$ and satisfies
+  \eqref{E:attained-tilt} by the same variance bound.
+
+  \medskip
+  \noindent\textit{Second alternative.~}This part uses no score
+  test. For $q_i=\max(1,-G_{i-1},G_i)$ the ring mean $\E q_0$
+  equals the speed at slope $m_u/L$. Indeed, the maximum initial
+  difference from the line on a period is integrable and bounds
+  all later differences. Hence, $\E q_0\to v(u)$ by
+  Lemmas~\ref{L:velocity-comparison} and~\ref{L:seed-speed}.
+  Since $\E|G_0|\le2\E q_0$, the laws are tight.
+
+  In a local limit let $m=\E G_0$ and let $B$ be the spatial
+  average of the gradients, given by the ergodic theorem.
+  Fatou's lemma on $q_0 - G_0$ and $q_0+G_{-1}$ gives the
+  first inequality in
+  \[
+    v(u)-|u-m|\ge\E q_0\ge\E v(B)\ge v(m)\ge v(u)-|u-m|.
+  \]
+  For the second inequality condition in~\eqref{E:path-maximum}
+  on $B$ and the future clocks. The mean initial profile is
+  $i\mapsto Bi$. The mean of the maximum dominates the maximum
+  for this line. Divide the mean gain $t\E q_0$ by time and use Fatou at zero for
+  this nonnegative comparison and Lemma~\ref{L:line-speed}.
+  The rest uses convexity and the unit Lipschitz bound on $\mathbb{R}$.
+
+  Equality forces $m = u$, else $v$ has slope $1$ or $-1$ from
+  $u$ to $m$. A supporting line then forces $B = u$ almost surely,
+  else $v$ is affine across $u$. Both conclusions use strict
+  convexity inside $I$. Convergence of the nonnegative gains
+  in law and mean gives uniform integrability, hence also for
+  the gradients since $|G_i|\le q_i+q_{i+1}$.
+
+  \medskip
+  \noindent\textit{Passage to the line.~}Use \eqref{E:past-test}
+  at $Y$ in~\eqref{E:past-winner} for the clipped inequality.
+  In either case take a joint local limit at $a,u,\uppertilt$ for each
+  fixed $u,\tiltstep$. Lemma~\ref{L:initial-covariance} identifies
+  each marginal uniquely. The bounded clip and first moment
+  control pass the clipped inequality to the line for all fixed
+  tests. The two single sites now give \eqref{E:past-single}
+  on the line. Let $b \to \infty$ by monotone convergence.
+
+  Even without a prior second moment, the successive differences
+  of $2^{-j}h^u(2^jn)$ have $L^2$ norms
+  $2^{-j-1}\|T_{2^jn}\|_2$ by translation. They are summable,
+  and the sequence converges in $L^1$ to $nu$. Thus, $h^u(n)$
+  is square integrable. Remove the clipping in the covariance
+  by Cauchy--Schwarz.
+  This proves Lemma~\ref{L:past-limit}.
+\end{proof}
+
+%
+\begin{remark}[Two sufficient speed tests]\label{R:past-speed}
+  To get attainment from strict convexity we cannot supply
+  it by Lemma~\ref{L:strict-tilts}, which assumes attainment.
+  Instead, on each nontrivial $[x-h,x+h]\subset I$ with
+  rational endpoints, require
+  \[
+    \liminf_{L\to\infty}
+    [v_{C_L}(x-h)+v_{C_L}(x+h)-2v_{C_L}(x)]>0 .
+  \]
+  Indeed, Lemma~\ref{L:velocity-comparison} gives the corresponding
+  strict midpoint inequality on the line. Any affine interval
+  would contain one of the tested intervals.
+
+  One can also work at finite times. Let $P_T(y)$ be the maximum
+  weight from $y$ to zero in time $T$ in~\eqref{E:path-maximum},
+  with $-\infty$ for an unreachable start. Put
+  \[
+    l_T(x)=\frac{\E H_T^x(0)}T,\qquad
+    B_T(x)=\frac1{\sqrt T}\log\E\sum_y
+    \exp\left(\frac{P_T(y)+xy}{\sqrt T}\right).
+  \]
+  Then $l_T(x)\le v(x)\le B_T(x)$. The first bound is
+  \eqref{E:score-deficit}. For the second, split time $kT$
+  into $k$ intervals. For the same exponent $1/\sqrt T$ in
+  each interval, replace maxima over intermediate sites by
+  sums of exponentials. Independence in time and translation
+  give $\E\exp(H_{kT}^x(0)/\sqrt T)\le\exp(k\sqrt T B_T(x))$.
+  The sums are integrable by the clock depth bound. Use Jensen's
+  inequality, divide by $k\sqrt T$ and let $k \to \infty$.
+  It therefore suffices on each rational interval above to find
+  one $T\ge1$ with $l_T(x-h)+l_T(x+h)>2B_T(x)$.
+  Both tests hold on a sufficiently small interval about
+  zero by Proposition~\ref{P:fixed-speed-tests}.
+\end{remark}
+
+%
+\begin{lemma}[Two estimates for the ring test, conditional]\label{L:past-arms}
+  Keep the widths and quantifiers of~\eqref{E:past-test}.
+  Suppose for uniform $C, \epsilon > 0$ that
+  \begin{align}
+    \E\max_{|i|\le R}(A(i)-C|i|)&\le C R^{2/3},
+    \label{E:past-first}\\
+    \E(\tiltstep m/2-D(\pm m))_+&\le (C/\tiltstep)(\tiltstep^2m)^{-\epsilon}
+    \label{E:past-second}
+  \end{align}
+  for both signs and dyadic $\tiltstep^{-2}\le m\le R$.
+  Require \eqref{E:past-first} also for an empty dyadic range.
+  Then \eqref{E:past-test} holds with some uniform $K$.
+
+  Alternatively assume \eqref{E:past-first} and the hypothesis
+  \eqref{E:past-single} on the same sequence of widths. These
+  suffice for \eqref{E:past-second} with $\epsilon = 1$ and for
+  the conclusions of Lemma~\ref{L:past-limit}.
+  The first alternative of Lemma~\ref{L:past-limit} gives
+  \eqref{E:past-single}. So does \eqref{E:past-first} if required
+  also eventually for each $u$, simultaneously for $1 \le n \le L$
+  and all $b\ge1$ at $N = n$, $\tiltstep=\min(\delta/4,n^{-1/3})$.
+\end{lemma}
+
+\begin{proof}
+  First sum the deficits on each side. Then derive the deficit
+  estimate itself from spatial tails on the line.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use the two bounds.
+  The gains $D$ are nondecreasing outwards on each side by order.
+  On $m\le |i|<2m$,
+  \[
+    C|i|-4CD(i)/\tiltstep\le(4C/\tiltstep)(\tiltstep m/2-D(\pm m))_+
+  \]
+  with the corresponding sign. Sum the errors geometrically,
+  paying $2C\tiltstep^{-2}$ below the first dyadic scale and using
+  $R^{2/3}\le \tiltstep^{-2}$. Increasing $K$ only helps since $D\ge0$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Pass to one increment.
+  The simultaneous first bound gives \eqref{E:past-single} by
+  adding the equalities at $\pm n$ in~\eqref{E:past-winner} since
+  $n \le R$ and $R^{2/3}\le\tiltstep^{-2}\le n^{2/3}+16\delta^{-2}$.
+  As before \eqref{E:past-single} gives the uniform variance
+  estimate. This recovers the clipped single site bounds by
+  Cauchy--Schwarz. Their left sides are at most $C(n+\delta^{-2})$
+  and the mean gains at least $n(\tiltstep-1/L)$ with
+  $\tiltstep L\ge2$ eventually.
+
+  We next prove that every local limit at tilt $u$ satisfies
+  \begin{equation}\label{E:past-tail}
+    \mathbb{P}\{|h^u(n)-nu|>r\}
+    \le C\left(\frac{n(n+\delta^{-2})}{r^4}
+    +\frac{n^{2/3}+\delta^{-2}}{r^2}\right)
+    \quad(n\ge1,\ r>0).
+  \end{equation}
+  On the line set $X=h^u(n)-nu$ and $Y=-h^u(-n)-nu$.
+  They have equal laws, $T_n = X - Y$, and $X + Y$ has the centred
+  law for length $2n$. Put $g(x)=(x-r/2)_+$.
+  On the rings with $N = n$ score zero and $n$ to obtain $g(X)$,
+  choosing zero at ties. By~\eqref{E:past-winner} and~\eqref{E:past-first} we pay $Cn$ only for $X > r/2$.
+  Pass at fixed clip by uniform integrability of first moments,
+  using integer heights with the same centring. Then remove
+  the clip on the line. Thus,
+  \[
+    \tfrac12\E(g(X)-g(Y))^2
+    \le\E[g(X)(X-Y)]
+    \le Cn\,\mathbb{P}\{X>r/2\}+C(n^{2/3}+\delta^{-2}).
+  \]
+  The lower bound uses $g(X)(X-Y)\ge g(X)(g(X)-g(Y))$
+  and the equal laws. On $X > r$, either $X+Y>3r/2$ or
+  $g(X)-g(Y)>r/2$. Chebyshev therefore gives the doubled tail
+  at $3r/2$ plus the error in~\eqref{E:past-tail}. Iterate.
+  The errors have ratios at most $64/81$ and $8/9$.
+  The final tail vanishes by the variance estimate.
+  Score $-n$ instead for $(-Y,-X)$, proving \eqref{E:past-tail}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Return to the ring.
+  In any joint limit the actual outer gain at $\pm m$ has
+  mean $\tiltstep m$. Below half that mean one of the two centred
+  increments exceeds $\tiltstep m/4$ in modulus. By~\eqref{E:past-tail}
+  this costs $C(\tiltstep^2m)^{-2}$ since the margins are at least
+  $3\tiltstep$ and $m^{2/3}\le\tiltstep^{-2}$. Multiply by $\tiltstep m/2$.
+
+  On the ring, Jensen bounds the deficit for $D$ by the mean
+  deficit of the actual gain. By order the latter averages a
+  bounded continuous function of finitely many bonds. Its bound
+  in every joint limit gives the eventual bound with a larger
+  constant.
+  This proves Lemma~\ref{L:past-arms}.
+\end{proof}
+
+In the obstruction below the two choices of pin lead to
+Stein's characterization of the normal law. See the introduction
+of Goldstein and Reinert~\cite{goldstein.reinert:97:steins}. We give the
+characteristic function argument.
+
+%
+\begin{remark}[A one-sided test and an obstruction]\label{R:past-chain}
+  \noindent\textbf{A sufficient one-sided bound.}\enspace
+  On either side of the pin put $A_{i_0,i_1}=A(\pm i_1)-A(\pm i_0)$,
+  $\armlength=i_1-i_0$, for integers $0\le i_0<i_1\le R$. With the same
+  eventual quantifiers as in~\eqref{E:past-first}, it suffices
+  for that estimate to have, uniformly over these intervals,
+  \begin{equation}\label{E:past-one-sided}
+    \E[(A_{i_0,i_1}-C\armlength)_+^2]\le C\armlength^{5/3}.
+  \end{equation}
+  Indeed, let
+  \[
+    X_m=\max_{|i|\le\min(2m,R)}(A(i)-C|i|)_+ .
+  \]
+  Since $A(0)=0$, we can sum the increments along each prefix.
+  Its dyadic decomposition uses at most one aligned interval of
+  each length, and the lengths add. At a given length we bound
+  the square of the largest positive excess by the sum of the
+  squares. By~\eqref{E:past-one-sided} and the triangle inequality,
+  \[
+    \|X_m\|_2\le
+    C\sum_{\armlength\le2m,\ \mathrm{dyadic}}
+    \sqrt{(2m/\armlength)\armlength^{5/3}}\le C m^{5/6}.
+  \]
+  On $m\le |i|<2m$ we can subtract another $m$ by increasing
+  the linear coefficient by one. Thus,
+  \[
+    \E(X_m-m)_+\le\frac{\E X_m^2}{m}\le C m^{2/3},\qquad
+    \sum_{m\le R,\ \mathrm{dyadic}} m^{2/3}\le C R^{2/3}.
+  \]
+  This gives \eqref{E:past-first}. With a power $\shellpower>1$
+  in place of $5/3$ the bound on one shell is $Cm^{\shellpower-1}$.
+  Hence, $5/3$ is critical for this calculation.
+
+  \medskip
+  \noindent\textbf{What the centred bound would imply.}\enspace
+  The stronger pair of bounds
+  \begin{equation}\label{E:past-centred}
+    \E A_{i_0,i_1}\le C\armlength,\qquad \Var A_{i_0,i_1}\le C\armlength^{5/3}
+  \end{equation}
+  implies \eqref{E:past-one-sided} but rules out diffusive
+  spatial variance. Indeed, at any fixed tilt where the pair
+  holds, every local limit satisfies $\Var T_n=O(n^{5/6})$.
+  If $h(n)/n\to u$ in $L^1$, then also $\Var h(n)=O(n^{5/6})$.
+  We prove this by moving the pin. Without clipping, a violation
+  forces a normal limit. A finite clip excludes that limit.
+
+  \medskip
+  \noindent\textbf{Step~1. Move the pin.}\enspace
+  Write $c_b(y)=\max(-b,\min(y,b))$. Take $N = n$ and $R \ge n$.
+  Add the equalities at $\pm n$ in Lemma~\ref{L:past-letter}.
+  Since $\E T_n=0$, eventually at each $n, b$,
+  \[
+    b\E[|T_n|\mathbf1_{\{|T_n|>b\}}]\le\E[T_n c_b(T_n)]\le2Cn.
+  \]
+  Pass to the local limit and then increase $b$. Thus, $\E T_n=0$
+  and $\sigma_n^2=\E T_n^2\le2Cn$.
+
+  For $\sigma_n>0$, write $Y=T_n/\sigma_n$ and for $j\in\Z$
+  put
+  \[
+    Z_j=\frac{h((j+1)n)+h((j-1)n)-2h(jn)}{\sigma_n},
+    \qquad Q=c_{b/\sigma_n}(Z_j).
+  \]
+  For any convex $1$-Lipschitz $f$ choose a subgradient $f'$.
+  Then
+  \begin{equation}\label{E:past-pin}
+    \operatorname{Cov}(f(Y),Q)
+    \le\operatorname{Cov}(Y,Q)\E f'(Y)+2\sqrt C\, n^{5/6}/\sigma_n^2 .
+  \end{equation}
+  Indeed, on the ring use the exchange of Lemma~\ref{L:past-letter}
+  at pin $jn$ with clip $\sigma_n Q$ and $\tiltstep$ small enough for
+  $R\ge(|j|+1)n$. For a replacement $Y'$,
+  $f(Y)-f(Y')\le f'(Y)(Y-Y')$.
+  Each interval $[-n,0]$, $[0,n]$ lies on one side of $jn$.
+  By linearity the signed sum of their responses for $T_n$
+  has mean $\operatorname{Cov}(T_n,\sigma_n Q)$ and by~\eqref{E:past-centred}
+  centred $L^2$ norm at most $2\sqrt C\,n^{5/6}$.
+  Use Cauchy--Schwarz and divide by $\sigma_n^2$. Pass at fixed
+  $n,j,b,\tiltstep$ by the first moment tail bound, bounded $Q$ and
+  integer bonds. On the line square integrability allows $Q = Z_j$.
+
+  \medskip
+  \noindent\textbf{Step~2. Remove the error at the original pin.}\enspace
+  If $\sigma_n^2/n^{5/6}$ is unbounded, take indices where it tends
+  to infinity. Replace each by an index at least as large where
+  $\sigma_m^2/m$ reaches half its supremum over the tail. Then
+  $\sigma_{kn}^2\le2k\sigma_n^2$ for all integers $k\ge1$ and the
+  divergence persists. With $w_j=(1-|j|/k)_+$, put
+  \[
+    d_j=\E[YZ_j]\E f'(Y)-\E[Z_j f(Y)],\qquad
+    \sum_j w_j Z_j=\frac{T_{kn}}{k\sigma_n}
+  \]
+  by telescoping. The last sum has $L^2$ norm at most
+  $\sqrt{2/k}$. Subtract $f(0)$ and use Cauchy--Schwarz. Since
+  $\sum w_j=k$, \eqref{E:past-pin} gives
+  \[
+    -\epsilon_n\le d_j,\quad
+    d_0\le\sum_j w_j d_j+k\epsilon_n\le2\sqrt{2/k}+k\epsilon_n,
+    \qquad \epsilon_n=2\sqrt C\,n^{5/6}/\sigma_n^2 .
+  \]
+  Send $n$ then $k$ to infinity. Thus, $d_0\to0$.
+
+  \medskip
+  \noindent\textbf{Step~3. Test the normal limit.}\enspace
+  As $Z_0 = Y$, this gives $\E[Yf(Y)]-\E f'(Y)\to0$.
+  By linearity it holds for smooth compactly supported $f$,
+  splitting $f''$ into its positive and negative parts and
+  integrating twice. The second moments give tightness.
+  Every weak limit $Z$ satisfies $\E[Zf(Z)]=\E f'(Z)$.
+  Smooth cutoffs of $e^{itx}$ give $\phi'(t)=-t\phi(t)$ for
+  its characteristic function. Thus, $Z$ is standard normal.
+
+  Now take $j = 0$, $b=\lfloor\sigma_n\rfloor$ and $f(y)=(y+2)_+$
+  in~\eqref{E:past-pin}. The first moments are uniformly
+  integrable and the normal has no atom at $-2$. Since
+  $\E c_1(Z)=0$ and $f(Z)=Z+2+(-Z-2)_+$, we obtain
+  \[
+    \E[Zc_1(Z)]\,\mathbb{P}\{Z<-2\}
+    \le\E(-Z-2)_+\le\tfrac12\mathbb{P}\{Z<-2\}.
+  \]
+  For the last inequality let $\varphi$ denote the standard
+  normal density. For $y\ge2$ and $x\ge0$,
+  \[
+    \frac{\varphi(y+x)}{\varphi(y)}
+    =e^{-xy-x^2/2}\le e^{-2x}.
+  \]
+  Integrate first over $y\ge2$ and then over $x\ge0$ to obtain
+  the factor $1/2$. Since $\mathbb{P}\{Z<-2\}>0$, we would have
+  $\E[Zc_1(Z)]\le1/2$. Yet integration by parts gives
+  \[
+    \E[Zc_1(Z)]=\E c_1'(Z)=\mathbb{P}\{|Z|<1\}>1/2 .
+  \]
+  This contradiction proves the bound on $\Var T_n$.
+
+  \medskip
+  \noindent\textbf{Step~4. Pass to the height.}\enspace
+  Suppose $h(n)/n\to u$ in $L^1$. By translation and the
+  variance bound just proved,
+  \[
+    \begin{aligned}
+      \sum_{k\ge0}
+      \left\|\frac{h(2^kn)}{2^k}-\frac{h(2^{k+1}n)}{2^{k+1}}\right\|_2
+      &=\sum_{k\ge0}2^{-k-1}\sigma_{2^kn}\\
+      &\le C n^{5/12}\sum_{k\ge0}2^{-7k/12}.
+    \end{aligned}
+  \]
+  The series of differences converges in $L^2$. Its $L^1$
+  limit identifies the sum as $h(n)-nu$. Squaring the norm bound
+  gives $\Var h(n)=O(n^{5/6})$. In particular, a positive
+  lower limit of $\Var h(n)/n$ suffices to exclude
+  \eqref{E:past-centred} at a single spatial mean.
+
+  %
+  \medskip
+  \noindent\textbf{The obstruction at zero tilt.}\enspace
+  For one-cell E, \eqref{E:past-centred} therefore fails if a
+  limiting invariant law at zero tilt satisfies \bookcond{H2}.
+  Indeed, $b_0\E D^3\ge\E|G(0)|^4$ since the two biased bonds
+  at zero have opposite signs. The proof of
+  Lemma~\ref{L:spatial-test} now gives
+  $\Var h(n)=n\chi_0+O(1)$ at this tilt. Hence, the law attains
+  zero and is mixing by Lemma~\ref{L:initial-covariance}.
+
+  If $\chi_0=0$, the averages of $h(1),\ldots,h(n)$ are
+  bounded in $L^2$. A weak limit $F$ along a subsequence
+  satisfies $F\circ\theta-F=-G(0)$ for the spatial shift
+  $\theta$, by telescoping. Thus, the fractional part of $F$
+  is constant by mixing. For each fixed $t$ the integer
+  \[
+    F(G_t)-F(G_0)+\pinheight_t(0)
+  \]
+  is shift invariant by the same identity at both times.
+  It is constant since the product with the independent clocks
+  is mixing. Its mean is $t\E\max(1,-G(-1),G(0))$, strictly
+  between zero and one for small positive $t$. This proves
+  $\chi_0>0$. Proposition~\ref{P:fixed-zero} gives a positive lower
+  limit of $\Var h(n)/n$ at zero without \bookcond{H2}, so
+  \eqref{E:past-centred} fails there. It does not assert
+  convergence of this ratio.
+  We state the open one-sided test for one-cell E as
+  Hypothesis~\ref{H:past-one-sided} below.
+\end{remark}
+
+\begin{hypothesis}[One-sided response, open]\label{H:past-one-sided}
+  For one-cell E use the individual past launch sites of
+  Lemma~\ref{L:past-letter}. Along one sequence of widths
+  $L \to \infty$, eventually at each fixed $u,\tiltstep,N,b$,
+  \eqref{E:past-one-sided} holds with one constant $0 < C < \infty$
+  for all parameters, both signs and all integers $0\le i_0<i_1\le R$.
+\end{hypothesis}
+
+\begin{hypothesis}[One bond, open]\label{H:unit-response}
+  For one-cell E use the individual past launch sites of
+  Lemma~\ref{L:past-letter}. Fix $1<\testorder\le2$. We say that $(U_\testorder)$
+  holds on $I=(-U,U)$ if along one sequence of widths $L \to \infty$,
+  eventually at each fixed $u,\tiltstep,N,b$ as in
+  Hypothesis~\ref{H:past-one-sided},
+  \[
+    \big\|(A_{i,i+1})_+\big\|_\testorder\le K
+    \qquad(0\le i<R)
+  \]
+  for both signs and all such integers $i$, with a finite $K$
+  uniform in $u,\tiltstep,N,b,L$ and $i$.
+\end{hypothesis}
+
+\begin{proposition}[From one bond to spatial moments]\label{P:unit-increments}
+  Assume \hyperref[H:unit-response]{$(U_\testorder)$} on $I$ and either of the following.
+  \begin{enumerate}
+    \item The speed $v$ is strictly convex on $I$.
+    \item On the same rings $\Var h(n)\le Cn$ with one finite $C$,
+      eventually at each fixed $u \in I$ and integer $n\ge1$.
+  \end{enumerate}
+  At each $u \in I$ the ring laws along this sequence have a local limit.
+  Every such limit $\pi_u$ attains $u$ and satisfies
+  \[
+    \E_{\pi_u}|h(n)-un|^{2\testorder}\le C_\testorder n^\testorder\qquad(n\ge1)
+  \]
+  with $C_\testorder=C(\testorder,K)$ independent of $u$ and of the limit.
+
+  In particular, \hyperref[H:unit-response]{$(U_{3/2})$} with either assumption gives \bookcond{R3}
+  on $I$. At each $u$ with $\curvaturebound(u)<\infty$, hence almost everywhere
+  in $I$, Remark~\ref{R:strip-tilts} gives
+  \[
+    \Var\pinheight_t^u(x_u(t))+\E|H_t^u(0)-tv(u)|^2
+    \le C(t \curvaturebound(u))^{2/3},\qquad t\ge1 .
+  \]
+  This argument does not require Hypothesis~\ref{H:past-one-sided}.
+  The one-bond hypothesis remains open.
+\end{proposition}
+
+\begin{proof}
+  Pass to the line, bound a convex test using only the positive
+  responses, and double the block length.
+
+  \medskip
+  \noindent\textit{Step 1.~}Obtain second moments.
+  Under strict convexity use the second alternative in the
+  proof of Lemma~\ref{L:past-limit}, without \eqref{E:past-test}.
+  Under the variance bound, rotation gives mean $\lfloor Lu\rfloor/L$.
+  The bound at $n = 1$ gives tightness and uniform integrability.
+  Truncation gives $\E_{\pi_u}|h(n)-un|^2\le Cn$ in each limit.
+  Thus, both cases give \eqref{E:attained-tilt} and uniform
+  integrability of the gradients. Invariance follows as there.
+
+  Fix $n\ge1$, take $N = n$ and $\tiltstep=\min(\delta/4,n^{-1/3})$,
+  so $R \ge n$. Write $c_b(y)=\max(-b,\min(y,b))$.
+  By summation on either arm,
+  $\|(A(\pm n))_+\|_\testorder\le Kn$ eventually in width.
+  Add the two single-site equalities in~\eqref{E:past-winner}.
+  Since $\E T_n=0$, this gives $\E[T_n c_b(T_n)]\le2Kn$.
+  Pass to the line at each fixed $b$ by uniform integrability. Then let $b$
+  increase to get $\E T_n^2\le2Kn$.
+
+  Put $X=h(n)-un$, $Y=-h(-n)-un$. By the same telescoping
+  as in Lemma~\ref{L:past-limit},
+  \[
+    \|X\|_2\le\sum_{j\ge0}2^{-j-1}\|T_{2^jn}\|_2\le C\sqrt{Kn}.
+  \]
+  Here \eqref{E:attained-tilt} identifies the $L^1$ limit.
+
+  \medskip
+  \noindent\textit{Step 2.~}Take the tangent before exchanging.
+  For convex $f$ with bounded continuous derivative $f'\ge0$
+  use Lemma~\ref{L:past-letter} on the ring. Its exchange
+  applies by the Lipschitz bound. With $T=c_b(T_n)$,
+  \begin{align*}
+    \operatorname{Cov}(f(X),T)
+    &=\sum_j\E[(M_j-M_j^{(j)})_+(f(X)-f(X^{(j)}))]\\
+    &\le\E[f'(X)A(n)]\le Kn\|f'(X)\|_{\testorder'} .
+  \end{align*}
+  Indeed, $f(X)-f(X^{(j)})\le f'(X)(X-X^{(j)})$ and $f'(X)$
+  is fixed given $h$. Use H\"older with $\testorder'=\testorder/(\testorder-1)$.
+  At fixed $b$ the two outer terms pass to the line by uniform integrability.
+  Then remove the clip by Cauchy--Schwarz and $\E T_n^2\le2Kn$ to obtain
+  \[
+    \E[f(X)(X-Y)]\le Kn\|f'(X)\|_{\testorder'} .
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Double the length and the cutoff.
+  For $r > 0$ set $\Phi_r(0)=\Phi_r'(0)=0$ and
+  $\Phi_r''(x)=\min(x_+,r)^{2\testorder-2}$. Take $f=\Phi_r'$ in the last bound.
+  It is convex since $\Phi_r''$ is nondecreasing.
+  Integrating up to $\min(x_+,r)$ gives
+  $(\Phi_r''(x))^{\testorder'}\le 2\testorder(2\testorder-1)\Phi_r(x)$.
+
+  Write $D_r(n)=\E\Phi_r(X)$. By translation $X + Y$ has the law
+  of $h(2n)-2un$. Use the tangent to $\Phi_r$ at $X$, evaluated
+  at $(X+Y)/2$, and $\Phi_r(x/2)=2^{-2\testorder}\Phi_{2r}(x)$. Then
+  \begin{align*}
+    2D_r(n)-2^{1-2\testorder}D_{2r}(2n)
+    &\le \E[\Phi_r'(X)(X-Y)]\\
+    &\le Kn\big(2\testorder(2\testorder-1)D_r(n)\big)^{1/\testorder'}\\
+    &\le \tfrac12 D_r(n)+C(\testorder,K)n^\testorder .
+  \end{align*}
+  After division the coefficient of $D_{2r}(2n)$ is
+  $(4/3)2^{-2\testorder}$. Iterate. The errors sum with ratio
+  $(4/3)2^{-\testorder}<1$. By the second moment bound, $D_r(n)\le C K r^{2\testorder-2}n$,
+  so the last term after $j$ doublings is bounded by
+  $C K r^{2\testorder-2}n(2/3)^j$. Let $j \to \infty$ and then $r \to \infty$.
+  Since $\Phi_r(x)$ increases to $x_+^{2\testorder}/(2\testorder(2\testorder-1))$,
+  monotone convergence gives the bound for the positive part.
+
+  Use $(-Y,-X)$ in place of $(X,Y)$ for the other arm.
+  Their difference is still $T_n$, and $Y$ has the law of $X$.
+  This gives the negative part. At $\testorder=3/2$ take the pinned
+  starts independently of future clocks to obtain
+  Hypothesis~\ref{H:third-increment}.
+  This proves Proposition~\ref{P:unit-increments}.
+\end{proof}
+
+%
+We give two comparisons in Remarks~\ref{R:unit-spatial}
+and~\ref{R:past-inputs}. We omit their separate proofs.
+No theorem uses either comparison.
+\begin{remark}[Two spatial bounds on rings, stated without proof]\label{R:unit-spatial}
+  For one-cell E put $H=h(\pm i_1)-h(\pm i_0)$ and $\armlength=i_1-i_0$
+  for integers $0\le i_0<i_1\le R$. Under \bookcond{H2} on $I$ the invariant
+  ring laws of Lemma~\ref{L:past-letter} satisfy
+  \[
+    \Var H\le C\armlength,\qquad
+    \operatorname{Cov}(H,T)\le C\armlength .
+  \]
+  Here $T=\max(-b,\min(T_N,b))$. The same constant works for all parameters
+  and both signs. At each fixed $u,\tiltstep,N$ the bounds hold for all
+  sufficiently large widths, simultaneously for every $b\ge1$.
+  Under \bookcond{R3} on $I$ the variance bound holds with the same
+  uniformity.
+\end{remark}
+
+The sign law here fixes the number of plus signs on the
+ring. The Bernoulli example in Section~\ref{S:exclusion-check}
+is on the line. For the variance calculation we again use
+the reverse time form of the Last--Penrose identity as in
+Lemma~\ref{L:variance-constants}.
+
+\begin{proposition}[One bond for TASEP and conditional for one-cell~E]\label{P:unit-obstruction}
+  Use individual independent uniform launch sites throughout the
+  past, newest first. For stationary sign TASEP take a uniform word
+  of $L$ signs with a fixed number of plus signs. A launch at $z$
+  sorts $(G_{z-1},G_z)$ in increasing order, where
+  $G_i=h(i+1)-h(i)$. Along any sequence with limiting plus density
+  $0 < \rho < 1$, use \eqref{E:past-response} with these launches.
+  There is no finite $K$ such that at each fixed $N, b$,
+  eventually in width,
+  \[
+    \E[(A(1))_+]+\E[(A(-1))_+]\le K .
+  \]
+  Thus, \eqref{E:past-one-sided} and the tests of
+  Hypotheses~\ref{H:past-one-sided} and~\ref{H:unit-response}
+  fail for these inputs already on the two units next to the pin.
+
+  For one-cell E fix a sequence of widths $L \to \infty$.
+  Suppose the zero-tilt ring laws of Lemma~\ref{L:past-letter}
+  have a local limit point on this sequence satisfying \bookcond{H2} at zero.
+  Then Hypothesis~\ref{H:past-one-sided} and \hyperref[H:unit-response]{$(U_\testorder)$} for
+  $4/3\le \testorder\le2$ fail on this sequence. Under \bookcond{H2} on $I$ this
+  holds on every sequence of widths. In that case the premise
+  of Proposition~\ref{P:unit-increments} fails for these $\testorder$.
+  For one-cell E the failure of these one-sided tests without
+  \bookcond{H2} remains open.
+\end{proposition}
+
+We shall use the following variance identity.
+
+\begin{prooflemma}[One insertion for signs and conditional for one-cell E]\label{L:insertion-variance}
+  Let $\pi$ be a local limit on $\Z$ as the ring width tends
+  to infinity. Take either the uniform sign laws with fixed count
+  and limiting plus density $\rho\in(0,1)$, or the zero-tilt
+  one-cell E laws of Lemma~\ref{L:past-letter}. For one-cell E
+  assume that $\pi$ satisfies \bookcond{H2} at zero.
+
+  Draw the gradients of $h$ from $\pi$ and pin $h(0)=0$.
+  Run independent rate-one Poisson clocks, independent of $h$,
+  for time $t\ge0$. For signs a launch at $z$ sorts $G_{z-1},G_z$
+  in increasing order. Compare two runs with the same start and
+  clocks, inserting a launch at $z$ just before one run.
+  Given the clocks, let $e_i(z)$ be the mean over $h$ of the
+  absolute change in the unpinned output at $i$.
+  There is $C$ depending only on the law such that for every
+  $i\in\Z$ and $t\ge0$, $\sum_z e_i(z)\le C$ almost surely.
+  For every integer $m\ge1$,
+  \[
+    \Var_\pi h(m)=\int_0^\infty Q_m(t)\,dt,\qquad
+    Q_m(t)=\E\sum_z(e_m(z)-e_0(z))^2 .
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  Reveal newer clocks first, then let the length of the past grow.
+  For signs the ring law is invariant since unlike neighbours
+  of the two orders occur equally often. Sampling without
+  replacement gives independent signs in the limit.
+  For one-cell E the proof of Lemma~\ref{L:past-limit} gives
+  invariance. By Remark~\ref{R:past-chain}, $\pi$ attains zero
+  with fourth bond moment finite and $\Var_\pi h(m)=m\chi_0+O(1)$,
+  $\chi_0>0$. The mean calculations in Lemmas~\ref{L:past-limit}
+  and~\ref{L:strict-tilts} use only this tilt. Thus, for
+  $q_i=\max(1,-G_{i-1},G_i)$, $\E_{\rm ring}q_0\to v(0)=\E_\pi q_0$.
+  Hence, $q_0$ and $|G_0|\le q_0+q_1$ are uniformly integrable.
+
+  Both rules preserve order and height shifts. Insertion raises
+  outputs for one-cell E and lowers them for signs, where sorting
+  sets the height to the larger neighbour minus one. On a ring,
+  a uniform insertion preserves the gradient law. Repinning
+  cancels the mean output change except for the pin displacement.
+  Thus, $\sum_z e_i(z)$ equals the mean jump magnitude at zero.
+
+  Given newer launches, revealing $z$ changes the prediction
+  of the final increment by $\pm(e_m(z)-e_0(z))$ by invariance.
+  For $k$ revealed sites write $V_k$ for the prediction variance.
+  Orthogonality and Poisson averaging give
+  \[
+    \frac d{dt}\E V_{\mathrm{Pois}(Lt)}
+    =L\E(V_{\mathrm{Pois}(Lt)+1}-V_{\mathrm{Pois}(Lt)})=Q_m(t)
+  \]
+  with ring quantities and the same Poisson count in both terms.
+
+  At fixed $t$ couple clocks on growing windows. The finite
+  searches agree eventually by Lemma~\ref{L:graphical} and the
+  same clock count for sorts. First moment convergence gives
+  convergence of predictions and insertion means on each search.
+  At depth $r$ the absolute prediction is bounded by
+  $2r+2\sum_{i=-r}^{m+r}\E|G_i|$ counting lifts. The tail
+  $2(3t)^r/r!$ gives uniform integrability of its square.
+  The sum bound passes by Fatou and dominates $Q_m$ uniformly in $m$.
+  Hence, the prediction variance on the line is $\int_0^t Q_m(s)\,ds$.
+
+  The variance still missing on the line is half the mean squared
+  difference of increments from two independent starts on the
+  same clocks. The copies agree on the fixed window with probability
+  tending to one along a sequence of times for one-cell E by
+  the proof of Lemma~\ref{L:initial-covariance}.
+
+  For signs, sorting contracts absolute discrepancies in sum. By invariance and
+  translation any limit of time averages has zero mean local loss.
+  Opposite signs would force strict loss by sorting a finite interval
+  completely with silent boundary clocks. One weak sign and equal
+  slopes force agreement. The fixed square integrable marginals
+  give uniform integrability of the squared differences. The integral
+  increases with time.
+  This proves Lemma~\ref{L:insertion-variance}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{P:unit-obstruction}]
+  We pin one bond at its two ends and compare convexity remainders.
+  Their sum will force sublinear variance.
+
+  \medskip
+  \noindent\textit{Step 1.~}Fix the limit $\pi$ of Lemma~\ref{L:insertion-variance}.
+  If \bookcond{H2} holds on $I$, at each $u$ the biased bonds straddle $u$.
+  Thus, $\E|G_0-u|^4\le b_u\E D^3$ by the bias densities.
+  The calculation in Lemma~\ref{L:spatial-test} then gives
+  $\Var h(m)=O_u(m)$, hence attainment. Lemma~\ref{L:strict-tilts}
+  gives strict convexity. The second case in the proof of
+  Lemma~\ref{L:past-limit} now gives tightness and attainment in
+  every limit, using only strict convexity and the ring laws.
+  Lemma~\ref{L:initial-covariance} identifies the limit at zero.
+
+  Put $H_0 = G_0$, $H_1 = -G_0$, $c_b(y)=\max(-b,\min(y,b))$.
+  Use increment $H_x$ and clip $c_b(T_N^x)$ in~\eqref{E:past-response},
+  with $T_N^x=h(x+N)+h(x-N)-2h(x)$. Write $A_x$ for this response
+  and $w_j^x$ for the positive prediction difference.
+  By rotation $A_0, A_1$ have the respective laws of $A(1),A(-1)$.
+  Suppose at each fixed $N, b$, eventually in width,
+  \[
+    \sum_{x=0,1}\|(A_x)_+\|_\testorder\le K,\qquad
+    \testorder=1\text{ for signs},\quad\testorder=4/3\text{ for one-cell E}.
+  \]
+  Higher exponents imply this, as does \eqref{E:past-one-sided}
+  since $\|(A_x)_+\|_2\le C+\sqrt C$ at length one.
+
+  \medskip
+  \noindent\textit{Step 2.~}For the line law put
+  $f(y)=y_+^2/2$, $B_N=\sum_x\operatorname{Cov}_\pi(f(H_x),T_N^x)$.
+  For signs $B_N=2\rho(1-\rho)$ and
+  $\Var_\pi h(m)=4m\rho(1-\rho)$. For one-cell E, bias the linear
+  factor $G_j$ of each covariance and translate it to zero.
+  With $i = -j$, \bookcond{H2} gives
+  \[
+    |\operatorname{Cov}_\pi(f(H_x),G_j)|
+    \le b_0\E[(|\eta^+(i)|+|\eta^-(i)|)D_i]
+    \le C(\E D_i)^{1/2}(\E D_i^3)^{1/6}.
+  \]
+  The biased third moments are bounded by the fourth moment
+  divided by $b_0$. We used H\"older with exponents $3, 2, 6$.
+  Apply it again off zero to $|i|^{-1/2}$, $(|i|\E D_i)^{1/2}$
+  and $(\E D_i^3)^{1/6}$. Each bond has coefficient of modulus
+  at most one in $T_N^x$, so $\sup_N|B_N|<\infty$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Bound the remainders on rings.
+  Set $f_a(0)=0$, $f_a'(y)=\min(a,y_+)$ and put
+  $D_a(y,y')=f_a(y')-f_a(y)-f_a'(y)(y'-y)\ge0$.
+  Exchange as in Lemma~\ref{L:past-letter} gives on each ring
+  \[
+    \sum_{j\ge1}\E[w_j^x D_a(H_x,H_x^{(j)})]
+    =\E[f_a'(H_x)A_x]-\operatorname{Cov}(f_a(H_x),c_b(T_N^x)).
+  \]
+  The reset there justifies summation. For signs $L - 1$ left-to-right
+  sorting sweeps omitting the wraparound pair give a reset.
+  Sum over $x$. By H\"older the first terms on the right total at
+  most $K\|\min(a,|G_0|)\|_4$ for one-cell E and $K$ for signs.
+
+  Send $L$, then $b$, then $a$ to infinity. At fixed cutoffs the
+  derivative is bounded and the covariance needs only first moment
+  convergence. On the line $G_0^2|T_N^x|/2$ is integrable at fixed $N$.
+  Thus, the upper limit is at most $C - B_N$ with $C$ independent of $N$.
+
+  \medskip
+  \noindent\textit{Step 4.~}Obtain a lower bound by skipping one launch.
+  Write each term as an integral in age using
+  $L\int_0^\infty\Pr\{\mathrm{Pois}(Lt)=j-1\}\,dt=1$.
+  Thus, at age $t$ the clocks supply the $j - 1$ newer sites.
+  Sum over $z$, the replacement site for one-cell E and the
+  original site for signs. Its uniform mass cancels $L$.
+  Retain only choices of the other
+  site outside the searches from the pins and their four endpoints.
+  Their fraction tends to one. They act as a skipped launch.
+
+  Compare with the skipped launch on each fixed search.
+  The bond changes by at most the jump magnitude at $z$ by
+  monotonicity and commutation with addition of constants.
+  Since $D_a(y,y')\le2a|y-y'|$, first moment convergence
+  suffices for the clipped predictions and mean remainders.
+
+  Apply Fatou's lemma in age, clocks and site at each limit.
+  After $b \to \infty$ the weight is
+  $[2e_x(z)-e_{x+N}(z)-e_{x-N}(z)]_+$ since the original unpinned
+  output is the lower one. Let $a \to \infty$ and use the same old
+  input at both pins. For the difference $d$ of the original and
+  redrawn values of $G_0$, denote the limiting remainders by
+  $r_0, r_1$ and their weights by $w^0, w^1$. Since
+  $f(y)+f(-y)=y^2/2$, we have $r_0 + r_1 = d^2/2$. Both
+  remainders are nonnegative, so
+  \[
+    w^0r_0+w^1r_1\ge\min(w^0,w^1)\,d^2/2 .
+  \]
+  Finally, send $N \to \infty$. At fixed $t, z$ the remote searches
+  eventually miss $z$ almost surely by the summable depth tail.
+  Thus, $\min(w^0,w^1)\to2\min(e_0(z),e_1(z))$. Given the clocks
+  this factor is fixed and integrality gives
+  $\E d^2\ge|\E d|=|e_1(z)-e_0(z)|$. Since $B_N$ is bounded,
+  Fatou gives, suppressing $z$,
+  \[
+    \int_0^\infty \E\sum_z\min(e_0,e_1)|e_1-e_0|\,dt<\infty .
+  \]
+
+  \medskip
+  \noindent\textit{Step 5.~}Telescope. Twice this integral plus
+  $\int_0^\infty Q_1(t)\,dt$ is finite by Lemma~\ref{L:insertion-variance}.
+  The combined integrand is the right side of
+  \[
+    Q_m(t)/m\le\E\sum_z|e_1(z)^2-e_0(z)^2| .
+  \]
+  This follows by telescoping and translation since
+  $(a-b)^2\le|a^2-b^2|$ for $a,b\ge0$.
+  The sum bound gives $Q_m(t)/m\to0$ at fixed $t$. Dominated
+  convergence gives $\Var_\pi h(m)/m=\int_0^\infty Q_m(t)/m\,dt\to0$,
+  contradicting linear growth for both laws.
+  This proves Proposition~\ref{P:unit-obstruction}.
+\end{proof}
+
+\input{figures/12-two-pins}
+
+The choice of inputs and the resulting path enter in different
+ways. The current estimate of Bal\'azs and Sepp\"al\"ainen
+cited below concerns the path.
+
+\begin{remark}[TASEP comparisons, stated without proof]\label{R:past-inputs}
+  For stationary TASEP on a ring of width $L$, take the
+  uniform law $\pi$ on fixed-count sign words. Each
+  independent uniform launch sorts its two
+  incident signs in increasing order. In~\eqref{E:past-response}
+  reveal the inputs below in order and replace one at a time.
+
+  After the newest $L$ launches, newest first, reveal $L$
+  independent uniforms on $(0,1)$ in bond order. Place the plus
+  signs at the lowest ranks to get the earlier state. Then
+  \eqref{E:past-one-sided} holds. At half filling it fails for
+  whole words drawn independently from $\pi$ at every step.
+  It also fails at half filling if we keep the newest $L$
+  launches but group all older sites as one input. This
+  grouping preserves the entire TASEP path law.
+
+  The stationary current variance on the line along the
+  characteristic has order $t^{2/3}$ at fixed density in $(0,1)$
+  by Balázs and Seppäläinen~\cite[Corollary~2.3]{balazs.seppalainen:10:order}.
+  This concerns only the path law. Given the grouping comparison,
+  such information cannot yield \eqref{E:past-one-sided}.
+
+  Now use the individual TASEP launch sites throughout, newest
+  first. Put $J=L\armlength$. Write $A_{i_0,i_1}^{>J}$ for $A_{i_0,i_1}$ with
+  only $j > J$ retained in~\eqref{E:past-response}. Let $F_J$
+  apply the newest $J$ launches in time order and pin the result
+  at zero. For $X(h)=h(\pm i_1)-h(\pm i_0)$ define the correction
+  \[
+    \Gamma_J=A_{i_0,i_1}^{>J}
+    -\E[\operatorname{Cov}_\pi(X\circ F_J,T\circ F_J)\mid h].
+  \]
+  The covariance uses an independent initial profile with $F_J$
+  fixed. Up to changing the uniform constant,
+  \eqref{E:past-one-sided} is equivalent for these inputs to
+  \[
+    \E[(\Gamma_J-C\armlength)_+^2]\le C\armlength^{5/3}.
+  \]
+  By Proposition~\ref{P:unit-obstruction} this uniform bound fails.
+\end{remark}
+
+%
+\begin{remark}[Two refuted spatial inferences]\label{R:past-examples}
+  Omit time invariance and keep spatial stationarity. Even for
+  ordered mixing families with integer bonds and uniform exponential
+  bond moments, \bookcond{W} and the third moment bound
+  \eqref{E:third-increment} are independent as conditions.
+  Here are examples on $I=(-1/2,1/2)$. Let $B_i^w$ be independent
+  signs of mean $w$, ordered by a common uniform at each site.
+
+  \medskip
+  \noindent\textbf{Example~1. The maximum bound without the third moment bound.}\enspace
+  Take independent fair $Z_i=\pm2$ and put
+  \[
+    \begin{aligned}
+      \tentheight(i)&=\sum_{m,j}\xi_{mj}(m-|i-j|)_+,\\
+      G_i^w&=B_i^w+Z_{i+1}-Z_i+\tentheight(i+1)-\tentheight(i).
+    \end{aligned}
+  \]
+  For dyadic $m\ge2$, $j\in\Z$, independently set $\xi_{mj}$
+  to a fair sign with probability $m^{-7/3}$ and zero otherwise.
+  Share all additions across tilts independently of the $B$'s.
+  The number touching one site is a sum of independent indicators
+  of finite total mean. This gives local finiteness and exponential
+  moments of the gradients. Counting centres at either endpoint,
+  \[
+    \Var(\tentheight(n)-\tentheight(0))\le C\sum_m m^{-4/3}\min(n,m)^2
+    \le Cn^{2/3}.
+  \]
+  With probability at least $cn^{-4/3}$ exactly one scale-$n$
+  term touches $0$ or $n$ for large dyadic $n$, with positive
+  sign and centre in $[7n/8,n]$. It adds at least $3n/4$ to
+  $h^0(n)$. Independently, the rest contributes at most $n/8$
+  in modulus with high probability by the variance bound.
+  Thus, along the dyadic sequence,
+  \[
+    \E|h^0(n)|^3\ge c n^{-4/3}(3n/4-n/8)^3\ge c' n^{5/3}.
+  \]
+  This contradicts \eqref{E:third-increment} at $u=0$.
+
+  To check \bookcond{W}, expand $T_N$ in its independent inputs.
+  The $Z$ terms cost a constant by replacement. For scale $m$
+  at most $6m$ centres touch $0,\pm N$, with coefficients of
+  magnitude at most $2m$. Changing a zero to a sign moves the
+  maximum by at most $\min(m,R)$. The covariance cost is at most
+  \[
+    C\sum_m m^{-1/3}\min(m,R)\le CR^{2/3}\le C\tiltstep^{-2}.
+  \]
+  One may first truncate in $L^2$ at fixed $N, R$.
+  Orient each arm outwards. Within distance $N$ a sign with
+  plus probability $p$ contributes $2p(1-p)$ times the mean
+  gain on flipping minus to plus. This gain is nondecreasing in
+  the other signs of that arm. Indeed, flips raise nested sets
+  of scores. Raising the larger set improves the smaller one's
+  position against outside scores and preserves all gaps inside.
+  The mixed difference is symmetric.
+
+  Increase the arm's plus
+  probabilities by $\tiltstep/2$ and integrate the derivative of the
+  finite product expectation. Since $2p(1-p)\le1/2$, this bounds
+  the contribution by the arm's mean gain divided by $\tiltstep$.
+  Either gain is bounded by the full gain in \bookcond{W}.
+
+  \medskip
+  \noindent\textbf{Example~2. The third moment bound without the maximum bound.}\enspace
+  Let $\epsilon_i$ be independent fair signs and $L_i$ independent lengths with
+  $\mathbb{P}\{L_i=4^j\}=2^{-j}$ for $j\ge1$, all independent
+  of the sign family $B$. Set
+  \[
+    Q_i=\mathbf1_{\{\sum_{r=1}^{L_i}B_{i+r}^0>0\}},\quad
+    Z_i=\epsilon_i(4+Q_i),\qquad G_i^w=B_i^w+Z_{i+1}-Z_i .
+  \]
+  The block sum differs from a sum of independent signs by a
+  bounded error. Its centred fourth moment is $O(n^2)$ by
+  expansion, giving \eqref{E:third-increment}.
+  Both examples mix since finite windows can be approximated
+  in probability by functions of finitely many independent
+  site inputs.
+
+  At $u = 0$ take $f_u=(G_0^0-3)_+$, using sites zero and one.
+  Only $(\epsilon_0,\epsilon_1)=(-1,1)$ can give a positive
+  value. Averaging over these two signs yields
+  \[
+    \E[f_u\mid B,(L_i)_i]=\tfrac14(B_0^0+5+Q_0+Q_1).
+  \]
+  In $T_N$ the terms from the $Z_i$ contribute $O(1)$ to the
+  covariance. For a window of length $4^j$ wholly in $[0,N)$
+  write $S$ for the sum of its signs. Conditional on the length,
+  \[
+    \operatorname{Cov}(\mathbf1_{\{S>0\}},S)
+    =\E S_+=\tfrac12\E|S|\ge c2^j
+  \]
+  by symmetry and the second and fourth moments. A partial window
+  contributes nonnegatively by exchangeability. Keeping just the
+  complete windows for $Q_0$ therefore gives
+  \[
+    \operatorname{Cov}(f_u,T_N)
+    \ge c'\sum_{j\ge1:\,4^j<N}2^{-j}2^j-O(1)
+    \ge c''\log N-O(1).
+  \]
+  The right side of \bookcond{W} stays bounded at fixed $\tiltstep$
+  for every coupling. Neither example supplies an invariant law
+  for the one-cell E dynamics.
+\end{remark}
+
+%
+For symmetric exclusion below we use the classical stirring
+representation, in which even two occupied sites exchange labels.
+Compare the random walk in the argument of Ferrari and
+Fontes~\cite[\texttt{mp\_arc~92-116}, 23 September 1992,
+after (3.10)]{ferrari.fontes:94:current}.
+
+\begin{remark}[Three checks with imported sharpness]\label{R:strip-checks}
+  Let the slopes be independent signs of mean $u$, $|u|<1$,
+  with $H_0(0)=0$.
+  Translation $H_{m+1}(i)=H_m(i+1)$ has speed $v(u)=u$.
+  Then $H_m(-m)=0$ but $\Var H_m(0)=m(1-u^2)$. The observation
+  site matters for a stationary start.
+
+  For symmetric exclusion the update $H_i\gets H_{i-1}+H_{i+1}-H_i$
+  at rate one swaps adjacent slopes and fixes a line. At the cut
+  between bonds $-1,0$, only finitely many swaps occur. The counts
+  of labels ending on the opposite side agree. Height at zero adds the slopes carried from
+  right to left and subtracts those carried from left to right.
+  Each label moves as a walk $S$ from zero at rate one each way.
+  Conditioning on clocks gives mean zero and variance $1 - u^2$
+  times the total count, of mean
+  \[
+    2\sum_{j\ge1}\mathbb{P}\{S_t\ge j\}=\E|S_t|\asymp\sqrt t
+  \]
+  for $t\ge1$ by the moments $2t,12t^2+2t$. A higher centre
+  decreases the output, defeating the maximizing path argument.
+
+  For totally asymmetric exclusion in
+  Lemma~\ref{L:exclusion-check}, the parents are the two neighbours
+  with score $-1$. Order and both strip comparisons persist.
+  Independent bounded slopes give \bookcond{R3} by expanding the fourth
+  moment of a centred sum, and $v(u)=(u^2-1)/2$ gives \bookcond{H3}.
+  The stationary upper bound applies along $-tu$.
+  Its sharpness at fixed $u$ follows from Balázs and Seppäläinen
+  \cite[Corollary~2.3]{balazs.seppalainen:10:order}.
+  Indeed, their density is $(1+u)/2$ and their speed is $-u$.
+
+  Shift their site labels down by one to align the initial
+  cut. With $k$ the truncation of $-tu$ toward zero, our height
+  at $k$ is $-2J^{(-u)}(t)-k$ in their current convention.
+  This follows by counting the particles between the two cuts.
+  Rounding to a nearest site changes the height by at most one.
+\end{remark}
+
+\section{A check on the exclusion process}\label{S:exclusion-check}
+
+Can all four requirements hold at once? A particularly simple
+update lets us verify them from independent slopes. We give the
+check because the argument must work even when an input lies
+outside the state space of particle configurations.
+For Bernoulli invariance and the basic coupling see
+Bal\'azs and Sepp\"al\"ainen~\cite[Section~2]{balazs.seppalainen:10:order}.
+We check invariance by balance on the cycle. For \bookcond{H2} we use
+the pair of Ferrari and Fontes specified below.
+
+%
+\begin{lemma}[Alternating exclusion]\label{L:exclusion-check}
+  On the line let independent rate-one clocks, independent of
+  the initial profile, change only the ringing site $i$ by
+  \begin{equation}\label{E:exclusion-map}
+    h(i)\longleftarrow\max\{h(i-1),h(i+1)\}-1.
+  \end{equation}
+  This rule allows every real initial profile. On slopes $\pm1$
+  the variables $\eta_i=(G(i)+1)/2$ follow the totally asymmetric
+  simple exclusion process (TASEP) with right jumps at rate one.
+
+  Take independent $\pm1$ slopes with $\mathbb{P}\{G(i)=1\}=(1+u)/2$,
+  pinned at height zero at the origin. These laws are invariant.
+  For every $0 < U < 1$ they meet \bookcond{H1}--\bookcond{H4} uniformly over $|u|<U$
+  with mean speed $v(u)=(u^2-1)/2$ from the deterministic profile
+  $h(z)=uz$. The conclusions of Lemmas~\ref{L:conditional-upper}
+  and~\ref{L:conditional-lower} hold for this rule with $x_u$ a
+  nearest integer to $-tu$.
+
+  In particular, start from $h(2j)=0$, $h(2j+1)=1$ for all $j$.
+  If $J_t$ counts jumps from $-1$ to zero in the particle system,
+  then for some $0<c<C<\infty$ and $t_0 < \infty$,
+  \begin{equation}\label{E:exclusion-variance}
+    ct^{2/3}\le\Var J_t\le Ct^{2/3}\qquad(t\ge t_0).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We check balance, the four hypotheses and the parts of
+  the variance proof that use the particular update.
+
+  \medskip
+  \noindent\textit{Step 1.~}On sign slopes only
+  $(1,-1)\mapsto(-1,1)$ at bonds $i-1,i$ changes the state.
+  It lowers $h(i)$ by two and moves a particle into a hole.
+  On a cycle, without conditioning on the count, a swap
+  preserves product weight. Equal counts of $01$ and $10$
+  in every string give balance.
+
+  For arbitrary profiles each backward step chooses one
+  neighbour with weight $-1$. The $2^k$ direction lists and
+  ordered time simplex give
+  \[
+    \mathbb{P}\{\text{depth}\ge k\}\le (2t)^k/k!
+  \]
+  including repeated sites. Thus, the search gives the unique
+  evolution as in Lemma~\ref{L:graphical}. With occupations and
+  clocks matched to the seam, any fixed finite collection of
+  slopes agrees with the line with probability tending to one
+  as the cycles grow. Invariance passes to the line.
+
+  \medskip
+  \noindent\textit{Step 2.~}For \bookcond{H1}, disjoint cylinders are
+  independent. On either half-line take centred partial sums
+  $S_j$ and $A=\max_{j\le n}|S_j|$. Expansion with summands
+  bounded by two, then Jensen at the first crossing, give
+  \[
+    \E S_n^4\le16n+96\binom n2\le48n^2,\qquad
+    \lambda\mathbb{P}\{A\ge\lambda\}
+    \le\E[|S_n|\mathbf1_{\{A\ge\lambda\}}].
+  \]
+  Integrate the second bound against $4\lambda^2\,d\lambda$.
+  By H\"older, $\|A\|_4\le(4/3)\|S_n\|_4$. Add the two sides.
+
+  For \bookcond{H2}, $b_u=(1-u^2)/2$. The biases force $-1,1$ at zero.
+  Couple identically elsewhere for $D = 2$ and zero spatial cost.
+  With $\rho=(1+u)/2$ the stationary drift is $-2\rho(1-\rho)$.
+  On the common search interval \bookcond{H1} bounds the mean cost of
+  changing to a linear start by $O(\sqrt{1+t})$. Hence,
+  \[
+    v(u)=-2\rho(1-\rho)=(u^2-1)/2,\quad v'(u)=u,\quad
+    \Var h(n)=n(1-u^2).
+  \]
+  This gives \bookcond{H3} and both parts of \bookcond{H4} uniformly for $|u|<U$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Check the update. A height can
+  decrease and a queried path must move. But the new difference
+  lies between its two neighbours, preserving nondecreasing
+  differences. Thus, \eqref{E:step-motion} holds and two endpoint
+  clocks move a discrepancy by at most one, even for the
+  intermediate slope zero when we add the two units.
+
+  The depth bound gives square integrability. For truncation,
+  set the current to zero if a search leaves the window.
+  This event has factorially small probability. Thus,
+  \eqref{E:current-sum} and~\eqref{E:signed-variance} apply.
+  The drift gives the mean in~\eqref{E:displaced-output}, and
+  bounded slopes and the depth estimate give the starting
+  variance bound $O((1+t)^2)$.
+
+  In~\eqref{E:near-path} only the initial scores change.
+  Its summation uses the move bound, the bias coupling and
+  the moments just checked. Since \eqref{E:flat-sandwich}
+  also holds, we get \eqref{E:conditional-upper}--\eqref{E:random-start-spread}
+  for the same $t, u, r$.
+
+  For the lower bound only one site changes at a time.
+  A unit move cannot pass an unchanged integer site. Reversed
+  order therefore forces a meeting, allowing the exchange in~\eqref{E:crossed-starts}. Use the separation argument with $c_v = 1$.
+
+  Finally, write $F_t$ for this update from zero, outside the
+  particle states. The alternating profile lies between zero
+  and one. Order and commutation with constants give
+  \[
+    F_t(0)\le-2J_t\le F_t(0)+1,\qquad
+    \big|2\sqrt{\Var J_t}-\sqrt{\Var F_t(0)}\big|\le1 .
+  \]
+  Indeed, the alternating height at zero falls by two per counted
+  jump. Centre and use the triangle inequality in $L^2$. This
+  gives \eqref{E:exclusion-variance}.
+  This proves Lemma~\ref{L:exclusion-check}.
+\end{proof}
+
+The Bernoulli pair in \bookcond{H2} is the one used by Ferrari and Fontes~\cite[preprint, proof of Theorem~1, (3.5)--(3.6)]{ferrari.fontes:94:current}.
+We use the numbering of \texttt{mp\_arc~92-116} (23 September 1992).
+
+%
+%
+\paragraph*{A comparison with an exact law (imported).}
+Ferrari and Occelli~\cite[Proposition~B.1(a)]{ferrari.occelli:19:time-time}
+restate the following law for exponential last passage
+percolation. They credit Sasamoto and Borodin, Ferrari,
+Pr\"ahofer and Sasamoto for the exclusion result and Borodin
+and Ferrari for the proof.
+For independent exponential weights of mean one let $L_n$ be
+the maximal sum after the starting vertex over up-right paths
+from $i + j = 0$ to $(n,n)$, with zero initial scores. In the
+numbering of arXiv \texttt{1807.02982}, their limiting distribution
+function for $(L_n-4n)/(2^{4/3}n^{1/3})$ is
+$F_{\rm GOE}(2^{2/3}s)$ at $s$. The preceding argument for the
+variance order uses no limit law.
+
+\paragraph*{Connection to the current.}
+For the correspondence between exclusion jumps and exponential
+passage times see Bal\'azs, Cator and
+Sepp\"al\"ainen~\cite[Section~3]{balazs.cator.ea:06:cube}. We give the
+calculation for alternating initial data and the cut at zero.
+
+Index a lowering at column $i - j$ by its new height $-(i+j)$
+for $i+j\ge1$. At level one the odd sites can lower immediately.
+Each later lowering becomes possible when both neighbours have
+reached the preceding level. The site's previous lowering has
+then occurred, and neither neighbour can lower further until
+the site does. Independent exponential waits from eligibility
+give the same clock dynamics by memorylessness on each finite
+predecessor triangle. Completion time is thus the maximum of
+the two predecessor times plus a fresh weight. At $(n,n)$ this
+is the $n$th jump into zero, giving
+\[
+  \mathbb{P}\{J_t\ge n\}=\mathbb{P}\{L_n\le t\}.
+\]
+
+\section{The first departure from random deposition}\label{S:variance-exit}
+
+We return to the competition studied by Horowitz and
+Albano~\cite{horowitz.albano:01:dynamic} and by Braunstein and Lam~\cite[Section~II]{braunstein.lam:05:exact}.
+
+Return to flat deposition on $\Z$. Throughout this section the
+jar consists only of single cells with E probability $\alpha\in(0,1]$
+and S probability $1 - \alpha$. As in Section~\ref{S:rare-sticky},
+the clocks at the sites have rate one. The physical variance
+$V_\alpha(t)=\Var H^{(\alpha)}_t(0)$ of~\eqref{E:mix-physical}
+equals $t$ at $\alpha=0$. For $0<\epsilon<1$ we use the two times
+in~\eqref{E:exit-times}. The time $t_\times$ counts a change in
+either direction and $t_\downarrow$ requires a drop.
+
+To compare different fractions use the sticky clock
+$s=\alpha t$ of~\eqref{E:intro-units}. Recall the limiting field $\mathcal{X}^0$
+in~\eqref{E:sticky-update}. It starts flat. Each column follows
+its own standard Brownian motion between independent rate-one
+updates to the maximum of the column and its two neighbours.
+The motions and clocks are independent. Set
+\begin{equation}\label{E:exit-ratios}
+  R_\alpha(s)=\frac{\alpha V_\alpha(s/\alpha)}s,\quad
+  R_0(s)=\frac{\Var\mathcal{X}^0_s(0)}s\quad(s>0),\qquad
+  R_\alpha(0)=1\quad(0\le \alpha\le1).
+\end{equation}
+Here $R_0$ uses the Brownian process on the sticky clock.
+At $s\ge1$ Theorem~\ref{T:mix-order} gives variance of order
+$s^{2/3}$ for that process. For early times we need more precise
+information.
+
+%
+\begin{lemma}[Bounds through the start of the run]\label{L:exit-band}
+  For $t > 0$ and $0 < \epsilon < 1$,
+  \begin{equation}\label{E:exit-band}
+    \frac{1-e^{-\alpha t}}\alpha\le V_\alpha(t)\le\frac{e^{2\alpha t}-1}{2\alpha},\qquad
+    t_\downarrow\ge z_\epsilon/\alpha>2\epsilon/\alpha,\quad
+    t_\times\ge\epsilon/(2\alpha),
+  \end{equation}
+  where $z_\epsilon > 0$ solves $(1-e^{-z})/z=1-\epsilon$.
+  As $\alpha\downarrow0$, $R_\alpha \to R_0$ uniformly on every $[0,T]$
+  with $T < \infty$.
+\end{lemma}
+
+\begin{proof}
+  Subtract the common mean at time $t$ from the heights at
+  $-1,0,1$, obtaining $Y_{-1},Y_0,Y_1$. The extra gain under E
+  at zero is $D=(\max(Y_{-1},Y_1)-Y_0-1)_+$. Only arrivals at
+  zero change the height there. Differentiating its first two
+  moments by the two updates gives almost everywhere
+  \[
+    V'_\alpha(t)=1+\alpha\,\E\big[(Y_0+1+D)^2-(Y_0+1)^2\big].
+  \]
+  The derivative of the squared mean accounts for centring the
+  old and new heights by the same mean. Local second moments of
+  suprema on bounded intervals follow from~\eqref{E:flat-depth},
+  justifying the integrated identities. The bracket is at least
+  $-Y_0^2$ since it equals $(Y_0+D)^2-Y_0^2+2D$. It is at most
+  $Y_{-1}^2+Y_1^2$, since a neighbour wins when $D > 0$.
+  Integrate $1-\alpha V_\alpha\le V'_\alpha\le1+2\alpha V_\alpha$ from zero.
+
+  In scaled time the ratio lies between
+  $\int_0^1e^{-su}\,du$ and $(e^{2s}-1)/(2s)$. The lower
+  envelope decreases strictly from one to zero and exceeds
+  $1-s/2$ for $s > 0$. For $s \le \epsilon/2$ the upper one is
+  at most $(e^\epsilon-1)/\epsilon\le1+(e-2)\epsilon$
+  by the exponential series. This proves the two time bounds.
+  On $[\delta,T]$ for $\delta > 0$, divide \eqref{E:sticky-variance}
+  by $s$. Both envelopes pass pointwise to the limit and tend
+  to one at zero uniformly in $\alpha$. Letting $\delta$ decrease to
+  zero proves uniform convergence including the origin.
+  This proves Lemma~\ref{L:exit-band}.
+\end{proof}
+
+%
+\begin{proof}[\proofmark{exit-up}Proof of Theorem~\ref{T:exit-up}]
+  Write $a=\sqrt3/(4\pi)$ and $s_0=1/400$ as in the statement.
+  We separate the rate before any of the three clocks rings
+  from the error due to paths with updates.
+
+  \medskip
+  \noindent\textit{Step 1.~}Compute the leading term.
+  Write $Z_i=\mathcal{X}^0_s(i)/\sqrt s$, $m=\E Z_0$,
+  $M=\max_{|i|\le1}Z_i$ and $\scaledvar_0(s)=sR_0(s)$. Brownian increments
+  contribute one to the variance rate. At the rate-one clock
+  at zero the height changes from $\sqrt s Z_0$ to $\sqrt s M$.
+  The first and second moment identities, justified on compact
+  intervals by~\eqref{E:sticky-moments}, give almost everywhere
+  \begin{equation}\label{E:brownian-ratio-drift}
+    \scaledvar_0'(s)=1+s\big\{\E(M^2-Z_0^2)-2m\E(M-Z_0)\big\}.
+  \end{equation}
+
+  With probability $b=e^{-3s}$ none of the three sites has
+  updated. On that event their normalized heights are independent
+  standard normals. For their maximum $M_*$, with $\phi, \Phi$
+  denoting standard normal density and distribution function,
+  integration by parts twice gives
+  \[
+    \E M_*^2-1
+    =6\int_{\mathbb{R}}x\phi(x)^2\Phi(x)\,dx
+    =3\int_{\mathbb{R}}\phi(x)^3\,dx
+    =\frac{\sqrt3}{2\pi}=2a .
+  \]
+  Indeed, $M_*$ has density $3\phi\Phi^2$ and $\phi'=-x\phi$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Bound the error. Given the update
+  clocks, each completed path score divided by $\sqrt s$ is
+  standard normal. Its increments use disjoint time intervals
+  of total length $s$. Bound the maximum of absolute powers
+  by their sum. The mean path count is $e^{2s}$ by~\eqref{E:sticky-depth} and the count is one on the no-update
+  event $B$. Thus, on $0 < s \le s_0$,
+  \[
+    \E[|Z_i|^q\mathbf1_{B^c}]\le d=e^{2s}-b\le6s
+    \qquad(|i|\le1,\ q=1,2).
+  \]
+
+  Staying put is allowed, so $0 \le m \le d$. Also
+  $0\le\E(M-Z_0)\le\sqrt{3e^{2s}}<2$.
+  On $B^c$, $-Z_0^2\le M^2-Z_0^2\le\sum_{|i|\le1}Z_i^2$.
+  The braces in~\eqref{E:brownian-ratio-drift} therefore lie
+  between $2ab-5d$ and $2ab+3d$. Since $1-b\le3s$,
+  \[
+    |\scaledvar_0'(s)-1-2as|\le32s^2 .
+  \]
+  Integrate to obtain \eqref{E:initial-curvature}. Using both
+  estimates in $R'_0=(s\scaledvar_0'-\scaledvar_0)/s^2$ gives
+  $R'_0(s)\ge a-(128/3)s>0$ almost everywhere up to $s_0$.
+  Absolute continuity away from zero suffices for strict increase.
+
+  \medskip
+  \noindent\textit{Step 3.~}Locate the exit.
+  At $s_0$ the lower bound exceeds $1+1/4000$, giving
+  existence and uniqueness. By~\eqref{E:initial-curvature},
+  $s_\epsilon=O(\epsilon)$ and then $s_\epsilon=\epsilon/a+O(\epsilon^2)$.
+
+  Take $0<s_-<s_\epsilon<s_+<s_0$. Uniform convergence gives,
+  for small $\alpha$,
+  \[
+    \max_{[0,s_-]} R_\alpha<1+\epsilon<R_\alpha(s_+),\qquad
+    \min_{[0,s_0]} R_\alpha>1-\epsilon .
+  \]
+  By continuity the first exit is upward and
+  $s_-<\alpha t_\times<s_+$. Shrink the bracket.
+  The minimum bound holds for every fixed $0 < \epsilon < 1$.
+  Combine it with~\eqref{E:exit-band} for the lower limit.
+  This proves Theorem~\ref{T:exit-up}.
+\end{proof}
+
+%
+\begin{lemma}[A finite-time test for a drop, conditional]\label{L:exit-drop}
+  For fixed $0 < \epsilon < 1$, if $R_0(S)<1-\epsilon$ at a single
+  $S > 0$, then $t_\downarrow\le S/\alpha$ for all sufficiently small
+  $\alpha$. Conversely if $\alpha t_\downarrow$ is bounded along even one
+  sequence $\alpha\downarrow0$, then $R_0(S)\le1-\epsilon$ for some
+  finite $S > 0$.
+\end{lemma}
+
+\begin{proof}
+  For sufficiency apply Lemma~\ref{L:exit-band} at $S$.
+  For necessity each finite hitting time is attained by continuity
+  and the positive lower bound. Extract a subsequence of scaled
+  hitting times converging to $S \ge z_\epsilon$. Use uniform
+  convergence on a compact interval containing these times and
+  continuity of $R_0$ to obtain the weak inequality.
+  This proves Lemma~\ref{L:exit-drop}.
+\end{proof}
+
+\paragraph*{Downward crossing.}
+The test of Lemma~\ref{L:exit-drop} is met for every
+$0 < \epsilon < 1$. The bounds on the scaled crossing time
+$\alpha t_\downarrow$ are uniform in $0<\alpha\le1$.
+
+By~\eqref{E:power-upper} at $t = s/\alpha$,
+$R_\alpha(s)\le C(1+s)^{-2\gamma}$ for $0<\alpha\le1$.
+Lemma~\ref{L:exit-band} gives the same bound for $R_0$
+by letting $\alpha$ decrease to zero at fixed $s > 0$.
+For $0 < \epsilon < 1$ choose $S_\epsilon$ so large that
+$C(1+S_\epsilon)^{-2\gamma}<1-\epsilon$. Then
+$R_0(S_\epsilon)<1-\epsilon$ and, by~\eqref{E:exit-band},
+\[
+  z_\epsilon/\alpha\le t_\downarrow\le S_\epsilon/\alpha
+  \qquad(0<\alpha\le1).
+\]
+
+%
+\begin{proof}[\proofmark{no-spatial-limit}Proof of Theorem~\ref{T:no-spatial-limit}]
+  Take $T_\alpha$, $\tau$ and the mesh $h_\alpha$ as in the statement.
+  With probability $\exp(-2\alpha T_\alpha\tau)$ neither site zero nor site
+  one has an E launch by $T_\alpha\tau$. Conditional on this event
+  the heights are independent S counts of mean $(1-\alpha)T_\alpha\tau$.
+  Their difference divided by $\sqrt{T_\alpha}$ converges to
+  $N(0,2\tau)$. Thus, an order-one difference across a vanishing
+  mesh has probability bounded away from zero, contradicting
+  the modulus of continuity required for the proposed convergence.
+
+  When $\alpha T_\alpha\to0$ the corresponding no-E event at the specified
+  sites has probability tending to one. The log characteristic
+  function of one centred and scaled S count at frequency $z$ is
+  \[
+    (1-\alpha)T_\alpha\tau
+    \big(e^{iz/\sqrt{T_\alpha}}-1-iz/\sqrt{T_\alpha}\big)
+    -iz\alpha\sqrt{T_\alpha}\tau\longrightarrow-z^2\tau/2 .
+  \]
+  Independence gives the joint limit.
+  This proves Theorem~\ref{T:no-spatial-limit}.
+\end{proof}
+
+The refutation uses the common centring and the normalization
+$\sqrt{T_\alpha}$ with $\alpha T_\alpha$ bounded. It leaves other normalizations
+and spatial averaging open.
+
+\begin{samepage}
+  \readinghead{What depends on the initial law?}
+  For a flat start we can read the variance from two futures
+  by Lemma~\ref{L:overlap}. For a stationary start the choice
+  of comparison matters. The independent signs on the line in
+  Lemma~\ref{L:exclusion-check} satisfy \bookcond{H1}--\bookcond{H4}. Yet for
+  the exclusion process on rings with a fixed count of signs,
+  the test on one bond with individual launch sites fails under
+  the conditions of Proposition~\ref{P:unit-obstruction}.
+  \par
+\end{samepage}
+
+For single cells deposited from a flat start, the first small
+exit of the variance ratio is \emph{upward} for sufficiently
+small $\alpha$, by Theorem~\ref{T:exit-up}. This happens
+on a bounded interval of $\alpha t$. As $\alpha t\to\infty$,
+$V_\alpha(t)/t$ tends to zero uniformly by~\eqref{E:power-upper}.
+For $\alpha t\ge1$, Theorem~\ref{T:mix-order} gives
+$V_\alpha(t)\asymp\alpha^{-1/3}t^{2/3}$ even as
+$\alpha\downarrow0$. At each fixed $\alpha > 0$ this is the
+order in Theorem~\ref{T:tt-order} for the flat start. How fast can $\alpha t$ grow
+if the relative error in the Brownian approximation to the
+variance is to tend to zero? See Section~\ref{S:questions-rare}.
+
+For $\alpha > 0$, Chapter~\ref{S:power} measures time by the
+expected number $s=\alpha t$ of sticky arrivals per site.

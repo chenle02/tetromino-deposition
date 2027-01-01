@@ -1,0 +1,30 @@
+% Chapter 19, the groups used in E:mix-n-f07-2.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \fill[sea!9] (0,-.36) rectangle (5.6,2.14);
+    \draw[thick] (0,-.36) -- (0,2.14);
+    \draw[thick,dashed] (5.6,-.36) -- (5.6,2.14);
+    \node[above] at (0,2.16) {$z_i$};
+    \node[above] at (5.6,2.16) {$z_i + 1$};
+    \foreach \y/\a/\b in {1.4/2/2.8,0/4/1.4}{
+    \node[left] at (-2.56,\y) {$d=1/\a$};
+    \draw[->] (-2.35,\y) -- (8.14,\y);
+    \foreach \x in {0,...,\a}{
+    \draw[thick,fill=white] (\b*\x,\y) circle (2.45pt);
+    }
+    \foreach \x in {1,...,\a}
+    \fill[sea] (5.6-\b*\x,\y) circle (2.4pt);
+    }
+    \foreach \x in {-1.4,7}
+    \draw[thick,fill=white] (\x,0) circle (2.45pt);
+    \draw[<->] (.05,.77) -- node[fill=sea!9] {$1/2$} (2.75,.77);
+    \draw[<->] (.02,-.66) -- node[below] {$1/4$} (1.38,-.66);
+  \end{tikzpicture}
+  \caption[Grouping scores in a unit interval]{%
+    The filled dots are the points of the score lattice
+    $d(\Z-\lambda_S m)$ in $[z_i,z_i+1)$. For both meshes
+    $\lambda_S m$ is an integer. The sum uses $z_i$, while
+    \eqref{E:mix-n-f07-2} bounds the probability for the whole interval.}
+  \label{F:mix-scores}
+\end{figure}

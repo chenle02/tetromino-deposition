@@ -1,0 +1,20 @@
+\begin{mainresult}{power-velocity}{An exceptional set of velocities}
+  For each $\zeta > 0$, uniformly for $\alpha\in[0,1]$,
+  $\firstage\ge2$ and $\velthreshold\ge1$,
+  \begin{equation}\resultnumber{power-velocity}
+    \speedmeasure\{u\in \speedinterval:\inf_{s\ge \firstage}(1+\stickydev_s(u))\le \velthreshold\}
+    \le C_\zeta \firstage^{-1+\zeta}\velthreshold^3.
+  \end{equation}
+  For each $0 < \eta < 2/3$, except on a set of velocities
+  in $\stickyvelocity'(\speedinterval)$ of length at most $C_\eta \firstage^{-\eta}$,
+  the slope $u$ giving that velocity satisfies
+  \begin{equation}\resultnumber{power-velocity-all}
+    \scaledvar_\alpha(s,u)>\firstage^{2/3-\eta}\qquad\text{for every }s\ge \firstage.
+  \end{equation}
+  In particular, for each fixed fraction, including the
+  Brownian process,
+  \begin{equation}\resultnumber{power-velocity-liminf}
+    \liminf_{s\to\infty}\frac{\log \scaledvar_\alpha(s,u)}{\log s}
+    \ge\frac23\qquad\text{for $\speedmeasure$-almost every }u\in \speedinterval .
+  \end{equation}
+\end{mainresult}

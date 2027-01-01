@@ -1,0 +1,77 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \begin{scope}[xshift=-3.56cm]
+      \node at (0,2.92) {$|x-y|\le C\linespan(r)$};
+      \draw (-2.88,-2.4) rectangle (2.88,2.4);
+      \foreach \x in {-.72,.72}
+      \draw[gray,dashed] (\x,-2.4) -- (\x,2.4);
+      \filldraw[draw=black,fill=sea!20] (0,-.96) rectangle (.36,.96);
+      \node[anchor=west] at (.84,.05) {$R_\zeta$};
+      \draw[->] (.84,.05) -- (.43,.05);
+      \draw[thick] (-2.88,1.37) -- (-2.51,1.58) -- (-2.17,1.39) --
+      (-1.87,1.48) -- (-1.39,1.1) -- (-1.14,1.22) -- (-.72,1.18);
+      \draw[thick] (-2.88,-1.4) -- (-2.54,-1.16) -- (-2.16,-1.45) --
+      (-1.75,-1.31) -- (-1.34,-1.52) -- (-1.02,-1.27) -- (-.72,-1.36);
+      \draw[thick] (.72,1.31) -- (1.06,1.61) -- (1.36,1.4) --
+      (1.81,1.55) -- (2.17,1.26) -- (2.52,1.5) -- (2.88,1.39);
+      \draw[thick] (.72,-1.24) -- (1.06,-1.12) -- (1.36,-1.24) --
+      (1.81,-1.18) -- (2.17,-1.45) -- (2.52,-1.23) -- (2.88,-1.58);
+      \draw[very thick,sea] (-.72,1.18) -- (.09,0) -- (.72,1.31)
+      (-.72,-1.36) -- (.09,0) -- (.72,-1.24);
+      \foreach \x/\y in {-.72/1.18,-.72/-1.36,.72/1.31,.72/-1.24}
+      \fill (\x,\y) circle (1.45pt);
+      \fill (.09,0) circle (2.45pt);
+      \foreach \i in {-8,-2,0,2,8}
+      \draw (.36*\i,-2.4) -- +(0,-.11) node[below] {$\i$};
+      \draw (.36,-2.4) -- (.36,-2.22) node[above] {$1$};
+      \node at (0,-3.57) {$(t-u)/r$};
+    \end{scope}
+    \begin{scope}[xshift=1.04cm]
+      \node at (2.66,2.92) {Inside $R_\zeta$};
+      \fill[sea!11] (0,-1.8) rectangle (2.64,1.8);
+      \fill[sea!28] (0,-.66) rectangle (2.64,.66);
+      \draw (0,-2.4) rectangle (5.28,2.4);
+      \foreach \a in {-1.8,-.66,.66,1.8}
+      \draw[thin,gray] (0,\a) -- (2.64,\a);
+      \draw[dashed] (2.64,-2.4) -- (2.64,2.4);
+      \foreach \i in {-4,-3,3,4}
+      \draw (0,.6*\i) -- +(-.08,0) node[left] {$\i$};
+      \node[left] at (-.08,0) {$0$};
+      \draw[thick] (.1,.36) -- (.48,.19) -- (.83,.31) -- (1.28,0) --
+      (1.65,.21) -- (2.02,.14) -- (2.52,.38);
+      \draw[thick] (.13,-.4) -- (.56,-.25) -- (.94,-.34) -- (1.28,0) --
+      (1.61,-.29) -- (2.04,-.43) -- (2.48,-.27);
+      \foreach \x/\y in {.29/-.02,.48/.19,.83/.31,.56/-.25,.94/-.34,
+      1.49/.47,1.61/-.29,2.02/.14,2.04/-.43,2.34/-.09}
+      \fill[sea] (\x,\y) circle (1.65pt);
+      \fill (1.28,0) circle (2.65pt);
+      \draw[very thick,densely dotted] (.14,.79) -- (2.44,1.65);
+      \node at (3.94,1.48) {$\mathcal S\le-4L_{\rm add}$};
+      \draw[->] (3.1,1.26) -- (2.47,1.53);
+      \node at (3.96,.35) {common};
+      \node at (3.96,-.13) {launch};
+      \draw[->] (3.11,0) -- (1.45,0);
+      \node at (1.3,-1.23) {$N_1$};
+      \node at (3.96,-.97) {$N_0$};
+      \draw[->] (3.53,-.95) -- (2.38,-.53);
+      \foreach \i in {0,...,8}
+      \draw (.33*\i,-2.4) -- +(0,-.11);
+      \node[below] at (0,-2.51) {$0$};
+      \node[below] at (2.64,-2.51) {$\beta$};
+      \draw (5.28,-2.4) -- +(0,-.11) node[below] {$r$};
+      \node at (2.64,-3.57) {$t-u$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption[Connections through the test rectangle and launches in the band]{%
+    The meeting test, schematically. Left, the paths are disjoint
+    through $u-2r$. The heavy lines show connections through a common
+    point of $R_\zeta$. Right, the vertical scale is $(x-y)/\linespan(r)$.
+    The band has $k$ panels of length $s$, with $ks=\beta\le r/2$.
+    Launches are added within $\linespan(r)$ of $y$. The darker region
+    $N_0$ extends one site farther. When the change succeeds,
+    two segments in $N_1$ scoring at least $h-m b(r)$ share a launch. The dotted
+    segment has displacement at least $\linespan(r)$ and illustrates the third
+    bound in Lemma~\ref{L:tt-common-launch}.}
+  \label{F:tt-band}
+\end{figure}

@@ -1,0 +1,3925 @@
+\chapter{Heights and speed on the sticky clock}\label{S:power-speed}
+
+How does a tilt in the initial surface affect the fluctuations
+of one column? For a single cell from a flat start, the
+variance in physical time has order $t(1+\alpha t)^{-1/3}$
+by Theorem~\ref{T:mix-order}. One step of the proof is a
+power saving over a linear bound. We need that saving for a
+whole interval of slopes.
+
+Measure the slope in the height units of the sticky clock
+in Chapter~\ref{S:power}. For $\alpha > 0$ a slope $u$ in these
+units means a physical slope $u/\sqrt\alpha$. A fixed interval
+about zero therefore covers a growing range of physical slopes
+as $\alpha$ decreases.
+
+\readinghead{A first reading}
+Start with the score in~\eqref{E:power-score}.
+Proposition~\ref{P:power-chord} reduces the saving to a comparison
+of the speeds at just two slopes. Theorem~\ref{T:power-upper}
+makes this comparison at zero and one, uniformly in the sticky
+fraction. Its last bound is in physical time.
+
+For the rest of the chapter follow the speed near slope zero.
+In Proposition~\ref{P:power-horizon} the two profiles have
+different ages but share their last $T$ units of the sticky
+clock. Figure~\ref{F:power-ages} shows the comparison.
+We then prove Theorem~\ref{T:power-velocity}, a bound on the set
+of velocities at which the fluctuation can be small.
+Proposition~\ref{P:power-secants} gives the separation of secant
+slopes that we shall use in physical units.
+Sections~\ref{S:power-levels} and~\ref{S:power-fraction} are not used
+in the rest of the chapter.
+
+\section{A uniform estimate for tilted heights}\label{S:power-tilt}
+
+We first specify the initial profile and the units for
+measuring its growth. We then relate the initial slope to
+the displacement of a maximizing path.
+
+\subsection{Two starts and two clocks}\label{S:intro-clocks}
+
+Take the single-cell jar $\mu_\alpha$ in~\eqref{E:cell-law-time}. Physical time $t$
+is time on the rate-one clocks. Write $U_{0,t}f$ for the
+height profile at time $t$ from initial heights $f$.
+Begin with the integer heights of Chapter~\ref{S:landing}.
+The finite search in Lemma~\ref{L:graphical} also lets us
+evaluate a maximum over the reachable sites with real initial
+heights or with some entries set to $-\infty$. When every
+reachable entry is $-\infty$ the result is $-\infty$.
+Recall the sticky rule E of~\eqref{E:cell-landing}. At site $i$ replace $h(i)$ by
+$\max\{h(i)+1,h(i-1),h(i+1)\}$.
+
+\paragraph*{Two starts on the same clocks (example).}
+Fix the observation time $t$. Write $\backreward_t(j,i)$ for
+the largest reward on the way back from column $j$ to site $i$
+at time zero. Give an unreachable site reward $-\infty$.
+Chapter~\ref{S:tt-chapter} uses this backward direction for
+all its paths. Start from a profile $f$
+of nonnegative integers. Group the paths in~\eqref{E:path-maximum} by initial site to find the height at $j$.
+\[
+  (U_{0,t}f)(j)=\max_{i\in\Z}\{f(i)+\backreward_t(j,i)\}.
+\]
+For $f = 0$ all reachable sites compete. For a
+\emph{single seed} take $f(0)=0$ and $f(i)=-\infty$ elsewhere.
+Only $\backreward_t(j,0)$ remains. We use this formula to
+define the seed experiment. A column stays at $-\infty$ until
+the seed can reach it. Putting one extra cell on a flat floor
+would change every height by at most one
+(Lemma~\ref{L:attractive}). This difference vanishes on the
+$t^{1/3}$ scale.
+
+For $0<\alpha\le1$, take four sticky arrivals at sites
+$1, 1, 1, 0$ in that order, with no other arrivals at sites
+$-1,0,1,2$. Time runs upwards. At each dot use the
+sticky rule above. This gives the following pairs of heights
+at sites $0$ and $1$, in that order.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.65cm]
+  \foreach \i in {-1,0,1,2}{
+  \draw[gray!65] (\i,0) -- (\i,4.3);
+  \node[below] at (\i,-0.1) {$\i$};
+  }
+  \foreach \j in {1,...,4}{
+  \draw[gray!60,dotted] (-1,\j) -- (2,\j);
+  }
+  \node at (0.5,5) {Site};
+  \node at (3.8,5) {Arrival};
+  \node at (6.4,5) {Flat};
+  \node at (9.0,5) {Seed};
+  \node at (3.8,0) {Start};
+  \node at (6.4,0) {$(0,0)$};
+  \node at (9.0,0) {$(0,-\infty)$};
+  \draw[sea,very thick] (1,0) -- (1,1);
+  \draw[thick,dashed] (0,0) -- (0,1) -- (1,1);
+  \draw[thick] (1,1) -- (1,4) -- (0,4) -- (0,4.35);
+  \foreach \j/\i/\a/\b/\c/\d in {
+  1/1/0/1/0/0, 2/1/0/2/0/1, 3/1/0/3/0/2, 4/0/3/3/2/2}{
+  \filldraw[fill=sea!20,draw=black] (\i,\j) circle (2.5pt);
+  \node at (3.8,\j) {$\j$ at $\i$};
+  \node at (6.4,\j) {$(\a,\b)$};
+  \node at (9.0,\j) {$(\c,\d)$};
+  }
+\end{tikzpicture}
+\end{center}
+Trace the two paths downwards from column zero.
+Both searches move to site one for free and earn two there.
+At the first arrival the flat path can stay for one more
+unit (solid). The seed path must return to zero (dashed).
+
+For the next comparison use the tilted start of
+Section~\ref{S:intro-ring} with physical slope $z$. Write $H_t^{(\alpha,z)}(i)$
+for $H_t^z(i)$ when we need to display the fraction.
+
+\paragraph*{The sticky clock.}
+For $\alpha > 0$ use the units of~\eqref{E:power-units}. Measure
+time by $s=\alpha t$ and multiply heights by $d=\sqrt\alpha$.
+Each column has independent Poisson processes of rates
+one for E and $\lambda=(1-\alpha)/\alpha$ for S. Start
+at height $ui$ at site $i$ in these units. The physical
+slope is $u/d$. Subtract the initial height at the output
+and the mean S reward. This gives the score
+in~\eqref{E:intro-tilted-score} and its mean,
+\begin{equation}\label{E:power-score}
+  G_s(u,y)=dH_{s/\alpha}^{(\alpha,u/d)}(y)-uy-d\lambda s,
+  \qquad m_s(u)=\E G_s(u,0).
+\end{equation}
+In particular, $G_s(0,y)=F_s(y)-d\lambda s$.
+At one column the S reward in one unit of $s$ has
+variance $1 - \alpha$. This explains the height unit even when
+$\alpha$ is small. Braunstein and Lam~\cite[Section~II]{braunstein.lam:05:exact}
+use these units in their scaling argument. Their Gaussian
+increments between successive updates suggest the following
+continuous-time model.
+
+\paragraph*{The Brownian process.}
+At $\alpha = 0$ use~\eqref{E:sticky-update} from heights $ui$.
+Each column follows its own standard Brownian motion between
+the points of its rate-one clock. At a point replace its
+height by the largest of the three heights just before the
+point, its own and those of its two neighbours. Only the
+middle column changes. All Brownian motions and Poisson
+clocks are independent. Subtract $uy$ at the output $y$ to
+get $G_s(u,y)$. We write $\mathcal{X}^0_s(y)=G_s(0,y)$.
+For a flat start with $\alpha > 0$, subtract also the mean
+of the sticky count in height units. This gives
+$\mathcal{X}^\alpha_s(y)=G_s(0,y)-ds$.
+Lemma~\ref{L:sticky-window} couples these processes so that
+on any fixed finite set of columns and bounded time interval
+they converge to $\mathcal{X}^0$ as $\alpha\downarrow0$,
+in every finite moment of the supremum of the absolute
+difference.
+In physical time the jar at $\alpha = 0$ still gives Poisson
+counts.
+
+\paragraph*{Measuring a score.}
+At the Brownian endpoint also put $m_s(u)=\E G_s(u,0)$.
+For $0\le\alpha\le1$ define the speed, variance and two
+first absolute moments by
+\[
+  \begin{aligned}
+    \stickyvelocity(u)&=\lim_{s\to\infty}\frac{m_s(u)}s,
+    &\scaledvar_\alpha(s,u)&=\Var G_s(u,0),\\
+    \stickydev_s(u)&=\E|G_s(u,0)-m_s(u)|,
+    &J_s(u,\pairdist)&=\E|G_s(u,0)-G_s(u,\pairdist)|.
+  \end{aligned}
+\]
+Write $\scaledvar_\alpha(s)=\scaledvar_\alpha(s,0)$.
+Here $\pairdist$ is a distance in sites, a positive integer. The
+indices in $G_s$ and $\stickyvelocity$ distinguish the score
+and speed from the piece $G$ and the mark $g$. The quantity $\stickydev_s(u)$
+measures variation across runs and $J_s(u,\pairdist)$ measures variation
+within a run. The limit exists by Lemma~\ref{L:power-score}.
+
+For $\alpha > 0$ let $v_{\mu_\alpha}(z)$ denote the speed
+$v(z)$ of~\eqref{E:intro-speeds} for this jar at
+physical slope $z$. Take $t = s/\alpha$. Then
+\[
+  \stickyvelocity(u)=\frac{v_{\mu_\alpha}(u/d)}d-d\lambda,\qquad
+  \scaledvar_\alpha(s,0)=\alpha \cellvar(t),\qquad
+  \stickydev_s(0)=d\meanabs(t).
+\]
+For $1 \le q < \infty$ we use the norm
+$\|Y\|_q=(\E|Y|^q)^{1/q}$ of a random variable $Y$.
+Here $q$ is the moment order.
+
+A path from $i$ to $y$ receives $u(i-y)$ in addition to its
+reward $Q$. At a positive fraction $Q$ counts $d$ per stay at
+an arrival and subtracts $d\lambda$ per unit time. At zero it
+sums the Brownian increments on the path. The paths in all
+cases have the same choices at the same E points. A cut at
+a launch assigns that launch to just one of the two pieces.
+
+We use the bond estimate and backward order of revelation
+from Lemma~\ref{L:variance-constants}. We now allow a real
+twist. The exponential estimate uses the bounded jumps of a
+conditional mean, as in the passage-time arguments of Aldous
+\cite{aldous:16:weak} and Sudijono~\cite{sudijono:26:linear}. Here we vary the
+remaining time. For the superadditive construction of the
+speed at $\alpha = 1$ see also Section~4 of the
+all-sticky draft~\cite{ballistic-kpz:26:draft}.
+
+\begin{lemma}[Centred scores]\label{L:power-score}
+  Fix $\slopebound<\infty$. Uniformly for $0\le\alpha\le1$, $|u|\le \slopebound$,
+  $s\ge0$ and $|\theta|\le c_\slopebound$,
+  \begin{equation}\label{E:power-score-mgf}
+    \E\exp\{\theta(G_s(u,0)-m_s(u))\}\le\exp(C_\slopebound\theta^2 s).
+  \end{equation}
+  This also holds on rings of width at least six with the slope
+  on the lift and the mean taken on the ring. On the line
+  $g_\alpha(u)=\lim_{s\to\infty}m_s(u)/s$ exists, is convex,
+  even and $1$-Lipschitz in $u$, and is continuous in $(\alpha,u)$.
+  For $u\in\mathbb{R}$, $g_\alpha(u)\ge |u|$ and
+  $g_\alpha(0)\le 1+8(e+1)$.
+  We have $m_s(u)\le s g_\alpha(u)$ for every $s\ge0$.
+  For $s\ge1$,
+  \begin{equation}\label{E:power-bias}
+    0\le s g_\alpha(u)-m_s(u)\le C_\slopebound\sqrt{s\log(2+s)} .
+  \end{equation}
+  At each fixed duration, the scores at finitely many sites and
+  slopes converge jointly in law and in moments as the fraction
+  tends to any point of $[0,1]$.
+\end{lemma}
+
+We first work on a ring of width $L\ge6$ at $\alpha > 0$.
+The calculation with the remaining time gives a bound
+independent of $L$ and $\alpha$.
+
+\begin{prooflemma}[The ring estimate]\label{L:power-ring-score}
+  Take $L\ge6$, $\alpha > 0$, $|u|\le\slopebound$ and put $D=1+2(4(e+1)+\slopebound)$.
+  Use $G_{s,L}$ for the score of~\eqref{E:power-score} on the
+  ring with the linear start on the lift.
+  For every $s\ge0$ the mean $m_{s,L}(u)$ of $G_{s,L}(u,0)$
+  satisfies $0\le\partial_s m_{s,L}(u)\le D$.
+  For $|\theta|\le1/(2D)$,
+  \[
+    \log\E e^{\theta(G_{s,L}(u,0)-m_{s,L}(u))}
+    \le(1+D^2)\theta^2s .
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  We use the first bond moment to bound the increments of
+  the conditional mean, then vary the remaining time.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bound a tilted bond.
+  Remove the spatial tilt from the coordinates
+  and write $h_w$ for the profile at time $w$ before subtracting
+  $bw$, where $b=d\lambda$. From zero use the updates
+  \[
+    \begin{aligned}
+      (T_{i,\mathrm{S}}h)(i)&=h(i)+d,\\
+      (T_{i,\mathrm{E}}h)(i)&=\max\{h(i)+d,h(i+1)+u,h(i-1)-u\}.
+    \end{aligned}
+  \]
+  Other coordinates stay fixed. At every time
+  \begin{equation}\label{E:power-bond}
+    \E|h_w(i+1)+u-h_w(i)|\le4(e+1)+\slopebound .
+  \end{equation}
+  Indeed, the single-cell calculation in the proof of
+  Lemma~\ref{L:variance-constants} gives the physical first
+  absolute bond moment at zero slope at most $4(e+1)/d$.
+
+  Run the tilted and flat heights together on the lift.
+  For $u\ge0$ their difference stays nondecreasing in space.
+  At a common update the new difference is between the two
+  neighbouring differences. Periodic copies update disjoint
+  neighbourhoods. Thus, the difference of the two bonds has
+  fixed sign, with mean $u$ by translation of the periodic
+  coordinates. For $u < 0$ reverse the order. This proves
+  \eqref{E:power-bond} for arbitrary real twists.
+
+  \medskip
+  \noindent\textit{Step 2.~}Bound the conditional mean increments.
+  For a deterministic profile $f$ with entries in
+  $\mathbb{R}\cup\{-\infty\}$ and at least one finite entry, put
+  \[
+    Z(f,h)=\max_i(f(i)+h(i)),\qquad P_w(f)=\E Z(f,h_w)-bw .
+  \]
+  For a launch $j$ let $T_j^*$ be the transpose given by
+  $Z(T_j^*f,h)=Z(f,T_jh)$ as in Lemma~\ref{L:transpose}.
+  Write $\heightgenerator$ for the generator acting on $f$ by these
+  transposes with rates $r_j = \lambda$ for S and $r_j = 1$ for E.
+  Put $a_j=P_w(T_j^* f)-P_w(f)$. Appending a launch to the
+  forward evolution gives
+  \begin{equation}\label{E:power-duration}
+    \partial_wP_w(f)=\heightgenerator P_w(f)-b=\sum_j r_j a_j-b\ge0 .
+  \end{equation}
+  Every gain is nonnegative. At each realization an S at a
+  maximizer of $f + h_w$ gains $d$, so the S sum alone is at
+  least $b$.
+
+  The increase at $i$ bounds the gain, so \eqref{E:power-bond}
+  gives $a_{i,\mathrm{S}}\le d$ and $a_{i,\mathrm{E}}\le D$.
+  Use $db=1-\alpha$ and $\sum_i\lambda a_{i,\mathrm{S}}\ge b$ to get
+  \[
+    \sum_j r_j a_j^2\le d\sum_i\lambda a_{i,\mathrm{S}}
+    +D\sum_i a_{i,\mathrm{E}}\le1+D\,\partial_wP_w(f).
+  \]
+  For the seed $f_0$ zero at the origin and $-\infty$ elsewhere,
+  $P_w(f_0)=m_{w,L}(u)$ is the mean on the ring of width $L$.
+  Its derivative is at most $D$, since only a launch at zero
+  can change the forward score there and the S mean cancels.
+
+  \medskip
+  \noindent\textit{Step 3.~}Vary the remaining time.
+  Reveal transposed launches from this seed and denote the state
+  at time $z$ by $f_z$. For $|\theta|\le1/(2D)$ set
+  $a=1+D\theta$, $w=a(s-z)$ and
+  \[
+    Y(z,f)=\exp\{\theta(P_w(f)-bz)\}.
+  \]
+  The time $w$ stays nonnegative for both signs. By~\eqref{E:power-duration} and $e^x-1-x\le x^2$ for $|x|\le1$,
+  \[
+    \begin{aligned}
+      \frac{(\partial_z+\heightgenerator)Y}{Y}
+      &=\theta(1-a)\partial_wP_w(f)
+      +\sum_jr_j(e^{\theta a_j}-1-\theta a_j)\\
+      &\le-D\theta^2\partial_wP_w(f)+\theta^2\sum_jr_j a_j^2
+      \le\theta^2.
+    \end{aligned}
+  \]
+  The number of launches on a bounded interval is Poisson for
+  this fixed ring and fraction. Each update in either direction
+  increases the maximum by at most $1+\slopebound$ and~\eqref{E:power-duration}
+  is bounded by a finite rate sum. Exponential moments of the
+  count justify differentiation and integration.
+
+  At $z = s$, reversing the word identifies $P_0(f_s)-bs$ in law
+  with the ring score $G_{s,L}(u,0)$. Integrate the inequality
+  for $e^{-\theta^2 z}Y$ starting from $Y(0,f_0)=e^{\theta m_{as,L}(u)}$.
+  Then
+  \[
+    \begin{aligned}
+      \log\E e^{\theta(G_{s,L}(u,0)-m_{s,L}(u))}
+      &\le \theta^2s+\theta(m_{as,L}(u)-m_{s,L}(u))\\
+      &\le (1+D^2)\theta^2s .
+    \end{aligned}
+  \]
+  This proves Lemma~\ref{L:power-ring-score}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-score}]
+  First pass the ring bounds to the limit. Then concatenate
+  intervals for the speed and bisect them to estimate the bias.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use Lemma~\ref{L:power-ring-score}.
+  At fixed $s$ the expected number of paths with $k$ E choices
+  is $e^{-s}(3s)^k/k!$ by~\eqref{E:sticky-depth}. The count
+  holds also on the ring since the successive time intervals
+  are disjoint. Couple the growing rings and the line in the
+  central half of each ring. The finite E search agrees for all
+  sufficiently large widths.
+
+  Given E, the centred S contribution on each path has the
+  law of $d(\operatorname{Pois}(\lambda s)-\lambda s)$. At
+  either sign of a fixed $z > 0$, its exponential moment is
+  at most $e^{C_z s}$ by $\lambda d^2\le1$. The other
+  contributions have absolute value at most $(1+\slopebound)k$.
+  In particular,
+  \begin{equation}\label{E:power-path-exp}
+    \E\sum_{\pi}\exp\{z(k(\pi)+|Q(\pi)|)\}\le 2e^{C_z s}
+  \end{equation}
+  over paths from one specified output, with $k(\pi)$ their E
+  depth. These bounds also hold for Brownian increments.
+  Thus, all fixed moments and~\eqref{E:power-score-mgf} pass to the line.
+
+  For finitely many outputs use the union of their E searches.
+  Given E, on the resulting finite partition into site and
+  time intervals the centred Poisson increments on disjoint
+  pieces are independent. On a piece of length $l$ the
+  characteristic function satisfies
+  \[
+    \exp\{\lambda l(e^{idz}-1-idz)\}\longrightarrow e^{-lz^2/2}
+    \qquad(\alpha\downarrow0).
+  \]
+  At a positive limiting fraction
+  the parameters vary continuously. The finite maxima converge
+  jointly and the exponential moment bounds pass all fixed moments
+  and~\eqref{E:power-score-mgf} to the limit, also on a fixed ring.
+
+  \medskip
+  \noindent\textit{Step 2.~}Pass to the speed.
+  The seed derivative bound gives $0\le m_s(u)\le Ds$.
+  Choose a maximizing path in the final interval independently
+  of the earlier interval, then use an earlier maximizer to its
+  starting site. This gives $m_{r+w}(u)\ge m_r(u)+m_w(u)$.
+  Division into equal pieces and a remainder gives convergence
+  of $m_s(u)/s$ to its supremum. For $\alpha > 0$ this agrees with~\eqref{E:power-units}. Reflection gives evenness and a maximum
+  of affine functions gives convexity.
+
+  The reachable sites from zero form an interval $[L_s,R_s]$.
+  Each end moves out at rate one, so $\E L_s=-s$ and $\E R_s=s$.
+  For each realization every path ends in this interval.
+  Comparing the two maxima at $u'<u''$ gives
+  \[
+    (u''-u')L_s\le G_s(u'',0)-G_s(u',0)\le(u''-u')R_s.
+  \]
+  Take means and divide by $s$ for the Lipschitz bound.
+  The two extreme
+  paths chosen from E alone also give $g_\alpha(u)\ge|u|$,
+  since their noise has mean zero and their E rewards are
+  nonnegative.
+
+  \medskip
+  \noindent\textit{Step 3.~}Compare durations $s$ and $2s$.
+  For $s\ge1$ write $B^{\rm log}_s=\sqrt{s\log(2+s)}$. If $0 \le w \le s$
+  and a nonempty random set $I$ is independent of the first
+  $w$ units, with $\E|I|\le2s+1$, then
+  \[
+    \E\max_{i\in I}|G_w(u,i)-m_w(u)|\le C_\slopebound B^{\rm log}_s .
+  \]
+  Indeed, sum \eqref{E:power-score-mgf} for the two signs over the
+  sites in $I$ and use Jensen's inequality. This gives the bound
+  \[
+    \frac{\log(4s+2)}{\theta}+C_\slopebound\theta s,\qquad
+    \theta=\min(c_\slopebound,\sqrt{\log(2+s)/s}).
+  \]
+  At the midpoint of a duration $2s$ the reachable set from
+  the output has mean size $2s+1$. The score over the last
+  $s$ units plus the largest earlier score on that set bounds
+  the whole score. Hence,
+  \[
+    0\le m_{2s}(u)-2m_s(u)\le C_\slopebound B^{\rm log}_s .
+  \]
+  Telescope the ratios at lengths $2^js$. Since
+  $\sum_{j\ge0}2^{-j}B^{\rm log}_{2^js}\le CB^{\rm log}_s$, we obtain
+  \eqref{E:power-bias}. It gives continuity of $g_\alpha$ in the
+  fraction by uniform approximation at fixed duration. The
+  Lipschitz bound in the slope makes the continuity joint.
+  This proves Lemma~\ref{L:power-score}.
+\end{proof}
+
+\subsection{Slopes and velocities}\label{S:intro-velocities}
+
+Which slope gives which velocity? Use the sticky clock
+and allow $0\le\alpha\le1$, including the Brownian process.
+Choose an absolute half-width
+$\velradius>0$ sufficiently small and put $\speedinterval=[-\velradius,\velradius]$.
+On $[-4\velradius,4\velradius]$ all the speeds
+$\stickyvelocity$ are strictly convex with continuous derivative.
+Proposition~\ref{P:power-strict} supplies the common
+interval of strict convexity used at the start of the
+proof of Lemma~\ref{L:power-modulus}. The lemma controls
+the variation of the derivative there after the interval
+is reduced.
+
+Consider a backward search from column zero. Increasing
+the slope by $\tiltstep$ adds $\tiltstep i$ to the score of a path that
+reaches site $i$ at the initial time. We measure velocity
+from the output back to the initial site. At slope $u$,
+the displacement of a maximizing path divided by $s$
+converges in probability to $\stickyvelocity'(u)$
+by Corollary~\ref{C:power-modulus}.
+It increases strictly with $u$ on $\speedinterval$. To measure a set
+of slopes by the length of its set of velocities, use
+the measure $\speedmeasure$ on $\speedinterval$ given by
+\[
+  \speedmeasure([u_1,u_2])=\stickyvelocity'(u_2)-\stickyvelocity'(u_1)
+  \qquad(-\velradius\le u_1\le u_2\le \velradius).
+\]
+This is the restriction of the second derivative of
+$\stickyvelocity$ in the sense of measures. The interval
+$\speedinterval$ is common to all fractions. The measure
+$\speedmeasure$ depends on $\alpha$. In Theorem~\ref{T:power-velocity}
+$\firstage$ is the earliest observation time on the sticky
+clock and $\velthreshold$ is a threshold for one plus the mean absolute
+deviation. Fix $\zeta$ or $\eta$ in its indicated range
+before taking the uniform bound. The constants $C_\zeta$
+and $C_\eta$ may depend on the respective exponents alone.
+
+\section{Coupling a Poisson count to a normal variable}\label{S:power-count}
+
+We will shorten a time interval without changing the S rate.
+For this it is useful to generate counts with different means
+from the same random variable.
+
+\begin{lemma}[A single count]\label{L:power-count}
+  Let $Z$ be standard normal with distribution function $\Phi_{\rm N}$.
+  If $N$ is the Poisson quantile of mean $\mu\ge0$ at $\Phi_{\rm N}(Z)$,
+  then almost surely
+  \begin{equation}\label{E:power-count}
+    -1\le N-\mu-\sqrt\mu Z\le1+Z^2 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Take $\mu > 0$, the other case being immediate. With $0\log0=0$
+  put
+  \[
+    f(y)=\operatorname{sign}(y-\mu)
+    \sqrt{2(y\log(y/\mu)-y+\mu)},\qquad y\ge0.
+  \]
+  For integers $k\ge0$ we claim
+  \begin{equation}\label{E:power-count-order}
+    \mathbb{P}(N<k)\le\Phi_{\rm N}(f(k))\le\mathbb{P}(N\le k).
+  \end{equation}
+  At $k = 0$ use the normal exponential bound at $-\sqrt{2\mu}$.
+  For $k\ge1$ compare the three functions of $\mu$. All decrease
+  from one to zero. The absolute derivatives on the outside are
+  the Poisson masses at $k - 1$ and $k$. With $x = \mu/k$, the ratios
+  of the middle absolute derivative to the first and to the last
+  are positive constants depending on $k$ times, respectively,
+  \[
+    \frac{|x-1|}{\sqrt{x-1-\log x}},
+    \qquad\frac{|x-1|}{x\sqrt{x-1-\log x}} .
+  \]
+  Indeed, the normal density at $f(k)$ is a fixed multiple of
+  the mass at $k$ and $f(k)\partial_\mu f(k)=1-k/\mu$.
+  The ratios extend at one. The first increases and the second
+  decreases, since
+  \[
+    \frac{x-1-\log x}{(x-1)^2}
+    =\int_0^1\frac{t}{1+t(x-1)}\,dt
+  \]
+  decreases and its product by $x^2$ increases. The middle
+  function minus the first therefore increases then decreases,
+  starting and ending at zero. The middle minus the last decreases
+  then increases. This proves \eqref{E:power-count-order}.
+
+  For $Z\ge f(0)$ take $y$ with $f(y)=Z$.
+  Apply \eqref{E:power-count-order} at $N + 1$ and, when $N > 0$,
+  at $N - 1$ to get $|N-y|\le1$. For $x = y/\mu > 0$, $z=f(y)/\sqrt\mu$,
+  \[
+    0\le x-1-z\le z^2 .
+  \]
+  In fact $z^2=2(x\log x-x+1)$ lies between $(x-1)^2$ and
+  $(x-1)^2/x$ by the bounds on its second derivative $2/x$
+  between $x$ and one. For $x\ge1$ this gives
+  $x-1-z\le |z|(\sqrt x-1)\le z^2$. For $x\le1$ it gives
+  $x-1-z\le |z|(1-\sqrt x)\le z^2$, also at zero by continuity.
+  Multiply by $\mu$ and use $|N-y|\le1$. If $Z<f(0)$ then
+  $N = 0$ and $0\le-\mu-\sqrt\mu Z\le Z^2$.
+  This proves Lemma~\ref{L:power-count}.
+\end{proof}
+
+\begin{lemma}[Comparison at fixed duration]\label{L:power-noise}
+  At each $s > 0$ and $0<\alpha\le1$ there is a coupling with
+  common E clocks such that, for $\beta=\sqrt{1-\alpha}$,
+  \begin{equation}\label{E:power-noise}
+    \E\exp\left(\frac{|\mathcal{X}_s^\alpha(0)
+    -\beta\mathcal{X}_s^0(0)|}{4d}\right)\le2e^{10s}.
+  \end{equation}
+  In particular, for all $s\ge0$,
+  \begin{equation}\label{E:power-deviation}
+    |\sqrt{\scaledvar_\alpha(s)}-\sqrt{\scaledvar_0(s)}|\le (44s+13)d .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Couple the noises separately on pieces cut out by E.
+  We can then bound the largest error by summing over
+  whole paths.
+
+  At site $i$ cut $[0,s]$ at every E point of $i-1,i,i+1$.
+  Given E take independent standard Brownian motions at the
+  sites. On a piece of length $h$, use its standardized increment
+  $Z$ in Lemma~\ref{L:power-count} with $\mu=\lambda h$.
+  Place the S points independently and uniformly given the count,
+  independently between pieces. This gives the usual conditional
+  S law. If $N$ is the count on one piece, the error in
+  the centred S reward against $\beta$ times the Brownian increment
+  and the bound from that lemma are
+  \[
+    d(N-\mu-\sqrt\mu Z),\qquad
+    \E e^{|N-\mu-\sqrt\mu Z|/4}\le K=e^{1/4}\sqrt 2 .
+  \]
+  Errors on distinct pieces are independent given E.
+
+  Pause a backward path at every cut at its current site.
+  A neighbour's E forces it to continue at the same site for
+  no reward. An E at the site gives the original three choices.
+  A lateral step lands at a cut of the new site. Thus, the path
+  uses whole pieces, disjoint in time.
+  The expected number of complete paths with $j$ pauses is
+  \[
+    5^j e^{-3s}\int_{0<t_1<\cdots<t_j<s}dt_1\cdots dt_j
+    =e^{-3s}(5s)^j/j! .
+  \]
+  Indeed, a prescribed list of choices uses two neighbour events
+  or three choices at a central event. The density of the ordered
+  times is $e^{-3s}$ including the final void, since three sites
+  must have no E in each intervening interval and the prescribed
+  event has rate one.
+
+  Along such a path the absolute score error divided by $d$ is
+  at most $s + j$ for drift and stay rewards plus the normalized
+  errors on $j + 1$ pieces. The paths are common to both maxima.
+  Exponentiate, bound the maximum by a sum and condition on E
+  first. The left side of~\eqref{E:power-noise} is at most
+  \[
+    e^{s/4}\sum_{j\ge0}e^{-3s}\frac{(5s)^j}{j!}e^{j/4}K^{j+1}
+    =K\exp\{(1/4-3+5e^{1/4}K)s\}\le2e^{10s}.
+  \]
+
+  The normalized absolute error above $40s+4\log 2$ has tail
+  at most $e^{-z/4}$ at excess $z\ge0$. Its excess has $L^2$ norm at most $4\sqrt2$. Standard deviation is distance in
+  $L^2$ to the constants, giving
+  \[
+    |\sqrt{\scaledvar_\alpha(s)}-\beta\sqrt{\scaledvar_0(s)}|\le(40s+9)d .
+  \]
+  By Lemma~\ref{L:variance-constants} and~\eqref{E:sticky-variance},
+  $\scaledvar_0(s)\le60s$. Use $1 - \beta \le d$ and $\sqrt{60s}\le4(1+s)$.
+  At zero duration both variances vanish.
+  This proves Lemma~\ref{L:power-noise}.
+\end{proof}
+
+\section{A logarithmic loss at every slope}\label{S:power-log}
+
+A shorter interval after the first change improves the power
+in Lemma~\ref{L:power-early}. This time we also restrict the
+range of prices. The resulting estimate concerns first absolute
+moments. It will serve even before we have an upper bound on
+the variance at a nonzero slope.
+For $\alpha = 1$ compare Section~25 of the draft~\cite{ballistic-kpz:26:draft}.
+We use the extra clock of Lemma~\ref{L:power-competition}
+with a change of price to account for the slope and the
+displacement of an endpoint. As in
+Section~\ref{S:power-prices}, the sum over the possible
+changes uses Mecke's formula~\cite[Eq.~(2.11)]{last.penrose:11:poisson}.
+
+Recall the deviations in~\eqref{E:intro-score-moments}
+and~\eqref{E:intro-two-scores}. The first compares a score
+with its mean, the second with the score at a second site.
+We will use both with a logarithmic factor,
+\begin{equation}\label{E:power-log-scale}
+  \begin{aligned}
+    \stickydev_s(u)&=\E|G_s(u,0)-m_s(u)|,&
+    J_s(u,\pairdist)&=\E|G_s(u,0)-G_s(u,\pairdist)|,\\
+    \logsize(s)&=\log(2+s),&
+    q_s&=\alpha/\logsize(s)+\logsize(s)^{-4}.
+  \end{aligned}
+\end{equation}
+
+\begin{lemma}[Spatial differences at a tilt]\label{L:power-log}
+  There are absolute $c > 0$ and $s_0 < \infty$ such that for all
+  $0\le\alpha\le1$, $u\in\mathbb{R}$ and $s \ge s_0$,
+  \begin{equation}\label{E:power-first}
+    \stickydev_s(u)\ge c s^{1/4}\sqrt{q_s}.
+  \end{equation}
+  For integers $\pairdist$ with $2\le \pairdist\le cs/(1+\stickydev_s(u))^2$,
+  \begin{equation}\label{E:power-spatial-first}
+    J_s(u,\pairdist)(1+J_s(u,\pairdist))\ge c(\pairdist-1)q_s^2.
+  \end{equation}
+\end{lemma}
+
+We compare two separations at the same price. We first
+identify a gain at a change of colour, then integrate over
+prices and find how often the clocks give this gain.
+
+\begin{prooflemma}[Price and displacement]\label{L:power-price}
+  For $0<\alpha\le1$, $s > 0$, $u\ge0$ and integers $j\ge1$ use the
+  fair order and write
+  \[
+    X=G_s(u,0),\qquad Y_j=G_s(u,j),\qquad
+    U_j^u(\pricesticky)=\E(X-Y_j-\pricesticky)_+ .
+  \]
+  At zero slope $U_j^0(\pricesticky)=dU_j(\pricesticky/d)$ by~\eqref{E:power-difference}. Let $P_j$ be the probability that
+  the selected paths from $0, j$ meet by backward time $s/2$.
+
+  To compute $\max(X,Y_j+\pricesticky)$, give sources $0, j$
+  prices $0,\pricesticky-uj$. Give a path ending at $i$ the extra reward $ui$.
+  The common time drift cancels in comparisons. Colour by the
+  better prefix, with ties left.
+  The enlarged search has sources $0,j+1$ and prices
+  $0,\pricesticky-u(j+1)$. Use the cut $k$ of the ordinary search
+  as in Lemma~\ref{L:power-competition}. Copy the left launches
+  in place and the right launches one site to the right.
+  The extra clock acts at the vacancy $k + 1$.
+
+  For every real price $\pricesticky$,
+  \begin{equation}\label{E:power-tilt-hinge}
+    U_{j+1}^u(\pricesticky)\ge U_j^u(\pricesticky),\qquad 2U_j^u(0)=J_s(u,j).
+  \end{equation}
+  Let $0<r\le1$, $\pricesticky-uj\notin d\Z$ and
+  \begin{equation}\label{E:power-short-price}
+    0<Y_j+\pricesticky-X<r .
+  \end{equation}
+  If the paths meet by $s/2$, the path from zero has
+  changed colour by then. Whenever it first changes,
+  write $(i,\tau)$ for that launch and $z$ for the site
+  just afterwards. In the enlarged search the left
+  prefix then reaches the vacancy at $z$.
+  While the ordinary path waits at $z$ and the vacancy
+  stays there, suppose the extra clock gives a gain of
+  $2r$ over the wait, including a jump to $z + 1$.
+  Following the ordinary remainder shifted one site right
+  then beats the ordinary maximum by at least $r$.
+\end{prooflemma}
+
+\begin{proof}
+  First exclude $\pricesticky-uj\in d\Z$.
+  An ordinary winner has its own strict colour throughout.
+  A left winner follows the same path in the enlarged search.
+  A right winner shifts one site to the right, where the
+  extra terminal reward $u$ cancels
+  the price decrease. Translation of the centred scores
+  gives the inequality in~\eqref{E:power-tilt-hinge}.
+  The inequality extends to all real $\pricesticky$ by continuity, and
+  the equality uses $\E X=\E Y_j$.
+
+  The common priorities give identical continuations from
+  a meeting. By~\eqref{E:power-short-price} the right prefix
+  then wins. Along the path from zero the right advantage
+  cannot decrease, since the right prefix can follow the
+  same remainder. At the first change, an E launch
+  $(i,\tau)$ with $z=i\pm1$, the left prefix reaches the
+  vacancy $z$ by the two cases after~\eqref{E:power-price}
+  in the argument for Lemma~\ref{L:power-early}.
+
+  Now wait at the vacancy, jump to $z + 1$ and copy the
+  right remainder one site to the right. The new path
+  started on the left, so it keeps the extra terminal
+  reward $u$. On the stated gain event its score is at least
+  \[
+    X+2r+u\ge Y_j+\pricesticky+r.
+  \]
+  This proves Lemma~\ref{L:power-price}.
+\end{proof}
+
+\begin{prooflemma}[An integral over prices]\label{L:power-price-cost}
+  Fix a sufficiently large absolute $C$ for the search for
+  pairs of sites. Use the two searches of Lemma~\ref{L:power-price}
+  for $0<\alpha\le1$, $u\ge0$, $j\ge1$ integral and $s$
+  sufficiently large in terms of $C$ alone.
+  Take $0<r\le1$, $R > r$, $x=\logsize(s)$ and $w = \alpha$ or $1$.
+  Leave the launch $(i,\tau)$ of the first change in place.
+  In a box $I$ about $z$ compress the next $w$ units into the
+  last $w - a$ units, $a = w/x$. Take the nearest pairs of consecutive sites
+  with no E in these $w$ units on either side at distances
+  $4$ to $\lceil Cx\rceil$. Let $I$ run between their inner
+  members, inclusive.
+
+  Move E linearly with its priorities. Either take $w = \alpha$
+  and move S with E, or take $w = 1$ and preserve the ordinary
+  conditional S law given E on unrestricted input for each
+  fixed candidate and box. Take $0<p,q\le1$. Suppose, off
+  an event of uniformly vanishing probability as $s \to \infty$,
+  that on a meeting by $s/2$ the following holds for
+  every $\pricesticky$ satisfying $\pricesticky-uj\notin d\Z$ and~\eqref{E:power-short-price}.
+  Given the input, with probability at least $q$ the change
+  of clocks produces an image with both properties below.
+  \begin{itemize}
+    \item The first change and~\eqref{E:power-short-price} are preserved.
+    \item Given the image, the independent extra clock gives
+      the gain of $2r$ and the jump of Lemma~\ref{L:power-price}
+      with probability at least $p$.
+  \end{itemize}
+  Then
+  \begin{equation}\label{E:power-price-window}
+    \begin{aligned}
+      &\int_{-R}^R(U_{j+1}^u(\pricesticky)-U_j^u(\pricesticky))\,d\pricesticky\\
+      &\quad\ge c r^2pq
+      \left[P_j-\mathbb{P}\{|X-Y_j|>R-r\}-o(1)\right]_+ .
+    \end{aligned}
+  \end{equation}
+  The error is uniform in $u, j, \alpha, R$.
+\end{prooflemma}
+
+\begin{proof}
+  First isolate the box. As in the proof of
+  Lemma~\ref{L:power-boxes}, with probability $1-o(1)$ every
+  path from zero stays within $20s$ and the pairs exist
+  for every E candidate $(i,\tau)$ with $|i|\le20s+2$,
+  $\tau \le s/2$, and either $z=i\pm1$. At most $C'x$ points
+  are compressed in each box. Indeed, their mean per site
+  before choosing the box is one in both constructions.
+  Sum the Poisson bounds over $O(s^2)$ integrated intensity.
+  No path crosses the silent pairs.
+
+  Fix $i, \tau, z, I$ and the price. Under the law with
+  this E point inserted let $A$ require the preceding
+  regularity, this first change and box, the meeting by
+  $s/2$, \eqref{E:power-short-price} and $|X-Y_j|\le R-r$.
+  Exclude the exceptional event and include any auxiliary
+  randomness of the input. In the image let $B$ require
+  the same $(i,\tau,z)$ at the first change,
+  \eqref{E:power-short-price} and the conditions sufficient for
+  the extra gain.
+
+  Let $R_I$ require recovery of $I$ from the
+  silent pairs. The number $N$ of points compressed without
+  changing counts is preserved, as are the E counts per site.
+  For the operation $K_I$ with this box fixed,
+  \[
+    \begin{aligned}
+      q\mathbb{P}^{i,\tau}(A)
+      &\le \E^{i,\tau}[\mathbf1_A K_I(\mathbf1_B\mathbf1_{R_I})]\\
+      &\le \E^{i,\tau}[K_I(\mathbf1_{\{N\le C'x\}}\mathbf1_B\mathbf1_{R_I})]
+      \le C''\mathbb{P}^{i,\tau}(B\cap R_I).
+    \end{aligned}
+  \]
+  Indeed, drop all other input restrictions before using the
+  unrestricted density. It is at most $(1-1/x)^{-C'x}\le C''$
+  on this count event. In the second construction only E
+  contributes to this density.
+
+  At a fixed price the first change, its site and the
+  recovered box are unique in the image.
+  Sum by the one-point formula as in~\eqref{E:power-change}.
+  Integrating $\pricesticky$ gives an input interval of length $r$ on the
+  indicated event. The mean gain on the image is at least $rp$.
+  Thus, the price integral gains a factor $r$ twice,
+  once from the length and once from the reward in
+  Lemma~\ref{L:power-price}. This gives \eqref{E:power-price-window}.
+  This proves Lemma~\ref{L:power-price-cost}.
+\end{proof}
+
+\begin{prooflemma}[The two changes of clocks]\label{L:power-price-clocks}
+  Uniformly in $0<\alpha\le1$, $u\ge0$ and integers $j\ge1$,
+  for all large $s$ one can choose $w, r, p, q$ as in
+  Lemma~\ref{L:power-price-cost} with $r^2pq\ge c q_s^2$.
+\end{prooflemma}
+
+\begin{proof}
+  Moving all points suffices until the S rate exceeds
+  $x^3$. Above that rate we keep the S law by coupling
+  the old and new counts on each piece of a path.
+
+  \medskip
+  \noindent\textit{Step 1.~}Move both kinds of launches.
+  First use $w = \alpha$, $a = w/x$ and move S exactly like E.
+  All path scores and terminal sites are preserved. There are
+  no ordinary launches near $z$ in the first $a$ units. Thus,
+  $q = 1$. Take $r = d/2$. Exactly two extra launches in this
+  interval, the second E, suffice. Their probability is
+  $p=e^{-1/x}\alpha/(2x^2)$. This gives
+  $r^2pq\ge c\alpha^2/x^2$ at every positive fraction.
+  For $\lambda \le x^3$ this is at least $c q_s^2$ because
+  $\alpha=1/(1+\lambda)$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Let $\lambda > x^3$.
+  Use $w = 1$, $a = 1/x$, $r=\sqrt a$ and put $\mu=\lambda a>x^2$.
+  At each site of $I$ split the old unit at all E times there
+  or on its neighbours in $I$. On the prescribed event the
+  omitted exterior neighbour at either end is silent. Each path
+  through the box uses whole pieces with lengths summing to one.
+  There are at most $|I|+3C'x$ pieces in total.
+
+  Represent the count on each piece of length $l$ by the
+  Poisson quantile of mean $\lambda l$ at $\Phi_{\rm N}(Z)$ as in
+  Lemma~\ref{L:power-count}. For a given count draw a uniform
+  variable on its probability interval and apply $\Phi_{\rm N}^{-1}$.
+  These normals are independent given E before selection by S.
+
+  Require $\sum(1+Z^2)\le C_2x$ in the box at every candidate.
+  Conditional on the E count cutoff this adds $o(1)$ to the
+  failure probability by the exponential moment of $Z^2$ at
+  $1/4$ and the same one-point sum. The qualifying box uses E
+  alone. We can use separate auxiliary uniforms per candidate.
+
+  On the compressed pieces take the quantiles at the same
+  normals with means $(1-a)\lambda l$ and draw fresh uniform
+  positions given the counts. Supply independent ordinary S
+  clocks for the first $a$ units. For a fixed candidate and box
+  on unrestricted input, conditional on E, this is the ordinary
+  product law for S. By~\eqref{E:power-count} the change in
+  the centred count on a compressed piece is bounded by
+  \[
+    a\sqrt{\lambda l}\,|Z|+2(1+Z^2).
+  \]
+  Each path uses lengths summing to one. By Cauchy--Schwarz
+  the total absolute error in the centred counts is at most
+  \[
+    a\sqrt{\lambda C_2x}+2C_2x\le C_3\sqrt\mu .
+  \]
+  The mean removed on each path is exactly $\mu$.
+  The remaining change is the centred count supplied in the
+  first $a$ units at the starting site of that piece of path.
+
+  \medskip
+  \noindent\textit{Step 3.~}Keep the same first change.
+  Put $h=2\sqrt{\mu\log x}$. At all sites of $I$ except $z$
+  require the supplied count to be at most $\mu + h$. This holds
+  jointly with probability $1-o(1)$ because the upper tail
+  exponent is at least $h^2/(2(\mu+h))=(2-o(1))\log x$ and
+  $|I|\le Cx$. At $z$ require that the absolute supremum of
+  the centred count in the first half be at most $4\sqrt\mu$.
+  This has probability at least $1/2$ by the stopped square
+  bound. In the second half require an excess of at least
+  \[
+    h'=h+(2C_3+6)\sqrt\mu .
+  \]
+  Its probability is at least $x^{-5}$ uniformly for large $s$.
+  Indeed, replace the mean $m_0 = \mu/2$ by
+  $m_1=m_0+h'+4\sqrt\mu$. With probability at least $1/2$ the
+  count lies within $4\sqrt\mu$ of $m_1$ by its variance.
+  On this interval the log likelihood cost is at most
+  \[
+    \frac{(m_1-m_0)^2}{2m_0}
+    +4\sqrt\mu\,\frac{m_1-m_0}{m_0}
+    =(4+o(1))\log x .
+  \]
+  Integrate $\log(1+y/m_0)\le y/m_0$ for the first term.
+  The error divided by $\log x$ tends uniformly to zero.
+
+  On success the old selected path from zero gains strictly more
+  than every path elsewhere at $\tau$, after allowing both errors
+  of $C_3\sqrt\mu$ counts. Compression preserves the path
+  choices and leaves all prefixes through $\tau$ alone.
+  Every new optimum from zero goes through $z$ at $\tau$.
+  All prefixes arriving there have the same continuations,
+  so the old preference at their first difference still
+  selects the same prefix. This preserves the first change
+  as in Lemma~\ref{L:power-keep}.
+
+  Let $\Delta=Y_j+\pricesticky-X$ and let $\delta$ be the advantage
+  of the right prefix at $z$ at the change. Then
+  $0<\delta\le\Delta<r$.
+  Among paths through $z$ the continuations are common,
+  including terminal values.
+  All right paths elsewhere have advantage at most $\Delta$.
+  Thus, the new global advantage belongs to $[\delta,\Delta]$.
+  This proves \eqref{E:power-short-price} in the image and
+  gives $q\ge cx^{-5}$. The image need not preserve the
+  meeting, only the first change and the strict price window.
+
+  \medskip
+  \noindent\textit{Step 4.~}Use the extra clock.
+  Use the first extra E in $[a/4,a/2]$ after $\tau$ to jump,
+  staying at earlier launches. With probability at least $ca$
+  there is such a jump and the extra S count up to it exceeds
+  its mean by $8\sqrt\mu$. Indeed, at any such time the mean
+  belongs to $[\mu/4,\mu/2]$. Use \eqref{E:power-poisson} with
+  threshold $8\sqrt\mu$. The supplied count at $z$ in the
+  changed field exceeds its mean by at most $4\sqrt\mu$ up to
+  the jump. The difference is worth at least
+  \[
+    4d\sqrt\mu=4\sqrt{(1-\alpha)a}\ge2r,
+  \]
+  since $\lambda > x^3$ gives $1-\alpha\ge1/4$. Thus,
+  $r^2pq\ge c x^{-7}\ge c' q_s^2$ in this case.
+  This proves Lemma~\ref{L:power-price-clocks}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-log}]
+  Start with $\alpha > 0$ and $s$ large. By reflection with
+  the fair order take $u\ge0$. Reversing the separation
+  preserves the absolute difference by translation. We sum
+  the gains in Lemma~\ref{L:power-price-cost}, then find
+  when the requisite meetings are frequent enough.
+
+  \medskip
+  \noindent\textit{Step 1.~}Suppose $P_\pairdist\ge3/4$.
+  Path order and shared choices give $P_j\ge3/4$
+  for $1\le j<\pairdist$. Set $J=J_s(u,\pairdist)$ and $R=2+8J$. By~\eqref{E:power-tilt-hinge}, $\E|X-Y_j|\le J$, so the probability
+  subtracted in~\eqref{E:power-price-window} is at most $1/8$.
+  Sum Lemma~\ref{L:power-price-cost} over $1\le j<\pairdist$,
+  with the choice in Lemma~\ref{L:power-price-clocks}.
+  As $U_1^u(\pricesticky)\ge(-\pricesticky)_+$ and
+  $U_\pairdist^u(\pricesticky)\le(-\pricesticky)_++J$, telescoping gives
+  \[
+    c(\pairdist-1)q_s^2
+    \le\int_{-R}^R(U_\pairdist^u-U_1^u)(\pricesticky)\,d\pricesticky
+    \le2RJ\le C J(1+J).
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Check the meeting probability.
+  Here is the tilted version of Lemma~\ref{L:power-meeting}.
+  Write $Z_s^u(y,k)$ for the selected position after $k$ units
+  backwards. If an interval of length $B$ contains $X$
+  except with probability at most $\eta$, then for
+  $1 \le k \le s$ and integers $m\ge1$,
+  \[
+    \mathbb{P}\{Z_s^u(0,k)\ne Z_s^u(m,k)\}
+    \le C\left(\eta+\frac{m(1+B)^2}{k}\right)
+  \]
+  with the same absolute $C$. Indeed, a spatial translation
+  adds a constant to the initial line, so the ancestors and
+  the height test after subtracting $uy+d\lambda s$ are
+  translation covariant. Thus, both marked population
+  identities \eqref{E:power-mass} hold. The likelihood
+  calculation uses the same clock rates. In uncentred heights
+  the winning input at E is constant on its assigned gap,
+  and competitors are no higher at earlier times. The shared
+  priority therefore gives the same choice. The gap and
+  count bounds concern only the clocks.
+
+  At $k = s/2$ use an interval centred at the mean with
+  $B=C'(1+\stickydev_s(u))$. Markov's inequality gives
+  $\eta\le2\stickydev_s(u)/B$, hence $P_\pairdist\ge3/4$ throughout the
+  stated range for $C'$ large and the cutoff constant small.
+  This proves
+  \eqref{E:power-spatial-first} for positive fractions.
+
+  \medskip
+  \noindent\textit{Step 3.~}Pass to the deviation at one site.
+  If the upper endpoint of the range is at least four,
+  take its integer part for $\pairdist$. Then
+  \[
+    (1+\stickydev_s(u))^2\ge cJ(1+J)
+    \ge c'(\pairdist-1)q_s^2\ge \frac{c''s q_s^2}{(1+\stickydev_s(u))^2}
+  \]
+  since $J\le2\stickydev_s(u)$. Thus, $(1+\stickydev_s(u))^4\ge cs q_s^2$.
+  When the endpoint is smaller this already holds.
+  Since $s q_s^2$ tends to infinity uniformly,
+  \eqref{E:power-first} follows. For the Brownian assertions
+  pass to the limit at fixed $s,u,\pairdist$ by Lemma~\ref{L:power-score}
+  for the two outputs. Decrease the constant in the cutoff
+  for $\pairdist$ by half so that each included integer eventually
+  lies in the original range. This proves Lemma~\ref{L:power-log}.
+\end{proof}
+
+The next estimate gives the bounds of
+Section~\ref{S:power-sum} together, with the logarithmic
+loss explicit. Theorem~\ref{T:uniform-lower} removes the logarithm.
+
+\begin{corollary}[Uniform logarithmic loss]\label{C:power-log}
+  There is an absolute $c > 0$ such that, for $0\le\alpha\le1$
+  and $t\ge0$,
+  \begin{equation}\label{E:power-log}
+    V_\alpha(t)\ge c\,\frac{t}{\sqrt{1+\alpha t}}
+    \left(\frac{\alpha}{\log(2+\alpha t)}
+    +\frac{1}{\log^4(2+\alpha t)}\right).
+  \end{equation}
+  In the Brownian process $\scaledvar_0(s)\ge c\sqrt s/\log^4(2+s)$
+  for $s\ge1$.
+\end{corollary}
+
+\begin{proof}
+  At zero slope, $\scaledvar_\alpha(s)\ge \stickydev_s(0)^2$ by Jensen's
+  inequality. Use \eqref{E:power-first} for large $s$ and
+  $\scaledvar_\alpha(s)\ge1-e^{-s}$ for bounded $s$ by
+  Lemma~\ref{L:exit-band} and~\eqref{E:sticky-variance}.
+  Divide by $\alpha$ for positive fractions. At zero fraction
+  use $V_0(t)=t$ in physical time. This proves
+  Corollary~\ref{C:power-log}.
+\end{proof}
+
+\section{From one strict chord to a smaller fluctuation power}
+\label{S:power-chord}
+
+The upper estimate in Lemma~\ref{L:power-score} has fluctuation
+scale $\sqrt s$. We first improve the power under a condition
+on a single pair of slopes. In particular, the condition does
+not impose a curvature bound at zero.
+
+\begin{proposition}[One strict chord]\label{P:power-chord}
+  Let $\mathcal{A}\subset[0,1]$. Suppose that, for some $z > 0$
+  and $0 < \omega < 1$,
+  \begin{equation}\label{E:power-chord}
+    g_\alpha(z)-g_\alpha(0)\le(1-\omega)z
+    \qquad(\alpha\in\mathcal{A}).
+  \end{equation}
+  Then for some $\slopebound,\gamma>0$ and $C < \infty$ depending only
+  on $z, \omega$,
+  \begin{equation}\label{E:power-fourth}
+    \|G_s(u,0)-s g_\alpha(u)\|_4\le C s^{1/2-\gamma}
+    \qquad(s\ge1,\ |u|\le \slopebound,\ \alpha\in\mathcal{A}).
+  \end{equation}
+\end{proposition}
+
+The chord slope in~\eqref{E:power-chord} falls strictly
+below one, the largest value allowed by the reach. This
+condition allows an affine interval or a corner at zero.
+
+Here is the argument. Give the score a tail bound with an unknown
+constant. If the error allowed in this bound is large, we can
+join two given sites at little cost on that scale. This lets us
+move all clocks in one time interval a long distance in space
+with a small effect on the score. We average over such translations.
+To estimate the resulting variance, we subdivide the time interval.
+The contribution of any one subdivision to the average can be
+large only on a small set of spatial strips. The path cannot
+visit many of these strips in succession. Repeating the subdivision
+improves the bound about a median. A final comparison of two
+durations gives the improvement about the limiting speed.
+
+For averaging over translations see Benjamini, Kalai and
+Schramm~\cite[Section~3]{benjamini.kalai.ea:03:first}. Compare its use for passage
+through slabs in the preprint of Armstrong and
+Bou-Rabee~\cite{armstrong.bou-rabee:26:fluctuation} and
+for the sticky cell in Section~17.4 of the
+draft~\cite{ballistic-kpz:26:draft}. Here we move the clocks of just one
+time interval and compare two paths through fresh intervals
+at its ends.
+
+Throughout this proof fix $\alpha\in\mathcal{A}$.
+Write $G_s(w)$ for $G_s(w,0)$. On a translated
+interval, an incoming score at a given site means the maximum
+of $Q+wX$ over paths ending there, where $X$ is the starting
+site minus the ending site. Thus, $X$ is the displacement read
+backwards. The score has the law of $G_s(w)$ for duration $s$.
+Incoming scores on disjoint time intervals use independent
+clocks, including the increments of the noise between E points.
+We allow $c, C$ to depend on $z, \omega$ until the end of the proof.
+
+\subsection{Two intervals from convexity}
+
+Put $D_*=1+8(e+1)$. Lemma~\ref{L:power-score} gives
+$\stickyvelocity(0)\le D_*$ and $\stickyvelocity(x)\ge|x|$.
+Set $a=\omega z/4$ and fix $B>z+8(D_*+1)/\omega$. We will use
+an interval $J=(-a_*,a_*)$ which can depend on $\alpha$.
+We can choose $a<a_*<B$ so that for $\nu_*=\stickyvelocity'_-(a_*)$,
+\begin{equation}\label{E:power-margin}
+  \nu_*\le 1-\omega/2,\qquad
+  \stickyvelocity'_-(a_*+h)\ge \nu_*+c h^2\qquad(0<h\le1).
+\end{equation}
+Indeed, $\stickyvelocity$ is even and convex, $\stickyvelocity(x)\ge|x|$, and~\eqref{E:power-chord} gives
+\[
+  \stickyvelocity'_+(a)\le\frac{1-\omega}{1-\omega/4}\le1-3\omega/4,\qquad
+  \stickyvelocity'_-(B)\ge1-\omega/8 .
+\]
+Put $\speedmeasure([x,y))=\stickyvelocity'_-(y)-\stickyvelocity'_-(x)$. The set of $x\in(a,B)$
+with $\stickyvelocity'_-(x)\le1-\omega/2$ has mass at least $\omega/4$
+under $\speedmeasure$. Follow the derivative up to this level, including
+any atom that takes it across the level. For $h=2^{-j}$,
+$j\ge0$, the points in $(a,B)$ with
+$\speedmeasure([x,x+h))<\xi h^2$ have total mass at most
+$(B/h+2)\xi h^2$. In each half-open grid interval of length
+$h$ take the union of the portions from such a point to the
+right end. Each portion has mass at most $\xi h^2$ and they
+are nested. Choose $\xi > 0$ so small that the sum over $j$
+is below $\omega/4$. A remaining point $a_*$ has the required
+property, with $c = \xi/4$ by rounding down to a dyadic length.
+
+For $w \in J$ put $\rho(w)=\min(1,a_*-|w|)$. The first interval
+measures how far a path may go for a given loss $e > 0$. Set
+\begin{equation}\label{E:power-width}
+  \begin{aligned}
+    I_{s,w}(X)&=\max_{x\in\overline J}
+    \{(x-w)X-s(\stickyvelocity(x)-\stickyvelocity(w))\},\\
+    \leveldiam_s(w,e)&=\operatorname{diam}
+    \{X\in\mathbb{R}:I_{s,w}(X)\le e\}.
+  \end{aligned}
+\end{equation}
+The interval contains $s\partial \stickyvelocity(w)$, where $\partial \stickyvelocity(w)$
+is the interval of supporting slopes. Convexity in $X$ makes
+its width concave and nondecreasing in $e$. The Lipschitz
+constant $2B$ in $X$ and tests at both ends of $J$ give
+\begin{equation}\label{E:power-width-size}
+  ce\le\leveldiam_s(w,e)\le 2\nu_*s+2e/\rho(w),\qquad
+  \leveldiam_s(w,e)=s\leveldiam_1(w,e/s).
+\end{equation}
+Consequently, the width is nondecreasing in $s$ as well.
+If the two arguments $s, e$ are multiplied by factors in
+$[m,M]\subset(0,\infty)$, the width changes by a factor in
+$[m,M]$.
+
+For the second interval take $s, h > 0$, $E\ge0$ and $X\in\mathbb{R}$.
+Let $f(x)=s\stickyvelocity(x)-xX$ and $m=\min_{\overline J}f$.
+Denote by $J_h$ the interval in
+$\overline J$ where $f \le m + h$, of length $\innerdiam_h$. If
+$I_{s,w}(X)=f(w)-m\le E$ and $\lambda'$ is in the middle
+half of $J_h$, then
+\begin{equation}\label{E:power-inner}
+  \begin{aligned}
+    \rho(\lambda')&\ge c\rho(w)h/(E+h),\\
+    \{Y:I_{s,\lambda'}(Y)\le h\}
+    &\subset\{Y:I_{s,w}(Y)\le C(E+h)\}.
+  \end{aligned}
+\end{equation}
+Indeed, $|\lambda'-w|\le \innerdiam_h(1+E/h)$ by convexity from a
+minimizer through the crossed endpoint when $w$ is outside.
+The distance of $\lambda'$ to each end of $J$ is at least
+$\innerdiam_h/4$. For $Y$ on the left of the inclusion, tests at the
+ends of $J_h$ give $|Y-X|\le8h/\innerdiam_h$. Use
+\[
+  I_{s,w}(Y)=I_{s,\lambda'}(Y)+f(w)-f(\lambda')
+  +(\lambda'-w)(Y-X)
+\]
+to get the inclusion. It applies also when $J_h$ meets an end
+of $J$.
+
+\subsection{The constant to be bounded}
+
+Let $P$ be a sufficiently large power of two. Use the parameters
+\begin{equation}\label{E:power-parameters}
+  \begin{gathered}
+    H=\log_2 P,\qquad q=H^{10},\qquad N=100H,\qquad R=P^{2000(N+2)},\\
+    \delta=H^{-4},\qquad \tau=H^{-3},\qquad \epsilon=\delta/8 .
+  \end{gathered}
+\end{equation}
+In particular, $R^{C\tau}\le2$ for each fixed $C$ below once
+$P$ is sufficiently large. Constants do not depend on $P$ unless
+indicated. After choosing $P$ we take a large time $T\ge T_0(P)$.
+
+Fix $0<\zeta\le1$. Take $K\ge1$ least such that for $s\ge1$,
+$w \in J$ and $x > 0$,
+\begin{equation}\label{E:power-envelope}
+  \begin{aligned}
+    B_s(w,x)&=K(s^{1/2-\delta}+\zeta s^{1/2+\delta})
+    \rho(w)^{-\tau}\max(1,\leveldiam_s(w,x))^\epsilon,\\
+    \mathbb{P}\{|G_s(w)-s\stickyvelocity(w)|>x\}&\le (B_s(w,x)/x)^q .
+  \end{aligned}
+\end{equation}
+Such a finite $K$ exists by~\eqref{E:power-score-mgf} and~\eqref{E:power-bias}. We will bound it independently of
+$\zeta$ and $\alpha$. Neither $K$ nor $\zeta$ enters $T_0$.
+
+\proofmark{power-testspan}For $r\ge1$ put
+\[
+  S_s=S_s(w,r)=rB_s(w,S_s),\qquad
+  \testspan_s=\testspan_s(w,r)=\leveldiam_s(w,S_s).
+\]
+The first equality defines a unique positive $S_s$, since
+$1\le B_s(w,kx)/B_s(w,x)\le k^\epsilon$ for $k\ge1$.
+When $r$ grows by a factor $k$, the factor for $S_s$ is
+between $k$ and $k^{1/(1-\epsilon)}$. For $1 \le s \le T$,
+\begin{equation}\label{E:power-ratios}
+  (s/T)^{1/2+\delta+\epsilon}\le S_s/S_T\le(s/T)^{1/2-\delta},
+  \qquad s/T\le\testspan_s/\testspan_T\le S_s/S_T .
+\end{equation}
+Test the equation at the two proposed values of $S_s$, using~\eqref{E:power-width-size} and monotonicity of the width in
+both arguments. In particular, $S_s\asymp S_T\sqrt{s/T}$
+on $[T/R,2T]$ with constants independent of $P$.
+
+Write $\pi=r^{-q}$. At $kS_s$, $k\ge1$, the tail in~\eqref{E:power-envelope} is at most $\pi k^{-q(1-\epsilon)}$.
+Integrating the smaller of this bound and the probability
+of an event $D'$ gives, for $\mathbb{P}(D')\le\pi$,
+\begin{equation}\label{E:power-small-set}
+  \|(G_s(w)-s\stickyvelocity(w))\mathbf1_{D'}\|_2
+  \le C S_s\sqrt\pi\left(\mathbb{P}(D')/\pi\right)^{1/2-2/q}.
+\end{equation}
+For $\mathbb{P}(D')\le C_0\pi$ the bound is $C(C_0)S_s\sqrt\pi$.
+Both bounds hold with a median in place of $s\stickyvelocity(w)$, since
+the difference is at most $C S_s(w,1)$.
+
+Much of the proof concerns the range
+\begin{equation}\label{E:power-relevant}
+  u\in J,\qquad S_T(u,1)\le T^{1/2+\delta},
+  \qquad 1\le r\le T^{4\delta}.
+\end{equation}
+Here $\rho(u)\ge T^{-2\delta/\tau}\ge T^{-.0005}$ and
+$S_T(u,r)\le T^{.501}$ for large enough $P$. Hence, on
+$[T/R,2T]$, suppressing $u, r$ in the notation, we have
+\begin{equation}\label{E:power-numerical}
+  T^{.499}\le S_s\le T^{.502},\qquad
+  cS_s\le\testspan_s\le CT .
+\end{equation}
+
+\subsection{Joining two prescribed sites}
+
+We need a lower bound for a path with both ends given. Its error
+must follow the same width as in~\eqref{E:power-envelope}. The
+next estimate concerns one fixed pair. When the pair is random
+we will apply it only on fresh clocks.
+
+\begin{lemma}[A prescribed displacement]\label{L:power-prescribed}
+  Suppose $\rho(w)\ge T^{-.003}$,
+  $T^{.89}\le s\le3T$, $T^{.44}\le e\le T^{.51}$ and
+  $0\le E\le\min(T^{.51},T^{.005}e)$. Fix two sites at the
+  ends of this interval with backward displacement $X$ and
+  $I_{s,w}(X)\le E$. Except with probability at most
+  \begin{equation}\label{E:power-join-error}
+    \left(\frac{C B_s(w,e)}e(1+E/e)^{\tau+\epsilon}\right)^q
+    +T^{-10q},
+  \end{equation}
+  there is a path between them with reward $Q$ satisfying
+  \begin{equation}\label{E:power-join}
+    Q+wX\ge s\stickyvelocity(w)-I_{s,w}(X)-Ce .
+  \end{equation}
+\end{lemma}
+
+We first spend most of the time tracking a minimum over
+$\overline J$. We can then enlarge the interval of slopes and
+finish using the reach.
+
+
+\begin{prooflemma}[Following the displacement]\label{L:power-follow}
+  Fix two sites at the ends of a time interval of length $s$
+  with backward displacement $X$. To obtain~\eqref{E:power-join}
+  we read backwards from the terminal site. Suppose $w \in J$ and
+  \[
+    \begin{gathered}
+      \rho(w)\ge T^{-.003},\quad T^{.89}\le s\le3T,\quad
+      T^{.44}\le e\le T^{.51},\\
+      0\le I_{s,w}(X)\le E\le\min(T^{.51},T^{.005}e).
+    \end{gathered}
+  \]
+  For remaining duration $l$ and displacement $Y$, initially
+  $s, X$, put $f(x)=l\stickyvelocity(x)-xY$ and $m=\min_{\overline J}f$.
+  The initial minimum is $m_{\rm init}=s\stickyvelocity(w)-wX-I_{s,w}(X)$.
+  There is a cut leaving time $l_0\in[(1-1/1000)s^{.80},s^{.80}]$.
+  Except with probability at most the first term of~\eqref{E:power-join-error}, we can reach this cut with reward
+  $Q_0$ and remaining displacement $Y_0$ such that
+  \[
+    Q_0+\min_{x\in\overline J}(l_0\stickyvelocity(x)-xY_0)
+    \ge m_{\rm init}-Ce,\qquad I_{l_0,w}(Y_0)\le E+Ce .
+  \]
+  The clocks on the remaining interval are still fresh.
+\end{prooflemma}
+
+\begin{proof}
+  We control the change of the minimum on a single piece and
+  then sum the errors and the failure probabilities.
+
+  \medskip
+  \noindent\textit{Step 1.~}Take a piece of length $\theta l$ with $\theta = 1/1000$.
+  Use $h=e(l/s)^{1/4}$ and take the midpoint $\lambda'$ of
+  $J_h=\{x\in\overline J:f(x)\le m+h\}$. On the piece take a
+  maximizer at $\lambda'$ with reward $p$ and displacement $Z$.
+  Test the incoming scores at the midpoint, both quartiles
+  and $w$, requiring error at most $\theta h$ from $\theta l \stickyvelocity$
+  at these slopes. Subtract the midpoint lower bound from the
+  two quartile upper bounds. Since the distances are $\innerdiam_h/4$
+  and $f$ varies by at most $h$ on $J_h$, this gives
+  \[
+    |Z-\theta Y|\le12\theta h/\innerdiam_h .
+  \]
+  With $f_{\rm new}(x)=(1-\theta)l\stickyvelocity(x)-x(Y-Z)$ we have
+  \begin{equation}\label{E:power-track}
+    \begin{aligned}
+      f_{\rm new}(x)+p
+      &\ge m+(1-\theta)(f(x)-m)+\theta(f(\lambda')-m)\\
+      &\qquad +(x-\lambda')(Z-\theta Y)-\theta h .
+    \end{aligned}
+  \end{equation}
+  By convexity, $|x-\lambda'|\le \innerdiam_h(1+(f(x)-m)/h)$.
+  The linear term therefore costs at most $12\theta(h+f(x)-m)$.
+  Take the minimum in $x$. Also use $p+wZ\le\theta l\stickyvelocity(w)+\theta h$
+  to get
+  \[
+    m_{\rm new}+p\ge m-Ch,\qquad
+    f_{\rm new}(w)-m_{\rm new}\le f(w)-m+Ch .
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Repeat until $l\le s^{.80}$. Since
+  \[
+    \sum h\le e\sum_{j\ge0}(1-\theta)^{j/4}\le Ce ,
+  \]
+  up to the first failure $f(w)-m\le E+Ce$. At each tested slope $w'$
+  in the middle half, \eqref{E:power-inner} gives
+  \[
+    \begin{aligned}
+      \rho(w')&\ge c\rho(w)h/(E+e),\\
+      \leveldiam_{\theta l}(w',\theta h)
+      &\le \theta\leveldiam_l(w,C(E+e))
+      \le C(1+E/e)\leveldiam_s(w,e).
+    \end{aligned}
+  \]
+  Enlarge the error in the inclusion before increasing the
+  duration. These bounds also hold at $w$ itself. Consequently,
+  \[
+    \frac{B_{\theta l}(w',\theta h)}{\theta h}
+    \le C\frac{B_s(w,e)}e (1+E/e)^{\tau+\epsilon}
+    (l/s)^{1/4-\delta-\tau/4}.
+  \]
+  Each terminal and its four slopes are determined before the
+  clocks on the piece are read. Sum the $q$th powers of the
+  last bounds over the geometrically decreasing lengths to
+  obtain the first term in~\eqref{E:power-join-error}.
+  This proves Lemma~\ref{L:power-follow}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-prescribed}]
+  Apply Lemma~\ref{L:power-follow}. We now keep the remaining
+  displacement per unit time away from the two extreme speeds.
+
+  \medskip
+  \noindent\textit{Step 1.~}By the two endpoint tests for $I_{l_0,w}$,
+  \[
+    cT^{.712}\le l_0\le(3T)^{.80},\qquad
+    |Y_0|\le\nu_* l_0+(E+Ce)/\rho(w).
+  \]
+  Thus, $|Y_0|/l_0\le1-\omega/3$ for large $T$. The excess of
+  this absolute velocity over $\nu_*$ is at most $CT^{-.199}$.
+  By~\eqref{E:power-margin} and reflection, the minimum over
+  all real slopes is attained within $T^{-.05}$ of $\overline J$.
+  The supporting line at the nearer endpoint bounds the decrease
+  in the minimum by $T^{-.05}(E+Ce)/\rho(w)=o(e)$.
+
+  Choose $V>B+10+20D_*/\omega$. We now minimize $f$ on $[-V,V]$.
+  Keep the velocity $y = Y/l$ in $|y|\le1-\omega/4$ until $l$
+  first falls to $T^{.42}$ or below. Under this condition
+  $\stickyvelocity(x)-xy\ge\omega|x|/4$, so a minimizer $x_0$ of $f$ is at
+  least one unit from both ends. Set
+  \[
+    L=\log T,\qquad \theta=L^{-4},\qquad
+    h=C_q\sqrt l\,L/\theta,\qquad r_0=hL^2/l .
+  \]
+  Here $r_0=o(1)$ uniformly. On a fresh piece of length
+  $\theta l$ use at most three incoming tests, specified below,
+  of error $\theta h$. By Lemma~\ref{L:power-score} the
+  probability of failure is at most $T^{-20q}$ for large $T$.
+  Include the test that every displacement has magnitude at
+  most $2\theta l$, using the Poisson law of the extreme sites.
+  Let $r'$ be the length of $\{f\le m+h\}$ in $[-V,V]$.
+
+  \medskip
+  \noindent\textit{Step 2.~}We choose the tests according to $r'$.
+  If $r' \ge r_0$, use the midpoint as $\lambda'$ and test also
+  at the two ends of this interval. For the maximizer at
+  $\lambda'$ we obtain
+  \[
+    |Z-\theta Y|\le6\theta h/r'\le6\theta l/L^2 .
+  \]
+  As before the linear term in~\eqref{E:power-track} costs at
+  most $6\theta(2h+f(x)-m)$.
+
+  If $r' < r_0$, take $\iota = 1$ for $y\ge0$ and $-1$ otherwise.
+  Use $\lambda'=x_0+\iota r_0$ and test also at $x_0$. The
+  lower test at $\lambda'$ and the upper test at $x_0$ give
+  \[
+    \iota r_0(Z-\theta Y)
+    \ge\theta(f(\lambda')-m)-2\theta h\ge-2\theta h .
+  \]
+  For the cost use $|Z-\theta Y|\le3\theta l$ and
+  $|x-\lambda'|\le r_0(2+(f(x)-m)/h)$ by convexity.
+  This costs at most $3\theta L^2(2h+f(x)-m)$.
+
+  In both cases \eqref{E:power-track} gives $m_{\rm new}+p\ge m-Ch$.
+  The new velocity is $y-(Z-\theta Y)/((1-\theta)l)$, so
+  \[
+    |y_{\rm new}|\le\max\{4\theta,|y|+12\theta/L^2\}.
+  \]
+  In the second case use the signed estimate if the sign
+  stays the same and the displacement bound if it changes.
+
+  There are $O(L/\theta)$ pieces. Hence, the total possible
+  outward increase above $\max(4\theta,|Y_0|/l_0)$ is $O(1/L)$.
+  This proves the required velocity bound by induction. The
+  total cost is at most $C_q\sqrt{l_0}L^2/\theta^2=o(e)$.
+
+  \medskip
+  \noindent\textit{Step 3.~}At the stop $l\asymp T^{.42}$. The reachable sites form an
+  interval with each end moving out at rate one. Thus, the
+  desired site is reachable except with probability $Ce^{-cl}$.
+  By~\eqref{E:power-path-exp} all rewards are at least $-Cl$
+  with the same failure bound. Since $m\le l\stickyvelocity(0)$ this last
+  piece costs $o(e)$. All failures after $l_0$ together cost at
+  most $T^{-10q}$. Summing the inequalities for the successive
+  minima proves \eqref{E:power-join}. This proves
+  Lemma~\ref{L:power-prescribed}.
+\end{proof}
+
+\begin{lemma}[Many terminal sites]\label{L:power-many}
+  Suppose $\rho(w)\ge T^{-.003}$, $T^{.96}\le s\le2T$ and
+  $T^{.48}\le e\le T^{.51}$. For any fixed interval of length
+  $\leveldiam_s(w,e)$ the incoming scores of slope $w$ at all
+  its sites are at most $s\stickyvelocity(w)+Ce$, except with probability
+  \begin{equation}\label{E:power-many}
+    (CB_s(w,e)/e)^q+T^{-5q}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Add independent clocks after the given duration. We extend
+  all the paths to a bounded number of later sites.
+  Put $l_j=2^{-2-j}s$, ending at the first $j_*$ with
+  $l_{j_*}\le2T^{.90}$. Set $k_j=l_j-l_{j+1}$ for $j<j_*$
+  and $k_{j_*}=l_{j_*}$. Use $e_j=e2^{-j/4}$. Write $c_j, d_j$
+  for the midpoint and width of $\{I_{k_j,w}\le e_j\}$.
+  By~\eqref{E:power-width-size},
+  \[
+    d_j\ge2^{-3-j}\leveldiam_s(w,e),\qquad
+    d_j\ge c e_j,\qquad d_{j+1}\le d_j\le2d_{j+1}\quad(j<j_*).
+  \]
+  At future offset $l_j$ round $x-\sum_{i=j}^{j_*}c_i$ to
+  the nearest site of a grid of spacing $\lceil d_j/16\rceil$
+  for each original terminal $x$. The backward displacement
+  between successive sites differs from $c_j$ by at most
+  $d_j/2$, including the last link to $x$. There are $O(2^j)$
+  grid sites at level $j$, hence at most $C2^{3j}$ pairs for
+  two consecutive levels. Even at the last link there are
+  at most $C2^{50j_*}$ pairs, since $2^{j_*}\ge cT^{.06}$
+  and the original interval has length at most $CT$.
+
+  On each link use Lemma~\ref{L:power-prescribed} with $E = e_j$.
+  The lengths are at least $T^{.89}$ and $e_j\ge T^{.44}$.
+  By monotonicity of the widths,
+  \[
+    B_{k_j}(w,e_j)/e_j\le C2^{-.24j}B_s(w,e)/e .
+  \]
+  Test the bounded number of sites at offset $l_0$ by~\eqref{E:power-envelope} with duration $s + l_0$ and error
+  $e$. The ratio there is at most $CB_s(w,e)/e$ by~\eqref{E:power-width-size}. A union bound gives
+  \eqref{E:power-many} since $q$ is large. On success each
+  extension adds at least $l_0\stickyvelocity(w)-C\sum_j e_j$, and the sum
+  is $O(e)$. Subtracting this gain bounds all the original
+  scores. Their marginal law is unchanged by adding the extra
+  clocks. This proves Lemma~\ref{L:power-many}.
+\end{proof}
+
+\subsection{All pieces of a maximizing path}
+
+Assume \eqref{E:power-relevant} and choose
+$\nu\in\partial \stickyvelocity(u)$. At age $r'$ backwards from the output
+zero measure position relative to $\nu r'$. On a piece of
+length $s$ the displacement in these coordinates is $X-\nu s$.
+Include both positions at a jump when measuring a range.
+
+\begin{lemma}[Ranges on a partition]\label{L:power-ranges}
+  Fix a duration $T'\in[T,2T]$ and a regular partition into
+  intervals $\timepiece$ of length $s \ge T/R$. For a maximizing path at
+  $u$ ending at zero let $p_\timepiece$ be its reward plus $uX_\timepiece$ on $\timepiece$,
+  where $X_\timepiece$ is the ordinary backward displacement. Except on
+  an event of probability at most $R^{-12000}\pi$, every such
+  path satisfies
+  \begin{equation}\label{E:power-ranges}
+    \begin{aligned}
+      \sup_{\rm path}|\text{relative position}|&\le R^4\testspan_T,\\
+      \sum_\timepiece\left(1+\frac{\operatorname{range}_\timepiece}{\testspan_s}\right)
+      &\le CP\,T'/s,\\
+      I_{s,u}(X_\timepiece)&\le R^4 S_s,\\
+      p_\timepiece&\le s\stickyvelocity(u)-I_{s,u}(X_\timepiece)+CP S_s .
+    \end{aligned}
+  \end{equation}
+  The range in the sum is the diameter of the relative positions.
+\end{lemma}
+
+We choose slopes that detect a large displacement. We will test
+them simultaneously on whole pieces and on their subintervals.
+This allows the path and the subinterval to depend on the clocks.
+
+For each integer $1 \le k \le R^5$ take each endpoint $X_*$ of
+$\{I_{s,u}\le kS_s\}$. In the notation of~\eqref{E:power-inner} for target $X_*$ choose the midpoint
+$w$ of $J_{S_s/4}$. Then
+\[
+  (w-u)X_*-s(\stickyvelocity(w)-\stickyvelocity(u))\ge(k-1/4)S_s .
+\]
+The sign of $w - u$ is the sign of $X_*-\nu s$, since $\nu$
+supports $\stickyvelocity$ at $u$. At $k = 1$ the two resulting slopes satisfy
+\begin{equation}\label{E:power-witness}
+  |w-u|\ge 3S_s/(4\testspan_s),\qquad
+  \left|\frac{\stickyvelocity(w)-\stickyvelocity(u)}{w-u}-\nu\right|\le\testspan_s/s .
+\end{equation}
+Indeed, $|X_*-\nu s|\le\testspan_s$ in that case and the
+secant lies between $\nu$ and $X_*/s$. By~\eqref{E:power-inner}
+and~\eqref{E:power-width-size} all the slopes chosen satisfy
+\[
+  \rho(w)\ge cR^{-5}\rho(u),\qquad
+  \leveldiam_s(w,S_s)\le C R^5\testspan_s .
+\]
+For the second inequality first use the inclusion with
+$h = S_s/4$ and then enlarge $h$ by four. Include $u$ in the list.
+
+\begin{prooflemma}[Upper bounds along a path]\label{L:power-range-tests}
+  Assume~\eqref{E:power-relevant} and put $\pi=r^{-q}$.
+  Fix $T'\in[T,2T]$ and a
+  regular partition into pieces of length $s \ge T/R$.
+  Measure positions from $\nu r'$ at backward age $r'$,
+  $\nu\in\partial\stickyvelocity(u)$, including both sides of each jump.
+  List $u$ and, for each integer $1 \le k \le R^5$, the midpoint
+  of $J_{S_s/4}$ in~\eqref{E:power-inner} for each endpoint
+  of $\{I_{s,u}\le kS_s\}$. At $k = 1$ these are the two
+  slopes of~\eqref{E:power-witness}.
+
+  For a path to zero of duration $T'$ let $M$ be its largest
+  absolute relative position divided by $\testspan_T$. Outside
+  an event of probability at most $R^{30}(C/P)^q\pi+2T^{-3q}$,
+  for every such path, every listed slope $w$ and every
+  subinterval of length $l$ in a piece, its reward $Q$ and
+  backward displacement $X$ satisfy
+  \[
+    Q+wX\le l\stickyvelocity(w)+E_s,\qquad
+    E_s=CP S_s(1+M/R^8)^{1/1000}.
+  \]
+  Separately, for each fixed $t_*\in[T/R,2T]$ and each
+  fixed terminal interval of length $R^8\testspan_T$, the incoming
+  scores of duration $t_*$ there at slope $u$ are at most
+  $t_*\stickyvelocity(u)+CP S_{t_*}$ except with probability at most
+  $R^{30}(C/P)^q\pi+2T^{-3q}$.
+\end{prooflemma}
+
+\begin{proof}
+  We test long intervals on dyadic grids and short intervals
+  on a mesh of spacing one.
+
+  \medskip
+  \noindent\textit{Step 1.~}For each slope on the list test every dyadic subinterval of
+  $\timepiece$ of length $l=2^{-j}s\ge T^{.96}$. Carry this out in every
+  $\timepiece$. For all terminals within $2^i R^8\testspan_T$ of the
+  moving origin use the incoming upper bound of
+  Lemma~\ref{L:power-many} with
+  \[
+    e=P S_s\,2^{i/1000-j/4}.
+  \]
+  Start at $i = 0$ and stop when the terminals cover
+  $[-C_0T,C_0T]$ in ordinary coordinates, with $C_0$ large
+  and fixed. By~\eqref{E:power-numerical} these errors lie
+  between $T^{.48}$ and $T^{.51}$.
+
+  To count the tests put $y=\leveldiam_l(w,e)/\testspan_T$.
+  We need at most $CR^8 2^i(1+1/y)$ intervals. We have
+  \begin{equation}\label{E:power-cover-error}
+    y\le CR^6 2^{i/1000},\qquad
+    \frac{B_l(w,e)}e\le\frac C{P r}\,
+    2^{-.24j-i/1000} y^\epsilon .
+  \end{equation}
+  For the first bound use $l \le s$, the width at $S_s$ and
+  $\testspan_s\le 2\testspan_T$. For the second divide by
+  $B_s(u,S_s)=S_s/r$, use the margin bound on $w$ and
+  $\testspan_T/\testspan_s\le R$. All widths in this
+  comparison exceed one, and $R^{C(\tau+\epsilon)}\le2$.
+  When $y\le1$ the power $\epsilon q>1$ pays for $1/y$.
+  When $y > 1$ use $y^\epsilon\le C2^{i/2000}$. Summing over
+  slopes, levels, shells and the at most $2R\,2^j$ intervals
+  at level $j$ gives total failure probability at most
+  \[
+    R^{30}(C/P)^q\pi+T^{-3q}.
+  \]
+  Indeed, the two geometric sums converge with bounded sums
+  for large $q$, and only polynomially many $T^{-5q}$ terms
+  occur. The same argument at $j = 0$, $w = u$, works on any
+  deterministic terminal interval of length $R^8\testspan_T$
+  for each fixed duration $t_*\in[T/R,2T]$.
+
+  \medskip
+  \noindent\textit{Step 2.~}For the same slopes, at every site of $[-C_0T,C_0T]$, use
+  error $C_q T^{.48}\log T=o(S_s)$ on every subinterval of
+  length at most $2T^{.96}$. On a time mesh of spacing one,
+  with the endpoints added, this follows by~\eqref{E:power-score-mgf} and $m_l(w)\le l\stickyvelocity(w)$, allowing
+  two more units of duration. We explain the passage between
+  mesh times because the centred rewards can be negative.
+
+  From every such terminal at every upper mesh time take the
+  whole backward reach to the beginning. The Poisson laws of
+  the two extremes show that all these intervals stay in
+  $[-C_1T,C_1T]$ for $C_1 > C_0 + 10$ except with probability
+  $CT^2 e^{-cT}$. Extend a path at each end by stays to the
+  outer mesh times. Both ends are in the larger spatial box.
+
+  On a unit interval the oscillation of the centred S count
+  multiplied by $d$, or of Brownian motion, has tail $Ce^{-cx}$
+  at $x$. Stop the exponential martingales of both signs on
+  reaching $x/2$ in absolute value. The compensating exponents
+  per unit time for S are
+  \[
+    \lambda(e^{\pm d}-1\mp d)\le C .
+  \]
+  Thus, on $O(T^2)$ site intervals the oscillations cost at most
+  $C_q\log T$, and E stays only add to the reward. These tests
+  and the reach bound for the original path cost at most
+  $T^{-3q}$ in failure probability. The argument also works at
+  a launch by extending on the side to which that point belongs.
+
+  \medskip
+  \noindent\textit{Step 3.~}An interval in $\timepiece$ uses at most
+  two dyadic pieces per level and at most two short remainders.
+  Choose the first shell covering the terminals on this path,
+  so $2^i\le C(1+M/R^8)$. The error is at most
+  \[
+    C P S_s\,2^{i/1000}\sum_{j\ge0}2^{-j/4}
+    +O_q(T^{.48}\log T)\le E_s .
+  \]
+  This proves Lemma~\ref{L:power-range-tests}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-ranges}]
+  Apply Lemma~\ref{L:power-range-tests}.
+  Include the lower test $G_{T'}(u)\ge T'\stickyvelocity(u)-P S_{T'}$ by~\eqref{E:power-envelope}. The total failure probability is
+  at most $R^{-12000}\pi$ since $\log R=O(H^2)$,
+  $q = H^{10}$ and $r\le T^{4\delta}$.
+
+  We first use the two slopes for $k = 1$ to bound the ranges.
+  Put $e_\timepiece=s\stickyvelocity(u)-p_\timepiece+3E_s$. Then
+  \[
+    e_\timepiece\ge0,\qquad
+    \sum_\timepiece e_\timepiece\le C(T'/s)E_s
+  \]
+  by the lower test and~\eqref{E:power-ratios}. On a segment of length $l$ in $\timepiece$
+  with displacement $X$, use the upper test at $w$ there and
+  the upper tests at $u$ on both complements to get
+  \[
+    (w-u)X-l(\stickyvelocity(w)-\stickyvelocity(u))\le e_\timepiece .
+  \]
+  Using~\eqref{E:power-witness} on both sides yields
+  \[
+    \operatorname{range}_\timepiece\le C\testspan_s(1+e_\timepiece/S_s),\qquad
+    M\le C R P(1+M/R^8)^{1/1000} .
+  \]
+  For the second inequality sum from the output zero.
+  Thus, $M \le R^4$, giving the sum of ranges in~\eqref{E:power-ranges}.
+
+  It remains to bound the loss for the displacement of a whole piece.
+  Now $e_\timepiece\le C R P S_s$ for every $\timepiece$. If
+  $I_{s,u}(X_\timepiece)\ge k S_s$, the displacement lies at or
+  beyond the corresponding endpoint. The slope chosen for
+  that endpoint gives
+  \[
+    s\stickyvelocity(u)-p_\timepiece+E_s\ge(k-1/4) S_s .
+  \]
+  First exclude $k = R^4$, then take the integer part of
+  $I_{s,u}(X_\timepiece)/S_s$, using $u$ when this is zero. This proves
+  Lemma~\ref{L:power-ranges}.
+\end{proof}
+
+\begin{lemma}[Replacing an interval]\label{L:power-resample}
+  For $T' = T$ change the clocks on one piece $\timepiece$ of length $s$
+  in Lemma~\ref{L:power-ranges}. The two fields may have any
+  coupling with the correct marginal laws and agreement outside
+  $\timepiece$. The two scores at $u$ differ by at most $CP S_s$
+  except with probability at most $R^{-11000}\pi$.
+\end{lemma}
+
+\begin{proof}
+  First use independent new clocks in $\timepiece$. Given the original
+  field take its chosen endpoints on the event
+  \eqref{E:power-ranges}. Apply Lemma~\ref{L:power-prescribed}
+  to the new clocks with $E=R^4 S_s$, $e=P S_s$. The scales
+  are admissible by~\eqref{E:power-numerical} for large $T$.
+  The failure probability is at most $R^{-12000}\pi$, since
+  \[
+    B_s(u,e)/e\le P^{-1+\epsilon}/r,\qquad
+    R^{C(\epsilon+\tau)}\le2 .
+  \]
+  By~\eqref{E:power-ranges} the loss is at most $CP S_s$.
+  Exchange copies for the other direction.
+
+  For a general pair use the same independent
+  replacement in both fields and compare each with this third
+  score. The constant and the stated probability absorb these
+  comparisons. This proves Lemma~\ref{L:power-resample}.
+\end{proof}
+
+\subsection{Moving the clocks on a time interval}
+We now make the translation used for averaging in
+Section~\ref{S:power-chord}. Figure~\ref{F:power-parent}
+shows how the two added intervals compensate for the shift.
+
+
+Use $N$ successive divisions. Their parent and child lengths
+and an intermediate length are
+\begin{equation}\label{E:power-divisions}
+  a=T P^{-200-2000i},\qquad b=a/P^{2000},\qquad h=bP^{800},
+  \qquad 0\le i<N.
+\end{equation}
+In these divisions $a$ denotes a time length. All three
+lengths belong to $[T/R,T]$. For a parent $I$ in the regular
+partition of length $a$, translate all the clocks on $I$ in
+space by an integer $k$. Let $F=G_T(u)$ and let $F_{I,k}$ be
+the same score after translation. The following comparison
+bounds the maximum of the two scores on one probability space.
+
+\begin{lemma}[Translation on a parent]\label{L:power-translate}
+  Assume \eqref{E:power-relevant}. Put $w_b=\lceil\testspan_b\rceil$.
+  For each $|k|\le P^{300}w_b$ we can construct a score $F'$ with
+  the law of $F$ such that
+  \begin{equation}\label{E:power-translate}
+    \max(F,F_{I,k})\le F'+CP S_h
+  \end{equation}
+  except with probability at most $R^{-10500}\pi$.
+\end{lemma}
+
+\begin{proof}
+  Insert two independent intervals of duration $h$, one on
+  either side of $I$. Take $c_h$ a nearest integer to the
+  midpoint of $\{I_{h,u}\le S_h\}$. By~\eqref{E:power-ratios},
+  \[
+    \testspan_h/\testspan_b\ge S_h/S_b\ge cP^{400}.
+  \]
+  Thus, $c_h,c_h-k,c_h+k$ all belong to this interval.
+  For the longer duration $T'=T+2h$ leave the clocks later than
+  $I$ unchanged in space, translate the original clocks of $I$
+  by $c_h$ and the earlier clocks by $2c_h$. These are ordinary
+  clocks for duration $T'$.
+
+  Fit a maximizer of $F$ into these clocks using displacement
+  $c_h$ backwards across each insertion. For a maximizer of
+  $F_{I,k}$ move its middle piece by $c_h - k$ from its translated
+  position. Use displacements $c_h - k$ and $c_h + k$ across the
+  two insertions. The sites used are set without reading either
+  insertion. This also works at the first and last parent by
+  taking a piece of duration zero on the corresponding side.
+  The starting site is free and the terminal site stays zero.
+
+  Apply Lemma~\ref{L:power-prescribed} with $E = S_h$, $e=P S_h$.
+  Tilted scores add over consecutive pieces. Thus, the longer
+  score is at least
+  \[
+    \max(F,F_{I,k})+2h\stickyvelocity(u)-CP S_h
+  \]
+  except with probability at most $R^{-11000}\pi$.
+
+  Remove the earliest $2h$ from this same longer interval. The
+  remaining incoming score $F'$ has the desired law. By
+  Lemma~\ref{L:power-ranges} applied with one piece, the junction
+  of a maximizing path at forward time $2h$ is within
+  $R^4\testspan_T$ of $\nu T$. Apply the terminal interval bound
+  of Lemma~\ref{L:power-range-tests} at duration $2h$.
+  All initial scores there are at most
+  $2h\stickyvelocity(u)+CP S_{2h}$. The suffix earns at
+  most $F'$. Since $S_{2h}\le2S_h$, this gives
+  \eqref{E:power-translate} within the stated probability.
+  This proves Lemma~\ref{L:power-translate}.
+\end{proof}
+
+\input{figures/14-parent}
+
+\subsection{Both tails about a median}
+
+For $u \in J$ and a random variable $Y$ put
+\[
+  \mathcal{N}_T(Y)=
+  \sup_{x>0}\frac{x\,\mathbb{P}\{|Y|>x\}^{1/q}}{B_T(u,x)} .
+\]
+The next lemma is the improvement in the probability estimate.
+We prove it before passing from the median to $T\stickyvelocity(u)$.
+
+\begin{lemma}[A smaller tail bound]\label{L:power-median}
+  If $u \in J$, $S_T(u,1)\le T^{1/2+\delta}$ and $m$ is a median of
+  $F=G_T(u)$, then
+  \begin{equation}\label{E:power-median}
+    \mathcal{N}_T(F-m)\le P^{-1}.
+  \end{equation}
+\end{lemma}
+
+We argue by contradiction. A large tail would give a function $G$
+with large variance. On each division, all contributions to this
+variance except those of single children count at least twice.
+To bound the exceptions we average over translations and count
+the strips visited by one maximizing path.
+
+
+\begin{prooflemma}[The level and its variance]\label{L:power-ramp}
+  Take $u \in J$, $S_T(u,1)\le T^{1/2+\delta}$ and a median
+  $m$ of $F=G_T(u)$. Suppose~\eqref{E:power-median} fails.
+  In $\mathcal{N}_T(F-m)$ use the tail $\{\pm(F-m)>x\}$
+  with the larger supremum, keeping that sign throughout.
+  This supremum exceeds $1/(2P)$ and is finite by~\eqref{E:power-envelope} and the bound on the median.
+  Choose $z' > 0$ where the ratio is at least $1-1/q$
+  times the supremum. Put
+  \[
+    \pi=\mathbb{P}\{\pm(F-m)>z'\}=r^{-q},\qquad S_s=S_s(u,r).
+  \]
+  Put $G=\Phi(F)$, where $\Phi$ is the increasing function
+  \[
+    \Phi(x)=
+    \begin{cases}
+      (x-m-(1-1/q)z')_+ &\text{for the upper tail},\\
+      -(m-x-(1-1/q)z')_+ &\text{for the lower tail}.
+    \end{cases}
+  \]
+  Then~\eqref{E:power-relevant} holds and
+  \begin{equation}\label{E:power-level}
+    z'\ge S_T(u,r)/(10P^2).
+  \end{equation}
+  \begin{equation}\label{E:power-level-prob}
+    \mathbb{P}(\mathcal{A}_j)\le C\pi,\qquad
+    \mathcal{A}_j=\{\pm(F-m)>(1-j/q)z'\},\qquad j=1,2,3 .
+  \end{equation}
+  \begin{equation}\label{E:power-ramp}
+    \Var G\ge\pi(z')^2/(2q^2),\qquad \|G\|_2\le C S_T\sqrt\pi .
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  The choice of $z'$ gives $z'\ge r B_T(u,z')/(3P)$.
+  If $z' \le S_T$, then
+  \[
+    \frac{z'}{S_T}\ge\frac{B_T(u,z')}{3P B_T(u,S_T)}
+    \ge\frac1{3P}\left(\frac{z'}{S_T}\right)^\epsilon .
+  \]
+  This proves \eqref{E:power-level} since $1/(1-\epsilon)\le2$.
+  On the other hand, \eqref{E:power-score-mgf} gives
+  $z'\le C_q(\sqrt{T\log(2r)}+\log(2r))$, since the mean and
+  median are within $C\sqrt T$. As $S_T\ge r T^{1/2-\delta}$,
+  this forces $r\le T^{4\delta}$ for large $T$. Thus,
+  the level is in the range \eqref{E:power-relevant}. By the
+  choice of $z'$ and monotonicity of $B_T(u,\cdot)$,
+  \[
+    \frac{\mathbb{P}(\mathcal{A}_j)}{\pi}
+    \le [(1-1/q)(1-j/q)]^{-q}\le C .
+  \]
+  Now $G$ vanishes with probability at least $1/2$, while
+  $|G|\ge z'/q$ with probability at least $\pi$. Taking two
+  independent copies gives the variance bound in~\eqref{E:power-ramp}.
+  For the other bound use \eqref{E:power-small-set} on $\mathcal{A}_1$.
+  This proves Lemma~\ref{L:power-ramp}.
+\end{proof}
+
+\begin{prooflemma}[Replacement and translation]\label{L:power-ramp-change}
+  Use the tail and $G$ of Lemma~\ref{L:power-ramp}.
+  Take a division~\eqref{E:power-divisions} and $s\in\{a,b\}$.
+  Put $M_s=P^2S_s$ and $G_{I,k}=\Phi(F_{I,k})$.
+  Average only the clocks in $\timepiece$ under $\E_\timepiece$.
+  For a regular partition into pieces of length $s$ and for children
+  $\timepiece$ of parents $I$ put
+  \[
+    \begin{aligned}
+      \partcost(s)&=\sum_{|\timepiece|=s}\E(G-\E_\timepiece G)^2,\\
+      U_\timepiece&=\E[G\mid I^c,\timepiece]-\E_I G,\qquad
+      \mathcal{J}(a,b)=\sum_{|\timepiece|=b}\E U_\timepiece^2 .
+    \end{aligned}
+  \]
+  The conditioning keeps the clocks outside $I$ and in $\timepiece$.
+
+  In any coupling of Lemma~\ref{L:power-resample} let $G'$ be
+  the new value and $D'=\{|G-G'|>M_s\}$. Then
+  \[
+    \|(G-G')\mathbf1_{D'}\|_2\le C R^{-4000} S_T\sqrt\pi,\qquad
+    \E[|G-G'|\mathbf1_{D'}]\le C R^{-8000} S_T\pi .
+  \]
+  For an independent replacement of the whole piece,
+  \begin{equation}\label{E:power-fresh-ramp}
+    \E(G-G')^2\le C\pi M_s^2 .
+  \end{equation}
+  For every shift allowed in Lemma~\ref{L:power-translate},
+  \begin{equation}\label{E:power-shift-ramp}
+    \begin{aligned}
+      \E|G-G_{I,k}|
+      &=2\big(\E\max(G,G_{I,k})-\E G\big)\le CP S_h\pi,\\
+      \sum_I\E(G-G_{I,k})^2&\le C P^{-590}S_T^2\pi .
+    \end{aligned}
+  \end{equation}
+  On each division,
+  \begin{equation}\label{E:power-child-count}
+    \begin{aligned}
+      \Var G&\le\partcost(T/P^{200}),\\
+      2\partcost(a)&\le\partcost(b)+\mathcal{J}(a,b),\\
+      \partcost(s)&\le C(T/s)\pi M_s^2\le CP^4\pi S_T^2
+      \qquad(s=a,b).
+    \end{aligned}
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  We estimate the changes of $G$, then count how often each
+  contribution to its variance occurs.
+
+  \medskip
+  \noindent\textit{Step 1.~}By Lemma~\ref{L:power-resample} and
+  the Lipschitz bound on $\Phi$, $\mathbb{P}(D')\le R^{-10000}\pi$.
+  Use \eqref{E:power-small-set} on both copies for the $L^2$ norm on $D'$ and Cauchy--Schwarz for the first moment.
+  On $D'^c$ the change is at most $M_s$. This gives
+  \eqref{E:power-fresh-ramp} for a fresh copy.
+  Here the difference vanishes off the two events in~\eqref{E:power-level-prob} for $j = 1$, and $S_s\ge cS_T/\sqrt R$.
+
+  \medskip
+  \noindent\textit{Step 2.~}For the first estimate in~\eqref{E:power-shift-ramp} replace $\E G$ by $\E\Phi(F')$
+  in the identity. On success in~\eqref{E:power-translate}
+  monotonicity and the Lipschitz constant one bound the
+  difference above by $CP S_h$. The difference vanishes unless
+  one of the three functions is nonzero, of probability at
+  most $C\pi$. This works also on the lower side. Use
+  \eqref{E:power-small-set} on failure. For the second bound
+  use the cap $M_a$ on the change and the exceptional second
+  moment separately. Indeed,
+  \[
+    (T/a)M_a P S_h\le CP^3\sqrt{h/a}\,S_T^2,\qquad h/a=P^{-1200}.
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}For the first two inequalities of~\eqref{E:power-child-count} expand the identity as a
+  product of $\E_\timepiece+(\mathrm{Id}-\E_\timepiece)$ over the independent
+  pieces. The products for distinct subsets are orthogonal.
+  The first inequality counts every nonempty subset at least
+  once. For the second, condition on each parent exterior and
+  expand over its children. A singleton is counted once in
+  $\partcost(b)$ and once in $\mathcal{J}(a,b)$. Every larger
+  subset is counted at least twice in $\partcost(b)$.
+  The last inequality is \eqref{E:power-fresh-ramp} and~\eqref{E:power-ratios}. This proves Lemma~\ref{L:power-ramp-change}.
+\end{proof}
+
+To iterate \eqref{E:power-child-count} it will suffice to show
+\begin{equation}\label{E:power-singleton}
+  \mathcal{J}(a,b)\le CP^{-10}\pi S_T^2 .
+\end{equation}
+We first replace the single child by an average over translations.
+
+\begin{prooflemma}[Averaging the single child]\label{L:power-averaged-child}
+  Use the tail of Lemma~\ref{L:power-ramp} and the variables
+  of Lemma~\ref{L:power-ramp-change} for each
+  division~\eqref{E:power-divisions}. For a child $\timepiece$ of $I$,
+  clip $U_\timepiece$ to $[-M_b,M_b]$ and subtract its conditional
+  mean given $I^c$. Call the result $Z_\timepiece$.
+  Let $\overline Z_\timepiece$ average the translates of $Z_\timepiece$
+  in $\timepiece$ alone by $j w_b$, $|j|\le P^{300}$,
+  $w_b=\lceil\testspan_b\rceil$. Put
+  \[
+    w_I=\mathbf1_{\{\mathbb{P}(\mathcal{A}_2\mid I^c)\ge1/2\}} .
+  \]
+  In sums over children, $I$ denotes the parent of $\timepiece$.
+  Then $\E w_I\le C\pi$ and
+  \begin{equation}\label{E:power-parent-event}
+    \mathbb{P}\{G\ne0,\ w_I=0\}
+    +\mathbb{P}\{w_I=1,\ \mathcal{A}_3^c\}
+    \le C R^{-10000}\pi .
+  \end{equation}
+  Moreover,
+  \[
+    \mathcal{J}(a,b)\le\sum_\timepiece\E[w_I G\overline Z_\timepiece]
+    +C P^{-290} S_T^2\pi .
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  We bound the cost of clipping, translating and restricting to $w_I = 1$.
+
+  \medskip
+  \noindent\textit{Step 1.~}For the clipping we have
+  \[
+    \|U_\timepiece-Z_\timepiece\|_2\le C R^{-4000} S_T\sqrt\pi,\qquad
+    \E Z_\timepiece^2\le\E U_\timepiece^2\le C\pi M_b^2 .
+  \]
+  In fact $U_\timepiece$ is the conditional expectation of $G - G'$ given
+  $I^c,\timepiece$ for an independent child replacement. Apply
+  conditional Jensen to the squared excess over $M_b$ and use
+  the $L^2$ norm on $D'$ in Lemma~\ref{L:power-ramp-change}.
+  For the full second moment use \eqref{E:power-fresh-ramp}.
+  In the identity
+  \[
+    \E U_\timepiece^2=\E G U_\timepiece
+  \]
+  replace $U_\timepiece$ on the right by $Z_\timepiece$.
+  By~\eqref{E:power-ramp} the error summed over at most $R$
+  children is at most $C R^{-3999}S_T^2\pi$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Next replace $G$ by $G_{I,k}$. At a fixed $k$ choose in
+  each term the deterministic sign of $\E[(G-G_{I,k})Z_\timepiece]$.
+  Given $I^c$ the signed $Z_\timepiece$ of the same parent are independent
+  and centred. Cauchy--Schwarz over parents and~\eqref{E:power-shift-ramp} bound the sum of absolute errors by
+  \[
+    \left(\sum_I\E(G-G_{I,k})^2\sum_\timepiece\E Z_\timepiece^2\right)^{1/2}
+    \le CP^{-290}S_T^2\pi .
+  \]
+  Average over $k=j w_b$, $|j|\le P^{300}$, and change variables
+  by the inverse translation in $I$. The result to bound is
+  $\sum_\timepiece\E G\overline Z_\timepiece$, where $\overline Z_\timepiece$ averages
+  the translates of $Z_\timepiece$ in $\timepiece$ alone. Indeed, $Z_\timepiece$ ignores
+  the other children in $I$.
+
+  \medskip
+  \noindent\textit{Step 3.~}We have $\E w_I\le2\mathbb{P}(\mathcal{A}_2)\le C\pi$.
+  To check \eqref{E:power-parent-event}, consider the two events there.
+  On either event an independent replacement of $I$ has
+  conditional probability at least $1/2$ of changing $F$ by
+  at least $z'/q$. But \eqref{E:power-level} and~\eqref{E:power-ratios} give
+  $M_a/z'\le10P^4(a/T)^{1/2-\delta}<1/q$ since $a/T\le P^{-200}$.
+  This proves the bound. Insert $w_I$
+  into each expectation $\E G\overline Z_\timepiece$. By~\eqref{E:power-ramp}, $|\overline Z_\timepiece|\le2M_b$ and
+  Cauchy--Schwarz the resulting total error is at most
+  $C R^{-4999}S_T^2\pi$.
+  This proves Lemma~\ref{L:power-averaged-child}.
+\end{proof}
+
+\begin{prooflemma}[Reduction to visits]\label{L:power-strip-visit}
+  Use the tail of Lemma~\ref{L:power-ramp} and the averages of
+  Lemma~\ref{L:power-averaged-child} on each division
+  of~\eqref{E:power-divisions}. In a child $\timepiece$ use the
+  moving coordinates of Lemma~\ref{L:power-range-tests}.
+  Partition them into strips $[i w_b,(i+1)w_b)$, $i\in\Z$.
+  Give each strip the E launches in it and the increments
+  of the other noise on the corresponding time sets at each
+  site. Given $I^c$, reveal these independent restrictions
+  from left to right. Write $D_{\timepiece,i}$, or $D_i$ for
+  one child, for the successive differences of the conditional
+  means of $\overline Z_\timepiece$.
+
+  Fix one measurable maximizing path for the original $F$,
+  with the same tie rule for all visits in all children.
+  Let $\mathcal{B}$ be the intersection of $\mathcal{A}_3$ and
+  success in~\eqref{E:power-ranges} on the child partition.
+  Then $\mathbb{P}(\mathcal{B})\le C\pi$. For each child,
+  \begin{equation}\label{E:power-strip-squares}
+    |D_i|\le4M_b,\qquad
+    \E_I D_i^2\le\frac{4M_b^2}{2P^{300}+1},\qquad
+    \E_I\left(\sum_iD_i^2\right)^2\le C M_b^4 .
+  \end{equation}
+  The sum of the $D_i$ is $\overline Z_\timepiece$ in $L^2$.
+  Write $V_{\timepiece,i}$ for a visit of the chosen path to
+  strip $i$ in $\timepiece$. Then
+  \begin{equation}\label{E:power-visit}
+    \mathcal{J}(a,b)
+    \le 2M_b\sum_\timepiece\sum_{|i|\le R^{10}}
+    \E[w_I\mathbf1_{\mathcal{B}\cap V_{\timepiece,i}} |D_{\timepiece,i}|]
+    +CP^{-290} S_T^2\pi .
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  We expand $\overline Z_\timepiece$ in strips, discard distant
+  strips and subtract a score determined by the exterior of each
+  remaining strip.
+
+  \medskip
+  \noindent\textit{Step 1.~}Approximate $\overline Z_\timepiece$
+  in $L^2$ by a function of $I^c$ and finitely many strips,
+  centred given $I^c$. Such functions are dense among
+  conditionally centred variables by simple approximation
+  on cylinder sets followed by conditional centring.
+  For each approximation the sum telescopes on a finite interval.
+  The conditional expectations at its ends contract $L^2$, so
+  \[
+    \sum_i D_i=\overline Z_\timepiece \quad\text{in }L^2 .
+  \]
+  Since $|\overline Z_\timepiece|\le2M_b$, we have $|D_i|\le4M_b$.
+  To bound its second moment, let $D^0_i$ be the corresponding
+  differences for $Z_\timepiece$. Translating by $j$ strips shifts
+  the index by $j$, with the same translation of the input.
+  Jensen's inequality and orthogonality give
+  \[
+    \E_I D_i^2 \le \frac{\sum_{|j|\le P^{300}}\E_I (D^0_{i-j})^2}
+    {2P^{300}+1}\le\frac{\E_I Z_\timepiece^2}{2P^{300}+1}
+    \le\frac{4M_b^2}{2P^{300}+1}.
+  \]
+  Let $\mathcal{F}_i$ record $I^c$ and the strips
+  through $i$. Then
+  \[
+    \E\left[\sum_{j>i}D_j^2\mid\mathcal{F}_i\right]
+    =\Var(\overline Z_\timepiece\mid\mathcal{F}_i)\le4M_b^2 .
+  \]
+  Multiply by $D_i^2$ and sum. Use $|D_i|\le4M_b$ on the diagonal,
+  first on finite portions and then by monotone convergence.
+
+  \medskip
+  \noindent\textit{Step 2.~}In Lemma~\ref{L:power-averaged-child}
+  keep only $|i|\le R^{10}$ in each covariance. To justify
+  this, independently replace the exterior strips of $\timepiece$.
+  The two scores agree except on an event of probability at
+  most $2R^{-12000}\pi$. Indeed, by~\eqref{E:power-ranges}
+  both optimizers stay in the retained strips, since
+  $\testspan_b\ge \testspan_T/R$.
+
+  For the new score the omitted terms have zero covariance even
+  with $w_I$ inserted.
+  Average each omitted strip keeping the others fixed.
+  By~\eqref{E:power-small-set} and orthogonality the error
+  per child is at most $C R^{-4000}S_T\sqrt\pi$ times
+  $\|\overline Z_\timepiece\|_2\le C M_b\sqrt\pi$. At most $CR^{12}$
+  terms remain over this division.
+
+  \medskip
+  \noindent\textit{Step 3.~}For a retained strip
+  let $G^\emptyset$ be $\Phi$ of the best score among paths
+  avoiding it. If there is no such path, use the limit of
+  $\Phi$ at $-\infty$.
+
+  To see that the exterior determines this variable, discard a
+  branch if at its current site
+  the vertical segment up to the next exterior launch or cut
+  meets the strip at any time. The membership times are
+  deterministic at each site. At a jump test both sites.
+  This needs no first point of a half-open time set, and
+  surviving paths use only exterior noise.
+
+  Let $m_i$ be the lower median of $G$ given the exterior,
+  obtained by testing rational levels under the independent
+  strip law. We have $|m_i|^2\le2\E[G^2\mid\text{exterior}]$.
+  The variable
+  \[
+    Y_i=\max(G^\emptyset,m_i-M_b)
+  \]
+  is exterior measurable and lies between $m_i - M_b$ and
+  $\max(G,m_i-M_b)$. Thus, it is integrable and
+  \[
+    \E w_I G D_i=\E w_I (G-Y_i) D_i
+  \]
+  since $D_i$ averages to zero in the strip. The restricted score
+  can only decrease and is unchanged if the fixed maximizing path
+  avoids the strip. Thus, $(G-Y_i)_+$ is supported on visits, and
+  \[
+    (G-Y_i-2M_b)_+,\quad (Y_i-G)_+
+    \ \le\ (|G-m_i|-M_b)_+ .
+  \]
+  For an independent strip replacement $G'$,
+  \[
+    \E(|G-m_i|-M_b)_+\le2\E(|G-G'|-M_b)_+ .
+  \]
+  Conditionally, $G'$ is on the other side of the median from
+  $G$ with probability at least $1/2$, allowing equality.
+  By the first moment on $D'$ in
+  Lemma~\ref{L:power-ramp-change} for a strip replacement,
+  the total error from the two truncations is at most
+  $C R^{-7988}S_T^2\pi$.
+  The remaining contribution per strip is bounded above by
+  $2M_b\E[w_I\mathbf1_{V_{\timepiece,i}}|D_i|]$.
+  Impose also $\mathcal{A}_3$ and success in~\eqref{E:power-ranges}
+  on the child partition. By~\eqref{E:power-parent-event}
+  and the pointwise bound on $D_i$ the cost summed over all
+  retained terms is at most $C R^{-9988}S_T^2\pi$.
+
+  \medskip
+  \noindent\textit{Step 4.~}Sum over children. Including the
+  error from Lemma~\ref{L:power-averaged-child}, the total
+  error in units of $S_T^2\pi$ is at most
+  \[
+    C\big(P^{-290}+P^2 R^{-3999}+R^{-7988}+R^{-9988}\big)
+    \le C'P^{-290}.
+  \]
+  Here $T/b \le R$, $M_b\le CP^2 S_T$ and $R=P^{2000(N+2)}$.
+  This gives \eqref{E:power-visit}.
+  This proves Lemma~\ref{L:power-strip-visit}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-median}]
+  Suppose \eqref{E:power-median} fails. With the resulting
+  $z', \pi, G$ we count the visits in Lemma~\ref{L:power-strip-visit}.
+  A long list of visits to strips with large $|D_i|$ costs too
+  much either in travel or in probability.
+
+  \medskip
+  \noindent\textit{Step 1.~}Put $n = a/b = P^{2000}$ and let $l_\timepiece$
+  be six plus the ceiling of
+  the range in $\timepiece$ divided by $w_b$. This bounds the number of
+  strips visited in the child. We have
+  \[
+    \sum_\timepiece l_\timepiece\le CP T/b
+  \]
+  by~\eqref{E:power-ranges} on $\mathcal{B}$.
+  Mark a strip if $|D_i|>P^{-20} S_b$. By~\eqref{E:power-strip-squares} its conditional probability of
+  being marked is at most $CP^{-256}$ given $I^c$. Indeed,
+  $M_b=P^2 S_b$. For fixed indices in distinct children of
+  one parent these marks are conditionally independent.
+
+  Declare every child of $I$ hit if
+  \[
+    \sum_{\timepiece\subset I} l_\timepiece>nP^{100} .
+  \]
+  On $\mathcal{B}$ these children number at most $CP^{-99}T/b$ in total.
+  In each other
+  parent declare a child hit when a visited retained strip
+  is marked. List one such index from each hit child in order.
+  The sum of absolute differences of successive indices is
+  at most $CnP^{100}$ by adding ranges through the intervening
+  children. At deterministic cuts the sites agree almost surely.
+
+  \medskip
+  \noindent\textit{Step 2.~}Given $I^c$, the probability of any list of $j$ marked
+  indices in distinct children with this travel bound is at most
+  \[
+    C R^{10}\left(\frac{C n^2 P^{100}P^{-256}}{j^2}\right)^j .
+  \]
+  There are at most $CR^{10}$ starting indices and
+  $\binom nj\le(en/j)^j$ choices of children. The absolute
+  steps with sum at most $CnP^{100}$ and their signs give at
+  most $(CnP^{100}/j)^j$ choices by counting compositions.
+  Only after counting these fixed lists do we use independence.
+  For $j\ge nP^{-65}$ the base is at most $CP^{-26}$, so the
+  conditional mean of the maximum list length is at most
+  $CnP^{-65}$, since $\log R=O(H^2)$. Multiply by $w_I$
+  before averaging. Writing $H_\timepiece$ for the indicator of a hit
+  on $\mathcal{B}$ with $w_I = 1$, both kinds together give
+  \[
+    \E\sum_\timepiece H_\timepiece\le C\pi P^{-65}T/b .
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}By Cauchy--Schwarz over fields and children,
+  \begin{align*}
+    \E\sum_\timepiece H_\timepiece\sum_iD_{\timepiece,i}^2
+    &\le\left(\E\sum_\timepiece H_\timepiece\right)^{1/2}
+    \left(\sum_\timepiece\E\left[w_I\left(\sum_i D_{\timepiece,i}^2\right)^2\right]
+    \right)^{1/2}\\
+    &\le C M_b^2\pi P^{-65/2}T/b .
+  \end{align*}
+  In the last line use \eqref{E:power-strip-squares} conditionally.
+  The expected total visits under the restrictions are at most
+  $CP\pi T/b$. Another Cauchy--Schwarz bounds the sum of the
+  expected $|D_i|$ on visits to marked strips by
+  $C M_b\pi P^{1/2-65/4}T/b$. For unmarked strips the bound
+  is $CP^{-19}\pi S_b T/b$. Multiply by $2M_b$ in~\eqref{E:power-visit}
+  and use $(T/b)S_b^2\le C S_T^2$. We get
+  \[
+    \mathcal{J}(a,b)\le C\pi S_T^2
+    \big(P^{4+1/2-65/4}+P^{-17}+P^{-290}\big).
+  \]
+
+  \medskip
+  \noindent\textit{Step 4.~}Since $4+1/2-65/4<-10$, this gives
+  \eqref{E:power-singleton}. Iterate \eqref{E:power-child-count} of
+  Lemma~\ref{L:power-ramp-change} over the $N$ divisions.
+  We obtain
+  \[
+    \Var G\le C(P^{-10}+2^{-N}P^4)\pi S_T^2 .
+  \]
+  This contradicts \eqref{E:power-ramp} and~\eqref{E:power-level},
+  since $q = H^{10}$ and $2^{-N}=P^{-100}$.
+  This proves Lemma~\ref{L:power-median}.
+\end{proof}
+
+\subsection{From the median to the speed}
+
+We first centre the score at its mean. To replace the mean by the
+speed we join two durations and iterate the resulting bound on
+the difference. In what follows take
+$S_s=S_s(u,1)$ and $\testspan_s=\testspan_s(u,1)$.
+Write $m_T=m_T(u)$ for the mean, and $D(T)=T\stickyvelocity(u)-m_T\ge0$.
+\begin{helpersfor}{P:power-chord}
+  \begin{prooflemma}[Centring at the mean]\label{L:power-centre}
+    Use large $P$ as in~\eqref{E:power-parameters}, $S_s=S_s(u,1)$
+    and $m_T=\E G_T(u,0)$ as in Section~\ref{S:power-tilt}.
+    For all $u \in J$ and $T\ge T_0(P)$,
+    \begin{equation}\label{E:power-mean-tail}
+      \|G_T(u)-m_T\|_4\le CP^{-1} S_T,\qquad
+      \mathcal{N}_T(G_T(u)-m_T)\le CP^{-1+\epsilon}.
+    \end{equation}
+  \end{prooflemma}
+
+  \begin{proof}
+    If $S_T\le T^{1/2+\delta}$ use
+    Lemma~\ref{L:power-median}. Since
+    $B_T(u,x)\le S_T\max(1,(x/S_T)^\epsilon)$, integrating the
+    tail from $S_T/P$ gives the fourth moment bound about the
+    median. The distance to the mean is then at most $CS_T/P$.
+    Up to twice this distance use
+    $x/B_T(u,x)\le(x/S_T)^{1-\epsilon}$ for $x \le S_T$.
+    Above twice the distance use \eqref{E:power-median} at $x/2$.
+
+    If $S_T>T^{1/2+\delta}$ the same assertions hold even with
+    $T\stickyvelocity(u)$ in place of the mean. Up to $x=P^{-2}S_T$ use the
+    same ratio bound, and thereafter use
+    $B_T(u,x)\ge P^{-2\epsilon}S_T$ and the $L^q$ norm bound
+    $C_q\sqrt{T\log(2+T)}$ from Lemma~\ref{L:power-score}.
+    This proves Lemma~\ref{L:power-centre}.
+  \end{proof}
+
+  \begin{prooflemma}[Joining two durations]\label{L:power-join-deficit}
+    Fix $\eta > 0$ sufficiently small, then $P$ sufficiently
+    large depending on $\eta$. Set $S_s=S_s(u,1)$ and
+    $D(s)=s\stickyvelocity(u)-m_s(u)$. For $u \in J$ and $T\ge T_0(P)$,
+    \begin{equation}\label{E:power-join-deficit}
+      2D(T)\le D((2-\eta)T)+S_T/20 .
+    \end{equation}
+  \end{prooflemma}
+
+  \begin{proof}
+    This is immediate from~\eqref{E:power-bias} for
+    $S_T>T^{1/2+\delta}$. In the other case put $h=\eta T$.
+    We first estimate the location of the junction. We then
+    extend the initial piece on fresh clocks so we can use
+    Lemma~\ref{L:power-centre} at the resulting duration.
+
+    \medskip
+    \noindent\textit{Step 1.~}On a maximizer of duration $2T-h$
+    ending at zero let $x$ be
+    the site between the initial piece of length $T - h$ and the
+    last piece of length $T$. Let $f,g_{\mathrm{last}}$ be their actual tilted
+    scores. Then $\E g_{\mathrm{last}}\le m_T$. For $\nu\in\partial \stickyvelocity(u)$ put
+    \[
+      M=\E|x-\nu T|/\testspan_T .
+    \]
+    We first show
+    \begin{equation}\label{E:power-junction}
+      cS_T M\le C S_T+\E f-(T-h)\stickyvelocity(u).
+    \end{equation}
+    Test the last piece at $u$ and the two slopes of~\eqref{E:power-witness} with $s = T$. The positive errors of
+    these incoming scores from their speed values have total
+    expectation at most $C S_T$ by~\eqref{E:power-inner} and~\eqref{E:power-envelope}. Indeed, for the two slopes
+    $B_T(w,S_T)\le C S_T$. By~\eqref{E:power-witness}, when
+    $|x-\nu T|\ge\testspan_T$, the slope on that side deducts
+    at least
+    \[
+      \tfrac34 S_T\big(|x-\nu T|/\testspan_T-1\big)
+    \]
+    from the upper estimate for $g_{\mathrm{last}}$. Taking expectations and
+    using $\E(f+g_{\mathrm{last}})\ge(2T-h)\stickyvelocity(u)-C S_T$ by~\eqref{E:power-small-set} and~\eqref{E:power-ratios} proves
+    \eqref{E:power-junction}.
+
+    \medskip
+    \noindent\textit{Step 2.~}Append to the initial piece independent clocks of duration $h$.
+    Take $c_h$ to be a nearest integer to the midpoint of
+    $\{I_{h,u}\le S_h\}$
+    as in the proof of Lemma~\ref{L:power-translate}.
+    Use sites $y_j=y_0+j\lceil\testspan_h/4\rceil$ for $j\in\Z$,
+    with $y_0$ nearest to $\nu T-c_h$. Let $y_i$ be nearest to
+    $x - c_h$ among them. Then $I_{h,u}(x-y_i)\le S_h$ and
+    $|i|\le C_\eta(1+|x-\nu T|/\testspan_T)$ by~\eqref{E:power-ratios}. Let $F'_j$ be the incoming scores
+    of slope $u$ at these sites for the initial piece with its
+    fresh extension. We have
+    \begin{equation}\label{E:power-extension}
+      \E f\le \E F'_i-h\stickyvelocity(u)+C S_h+o(S_T).
+    \end{equation}
+    Indeed, given the original path, apply
+    Lemma~\ref{L:power-prescribed} with $E = S_h$ and $e=k S_h$,
+    $1\le k\le T^{.003}$. These parameters satisfy the conditions
+    of the lemma for sufficiently large $T$. Thus,
+    \[
+      \mathbb{P}\{f+h\stickyvelocity(u)-F'_i>C k S_h\}
+      \le (C k^{-1+\epsilon})^q+T^{-10q}.
+    \]
+    Integrate up to the cutoff,
+    starting at a sufficiently large constant. The resulting
+    constant multiplying $S_h$ is independent of $\eta$ and $P$.
+
+    To account for failure at the cutoff, use
+    \[
+      \|f\|_2+\|(F'_i)^-\|_2\le CT,\qquad x^-=\max(-x,0).
+    \]
+    In fact the possible junctions form a reachable interval
+    determined by the E clocks on the last piece, with expected
+    size $2T+1$. For each possible junction the largest absolute
+    tilted score on the initial piece has an exponential tail
+    beyond $CT$ by~\eqref{E:power-path-exp}, independently of
+    the set of junctions. Take a union bound and integrate to
+    bound $\|f\|_2$.
+
+    Each possible junction also specifies a
+    terminal $y_i$. The stay path to this terminal on the initial
+    piece and extension has negative part at most that of the
+    centred noise there. Conditional on the E clocks its second
+    moment is at most $T$. Sum these second moments over possible
+    junctions. This proves the asserted norm bound. Cauchy--Schwarz
+    at the cutoff gives $o(S_T)$ and proves \eqref{E:power-extension}.
+
+    \medskip
+    \noindent\textit{Step 3.~}Each $F'_j$ has the law of $G_T(u)$. Summing the fourth
+    moments in~\eqref{E:power-mean-tail} gives
+    \[
+      \left\|\sup_{j\in\Z}
+      \frac{|F'_j-m_T|}{\sqrt{1+|j|}}\right\|_2\le CP^{-1}S_T .
+    \]
+    Thus, $\E F'_i\le m_T+C_\eta P^{-1}S_T\sqrt{1+M}$ by
+    Cauchy--Schwarz. From~\eqref{E:power-junction} and~\eqref{E:power-extension} we get
+    \[
+      M\le C+C_\eta P^{-1}\sqrt{1+M},
+    \]
+    hence $M \le C$ once $P$ is large at fixed $\eta$. Add
+    $\E g_{\mathrm{last}}\le m_T$ to~\eqref{E:power-extension}. We obtain
+    \[
+      (2T-h)\stickyvelocity(u)-D(2T-h)
+      \le 2m_T-h\stickyvelocity(u)+C S_h+C_\eta P^{-1} S_T+o(S_T).
+    \]
+    Since $S_h/S_T\le\eta^{.49}$, we get \eqref{E:power-join-deficit}
+    by choosing first $\eta$ small, then $P$ large, then $T_0$ large.
+    This proves Lemma~\ref{L:power-join-deficit}.
+  \end{proof}
+\end{helpersfor}
+
+\begin{proof}[Proof of Proposition~\ref{P:power-chord}]
+  Lemma~\ref{L:power-join-deficit} lets us pass from the mean
+  to the speed. We can then remove the auxiliary term.
+  By~\eqref{E:power-ratios}, $S_{(2-\eta)T}\le1.5 S_T$.
+  At all larger times $D(T)\le C S_T$ by~\eqref{E:power-small-set}. Iterating \eqref{E:power-join-deficit}
+  therefore gives
+  \[
+    D(T)\le(S_T/40)\sum_{j\ge0}(3/4)^j=S_T/10 .
+  \]
+  Consequently, $\mathcal{N}_T(G_T(u)-T\stickyvelocity(u))\le1/2$ for
+  $T \ge T_0$ and every $u \in J$. Up to $x = S_T/5$ the ratio
+  is at most $(1/5)^{1-\epsilon}$, and above this threshold
+  use \eqref{E:power-mean-tail} of Lemma~\ref{L:power-centre}
+  at $x/2$.
+
+  The least $K$ in~\eqref{E:power-envelope} is thus bounded by
+  one or the value required on $[1,T_0]$, whichever is larger.
+  That value is bounded uniformly in $\alpha, \zeta$ by
+  Lemma~\ref{L:power-score}. Let $\zeta$ decrease to zero with
+  this common constant. On $|u|\le \slopebound=\omega z/8$ the margin
+  $\rho(u)$ is bounded below. With $\zeta = 0$ in the defining
+  equation of $S_s(u,1)$, test a large multiple of
+  $s^{1/2-\delta+\epsilon}$. By~\eqref{E:power-width-size}
+  the width is $O(s)$ there, so $S_s(u,1)\le C s^{1/2-\delta+\epsilon}$.
+  Integrating \eqref{E:power-envelope} gives
+  \eqref{E:power-fourth} with $\gamma = \delta - \epsilon > 0$.
+  This proves Proposition~\ref{P:power-chord}.
+\end{proof}
+
+\section{Strictness at the edge of the reachable interval}
+\label{S:power-edge}
+
+The furthest path to the right travels at speed one on the
+sticky clock. If the speed of growth increased by the full
+amount of a positive slope, a path travelling close to this
+edge would have to earn nearly the flat score. We first show
+how to use these paths to join two prescribed sites. We then
+compare the rewards at two well separated outputs.
+For the seed shape at full stickiness see
+Sepp\"al\"ainen~\cite[Theorem~1]{seppalainen:00:strong}. For the strict
+inequality at the edge compare Proposition~4.1 of the
+draft~\cite{ballistic-kpz:26:draft}. We work on the sticky clock, including
+the Brownian process.
+
+Fix $\alpha\in[0,1]$ and put $\stickyvalue=g_\alpha(0)$ and $f_r(y)=G_r(0,y)$.
+Write $Q_r(x,y)$ for the greatest reward from $x$ to $y$ in
+time $r$, with value $-\infty$ when there is no such path.
+Spatial sites, including those in extrema, are integers.
+All rewards use the centring of~\eqref{E:power-score}.
+Thus, $f_r(y)=\max_x Q_r(x,y)$. We argue by contradiction.
+The assumption below will give $\stickydev_r(0)\le C_\alpha r^{1/16}$,
+contrary to~\eqref{E:power-first}. Suppose that
+\begin{equation}\label{E:power-edge}
+  g_\alpha(u)=\stickyvalue+|u|\qquad(u\in\mathbb{R}).
+\end{equation}
+For this section fix $a = 1/16$, $\edgeorder=80$ and a horizon $T\ge1$.
+For $1 \le r \le T$ set
+\begin{equation}\label{E:power-edge-size}
+  \begin{aligned}
+    X_r&=\max_{|y|\le r}(f_r(y)-r\stickyvalue)_+,&
+    Y_r&=(r\stickyvalue-f_r(0))_+,\\
+    K(T)&=1\vee\sup_{1\le l\le T}
+    l^{-a}\max\{\|X_l\|_\edgeorder,\|Y_l\|_\edgeorder\},&
+    M_r&=K(T)r^a .
+  \end{aligned}
+\end{equation}
+Use this same horizon at every shorter duration. All small
+errors as $r \to \infty$ will be uniform in $T \ge r$.
+The bound \eqref{E:power-path-exp} makes $K(T)$ finite. For
+polynomially many prescribed outputs, all E depths and absolute
+rewards over duration $r$ are bounded by $Cr$ outside an event
+of probability $O(e^{-cr})$. On that event the maxima still
+have exponentially small contributions to any fixed moment,
+by integration. Each end of the reachable interval expands
+at rate one, since a new site is added at an E point at that
+end. Thus, either outward reach has law $\operatorname{Pois}(r)$.
+
+\begin{lemma}[Reaching a prescribed site]\label{L:power-edge-pair}
+  Under~\eqref{E:power-edge}, for $0 < \eta < 1$ and all sufficiently
+  large $r$,
+  \begin{equation}\label{E:power-edge-pair}
+    \inf_{|x|\le r/120}
+    \mathbb{P}\{Q_r(x,0)\ge r\stickyvalue-C_\eta M_r\}\ge1-\eta .
+  \end{equation}
+  Moreover, $\delta_r=r\stickyvalue-\E f_r(0)=o(M_r)$.
+\end{lemma}
+
+The assumption at the edge gives long paths earning nearly the flat
+score while travelling almost one site per unit time. We use them to
+obtain two choices of direction from a single site. By combining the
+choices on shorter and shorter intervals we can aim at a given site.
+
+\begin{prooflemma}[A path close to the edge]\label{L:power-edge-travel}
+  Assume \eqref{E:power-edge}. Fix $P > 0$ and $0 < \epsilon < 1$.
+  Take $k$ independent intervals of length $r$ backwards
+  from output zero. At their boundaries let a path have
+  sites $x_0=0,x_1,\ldots,x_k$. With $M_r$ from~\eqref{E:power-edge-size} put
+  \[
+    b_i=\frac{\text{reward on interval }i-r\stickyvalue}{M_r},
+    \qquad z_i=\frac{x_i-x_{i-1}-r}{r}.
+  \]
+  Write $z_-=\max(-z,0)$.
+  For all sufficiently large $r$ depending on $P, \epsilon$,
+  every $T \ge r$ and then all sufficiently large $k$
+  (possibly depending on $r, T$), with probability at least
+  $1/2$ some path of depth at most $Ckr$ satisfies
+  \[
+    \sum_i b_i\ge -2\epsilon k,\qquad
+    \sum_i (b_i)_-\le (C_0+2)k,\qquad
+    \sum_i |z_i|\le (C_0+3)k/P
+  \]
+  for an absolute $C_0$. The threshold for $r$ is uniform in
+  $T \ge r$.
+
+  We also use the following list estimate. Fix $p > 2$ and
+  $C' > 0$. For nonnegative weights $Z_{i,j}$, independent
+  between rows $i$ and of $L^p$ norm at most $b$, the expected
+  maximum of $\sum_{i=1}^k Z_{i,j_i}$ over integer lists
+  starting at zero with total variation at most $C'k$
+  is at most $C(p,C')bk$.
+\end{prooflemma}
+
+\begin{proof}
+  We tilt the score and then control the positive parts of both sums.
+
+  \medskip
+  \noindent\textit{Step 1.~}At fixed $r, T$, with probability tending
+  to one as $k \to \infty$ some path satisfies
+  \begin{equation}\label{E:power-edge-long}
+    \sum_{i=1}^k (b_i+Pz_i)\ge-\epsilon k .
+  \end{equation}
+  Indeed, test the slope $u=PM_r/r$ on duration $kr$. The maximum
+  of the sum is $(G_{kr}(u,0)-kr(\stickyvalue+u))/M_r$. Apply
+  Lemma~\ref{L:power-score} and~\eqref{E:power-edge} at this
+  fixed slope. We will first take $r$ sufficiently large and
+  then allow arbitrarily large $k$ for each $r, T$.
+  The duration $kr$ may exceed $T$. There we need only
+  convergence to the speed at the one finite slope, which
+  may depend on $T$. We use \eqref{E:power-edge-size} only
+  at durations at most $r$, so the threshold for $r$ can be
+  uniform in $T$ without uniform convergence at this slope.
+
+  \medskip
+  \noindent\textit{Step 2.~}On the event that the depth is at most $Ckr$, the indices
+  $j_i=\lfloor x_{i-1}/r\rfloor$ start at zero and have total
+  variation at most $C'k$. For the weights in the list
+  estimate we show
+  \begin{equation}\label{E:power-edge-lists}
+    \E\max_{(j_i)}\sum_{i=1}^k Z_{i,j_i}\le Cbk .
+  \end{equation}
+  To have at least $l$ entries above $x > 0$, choose the $l$
+  times and the successive signed changes of their indices,
+  starting from zero. Their absolute sum is at most $C'k$.
+  An upper bound for the number of choices and one for the probability are
+  \[
+    \binom{k}{l}2^l\binom{\lfloor C'k\rfloor+l}{l},\qquad
+    \left[C(k/l)^2\min\{1,(b/x)^p\}\right]^l
+  \]
+  respectively. Indeed, the chosen weights are independent
+  across intervals for each fixed list.
+  The expected maximum count is therefore at most
+  $Ck\min\{1,(b/x)^{p/2}\}$. Indeed, writing the bound as
+  $(A/l^2)^l$, sum from $l>2\sqrt A$ by a geometric series,
+  keeping the factor $A$ if $2\sqrt A<1$. Since $p/2 > 1$,
+  integration gives \eqref{E:power-edge-lists}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Take $p=\edgeorder$ and give interval
+  $i$ and box $j$ the maximum of $(b_i)_+$ over paths
+  ending in that box.
+  Its $\edgeorder$-norm is at most one by~\eqref{E:power-edge-size} and
+  translation. The corresponding maximum of $(z_i)_+$ has
+  $\edgeorder$-norm $o(1)$ by the Poisson reach bound at $O(r)$ sites.
+  Apply \eqref{E:power-edge-lists} twice and use Markov's
+  inequality. For fixed $P$ and $0 < \epsilon < 1$, for all large
+  $r$ and then large $k$, with probability at least $3/4$ the
+  depth bound holds and every path has
+  \[
+    \sum_i(b_i)_+\le C_0k,\qquad P\sum_i(z_i)_+\le\epsilon k ,
+  \]
+  where $C_0$ is absolute.
+  On this event the path in~\eqref{E:power-edge-long}, when it exists, satisfies
+  \begin{equation}\label{E:power-edge-both}
+    \sum_i b_i\ge-2\epsilon k,\qquad
+    \sum_i(b_i)_-\le(C_0+2)k,\qquad
+    \sum_i|z_i|\le(C_0+3)k/P .
+  \end{equation}
+  The two events overlap with probability at least $1/2$ for large $k$.
+  This proves Lemma~\ref{L:power-edge-travel}.
+\end{proof}
+
+We now pass from a long path to a short interval of possible
+outputs at duration $r$.
+
+\begin{prooflemma}[Scores on a short interval]\label{L:power-edge-box}
+  Assume \eqref{E:power-edge}. Fix $0 < \rho < 1/16$ and let $I$ be
+  any interval of sites of diameter $\lfloor\rho r\rfloor$.
+  Use $M_r$ of~\eqref{E:power-edge-size}. Uniformly in $T \ge r$,
+  for sufficiently large $r$,
+  \begin{equation}\label{E:power-edge-box}
+    \begin{aligned}
+      \E\max_{y\in I}(f_r(y)-r\stickyvalue)&\ge-o(M_r),\\
+      \mathbb{P}\{\exists\, y\in I,\ x\ge y+0.9r,\,
+      Q_r(x,y)\ge r\stickyvalue-C_\rho M_r\}&\ge0.99 .
+    \end{aligned}
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  A path from Lemma~\ref{L:power-edge-travel} visits a sequence
+  of translates of $I$. Count the lists first. For each
+  estimate fix $P, \epsilon$ before taking $r$ large, then
+  take $k$ large at the given $r, T$. For the second estimate
+  fix $C_\rho$ before $P$.
+
+  \medskip
+  \noindent\textit{Step 1.~}To reduce the number of lists, follow $x_i/r-i$.
+  Start at zero and keep the same centre until the distance
+  from it exceeds $b_0 = \rho/8$. At that time take the nearest
+  multiple of $b_0$ as new centre. Each change requires at least
+  $b_0/2$ of variation since the last one and moves the centre
+  by at most that variation plus $b_0$. In fact
+  \[
+    \sum_{i=1}^k |(x_i/r-i)-(x_{i-1}/r-i+1)|
+    =\sum_i |z_i|\le (C_0+3)k/P
+  \]
+  by~\eqref{E:power-edge-both}. Thus,
+  the sum of the absolute changes in units of $b_0$ is at most
+  $m=\lfloor Ck/(\rho P)\rfloor$. At each cut convert the box
+  of radius $b_0$ back to the original coordinates and enlarge
+  it by a fixed rule to a translate of $I$. There are at most
+  \[
+    2^m\binom{k+m}{m}
+  \]
+  lists of such boxes. The logarithm of this
+  number divided by $k$ tends to zero as $P$ grows. On a fixed
+  list we test the boxes at the output ends of independent
+  intervals.
+
+  \medskip
+  \noindent\textit{Step 2.~}Suppose along some sequence that the mean in the first line
+  of~\eqref{E:power-edge-box} is at most $-\xi M_r$ for a fixed
+  $0 < \xi < 1$. The maximum divided by $M_r$ has $\edgeorder$-norm at most
+  two, using just one site for the negative part. Clip this
+  variable $Z$ to $[-B,B]$, with $B$ fixed so large that
+  \[
+    \E\max(-B,\min(B,Z))\le-3\xi/4 .
+  \]
+  With probability at least $7/8$
+  on every list arising from a path of depth at most $Ckr$,
+  the sum of discarded upper tails is at most $\xi k/8$.
+  Indeed, each enlarged box lies in the original box of width
+  $r$ and its two neighbours together. For their joint maximum
+  the normalized tail above $B$ has $(\edgeorder/2)$-norm $O(1/B)$.
+  Use the list estimate \eqref{E:power-edge-lists} of
+  Lemma~\ref{L:power-edge-travel} with $p=\edgeorder/2$ on
+  the original indices and increase $B$ before choosing $P$.
+
+  For a fixed list of the smaller boxes, the probability that
+  the sum after clipping exceeds $-\xi k/2$ is at most
+  $e^{-c_{\xi,B}k}$. This follows by expanding the exponential
+  moment at zero for independent bounded variables with the
+  stated mean gap. Take $P$ large enough to sum over the lists
+  and then take $\epsilon < \xi/10$. The resulting upper bound
+  for the sum before clipping is
+  \[
+    -\xi k/2+\xi k/8=-3\xi k/8<-2\epsilon k .
+  \]
+  This contradicts the first inequality of~\eqref{E:power-edge-both} in Lemma~\ref{L:power-edge-travel}
+  on an event of probability bounded away from zero.
+
+  \medskip
+  \noindent\textit{Step 3.~}For the second line, at most
+  \[
+    \left[\frac{C_0+2}{C_\rho}+\frac{10(C_0+3)}{P}\right]k
+  \]
+  intervals of this path can miss either requirement.
+  Take $C_\rho$ and $P$ large
+  enough to make the fraction below $0.005$. If the success
+  probability in the second line were below $0.99$, the same
+  exponential estimate for the indicators would give probability
+  at most $e^{-ck}$ of so many successes on each list. This
+  determines how large $P$ must be to sum over the lists.
+  This proves Lemma~\ref{L:power-edge-box}.
+\end{proof}
+
+\begin{prooflemma}[Two choices from one output]\label{L:power-edge-choices}
+  Assume \eqref{E:power-edge}.
+  For each sufficiently large $l \le T$ we can choose a path
+  backwards from a given site over duration $l$ with mean
+  displacement $m_l^*\ge l/2$, second moment at most $Cl^2$ and
+  expected positive shortfall from $l\stickyvalue$ at most $CM_l$.
+  Reflection gives a choice of mean $-m_l^*$ with the same
+  bounds.
+\end{prooflemma}
+
+\begin{proof}
+  Take output zero and use \eqref{E:power-edge-box} of
+  Lemma~\ref{L:power-edge-box} with
+  $r = l$ and $I$ ending at zero. The path there starts at
+  $x\ge(0.9-\rho)l$. If a flat winner at zero starts at least
+  as far right, use it. Otherwise the two paths meet by the
+  order of their endpoints and the nearest neighbour jumps.
+  Exchanging their pieces at a meeting gives
+  \[
+    Q_l(x,0)\ge Q_l(x,y)+f_l(0)-f_l(y).
+  \]
+  At a launch split both paths on the same side of the
+  launch. This counts the reward of a stay exactly once.
+  By~\eqref{E:power-edge-size} and Markov's inequality, with
+  probability at least $0.95$ a path to zero from at least
+  $0.8l$ to the right earns at least $l\stickyvalue-CM_l$. Choose one
+  when possible and otherwise a flat winner, with fixed
+  choices on ties. The negative displacement is bounded by
+  the left reach. Hence,
+  \[
+    1\ge m_l^*/l\ge0.8\cdot0.95-\sqrt{0.05(1+1/l)}>1/2
+  \]
+  for large $l$. The other estimates follow from reach and
+  the bound on $Y_l$.
+  This proves Lemma~\ref{L:power-edge-choices}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-edge-pair}]
+  First steer the path by Lemma~\ref{L:power-edge-choices}.
+  Then use the connection on a short final interval to estimate
+  the mean.
+
+  \medskip
+  \noindent\textit{Step 1.~}Choose a large integer $J$ depending on $\eta$. Put
+  \[
+    l_i=\frac{r2^{-i}}{12J},\qquad n_i=J(i+1)^2
+    \quad(i\ge0),\qquad \sum_{i\ge0}n_i l_i=r .
+  \]
+  Stop before the first level $I_*$ at which $l_i$ is below
+  the fixed threshold for the two choices. At level $i<I_*$
+  use $n_i$ fresh intervals of length $l_i$ backwards from
+  the current site. The distance still to go is initially at
+  most $n_0l_0/10$. If at the start of level $i$ it is at
+  most $n_i l_i/10$, choose the numbers of the two signs in advance.
+
+  Let $\mathcal{H}_i$ denote the information available
+  at the start of the level and $D_{i+1}$ the signed remaining
+  displacement at the end. Choose the counts so that
+  \[
+    |\E[D_{i+1}\mid\mathcal{H}_i]|\le2l_i,\qquad
+    \Var(D_{i+1}\mid\mathcal{H}_i)\le C n_i l_i^2.
+  \]
+  Indeed, the available mean displacements range from
+  $-n_i m_{l_i}^*$ to $n_i m_{l_i}^*$ in steps of
+  $2m_{l_i}^*\le2l_i$. Given $\mathcal{H}_i$ the displacements
+  within the level are independent by translation and fresh
+  clocks. Use the reach for their second moments.
+  Chebyshev's inequality and $n_{i+1}l_{i+1}\ge n_i l_i/2$ give
+  \[
+    \mathbb{P}\{|D_{i+1}|>n_{i+1}l_{i+1}/10\mid\mathcal{H}_i\}
+    \le C/n_i
+  \]
+  whenever the distance test holds at the start of level $i$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Use arbitrary fixed
+  choices after a miss. The expected sum of all positive
+  shortfalls is at most
+  \[
+    C\sum_{i<I_*} n_i M_{l_i}\le C_J M_r .
+  \]
+
+  The time left at the end is between $n_{I_*}l_{I_*}$ and
+  $C_J\log^2(2+r)$ and tends to infinity. If all tests hold,
+  the distance left is at most one tenth of this time.
+  By the reach and reward bounds the last interval completes
+  the connection at cost $O_J(\log^2(2+r))=o(M_r)$ with
+  probability tending to one. Choose $J$ first to bound
+  $\sum_i C/n_i$ and use Markov's inequality for the sum of
+  shortfalls. This gives \eqref{E:power-edge-pair}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Take $0 < \epsilon < 1/4$ and reserve a final interval of
+  duration $\epsilon r$. At the end of the first interval
+  select the highest site within $\epsilon r/200$ of zero.
+  Its expected excess over $(1-\epsilon)r\stickyvalue$ is at least
+  $-o(M_r)$ by~\eqref{E:power-edge-box} on a fixed smaller
+  box, and the $\edgeorder$-norm of this excess is at most $2M_r$.
+
+  By~\eqref{E:power-edge-pair} we can join that site to zero
+  at cost at most $C_\eta\epsilon^a M_r$ except with probability
+  at most $\eta$. On failure charge $Y_r$ for the full score
+  and the lost positive excess for the first interval.
+  By~\eqref{E:power-bias} and H\"older's inequality,
+  \[
+    0\le\limsup_{r\to\infty}\sup_{T\ge r}\delta_r/M_r
+    \le C_\eta\epsilon^a+3\eta^{1-1/\edgeorder}.
+  \]
+  Let $\epsilon$ decrease to zero first and then $\eta$.
+  This proves Lemma~\ref{L:power-edge-pair}.
+\end{proof}
+
+\begin{lemma}[Two separated outputs]\label{L:power-edge-two}
+  Under~\eqref{E:power-edge},
+  \begin{equation}\label{E:power-edge-small}
+    \|f_r(0)-r\stickyvalue\|_2=o(M_r).
+  \end{equation}
+\end{lemma}
+
+\input{figures/14-edge}
+
+We argue by contradiction. Following the two outputs in
+Figure~\ref{F:power-edge} backwards gives two martingales, one
+for separation and one for the difference in rewards. We first
+control the latter by starting the process at a random age.
+We then use the difference of their conditional variances.
+
+\begin{prooflemma}[A profile of uniform age]\label{L:power-edge-age}
+  Assume \eqref{E:power-edge}. Use $M_r$ of~\eqref{E:power-edge-size}
+  with $1 \le r \le T$ and $r$ sufficiently large. Take $U$ uniform on
+  $[0,H]$, independent of the process. For any fixed $b\ge0$,
+  the profile $h(x)=f_{U+b}(x)$ satisfies, for all large $H$,
+  \begin{equation}\label{E:power-edge-age}
+    \E|h(x)-h(y)|\le C M_r(1+|x-y|/r).
+  \end{equation}
+  The threshold for $H$ may depend on $r, T, b$.
+\end{prooflemma}
+
+\begin{proof}
+  Integrate the mean at the two ends of the age interval.
+  Since $m_s(0)/s\to \stickyvalue$,
+  \[
+    \E[f_{U+b+r}(0)-f_{U+b}(0)]\longrightarrow r\stickyvalue .
+  \]
+  Evolve $h$ on an independent interval of duration $r$
+  with the same centring, subtracting $d\lambda r$ at
+  positive fractions. Write $h'(0)$ for the output and $Z, F$
+  for the start and reward of a flat winner there on this
+  interval. The difference $h'(0)-h(Z)-F$ is nonnegative.
+  Since $Z$ is independent of $h$ and $\E h(x)$ is constant in $x$,
+  \[
+    \E[h'(0)-h(Z)-F]\longrightarrow r\stickyvalue-\E F=\delta_r .
+  \]
+
+  For $|x|\le r/120$, by Lemma~\ref{L:power-edge-pair}, with
+  probability at least $1/2$ both $x$ and zero connect to the
+  output with shortfall at most $CM_r$. On this event, for
+  $i=x,0$,
+  \[
+    (h(i)-h(Z))_+
+    \le h'(0)-h(Z)-F+(F-r\stickyvalue)_++CM_r .
+  \]
+  Average first in $h$. The left hand side then gives half
+  the mean absolute difference, by equality of the means.
+  Sum over $i$, use the triangle inequality and average over
+  the event. The bound on $X_r$ and $\delta_r=o(M_r)$ prove
+  \eqref{E:power-edge-age} for this distance. Use translation
+  and subdivision for the rest.
+  This proves Lemma~\ref{L:power-edge-age}.
+\end{proof}
+
+Suppose \eqref{E:power-edge-small} fails. The estimate on
+$\delta_r$ then gives $c > 0$ and a sequence $r \to \infty$, $T \ge r$
+with $\Var f_r(0)\ge c M_r^2$. We first check the variance
+needed at one step, with constants allowed to depend on $c$.
+At two sites separated by
+at least $Ar$, $A\ge10$, the variance of the difference
+is at least $c'M_r^2$. Indeed, stop each search on leaving
+the box of radius $3r$ about its output and use the path
+that always stays if this happens. The truncated scores
+are independent. The errors in $L^2$ are exponentially
+small by the Poisson reaches and~\eqref{E:power-path-exp}.
+
+\begin{prooflemma}[Separation and rewards]\label{L:power-edge-mart}
+  Assume \eqref{E:power-edge}. Use $f_r(y)=G_r(0,y)$,
+  $M_r$ from~\eqref{E:power-edge-size} and the deficit $\delta_r$ of
+  Lemma~\ref{L:power-edge-pair}. Fix $c > 0$ and $A\ge10$. Take a
+  sufficiently large $r$ and a $T \ge r$ for which
+  $\Var f_r(0)\ge c M_r^2$. We need this bound only along
+  a sequence with $r \to \infty$.
+  Take independent intervals of duration $r$. From zero and
+  $\lceil2Ar\rceil$ follow flat winners backwards over one
+  interval at a time. At each step toss a fresh fair coin and
+  take the leftmost or rightmost maximizing start, using the
+  same coin for both paths.
+
+  Freeze both paths when their separation divided by $r$
+  first falls to $A$ or below. Write $\tau$ for that step,
+  allowing $\tau = \infty$, and $x_j$ for the normalized
+  separation after $j$ steps. For $\beta > 0$ to be chosen
+  let $y_j$ be $\beta/M_r$ times the cumulative difference
+  in flat rewards, right minus left, with $y_0 = 0$.
+  Let $\mathcal{F}_j$ contain just the newest $j$ intervals
+  and their coins. Write $\E_j$ for expectation given
+  $\mathcal{F}_j$, $\Delta x=x_{j+1}-x_j$ and likewise for $y$.
+
+  The paths stay ordered, so $x_j\ge0$ for every $j$.
+  Both $x_j$ and $y_j$ are martingales. For fixed $\beta$
+  sufficiently large depending on $c$, their increments
+  have bounded conditional third absolute moments and on
+  $\{j<\tau\}$
+  \begin{equation}\label{E:power-edge-mart}
+    \E_j[\Delta x\,\Delta y]=0,\qquad
+    \E_j[(\Delta y)^2]\ge\E_j[(\Delta x)^2]+1 .
+  \end{equation}
+  Uniformly in $n$,
+  \begin{equation}\label{E:power-edge-rewards}
+    \E|y_n|\le C(1+A+n\delta_r/M_r).
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  Exchange gives order, reflection gives the mixed moment
+  and comparison with actual heights bounds the rewards.
+  To see order, suppose the maximizing starts were reversed.
+  Exchanging at a meeting preserves the sum of the two scores.
+  Both new paths must still maximize. This contradicts
+  the leftmost choice at the left output or the rightmost
+  choice at the right output.
+
+  \medskip
+  \noindent\textit{Step 1.~}Both coordinates are martingales by translation and
+  independence of the next interval. Reflection through the
+  current midpoint preserves $\Delta x$ and negates $\Delta y$
+  in law because it exchanges the two tie rules. Hence,
+  $\E_j[\Delta x\,\Delta y]=0$. For the second inequality in~\eqref{E:power-edge-mart} choose $\beta$ fixed sufficiently
+  large, using the variance lower bound from the independent
+  searches truncated at radius $3r$ and the second moment of
+  the reach. The conditional third absolute moments are
+  bounded by a constant by reach and~\eqref{E:power-edge-size}.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-edge-mart.2}\textit{Step 2.~}Run the $n$ intervals forwards with the same
+  centring from the independent profile $f_U$. At a path
+  step subtract from the actual centred output the input
+  height at its chosen start and the centred flat reward
+  on that interval. The difference is nonnegative. The decision to
+  use that step and its output site depend only on newer
+  intervals and coins.
+
+  Conditional on them the expected
+  difference tends to $\delta_r$ as $H \to \infty$, as in
+  Lemma~\ref{L:power-edge-age}. Thus, the expected sum of the
+  nonnegative differences on the two paths is at most
+  \[
+    2n\delta_r+o(1)\qquad (H\to\infty,\ n,r,T\text{ fixed}).
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Telescope the actual heights
+  along each path. At the newest end the mean absolute
+  difference is at most $CM_r(1+x_0)$ by~\eqref{E:power-edge-age}.
+  For each fixed $j \le n$ the event $\{\tau\wedge n=j\}$
+  and the sites at this cut are $\mathcal{F}_j$-measurable.
+  The profile there has offset $b=(n-j)r$ in~\eqref{E:power-edge-age} and is independent of $\mathcal{F}_j$.
+  The mean absolute difference at the other end is thus at most
+  \[
+    CM_r\sum_{j=0}^n\E[\mathbf1_{\{\tau\wedge n=j\}}(1+x_j)]
+    =CM_r(1+\E x_n)=CM_r(1+x_0)
+  \]
+  for all sufficiently large $H$. Combining the two ends and
+  the differences from \hyperlink{jump.step.L-power-edge-mart.2}{Step~2} gives
+  \[
+    (M_r/\beta)\E|y_n|\le C M_r(1+x_0)+2n\delta_r+o(1).
+  \]
+  Let $H \to \infty$ at fixed $n, r, T$. The paths and their flat
+  rewards are independent of $H$, and $x_0\le2A+1$.
+  This proves Lemma~\ref{L:power-edge-mart}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-edge-two}]
+  By Lemma~\ref{L:power-edge-mart} a suitable function of the
+  two martingales decreases in expectation. We show that the
+  decrease per step stays bounded away from zero for arbitrarily
+  many steps, while the expectation stays bounded below.
+
+  \medskip
+  \noindent\textit{Step 1.~}For $x\ge0$ put
+  \[
+    \Phi(x,y)=\operatorname{Re}\big[(x+iy)\log(x+iy)\big],
+    \qquad \Phi(0,0)=0 ,
+  \]
+  with argument in $[-\pi/2,\pi/2]$. Its diagonal second
+  derivatives at $x > 0$ are $x/(x^2+y^2)$ and $-x/(x^2+y^2)$.
+  The error in the quadratic Taylor formula is at most
+  $C|\Delta|^3/(x^2+y^2)$ for an increment $\Delta$ staying
+  in the half plane. Indeed, rescale to the unit semicircle,
+  removing the linear term from the change of scale. Within
+  distance $1/2$ use the bounded third derivatives, and
+  farther away use the quadratic growth bound for the error.
+  By~\eqref{E:power-edge-mart} the mixed term vanishes.
+  Before stopping, for $A$ large enough after $\beta$,
+  \[
+    \E_j\Delta\Phi\le\frac{-x_j/2+C}{x_j^2+y_j^2}
+    \le-\frac{x_j}{4(x_j^2+y_j^2)} .
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}With $c$, then $\beta$ and then $A$ fixed, take $N$
+  large. Choose $r, T$ on the sequence so far out that
+  $N\delta_r/M_r\le1$. For $0 \le j \le N$,
+  \eqref{E:power-edge-rewards} and
+  $\Phi\ge x\log x-\pi|y|/2$, with $0\log0=0$, give
+  \[
+    -C\le \E\Phi(x_j,y_j)\le\Phi(x_0,0),\qquad
+    \E[x_j\log x_j]\le\Phi(x_0,0)+C .
+  \]
+  The constants are independent of $N$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Choose $R > A$ so that $\E[x_j\,\mathbf1_{\{x_j>R\}}]<A/4$.
+  Since $\E x_j\ge2A$, the event $A < x_j \le R$ has probability
+  at least $3A/(4R)$. By~\eqref{E:power-edge-rewards} we can
+  intersect with $|y_j|\le R'$ for a fixed large $R'$ and
+  keep half this probability. On that intersection the step
+  is active. In particular,
+  \[
+    \E\Phi(x_j,y_j)-\E\Phi(x_{j+1},y_{j+1})
+    \ge \frac{3A}{8R}\frac{A}{4(R^2+(R')^2)} .
+  \]
+  Summing over $j < N$ contradicts the lower bound for large $N$.
+  This proves Lemma~\ref{L:power-edge-two}.
+\end{proof}
+
+For $\alpha = 1$ compare Proposition~4.1 and Theorem~18.1 of
+the draft~\cite{ballistic-kpz:26:draft}. The latter uses a pressure scale
+and concerns the flat height at zero slope.
+
+In Theorem~\ref{T:power-upper} we need one fourth moment bound
+for all fractions and a whole interval of slopes.
+
+\begin{proof}[\proofmark{power-upper}Proof of Theorem~\ref{T:power-upper}]
+  We show that \eqref{E:power-edge} forces $K(T)$ to stay bounded.
+  First pass from one output to a whole interval, then from
+  probability to moments. The earlier lower bound will rule out
+  the resulting estimate.
+
+  \medskip
+  \noindent\jumpmark{step.T-power-upper.1}\textit{Step 1.~}Under~\eqref{E:power-edge}, $X_r/M_r$ tends to zero in
+  probability. To see this, reserve a final interval of length
+  $\epsilon r$ with $0 < \epsilon < 1/4$. Except with probability
+  tending to zero, all paths to $[-r,r]$ enter the final
+  interval in $[-2r,2r]$, by reach. Cover the latter box by
+  $O(1/\epsilon)$ intervals of radius $\epsilon r/200$ with
+  deterministic integer centres. In each choose the highest
+  output from the first $(1-\epsilon)r$ units of time.
+  For a selected site $y$ and its centre $z$,
+  Lemma~\ref{L:power-edge-pair} gives, conditionally on the first interval,
+  \[
+    \mathbb{P}\{Q_{\epsilon r}(y,z)\ge\epsilon r\stickyvalue-C\epsilon^a M_r
+    \mid\text{first interval}\}\ge3/4 .
+  \]
+
+  Fix $b > 0$ and choose $\epsilon$ so small that
+  $C\epsilon^a<b/4$. If the selected height is above
+  $(1-\epsilon)r\stickyvalue+bM_r/2$, this connection gives a full
+  score above $r\stickyvalue+bM_r/4$. By Lemma~\ref{L:power-edge-two}
+  the probability of the latter event at any prescribed
+  centre tends to zero. Thus, with probability tending to
+  one none of the fixed number of selected heights is so
+  large. The last interval contributes at most
+  \[
+    \mathbb{P}\left\{\max_{|z|\le r}(f_{\epsilon r}(z)-\epsilon r\stickyvalue)
+    >bM_r/2\right\}
+    \le C b^{-\edgeorder}\epsilon^{a\edgeorder-1}
+  \]
+  to the probability of $X_r>bM_r$, by~\eqref{E:power-edge-size}
+  on $O(1/\epsilon)$ boxes of radius $\epsilon r$.
+  Let $\epsilon$ decrease to zero. Also $Y_r/M_r$ tends to
+  zero in probability by Lemma~\ref{L:power-edge-two}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Split $r$ into $m$ equal pieces for an arbitrary fixed
+  integer $m$. Outside an event of exponentially small
+  probability all paths to $[-r,r]$ stay in $[-4r,4r]$
+  by reach. Hence, $X_r$ is bounded there by the sum of
+  the $m$ independent positive maxima over this larger box
+  on the successive pieces, each measured above $r\stickyvalue/m$.
+  If $Z_i$ denotes the $i$th maximum divided by $M_r$, then
+  by \hyperlink{jump.step.T-power-upper.1}{Step~1} and~\eqref{E:power-edge-size}, covering the larger box
+  by $O(m)$ intervals of radius $r/m$ gives
+  \[
+    Z_i\longrightarrow0\text{ in probability},\qquad
+    \E Z_i^\edgeorder\le C m^{1-a\edgeorder}.
+  \]
+  On expanding the $\edgeorder$-th power
+  of the sum all mixed terms tend to zero by independence
+  and convergence of lower moments. The exceptional event
+  contributes $o(1)$ to the normalized moment of $X_r$ by~\eqref{E:power-path-exp}. Thus,
+  \[
+    \limsup_{r\to\infty}\sup_{T\ge r}\E[(X_r/M_r)^\edgeorder]\le C m^{2-a\edgeorder}.
+  \]
+  For $Y_r$ join flat winners backwards on the pieces.
+  Their positive shortfalls are independent by translation
+  and fresh clocks. The same argument gives the bound
+  $m^{1-a\edgeorder}$. Since $a\edgeorder=5$, letting $m \to \infty$ gives
+  \[
+    \|X_r\|_\edgeorder+\|Y_r\|_\edgeorder=o(M_r).
+  \]
+
+  If $K(T)$ were unbounded, take a sequence of horizons
+  with $K(T)\to\infty$. Choose $r \le T$ at which the larger
+  norm is at least $M_r/2$. Then $r \to \infty$ by the bounded
+  moments on bounded time intervals, a contradiction.
+
+  \medskip
+  \noindent\textit{Step 3.~}Since centring at the mean costs at most twice
+  the first moment about $r\stickyvalue$, boundedness of $K(T)$
+  and~\eqref{E:power-first} would give
+  \[
+    c\,r^{1/4}/\log^2(2+r)\le\stickydev_r(0)\le C_\alpha r^{1/16}
+  \]
+  even at the Brownian endpoint. Thus, \eqref{E:power-edge} is impossible at
+  every fraction. Equality $g_\alpha(1)-g_\alpha(0)=1$
+  would give \eqref{E:power-edge} by convexity, evenness
+  and the Lipschitz bound. Continuity in $\alpha$ from
+  Lemma~\ref{L:power-score} and compactness now give
+  \eqref{E:power-strict}. Apply Proposition~\ref{P:power-chord}
+  with $z = 1$ and the margin $\omega$ just obtained to get
+  \eqref{E:power-saving}.
+
+  At zero slope this gives $\scaledvar_\alpha(s)\le C s^{1-2\gamma}$
+  for $s\ge1$. For $s\le1$ use $\scaledvar_\alpha(s)\le Cs$ from~\eqref{E:power-score-mgf}. Divide by $\alpha$ at positive
+  fractions and use $V_0(t)=t$ in physical time at zero fraction.
+  This proves Theorem~\ref{T:power-upper}.
+\end{proof}
+
+\section{Stationary gradients and the speed}\label{S:power-stationary}
+
+A profile is now given by its heights
+before the spatial slope is subtracted, with the mean S reward
+still subtracted. Its gradients are the differences of successive
+heights, right minus left. From the straight start of slope $\vartheta$
+write
+\begin{equation}\label{E:gradient-score}
+  w_s^\vartheta(i)=\vartheta+G_s(\vartheta,i+1)-G_s(\vartheta,i).
+\end{equation}
+A change of all heights by a common constant has no effect on
+the gradients. We pin a profile by setting its height at zero
+equal to zero. We first obtain invariant laws by averaging
+over the age. This will suffice for strict convexity.
+For the averaging construction see Chatterjee~\cite{chatterjee:21:existence}
+and Chapter~\ref{S:neighbours}. Compare also Section~6
+of the draft~\cite{ballistic-kpz:26:draft} at full stickiness and zero slope.
+
+\begin{lemma}[Stationary gradients]\label{L:power-invariant}
+  For every $0\le\alpha\le1$ and $\vartheta\in\mathbb{R}$,
+  \begin{equation}\label{E:power-gradient}
+    \sup_{s\ge0}\E|w_s^\vartheta(0)-\vartheta|\le4\stickyvelocity(\vartheta)+2|\vartheta|.
+  \end{equation}
+  The gradient laws averaged over $0 \le s \le T$ are tight on
+  each finite set. Suppose $\vartheta$ is interior to no interval on
+  which $\stickyvelocity$ is affine. Every local limit as $T \to \infty$ is
+  stationary in space and invariant in time. For its pinned
+  profile $P$,
+  \begin{equation}\label{E:power-spatial-mean}
+    \E\max_{|j|\le m}|P(j)-\vartheta j|=o(m).
+  \end{equation}
+  With independent future clocks and noises the mean height
+  gain in time $s$ at each site is $s \stickyvelocity(\vartheta)$.
+\end{lemma}
+
+Two facts will be useful. Common clocks contract the mean absolute
+difference of the gradients. Spatial averaging of a limiting law
+gives a slope, possibly random. The last step will use the speed
+to identify this slope.
+
+\begin{prooflemma}[Contraction at a bond]\label{L:power-contraction}
+  Start two gradient fields with a jointly translation invariant
+  law and finite first moments. Use common future clocks and
+  noises independent of that pair. For any bond $i$ and $s\ge0$,
+  \[
+    \E|w_s(i)-\widetilde{w}_s(i)|\le\E|w_0(i)-\widetilde{w}_0(i)|.
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  The additive noises cancel in the height difference. At an
+  E update write $x, y, z$ for the three old height differences
+  in spatial order. The new middle difference $y'$ lies between
+  their extremes, so
+  \[
+    |x-y'|+|y'-z|\le |x-y|+|y-z|.
+  \]
+  This is the sum over the two affected bonds. By translation
+  the expected change of this sum gives the rate of change at a
+  single bond. The argument is integrable on
+  bounded time intervals. Indeed, sum the absolute initial
+  gradients on the independent search interval and use
+  \eqref{E:power-path-exp} for the subsequent rewards.
+  This proves Lemma~\ref{L:power-contraction}.
+\end{proof}
+
+Return to the straight start. For gradients $w$ the E gain at $i$ is
+$q_i=\max\{d,-w(i-1),w(i)\}$. For $T > 0$ let $\mu_T$
+be the gradient law at a uniform age on $[0,T]$ from
+the straight start.
+Since the additive noise has mean zero and the E rate is one,
+\begin{equation}\label{E:power-gain-rate}
+  \E_{\mu_T}q_0=m_T(\vartheta)/T\le \stickyvelocity(\vartheta),\qquad
+  \E_{\mu_T}|w(0)|\le2\stickyvelocity(\vartheta).
+\end{equation}
+Indeed, integrate the expected gain at an E point by
+conditioning on its arrival and use the superadditivity
+bound of Lemma~\ref{L:power-score} for the first inequality.
+The second inequality follows
+by translation and the two gradient terms in the maximum.
+
+\begin{prooflemma}[The spatial average]\label{L:power-average}
+  Let $\mu$ be a spatially stationary gradient law with
+  finite first moments and $P$ its pinned profile.
+  The averages of consecutive bonds on either side of zero
+  converge in $L^1$ to the same $A$, with $\E A=\E_\mu w(0)$.
+  Moreover,
+  \begin{equation}\label{E:power-random-mean}
+    \E\max_{|j|\le m}|P(j)-Aj|=o(m).
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  For a bounded variable, in $L^2$
+  the closed span of shift differences is the orthogonal
+  complement of the shift invariant functions. Telescope
+  on differences and then approximate. Truncation gives the
+  assertion for integrable variables, with $\E A=\E_\mu w(0)$.
+
+  Divide the interval into blocks of fixed length $k$. The
+  sum of the absolute centred increments over complete blocks
+  has mean at most $C(1+m/k)o(k)$ as $k \to \infty$. Write $V_i$
+  for the variation within block $i$ after subtracting the slope
+  $A$. At fixed $k$,
+  \[
+    \E\max_i V_i\le\epsilon m + C(1+m/k)\E(V_0-\epsilon m)_+,
+  \]
+  since the $V_i$ are identically distributed and integrable.
+  Divide by $m$, let $m \to \infty$ and then $\epsilon\downarrow0$.
+  Thus, $\E\max_i V_i=o(m)$. Now take $k$ large. The same
+  argument works after pinning at any other site.
+  This proves Lemma~\ref{L:power-average}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-invariant}]
+  We bound the gradients, take a limit of the averages in time
+  and use equality in the convexity bound for the speed.
+
+  \medskip
+  \noindent\textit{Step 1.~}Apply Lemma~\ref{L:power-contraction} at duration $s$ to the profile of
+  age $r$ and the straight profile of the same slope. It gives
+  \[
+    \E|w_{r+s}^\vartheta(0)-\vartheta|
+    \le\E|w_r^\vartheta(0)-\vartheta|+\E|w_s^\vartheta(0)-\vartheta|.
+  \]
+  Average the split at fixed $r + s$ and use
+  \eqref{E:power-gain-rate}. Writing $t = r + s > 0$, we get
+  \[
+    \E|w_t^\vartheta(0)-\vartheta|
+    \le 2\E_{\mu_t}|w(0)-\vartheta|\le4\stickyvelocity(\vartheta)+2|\vartheta| ,
+  \]
+  which proves \eqref{E:power-gradient}. For $t = 0$ the left side is zero.
+
+  \medskip
+  \noindent\textit{Step 2.~}By~\eqref{E:power-gain-rate} choose compact intervals
+  at the coordinates $i\in\Z$ so the respective escape
+  probabilities are at most $\epsilon 2^{-|i|}/3$. Thus,
+  the probability of leaving their product is at most
+  $\epsilon$, uniformly in $T$.
+
+  To obtain a law on the whole sequence, map each real
+  coordinate continuously and increasingly onto $(0,1)$.
+  At level $k$ divide the coordinates $|i|\le k$ into
+  dyadic intervals of length $2^{-k}$, assigning boundary
+  points consistently. Along a diagonal subsequence all
+  the cell probabilities converge. Their limits add under
+  refinement. Draw nested cells using these probabilities
+  and then the ratios of child to parent probabilities,
+  ignoring parents of mass zero. Their closures determine
+  one point in $[0,1]^\Z$.
+
+  Expectations of continuous
+  cylinder functions on this cube converge to those at
+  the point by uniform approximation on the cells.
+  The escape bounds exclude the endpoints almost surely,
+  by testing continuous cutoffs beyond compact intervals
+  and letting $\epsilon$ decrease to zero. Undo the map
+  to obtain a law $\mu$ on $\mathbb{R}^\Z$. The same cutoffs
+  give convergence for bounded continuous tests of finitely
+  many real coordinates.
+
+  Translation invariance passes to the limit. So does
+  invariance under the dynamics. For a bounded continuous
+  function $\phi$ of finitely many gradients, let $P_s\phi$
+  denote its expected value after time $s$. Shifting the time
+  average gives
+  \[
+    |\E_{\mu_T}P_s\phi-\E_{\mu_T}\phi|
+    \le (2s/T)\|\phi\|_\infty .
+  \]
+  For the first expectation
+  we can truncate each search to a fixed box with an error
+  uniform in the initial heights. The truncated evolution
+  depends continuously on finitely many initial heights.
+  This lets us pass to the limit first at fixed box size.
+
+  \medskip
+  \noindent\textit{Step 3.~}Pass \eqref{E:power-gain-rate}
+  to the limit first for $|w(0)|\wedge K$ and let $K$ increase.
+  Thus, $\E_\mu|w(0)|\le2\stickyvelocity(\vartheta)$.
+  Write $a_0=\E_\mu w(0)$ and use the random slope $A$ of
+  Lemma~\ref{L:power-average}.
+  Invariance gives expected gain $s\E_\mu q_0$ in time $s$.
+  On the same clocks replace $P(j)$ by $Aj$. This changes
+  the expected output by $o(s)$ by~\eqref{E:power-random-mean}
+  at the independent search radius, of mean $O(1+s)$.
+  For fixed $u$ and $s > 0$, staying at zero, superadditivity
+  and Lemma~\ref{L:power-score} give
+  \[
+    0\le m_s(u)/s\le \stickyvelocity(u)\le \stickyvelocity(0)+|u|.
+  \]
+  Thus, dominated convergence gives $\E_\mu q_0=\E \stickyvelocity(A)$.
+
+  The nonnegative functions $q_0-w(0)$ and $q_0+w(-1)$
+  pass to the limit by lower semicontinuity of their means.
+  Since $\E_{\mu_T}w(0)=\vartheta$, we have
+  \[
+    \stickyvelocity(\vartheta)\ge \E \stickyvelocity(A)+|\vartheta-a_0|
+    \ge \stickyvelocity(a_0)+|\vartheta-a_0|\ge \stickyvelocity(\vartheta).
+  \]
+  If $a_0 \ne \vartheta$, equality forces slope $1$ or $-1$ on the
+  segment from $a_0$ to $\vartheta$ and on the whole ray beyond
+  $\vartheta$ by convexity and the Lipschitz bound. This contradicts
+  the hypothesis on $\vartheta$. Hence, $a_0 = \vartheta$. Equality in Jensen's
+  inequality gives $A = \vartheta$ almost surely. Otherwise a supporting
+  line agrees with $\stickyvelocity$ at points on both sides of $\vartheta$.
+  Now use \eqref{E:power-random-mean} and the gain identity.
+  This proves Lemma~\ref{L:power-invariant}.
+\end{proof}
+
+\section{What an affine interval would imply}\label{S:power-affine}
+
+Suppose $\stickyvelocity$ is affine with slope $\nu$ on $[\vartheta_-,\vartheta_+]$,
+where $\vartheta_-<\vartheta_+$. Fix $u$ strictly between the endpoints
+and $0<h\le1$ with $[u-h,u+h]\subset[\vartheta_-,\vartheta_+]$.
+We use the same rewards for all these slopes. In a time
+interval of length $s$ write
+\begin{equation}\label{E:power-affine-score}
+  \begin{aligned}
+    P_s^\theta(x,y)&=Q_s(x,y)+(u+\theta)(x-y)-s[\stickyvelocity(u)+\nu\theta],\\
+    Z_s^\theta(y)&=\max_x P_s^\theta(x,y).
+  \end{aligned}
+\end{equation}
+Here $\vartheta_-\le u+\theta\le \vartheta_+$. Spatial extrema are over
+integer sites. The deterministic terms add when pieces of
+a path are joined. In the rest of this section the constants
+may depend on the specified slopes and fraction.
+
+Put $\beta = 3/4$ and, for real durations, set
+\begin{equation}\label{E:power-affine-size}
+  a(s)=1+\sup_{0\le j\le s}\E|Z_j^0(0)|,\qquad
+  D(T)=\sup_{s\ge T}(T/s)^\beta a(s)\quad(T\ge1).
+\end{equation}
+By Lemma~\ref{L:power-score}, $1\le D(T)\le C\sqrt{T\log(2+T)}$.
+The function $D$ is nondecreasing since $a$ is. Also
+$D(kT)\le k^\beta D(T)$ for $k\ge1$. Write $D=D(T)$ when
+the horizon is fixed.
+
+We use Harris's inequality for increasing functions of
+independent coordinates. See~\cite[Eq.~(3.1)]{berg.kesten:85:inequalities} for
+events and~\cite[Theorem~1.4]{last.penrose:11:poisson} for Poisson points.
+We give the approximation including the Brownian increments.
+
+\begin{lemma}[Paths inside an affine interval]\label{L:power-affine-paths}
+  Let $T$ be sufficiently large and $0 \le s \le T$. Take
+  suffixes of lengths $\suffixage\le s$ with a common deterministic
+  final time.
+  For any deterministic interval $I$ of length $D$ and $z\ge1$,
+  \begin{equation}\label{E:power-affine-tails}
+    \begin{aligned}
+      \mathbb{P}\left\{\sup_{\substack{0\le \suffixage\le s,\ y\in I\\ x\in\Z}}
+      \left[P_\suffixage^0(x,y)+\tfrac h2|x-y-\nu \suffixage|\right]>zD\right\}
+      &\le C e^{-cz},\\
+      \mathbb{P}\{Z_s^0(0)<-zD\}&\le C e^{-cz}.
+    \end{aligned}
+  \end{equation}
+  For each $\theta=0,\pm h/4$, with probability at least
+  $1/2$ a maximizing path to zero has centred reward at least
+  $-CD$ and stays within $CD$ of $\nu \suffixage$ at every backward
+  age $\suffixage\in[0,s]$. Both positions at a jump are included.
+  Further, $D(T)\to\infty$, and at arbitrarily large $T$,
+  \begin{equation}\label{E:power-affine-times}
+    D(T)=1+\E|Z_T^0(0)|.
+  \end{equation}
+\end{lemma}
+
+The two nearby slopes give a penalty for displacement from
+$\nu\suffixage$. We first obtain a bound on one box, then
+repeat it at successive stopping times. To control a whole path
+we need a second estimate, read forwards from the other end.
+Throughout we use the slopes and the horizon in~\eqref{E:power-affine-score} and~\eqref{E:power-affine-size}.
+
+\begin{prooflemma}[A score on one box]\label{L:power-affine-box}
+  Use the affine interval of~\eqref{E:power-affine-score}
+  of slope $\nu$, with $0<h\le1$ and $[u-h,u+h]$ in that
+  interval. Take $D=D(T)$ from~\eqref{E:power-affine-size}.
+  For $T\ge1$, $0 \le s \le T$, $|\theta|\le h$ and $y\in\Z$,
+  we have $\E|Z_s^\theta(y)|\le CD$.
+
+  Now fix $M$ sufficiently large and take $T$ sufficiently
+  large depending on $M$. Put $L=\lceil MD\rceil$. For
+  $0 \le s \le T$, each deterministic interval $J$ of length $L$
+  and $\theta=\pm h$,
+  \begin{equation}\label{E:power-affine-box}
+    \mathbb{P}\{\max_{y\in J} Z_s^\theta(y)>C_0L\}\le C/M .
+  \end{equation}
+  Read backwards from $J$ at a common deterministic final
+  time. Include a launch just read in the suffix. The probability
+  of stopping by age $s$ is at most $C/M$, where we stop when
+  \[
+    \max_{\theta=\pm h}\max_{y\in J} Z_{\suffixage}^\theta(y)
+    \ge (C_0+2)L
+  \]
+  first holds at backward age $\suffixage$.
+\end{prooflemma}
+
+\begin{proof}
+  We pass from one site to the box by extending a path to a
+  fixed output on fresh clocks.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-affine-box.1}\textit{Step 1.~}For $|\theta|\le h$, let $X=Z_s^\theta(y)$ and
+  $Y=Z_s^{-\theta}(y)$. They have nonpositive means by
+  the superadditivity bound of Lemma~\ref{L:power-score}
+  for every $s\ge0$. For $s \le T$ we get
+  \[
+    X+Y\ge 2Z_s^0(y),\qquad
+    \E|X+Y|\le 2\E(-X-Y)_+\le4D,\qquad -\E X\le2D .
+  \]
+  The two scores are positively associated. Indeed, restrict first to finitely
+  many sites and a time grid with independent noise increments
+  and independent E counts. At each grid time insert the E
+  points in a fixed order. An extra point permits a stay with
+  nonnegative gain. Each noise increment enters nondecreasingly.
+  Increasing tests of independent variables have nonnegative
+  covariance by conditioning on one variable at a time and
+  using two independent copies for the scalar inequality.
+
+  Pass with bounded continuous tests to finer grids and then
+  to the line. The restricted set of E times is finite,
+  Brownian paths are continuous and S jumps avoid E times
+  almost surely. By truncation and approximation of the
+  indicator from below,
+  \[
+    \E(X-\E X)_+
+    \le\E[\mathbf1_{\{X>\E X\}}(X+Y-\E(X+Y))]\le8D .
+  \]
+  This gives $\E|Z_s^\theta(y)|\le CD$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Extend from a maximizing site through $8L$ fresh
+  time units to the site nearest the centre of $J$. Move
+  at the E arrivals at successive target sites. The waits
+  have mean one, so with probability at least $3/4$ the moves
+  fit. Given these E clocks the noise along this path has
+  mean zero and variance at most $8L$. Its probability of
+  falling below $-8L$ is at most $1/(8L)$. Stays at E points
+  give nonnegative reward.
+
+  Thus, with probability at least
+  $1/2$ the centred extension costs at most $C_1 L$. At the
+  prescribed output $y_*$, for $C_0 = C_1 + 1$,
+  \[
+    \tfrac12\mathbb{P}\{\max_{y\in J} Z_s^\theta(y)>C_0 L\}
+    \le \mathbb{P}\{Z_{s+8L}^\theta(y_*)>L\}
+    \le C D(2T)/L .
+  \]
+  Here $s+8L\le2T$ for large $T$, so \hyperlink{jump.step.L-power-affine-box.1}{Step~1} at horizon $2T$
+  and $D(2T)\le2^\beta D$ prove \eqref{E:power-affine-box}.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-affine-box.3}\textit{Step 3.~}In this box stop backwards when the maximum for either
+  slope first reaches $(C_0+2)L$. By the first moment bound
+  a maximizing path at the chosen slope extends through
+  the remaining fresh prefix at loss at most $L$ with
+  probability at least $1-C/M$. On success the score
+  exceeds $C_0 L$ even after this loss. Hence, by~\eqref{E:power-affine-box} the probability of stopping is
+  at most $C/M$, also for any shorter deterministic horizon.
+
+  Read the increments from the later end for these stops.
+  At a launch include the just read point in the suffix.
+  The corresponding forward convention includes it in the
+  prefix. Independence of fresh increments at a bounded
+  stop follows by rounding the stop up on dyadic grids and
+  passing to the limit on every finite set of sites.
+
+  In reverse time the straight maximum has only upward
+  jumps, of size at most $1+|u|+h$, since an E choice at
+  the earliest end can improve the straight input by at
+  most this amount. At positive fraction the S jump is
+  at most one. The continuous part includes the centring
+  drift. Both limits at a jump are covered by the bounds
+  with this allowance.
+  This proves Lemma~\ref{L:power-affine-box}.
+\end{proof}
+
+\begin{prooflemma}[Consecutive stops]\label{L:power-affine-stops}
+  Use the affine interval, $D$ and the backward test of
+  Lemma~\ref{L:power-affine-box}. For all sufficiently large $T$,
+  $0 \le s \le T$, deterministic
+  intervals $I$ of length $D$ and $z\ge1$, both bounds in~\eqref{E:power-affine-tails} hold with a common deterministic
+  final time.
+\end{prooflemma}
+
+\begin{proof}
+  For the upper tail we count lists of boxes, with a fresh
+  test at each box. For the lower tail we can restart from
+  a single site. Fix $M$ large enough for the count in \hyperlink{jump.step.L-power-affine-stops.1}{Step~1},
+  then take $T$ sufficiently large in terms of $M$.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-affine-stops.1}\textit{Step 1.~}Take $L$ as in Lemma~\ref{L:power-affine-box}.
+  Partition the line into boxes $B_i$ of width $L$ in
+  the coordinate given by site minus $\nu$ times backward
+  age. Take $B_0$ containing $I$ and fix a rule at boundaries.
+  For each prescribed list $i_0=0,i_1,\ldots,i_{k-1}$ set
+  $\tau_0=0$. At age $\tau_j$ run the test at $\theta=\pm h$
+  from all sites in $(B_{i_j}+\nu\tau_j)\cap\Z$ on the
+  remaining fresh interval. The test alone determines the
+  next stop $\tau_{j+1}$. If it gives no stop, end the list.
+  Thus, no choice of a path enters these stopping times.
+
+  A path witnesses one of the lists by its successive box
+  indices at the cuts. For each completed or last incomplete
+  piece of duration $\suffixage$ from $x$ to $y$, its centred reward
+  at $\theta = 0$ is at most
+  \[
+    C_2 L-h|x-y-\nu \suffixage|.
+  \]
+  Indeed, both scores at offsets $\pm h$ are at most $C_2L$.
+  Write $d_j$ for the displacement relative to $\nu \suffixage$
+  on piece $j$. On the upper tail event with $k$ completed pieces,
+  the triangle inequality gives
+  \[
+    zD<C_2(k+1)L-\tfrac h2\sum_j |d_j|,\qquad
+    \sum_j |d_j|\le 2C_2(k+1)L/h .
+  \]
+  Thus, the sum of the absolute box index changes is at most
+  $C_3(k+1)$. Counting signed changes
+  gives at most $C_4^{k+1}$ lists, independently of $M$.
+  Each prescribed list requires $k$ stops of probability
+  at most $(C/M)^k$ together, by fresh increments.
+
+  Stops
+  cannot accumulate. On a bounded horizon the search and
+  its enlargement by the box width involve finitely many
+  sites. On a sufficiently short interval a stop requires
+  a launch or a Brownian oscillation of fixed positive size.
+  Take $M$ with $C_4 C/M\le1/2$ before fixing the threshold
+  for $T$. Summing over $k$, the probability
+  in the first line of~\eqref{E:power-affine-tails} is at most
+  \[
+    \sum_{k:\ C_2(k+1)L>zD} C_4^{k+1}(C/M)^k\le C e^{-cz}.
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}From one site $y$ take the infimum of the backward ages
+  at which the best centred suffix at offset zero is strictly
+  below $-AD$, for $A$ large. Do not stop if the set is empty.
+  By right continuity and the absence of downward jumps,
+  at a finite stop the value is exactly $-AD$ with the launch
+  convention above. Except on an event of probability
+  $Ce^{-cA}$, every path at the stop of age $\suffixage$
+  has centred reward at most
+  \[
+    \min\{-AD,AD-(h/2)|x-y-\nu \suffixage|\}.
+  \]
+  This uses the first line of~\eqref{E:power-affine-tails}.
+  On the remaining fresh prefix the reward to $x$ is at
+  most $AD/4+(h/8)|x-y-\nu \suffixage|$ simultaneously for all $x$,
+  except at the same probability cost. Sum the first line
+  over boxes of length $D$ about $y+\nu \suffixage$. With
+  $v=h|x-y-\nu \suffixage|$ the combined bound is
+  \[
+    \min\{-AD,AD-v/2\}+AD/4+v/8\le -AD/4 .
+  \]
+  Such a shortfall has probability at most $4/A$ by~\eqref{E:power-affine-size}.
+  Choose $A$ to make the probability of stopping below $1/2$
+  uniformly over the remaining horizons. Restart at a
+  maximizing start after each stop. Joining these paths loses
+  at most $AD$ per piece. The geometric bound on the number
+  of stops proves the lower tail.
+  This proves Lemma~\ref{L:power-affine-stops}.
+\end{proof}
+
+The next estimate controls the part of a path before the cut.
+
+\begin{prooflemma}[The prefix]\label{L:power-affine-prefix}
+  Use the affine interval and $D$ of Lemma~\ref{L:power-affine-box}.
+  Read forwards, including a launch just read in the prefix.
+  For all sufficiently large $T$, $0 \le s \le T$, $\theta=0,\pm h/4$,
+  $i\in\Z$ and $z\ge1$,
+  \[
+    \mathbb{P}\left\{\sup_{\substack{0\le \suffixage\le s\\
+    |x-\nu \suffixage-iD|\le D}} Z_{s-\suffixage}^\theta(x)>zD\right\}
+    \le C e^{-cz}.
+  \]
+  Here all prefixes start at the same deterministic time.
+\end{prooflemma}
+
+\begin{proof}
+  Stop forwards at such a score. Test the site $y_*$ nearest $iD$
+  at time $s+C_5D$.
+  In the last $\suffixage$ time units use the
+  straight winner at offset zero. With probability at least
+  $3/4$ it starts within $C_6D$ of $iD+\nu \suffixage$ and loses
+  at most $C_6D$ in centred score, including the change to
+  offset $\theta$, by Lemma~\ref{L:power-affine-stops}. Choose
+  $C_5$ large enough that the intervening interval connects
+  the sites with loss at most $C_7D$ with probability at least
+  $3/4$, as in~\eqref{E:power-affine-box}.
+
+  Both intervals are fresh with lengths known at the stop.
+
+  Thus, for large $z$,
+  \[
+    \tfrac12\mathbb{P}\{\text{stop}\}
+    \le \mathbb{P}\{Z_{s+C_5D}^\theta(y_*)>(z-C_6-C_7)D\}
+    \le C e^{-cz}.
+  \]
+  Use the first line of~\eqref{E:power-affine-tails} with horizon
+  $2T$, since $|\theta|\le h/4$ and $D(2T)\le2^\beta D$.
+  One may first stop on finite grids with spatial radius
+  $2D$ and slack in the threshold, then take dense grids
+  to include both limits at every jump.
+  This proves Lemma~\ref{L:power-affine-prefix}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-affine-paths}]
+  Lemma~\ref{L:power-affine-stops} gives \eqref{E:power-affine-tails}.
+  It remains to control a whole path and to choose the times.
+
+  \medskip
+  \noindent\textit{Step 1.~}Fix $\theta=0,\pm h/4$ and output zero.
+  By the first moment bound the best centred reward is at
+  least $-AD$ with probability at least $1-C/A$. Except at
+  cost $Ce^{-cA}$, the suffix reward through site $x$ at
+  backward age $\suffixage$ is at most $AD-(h/4)|x-\nu \suffixage|$ by~\eqref{E:power-affine-tails}.
+
+  Use Lemma~\ref{L:power-affine-prefix} for $z=A+(h/8)|i|$
+  and sum over $i$. When $|x-\nu \suffixage-iD|\le D$, the full
+  score through $x$ is at most
+  \[
+    AD-(h/4)|x-\nu \suffixage|+(A+(h/8)|i|)D
+    \le (2A+h/8)D-(h/8)|x-\nu \suffixage| .
+  \]
+  Thus, on a maximizing path of score at least $-AD$ we have
+  $|x-\nu \suffixage|\le CD$ at every cut. For fixed $A$ large
+  enough the probability is at least $1/2$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Since $2\E|Z_T^0(0)|\ge \stickydev_T(u)$, \eqref{E:power-first}
+  gives $a(T)\to\infty$. For any $T\ge1$ maximize
+  $s^{-\beta}a(s)$ on $[T,\infty)$. This function tends
+  to zero and is continuous. Indeed, there are no jumps
+  at fixed times and the bounded duration suprema are
+  integrable. On $[0,B]$ let $K$ be the maximum E depth.
+  Bound the absolute centred scores by
+  \[
+    B|\stickyvelocity(u)|+(1+|u|)K+(1+K)\sum_i\operatorname{osc}_{[0,B]} \drivenoise_i^\alpha ,
+  \]
+  where the sum runs over the search box and $\drivenoise_i^\alpha$ is the
+  centred additive noise at site $i$. Condition on the E search and use its
+  factorial tail and the finite second moments of the
+  noise suprema. At a maximizing $s$
+  take a time $t \le s$ realizing $a(s)$. Then $a$ is constant
+  on $[t,s]$, so $D(t)=a(t)$ when $t\ge1$. Such $t$ tend
+  to infinity with $T$, proving \eqref{E:power-affine-times}.
+  This proves Lemma~\ref{L:power-affine-paths}.
+\end{proof}
+
+\begin{proposition}[Strict convexity near zero]\label{P:power-strict}
+  For $0\le\alpha\le1$, every nontrivial affine interval of
+  $g_\alpha$ is contained in an affine ray. There is an absolute
+  $\convexradius>0$ such that every $g_\alpha$ is strictly convex on
+  $[-\convexradius,\convexradius]$. For each fixed $0<h\le \convexradius$,
+  \begin{equation}\label{E:power-strict-convex}
+    \inf_{\substack{0\le\alpha\le1\\|u|\le \convexradius-h}}
+    [g_\alpha(u+h)+g_\alpha(u-h)-2g_\alpha(u)]>0.
+  \end{equation}
+\end{proposition}
+
+We first exclude an affine interval with two finite ends.
+Their stationary profiles control each displacement of a path.
+This leaves too few choices for a long path to attain the
+reward in Lemma~\ref{L:power-affine-paths}.
+
+Take the whole contact set with a supporting line that
+contains a nontrivial affine interval. If it has two finite
+endpoints $\vartheta_-,\vartheta_+$, each is interior to no affine interval.
+Indeed, two such lines agreeing on a nontrivial interval
+are the same. Thus, Lemma~\ref{L:power-invariant} gives a
+stationary law at each endpoint. We show this is impossible.
+
+\begin{prooflemma}[The two endpoint laws]\label{L:power-affine-ends}
+  Suppose the whole contact set with a supporting line of
+  slope $\nu$ is $[\vartheta_-,\vartheta_+]$ with two distinct finite ends.
+  Use \eqref{E:power-affine-score} and~\eqref{E:power-affine-size}
+  inside it. At each end $\vartheta$ take a stationary start
+  $\vartheta x+f_\vartheta(x)$ from Lemma~\ref{L:power-invariant}, pinned
+  at zero. We may take the starts independent. Run both on
+  the same fresh clocks and noises and call their heights
+  $H_T^\vartheta$. With $b=\lfloor T\nu\rfloor$ put
+  \[
+    Y_\vartheta=\frac{H_T^\vartheta(0)-T\stickyvelocity(\vartheta)-f_\vartheta(b)}{D}.
+  \]
+  Both variables have mean zero. For each endpoint and every
+  fixed $0 < A < \infty$, simultaneously for $|y|\le AD$ and $|x-T\nu|\le AD$,
+  \begin{equation}\label{E:power-affine-ends}
+    Y_\vartheta\ge P_T^{\vartheta-u}(x,y)/D-R_\vartheta(A,T),
+    \qquad \E|R_\vartheta(A,T)|\longrightarrow0.
+  \end{equation}
+  The negative parts of $Y_\vartheta$ are uniformly integrable as
+  $T \to \infty$.
+\end{prooflemma}
+
+\begin{proof}
+  A path from $x$ to $y$ gives
+  \[
+    H_T^\vartheta(y)\ge \vartheta x+f_\vartheta(x)+Q_T(x,y).
+  \]
+  By affinity and~\eqref{E:power-affine-score} we can therefore take
+  \[
+    R_\vartheta(A,T)=\frac1D\left(
+    \max_{|x-T\nu|\le AD}|f_\vartheta(x)-f_\vartheta(b)|
+    +\max_{|y|\le AD}|H_T^\vartheta(y)-H_T^\vartheta(0)-\vartheta y|
+    \right).
+  \]
+  Translate the initial increments by $b$ and use
+  \eqref{E:power-spatial-mean} on radius $\lceil AD\rceil+1$.
+
+  To bound the negative part, let $X_*$ be the random start
+  of a straight winner at slope $u$ to zero.
+  Its centred reward $Z_T^0(0)$ and its displacement
+  error about $T\nu$ have exponential tails on scale $D$ by~\eqref{E:power-affine-tails}. For this path,
+  \[
+    D Y_\vartheta\ge Z_T^0(0)+(\vartheta-u)(X_*-T\nu)
+    +f_\vartheta(X_*)-f_\vartheta(b).
+  \]
+  The initial centred difference from the pin
+  $\lfloor T\nu\rfloor$, divided by $D$, tends to zero
+  in $L^1$ at this random start. Indeed, within $AD$
+  use \eqref{E:power-spatial-mean}. Farther away
+  condition on the path, independent of the input. Bound
+  the mean absolute error by the distance times the mean
+  absolute centred gradient. Then increase $A$.
+  This proves Lemma~\ref{L:power-affine-ends}.
+\end{proof}
+
+\begin{prooflemma}[A cost for displacement]\label{L:power-affine-cost}
+  In the setting of Lemma~\ref{L:power-affine-ends}, let
+  $Y(\theta)$ be the convex combination of $Y_{\vartheta_-}$ and
+  $Y_{\vartheta_+}$ with coefficients giving $u + \theta$ from
+  $\vartheta_-,\vartheta_+$. For $\theta=\pm h/4$,
+  \begin{equation}\label{E:power-affine-combination}
+    \E|Y(\theta)|\longrightarrow0 .
+  \end{equation}
+  For fixed $A$,
+  \begin{equation}\label{E:power-affine-cost}
+    \E\left(\sup_{\substack{|y|\le AD\\ |x-T\nu|\le AD}}
+    \left[P_T^0(x,y)+\tfrac h4|x-y-T\nu|\right]\right)_+=o(D).
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  We find one good piece on a long path, then try disjoint
+  translates of the strip containing that piece.
+
+  \medskip
+  \noindent\textit{Step 1.~}Fix an offset $\theta=\pm h/4$ and $\epsilon > 0$.
+  Choose an integer $k$ with $Ck^\beta<\epsilon k$ for $C$ in
+  Lemma~\ref{L:power-affine-paths}. With probability at
+  least $1/2$ a path over time $kT$ stays within
+  $C k^\beta D$ of $\nu \suffixage$ at every backward age $\suffixage$
+  and earns at least $-C k^\beta D$ in centred reward,
+  since $D(kT)\le k^\beta D$. One of its $k$ pieces of
+  length $T$ earns at least $-\epsilon D$.
+
+  Translate its deterministic centre at the output end
+  to within one of zero. By the union bound over pieces,
+  in a fresh interval of length $T$ the probability of
+  some path scoring this well within $(Ck^\beta+2)D$
+  of the line $\suffixage\mapsto\nu \suffixage$ is at least $1/(2k)$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Make this test on $m$ disjoint spatial translates of
+  the strip separated by more than two sites. The tests
+  are independent since a restricted path uses only the
+  increments and E choices there, including both positions
+  at a jump. For fixed $m, k$ put these strips side by side
+  so all endpoints satisfy the restrictions in~\eqref{E:power-affine-ends} for one fixed $A$. On any
+  success take the convex combination of the two bounds of
+  Lemma~\ref{L:power-affine-ends}. By affinity,
+  \[
+    Y(\theta)\ge -\epsilon-\max_{\vartheta=\vartheta_\pm}|R_\vartheta(A,T)|.
+  \]
+  Hence,
+  \[
+    \limsup_{T\to\infty}\mathbb{P}\{Y(\theta)<-2\epsilon\}
+    \le(1-1/(2k))^m .
+  \]
+  Send $m$ to infinity. Uniform integrability of the
+  negative parts and zero means give
+  \eqref{E:power-affine-combination}.
+
+  \medskip
+  \noindent\textit{Step 3.~}For the two signs take these same combinations in~\eqref{E:power-affine-ends}. Since
+  \[
+    \max_{\theta=\pm h/4}P_T^\theta(x,y)
+    =P_T^0(x,y)+\tfrac h4|x-y-T\nu|,
+  \]
+  the first assertion and the bound on the remainders give
+  \eqref{E:power-affine-cost}.
+  This proves Lemma~\ref{L:power-affine-cost}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{P:power-strict}]
+  We use Lemma~\ref{L:power-affine-cost} twice. The first use
+  gives a negative mean on small boxes at selected times.
+  The second bounds the number of lists of boxes a path can visit.
+
+  \medskip
+  \noindent\jumpmark{step.P-power-strict.1}\textit{Step 1.~}By~\eqref{E:power-affine-tails} a winner at offset zero
+  to zero starts within $AD$ of $T\nu$ except with probability
+  $Ce^{-cA}$. Its positive centred reward divided by $D$
+  is uniformly integrable. Use \eqref{E:power-affine-cost} on the
+  box and then increase $A$ to obtain $\E(Z_T^0(0))_+=o(D)$.
+  At the times of~\eqref{E:power-affine-times},
+  \[
+    \E Z_T^0(0)=2\E (Z_T^0(0))_+-(D-1)\le -cD
+  \]
+  for large $T$. For a sufficiently
+  small fixed $\rho > 0$, the maximum of $Z_T^0$ on any
+  interval of radius $\rho D$ still has mean at most
+  $-cD/2$. Sum the absolute centred increments
+  $|w_T^u(i)-u|$ from one end using~\eqref{E:power-gradient}
+  at the fixed age $T$.
+  The maximum divided by $D$ has two exponential tails
+  uniformly in the interval, by~\eqref{E:power-affine-tails}
+  and the lower tail at one site.
+
+  \medskip
+  \noindent\textit{Step 2.~}Fix a large integer $k$. With probability at least $1/2$
+  a path to zero over time $kT$ at offset zero stays within
+  $C k^\beta D$ of $\nu \suffixage$ and has centred reward at least
+  $-C k^\beta D$. At the successive backward cuts let $z_i$
+  be the site minus $iT\nu$, divided by $D$, so $z_0 = 0$.
+
+  Use \eqref{E:power-affine-cost} on each of the $k$ pieces,
+  translated by an integer rounding of its deterministic
+  terminal centre. Take $A=Ck^\beta+2$. With probability
+  tending to one as $T \to \infty$ the centred reward divided
+  by $D$ on every piece and every allowed path is at most
+  \[
+    k^{\beta-1}-(h/4)|z_i-z_{i-1}|.
+  \]
+  The path reward bound therefore gives
+  \[
+    \sum_{i=1}^k|z_i-z_{i-1}|\le C' k^\beta.
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Follow $z_0,\ldots,z_{k-1}$ by a list of centres in
+  $\rho\Z$, starting at zero. Keep the current centre until
+  the distance exceeds $\rho$, then round to the nearest
+  centre. Each change uses at least $\rho/2$ of variation
+  and the sum of the absolute index changes is
+  $O_\rho(k^\beta)$. Recording the times and changes gives
+  at most $\exp(C_\rho k^\beta\log(2+k))$ lists.
+
+  On each prescribed list the sum of the rewards is at most the
+  sum of the $k$ independent interval maxima from \hyperlink{jump.step.P-power-strict.1}{Step~1}.
+  After division by $D$ each such maximum $B_i$ has
+  exponential moments bounded at a common positive and
+  negative parameter and mean at most $-c/2$. Thus, for
+  sufficiently small fixed $\lambda' > 0$,
+  \[
+    \E e^{\lambda' B_i}\le1-\lambda' c/2+C(\lambda')^2
+    \le e^{-\lambda' c/4}.
+  \]
+  Thus, the probability, for one such list, is bounded by
+  \[
+    \mathbb{P}\left\{\sum_i B_i\ge -C k^\beta\right\}
+    \le \exp(\lambda' C k^\beta-\lambda' c k/4)\le e^{-c'k}
+  \]
+  for all large $k$.
+  Choose $k$ so the union
+  bound is below $1/4$, then take $T$ large along
+  \eqref{E:power-affine-times}. This contradicts the path
+  probability and excludes two finite endpoints.
+
+  \medskip
+  \noindent\textit{Step 4.~}The two extreme paths have mean displacements $\pm s$
+  in duration $s$ and their centred additive noises have
+  mean zero, since the paths use only E clocks. Thus,
+  $\stickyvelocity(u)\ge|u|$. By the Lipschitz bound an affine ray must
+  have slope one on the right or minus one on the left.
+  Global affinity is impossible. For $\convexradius=\omega/4$ and
+  $|u|\le \convexradius$, convexity, evenness and~\eqref{E:power-strict}
+  bound every subgradient in absolute value by
+  \[
+    \frac{1-\omega}{1-\convexradius}<1 .
+  \]
+  Hence, no affine ray meets
+  $[-\convexradius,\convexradius]$. This proves strict convexity there.
+  By continuity in Lemma~\ref{L:power-score} the minimum
+  in~\eqref{E:power-strict-convex} is strictly positive.
+  This proves Proposition~\ref{P:power-strict}.
+\end{proof}

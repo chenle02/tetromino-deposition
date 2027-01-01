@@ -1,0 +1,30 @@
+% Chapter 18, composition in L:goe-lattice.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\a in {0/s,5/r,8.5/u,12/t}{
+    \draw[gray,densely dotted] (\x,-.18) -- (\x,2.9);
+    \node[below] at (\x,-.22) {$\a$};
+    }
+    \foreach \y/\a in {0/i,1.25/k,2.5/j}{
+    \node[left] at (-.14,\y) {$\a$};
+    \draw[gray!65] (0,\y) -- (12,\y);
+    }
+    \draw[<->] (.08,3.25) -- node[fill=white] {$(s,r]$} (4.92,3.25);
+    \draw[<->] (5.08,3.25) -- node[fill=white] {$(r,t]$} (11.92,3.25);
+    \draw[sea,line width=1.55pt,->] (0,0) -- (5,0) -- (5,1.25)
+    -- (8.5,1.25) -- (8.5,2.5) -- (12,2.5);
+    \foreach \x/\y in {5/1.25,8.5/2.5}{
+    \fill (\x,\y) circle (2.4pt);
+    }
+    \draw[dashed,thick,->] (5,0) -- (12,0);
+    \node[fill=white] at (8.5,.58) {$K^{\rm lat}_{r,t}(i,j)=-\infty$};
+  \end{tikzpicture}
+  \caption[A launch at the cut]{%
+    Let $k = i + 1$ and $j = i + 2$. The only launches at these three
+    sites in $(s,t]$ are the two sticky launches shown by dots.
+    The solid path reaches $k$ at $r$ and $j$ at $u$. The first
+    move belongs to $(s,r]$. A path still at $i$ just after the
+    cut can wait there (dashes), but cannot reach $j$ by $t$.}
+  \label{F:goe-cut}
+\end{figure}

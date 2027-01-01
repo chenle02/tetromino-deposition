@@ -1,0 +1,40 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=.91cm,y=1cm,>=latex]
+    \fill[sea!7] (4.6,.22) rectangle (6.4,4.65);
+    \foreach \x in {2.8,4.6,6.4,8.2,10}{
+    \draw[dashed,gray] (\x,.12) -- (\x,4.65);
+    }
+    \draw[fill=sea!21,thick] (4.6,2.38) rectangle (6.4,4.08);
+    \draw[->] (-.5,0) -- (12,0) node[right] {Age};
+    \foreach \x/\a in {1/r,2.8/r_0,4.6/{r_0+l},10/{r_0+Kl},11.65/{r+R_0}}{
+    \draw (\x,.07) -- (\x,-.07);
+    \node[below] at (\x,-.1) {$\a$};
+    }
+    \draw[<->] (1,-.84) -- (11.65,-.84) node[midway,fill=white] {$R_0$};
+    \draw[->] (-.5,0) -- (-.5,4.78);
+    \foreach \y/\i in {.64/k,1.36/{k+1},2.38/{x-w},3.23/x,4.08/{x+w}}{
+    \node[left] at (-.5,\y) {$\i$};
+    \draw[gray,densely dotted] (-.49,\y) -- (4.55,\y);
+    }
+    \draw[thick] (-.15,.46) -- (1,.64) -- (2.8,.64)
+    (-.15,1.7) -- (1,1.36) -- (1.91,1.36) -- (1.91,.64);
+    \draw[thick] (2.8,.64) -- (3.21,1.22) -- (3.6,2.25) -- (4.6,3.23)
+    -- (5.48,2.96) -- (6.4,3.47) -- (7.5,3.12) -- (8.2,2.3)
+    -- (9.34,2.66) -- (10,2.15) -- (11.5,2.4);
+    \draw[sea,line width=1.7pt] (4.6,3.23) -- (5,3.81) -- (5.38,3.63)
+    -- (5.86,3.85) -- (6.4,3.23);
+    \foreach \x/\y in {1/.64,1/1.36,2.8/.64,4.6/3.23,6.4/3.23} \fill (\x,\y) circle (1.8pt);
+    \draw[->] (7.22,4.34) -- (5.9,3.91);
+    \node[right,fill=white,inner sep=1.6pt] at (7.18,4.34) {Gain $\ge (b-\delta)l$};
+    \foreach \x in {3.7,5.5,7.3,9.1} \draw[|-|] (\x-.85,4.85) -- (\x+.85,4.85);
+    \node at (6.4,5.26) {$K$ slabs of length $l$};
+  \end{tikzpicture}
+  \caption[A fast return in one of the slabs]{%
+    A change in one slab, shown schematically with four slabs.
+    The two prefixes can reach $k$ by age $r_0$. A best continuation
+    starts the shaded slab at $x$. Only the clocks in the darker box
+    are replaced. The heavy path returns to $x$ before the continuation
+    is chosen anew. Step~1 of the proof of Proposition~\ref{P:fixed-contact} uses the interval of length $R_0$ to mark ages.}
+  \label{F:fixed-slabs}
+\end{figure}

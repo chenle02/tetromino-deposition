@@ -1,0 +1,126 @@
+\section{Two samples with different jobs}\label{S:sim-stationary}
+
+Take independent samples for fitting and testing
+(Figure~\ref{F:calibration-samples}). On each smaller ring
+let $q_L$ be the average of $W^2$ over repetitions and a late
+interval, giving equal weight to equal intervals of mass.
+Compare successive intervals. A slow transient can look flat,
+so look also for the earlier rise to the apparent plateau.
+Chapter~\ref{S:saturation} takes time to infinity at fixed $L$.
+It gives no assurance that a particular run is long enough.
+
+\input{figures/21-samples}
+
+\section{Two exponents from the approach to saturation}\label{S:sim-exponents}
+
+Allow a constant contribution to the squared width, as in
+the intrinsic width of Barab\'asi and Stanley
+\cite[Eq.~(A.16)]{barabasi.stanley:95:fractal}.
+For the late averages at $L_0,2L_0,4L_0,8L_0$, try
+$q_L=c+\satcoef L^{2\roughness}$. Differencing cancels $c$.
+If the differences are positive, divide the third by the first,
+\begin{equation}\label{E:paired-widths}
+  \Delta q_L=q_{2L}-q_L,\qquad
+  \widehat\roughness=
+  \frac{\log(\Delta q_{4L_0}/\Delta q_{L_0})}{4\log 2}.
+\end{equation}
+Compare this estimate with the slope of $\log\sqrt{q_L}$
+against $\log L$ to see how much the constant matters.
+
+For each $L$, find the mass at which $\runwidth_L(m)$
+in~\eqref{E:sim-octaves} first rises through a common fraction
+of $\sqrt{q_L}$. The slope of log mass against $\log L$ estimates
+$z$ without imposing $z=\roughness/\beta$. Vary the fraction and
+the clock. A poorly resolved crossing can leave $z$ uncertain.
+
+\section{A conditional prediction from periodic rings}\label{S:sim-periodic}
+
+By~\eqref{E:mass-speed}, dividing the speed per unit
+$\counttime$ of Chapter~\ref{S:speeds} by $\bar{a}$ gives the
+speed $v_L^{(m)}$ per unit mass per site. Estimate it by
+$\Delta\bar{H}/\Delta m$ over a late interval. Starting at zero
+would include the whole transient.
+
+Fit~\eqref{E:width-fit} and~\eqref{E:velocity-fit} as two lines
+against $1/L$ by ordinary least squares,
+\begin{align}
+  12q_L/L &\simeq A+12c_{\rm fit}/L,\label{E:sim-amplitude}\\
+  v_L^{(m)} &\simeq v_\infty^{(m)}+\speedfit/L.\label{E:sim-speed}
+\end{align}
+The first fit corresponds to weights proportional to $L^{-2}$ on
+the scale of $q_L$. The second defines $\speedfit$ from the finite-ring speed
+minus the extrapolated speed. Refit after omitting the smallest ring
+and with a quadratic term in $1/L$. Check separately whether the speed
+is stable between parts of the stationary window.
+
+\paragraph*{Conditional step.}
+The proposed velocity shift $\speedfit=-\lambda_{\rm KPZ} A/2$ and the
+amplitude relation $\Gamma=|\lambda_{\rm KPZ}| A^2/2$ give, as in~\eqref{E:scale-sign},
+\begin{equation}\label{E:calibrated-sign}
+  \widehat{\Gamma}=\widehat{A}\,|\widehat \speedfit|,\qquad
+  \widehat\sigma_{\rm fit}=-\operatorname{sgn}(\widehat \speedfit)
+  \quad (\widehat{A}>0,\ \widehat \speedfit\ne0).
+\end{equation}
+This construction supplies no independent measurement of the
+second derivative of the speed under tilt. For the single cell at
+fixed $0<\alpha\le1$, the limits in Propositions~\ref{P:rc-bridge}
+and~\ref{P:rc-speed-limit} give $A=D$ and
+$\speedfit=-\Lambda D/2$. Thus $A|\speedfit|=\sigma^3$ in
+Theorem~\ref{T:goe-flat}. The errors of the two fits at finite
+sizes remain to be assessed. For general jars both relations
+are hypotheses.
+
+If the sign changes across plausible fits or remains uncertain,
+the signed comparisons in tests two and three remain unresolved.
+
+\section{Test three. Predicting a column before saturation}\label{S:sim-prediction}
+
+In the independent growth sample, increasing the mass can
+reduce the influence of the initial state while increasing
+that of the boundary. In the units of
+Takeuchi~\cite[Eq.~(56)]{takeuchi:18:appetizer}, the predicted
+correlation length as a fraction of the circumference is
+\[
+  \widehat\rho_L(m)=\frac{2(\widehat{\Gamma}m)^{2/3}}{\widehat{A}L}.
+\]
+A small ratio suggests room for growth. It gives no error
+bound for replacing the ring by the line. Compare different
+circumferences at the same mass.
+
+For $m>0$ with $Lm/\bar a$ integral, apply
+\eqref{E:signed-flat-height} to column zero in growth run $r$
+using~\eqref{E:calibrated-sign},
+\begin{equation}\label{E:sim-fixed-site}
+  Z_r=\widehat\sigma_{\rm fit}\,
+  \frac{H_{L,r}^{[Lm/\bar{a}]}(0)-\widehat{v}_\infty^{(m)}m}
+  {(\widehat{\Gamma} m)^{1/3}} .
+\end{equation}
+This applies the sign once. Subtracting the spatial mean would erase
+the very mean correction that the prediction seeks to measure.
+An error $\epsilon$ in the fitted speed shifts the predicted variable
+in absolute value by $|\epsilon|m^{2/3}/\widehat{\Gamma}^{1/3}$ at
+fixed scale. Report that source of uncertainty separately.
+
+\paragraph*{Flat prediction, conditional on moment convergence.}
+For the standard Tracy--Widom GOE variable $X_{\mathrm{GOE}}$, the convention of
+Chapter~\ref{S:prediction} uses $\chi_1=2^{-2/3}X_{\mathrm{GOE}}$. The variance
+therefore carries the factor $2^{-4/3}$. In the order mean, variance,
+skewness and excess kurtosis the comparison targets from
+Table~I of Pr\"ahofer and Spohn~\cite{prahofer.spohn:00:universal} are
+\[
+  (-0.76007,\ 0.63805,\ 0.2935,\ 0.1652).
+\]
+
+Compare the mean of the $Z_r$ directly. Estimate their variance
+across $R$ independent runs with divisor $R - 1$. For skewness and excess kurtosis
+form the central moments with divisor $R$ and take the ratios of
+Section~\ref{S:sim-shape}. None of the growth observations enters
+the fit of $A$, $\speedfit$ or $v_\infty^{(m)}$. The same growth
+histories may serve the slope test. In the third test we use
+the prescribed exponent $1/3$ and fit no exponent to the heights
+at column zero.
+
+Propagate the joint error of the fitted coefficients as well
+as the variation between growth runs. A precise estimate
+of shape from all columns in Section~\ref{S:sim-shape} need
+not imply a precise estimate at column zero.

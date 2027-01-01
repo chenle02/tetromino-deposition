@@ -1,0 +1,1272 @@
+\section{One lower bound for every sticky fraction}\label{S:uniform-lower}
+
+Start the single cell on the line from height zero and let
+the sticky fraction vary between runs. For $0<\alpha t\le1$
+the variance has order $t$ by Lemma~\ref{L:exit-band}. At
+$\alpha = 0$ in physical time it equals $t$. For $\alpha t\ge1$
+the lower bound in Theorem~\ref{T:uniform-lower} has order
+$\sqrt{t/\alpha}$. The power of $1+\alpha t$ in the denominator
+is $1/2$ in place of $1/2+\epsilon$ in~\eqref{E:power-uniform}.
+The bound also specifies the dependence on $\alpha$ in the
+variance bound of Theorem~\ref{T:fixed-gain}.
+Theorem~\ref{T:mix-order} gives the order, again uniformly in
+the fraction.
+
+For small $\alpha > 0$ there can be many S launches between
+two successive E launches. Use~\eqref{E:intro-units} with $d=\sqrt\alpha$ and
+$\lambda=(1-\alpha)/\alpha$. In one unit on the sticky
+clock the S reward at a site has mean $d\lambda$ and variance
+$1 - \alpha$. The mean can be
+arbitrarily large. We subtract it throughout the search,
+including on pieces of paths that we replace by stays.
+
+Theorem~\ref{T:uniform-lower} asks for two estimates in these
+units, one comparing runs at a site and one comparing sites
+within a run.
+
+We prove the estimates for positive fractions first.
+The proof of Theorem~\ref{T:fixed-gain} counts integer prices.
+Here the spacing between scores is $d$. We integrate over a
+whole unit of prices. We need the time estimate of Proposition~\ref{P:fixed-contact}
+with a constant independent of this spacing. The change of
+units alone would still leave constants depending on the
+fraction. We use the estimates on the speed obtained in
+Chapter~\ref{S:power-speed} from the strict chord of
+Theorem~\ref{T:power-upper}.
+
+The speed gain now uses sticky units. For $s=\alpha t$
+the change of variables in~\eqref{E:physical-to-sticky} gives
+\begin{equation}\label{E:uniform-speed-gap}
+  \stickyvalue=g_\alpha(0),\qquad \stickygap(u)=g_\alpha(u)-\stickyvalue,\qquad
+  G_s(0,i)=F_s(i)-d\lambda s .
+\end{equation}
+By Lemma~\ref{L:power-score},
+$0\le \stickyvalue\le V_*=1+8(e+1)$. The reward $Q$ on a piece
+of duration $q$ is $d$ times the number of stays at launches
+at the current site, less $d\lambda q$. A step still earns
+zero. A path uses the launches at which it stays for $d$
+or steps. We read backwards, assigning a launch at a cut
+to the prefix unless otherwise specified. The constants
+$c, C$ and the powers below are independent of the fraction.
+
+\subsection{Local estimates on the sticky clock}\label{S:uniform-local}
+
+Here is a useful bound for the pieces at the ends of time
+intervals. Write $N_i(q)$ for the S count at $i$ in $q$
+units from a specified time. For every fixed $z > 0$,
+\[
+  \lambda(e^{\pm zd}-1\mp zd)\le C_z,\qquad
+  \mathbb{P}\left\{\sup_{0\le u\le q}|d(N_i(u)-\lambda u)|>x\right\}
+  \le 2\exp(C_z q-zx).
+\]
+Use $\lambda d^2\le1$ and the exponential maximal inequality.
+The oscillation between arbitrary cuts, including left
+limits, is at most twice the supremum. The E count at a site
+has exponential moment $\exp(q(e^z-1))$.
+
+In a time interval of length at most $2R$, $R\ge1$, from
+$O(R)$ specified sites, except with probability $Ce^{-cR}$,
+every path on every subinterval has E depth at most $50R$
+and absolute reward at most $CR$. Indeed, extend each path
+by stays to the ends. The E depth estimate follows from the
+ordered count $(6R)^j/j!$ at $j=\lfloor50R\rfloor+1$ of
+Chapter~\ref{S:power}. Bound absolute rewards on the full
+interval by~\eqref{E:power-path-exp}. Pay for the two stays
+by the oscillations and E counts above at all possible sites
+within $50R$. This is a local test if we count the first
+exit as a failure. On a unit interval the same argument
+gives an upper tail $C e^{-cx}$ for the absolute reward
+on any subinterval from one specified site, for $x\ge1$.
+For this last bound one may first exclude E depth above
+$50x$ and then sum over the possible end sites.
+
+\begin{lemma}[Local comparisons in sticky units]\label{L:uniform-local}
+  Fix $0<\alpha\le1$, $s\ge0$ and an output $i\in\Z$.
+  There are absolute $D,D_1,D_2\ge1$ with the following
+  properties.
+  \begin{enumerate}
+    \item For an integer $\pairdist\ge1$, $0<b\le1$ and $x\ge0$,
+      set $Y=\pairdist+x$. The event
+      \[
+        |G_s(0,i+\pairdist)-G_s(0,i)|>b\pairdist+x
+      \]
+      has probability at most $C\exp(-c b^{D_1}Y)$.
+      For each $0 < \omega < 1$ it is covered by events at
+      scales $S=YA^j$, $j\ge0$, with $A = A_\omega > 1$.
+      Each such event uses only the first
+      $\min(s,AS)$ units read backwards and sites within
+      $C_\omega S$ of $i$. Its probability is at most
+      \[
+        C_\omega(1+S)^C\exp(-c_\omega b^D S A^{-j\omega}).
+      \]
+    \item Take $1 \le r \le s$ and $0<\delta\le1$.
+      On every maximizing path from $i$ write $Z, Q$ for
+      the displacement and centred reward in the first
+      $r$ units read backwards. Except with probability
+      $C\exp(-c\delta^{D_2}r)$ all these paths satisfy
+      \[
+        |Z|\le\delta r,\qquad |Q-\stickyvalue r|\le\delta r .
+      \]
+      For each $0 < \omega < 1$ the failure is covered at
+      radii $R=2^jr$, $j\ge0$. The event at radius $R$
+      uses at most the first $C_\omega R$ units and sites
+      within $C_\omega R$ of $i$. Its probability is at
+      most $C_\omega(1+R)^C\exp(-c_\omega\delta^{D_2}R^{1-\omega})$.
+  \end{enumerate}
+  Constants with subscript $\omega$ may depend on $\omega$
+  alone. In particular, the powers $D, D_1, D_2$ can be fixed
+  before $\omega$.
+\end{lemma}
+
+\begin{proof}
+  We repeat the comparison of two ages in sticky units. The gap
+  between the slopes and the depth of the searches must
+  both be controlled independently of $\alpha$.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use Proposition~\ref{P:power-strict} and
+  Lemmas~\ref{L:power-modulus} and~\ref{L:power-gap-lower}
+  on a common absolute interval. As in
+  Proposition~\ref{P:power-secants}, take $u_0=c_0 b\le b/2$
+  there. Use its $m_j,s_j^\pm$ with the gap on the sticky clock.
+  By~\eqref{E:power-gap-lower} and convexity,
+  $m=g_\alpha'(u_0)\ge c b^{q-1}$. Choose the slopes by
+  \[
+    a_j=2^{-j}m,\qquad g_\alpha'(u_j)=a_j,\qquad
+    g_\alpha'(\beta_j)=3a_j/4 .
+  \]
+  At each outer end of
+  $[u_{j+1},u_j]$ at least half the derivative gap from
+  the middle value persists over length
+  $c a_j^{1/\gamma_{\mathrm{H}}}$ by~\eqref{E:power-modulus}.
+  Averaging on the two sides of $\beta_j$, as in~\eqref{E:power-secants}, therefore gives that estimate with
+  \[
+    P_{\rm sec}=\max(1,q-1)(1+2/\gamma_{\mathrm{H}}),\qquad
+    \Delta_j=c b^{P_{\rm sec}}2^{-P_{\rm sec}j}.
+  \]
+  In physical units the coefficient in~\eqref{E:power-secants}
+  contained $d^{(q+1)(1+2/\gamma_{\mathrm{H}})}$. Here the
+  initial derivative gap and the modulus are both measured
+  on the sticky clock, so that loss is absent.
+
+  \medskip
+  \noindent\textit{Step 2.~}In~\eqref{E:power-age-order}
+  compare gradients of $G_s(u,i)+ui$. Path exchange still
+  applies since centring depends only on the duration.
+  In the proof of Lemma~\ref{L:fixed-age-order} use E depth
+  alone for the first exit. For $1\le S\le T\le AS$, the
+  three straight tests on the last $S$ units and the tests
+  about the mean at age $T - S$ now cost together at most
+  \[
+    C_A(1+S)^2\exp(-c_A S\Delta_j^2).
+  \]
+  Indeed, use \eqref{E:power-score-mgf} and~\eqref{E:power-bias}
+  with the same tolerance $S\Delta_j/16$. When
+  $S\Delta_j^2<C_A\log(2+S)$ use the sure event and
+  reduce $c_A$. At the shortest age the two straight scores
+  have equal means. A difference of $bY/2$ costs at most
+  $C e^{-cb^2Y}$ for an age at most $Y$ by~\eqref{E:power-score-mgf}.
+
+  Apply Lemmas~\ref{L:power-local-cover} and~\ref{L:power-spatial-tail}
+  with these estimates. In~\eqref{E:power-cover} and~\eqref{E:power-spatial-tail} take $D=2P_{\rm sec}$,
+  $D_1 = D + 2$. Take $2^{-2P_{\rm sec}}\ge A^{-\omega}$
+  and $A2^{-2P_{\rm sec}}\ge4$. At $S=YA^j$,
+  \[
+    S\Delta_j^2\ge cY b^D\max\{4^j,A^{j(1-\omega)}\},
+    \qquad Yb^{D_1}\ge1\ \Longrightarrow\ Yb^D\ge Y^{2/D_1}.
+  \]
+  Use $\omega = 1/2$ for the bound without a cover.
+  This absorbs the polynomial and the sum over $j$.
+
+  \medskip
+  \noindent\textit{Step 3.~}In Lemma~\ref{L:power-segment} take
+  $h=c_1\delta^{1/\gamma_{\mathrm{H}}}$,
+  $\epsilon=\delta h/100$, so $\stickygap(h)\le\delta h/16$.
+  The straight tests at $0,\pm h$ use Lemma~\ref{L:power-score}.
+  With $b=\epsilon/(2C_0)$ and $x=\epsilon r/2$ in~\eqref{E:power-spatial-tail}, the cost on the earlier
+  profile is at most
+  \[
+    C(1+r)\exp(-c\epsilon^{D_1+1}r).
+  \]
+  Here $C_0r$ is the radius for the E searches. When
+  $\epsilon^{D_1+2}r\ge1$ we have
+  $\epsilon^{D_1+1}r\ge r^{1/(D_1+2)}$, which
+  absorbs the polynomial. Otherwise increase the prefactor.
+
+  For the local estimate use exponent $\omega/2$ in the
+  spatial cover. On rounding its scale $S$ up to the first
+  $R=2^jr\ge S$, $j\ge0$, we have $S\ge c\epsilon R$.
+  Hence, the exponent in the cover is at least
+  $c_\omega\epsilon^{D+1}R^{1-\omega}$, as
+  $SA^{-k\omega/2}\ge S^{1-\omega/2}$ at level $k$.
+  There are at most $C_\omega(1+\log(2+r))$ levels per
+  earlier site in a bin and at most $C r$ such sites.
+
+  On success, the flat comparison and the two tilt tests
+  in Lemma~\ref{L:power-segment} give
+  \[
+    Q\ge \stickyvalue r-3\epsilon r,\qquad
+    Q+h|Z|\le r(\stickyvalue+\stickygap(h)+\epsilon).
+  \]
+  Thus, both conclusions follow with
+  $D_2=(1+1/\gamma_{\mathrm{H}})(D_1+2)$.
+  This proves Lemma~\ref{L:uniform-local}.
+\end{proof}
+
+\subsection{The cost of returning quickly}\label{S:uniform-return}
+We adapt the comparison of one gain with two disjoint gains
+from Section~\ref{S:power-rates}, keeping the estimates
+uniform in the fraction. We apply the van den Berg--Kesten
+bound of Lemma~\ref{L:power-disjoint} in physical units.
+
+
+For $b > 0$ put
+\[
+  I(b)=\inf_{m\ge1,\ m\in\Z}
+  -\frac1m\log\mathbb{P}\{G_m(0,0)\ge(\stickyvalue+b)m\},\qquad I(0)=0 .
+\]
+We round the scores down in units of one. Counting the
+possible rounded scores will cost only a logarithm per
+time interval, even as $d$ decreases to zero.
+
+\begin{lemma}[Returns in sticky units]\label{L:uniform-return}
+  The following assertions hold with absolute constants
+  and powers for every $0<\alpha\le1$.
+  \begin{enumerate}
+    \item \jumpmark{item.L-uniform-return.1}For $b > 0$ the infimum defining $I(b)$ is the
+      limit as $m \to \infty$. The rate is finite, convex
+      and nondecreasing on $[0,\infty)$. For some
+      $0<\sigma_I<1$,
+      \[
+        cb^2\le I(b)\le C b^{1+\sigma_I}\qquad(0<b\le1).
+      \]
+      For each sufficiently small $y > 0$ one can take
+      $b\in[y^4,y]$ with $I(2b)\le8 I(b)$.
+    \item \jumpmark{item.L-uniform-return.2}For $0 < b \le b_0$ with $I(2b)\le8I(b)$,
+      there are integers $1\le w,l_0\le C b^{-D_3}$.
+      On $[0,l]$ for every multiple $l\ge C b^{-D_3}$
+      of $l_0$, the following bounds hold.
+      \begin{itemize}
+        \item With probability at least $e^{-1.1l I(b)}$
+          some path in $[-w,w]$ starts and ends at zero
+          and earns at least $(\stickyvalue+b)l$.
+        \item With probability at most $e^{-1.75l I(b)}$
+          two paths use disjoint sets of launches, each
+          starting in $[-w,w]$ and earning at least
+          $\stickyvalue q_i+0.995 b l$ on a subinterval of length
+          $q_i$, $i=1,2$.
+        \item With probability at most $e^{-1.75l I(b)}$
+          one path starts in $[-w,w]$ and earns at least
+          $\stickyvalue q+3bl$ on a subinterval of length $q$.
+      \end{itemize}
+      The last two bounds allow free endpoints, different
+      subintervals and launches at either end of a piece.
+    \item \jumpmark{item.L-uniform-return.3}For $0<e_0\le1$, $l\ge C e_0^{-D_4}$ and
+      $0\le w\le c e_0^2 l$, except with probability at
+      most $C\exp(-c e_0^{D_4} l)$, on every subinterval
+      of $[0,l]$ of length $q\ge e_0 l$ every ordered pair
+      of sites in $[-w,w]$ can be joined by a path in
+      $[-Cl,Cl]$ earning at least $\stickyvalue q-e_0 l$.
+  \end{enumerate}
+  Here $0<b_0\le1/2$ and $D_3, D_4$ are fixed.
+\end{lemma}
+
+In Lemma~\ref{L:fixed-return-list} the depth bounds the number
+of possible scores. On the sticky clock the E depth controls
+the region of a path. It does not bound its S reward. We
+obtain the rate first and then approximate the scores by integers.
+
+\begin{prooflemma}[Cost of a gain on the sticky clock]\label{L:uniform-rate}
+  Fix $0<\alpha\le1$. The rate $I$ of Section~\ref{S:uniform-return}
+  is a limit at every $b > 0$, and is finite, convex and
+  nondecreasing on $[0,\infty)$. With absolute constants
+  $c, C > 0$ and $0<\sigma_I<1$,
+  \[
+    cb^2\le I(b)\le C b^{1+\sigma_I}\qquad(0<b\le1).
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  Concatenation in Lemma~\ref{L:power-rate} still gives
+  the limit and convexity at positive arguments. Staying
+  gives positive probability at every threshold.
+  Lemma~\ref{L:power-score} gives $I(b)\ge c b^2$ for
+  $0<b\le1$. For the other bound take $n = k^4$ as in
+  Lemma~\ref{L:fixed-thin}, with $0<\tau<\min\{1/4,1/(1+D_2)\}$.
+  Use Lemma~\ref{L:uniform-local} at the integer lengths
+  there with tolerance $k^{-\tau}/4$. This costs at most
+  $C\exp(-c k^{1-\tau-\tau D_2})$ per test.
+
+  The shorter times and the intervals between integers
+  need only the E depth bound. Use \eqref{E:power-bias}
+  and~\eqref{E:power-score-mgf} for the full score. Thus,
+  the same rounding of sites gives a deterministic region
+  $A$ of total time summed over sites at most $C n k^{1-\tau}$
+  containing a path of score at least $\stickyvalue n-n^{3/5}$ with
+  probability at least $\exp(-Cn/k)$.
+
+  Put $\mu=k^{-1+\tau/2}$. Multiply both rates in $A$
+  by $1+\mu d$ and keep the subtraction $d\lambda$ per
+  unit time unchanged. Along a given old witness we can
+  stay at the added launches. The gain has law
+  \[
+    d\operatorname{Pois}(n\mu/d),\qquad
+    \text{mean } n\mu,\qquad \text{variance }dn\mu,
+  \]
+  since $1+\lambda=d^{-2}$. Thus,
+  with conditional probability at least $1/2$ for large
+  $k$ the new score is at least $(\stickyvalue+\mu/4)n$. The second
+  moment of the density of the changed law is
+  \[
+    \exp\{|A|(1+\lambda)(\mu d)^2\}
+    =\exp(|A|\mu^2)\le\exp(Cn/k).
+  \]
+
+  Hence, $I(\mu/4)\le C/k$ by Cauchy--Schwarz. To bound
+  $I(1)$, use the same change at the single site zero
+  with $\mu=V_*+2$. The stay has mean $(d+\mu)n$
+  and variance $(1+\mu d)n$. This gives $I(1)\le C$.
+  Interpolate by monotonicity as in Lemma~\ref{L:power-rate}.
+  This gives $1+\sigma_I=1/(1-\tau/2)$ and continuity at zero.
+  This proves Lemma~\ref{L:uniform-rate}.
+\end{proof}
+
+\begin{prooflemma}[A list of short trips]\label{L:uniform-list}
+  Fix $0<\alpha\le1$ and let $I$ be as in
+  Section~\ref{S:uniform-return}. Take $0 < b \le b_0$ with
+  $I(2b)\le8I(b)$. Put $m=\lceil C_1b^{-4}\rceil$.
+  For each integer $N\ge C_2m^2/b$ there is a list of $N$
+  integer pairs $(z_i,j_i)$ with $|z_i|,|j_i|\le Am$.
+  Write $p(z,j)$ for the probability of a path from zero
+  to $z$ in $m$ sticky units in $[-Am,Am]$ with centred
+  reward at least $j$. The list satisfies
+  \[
+    \frac1{mN}\sum_i j_i\ge\stickyvalue+b,\qquad
+    \frac1{mN}\sum_i -\log p(z_i,j_i)\le1.1I(b).
+  \]
+  Here $b_0, C_1, C_2$ and the integer $A$ are absolute.
+\end{prooflemma}
+
+\begin{proof}
+  We choose the list in two stages. A long path gives the
+  frequencies of the trips. Rounding the frequencies gives
+  the prescribed length.
+
+  \medskip
+  \noindent\textit{Step 1.~}Charge for rounding a score.
+  Use all pairs with positive probability. Each promises
+  $j$ at cost $-\log p(z,j)$. Allow also a stay at zero
+  promising $-m$ at cost at most one by the centred S estimate.
+
+  Let $N_m$ be the greatest E depth of the search. On
+  a path of score $Q$ ending at $z$, if $N_m\le Am$ and
+  $|Q|\le Am$, use $(z,\lfloor Q\rfloor)$ and charge its
+  cost. Its promise falls short of $Q$ by less than one.
+  Otherwise use the extra choice and charge
+  $1+m+(G_m(0,0))_+$. This covers the cost and any positive
+  shortfall. We keep the actual endpoint for reading the
+  next piece of the old path.
+
+  For each reachable $z$ let $B_z$ be the largest charge
+  of a piece ending there. Then
+  \begin{equation}\label{E:uniform-charge}
+    \E\sum_z e^{B_z}\le C m^2 .
+  \end{equation}
+  Indeed, each ordinary pair contributes at most one in
+  expectation, since its use requires the event of probability
+  $p(z,j)$. For the other pieces put
+  $Z_m=N_m+\max_\pi|Q(\pi)|$. For each fixed $p > 0$,
+  \eqref{E:power-path-exp} and Cauchy--Schwarz give
+  $\E e^{pZ_m}\le 2e^{C(p)m}$, using the two maxima
+  separately. An exceptional piece requires $Z_m>Am$.
+  There are at most $1+2N_m$ endpoints, so the contribution
+  of these pieces is at most
+  \[
+    \begin{aligned}
+      &\E\left[(1+2N_m)e^{1+m+(G_m(0,0))_+}
+      \mathbf1_{\{Z_m>Am\}}\right]\\
+      &\qquad\le C e^m \E[e^{2Z_m}\mathbf1_{\{Z_m>Am\}}]
+      \le C e^{(1+C(3)-A)m}.
+    \end{aligned}
+  \]
+  Choose $A>2+C(3)$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Find a path whose gain pays for
+  the list. For $M$ successive pieces let $B$ be the largest
+  total charge. By~\eqref{E:uniform-charge},
+  \[
+    \E e^B\le(Cm^2)^M.
+  \]
+  Indeed, sum over the first endpoint. From each endpoint
+  the remaining clocks are fresh. Translation gives the
+  same bound at each stage of the induction.
+
+  Put $y=1.01b$. By Lemma~\ref{L:uniform-rate}, for all
+  large $M$, possibly depending on $\alpha, b$,
+  \[
+    \begin{aligned}
+      \mathbb{P}\{G_{mM}(0,0)\ge(\stickyvalue+y)mM\}
+      &\ge e^{-M(mI(y)+1)},\\
+      \mathbb{P}\{B>M(mI(y)+\log(Cm^2)+2)\}
+      &\le e^{-M(mI(y)+2)} .
+    \end{aligned}
+  \]
+  Choose a successful path below this charge threshold.
+  Its cost per unit time is at most
+  \[
+    I(y)+C\log(2m)/m\le1.08 I(b),
+  \]
+  since $I(y)\le1.07 I(b)$ by convexity and $I(b)\ge c b^2$.
+  For the promised score per unit time we get at least
+  \[
+    \stickyvalue+y-1/m-1.08 I(b)\ge \stickyvalue+1.005 b .
+  \]
+  Here take $C_1$ large and $b_0$ small, using
+  $I(b)\le C b^{1+\sigma_I}$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Use only the frequencies of this
+  list. In a new list of length $N$ take $\lfloor Nf\rfloor$
+  copies of each ordinary choice of frequency $f$. Fill
+  the remaining places with the stay. All costs are nonnegative.
+  There are at most $(2Am+1)^2$ ordinary pairs with
+  $|j|/m\le A$. Thus, the changes per unit time satisfy
+  \[
+    \text{increase in cost}\le 1/m,\qquad
+    \text{decrease in score}\le C m^2/N.
+  \]
+  Take $C_1, C_2$ large.
+  This proves Lemma~\ref{L:uniform-list}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:uniform-return}]
+  We first use the list to get the return. We then compare
+  its cost with the cost of two gains and check the connections.
+
+  \medskip
+  \noindent\textit{Step 1.~}Lemma~\ref{L:uniform-rate} and
+  the halving argument at the end of Lemma~\ref{L:power-rate}
+  give \hyperlink{jump.item.L-uniform-return.1}{part 1}. For \hyperlink{jump.item.L-uniform-return.2}{part 2} use Lemma~\ref{L:uniform-list}.
+  Realize each choice from zero and its reflection from its
+  endpoint in the next independent interval, as in
+  Lemma~\ref{L:power-return}. This gives the required return
+  with $w=2Am$, $l_0=2m$ and $l=2mN$.
+  The probability is at least
+  $\prod_i p(z_i,j_i)^2\ge e^{-1.1l I(b)}$ and the score
+  at least $2\sum_i j_i\ge(\stickyvalue+b)l$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Bound two disjoint gains and
+  one larger gain.
+  Round the intervals inwards to integer endpoints. By the E
+  depth bound, all searches from $[-w,w]$ in $[0,l]$ stay
+  in $[-Cl,Cl]$ except at cost $C e^{-cl}$. We can reach
+  a later start by waiting.
+
+  By Section~\ref{S:uniform-local}, except at cost
+  $C(1+l)^C e^{-c b l}$, each end piece deleted within
+  a unit interval earns at most $0.002 b l$, including
+  optional end launches. Two such pieces alone cannot give
+  the gain. Thus, a positive integer duration remains.
+
+  For a retained duration $j$ the thresholds and lower bounds
+  on the costs from Lemma~\ref{L:power-return} are
+  \[
+    \begin{array}{c|c|c}
+      &\text{required score}&\text{cost for one path}\\ \hline
+      \text{each of two}&\stickyvalue j+0.99bl &0.93lI(b)\\
+      \text{one larger gain}&\stickyvalue j+2bl &2lI(b).
+    \end{array}
+  \]
+  There are at most $C(1+l)^6$ choices of two starts in
+  $[-Cl,Cl]$ and two integer intervals. Use unrestricted
+  events at these fixed starts and times. For the pair
+  the retained launches are still disjoint certificates.
+  Apply Lemma~\ref{L:power-disjoint} in physical units,
+  adding back the deterministic drift and dividing by $d$.
+  The two costs add. Since $c b^2\le I(b)\le C b^{1+\sigma_I}$,
+  the rounding error and count fit within the margin from
+  $1.86$ to $1.75$ for small $b_0$ and $l\ge C b^{-D_3}$
+  with $D_3$ large.
+
+  \medskip
+  \noindent\textit{Step 3.~}Join the prescribed sites.
+  Here $e_0$ plays the role of $\varepsilon_{\rm con}$.
+  Set $\delta=e_0/(16(1+V_*))$. On an inner integer interval
+  of length $j\ge e_0 l/2$, use the construction in
+  Lemma~\ref{L:power-connection}. There the walking rate
+  was $\alpha$ and one had to allow for a wait of mean
+  $1/\alpha$ at each site. Here the rate is one.
+  By Lemma~\ref{L:uniform-local} with tolerance $\delta/4$
+  on the first $(1-\delta)j$ units, the flat winner satisfies
+  \[
+    Q\ge\stickyvalue j-e_0j/4,\qquad |Z|\le\delta j/4
+  \]
+  except at cost $C\exp(-c\delta^{D_2}j)$.
+  For $w\le c e_0^2 l$ at most $\delta j/2$ steps remain.
+
+  In the last $\delta j$ units step towards the target at
+  each E until arrival, then stay. The E waits are independent
+  exponentials of mean one, so failure costs at most
+  $C\exp(-c\delta j)$. Given the E walk and the earlier clocks
+  the centred S reward has law
+  \[
+    d\big(\operatorname{Pois}(\lambda\delta j)-\lambda\delta j\big).
+  \]
+  It is at least $-e_0j/8$ except at cost $C\exp(-c e_0^2j)$
+  by the exponential bound. The E rewards are nonnegative.
+  Use the E depth bound for the box restriction.
+
+  Extend by stays at the prescribed sites. Simultaneously
+  for all such end pieces the loss is at most $e_0 l/8$
+  each except at cost $C(1+l)^C\exp(-c e_0 l)$, by the
+  unit oscillation bound. The missing duration costs at most
+  $2V_*\le e_0 l/4$. As in Lemma~\ref{L:power-connection},
+  increasing the absolute power $D_4$ absorbs the polynomial
+  number of choices and proves the assertion for all
+  $l\ge C e_0^{-D_4}$.
+
+  All the subinterval tests in a finite box are measurable.
+  Partition the cut times at the launches, keeping the
+  singleton cuts. For each order there are finitely many
+  paths and the score conditions are linear inequalities
+  in the cuts. Eliminate the cuts in each such system.
+  This proves Lemma~\ref{L:uniform-return}.
+\end{proof}
+
+\subsection{How long the two sources stay close}\label{S:uniform-contact}
+We use the contact test of Proposition~\ref{P:fixed-contact}
+and the change of clocks in Section~\ref{S:fixed-redraw},
+now integrating the price in sticky units.
+
+
+Fix an integer $\pairdist\ge1$. Use the cut $k$, scores $\Psi_i$
+and two sources $0,\pairdist$ of
+Lemma~\ref{L:power-competition} at a real price $\pricesticky$. Subtract
+$d\lambda r$ also from each finite prefix score at age $r$.
+Write $\phi_r(i)$ for the best centred continuation from $i$
+and put
+\begin{equation}\label{E:uniform-price-gap}
+  \begin{aligned}
+    \scaledjump(\pairdist)&=G_s(0,0)-G_s(0,\pairdist),\\
+    M^\pricesticky&=\max_i(\Psi_i+\phi_r(i))
+    =\max\{G_s(0,0),G_s(0,\pairdist)+\pricesticky\}.
+  \end{aligned}
+\end{equation}
+We may omit prices in $d\Z$ in integrals. At other prices the
+two sources cannot tie at a reached site. For $H\ge1$ set
+\begin{equation}\label{E:uniform-contact}
+  \begin{aligned}
+    E_r(\pricesticky,H)&=\{\min_{i=k,k+1}(\Psi_i+\phi_r(i))\ge M^\pricesticky-H\},\\
+    \mathcal{J}(H)&=\int_{\mathbb{R}}\int_0^s
+    \mathbb{P}(E_r(\pricesticky,H))\,dr\,d\pricesticky .
+  \end{aligned}
+\end{equation}
+On this event both sites are reached. They have opposite
+colours, so $|\scaledjump(\pairdist)-\pricesticky|\le H$. In particular, $\mathcal{J}(H)\le2sH$.
+For each positive fraction the searches use finitely many
+launches almost surely. The tests are measurable in price
+and age by partitioning at the launches and at the prices
+where the two sources tie.
+
+\begin{proposition}[Time integrated over prices]\label{P:uniform-contact}
+  For some absolute $C < \infty$ and $0 < \nu < 1$,
+  \begin{equation}\label{E:uniform-budget}
+    \mathcal{J}(H)\le C\exp(H^{1-\nu})
+    \qquad(s>0,\ \pairdist\ge1,\ H\ge1,\ 0<\alpha\le1).
+  \end{equation}
+\end{proposition}
+
+We first bound the cost of a failed test. On success we find
+an interval in which to change the clocks and compare the two
+scores. The last step counts how many ages can lead to the
+changed field.
+
+\begin{prooflemma}[Redrawing on the sticky clock]\label{L:uniform-redraw}
+  Use \eqref{E:uniform-contact} with $0<\alpha\le1$, $s > 0$,
+  integer $\pairdist\ge1$ and $H\ge1$. Fix $0 < \omega < 1$.
+  At each price $\pricesticky$ and age $r$ let the prefix
+  $\mathcal{F}_r$ specify at most $C(1+H)^C$ offsets
+  $(r',z')\in[r,s]\times\Z$ and their tests, jointly
+  measurably in the clocks, price and age. Use the boxes
+  of~\eqref{E:fixed-box} with horizon $s$.
+
+  Let $\mathcal{B}$ be the union of the failures.
+  A failure at dyadic radius $R\ge cH$ uses only the prefix
+  and its box. Assume that at each offset and radius the
+  conditional probability of any failure given the prefix
+  is at most $C\exp(-cR^{1-\omega})$. Then
+  \begin{equation}\label{E:uniform-failure}
+    \begin{aligned}
+      &\int_{\mathbb{R}}\int_0^s
+      \mathbb{P}(E_r(\pricesticky,H)\cap\mathcal{B})\,dr\,d\pricesticky\\
+      &\qquad\le C\sum_{R\ge c H\ {\rm dyadic}}
+      \exp(-c R^{1-\omega})\mathcal{J}(C'R).
+    \end{aligned}
+  \end{equation}
+  The constants may depend on $\omega$ and the bounds on
+  the tests.
+
+  For each offset $(r',z')$ and dyadic $R\ge cH$ add tests
+  at radii at least $2R$ with the same locality and probability
+  bounds. Put $r''=\min(s,r'+2R)$. Passing these tests ensures
+  the following three properties.
+  \begin{enumerate}
+    \item Every path starting in the box of radius $R$ and
+      followed through $r''$ has E depth at most $50R$ and
+      absolute centred reward at most $CR$.
+    \item Given the exterior, the first property holds with
+      probability at least $1/2$ after redrawing the box.
+    \item The range of $\phi_{r''}$ within $(256+51)R$ of
+      $z'$ is at most $CR$.
+  \end{enumerate}
+  If the added tests pass above $R$, redrawing the box at
+  $R$ gives, with probability at least $1/2$ given the old field,
+  \begin{equation}\label{E:uniform-replay}
+    \sup_i|\phi'_r(i)-\phi_r(i)|\le C R .
+  \end{equation}
+  Here primes denote the new field. For the offset $(r,k)$
+  the passing tests alone give
+  \begin{equation}\label{E:uniform-neighbours}
+    |\phi_r(k)-\phi_r(k+1)|\le C R
+  \end{equation}
+  by comparison with stays.
+  In~\eqref{E:uniform-failure} one may instead count the
+  event that an original or an added test fails and that
+  $E_r(\pricesticky,CR)$ holds at the largest failed radius $R$
+  of the combined list, increasing $C'$.
+\end{prooflemma}
+
+\begin{proof}
+  It suffices to protect each redraw by larger boxes.
+  This will allow us to drop the larger tests before using
+  independence.
+
+  \medskip
+  \noindent\jumpmark{step.L-uniform-redraw.1}\textit{Step 1.~}Protect a redraw at $R$ by tests
+  at radii at least $2R$, as in Lemma~\ref{L:fixed-replay}.
+  For the offset $(r',z')$ put $r''=\min(s,r'+2R)$.
+  Require every path from the box through $r''$ to
+  have E depth at most $50R$ and absolute centred reward
+  at most $C R$. By Section~\ref{S:uniform-local} this
+  costs $C e^{-cR}$. Stop at first exit to stay in the
+  box of radius $2R$.
+
+  Given the exterior, require the chance of passing after
+  redraw to be at least $1/2$. Failure costs at most twice
+  as much by Markov's inequality. Use
+  \eqref{E:fixed-spatial} with allowance $R$ at $r''$
+  to control the range of $\phi_{r''}$ within $(256+51)R$
+  sites of $z'$ by $C R$. Indeed, Lemma~\ref{L:uniform-local}
+  gives \eqref{E:fixed-spatial} and~\eqref{E:fixed-motion}
+  with absolute powers in sticky units by the rounding
+  in Section~\ref{S:fixed-inputs}. The exponent
+  $1-\omega/4$ absorbs the polynomial count of tests.
+
+  \medskip
+  \noindent\textit{Step 2.~}When these tests pass, compare
+  the winners on success of the new depth and reward tests.
+  Up to the first use of a removed launch replay the old
+  path, staying at extra launches. The time subtraction
+  is unchanged. From just before that use to $r''$, the
+  old piece and the new stay have absolute reward at most
+  $C R$. Thus, the loss is at most
+  \[
+    2C R+\max_{|i-z'|,|j-z'|\le(256+51)R}
+    |\phi_{r''}(i)-\phi_{r''}(j)|.
+  \]
+  Reverse the comparison for a new winner. This proves
+  \eqref{E:uniform-replay}. At $(r,k)$ compare each old
+  winner with the stay from the other site through $r''$
+  to obtain \eqref{E:uniform-neighbours}.
+
+  \medskip
+  \noindent\textit{Step 3.~}There is almost surely a largest
+  failed radius on failure, by summability. Fix an offset
+  given the prefix and let $F_R$ denote any failure there
+  at $R$. If $R$ is largest and $F_R$ occurs, the tests
+  protecting its redraw pass. By~\eqref{E:uniform-replay},
+  contact within $H$ survives with allowance $H+C R$.
+  The same holds starting with allowance $C R$.
+
+  Pay the factor two for a successful redraw. Drop the
+  larger tests and the redraw condition. Only $F_R$
+  on the old box and contact in the new field remain.
+
+  Given $\mathcal{F}_r$ these are independent and the new
+  field has its ordinary law. Since $R\ge cH$,
+  \[
+    \begin{aligned}
+      &\mathbb{P}(E_r(\pricesticky,H),F_R,\ R\text{ largest}\mid\mathcal{F}_r)\\
+      &\qquad\le 2\mathbb{P}(F_R\mid\mathcal{F}_r)
+      \mathbb{P}(E_r(\pricesticky,C'R)\mid\mathcal{F}_r).
+    \end{aligned}
+  \]
+  Sum as in Lemma~\ref{L:fixed-redraw} and integrate over
+  prices. This gives both versions of~\eqref{E:uniform-failure}.
+  This proves Lemma~\ref{L:uniform-redraw}.
+\end{proof}
+
+\begin{prooflemma}[A choice of slab]\label{L:uniform-slab}
+  Use the cut $k$ in~\eqref{E:uniform-contact} at $s > 0$,
+  integer $\pairdist\ge1$, $0<\alpha\le1$, price
+  $\pricesticky\notin d\Z$ and age $0 \le r \le s$.
+  Fix $C_*,A_{\rm len}\ge1$. For sufficiently small fixed
+  $\beta > 0$ and all large $H$, take
+  $b\in[H^{-4\beta},H^{-\beta}]$ with $I(2b)\le8I(b)$ and
+  $w, l_0$ from Lemma~\ref{L:uniform-return}. Put
+  \[
+    \delta=b/C_*,\quad e_0=\delta/(1+V_*),\quad
+    l=l_0\left\lceil\frac{A_{\rm len} H}{b l_0}\right\rceil .
+  \]
+  With $\sigma_I$ from Lemma~\ref{L:uniform-rate} we have
+  \begin{equation}\label{E:uniform-lengths}
+    A_{\rm len}H\le bl\le2A_{\rm len}H,\qquad
+    cHb\le lI(b)\le C H^{1-\nu_0},\qquad \nu_0=\beta\sigma_I .
+  \end{equation}
+  Take $0<\omega<\nu_0/4$, $P$ sufficiently large,
+  $K=\lceil H^P\rceil$, $r_0 = r + H$, $T=H+Kl$. Suppose
+  $s - r \ge T$. Use tests as in Lemma~\ref{L:uniform-redraw}.
+  The prefix specifies at most $C(1+H)^C$ offsets and their
+  tests, jointly measurably in clocks, price and age.
+  Use only dyadic radii $R\ge cH$. At each offset and radius
+  the failures use only the prefix and the corresponding box.
+  Their union there has conditional probability at most
+  $C\exp(-cR^{1-\omega})$ given the prefix.
+  We can choose these tests so that success gives the following.
+  \begin{enumerate}
+    \item There is an E at $k + 1$ in $(r,r_0]$. From sites
+      within $C_4T$ of $k$ all pieces of duration $q$ in
+      $[r,r+T]$ have displacement and absolute centred
+      reward bounded by $C_5(q+H)$. At all ages $u$ there
+      and sites $i, j$ in the same region,
+      \begin{equation}\label{E:uniform-space}
+        |\phi_u(i)-\phi_u(j)|\le |i-j|+C_6 H .
+      \end{equation}
+    \item \jumpmark{item.L-uniform-slab.2}Divide $[r_0,r+T]$ into $K$ slabs of length $l$.
+      Every best continuation from $(r_0,k)$ to $s$ has a
+      slab with starting site within $C_4T$ of $k$, absolute
+      displacement at most $\delta l$, reward at most
+      $(\stickyvalue+\delta)l$ and the following two properties
+      about this starting site.
+      \begin{itemize}
+        \item The connections of Lemma~\ref{L:uniform-return},
+          \hyperlink{jump.item.L-uniform-return.3}{part 3}, hold within $w + 1$ at tolerance $e_0$.
+        \item Given the exterior of the sites within $w$ in
+          this slab, the chance after redraw of either forbidden
+          gain of \hyperlink{jump.item.L-uniform-return.2}{part 2} or a first exit from radius $C_3l$
+          is at most $\exp(-1.3lI(b))$.
+      \end{itemize}
+  \end{enumerate}
+  The constants $C_3,\ldots,C_6$ are absolute, fixed before
+  $C_*,A_{\rm len}$. The cutoff for $H$ depends only on
+  these choices and $\beta, \omega, P$.
+\end{prooflemma}
+
+\begin{proof}
+  We make the tests of Lemma~\ref{L:fixed-slab} in sticky units.
+  For the spatial and motion bounds in these units use \hyperlink{jump.step.L-uniform-redraw.1}{Step~1}
+  of Lemma~\ref{L:uniform-redraw}. Test all lists of starting
+  sites before choosing any path.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use Section~\ref{S:fixed-interval}
+  with $H$ in place of $h$. Since $w,l_0\le Cb^{-D_3}$
+  and $b\ge H^{-4\beta}$, taking $\beta$ small gives
+  \[
+    w,l_0=o(H),\qquad w+1=o(e_0^2l).
+  \]
+  Thus, \eqref{E:fixed-lengths} holds with absolute constants.
+  Multiplying the rate bounds by $l$ gives \eqref{E:uniform-lengths}.
+
+  Test subintervals starting on the unit grid from $r$.
+  Use dyadic lengths from the first above $H$ to the
+  first above $2T$, truncated at $s$. Test all subpaths by
+  Section~\ref{S:uniform-local}. Each interval of length $q$
+  is covered at a length at most $C(q+H)$. Fix $C_5$
+  by the E count and reward estimates, then take $C_4$
+  large enough for the continuations from $(r_0,k)$
+  and their boxes. Test each site at its offset. The
+  missing E costs $e^{-H}$.
+
+  \medskip
+  \noindent\textit{Step 2.~}At the grid times, including
+  $r + T$, test \eqref{E:fixed-spatial} with allowance $H$,
+  including sites reachable in one grid interval. From
+  $u$ to the next grid time $v$ put $D=C_5(1+H)$. Compare
+  a stay and a winner starting at $i$. We have
+  \[
+    \phi_v(i)-D\le\phi_u(i)
+    \le D+\max_{|x-i|\le D}\phi_v(x)
+    \le \phi_v(i)+2D+H .
+  \]
+  This gives \eqref{E:uniform-space} without monotonicity
+  in time. The number of offsets so far is polynomial in $H$.
+  The radii are at least $cH$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Call a slab suitable at a
+  prescribed centre if the two tests in \hyperlink{jump.item.L-uniform-slab.2}{part 2} pass there.
+  As in Section~\ref{S:fixed-interval}, stop at first exit.
+  Fix $C_3$ large enough to include the connections and
+  bound exit by $C e^{-cl}$ using E depth.
+  A start after the beginning of the slab is covered by stays.
+  Thus, by Lemma~\ref{L:uniform-return} and Markov's
+  inequality, failure at a prescribed centre costs at most
+  \[
+    C\exp(-c e_0^{D_4}l)
+    +\exp(1.3l I(b))\big(2\exp(-1.75l I(b))+C e^{-cl}\big)
+    \le C\exp(-c b^{D_6}l)
+  \]
+  with some fixed $D_6$. Here $I(b)\ge cb^2$ and
+  $I(b)$ tends uniformly to zero. Both tests use only
+  the slab within $C_3l$ of the
+  centre. For fixed centres these events are independent
+  across slabs.
+
+  For the speed gain $\stickygap$ in~\eqref{E:uniform-speed-gap},
+  take $\xi=c_1\delta^{1/\gamma_{\mathrm{H}}}$ so that
+  $\stickygap(\xi)\le\delta\xi/16$. For each prescribed
+  start in slab $i$ let $Z_i$ be the positive part of
+  the larger straight score at $\pm\xi$ less $l g_\alpha(\xi)$.
+  By~\eqref{E:power-score-mgf} and $m_l(\xi)\le l g_\alpha(\xi)$,
+  \[
+    \E e^{pZ_i}\le 3 e^{Cp^2l}\qquad(0<p\le c).
+  \]
+  This holds also for the restricted searches of
+  Lemma~\ref{L:fixed-slab}. For a fixed list of $K$ starts
+  the probabilities of at least half unsuitable and of
+  $\sum_i Z_i>\delta\xi Kl/16$ are bounded respectively by
+  \[
+    2^K(Ce^{-c b^{D_6}l})^{K/2},\qquad
+    3^K e^{-c(\delta\xi)^2 Kl},
+  \]
+  using $p=c'\delta\xi$ in the second bound. Sum over at
+  most $(C T)^K$ lists, keeping both tests local at radius
+  $C T$ from $(r,k)$. Use \eqref{E:fixed-motion} in sticky
+  units at $(r_0,k)$ with length $Kl$ and tolerance
+  $\delta\xi/16$ for the lower bound on the total reward.
+
+  \medskip
+  \noindent\textit{Step 4.~}Check the costs and choose the slab.
+  All length restrictions hold and both $b^{D_6}l$ and
+  $(\delta\xi)^2l$ exceed $c H^{1/2}$ if $\beta$ is
+  sufficiently small. Only absolute powers fixed before
+  $\omega$ enter this choice, since $b\ge H^{-4\beta}$.
+  Take $P$ so large that each fixed power $b^{D'}$ in
+  these three rates is at least $R^{-\omega/4}$ at $R\ge Kl$.
+  It suffices that $(P+1)\omega/4>4\beta D'$ for each.
+  Thus, $\log(C T)$ per slab is absorbed and the local
+  bounds meet \eqref{E:uniform-failure}.
+
+  For each actual continuation write $z_i, Q_i$ for its
+  displacement and centred reward in slab $i$. We have
+  \[
+    \sum_i |z_i|\le3\delta Kl/16,\qquad
+    \sum_i(Q_i-\stickyvalue l)_+\le\delta Kl/8 ,
+  \]
+  by summing $Q_i+\xi|z_i|\le l g_\alpha(\xi)+Z_i$.
+  Fewer than half the slabs are unsuitable. Displacement
+  and gain together exclude at most $(3/16+1/8)K$ more.
+  This leaves a suitable slab as required.
+  This proves Lemma~\ref{L:uniform-slab}.
+\end{proof}
+
+\begin{prooflemma}[Two scores after the change]\label{L:uniform-gain}
+  In Lemma~\ref{L:uniform-slab} choose $C_*$ large and then
+  $A_{\rm len}$ large. Use all the parameters and the cut
+  there, with $H$ sufficiently large.
+  Suppose $s - r \ge T$, the tests pass and $E_r(\pricesticky,H)$
+  holds. There is a choice of slab and centre within $C_4T$
+  of $k$ in the old field with the following property.
+  Redraw within $w$ of that centre in the chosen slab and
+  put $D_*=M^\pricesticky+0.999bl$. With probability at least
+  $\exp(-1.2lI(b))$ given the old field, all three conclusions hold.
+  \begin{enumerate}
+    \item Both winning prefixes at $k,k+1$ can continue
+      to a total of at least $D_*$.
+    \item The new maximum satisfies
+      $M'^\pricesticky\le M^\pricesticky+3.001bl$.
+    \item No two paths reaching $D_*-1$ use disjoint sets
+      of launches through the end of the slab.
+  \end{enumerate}
+\end{prooflemma}
+
+\begin{proof}
+  We gain by sending both paths through one fast return.
+  We bound any competing score by replaying the path
+  outside its first and last uses of the new clocks.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bring both paths to the same site.
+  Both prefixes can reach $k$ at $r_0$, one by staying
+  and the other by an E step. They can then use the same
+  best continuation and have totals at least $M^\pricesticky-C_7 H$.
+  Indeed, both the pieces used and the old maximizing
+  pieces have absolute reward and displacement at most
+  $2C_5 H$. Compare their continuations by~\eqref{E:uniform-space}.
+  Choose $C_*$ and then $A_{\rm len}$ large enough that
+  \begin{equation}\label{E:uniform-margin}
+    \begin{aligned}
+      &(4+C_5+V_*)e_0 l+2\delta l\\
+      &\quad +(2C_5+2C_6+C_7+10)H+2w+2\le0.0005bl .
+    \end{aligned}
+  \end{equation}
+  This is possible by $w=o(H)$ and~\eqref{E:uniform-lengths}.
+
+  In order, fix the local, return, connection and suitability
+  powers and $C_3,\ldots,C_7$, then $C_*,A_{\rm len}$ for
+  \eqref{E:uniform-margin}, then $\beta$ for the lengths
+  and the two estimates per slab, then $\nu_0,\omega,P$.
+  After increasing the absolute lower cutoff on $H$, choose
+  $b$ for each $H, \alpha$, followed by $w, l_0, l, K$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Raise both totals.
+  On the common continuation choose a suitable slab as
+  above and replace the clocks within $w$ of its starting
+  site. Given the old field, the chance of a fast return
+  without a forbidden gain or exit is at least
+  \[
+    \exp(-1.1lI(b))-\exp(-1.3lI(b))\ge\exp(-1.2lI(b)).
+  \]
+  The return uses only the new clocks in the box. It gains
+  at least $(b-\delta)l$ on the old piece. By~\eqref{E:uniform-space} the change of continuation costs
+  at most $\delta l+C_6 H$. Thus, both prefixes can now
+  attain $D_*$, since \eqref{E:uniform-margin} gives
+  \[
+    M^\pricesticky-C_7 H+(b-\delta)l-(\delta l+C_6 H)\ge D_* .
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Test all paths reaching $D_*-1$.
+  Without a new launch a path can be replayed in the old
+  field and falls short. As in Proposition~\ref{P:fixed-contact},
+  take the piece from just before the first use of a new
+  launch to just after the last use. Its duration and
+  reward are $q, Q$. Its ends are within $w$ and $w + 1$
+  respectively of the centre.
+
+  Replay the prefix and suffix with extra stays. The old
+  clocks almost surely have no launch at either new endpoint
+  time. The cost of replacing the piece, measured by
+  the deficit from $\stickyvalue q$ including any change
+  of continuation, is at most
+  \[
+    \begin{cases}
+      e_0 l,&q\ge e_0 l \quad\text{(old connection)},\\
+      V_*e_0 l+C_5(e_0 l+H)+2w+2+C_6 H,&q<e_0 l\quad\text{(old stay)}.
+    \end{cases}
+  \]
+  The stay includes $q = 0$ for a single new launch.
+  By~\eqref{E:uniform-margin},
+  \[
+    D_*-1\le\text{new total}\le M^\pricesticky+Q-\stickyvalue q+0.001bl .
+  \]
+  Thus, $Q\ge \stickyvalue q+0.995bl$ for large $H$. The two exclusions
+  give $M'^\pricesticky\le M^\pricesticky+3.001bl$ and prevent two paths
+  reaching $D_*-1$ from using disjoint sets of launches
+  through the end of the slab.
+  This proves Lemma~\ref{L:uniform-gain}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{P:uniform-contact}]
+  Take the parameters in Lemma~\ref{L:uniform-gain}.
+  We bound the measure of the ages in the new field,
+  then return to the original law to pay for the choices.
+
+  \medskip
+  \noindent\textit{Step 1.~}For $s - r \ge T$ on contact and
+  success of the tests, make the change in that lemma.
+  Mark ages as in Section~\ref{S:fixed-last}.
+  For each integer $j\ge0$, take all ages at which sites of
+  both colours can continue their winning prefixes to within
+  $j$ of $M'^\pricesticky$. Mark those within $T$ of the supremum of
+  this set, marking nothing for the empty set. Use the
+  ceiling this time,
+  \[
+    j=\lceil M'^\pricesticky-D_*\rceil,\qquad 0\le j\le4bl .
+  \]
+  At $r$ both totals are at least $D_*$ and qualify. After the
+  slab they cannot both qualify, since $M'^\pricesticky-j\ge D_*-1$
+  and opposite winning prefixes use disjoint launches.
+  Thus, $r$ is marked. At each $j$ the possible prices
+  have measure at most $2j$ by the two separate optima,
+  and the marked times have measure at most $T$ per price.
+
+  \medskip
+  \noindent\textit{Step 2.~}Count the possible changes.
+  For fixed $\pricesticky,r$ sum first over deterministic slab indices
+  and centres, before taking expectations. Each such
+  replacement preserves the law. In the image keep only
+  the mark for some $0\le j\le4bl$ and the restriction
+  that the centre be within $C_4 T$ of the unchanged cut.
+  Thus, the part with successful old tests costs at most
+  \[
+    \exp(1.2lI(b))K(2C_4 T+3)
+    \sum_{0\le j\le4bl}2jT\le C\exp(C H^{1-\nu_0}).
+  \]
+  This uses \eqref{E:uniform-lengths} and nonnegative
+  integration as in Proposition~\ref{P:fixed-contact}.
+
+  \medskip
+  \noindent\textit{Step 3.~}For $s - r < T$ the price restriction
+  gives $2HT$. Include this and charge the failures by
+  Lemma~\ref{L:uniform-redraw}. This gives
+  \eqref{E:fixed-recursion} with $\mathcal{J},H,\nu_0$ in
+  place of $J,h,\lambda_0$ and absolute constants.
+  Put $\nu=\nu_0/2$. At fixed $\alpha,s,\pairdist$, let
+  \[
+    U=\sup_{H\ge H_0}\mathcal{J}(H)e^{-H^{1-\nu}}<\infty ,
+  \]
+  using $\mathcal{J}(H)\le2sH$. Take $C'R\ge H$ throughout
+  the sum in~\eqref{E:uniform-failure}. Its contribution
+  to $U$ is at most
+  \[
+    CU\sum_{R\ge c H_0\ {\rm dyadic}}
+    \exp\{-cR^{1-\omega}+(C'R)^{1-\nu}\}\le U/2
+  \]
+  for large absolute $H_0$, since $\omega < \nu$.
+  The other term is bounded after division by $e^{H^{1-\nu}}$
+  since $\nu<\nu_0$. Absorb $U/2$ and use monotonicity
+  below $H_0$.
+  This proves Proposition~\ref{P:uniform-contact}.
+\end{proof}
+
+\subsection{The gain from a meeting}\label{S:uniform-prices}
+For $\alpha = 1$ Section~25 of the draft~\cite{ballistic-kpz:26:draft} uses the
+extra clock at a meeting. Here we work on the sticky clock
+as in Lemma~\ref{L:power-early} and count possible changes
+of colour by Mecke's formula~\cite[Eq.~(2.11)]{last.penrose:11:poisson}.
+
+
+Let $\mathcal{C}_\pairdist$ be the event that the paths selected
+with the fair order in the separate searches from $0,\pairdist$
+meet by age $s/2$. Use the score difference $\scaledjump(\pairdist)$
+from~\eqref{E:uniform-price-gap}. Write
+$U_\pairdist^0(\pricesticky)=\E(\scaledjump(\pairdist)-\pricesticky)_+$, as in Lemma~\ref{L:power-log}.
+
+\begin{lemma}[A unit interval of prices]\label{L:uniform-prices}
+  For each $\epsilon > 0$ there is $c_\epsilon > 0$ such that
+  for $0<\alpha\le1$, $s\ge2$, integers $\pairdist\ge1$ and Borel
+  sets $B\subseteq\mathbb{R}$,
+  \begin{equation}\label{E:uniform-prices}
+    \begin{aligned}
+      &\int_{B+[0,1]}[U_{\pairdist+1}^0(\pricesticky)-U_\pairdist^0(\pricesticky)]\,d\pricesticky\\
+      &\qquad\ge c_\epsilon
+      \big(\mathbb{P}(\mathcal{C}_\pairdist,\ \scaledjump(\pairdist)\in B)-\epsilon\big).
+    \end{aligned}
+  \end{equation}
+  The integrand is nonnegative everywhere.
+\end{lemma}
+
+We first bound the chance of an interruption just after a
+possible change of colour. The continuation at the cut uses
+the very clocks that could interrupt the path.
+
+\begin{prooflemma}[A short wait at the cut]\label{L:uniform-wait}
+  Use the two sources in~\eqref{E:uniform-contact} with
+  $0<\alpha\le1$, $s\ge2$, integer $\pairdist\ge1$,
+  price $\pricesticky\notin d\Z$ and age $0 \le r \le s/2$.
+  For the cut $k$ let $A_r(\pricesticky)$ be the event
+  \[
+    \Psi_k,\Psi_{k+1}>-\infty,\quad |\Psi_k-\Psi_{k+1}|\le1,\quad
+    \max_{i=k,k+1}(\Psi_i+\phi_r(i))\ge M^\pricesticky-1 .
+  \]
+  For $0 < \Delta < 1$ require for each $j=k,k+1$ that, in
+  the next $\Delta$ units, there is no E within three
+  sites of $j$ and the centred S reward at $j$ is at
+  most one on each initial part. Let $D_r$ be failure
+  of any requirement. For every $\epsilon > 0$ we can take
+  $\Delta$ depending only on $\epsilon$ so that
+  \[
+    2\int_{\mathbb{R}}\int_0^{s/2}
+    \mathbb{P}(A_r(\pricesticky)\cap D_r)\,dr\,d\pricesticky
+    \le\epsilon.
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  Given the prefix the probability of $D_r$ is at most
+  $C\Delta$ by the E rates and the maximal inequality
+  for the centred S martingale of variance rate
+  $\lambda d^2\le1$. To keep this bound we use
+  Lemma~\ref{L:uniform-redraw} at $(r,k)$.
+  Start the added tests at a large dyadic $H$.
+
+  If a test fails, take the largest recorded radius $R$.
+  By~\eqref{E:uniform-neighbours}, on $A_r(\pricesticky)$,
+  \[
+    |(\Psi_k+\phi_r(k))-(\Psi_{k+1}+\phi_r(k+1))|\le 1+C R .
+  \]
+  Thus, we have contact within $C'R$. The second form
+  of~\eqref{E:uniform-failure} bounds the integral on
+  this event by
+  \[
+    C\sum_{R\ge H\ {\rm dyadic}}
+    \exp(-c R^{1-\omega})\mathcal{J}(C'R).
+  \]
+  This tends uniformly to zero by Proposition~\ref{P:uniform-contact}
+  with $\omega < \nu$.
+
+  If no test fails, redraw at radius $H$.
+  Again by~\eqref{E:uniform-neighbours} and~\eqref{E:uniform-replay} there is contact at allowance
+  $C'H$ in the image with conditional probability at
+  least $1/2$. Keep only the old short interval failure.
+  It uses sites within four of $k$ inside the old box,
+  independently of the new field given the prefix. Thus,
+  this part costs at most $C\Delta\mathcal{J}(C'H)$.
+  Choose $H$ first and then $\Delta$, including both
+  candidate sites in the constants.
+  This proves Lemma~\ref{L:uniform-wait}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:uniform-prices}]
+  We locate the first change of colour, insert its launch
+  at a specified age to count possible interruptions, then
+  use the extra clock in the enlarged field.
+
+  \medskip
+  \noindent\textit{Step 1.~}Take the first change.
+  The set $B+[0,1]=(B+(0,1))\cup B\cup(B+1)$ is Borel
+  since $B+(0,1)$ is open. In the enlarged field of
+  Lemma~\ref{L:power-competition}
+  subtract the same $d\lambda s$. By~\eqref{E:power-hinge}
+  and~\eqref{E:power-difference} the expected gain over
+  $M^\pricesticky$ is $U_{\pairdist+1}^0(\pricesticky)-U_\pairdist^0(\pricesticky)\ge0$.
+
+  Take $\pricesticky\notin d\Z$. On $\mathcal{C}_\pairdist$, for $0<\pricesticky-\scaledjump(\pairdist)<1$
+  the selected path from zero changes colour by $s/2$.
+  Use the first change described in Lemma~\ref{L:power-early}.
+  With $k$ the cut immediately before the change, either
+  the path jumps from $k$ to $j = k + 1$ or it waits at $j = k$
+  and a right offer from $k + 1$ wins there. The enlarged
+  left prefix reaches the vacancy $j$. The right remainder
+  can be followed one site to the right once the enlarged
+  path jumps from $j$ to $j + 1$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Insert an E at age $r \le s/2$.
+  Given the prefix there are two candidate sites $k,k+1$
+  of rate one. For the inserted launch to give the first
+  change we need both prefix scores finite and, in the
+  field without that launch,
+  \begin{equation}\label{E:uniform-change}
+    |\Psi_k-\Psi_{k+1}|\le1,\qquad
+    \Psi_j+\phi_r(j)\ge M^\pricesticky-1 .
+  \end{equation}
+  Indeed, the advantage of the right prefix along the
+  selected path cannot decrease, since it can copy the
+  remainder. At the change the advantage is positive and
+  at most $\pricesticky-\scaledjump(\pairdist)<1$. In both cases
+  it is $\Psi_{k+1}-\Psi_k$, since the lateral offer
+  uses the score before the stay.
+
+  The selected path gets no stay bonus there. Its
+  continuation from $j$ is available without the launch
+  and $\Psi_j$ already covers the score on leaving.
+  Removing the launch cannot increase the maximum.
+  Thus, \eqref{E:uniform-change} gives $A_r(\pricesticky)$
+  of Lemma~\ref{L:uniform-wait}.
+
+  Evaluate both $A_r(\pricesticky)$ and the failure $D_r$
+  in the field without the inserted launch. Count both
+  insertions and integrate out their priorities. This is
+  Poisson insertion by conditioning on the counts in a finite
+  box, integrating one location, then increasing the box.
+  Thus, the probability of a change followed by $D_r$,
+  integrated over prices, is at most
+  \[
+    2\int_{\mathbb{R}}\int_0^{s/2}
+    \mathbb{P}(A_r(\pricesticky)\cap D_r)\,dr\,d\pricesticky
+    \le\epsilon
+  \]
+  by Lemma~\ref{L:uniform-wait}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Use the extra clock.
+  In a good interval the vacancy stays at $j$ and the
+  ordinary path waits there. At the vacancy stay up to
+  the first extra E in the second half and use it to jump
+  to $j + 1$. With probability bounded below in terms of
+  $\Delta$ alone, this E occurs and the centred score of
+  the extra stays before it is at least four.
+
+  Indeed, for $\alpha\ge1/2$ ask for at least eight E
+  launches in the first half, since $8/\sqrt2-1>4$.
+  For $\alpha < 1/2$ require a centred S reward of at least
+  five at the midpoint and further increments from there
+  bounded below by $-1$ throughout the second half.
+  The second event has probability at least $1-\Delta/2$.
+  For the first let $\mu=\lambda\Delta/2$, so that
+  $\Delta/4\le d^2\mu\le\Delta/2$. Under a change of
+  Poisson mean to $\mu+20/d$, the variable $d(N-\mu)$
+  has mean 20 and variance at most 21. Chebyshev's
+  inequality and Cauchy--Schwarz give probability at least
+  \[
+    (1-21/225)^2\exp[-400/(d^2\mu)]
+  \]
+  under the original law. In both cases the extra E
+  requirement in the second half is independent.
+
+  The choice of the change and the tests on the ordinary
+  interval use only the original field and priorities.
+  The extra clock is independent. The gain over the path
+  from zero is at least three, hence at least two over
+  $M^\pricesticky$. On $\mathcal{C}_\pairdist$ with $\scaledjump(\pairdist)\in B$ the eligible
+  prices form an interval of length one up to the omitted
+  lattice and belong to $B+[0,1]$. Integrate the gain and
+  subtract the short interval error.
+  This proves Lemma~\ref{L:uniform-prices}.
+\end{proof}
+
+\input{figures/15-prices}
+
+\begin{proof}[\proofmark{uniform-lower}Proof of Theorem~\ref{T:uniform-lower}]
+  For $\alpha > 0$ and $s\ge2$ take a window of length
+  $C_0(1+\stickydev_s(0))$ about the mean. Its miss probability
+  is at most $2/C_0$. Translating the window by the
+  deterministic centring, apply Lemma~\ref{L:power-meeting}
+  on the sticky clock at age $s/2$. Thus,
+  \[
+    \mathbb{P}(\mathcal{C}_m)\ge3/4
+    \qquad\left(1\le m\le\frac{c_0s}{(1+\stickydev_s(0))^2}\right)
+  \]
+  for $C_0$ large and then $c_0$ small.
+
+  Take an integer $\pairdist\ge2$ in this range. Write
+  $R_m=J_s(0,m)=2U_m^0(0)$, since $\E \scaledjump(m)=0$.
+  By Lemma~\ref{L:uniform-prices}, $R_m\le R_\pairdist$ for
+  $m\le \pairdist$. Choose $B$ centred at zero with radius
+  $8(1+R_\pairdist)$. For each $1\le m<\pairdist$ we have
+  $\mathbb{P}(\scaledjump(m)\notin B)\le1/8$. Sum \eqref{E:uniform-prices}
+  with $\epsilon = 1/8$ over these $m$. At each price the
+  sum telescopes to $U_\pairdist^0(\pricesticky)-U_1^0(\pricesticky)\le R_\pairdist$, since
+  $U_1^0(\pricesticky)\ge(-\pricesticky)_+$ by Jensen's inequality. Hence,
+  \[
+    c(\pairdist-1)\le C(1+R_\pairdist)R_\pairdist .
+  \]
+  This gives $R_\pairdist\ge c\sqrt \pairdist$. If the upper endpoint
+  of the range is at least two, take its integer part
+  and use $R_\pairdist\le2\stickydev_s(0)$. Then
+  $\stickydev_s(0)(1+\stickydev_s(0))\ge c\sqrt s$. Otherwise
+  $1+\stickydev_s(0)\ge c\sqrt s$ already. This proves
+  \eqref{E:uniform-first} for large $s$.
+
+  At fixed $s,\pairdist$ use joint convergence in
+  Lemma~\ref{L:power-score} for the two outputs. Both
+  first absolute moments converge at sticky fraction zero.
+  Halve the constant in the range of $\pairdist$ so that every
+  admissible $\pairdist$ at zero is covered for all sufficiently
+  small positive fractions. Thus, \eqref{E:uniform-first}
+  passes to the Brownian process.
+
+  Finally, $\scaledvar_\alpha(s,0)\ge \stickydev_s(0)^2$. For bounded $s$,
+  Lemma~\ref{L:exit-band} gives $\scaledvar_\alpha(s,0)\ge1-e^{-s}$,
+  also at zero by convergence. This proves \eqref{E:uniform-clock}.
+  Divide by $\alpha$ for positive fractions. At physical
+  fraction zero the height is a rate one Poisson count
+  and $V_0(t)=t$.
+  This proves Theorem~\ref{T:uniform-lower}.
+\end{proof}

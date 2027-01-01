@@ -1,0 +1,1186 @@
+\chapter{Power lower bounds on the line}\label{S:power}
+
+How much variance is left when only a small fraction of the
+cells are sticky? Until its first sticky arrival a column counts
+its own launches. Later the maximizing path can visit many
+other columns. We give lower bounds that cover both ranges
+of time.
+
+Use the single cell on $\Z$ from a flat start at zero. The
+sites have independent rate-one Poisson clocks. The marks are
+independent of the clocks and of one another. Write $H_t(y)$
+for the height at site $y$. For the single-cell law $\mu_\alpha$
+of Sections~\ref{S:rare-sticky} and~\ref{S:variance-exit}, the
+probabilities of E and S and the variance of the height at zero
+in~\eqref{E:mix-physical} are
+\begin{equation}\label{E:cell-law-time}
+  \mu_\alpha(\contactrule=\mathrm{E})=\alpha,\qquad
+  \mu_\alpha(\contactrule=\mathrm{S})=1-\alpha,\qquad V_\alpha(t)=\Var H_t(0).
+\end{equation}
+Keep track of both $t$ and $\alpha t$ in the first bound. All logarithms
+are natural. Constants $c, C$ are absolute and may change at each
+occurrence. A subscript indicates the allowed dependence.
+
+Theorem~\ref{T:mix-order} gives the order of $V_\alpha(t)$
+on both time scales. Here we study two ways of obtaining a
+lower bound. Both use the effect of one extra clock. We need
+this effect for the bound uniform in $\alpha$ in
+Theorem~\ref{T:uniform-lower} and for the comparison of two
+ring speeds in Theorem~\ref{T:ring-sign}.
+
+\readinghead{A first reading}
+If the variance is small, optimal paths from many nearby columns
+must meet. We show that each such separation contributes to
+the growth of the mean squared height difference. Its total
+growth is at most four times the variance.
+
+For both estimates run two searches backwards from sites
+$0$ and $\pairdist$, with $\pairdist$ a positive integer. Add a fixed price
+to the second score. Move its starting site one step to the
+right, leaving room for one extra clock between the searches.
+Figure~\ref{F:power-meeting} shows how this clock can raise the
+winning score when the paths meet. We use a
+whole interval of prices for \eqref{E:power-uniform}. For
+\eqref{E:power-fixed} we use the integer price at which the
+two scores tie.
+
+Section~\ref{S:every-jar} proves the bound \eqref{E:every-jar} of
+Theorem~\ref{T:line-variance} for every jar. There the cut depends on the mark.
+See~\ref{S:obs-tie} for what can go wrong with a fixed tie rule.
+Section~\ref{S:ring-sign} uses the cut again to compare speeds
+on two rings.
+
+For a single cell at $\alpha = 1$, Section~25 of the
+all-sticky draft directed by James Stephens~\cite{ballistic-kpz:26:draft}
+gives the same extra clock, the price integral and the
+use of spacings when the meeting is chosen from the whole
+field. For the relation between the two accounts see
+Section~\ref{S:intro-open}. We give the arguments for a mixture, also treating
+integer prices separately. For a general jar we have to
+place the clock differently for different marks.
+
+Four ideas come from the FPP-fluctuations project's
+Hexagon preprint on planar first-passage percolation
+\cite{armstrong:26:fluctuations}. It reports that Astra~6.3 generated the results
+and text at Scott Armstrong's prompting. In this chapter we
+compare two competing sources. In Chapter~\ref{S:fixed-fraction}
+we count close scores by changing a later part of a path,
+compare one gain with two disjoint gains and add up shortfalls
+over consecutive intervals.
+
+\section{Two time scales and the paths}\label{S:power-paths}
+
+Summing over separations
+in Section~\ref{S:power-sum} gives, for $0 < \epsilon < 1/2$,
+\begin{equation}\label{E:power-uniform}
+  V_\alpha(t)\ge c_\epsilon\,\frac{t}{(1+\alpha t)^{1/2+\epsilon}}
+  \qquad(0\le\alpha\le1,\ t\ge0).
+\end{equation}
+A second sum gives, for each fixed $0<\alpha\le1$ and
+all sufficiently large $t$,
+\begin{equation}\label{E:power-fixed}
+  V_\alpha(t)\ge c_\alpha\,\frac{\sqrt t}{\log(2+t)} .
+\end{equation}
+Theorem~\ref{T:uniform-lower} gives the exponent $1/2$ in the
+first estimate and needs no logarithm in the second. The two
+sums here explain how to pass from a pair of paths to a bound
+for one height.
+
+The units are those of Section~\ref{S:rare-sticky}, suggested
+by the scaling argument of Braunstein and Lam~\cite{braunstein.lam:05:exact}.
+
+At $\alpha = 0$ each column is a Poisson count and $V_0(t)=t$.
+For $\alpha > 0$, as in~\eqref{E:intro-units},
+put $s=\alpha t$, $d=\sqrt\alpha$ and
+$\lambda=(1-\alpha)/\alpha$. In time $s$ the two independent
+clocks at each site have rates one for E and $\lambda$ for S.
+For $u\in\mathbb{R}$ put
+\begin{equation}\label{E:power-units}
+  \begin{aligned}
+    F_s(y)&=dH_t(y),&
+    \scaledvar_\alpha(s)&=\Var F_s(0)=\alpha V_\alpha(t),\\
+    F_s(y)-d\lambda s&=\mathcal{X}^\alpha_s(y)+ds,&
+    g_\alpha(u)&=v_{\mu_\alpha}(u/d)/d-d\lambda .
+  \end{aligned}
+\end{equation}
+Thus, for the flat start, $F_s(y)-d\lambda s=G_s(0,y)$ in
+the notation of \eqref{E:intro-tilted-score}. With initial slope
+$u$ in these units, $g_\alpha$ is the speed after subtracting the
+mean contribution of S. Indeed, the initial
+slope in physical units is $u/d$. Multiply heights by $d$, divide
+by $s=d^2t$ and use Lemmas~\ref{L:line-speed} and~\ref{L:velocity-formula}. The height identity
+follows from~\eqref{E:sticky-scale}. The centring cancels in all
+spatial differences. Write $\scaledvar_0(s)=\Var\mathcal{X}^0_s(0)$ for
+the variance in the Brownian process.
+
+In the comparison of starting times in Section~3 of the
+Hexagon preprint one takes a minimum. Here we maximize scores.
+Compare the heights at sites $0$ and $\pairdist\in\Z_{\ge1}$.
+Suppose we are offered the second height plus a price
+$\pricephys$ in physical units. How much do we gain on average
+if we may take the first height instead? In~\eqref{E:intro-price}
+the price was an integer. Here we allow any real price.
+With $x_+=\max(x,0)$ write
+\[
+  X_\pairdist=H_t(0)-H_t(\pairdist),\qquad U_\pairdist(\pricephys)=\E(X_\pairdist-\pricephys)_+,\qquad
+  A_\pairdist=\tfrac12\E X_\pairdist^2 .
+\]
+The expected gain is $U_\pairdist(\pricephys)$.
+A price $\pricephys$ becomes $\pricesticky=d\pricephys$ on the sticky clock. Thus,
+\begin{equation}\label{E:power-difference}
+  \begin{aligned}
+    \E(F_s(0)-F_s(\pairdist)-\pricesticky)_+&=dU_\pairdist(\pricephys),\\
+    D_s(\pairdist):=\E[(F_s(0)-F_s(\pairdist))^2]&=2\alpha A_\pairdist\le4\scaledvar_\alpha(s).
+  \end{aligned}
+\end{equation}
+The last inequality follows by centring and translation.
+
+Read the launches backwards from an output site, with elapsed
+time running from zero to $s$. At an E launch at its current
+site the path may stay for $d$ or step to either neighbour for
+zero. At S it stays for $d$. A launch elsewhere gives no
+reward and leaves the path in place. The initial profile pays
+zero wherever the path ends. By the height update, $F_s(y)$
+is the maximum of these scores starting from $y$. In physical
+units a stay at the ringing site earns one.
+
+For duration $v$ on the sticky clock the probability that some
+path from a given site visits at least $k$ E points is at most
+$(3v)^k/k!$. Count time-ordered points with at most three
+choices at each. Thus, each search is finite almost surely.
+Counting all launches instead, with $v/\alpha$ in place of $v$,
+gives all fixed moments of the score for each $\alpha > 0$.
+
+Select an optimal path by preferring a stay on ties. If both
+neighbours remain tied, use either the fixed order left then
+right, or an independent fair order attached to each E point.
+All paths use the same order at that point. This amounts to
+choosing at the first difference when reading backwards.
+Paths preserve order and agree after meeting, since jumps have
+length one and only one site rings at a time.
+
+\section{How often two paths meet}\label{S:power-meeting}
+
+Let $Z_s(y,k)$ be the position of the selected path from $y$
+after $k$ units backwards. An interval that contains most of
+the height distribution gives many pairs of paths that meet.
+For the count of chronological paths we use the factorial
+moment formula for Poisson points, as in Lemma~\ref{L:graphical}.
+
+\begin{lemma}[A common ancestor]\label{L:power-meeting}
+  Suppose a deterministic interval of length $B$ contains
+  $F_s(0)$ except with probability at most $\eta$. Under either
+  order for ties, for $1 \le k \le s$ and integers $m\ge1$,
+  \begin{equation}\label{E:power-meeting}
+    \mathbb{P}\{Z_s(0,k)\ne Z_s(m,k)\}
+    \le C\left(\eta+\frac{m(1+B)^2}{k}\right).
+  \end{equation}
+  For $0<\alpha\le1$ the same bound holds with height, interval
+  and time in physical units, with $C_\alpha$ in place of $C$.
+\end{lemma}
+
+We will repeat some of the launches used by a path. For E
+we first need to know how much time is available for repeats,
+even when the path is chosen after seeing the launches.
+
+\begin{prooflemma}[Time available at E]\label{L:power-waits}
+  Fix one terminal $y$ at time $s$ on the sticky clock,
+  $1 \le k \le s$ and $0\le\lambda\le1$. For each path $\pi$
+  from $y$ back to time $s - k$, assign to every E launch
+  visited the preceding gap at its chosen input site. Stop
+  the gap at the preceding launch there or at $s - k$,
+  whichever comes later. Let $U(\pi)$ sum these lengths.
+  For an absolute $C$,
+  \[
+    \mathbb{P}\{U(\pi)\ge k/128\text{ for every such }\pi\}
+    \ge 1-Ce^{-k/8}.
+  \]
+  This holds for both the fixed and the fair order on ties.
+\end{prooflemma}
+
+\begin{proof}
+  Count all choices of moves, without reference to priorities.
+  With $j$ visited launches write $u_1,\ldots,u_j$ for the
+  gaps on the successive inputs, now including S as well.
+  The last gap ends at the cut. The wait from the terminal
+  to the latest launch is $k-\sum u_i$. With $r_0 = 1 + \lambda$
+  the waiting factors therefore give $e^{-r_0 k}$. There is
+  one choice at S and there are three at E. Hence,
+  \[
+    \begin{aligned}
+      \E\sum_\pi e^{-16U(\pi)}
+      &=e^{-r_0 k}\sum_{j\ge0}
+      \int_{\substack{\sum u_i\le k\\ u_i\ge0}}
+      \prod_{i=1}^j(\lambda+3e^{-16u_i})\,du_1\cdots du_j\\
+      &\qquad\le e^{-k/4}\sum_{j\ge0}
+      \left(\frac{\lambda}{r_0-1/4}
+      +\frac{3}{r_0-1/4+16}\right)^j.
+    \end{aligned}
+  \]
+  For the inequality use $\sum u_i\le k$ and then integrate
+  over the positive orthant. The ratio is at most
+  $4/7+3/(16+3/4)<1$. A path with $U(\pi)<k/128$
+  contributes more than $e^{-k/8}$. Markov's inequality gives
+  the result. This proves Lemma~\ref{L:power-waits}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-meeting}]
+  We count descendants of a single site. If there are many,
+  a small increase in selected rates will raise their heights
+  by more than $B$. We compare the cost of changing the rates
+  with the probability of missing the given interval.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-meeting.1}\textit{Step 1.~}Count the descendants.
+  Mark site zero at forward time $s - k$. Pass the mark to each
+  new height whose chosen parent is marked. Let $\mathcal{D}$ be the set
+  of marked sites at time $s$ and $N=|\mathcal{D}|$. For any nonnegative
+  field $U(y)$ defined from the ordinary history by the same
+  rule at every translate,
+  \begin{equation}\label{E:power-mass}
+    \E\sum_{y\in \mathcal{D}}U(y)=\E U(0),\qquad
+    \E\min(N,m)=\mathbb{P}\{Z_s(0,k)\ne Z_s(m,k)\}.
+  \end{equation}
+  For the first identity translate each summand and sum over
+  all possible ancestors. For the second count the sites $y\in \mathcal{D}$
+  with $y+m\notin \mathcal{D}$ and use the same translation. The set $\mathcal{D}$
+  is an interval when nonempty.
+
+  \medskip
+  \noindent\textit{Step 2.~}Change the law up to a stop.
+  Choose the kind of launch and its rate by
+  \[
+    (\text{kind},r)=
+    \begin{cases}
+      (\mathrm{S},\lambda)&\alpha\le 1/2,\\
+      (\mathrm{E},1)&\alpha>1/2.
+    \end{cases}
+  \]
+  Increase the rate by a fraction $\delta\in(0,1]$ when
+  the launch would select a marked parent. For the fair order
+  split E into two clocks according to priority, of rate $1/2$
+  each. Use independent proposals, testing eligibility just
+  before each in the accelerated run. Stop when the likelihood
+  ratio first reaches or exceeds two. Include that launch.
+
+  First allow proposals only inside a finite interval $\Lambda$.
+  Condition on the history through $s - k$ and on the ordinary
+  clocks and priorities outside $\Lambda$ thereafter. Given
+  these, the past inside determines eligibility. Write
+  $R_\Lambda(v)$ for the ordinary rate of eligible points
+  inside at elapsed time $v$ from the cut. Before stopping,
+  the extra waiting rate is $\delta R_\Lambda(v)$ and the
+  ratio of launch rates at an eligible point is $1 + \delta$.
+  Thus, the density up to $w \le k$ is
+  \[
+    Q_w=\exp\left(-\delta\int_0^{w\wedge{\tau_Q}}R_\Lambda(v)\,dv\right)
+    \prod_{\substack{\text{eligible launches inside}\\
+    0<v\le w\wedge{\tau_Q}}}(1+\delta),
+  \]
+  where ${\tau_Q}$ is the stopping time, taken to be $k$ if the
+  threshold is never reached. The density stays fixed after
+  stopping and $Q_w\le4$. Here $Q_{v-}$ denotes the left
+  limit at $v$.
+
+  Under the ordinary law before stopping the drift of $Q_v^2$ is
+  \[
+    \big(-2\delta+(1+\delta)^2-1\big)R_\Lambda(v) Q_{v-}^2
+    =\delta^2 R_\Lambda(v) Q_{v-}^2 ,
+  \]
+  since $Q^2$ decays at relative rate $2\delta R_\Lambda$
+  between launches and an eligible launch multiplies it by
+  $(1+\delta)^2$. Integrate and remove the conditioning.
+  Since $\E Q_k=1$,
+  \[
+    \E(Q_k-1)^2=\delta^2\E\int_0^{\tau_Q}
+    R_\Lambda(v)Q_{v-}^2\,dv\le12\delta^2rk .
+  \]
+  Here $Q_{v-}\le2$ up to the stop. The rate is at most $3r$
+  times the ordinary marked population, which has mean one at
+  each time by~\eqref{E:power-mass}.
+
+  Use the same ordinary clocks and proposals in all boxes.
+  Propagation from the mark uses chronological E steps of
+  their union, at rate at most two per site. By the factorial
+  path bound its reach is finite almost surely. Eligible sites
+  lie within one more step. Thus, the constructions and the
+  densities eventually agree as the boxes grow. By bounded
+  convergence on cylinder events, the limiting $Q = Q_k$ is the
+  density on the line. Since $2\le Q\le4$ on stopping,
+  \begin{equation}\label{E:power-stop}
+    \E(Q-1)^2\le12\delta^2rk,\qquad
+    \mathbb{P}_{\rm accelerated}\{\text{stop}\}\le48\delta^2rk .
+  \end{equation}
+
+  \medskip
+  \noindent\textit{Step 3.~}Use the same clocks to compare heights.
+  Heights can only increase relative to the ordinary run. Every
+  ordinarily marked site and every site with strictly increased
+  height is marked in the accelerated run. At a common launch
+  either the old preferred parent stays preferred or the new
+  winner has strictly increased. This also applies to a hypothetical
+  common launch, so ordinary eligibility suffices before the stop.
+
+  Consider an ordinarily marked terminal and its selected path
+  $\pi$ over these $k$ units. For S all proposals on the path
+  are accepted until the stop. Each adds $d$ to an admissible score.
+
+  For E write $U(\pi)$ for the total length of the gaps
+  in Lemma~\ref{L:power-waits}. This is distinct from the
+  field $U(y)$ in \hyperlink{jump.step.L-power-meeting.1}{Step~1}. Throughout
+  each gap the chosen input is unchanged and the competing
+  inputs are no higher than at the launch. A repeat at the
+  output site with the same priority would select the marked
+  input in the ordinary run. This suffices for acceptance
+  until the stop. A different marked input may win in the
+  accelerated run.
+
+  With $q\ge1$ repeats take the first one
+  in place of the old move, even for a lateral move paying
+  zero. The other $q - 1$ repeats and the old launch are now
+  stays. The gain is $(q-1)d+d=qd$. The gaps are disjoint
+  along the path. At other extra launches one can always stay.
+
+  Given the ordinary history, count these proposals without
+  imposing the stop. Their number is Poisson with mean
+  \[
+    \begin{cases}
+      \delta r k &\text{for S},\\
+      \delta U(\pi) &\text{for E with fixed order},\\
+      \delta U(\pi)/2 &\text{for E with fair order}.
+    \end{cases}
+  \]
+  Call a path good for S without restriction and for E if
+  $U(\pi)\ge k/128$. In the E case $\lambda\le1$ and $r = 1$,
+  so Lemma~\ref{L:power-waits} applies. The mean on a good
+  path is at least $\delta r k/256$ in both cases.
+
+  \medskip
+  \noindent\textit{Step 4.~}Choose $C_0$ large and set
+  \[
+    \delta=\frac{C_0(1+B)}{drk},\qquad
+    m\delta^2rk\le 2C_0^2\,\frac{m(1+B)^2}k ,
+  \]
+  since $d^2r\ge1/2$. For $\delta > 1$ the bound by one suffices
+  after increasing $C$. Otherwise, on a good path the mean is
+  at least $C_0(1+B)/(256d)$. By the Poisson lower tail we can
+  take $C_0$ so the count exceeds $B/d$ except with conditional
+  probability at most $1/4$.
+
+  Give each ordinary marked terminal weight $\min(1,m/N)$ when
+  $N > 0$. Write $p_m=\E\min(N,m)$. Bad paths cost at most
+  $Ce^{-k/8}$ in expected weight by~\eqref{E:power-mass}, and low
+  counts at most $p_m/4$. A stop costs at most $48m\delta^2rk$
+  by~\eqref{E:power-stop}.
+
+  Misses of the interval in the ordinary
+  run cost at most $\eta$ by~\eqref{E:power-mass}. In the
+  accelerated run they cost at most $4\eta$ by marked inclusion,
+  the density bound and~\eqref{E:power-mass}. On the remaining
+  weight the gain exceeds $B$, so both heights cannot be in
+  the interval. Thus,
+  \[
+    \tfrac34 p_m\le Ce^{-k/8}+48m\delta^2rk+5\eta .
+  \]
+  Use $e^{-k/8}\le C/k$ and~\eqref{E:power-mass} to get
+  \eqref{E:power-meeting}.
+  For physical units replace $B, k$ by $dB,\alpha k$ in that
+  estimate. When $\alpha k<1$ the probability bound by one
+  suffices with $C_\alpha\ge1/\alpha$.
+  This proves Lemma~\ref{L:power-meeting}.
+\end{proof}
+
+\section{Two competing searches}\label{S:power-competition}
+The idea of integrating over the relative price of two sources
+comes from the Hexagon preprint~\cite[Section~3]{armstrong:26:fluctuations}.
+That section adapts Section~2 of the project's
+manuscript on two sources~\cite{fpp-fluctuations:26:two-sources}. Section~25 of the
+all-sticky draft~\cite{ballistic-kpz:26:draft} uses this comparison for the
+deposition graph.
+
+
+In either system of units put two sources at $0,\pairdist$ with $\pairdist\ge1$.
+Their initial scores are zero and a fixed real price $\pricesticky$,
+respectively. At backward time $r$ write $A_i(r),B_i(r)$ for
+the best scores to $i$ from the respective sources before adding
+the price. An unreachable site has score $-\infty$. The argument
+$r$ distinguishes the first score from $A_\pairdist$ in~\eqref{E:intro-price}. Put
+\begin{equation}\label{E:two-colour-score}
+  \Psi_i(r)=\max\{A_i(r),B_i(r)+\pricesticky\}.
+\end{equation}
+At each launch at $i$ add the stay reward to its own score.
+For E also offer the old score to each neighbour by taking a
+maximum. A finite score has colour left if the first source
+attains it, including ties, and right otherwise.
+
+Initially colour empty sites left through zero and right thereafter.
+Keep their colours until reached. An offer from a finite score
+copies its colour on strict improvement, with left priority on
+a tie. A stay at the ringing site retains its colour. Ignore
+offers of $-\infty$. These rules give the stated colours on
+all finite scores. Only an offer across the boundary between the
+colours can change a colour, so all left sites precede all right
+sites. Write $k$ for the last left site, initially zero.
+In Section~25 of the draft the extra clock is obtained by
+moving the left part one step to the left. We translate the
+picture by one site and keep the marks of the copied launches.
+
+\begin{lemma}[An extra column]\label{L:power-competition}
+  Compare the two sources with sources at $0,\pairdist+1$ at the same
+  price. Send each ordinary launch at $i$ with its own mark to
+  \[
+    f_k(i)=i+\mathbf1_{\{i>k\}},
+  \]
+  using the value of $k$ just before that launch. Give the vacant
+  site $k + 1$ the launches of one extra independent clock with the
+  usual rates and marks. The enlarged field has the original
+  product law. Its joint scores $\widetilde{\Psi}$ satisfy, at every
+  time with the current cut $k$,
+  \begin{equation}\label{E:power-gap}
+    \widetilde\Psi_{f_k(i)}\ge \Psi_i\qquad(i\in\Z).
+  \end{equation}
+  Write $M_\pairdist(\pricesticky)$ for the largest final score and $\widetilde{M}(\pricesticky)$
+  for the enlarged maximum. Then $\widetilde{M}(\pricesticky)\ge M_\pairdist(\pricesticky)$.
+  In sticky units,
+  \begin{equation}\label{E:power-integral}
+    \int_{\mathbb{R}}\E[\widetilde{M}(\pricesticky)-M_\pairdist(\pricesticky)]\,d\pricesticky
+    =\tfrac12[D_s(\pairdist+1)-D_s(\pairdist)] .
+  \end{equation}
+  In physical units with price $\pricephys$,
+  \begin{equation}\label{E:power-hinge}
+    \E[\widetilde{M}(\pricephys)-M_\pairdist(\pricephys)]=U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys).
+  \end{equation}
+  In particular, $D_s(\pairdist)$ and each $U_\pairdist(\pricephys)$ are nondecreasing
+  in $\pairdist\ge1$.
+\end{lemma}
+
+\begin{proof}
+  We check the law of the new clocks, then the scores at
+  the moving cut. Only then do we integrate in the price.
+
+  \medskip
+  \noindent\textit{Step 1.~}Reassign only the incoming clocks.
+  A change of cut moves no score. The ordinary searches
+  determine the cut, which changes only finitely many times.
+  On a deterministic mesh freeze the assignment at each left
+  endpoint. Given the past the map
+  \[
+    i\mapsto f_k(i),\qquad \text{extra clock}\mapsto k+1
+  \]
+  is a bijection. Successive conditioning gives the product
+  law on the mesh. At finitely many new sites the only possible
+  points come from these sites, their left neighbours and the
+  extra clock. For these finitely many points the frozen cut
+  eventually agrees almost surely with the cut just before each launch.
+  This proves the law on the line.
+
+  \medskip
+  \noindent\textit{Step 2.~}Check \eqref{E:power-gap} at a launch.
+  It holds initially. An extra launch can only help.
+  Ordinary offers within either colour are copied.
+  Across the cut an offer leaving the receiving colour unchanged
+  cannot strictly increase the old score. An offer changing the
+  colour assigns the offered value. The new image of the receiving
+  site is the old vacancy, which has just received at least that
+  value. All other images are unchanged. This proves
+  \eqref{E:power-gap} by induction and gives the comparison of
+  the maxima.
+
+  \medskip
+  \noindent\textit{Step 3.~}Integrate the gain.
+  In sticky units $M_\pairdist(\pricesticky)=\max(X,Y+\pricesticky)$, where
+  $X=F_s(0)$ and $Y=F_s(\pairdist)$. The enlarged maximum has the law
+  of $M_{\pairdist+1}(\pricesticky)$. Integrating the ordinary maximum over $[-R,R]$
+  gives
+  \[
+    R(X+Y)+\tfrac12R^2+\tfrac12(X-Y)^2
+    -\tfrac12\big((|X-Y|-R)_+\big)^2.
+  \]
+  The first two terms cancel in expectation in the comparison.
+  Use finite second moments and nonnegativity of the gain to let
+  $R$ increase to infinity. This proves \eqref{E:power-integral}
+  even though the coupling depends on the price. In physical
+  units write $M_\pairdist(\pricephys)=H_t(\pairdist)+\pricephys+(X_\pairdist-\pricephys)_+$ and use translation
+  to obtain \eqref{E:power-hinge}.
+  This proves Lemma~\ref{L:power-competition}.
+\end{proof}
+
+\input{figures/13-meeting}
+
+\section{A gain over an interval of prices}\label{S:power-prices}
+
+Use the sticky clock and the fair order. Let $P_s(\pairdist)$ be the
+probability that the paths from $0,\pairdist$ meet by backward time $s/2$.
+The time left after a meeting will let us use the extra clock
+with a probability uniform in the fraction.
+Section~25 of the draft~\cite{ballistic-kpz:26:draft} points out why the
+next wait after the selected meeting need not be exponential.
+We too leave the ordered times to be sampled last. To sum over
+possible points of first change we use Mecke's formula with
+marks~\cite[Eq.~(2.11)]{last.penrose:11:poisson}.
+
+\begin{lemma}[An early meeting]\label{L:power-early}
+  For each $\rho > 0$ there are $c_\rho > 0$ and $s_\rho < \infty$
+  independent of $\alpha$ such that
+  \begin{equation}\label{E:power-early}
+    D_s(\pairdist+1)-D_s(\pairdist)\ge c_\rho s^{-\rho}
+    \quad(s\ge s_\rho,\ \pairdist\ge1,\ P_s(\pairdist)\ge1/2).
+  \end{equation}
+\end{lemma}
+
+The price integral in~\eqref{E:power-integral} reduces this
+to two questions. When can an extra clock give a gain of one
+in sticky units, where a single rewarded stay earns $d$? How
+often can we arrange this after a meeting chosen from the
+whole field?
+
+\paragraph*{The two estimates.}
+Write $X=F_s(0)$ and $Y=F_s(\pairdist)$. Fix $0 < \kappa < 1/4$ and $s\ge4$.
+Follow the selected path $P$ for $X$ alone. Each prefix attains
+its $A$ score. On $P$ the difference $B+\pricesticky-A$ is
+nondecreasing, since a right prefix can take the same continuation.
+For a price $\pricesticky\notin d\Z$ consider the margin
+\begin{equation}\label{E:power-price}
+  0<Y+\pricesticky-X<1 .
+\end{equation}
+If the selected paths from $0,\pairdist$ meet by $s/2$, their
+remaining scores agree at the meeting. Thus, under~\eqref{E:power-price}, $P$ changes
+from left to right by $s/2$. The set of these prices has
+length one on each such field.
+
+At the first change let $\tau$ be the time, $i$ the ringing
+site and $j$ the site of $P$ just afterwards. The change
+occurs at E. There are two possibilities.
+\begin{itemize}
+  \item $P$ moves from $j - 1$ to an already right site $j$.
+    Its old site stays left. An offer to an empty or left site
+    could not change the type along $P$, since the left offer
+    exceeds the right offer from the same site.
+  \item $P$ waits at $j$ and a right offer from $j + 1$ wins
+    there. An own increase cannot change the type. Before the
+    offer $j$ was the last left site.
+\end{itemize}
+In the first case $i = j - 1$ and in the second $i = j + 1$.
+In both cases the last left site is now $k = j - 1$.
+
+Let $G_\pricesticky$ require \eqref{E:power-price}, this change by $s/2$, and the
+following in $(\tau,\tau+\kappa]$.
+\begin{itemize}
+  \item No E occurs within distance three of $j$.
+  \item For $\lambda\le1$ there is no S at $j$. For $\lambda > 1$
+    the S count $N_j(v)$ at $j$ during $(\tau,\tau+v]$ satisfies
+    \[
+      \sup_{0\le v\le\kappa/2}|d(N_j(v)-\lambda v)|\le4 .
+    \]
+\end{itemize}
+Set $G_\pricesticky=\varnothing$ for $\pricesticky\in d\Z$.
+We will show, with $p_\kappa > 0$ independent of $\alpha$,
+\begin{equation}\label{E:power-success}
+  \E[\widetilde{M}(\pricesticky)-M_\pairdist(\pricesticky)]\ge p_\kappa\mathbb{P}(G_\pricesticky).
+\end{equation}
+The change may depend on the entire field. We cannot assume
+that the next wait is exponential. For fixed $\kappa$ and
+large $s$ we will show
+\begin{equation}\label{E:power-change}
+  \int_{\mathbb{R}}\mathbb{P}(G_\pricesticky)\,d\pricesticky
+  \ge c_*s^{-C_*\kappa}\big(P_s(\pairdist)-o(1)\big),
+\end{equation}
+with absolute $c_*,C_*>0$ and an error uniform in $\pairdist,\alpha$.
+We first give the count estimates used in both arguments.
+
+\begin{prooflemma}[Counts in a short interval]\label{L:power-counts}
+  For $\mu, z > 0$ with $(\mu+2z)/z^2\le1/2$,
+  \begin{equation}\label{E:power-poisson}
+    \mathbb{P}\{\operatorname{Pois}(\mu)\in[\mu+z,\mu+3z]\}
+    \ge\tfrac12\exp\{-3z\log(1+2z/\mu)\}.
+  \end{equation}
+  For $\lambda > 1$, $s\ge4$ and $x=\log s$, define $R > 0$ by
+  \[
+    I_\lambda(R)=(\lambda+R)\log(1+R/\lambda)-R=x .
+  \]
+  For fixed $0 < \kappa < 1/4$ the following hold uniformly in
+  $\lambda > 1$, with $d$ from~\eqref{E:power-units}.
+  \begin{enumerate}
+    \item If $\mu=\lambda v$, $\kappa/4 \le v \le \kappa/2$ and
+      $z = 6/d$, the probability in~\eqref{E:power-poisson}
+      is at least $c_\kappa > 0$.
+    \item \jumpmark{item.L-power-counts.2}If $\mu=\kappa\lambda/2$ and $z=C_1\kappa R$ for
+      fixed $C_1\ge1$, it is at least
+      $\tfrac12 e^{-24C_1^2\kappa x}$ for $s$ large
+      depending only on $\kappa, C_1$.
+  \end{enumerate}
+\end{prooflemma}
+
+\begin{proof}
+  Change the mean to $\mu+2z$. Chebyshev's inequality gives
+  probability at least $1/2$ to the indicated interval. At
+  a count $n$ in it the log of the density back is
+  \[
+    2z-n\log(1+2z/\mu)\ge -3z\log(1+2z/\mu),
+  \]
+  since $\mu\log(1+2z/\mu)\le2z$. This proves
+  \eqref{E:power-poisson}. In the first case $d^2=1/(1+\lambda)$,
+  so $(\mu+2z)/z^2\le v/36+1/3<1/2$ and $6z^2/\mu\le C/\kappa$.
+
+  For the second case integrate the increasing concave function
+  $\log(1+u/\lambda)$ from zero to $R$. Thus,
+  \[
+    R^2\ge2\lambda x,\qquad R\log(1+R/\lambda)\le2x,\qquad
+    I_\lambda(AR)\ge Ax\quad(A\ge1).
+  \]
+  In particular, $(\mu+2z)/z^2\to0$ uniformly as $s \to \infty$.
+  Now use $\log(1+4C_1R/\lambda)\le4C_1\log(1+R/\lambda)$ to get
+  \[
+    3z\log(1+2z/\mu)\le 12C_1^2\kappa R\log(1+R/\lambda)
+    \le24 C_1^2\kappa x .
+  \]
+  This proves Lemma~\ref{L:power-counts}.
+\end{proof}
+
+We also record the tail estimates. For a Poisson count of mean
+$\lambda$ the exponential moment at $\log(1+u/\lambda)$ bounds
+the upper tail at $\lambda + u$ by $e^{-I_\lambda(u)}$ for
+$\lambda, u > 0$.
+For a Poisson or binomial count $D$ of mean $\nu > 0$,
+\[
+  \E e^{-\theta(D-\nu)}
+  \le \exp\{\nu(e^{-\theta}-1+\theta)\}
+  \le e^{\nu\theta^2/2}\qquad(\theta\ge0).
+\]
+The first step is equality for Poisson and uses $1 + y \le e^y$
+for each Bernoulli factor otherwise. Take $\theta = z/\nu$
+to bound the lower tail at $\nu - z$ by $e^{-z^2/(2\nu)}$ for
+$z > 0$. At $\nu = 0$ this tail is empty.
+
+\begin{prooflemma}[An interval for each possible change]\label{L:power-boxes}
+  On the sticky clock let $s$ be large, $x=\log s$ and,
+  for $\lambda > 1$, take $R$ from Lemma~\ref{L:power-counts}.
+  There are absolute constants $C_2,C_3,C_4,A\ge1$ and an
+  event of probability $1-o(1)$ uniformly in $\alpha,\pairdist$.
+  It does not depend on the price. On this event the following
+  hold.
+  \begin{itemize}
+    \item Every path from zero remains within $20s$ of zero.
+    \item Consider every E point $(i,\tau)$ with $|i|\le20s+2$
+      and $0 < \tau \le s/2$, and both $j=i\pm1$. In the unit
+      interval $(\tau,\tau+1]$ on each side of $j$, at distances
+      from four to $m=\lceil C_2 x\rceil$, there is a pair of
+      consecutive sites with no E. In $[j-m,j+m]$ there are at
+      most $C_3x$ E points in this unit, counting S as well if
+      $\lambda\le1$.
+    \item For each such point and $j$ all paths starting in
+      $[j-m,j+m]$ have E depth at most
+      $k_0=\lceil C_4 x/\log x\rceil$ in this unit. For $\lambda > 1$
+      each such path has S count between $\lambda-AR$ and
+      $\lambda+AR$ for an absolute $A\ge1$.
+  \end{itemize}
+\end{prooflemma}
+
+\begin{proof}
+  The path depth bound gives the first assertion. For the
+  others sum over E points by the one-point formula. At
+  $(i,\tau)$ insert one E with independent ordinary priority.
+  Indeed, conditioning on a Poisson count $N$ and singling
+  out one uniform point uses
+  \[
+    k\mathbb{P}(N=k)=\E N\,\mathbb{P}(N=k-1).
+  \]
+  The total candidate intensity is $O(s^2)$. It suffices to
+  bound each failure at one candidate by $O(s^{-5})$.
+
+  First choose $C_2$ large. Disjoint pairs are empty of E
+  independently with probability $e^{-2}$, so failure on
+  either side costs at most $2(1-e^{-2})^{\lfloor(m-3)/2\rfloor}$.
+  For the count take $C_3$ large, using a Poisson exponential
+  moment with mean at most $2(2m+1)$. Next choose $C_4$ large.
+  The depth failure costs at most
+  \[
+    (2m+1)3^{k_0}/k_0!=\exp\big((-C_4+o(1))x\big).
+  \]
+  Finally, for $\lambda > 1$, given E on the depth event,
+  there are at most $(2m+1)3^{k_0}=\exp(o(x))$ paths.
+  Along each, the S count is Poisson of mean $\lambda$.
+  By the proof of Lemma~\ref{L:power-counts}, $I_\lambda(AR)\ge Ax$
+  and $R^2\ge2\lambda x$. The two tails together cost at most
+  \[
+    e^{-Ax}+e^{-A^2 R^2/(2\lambda)}
+    \le e^{-Ax}+e^{-A^2 x}.
+  \]
+  Choose $A$ large and sum. This proves Lemma~\ref{L:power-boxes}.
+\end{proof}
+
+\begin{prooflemma}[Preserving the change]\label{L:power-keep}
+  Use the sticky clock and fair priorities. Suppose the event
+  of Lemma~\ref{L:power-boxes} holds and the selected paths from
+  $0,\pairdist$ meet by $s/2$. For $\pricesticky\notin d\Z$ assume
+  \eqref{E:power-price} with $X=F_s(0)$ and $Y=F_s(\pairdist)$.
+  At the first change from left to right on the selected path
+  $P$ from zero let $(i,\tau)$ be the E launch and $j=i\pm1$
+  the site of $P$ just afterwards. Keep fixed the interval $I$
+  between and including the inner sites of the nearest
+  pairs in the second item of Lemma~\ref{L:power-boxes}, one
+  on either side of $j$.
+
+  For $0 < \kappa < 1/4$, in $I$ in the unit after $\tau$ only,
+  send each point with its mark and priority from elapsed
+  time $v$ to $\kappa+(1-\kappa)v$. For $\lambda > 1$ retain
+  each moved S independently with probability $1 - \kappa$,
+  and supply independent ordinary S clocks for the first
+  $\kappa$ units. Otherwise keep all moved points.
+
+  Given the old field, with probability at least $c_1s^{-C_5\kappa}$
+  the new field lies in $G_\pricesticky$ of~\eqref{E:power-success}
+  with the same first change and the same $I$.
+  Here $c_1, C_5 > 0$ are absolute and $s$ need only be large
+  in terms of $\kappa$.
+
+  For $G_\pricesticky$ the new margin must lie in $(0,1)$,
+  the change must occur by $s/2$ and no E may occur within
+  distance three of $j$ in $(\tau,\tau+\kappa]$. The S count
+  $N_j(v)$ at $j$ in $(\tau,\tau+v]$ must satisfy
+  \[
+    \begin{cases}
+      N_j(\kappa)=0 &\text{if }\lambda\le1,\\
+      \displaystyle\sup_{0\le v\le\kappa/2}|d(N_j(v)-\lambda v)|\le4
+      &\text{if }\lambda>1.
+    \end{cases}
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  The time change preserves the E choices. For $\lambda > 1$
+  we show that the fresh S points can give the old path a
+  larger gain than any path elsewhere at $\tau$.
+
+  \medskip
+  \noindent\textit{Step 1.~}Identify old and new paths.
+  The pairs exist since the path stays within $20s$ of zero
+  and $i=j\pm1$. The interval contains $[j-3,j+3]$.
+  No path crosses its boundary during the unit. The sites
+  on either side of each boundary have no E. Moving the E
+  points preserves their counts by site and hence the pairs
+  defining $I$.
+
+  Paths inside now wait through the initial
+  interval of length $\kappa$ and then have the old E choices.
+  Outside paths stay outside. Conversely every new path
+  comes from an old one with the same E choices.
+  When $\lambda\le1$ all scores
+  and choices agree under this correspondence. The first change
+  is preserved and the field lies in $G_\pricesticky$.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-keep.2}\textit{Step 2.~}Let $\lambda > 1$. Bound the losses
+  from thinning and the gains at sites other than $j$.
+  For a path $Q$ starting at $i_0$ inside the box at time $\tau$,
+  let $D_Q$ count its discarded S points in the unit and $R'_{i_0}$
+  the new S points supplied at $i_0$. Its score change in units
+  of $d$ is $R'_{i_0}-D_Q$. Outside the change is zero. With
+  conditional probability $1-o(1)$,
+  \begin{equation}\label{E:power-discard}
+    \begin{aligned}
+      D_Q&\ge\kappa\lambda-(A+1)\kappa R &&\text{for every }Q,\\
+      D_P&\le\kappa\lambda+(A+1)\kappa R,\\
+      R'_{i_0}&\le\kappa\lambda+\kappa R &&(i_0\in I,\ i_0\ne j).
+    \end{aligned}
+  \end{equation}
+  Here $D_P$ uses the portion of the old selected path in the
+  unit. The first inequality is automatic for $R \ge \lambda$.
+  Otherwise a lower binomial deviation of at least $\kappa R$
+  from a mean at most $(A+1)\kappa\lambda$ costs at most
+  $\exp[-\kappa R^2/(2(A+1)\lambda)]$. Sum over $\exp(o(x))$
+  paths at fixed $\kappa$. For the one selected path the variance
+  is at most $\kappa(\lambda+AR)$, so Chebyshev's inequality
+  gives the second bound. Indeed, $R^2\ge2\lambda x$ by the proof
+  of Lemma~\ref{L:power-counts}, so $(\lambda+AR)/R^2\to0$
+  uniformly. For the third use $I_{\kappa\lambda}(\kappa R)=\kappa x$
+  and $O(x)$ sites.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-keep.3}\textit{Step 3.~}Supply enough points at $j$.
+  At $j$, independently of these tests, require that the centred
+  count times $d$ in the first half of the new interval have
+  absolute supremum at most four. The probability is at least
+  $1/2$ by the martingale maximal inequality, since the terminal
+  variance is at most $\kappa/2$. In the second half require an
+  excess of at least $C_1\kappa R$ counts with $C_1=2A+10$.
+  By \hyperlink{jump.item.L-power-counts.2}{part~2} of Lemma~\ref{L:power-counts}, the two requirements
+  jointly have
+  probability at least $\tfrac14\exp(-24C_1^2\kappa x)$.
+  The same bound on $R^2$ gives $dR\ge\sqrt x$. For large $s$
+  the two requirements give
+  \[
+    R'_j\ge\kappa\lambda+(C_1-1)\kappa R .
+  \]
+  By~\eqref{E:power-discard} the old path $P$ gains at least
+  $(C_1-A-2)\kappa R$ in count units. Every path elsewhere than
+  $j$ at $\tau$ gains at most $(A+2)\kappa R$, including paths
+  outside the box.
+
+  \medskip
+  \noindent\textit{Step 4.~}Check both ends of the price interval.
+  Put $\Delta=Y+\pricesticky-X\in(0,1)$ and let $X', Y'$ be
+  the new optima before inserting the vacancy. In score units
+  the advantage of $P$ in gain over any path elsewhere at
+  $\tau$ is at least
+  \[
+    d\big((C_1-A-2)-(A+2)\big)\kappa R=6d\kappa R>0 .
+  \]
+  Every new optimum from zero passes through $j$ at $\tau$.
+  The prefix chosen to reach $j$ stays the same. All prefixes
+  reaching $j$ have the same continuations, and earlier choices
+  at ties are unchanged. Hence, the first change stays the same.
+
+  For the right source write $Y'_j$ for the best new score
+  through $j$ at $\tau$ and $Y'_{\rm elsewhere}$ for the best
+  avoiding $j$ then, with an empty maximum equal to $-\infty$. Thus,
+  \[
+    \begin{aligned}
+      Y'_{\rm elsewhere}+\pricesticky-X'&\le\Delta-6d\kappa R<1,\\
+      Y'_j+\pricesticky-X'&=B_j(\tau)+\pricesticky-A_j(\tau)\in(0,\Delta].
+    \end{aligned}
+  \]
+  The second line uses the common continuations from $j$.
+  Its strict lower bound is the change of colour. For the upper
+  bound let the old right prefix follow the old left continuation.
+  Taking the maximum gives $0<Y'+\pricesticky-X'<1$. Thus, the image lies
+  in $G_\pricesticky$. The margin may have changed. Combining
+  the probabilities in \hyperlink{jump.step.L-power-keep.2}{Steps~2} and~\hyperlink{jump.step.L-power-keep.3}{3} gives the assertion.
+  This proves Lemma~\ref{L:power-keep}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-early}]
+  The extra clock gives \eqref{E:power-success} on the events
+  $G_\pricesticky$. To obtain \eqref{E:power-change} we compare laws
+  for a fixed candidate, then recover that candidate from the image.
+
+  \medskip
+  \noindent\textit{Step 1.~}Work on $G_\pricesticky$.
+  At the change the ordinary sites $j-1,j$ have images
+  $j-1,j+1$, with $j$ vacant.
+  The left prefix of $P$ in Lemma~\ref{L:power-competition}
+  can reach the vacancy $j$ with at least its old score.
+  Before the change the launches on $P$ act at the same sites.
+  At the change,
+  \[
+    \begin{array}{c|l}
+      i=j-1 & \text{the left path moves into the vacancy},\\
+      i=j+1 & \text{the left path waits at the new vacancy}.
+    \end{array}
+  \]
+  After the change $P$ is right throughout. Once the enlarged
+  path reaches $j + 1$ it can follow the shifted remainder if
+  $P$ has waited at $j$ in the meantime.
+  Since there is no E nearby, $k$ stays at $j - 1$ and
+  $P$ waits at $j$. Given the ordinary field, the extra clock
+  can earn two more than $P$ with probability bounded below
+  in terms of $\kappa$ alone.
+  \begin{itemize}
+    \item For $\lambda\le1$ take four extra E stays at the
+      vacancy and a fifth E to jump to $j + 1$ by $\tau+\kappa/2$.
+      The stays pay at least $4/\sqrt2$.
+    \item For $\lambda > 1$ use the first extra E in
+      $[\tau+\kappa/4,\tau+\kappa/2]$ to jump, staying until
+      then. Such a point exists with probability $1-e^{-\kappa/4}$.
+      Given its elapsed time $v$, the extra S count since
+      $\tau$ exceeds its mean $\lambda v$ by at least $6/d$
+      with probability at least $c_\kappa$ by
+      Lemma~\ref{L:power-counts}. The excess on $P$ is at
+      most $4/d$.
+  \end{itemize}
+  Follow the shifted suffix. The margin in~\eqref{E:power-price}
+  is less than one, so the gain over the ordinary maximum is
+  at least one on success. On all other outcomes the gain
+  is nonnegative by~\eqref{E:power-gap}. This proves \eqref{E:power-success}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Pay for changing the clocks at a fixed point.
+  Fix $\pricesticky\notin d\Z$. Let $\mathcal{A}_\pricesticky$ require
+  the event of Lemma~\ref{L:power-boxes}, a meeting by
+  $s/2$ and~\eqref{E:power-price}.
+  On this event mark the first change $(i,\tau,j)$ and its
+  interval $I$. Write $\mathcal{A}_{i,\tau,j,I}$ for this part
+  of $\mathcal{A}_\pricesticky$.
+
+  Write $\mathcal{B}_{i,\tau,j}$ for $G_\pricesticky$ with this
+  first change. Let $\mathcal{R}_I$ say that the nearest pairs
+  specify $I$. The E counts recover $I$ even after compression.
+
+  Write $\mathbb{P}^{i,\tau}$ for ordinary input with an E
+  inserted at $(i,\tau)$ and $K_{i,\tau,I}$ for the operation
+  in Lemma~\ref{L:power-keep} at this fixed point and box.
+  Under unrestricted input the clocks compressed without
+  thinning retain their count $N$ in the box and unit. Their
+  times are uniform on the last $1 - \kappa$ part. Their density
+  relative to the old law is
+  \[
+    \mathbf1_{\{\text{none in the initial interval of length }\kappa\}}
+    (1-\kappa)^{-N}.
+  \]
+  Priorities are unchanged. If $\lambda > 1$ the S clocks
+  give no density factor.
+  The new S field is then ordinary and independent of E by Poisson thinning and the
+  fresh clocks. By Lemma~\ref{L:power-keep} and the bound
+  $N\le C_3x$ on the selected inputs,
+  \[
+    \begin{aligned}
+      c_1e^{-C_5\kappa x}\mathbb{P}^{i,\tau}(\mathcal{A}_{i,\tau,j,I})
+      &\le \E^{i,\tau}\big[
+      \mathbf1_{\mathcal{A}_{i,\tau,j,I}}
+      K_{i,\tau,I}(\mathcal{B}_{i,\tau,j}\cap\mathcal{R}_I)\big]\\
+      &\le e^{2C_3\kappa x}
+      \mathbb{P}^{i,\tau}(\mathcal{B}_{i,\tau,j}\cap\mathcal{R}_I).
+    \end{aligned}
+  \]
+  The first inequality uses success on the selected inputs.
+  For the second drop the selection, retaining only the count
+  cutoff. Transfer this cutoff to the output and apply the
+  unrestricted density for the fixed box. This avoids conditioning
+  the new clocks on a box chosen from the clocks being changed.
+
+  \medskip
+  \noindent\textit{Step 3.~}Sum over the possible choices.
+  There is no multiplicity cost. From the output path and
+  colours recover the original first change $(i,\tau,j)$.
+  From the preserved E counts recover $I$ for this change.
+  Thus, the output events are disjoint over $I$ for fixed $i, \tau, j$.
+  Sum first over $I$, then over $j=i\pm1$ and the candidate
+  sites, integrating in $\tau$ by the one-point formula. The
+  left probability sums to $\mathbb{P}(\mathcal{A}_\pricesticky)$ and the
+  right one to at most $\mathbb{P}(G_\pricesticky)$ by uniqueness of the
+  first change. As the price interval has length one,
+  $\int\mathbb{P}(\mathcal{A}_\pricesticky)\,d\pricesticky\ge P_s(\pairdist)-o(1)$.
+  This proves \eqref{E:power-change}.
+
+  Combine \eqref{E:power-integral}, \eqref{E:power-success}
+  and~\eqref{E:power-change}. Fix $\kappa$ so small that
+  $C_*\kappa<\rho$, then take $s$ sufficiently large.
+  The probability $p_\kappa$ is fixed and positive.
+  This proves Lemma~\ref{L:power-early}.
+\end{proof}
+
+\section{A gain at an integer tie}\label{S:power-ties}
+
+Return to physical units. Prices now count units of height,
+as in~\eqref{E:intro-price}. Write $\logsize(t)=\log(2+t)$. Let
+$\mathcal{C}_\pairdist$ be the event that the two outputs at $0,\pairdist$
+admit a common maximizing initial site, allowing all ties.
+A meeting of the selected paths suffices. Here we can use a
+meeting all the way back at the initial time.
+Compare Section~25 of the draft~\cite{ballistic-kpz:26:draft}, where the price
+is varied a little to one side of a tie. Here we keep the tie
+and sum over integer prices.
+
+\begin{lemma}[An integer price]\label{L:power-tie}
+  For $t\ge2$ and $M > 0$ there is an event $\mathcal{G}_t$ with
+  $\mathbb{P}(\mathcal{G}_t^c)\le C_M t^{-M}$ such that for every
+  integer $\pairdist\ge1$ and $\pricephys\in\Z$,
+  \begin{equation}\label{E:power-tie}
+    \begin{aligned}
+      U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys)
+      &\ge\mathbf1_{\{\pairdist\le t\}}\frac{c_M\alpha}{\logsize(t)^2}
+      \mathbb{P}\{X_\pairdist=\pricephys,\ \mathcal{C}_\pairdist,\ \mathcal{G}_t\},\\
+      A_{\pairdist+1}-A_\pairdist
+      &\ge\mathbf1_{\{\pairdist\le t\}}\frac{c_M\alpha}{\logsize(t)^2}
+      \mathbb{P}(\mathcal{C}_\pairdist\cap\mathcal{G}_t).
+    \end{aligned}
+  \end{equation}
+  The constants depend only on $M$.
+\end{lemma}
+
+\begin{proof}
+  At the tied price we follow a path from the right. Its
+  first change to left gives a place for two extra launches.
+  To estimate the time available we choose the launch from
+  ordered lists before revealing their times.
+
+  \medskip
+  \noindent\jumpmark{step.L-power-tie.1}\textit{Step 1.~}Locate the gap.
+  Use Lemma~\ref{L:power-competition} at price $\pricephys$. On
+  $\mathcal{C}_\pairdist$ take the least common maximizing initial site
+  and a best path to it backwards from $\pairdist$, using only the
+  ordinary launches. Break path ties by a fixed order of the
+  possible steps. On $X_\pairdist=\pricephys$ this path attains the combined
+  maximum. Each prefix realizes the combined score at its site,
+  since a better prefix could follow the same suffix. The path
+  starts right and ends left. Once left it stays left, since a
+  matching prefix from the left can take the same suffix.
+
+  At the first change along this path let $j$ be the site just
+  before the changing launch. It is the first right site.
+  There are two possibilities.
+
+  \begin{itemize}
+    \item The path moves from $j$ to $j - 1$ at an E at $j$.
+      The destination already has the left colour and exactly
+      the departing score. A lower value would let the right
+      offer win strictly, a higher value would contradict
+      optimality. The cut stays at $j - 1$. In the enlarged field
+      site $j + 1$ sends at least the departing score to the gap
+      at $j$.
+    \item The path waits at $j$ while an E at $j - 1$ offers
+      the left score to $j$. This is an equality, since the path
+      keeps its score. The cut moves to $j$. The new gap at
+      $j + 1$ is the former image of $j$ and already has at least
+      that score.
+  \end{itemize}
+
+  A stay at the ringing site preserves the colour. In both
+  cases the path is now at the last left site $k$ and
+  \[
+    \widetilde\Psi_{k+1}\ge\Psi_k
+    =\text{score of the path including the price}.
+  \]
+  Until an ordinary launch at $k$ or $k + 1$ the cut and path
+  stay put. Suppose two extra launches occur before then and
+  before the end. The first raises the gap score by one.
+  If the second is E it offers this gain to $k$. On the whole suffix
+  the path stays left, so each launch used acts at the same
+  site in the enlarged field. Other launches can only help.
+
+  \medskip
+  \noindent\textit{Step 2.~}Reveal just enough to identify the launch.
+  Again the chosen time need not be a stopping time. Divide
+  $[0,t]$ into $\lceil t\rceil$ intervals of equal length
+  $h\in[1/2,1]$. In each interval join sites carrying launches
+  at distance one or two. The components are finite almost
+  surely, since disjoint pairs of sites are independently silent
+  with probability at least $e^{-2}$. Record all site counts
+  and, in each component, the ordered list of sites and marks.
+  Leave the times unrevealed. Conditional on these data the
+  $m$ times of any list are the order statistics of $m$
+  independent uniforms on its interval.
+
+  Updates in different components use disjoint neighbourhoods.
+  Their interleaving cannot change the scores, colours or path
+  decisions. In one time interval, successive launches at or
+  next to a path have centres at distance at most two. After
+  one of them the path stays within one step of its centre
+  until the next. They belong to one component.
+
+  Thus, on $\{X_\pairdist=\pricephys\}\cap\mathcal{C}_\pairdist$
+  the data determine the path with its fixed tie order, the
+  component of its first change and the rank on that list.
+
+  Let $\mathcal{G}_t$ impose two requirements on these data.
+  \begin{itemize}
+    \item The supports from the sources $0,\ldots,\lfloor t\rfloor$
+      stay in $[-Ct,Ct]$ for a sufficiently large absolute $C$.
+    \item Every component meeting this window in any of the
+      time intervals has at most $C'_M\logsize(t)$ launches.
+  \end{itemize}
+  The first failure has exponentially small probability by the
+  path depth bound and a union bound. For the second, silent
+  pairs bound the probability of a component of diameter above
+  $r$ through a fixed site by $Ce^{-cr}$. In a deterministic
+  window of radius $r$ the number of launches has mean at most
+  $2r+1$ and a Poisson tail. Take $r=\lceil K_M\logsize(t)\rceil$,
+  then enlarge $C'_M$ and sum over $O(t^2)$ site and interval
+  pairs. This gives the asserted failure probability.
+
+  \medskip
+  \noindent\textit{Step 3.~}Estimate the chosen spacing.
+  After the change both ordinary sites $k,k+1$ are within
+  distance two of the changing launch. Until the next launch
+  of its component or the interval end, neither can ring.
+  Conditional on the data this duration $\Delta_{\rm wait}$ is a specified
+  spacing in a uniform sample, possibly the last spacing.
+  The joint density of the ordered times is constant on the
+  simplex. Requiring a gap above $v$ shortens the interval by
+  $v$ after translating all subsequent times. Thus, for
+  $0 \le v \le h$,
+  \[
+    \mathbb{P}\{\Delta_{\rm wait}>v\mid\text{data}\}=(1-v/h)^m,\qquad
+    \E[\Delta_{\rm wait}^2\mid\text{data}]=\frac{2h^2}{(m+1)(m+2)} .
+  \]
+  The second identity follows by integrating the first against
+  $2v\,dv$. Given the ordinary clocks the probability of
+  exactly two extra launches in the spacing of length $\Delta_{\rm wait}$,
+  with the second E, is
+  $\alpha e^{-\Delta_{\rm wait}}\Delta_{\rm wait}^2/2$. On
+  $\{X_\pairdist=\pricephys\}\cap\mathcal{C}_\pairdist\cap\mathcal{G}_t$
+  for $\pairdist\le t$, use $\Delta_{\rm wait}\le1$, $h\ge1/2$ and
+  $m\le C'_M\logsize(t)$ to get
+  \[
+    \E[\alpha e^{-\Delta_{\rm wait}}\Delta_{\rm wait}^2/2\mid\text{data}]
+    \ge\frac{\alpha h^2}{e(m+1)(m+2)}
+    \ge\frac{c_M\alpha}{\logsize(t)^2}.
+  \]
+  Use \hyperlink{jump.step.L-power-tie.1}{Step~1}, \eqref{E:power-hinge} and nonnegativity of
+  the gain to obtain the first inequality.
+
+  \medskip
+  \noindent\textit{Step 4.~}Sum over the tied prices.
+  For an integer $x$,
+  \[
+    \sum_{\pricephys\in\Z}\big((x-\pricephys)_+-(-\pricephys)_+-x\mathbf1_{\{\pricephys<0\}}\big)
+    =\tfrac12 x(x+1)
+  \]
+  with nonnegative summands. Use $\E X_\pairdist=0$ and finite second
+  moments. Subtracting the two absolutely convergent sums gives
+  \begin{equation}\label{E:power-tie-sum}
+    A_{\pairdist+1}-A_\pairdist=\sum_{\pricephys\in\Z}\big[U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys)\big].
+  \end{equation}
+  The probabilities in the first line of~\eqref{E:power-tie}
+  refer to the same ordinary law at every price.
+  They sum to $\mathbb{P}(\mathcal{C}_\pairdist\cap\mathcal{G}_t)$.
+  This proves Lemma~\ref{L:power-tie}.
+\end{proof}
+
+\section{From spatial differences to variance}\label{S:power-sum}
+As in Section~25 of the draft at $\alpha = 1$, we add the
+gains from the extra clock over consecutive separations.
+We use Lemma~\ref{L:power-early} for a bound uniform in the
+fraction and Lemma~\ref{L:power-tie} at fixed fraction.
+
+
+\begin{proof}[Derivation of \eqref{E:power-uniform} and \eqref{E:power-fixed}]
+  First take $\alpha > 0$ and use the sticky clock. Write
+  $\scaledvar=\scaledvar_\alpha(s)$ for the variance of $F_s(0)$
+  in~\eqref{E:power-units}. An interval of length $C_0\sqrt{1+\scaledvar}$
+  centred at the mean contains $F_s(0)$ except with probability
+  at most $4/C_0^2$. In Lemma~\ref{L:power-meeting} take $k = s/2$.
+  Choosing $C_0$ large and then $c$ small gives
+  \[
+    P_s(\pairdist)\ge1/2\qquad(1\le \pairdist\le cs/(1+\scaledvar),\ s\ge2).
+  \]
+  For large $s$ apply Lemma~\ref{L:power-early} with
+  $\rho=2\epsilon$. If the upper endpoint is at least two,
+  sum \eqref{E:power-early} over the indicated integers and use
+  $D_s(\pairdist+1)\le4\scaledvar$. This gives
+  \[
+    \scaledvar(1+\scaledvar)\ge c_\epsilon s^{1-2\epsilon}.
+  \]
+  Otherwise $1+\scaledvar>cs/2$. In either case
+  $\scaledvar\ge c_\epsilon s^{1/2-\epsilon}$ for large $s$. For bounded
+  $s$ use $\scaledvar\ge1-e^{-s}$ from Lemma~\ref{L:exit-band}.
+  Dividing by $\alpha$ gives \eqref{E:power-uniform}. At
+  $\alpha = 0$ use $V_0(t)=t$. Letting $\alpha\downarrow0$ at fixed
+  $s$ in the bound on $\scaledvar_\alpha(s)$ gives
+  $\Var\mathcal{X}^0_s(0)\ge c_\epsilon s^{1/2-\epsilon}$ for
+  $s\ge1$ by~\eqref{E:sticky-variance} of Lemma~\ref{L:sticky-window}.
+
+  Now fix $\alpha > 0$ and use physical units. Let $Z_y$ be the
+  selected initial site for $y$ with the fixed order for ties.
+  Put $V=1+V_\alpha(t)$. If $\pairdist V<t$ choose an interval of length
+  $(Vt/\pairdist)^{1/4}$ centred at the mean. Chebyshev's inequality
+  and Lemma~\ref{L:power-meeting} at the initial cut give
+  \[
+    \mathbb{P}(\mathcal{C}_\pairdist^c)\le\mathbb{P}\{Z_0\ne Z_\pairdist\}
+    \le C_\alpha\sqrt{\pairdist V/t}.
+  \]
+  Enlarge $C_\alpha$ in the complementary case. Take
+  $N=\lfloor c_\alpha t/V\rfloor$ with $0<c_\alpha\le1$
+  sufficiently small. If the quantity inside the floor is below
+  two then \eqref{E:power-fixed} already holds for large $t$.
+  Otherwise $\mathbb{P}(\mathcal{C}_\pairdist)\ge3/4$ for $1\le \pairdist\le N$.
+  Apply Lemma~\ref{L:power-tie} with $M = 2$. For all sufficiently
+  large $t$ summing \eqref{E:power-tie} gives
+  \[
+    2V_\alpha(t)\ge A_{N+1}\ge c\alpha N/\logsize(t)^2,\qquad
+    V_\alpha(t)(1+V_\alpha(t))\ge c_\alpha' t/\logsize(t)^2 .
+  \]
+  This proves \eqref{E:power-fixed} and completes the derivation.
+\end{proof}
+
+\input{chapters/every-jar}

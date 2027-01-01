@@ -1,0 +1,1045 @@
+\chapter{What holds at every age?}\label{S:moments}
+
+How short an interval can we use in place of the whole history
+in Section~\ref{S:uniform-age}? We end the interval at the
+observation time $t$ and let its length depend on the size of
+the step we are trying to detect.
+
+\readinghead{A first reading}
+For reflection-invariant jars with $p > 0$, Lemma~\ref{L:specified-age}
+recovers the second-moment rates of~\eqref{E:uniform-age-second}
+at each specified time.
+
+For a bound uniform in time on one sign of the flat step,
+Lemma~\ref{L:record-transfer} needs the tilted estimate
+\eqref{E:record-input}. We prove this input directly when the
+sole interacting mark of positive mass is supported \texttt{sz.03}
+or supported \texttt{sz.01}.
+See the proof of Lemma~\ref{L:supported-step} for the choice
+of sign and the separate treatment of small rings.
+For a single cell with $p = \alpha > 0$, the two strict chords
+in Section~\ref{S:initial-chords} give the input on the line
+and on rings with $L \ge L_0$. For a general jar the chords
+are the hypothesis of Lemma~\ref{L:common-tilt}. The proof of
+Lemma~\ref{L:uniform-fractional} treats the small rings separately.
+
+The exponential estimate in Lemma~\ref{L:exponential-step}
+uses a separate hypothesis on
+second differences of the speed. See~\ref{S:obs-chords} for the
+distinction between that hypothesis and two strict chords.
+
+Use the flat start on $D=\Z$ or $D = C_L$ with independent rate-one
+Poisson clocks at the anchors and independent marks of law $\mu$.
+Assume $p > 0$, $L\ge3$ and $w < L$ for every mark of positive mass,
+setting $L=\infty$ on the line. How much of the step $Y_t$
+lies above a threshold $r$? We write $Q_D(t,r)$ for the
+expected excess,
+\begin{equation}\label{E:step-excess}
+  \begin{aligned}
+    Y_t&=|H_t(1)-H_t(0)|,\qquad Q_D(t,r)=\E(Y_t-r)_+,\\
+    m_D(t)&=\E H_t(0),\qquad M=\min(t,L),\qquad
+    \logsize(x)=\log(2+x).
+  \end{aligned}
+\end{equation}
+Here $m_D(t)$ is the mean $m(t)$ of \eqref{E:neighbour-steps}
+with the domain displayed. Use $v_D(0)=\sup_{s>0}m_D(s)/s$,
+written $v_{\mathcal{D}}$ in Lemma~\ref{L:flat-deficit},
+and $v(u)$ for the line speed
+at tilt $u$. Positive constants
+$c, C, K$ may change and depend on $\mu$ and the specified witnesses
+of a hypothesis. They are uniform in $t, L, r$.
+
+\section{A window ending at the observation time}\label{S:terminal-window}
+
+A common launch can merge several small steps into one. We apply
+the variation bound to the difference of two profiles. By centring
+at the mean height when the younger process starts, we can bound
+the cost of the age difference by a one-site height tail.
+Chatterjee's estimate for the sticky cell~\cite[Section~2]{chatterjee:21:existence}
+averages from time zero. Here we need an interval ending at the
+observation time. For the integration over launch times we use
+the Mecke formula~\cite[(2.11)]{last.penrose:11:poisson}.
+
+%
+\begin{lemma}[Changing the initial age]\label{L:initial-age}
+  For all $0 \le \tau \le t$ and $r > 0$,
+  \begin{equation}\label{E:initial-age}
+    Q_D(t,r)\le Q_D(t-\tau,r/2)
+    +2\E\big(|H_\tau(0)-m_D(\tau)|-r/4\big)_+ .
+  \end{equation}
+  There are $K_{\rm w},r_0>0$ such that for $r \ge r_0$ and
+  $h=r^2/(K_{\rm w}\logsize(r))$,
+  \begin{equation}\label{E:age-window}
+    \begin{aligned}
+      Q_D(t,r)&\le Q_D(t-\tau,r/2)+Cr^{-3}
+      &&(0\le \tau\le\min(t,h)),\\
+      Q_D(t,r)&\le Cr^{-3} &&(t\le h).
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Start $\widetilde{H}$ at zero at time $\tau$ and use the same
+  letters as $H$ thereafter. For $s \ge \tau$ put
+  $f_s=H_s-\widetilde{H}_s$. Then $f_\tau = H_\tau$ and the fresh
+  output at $t$ has law $H_{t-\tau}$. Write
+  $\nabla g(x)=g(x+1)-g(x)$. For deterministic nondecreasing
+  $1$-Lipschitz $\psi$ we have
+  \begin{equation}\label{E:age-variation}
+    \E|\nabla(\psi\circ f_t)(0)|
+    \le \E|\nabla(\psi\circ H_\tau)(0)|.
+  \end{equation}
+  On a ring apply \eqref{E:variation} at each common launch,
+  sum over bonds and use translation invariance, including when
+  $L = w + 1$. On the line sum the expected change at bond zero
+  over anchors for each mark. By translation this is the expected
+  sum over the finitely many affected bonds at anchor zero.
+  The local variation argument of Lemma~\ref{L:slope-ages}
+  makes this sum nonpositive. Integrate against the rates as in
+  Lemma~\ref{L:tilt-clip}. The depth estimate gives finite means
+  on bounded intervals.
+
+  Choose
+  \[
+    \psi(z)=(z-m_D(\tau)-r/4)_+-(m_D(\tau)-r/4-z)_+ .
+  \]
+  Across any bond the absolute difference decreases by at most
+  $r/2$ under $\psi$. Consequently,
+  \[
+    (Y_t-r)_+\le (|\nabla\widetilde{H}_t(0)|-r/2)_+
+    +|\nabla(\psi\circ f_t)(0)|.
+  \]
+  Apply \eqref{E:age-variation} and bound its right side by
+  $2\E|\psi(H_\tau(0))|$ to obtain \eqref{E:initial-age}.
+
+  By~\eqref{E:ring-upper} and~\eqref{E:line-upper}, on either
+  domain,
+  \begin{equation}\label{E:age-height}
+    \mathbb{P}\{|H_\tau(0)-m_D(\tau)|\ge z\}
+    \le C\exp\{-c\min(z^2/(1+\tau),z)\}\qquad(z\ge0).
+  \end{equation}
+  Choose $K_{\rm w}$ large and then $r_0$ large. For $\tau \le h$ and
+  $z \ge r/4$, half the exponent gives a factor at most $r^{-5}$,
+  since $1+\tau\le2h$ and $r^2/h=K_{\rm w}\logsize(r)$. The integral of the
+  remaining bound is at most $C(1+\sqrt h)$ by Gaussian and
+  exponential integration. This gives the first estimate in~\eqref{E:age-window}. Take $\tau = t$ for the second.
+  This proves Lemma~\ref{L:initial-age}.
+\end{proof}
+
+%
+\begin{lemma}[Growth over the last interval]\label{L:terminal-growth}
+  For every jar in the setting above and $1 \le h \le t$,
+  \begin{equation}\label{E:terminal-growth}
+    m_D(t)-m_D(t-h)-hv_D(0)
+    \le C\big(\sqrt{h\logsize(M)}+\logsize(M)\big).
+  \end{equation}
+  For reflection-invariant jars and $8192\le r\le h\le t$,
+  \begin{equation}\label{E:terminal-excess}
+    \frac1h\int_{t-h}^t Q_D(s,r/2)\,ds\le
+    C\left(\sqrt{\frac{\logsize(r)}r}
+    +\sqrt{\frac{\logsize(M)}h}+\frac{\logsize(M)}h\right).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  To bound the mean growth in the last $h$ units, place a
+  block of length $h$ \emph{first}. Let $\mathcal{A}$ be the
+  possible starts at age $h$ of paths to zero at age $t$.
+  The flat optimum $F_{\rm flat}$ on the last $t - h$ units satisfies
+  \[
+    H_t(0)\le F_{\rm flat}+\max_{z\in\mathcal{A}}H_h(z),\qquad
+    \E F_{\rm flat}=m_D(t-h).
+  \]
+  The set $\mathcal{A}$ is independent of $H_h$. If $N$ is the
+  largest backward depth in this search, each path travels at
+  most $4N$ sites. Thus, $|\mathcal{A}|\le8N+1$, also bounded by
+  $L$ on a ring. Equation~\eqref{E:depth-exponential} gives
+  $\E e^N\le e^{24e(t-h)}$, hence $\E|\mathcal{A}|\le C(1+M)$.
+  Conditional on the set, use a union bound and~\eqref{E:age-height}, then average to get
+  \[
+    \mathbb{P}\left\{\max_{z\in\mathcal{A}}H_h(z)-m_D(h)\ge y\right\}
+    \le C(1+M)(e^{-cy^2/h}+e^{-cy})\qquad(y\ge0).
+  \]
+  Integrate the trivial bound one up to
+  $K(\sqrt{h\logsize(M)}+\logsize(M))$. Beyond this point half of
+  either exponent absorbs the prefactor for large $K$, and
+  the remaining integral costs $C(\sqrt h+1)$. Now
+  $m_D(h)\le hv_D(0)$ gives \eqref{E:terminal-growth}.
+
+  For the second assertion, partition $[t-h,t]$ into
+  $\lfloor8192h/r\rfloor$ equal blocks. Their common length
+  satisfies $r/8192 \le b \le r/4096$. Apply \eqref{E:capped-growth}
+  in each block with $a=r/4\ge1024b$. This is the step that uses
+  reflection symmetry. The growth terms telescope. By~\eqref{E:flat-deficit} we get
+  \[
+    \begin{aligned}
+      \frac{p}{2h}\int_{t-h}^t Q_D(s,r/2)\,ds
+      &\le \frac{m_D(t)-m_D(t-h)-hv_D(0)}h\\
+      &\quad+\frac{bv_D(0)-m_D(b)+Ce^{-cb}}b .
+    \end{aligned}
+  \]
+  Use \eqref{E:terminal-growth} in the first term and~\eqref{E:flat-deficit} at $b\ge1$ in the second.
+  This proves Lemma~\ref{L:terminal-growth}.
+\end{proof}
+
+%
+\begin{lemma}[A step at a specified age]\label{L:specified-age}
+  For a reflection-invariant jar, at every $t\ge0$,
+  \begin{align}
+    Q_D(t,r)&\le C\left(\sqrt{\frac{\logsize(r)}r}
+    +\frac{\sqrt{\logsize(M)\logsize(r)}}r\right)
+    \qquad(r\ge1),\label{E:specified-excess}\\
+    \E Y_t^2&\le C\min\left\{
+    (1+t)^{1/4}\logsize(t)^{3/4},\ \sqrt{L\logsize(L)}
+    \right\}.\label{E:specified-moment}
+  \end{align}
+  Omit the second entry on the line.
+\end{lemma}
+
+\begin{proof}
+  Enlarge $r_0$ so $h=r^2/(K_{\rm w}\logsize(r))\ge r\ge8192$ for $r \ge r_0$.
+  For $t \ge h$ average the first line of~\eqref{E:age-window}
+  over $0 \le \tau \le h$ and use \eqref{E:terminal-excess}.
+  If $\logsize(M)/h\le1$, its square root dominates the last term.
+  Otherwise that square root already bounds one and we can use
+  $Q_D(t,r)\le\E Y_t\le C$ by~\eqref{E:slope-first-upper}.
+  For $t < h$ use the second line of~\eqref{E:age-window} and
+  for $1 \le r < r_0$ use the first moment. This gives
+  \eqref{E:specified-excess}.
+
+  For $R\ge1$ integration yields
+  \begin{equation}\label{E:specified-integral}
+    \int_0^R Q_D(t,r)\,dr
+    \le C\big(1+\sqrt{R\logsize(R)}
+    +\sqrt{\logsize(M)}\,\logsize(R)^{3/2}\big).
+  \end{equation}
+  The integral above $R$ equals $\tfrac12\E(Y_t-R)_+^2$.
+  With $R=K\sqrt{(1+t)\logsize(t)}$ this is bounded by a constant
+  by~\eqref{E:pair-tail}. Indeed, at $R$ half the Gaussian
+  exponent absorbs $(1+t)^2$ for large $K$, and integrating
+  the remaining Gaussian against $r\,dr$ costs $O_\mu(1+t)$.
+  The exponential part is integrable separately. On a ring one
+  can also take $R=KL$, using the second line of~\eqref{E:clipped-tails} with $\sqrt p$ absorbed in the constants.
+
+  In~\eqref{E:specified-integral} the last term is at most
+  $C\logsize(t)^2$ or $C\logsize(L)^2$, respectively. Each is absorbed
+  in the corresponding bound of~\eqref{E:specified-moment}.
+  Finally, integrating the excess in~\eqref{E:step-excess} gives $\E Y_t^2=2\int_0^\infty Q_D(t,r)\,dr$.
+  This proves Lemma~\ref{L:specified-age}.
+\end{proof}
+
+The first term of~\eqref{E:specified-excess} alone has divergent
+integral at infinity. Even eliminating the cost of the terminal
+window would leave this obstacle to a uniform second moment.
+For asymmetric jars the clipped cancellation used in~\eqref{E:capped-growth} can fail, as Remark~\ref{R:clipped-mean}
+shows.
+
+\section{Exchanging the starts of two paths}\label{S:exchange-starts}
+
+Compare Sepp\"al\"ainen's use of the same clocks for all
+starts~\cite[Lemma~3.3 and Corollary~3.1]{seppalainen:00:strong}.
+Here paths can also cross inside a single footprint.
+
+We now keep track of the sign of the step. Fix $\varepsilon=\pm1$
+and let coordinate $x$ refer to physical site $\varepsilon x$.
+When $\varepsilon = -1$, a footprint is reflected and indexed from
+its new left end. Splitting the clocks by mark makes this a
+permutation of the marked anchors with the reflected law.
+The speeds in these coordinates are
+\begin{equation}\label{E:directed-speeds}
+  v_\varepsilon(l)=v(\varepsilon l),\qquad
+  v_{\varepsilon,D}(l)=v_D(\varepsilon l).
+\end{equation}
+The argument works without any reflection symmetry of $\mu$.
+
+From here through Lemma~\ref{L:record-transfer}, take the
+line or a ring with $L\ge6$. The proofs of
+Lemmas~\ref{L:supported-step}, \ref{L:uniform-fractional}
+and~\ref{L:exponential-step} treat the rings with $3\le L\le5$.
+Use the block scores $F_b^l$ of~\eqref{E:lifted-score}
+in the chosen coordinates. On a ring work on the integer lift,
+with periodic copies of the same launches. A path from $z$ to
+$x$ in time $b$ earns its ordinary weight plus $l(z-x)$ in the
+tilted score. The displacement is measured before taking residues.
+In particular, only the auxiliary score uses a tilt on a ring.
+
+%
+\begin{lemma}[Reversed endpoints]\label{L:exchange-starts}
+  Suppose two paths with outputs $x < y$ have respective earlier
+  endpoints $x_*\ge y_*$. They may be replaced by paths from $y_*$ to
+  $x$ and from $x_*$ to $y$ with the same total ordinary weight.
+\end{lemma}
+
+\begin{proof}
+  Trace both paths backwards through the union of their launch
+  times. We must pass from $x < y$ to $x_*\ge y_*$. If the paths
+  meet, exchange their earlier pieces there. Otherwise the order
+  reverses strictly at a launch.
+
+  Both sites then belong to one footprint. A path cannot cross an
+  unchanged site since the read interval extends at most one site
+  past either end of a footprint. On the lift, different copies
+  have their nearest written sites at distance
+  \[
+    L-w+1\ge3\qquad
+    (L\ge6,\ w\le4\text{ by Section~\ref{S:individual-landing}}).
+  \]
+  Even after extending both intervals the inputs are still ordered.
+
+  Exchange the inputs $c_1, c_2$ and the earlier pieces as in Figure~\ref{F:path-exchange}. Either
+  input can feed either output $j_1, j_2$. By~\eqref{E:line-update}
+  the sum of the two launch weights in both pairings is
+  \[
+    2+\piecetop_{j_1}+\piecetop_{j_2}
+    +b_\contactrule(c_1)+b_\contactrule(c_2),
+  \]
+  where $\piecetop_j$ is the top offset in column $j$ of the piece.
+  This proves Lemma~\ref{L:exchange-starts}.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick]
+    \node[anchor=east] at (-0.45,1.25) {outputs};
+    \node[anchor=east] at (-0.45,0) {inputs};
+    \foreach \a in {0,4.15}{
+    \draw[sea!16,fill=sea!6,rounded corners=3pt]
+    (\a-0.43,0.10) rectangle (\a+2.23,1.15);
+    \foreach \b/\c/\d in {0/j_1/c_1,1.8/j_2/c_2}{
+    \fill[ink] (\a+\b,0) circle (1.6pt)
+    node[below] {$\d$};
+    \fill[ink] (\a+\b,1.25) circle (1.6pt)
+    node[above] {$\c$};
+    }
+    }
+    \draw[sea,->] (0,0.04) -- (1.8,1.21);
+    \draw[clay,->] (1.8,0.04) -- (0,1.21);
+    \node at (2.975,0.63) {$\longrightarrow$};
+    \draw[sea,->] (4.15,0.04) -- (4.15,1.21);
+    \draw[clay,->] (5.95,0.04) -- (5.95,1.21);
+  \end{tikzpicture}
+  \caption[Exchanging the inputs of two paths at one launch]
+  {At one launch the sum uses each input offset and
+  each output offset once in either pairing.}
+  \label{F:path-exchange}
+\end{figure}
+
+\section{A record in a tilted profile}\label{S:tilted-record}
+
+Use the directed coordinates of~\eqref{E:directed-speeds}.
+For $u>0$ restore the initial slope to the score and take
+the step to the right,
+\begin{equation}\label{E:tilted-record-height}
+  B_s(x)=ux+F_s^u(x),\qquad J_s(x)=B_s(x+1)-B_s(x).
+\end{equation}
+The score representation means
+that $B$ evolves by the original updates on the integers from
+$B_0(x)=ux$. A positive tilt gives a positive mean increment of
+the running maximum as we move to the right. This makes it
+possible to compare an average over ages for $B$ to a prescribed
+age for the flat process.
+
+%
+\begin{lemma}[Transfer from a record]\label{L:record-transfer}
+  For an independent uniform age $S$ in $[0,T]$, $T > 0$, put
+  \[
+    R_S(z)=\left(B_S(z)-\sup_{y<z}B_S(y)\right)_+,\qquad
+    \Phi_r(y)=y\mathbf1_{\{y\ge r\}}\quad(r\ge1).
+  \]
+  Then $\E R_S(z)=u$ and $R_S(z)\le J_S(z-1)^+$.
+  Suppose that for some collection of these domains we have,
+  on each of them,
+  \begin{equation}\label{E:record-input}
+    \E\Phi_r(J_S(0))\le C\sqrt{\logsize(r)/r}
+    \qquad(T>0,\ r\ge1).
+  \end{equation}
+  Take $K_{\rm rec}\ge1$ with
+  $C\sqrt{\logsize(K_{\rm rec})/K_{\rm rec}}\le u/2$.
+  For every $t\ge0$, $T > 0$ and $r\ge1$ on those domains,
+  \begin{equation}\label{E:record-transfer}
+    \frac{u}{2K_{\rm rec}}\E\Phi_r(H_t(\varepsilon)-H_t(0))
+    \le \frac1T\int_t^{t+T}\E\Phi_r(J_s(0))\,ds .
+  \end{equation}
+  In particular, for each $t\ge0$ choose $T > 0$ with $T \ge t$.
+  Then for $r\ge1$,
+  \[
+    \E\Phi_r(H_t(\varepsilon)-H_t(0))
+    \le \frac{4K_{\rm rec}C}{u}\sqrt{\frac{\logsize(r)}r}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  We bound the probability of a record at a fixed site, then use
+  the fresh clocks to choose the site where we need it.
+
+  \medskip
+  \noindent\textit{Step 1.~}Fix $S = s$ and put
+  $\widehat{B}_s(z)=\sup_{y\le z}B_s(y)$. The diagonal gives
+  $\widehat{B}_s(z)\ge uz$. For $r\ge0$, the weight bound
+  and~\eqref{E:depth-exponential} give
+  \[
+    \begin{aligned}
+      \mathbb{P}(\widehat{B}_s(z)-uz\ge r)
+      &\le \sum_{j\ge0}\mathbb{P}(F_s^u(z-j)\ge r+uj)\\
+      &\le \sum_{j\ge0}\exp\{24eT-(r+uj)/(4(1+u))\}.
+    \end{aligned}
+  \]
+  Thus, $\widehat{B}_s(z)-uz$ is integrable uniformly in $s \le T$.
+  Its mean is independent of $z$ by spatial stationarity of the
+  centred scores. Hence,
+  \[
+    R_s(z)=\widehat{B}_s(z)-\widehat{B}_s(z-1)
+    \le J_s(z-1)^+,\qquad \E R_s(z)=u .
+  \]
+  Average over $s$. By translation, \eqref{E:record-input}
+  applies at the incoming bond $z - 1$. With $K=K_{\rm rec}$,
+  \[
+    u\le K\mathbb{P}(R_S(z)>0)+\E\Phi_K(J_S(z-1))
+    \le K\mathbb{P}(R_S(z)>0)+u/2 .
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Append a fresh block of duration $t$,
+  used both for $B$ and for a fresh flat process $H^{\rm f}$ in
+  the chosen coordinates. Choose a maximizing path for $H_t^{\rm f}(1)$
+  from this block alone, breaking ties by a fixed rule, and
+  denote its starting site by $y_*$. We claim that on
+  $\{R_S(y_*)>0\}$,
+  \begin{equation}\label{E:record-path}
+    J_{S+t}(0)\ge H_t^{\rm f}(1)-H_t^{\rm f}(0).
+  \end{equation}
+  Take a path realizing $B_{S+t}(0)$ from $x_*$ at the start of
+  the block. For $x_*\le y_*$ use the record and the two paths
+  in their original order. Then
+  \[
+    \begin{aligned}
+      B_{S+t}(0)&\le B_S(x_*)+H_t^{\rm f}(0)
+      \le B_S(y_*)+H_t^{\rm f}(0),\\
+      B_{S+t}(1)&\ge B_S(y_*)+H_t^{\rm f}(1).
+    \end{aligned}
+  \]
+  Subtraction gives \eqref{E:record-path}. For $x_*>y_*$,
+  exchange starts by Lemma~\ref{L:exchange-starts}. Use the path
+  from $x_*$ to one for $B$ and that from $y_*$ to zero for the
+  flat process. Conservation of the sum gives
+  \[
+    B_{S+t}(1)+H_t^{\rm f}(0)\ge B_{S+t}(0)+H_t^{\rm f}(1)
+  \]
+  even without the record.
+
+  \medskip
+  \noindent\textit{Step 3.~}Given the fresh block, $y_*$ is fixed
+  and the past and $S$ keep their joint law. The record at $y_*$
+  thus has conditional probability at least $u/(2K)$. Apply the
+  nondecreasing $\Phi_r$ to~\eqref{E:record-path} and average
+  first over the past and then over the block. This gives
+  \[
+    \frac{u}{2K}\E\Phi_r(H_t^{\rm f}(1)-H_t^{\rm f}(0))
+    \le \E\Phi_r(J_{S+t}(0)).
+  \]
+  Returning to physical coordinates gives \eqref{E:record-transfer}.
+  Enlarge $[t,t+T]$ to $[0,t+T]$ and apply \eqref{E:record-input}
+  at horizon $t + T$. The right side of~\eqref{E:record-transfer}
+  is at most
+  \[
+    \frac{t+T}{T}\,C\sqrt{\frac{\logsize(r)}r}.
+  \]
+  Choosing $T \ge t$ makes the factor $(t+T)/T$ at most two.
+  This proves Lemma~\ref{L:record-transfer}.
+\end{proof}
+
+%
+\begin{lemma}[A supported step]\label{L:supported-step}
+  Suppose the only interacting mark of positive mass is supported
+  \texttt{sz.03}. Allow any remaining mass on the supported single
+  cell and supported upright bar. For $V_t=(H_t(1)-H_t(0))_+$,
+  on the line and all admissible rings,
+  \begin{equation}\label{E:supported-step}
+    \sup_{D,t}\E\Phi_r(V_t)\le C_\mu\sqrt{\logsize(r)/r},\qquad
+    \sup_{D,t}\E V_t^q\le C_{\mu,q}
+    \quad(r\ge1,\ 1<q<3/2).
+  \end{equation}
+  For supported \texttt{sz.01} in place of \texttt{sz.03} the
+  same bounds hold for $V_t=(H_t(0)-H_t(1))_+$.
+\end{lemma}
+
+\begin{proof}
+  Use $\varepsilon = 1$ for \texttt{sz.03} and $\varepsilon = -1$
+  for \texttt{sz.01}. In these coordinates the two columns
+  have rows $\{0,1\}$ and $\{1,2\}$, respectively. First take
+  $L\ge6$ or the line. At tilt one the weight in the centred
+  score from input $c$ to output $j$ becomes
+  \[
+    1+(1+j)-c+(c-j)=2\qquad(c,j\in\{0,1\}).
+  \]
+  Both outputs thus become the maximum of the two inputs plus
+  two. The vertical marks are unchanged. Replace each interacting
+  mark by a supported square at the same coordinate anchor,
+  starting a surface $U$ at zero. Letter by letter,
+  \begin{equation}\label{E:square-tilt}
+    B_s(x)-x=U_s(x),\qquad J_s(0)=1+U_s(1)-U_s(0).
+  \end{equation}
+  The identity holds on the periodic lift and on the line by
+  finite dependence.
+
+  The square mixture is reflection invariant. For $r\ge2$,
+  $J_s(0)\ge r$ requires $|U_s(1)-U_s(0)|\ge r-1\ge r/2$,
+  and on that event $J_s(0)\le2|U_s(1)-U_s(0)|$.
+  Apply \eqref{E:uniform-age-tail} and use \eqref{E:slope-first-upper}
+  for $1 \le r < 2$. This proves \eqref{E:record-input} with $u = 1$.
+  Lemma~\ref{L:record-transfer} gives the tail at each $t$.
+  For the reflected direction use that $H_t(-1)-H_t(0)$ has
+  the law of $H_t(0)-H_t(1)$ by translation. On $3\le L\le5$
+  use \eqref{E:clipped-tails} for large $r$ and the first moment
+  below that threshold.
+
+  For $y\ge0$ the integral of $(q-1)r^{q-2}\Phi_r(y)$ over
+  $r\ge1$ equals $y(y^{q-1}-1)_+$. Thus, the tail estimate
+  and the first moment give \eqref{E:supported-step}, since
+  $r^{q-5/2}\sqrt{\logsize(r)}$ is integrable at infinity for
+  $q < 3/2$.
+  This proves Lemma~\ref{L:supported-step}.
+\end{proof}
+
+\section{When two strict chords suffice}\label{S:initial-chords}
+
+For a general jar we need a substitute for the exact
+identity \eqref{E:square-tilt}. Write $\lambda=\lambda_{\rm edge}$
+as defined in~\eqref{E:edge-rate}. The hypothesis in this section,
+denoted by \bookcondat{M0}$\mathrm{(M0)}$, concerns two chords \emph{from zero},
+\begin{equation}\label{E:initial-chords}
+  \text{for each }\varepsilon=\pm1\text{ there is }\theta_\varepsilon>0
+  \text{ with }\quad
+  v(\varepsilon \theta_\varepsilon)-v(0)<\lambda \theta_\varepsilon .
+\end{equation}
+It is a condition on the line speed even for the conclusion
+on rings.
+
+\paragraph*{One cell, using Chapter~\ref{S:power-speed}.}
+For $p > 0$ we have $\lambda = p$. Take $\theta_\varepsilon=1/\sqrt p$
+for either sign. By symmetry, \eqref{E:power-score} and~\eqref{E:power-strict},
+\[
+  v(\varepsilon\theta_\varepsilon)-v(0)
+  =\sqrt p\,\{g_p(1)-g_p(0)\}
+  \le (1-\omega)\sqrt p<\lambda\theta_\varepsilon .
+\]
+Thus, \bookcond{M0} holds and Lemma~\ref{L:uniform-fractional}
+applies on the line and on rings.
+
+\paragraph*{The general jar.}
+For the ring argument we lift all starts with the same periodic
+clocks. When we apply the Mecke formula again, we integrate over
+launches on the ring.
+
+%
+%
+\begin{lemma}[A common positive tilt, conditional on \bookcond{M0}]\label{L:common-tilt}
+  Assume \eqref{E:initial-chords}. There exist $u > 0$ and
+  $L_0\ge6$ such that for each choice of direction, on the line
+  and every ring with $L \ge L_0$, the bond of the auxiliary
+  profile $B_s(x)=ux+F_s^u(x)$ satisfies
+  \begin{equation}\label{E:common-tilt}
+    \sup_{T>0}\frac1T\int_0^T\E\Phi_r(|J_s(0)|)\,ds
+    \le C\sqrt{\logsize(r)/r}\qquad(r\ge1).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Choose the tilt $u$, then a margin $\delta$, then the minimum
+  width $L_0$, all before choosing the block length $b$. These
+  choices work in both directions. We find room to move a
+  maximizing start, bound the cost of the move and use a first
+  moment bound to pass from blocks to all ages.
+
+  In~\eqref{E:initial-chords} reflection interchanges the two
+  increments. In the chosen coordinates call them $\theta_+,\theta_-$.
+  By continuity take $u > 0$ small and then $\delta > 0$ so that the
+  two gains per unit distance from $u$ on the line are at most
+  $\lambda-5\delta$.
+  By~\eqref{E:score-bias} choose $L_0\ge6$ so that on the line
+  and all rings with $L \ge L_0$,
+  \begin{equation}\label{E:uniform-chords}
+    v_{\varepsilon,D}(u\pm \theta_\pm)-v_{\varepsilon,D}(u)
+    \le(\lambda-4\delta)\theta_\pm .
+  \end{equation}
+
+  \medskip
+  \noindent\textit{Step 1.~}We apply the argument of
+  Lemma~\ref{L:second-path} on the lift. In a fresh block of
+  length $b$ let $F=F_b^u(0)$, choose a maximizing start $Z$
+  from the block alone and let $N$ be the largest backward depth
+  from zero. The reachable starts form an interval $[P_-,P_+]$.
+  Each site covered in the backward search retains itself and
+  adjoins an interval containing it.
+
+  Several copies of one launch can meet this interval at once.
+  Only the copy covering an end can extend it there, since a
+  read goes at most one site beyond the footprint. Put
+  $e_g = 1$ under E and $e_g = 0$ under S. At offset $j$
+  in a piece of width $w_g$ the right and left extensions are
+  $w_g-1+e_g-j$ and $j + e_g$, respectively. Each offset has rate
+  $\mu(g)$ at the specified end. Thus,
+  \[
+    \E P_+=-\E P_-
+    =b\sum_g\mu(g)\sum_{j=0}^{w_g-1}(j+e_g)=\lambda b .
+  \]
+  No independence of the ends is needed.
+
+  Evaluate both new scores on the chosen path. By~\eqref{E:score-deficit} and~\eqref{E:uniform-chords},
+  \[
+    \begin{aligned}
+      \pm\E Z
+      &\le\frac{\E F_b^{u\pm\theta_\pm}(0)-\E F}{\theta_\pm}\\
+      &\le b(\lambda-4\delta)+C\sqrt{(1+b)\logsize(b)} .
+    \end{aligned}
+  \]
+  For either $d=P_+-Z$ or $d=Z-P_-$ and all sufficiently large
+  $b$, we have $\E d\ge3\delta b$ and $d\le8N$. Put
+  $j_0=\lfloor\delta b\rfloor$ and $G_d=\{d\ge j_0,\ N\le200b\}$.
+  By~\eqref{E:depth-exponential},
+  \[
+    3\delta b\le\E d\le j_0+1600b\,\mathbb{P}(G_d)
+    +8\E[N\mathbf1_{\{N>200b\}}],\qquad
+    \E[N\mathbf1_{\{N>200b\}}]\le C e^{(24e-100)b}.
+  \]
+  Choose $b_0$ common to the line and all rings with $L \ge L_0$
+  so that for $b \ge b_0$ we have $j_0\ge\delta b/2$ and
+  $\mathbb{P}(G_d)\ge\rho=\delta/1600$ on either side.
+
+  \medskip
+  \noindent\textit{Step 2.~}Let the block follow age $s$.
+  Use the tilted height $B_s$ from~\eqref{E:tilted-record-height}.
+  Put $\omega_u=4(1+u)$, $m_u(s)=\E B_s(0)$ and
+  \[
+    \begin{aligned}
+      \xi_s(z)&=B_s(z)-uz-B_s(0),\qquad
+      \Delta=B_{s+b}(0)-B_s(0),\\
+      \mathcal{R}_{s,b}&=\Delta-F-\xi_s(Z),\qquad
+      \mathcal{D}(s,b)=m_u(s+b)-m_u(s)-m_u(b).
+    \end{aligned}
+  \]
+  The chosen path gives $\mathcal{R}_{s,b}\ge0$. Given the
+  block, $\xi_s(Z)$ has mean zero by spatial stationarity of
+  the centred profile. Thus, $\E\mathcal{R}_{s,b}=\mathcal{D}(s,b)$.
+
+  Fix $|j|\le j_0$ and use $G_d$ on the side of $j$. A path
+  from $Z + j$ exists there. Its tilted score differs from $F$
+  by at most $2\omega_u N\le400\omega_u b$. Hence,
+  \[
+    \mathcal{R}_{s,b}\ge
+    \mathbf1_{G_d}(\xi_s(Z+j)-\xi_s(Z)-400\omega_u b)_+ .
+  \]
+  Given the block, $\xi_s(Z+j)-\xi_s(Z)$ has law $\xi_s(j)$
+  even for paths winding around the ring. Taking means gives
+  \begin{equation}\label{E:tilted-increment}
+    \E(\xi_s(j)-400\omega_u b)_+\le \mathcal{D}(s,b)/\rho\qquad(|j|\le j_0).
+  \end{equation}
+
+  \medskip
+  \noindent\jumpmark{step.L-common-tilt.3}\textit{Step 3.~}We need a first moment independent of
+  width for the exceptional depths. As in~\eqref{E:tilt-clip},
+  sum $(h-2A)_+$ over jumps $h$ at zero in the block. This sum
+  is at most $(\Delta-2A)_+$. At time $s'$ the rate sum dominates
+  \[
+    \frac p2\bigl\{(J_{s'}(0)-2A)_++(-J_{s'}(-1)-2A)_+\bigr\}.
+  \]
+  For $w\ge2$ the launches at $0$ and $-1$ transmit from $1$
+  and $-1$, respectively. At width one an interacting mark
+  reads both neighbours at zero and the maximum bounds their
+  average. Integrate over the marked anchors on the ring or
+  line and use translation of the bonds. For $A > 0$ this gives
+  \begin{equation}\label{E:lifted-jumps}
+    \frac p2\int_s^{s+b}\E(|J_{s'}(0)|-2A)_+\,ds'
+    \le\E(\Delta-2A)_+ .
+  \end{equation}
+  Write $\sigma_J(s')=\E|J_{s'}(0)|$. Take $s = 0$ and $A\downarrow0$.
+  Since $m_u(b)\le b v_{\varepsilon,D}(u)$,
+  \[
+    \frac1b\int_0^b\sigma_J(s')\,ds'\le 2v_{\varepsilon,D}(u)/p.
+  \]
+  Run an age-$s$ profile and a fresh profile of tilt $u$ for
+  time $t$ with common clocks. Their difference is periodic on
+  the ring. The variation argument of~\eqref{E:age-variation}
+  with the identity function bounds the mean absolute difference
+  of the final bonds by $\E|J_s(0)-u|$. Thus,
+  \[
+    \sigma_J(s+t)\le\sigma_J(s)+u+\sigma_J(t),\qquad
+    \sup_{s'}\sigma_J(s')\le4v_{\varepsilon,D}(u)/p+u ,
+  \]
+  by averaging at fixed $s + t$. The speeds are uniformly bounded
+  by Lemma~\ref{L:velocity-comparison}.
+
+  \medskip
+  \noindent\textit{Step 4.~}On $N\le200b$, $|Z|\le4N\le800b$.
+  Reach $Z$ in at most $n_0=\lceil1600/\delta\rceil+1$ steps of
+  size at most $j_0$. Given the block, apply \eqref{E:tilted-increment}
+  by translation to each step. On $N>200b$ the conditional mean
+  of $|\xi_s(Z)|$ is at most $4N(\sigma_J(s)+u)$.
+  For $K_*=400\omega_u n_0$, \hyperlink{jump.step.L-common-tilt.3}{Step~3} and $F\le\omega_u N$ give
+  \[
+    \begin{aligned}
+      \E(\xi_s(Z)-K_*b)_+&\le(n_0/\rho)\mathcal{D}(s,b)+C e^{-cb},\\
+      \E(F-K_*b)_+&\le C e^{-cb}.
+    \end{aligned}
+  \]
+  Add $\E\mathcal{R}_{s,b}=\mathcal{D}(s,b)$. For $A\ge K_*b$ this
+  bounds the right side of~\eqref{E:lifted-jumps} by
+  $C\mathcal{D}(s,b)+Ce^{-cb}$.
+
+  For $r\ge8K_*b_0$ and $T\ge r/(8K_*)$ use $k=\lfloor8K_*T/r\rfloor$
+  equal blocks. Then $r/(8K_*)\le b=T/k\le r/(4K_*)$. Set $A = r/4$.
+  Summing over the blocks gives
+  \[
+    \sum_{i=0}^{k-1}\mathcal{D}(ib,b)=m_u(T)-k m_u(b)
+    \le k\bigl(bv_{\varepsilon,D}(u)-m_u(b)\bigr).
+  \]
+  Divide by $T$ and use $\Phi_r(y)\le2(y-r/2)_+$. By~\eqref{E:score-deficit} the resulting bound is
+  $C\sqrt{\logsize(b)/b}+Ce^{-cb}/b$, giving \eqref{E:common-tilt}.
+
+  For $s\le T<r/(8K_*)$, $|J_s(0)|\le u+\max_{x=0,1}F_s^u(x)$.
+  The depth bound controls both the threshold term and the
+  tail integral. In fact
+  \[
+    \E\Phi_r(|J_s(0)|)
+    \le2(r+\omega_u)e^{24eT-(r-u)/\omega_u}\le C e^{-cr}.
+  \]
+  Bounded $r$ uses \hyperlink{jump.step.L-common-tilt.3}{Step~3}.
+  This proves Lemma~\ref{L:common-tilt}.
+\end{proof}
+
+%
+\begin{lemma}[Uniform fractional moments, conditional on \bookcond{M0}]\label{L:uniform-fractional}
+  Under~\eqref{E:initial-chords}, on the line and all admissible
+  rings,
+  \begin{equation}\label{E:uniform-fractional}
+    \sup_{D,t}\E\Phi_r(Y_t)\le C\sqrt{\logsize(r)/r},\qquad
+    \sup_{D,t}\E Y_t^q\le C_q
+    \quad(r\ge1,\ 1<q<3/2).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Equation~\eqref{E:common-tilt} implies \eqref{E:record-input}
+  in both directions. Apply Lemma~\ref{L:record-transfer} and
+  use translation to identify the left step with the negative
+  of the right step in law. Sum the two tails. On the finitely
+  many admissible rings below $L_0$, use \eqref{E:clipped-tails}
+  for $r$ above a fixed multiple of $L_0$ and the first moment
+  below it. Integrate as in Lemma~\ref{L:supported-step}.
+  This proves Lemma~\ref{L:uniform-fractional}.
+\end{proof}
+
+\section{How far apart must the paths start?}\label{S:path-separation}
+
+For an exponential tail we will need a quantitative separation
+of the two earlier sites. Consider a block of duration $b > 0$
+in the directed coordinates on the line or on a lift of period
+$L\ge6$. Call the profiles before and after it $H_{\rm in},H_{\rm out}$.
+We use finite maximizing paths, as provided by the graphical
+construction for the profiles under consideration.
+
+%
+\begin{lemma}[Separation from three scores]\label{L:path-separation}
+  Let $x < y$, $u>3\tiltstep>0$, $\zeta > 0$, $0\le2\eta<\zeta$. Suppose
+  \[
+    \begin{aligned}
+      H_{\rm out}(y)-H_{\rm out}(x)&\ge u(y-x)+\zeta,\\
+      |F_b^l(z)-bf(l)|&\le \eta
+      \quad(z=x,y,\quad l=u,u-\tiltstep,u-2\tiltstep)
+    \end{aligned}
+  \]
+  for some real function $f$ on these three arguments.
+  Let $x_*$ be a maximizing start for $F_b^{u-2\tiltstep}(x)$ and $y_*$
+  a maximizing start for the actual height $H_{\rm out}(y)$. Then
+  $x_*<y_*$ and
+  \begin{align}
+    H_{\rm in}(y_*)-H_{\rm in}(x_*)&\ge (u-2\tiltstep)(y_*-x_*)+\zeta-2\eta,\label{E:earlier-step}\\
+    \tiltstep(y_*-x_*)&\ge b[f(u)-2f(u-\tiltstep)+f(u-2\tiltstep)]-4\eta .
+    \label{E:path-separation}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  Let $Z$ be a maximizing start for $F_b^u(x)$. If $y_*\le Z$,
+  Lemma~\ref{L:exchange-starts} gives paths from $y_*$ to $x$
+  and from $Z$ to $y$ with unchanged total weight. Use the
+  first path for $H_{\rm out}(x)$ and the second for $F_b^u(y)$. Then
+  \[
+    H_{\rm out}(y)-H_{\rm out}(x)\le u(y-x)+F_b^u(y)-F_b^u(x)
+    \le u(y-x)+2\eta ,
+  \]
+  a contradiction. Adding the optimality inequalities for
+  $x_*,Z$ at the two tilts gives $2\tiltstep(Z-x_*)\ge0$. Thus, $x_*\le Z<y_*$.
+
+  Put $l=u-2\tiltstep$. The actual path to $y$ has weight at most
+  $F_b^l(y)-l(y_*-y)$ and the path from $x_*$ to $x$ has weight
+  $F_b^l(x)-l(x_*-x)$. Subtracting gives
+  \[
+    H_{\rm in}(y_*)-H_{\rm in}(x_*)\ge l(y_*-x_*)+(u-l)(y-x)+\zeta-2\eta ,
+  \]
+  which implies \eqref{E:earlier-step}. As candidates for the
+  score at $u-\tiltstep$, the two paths to $x$ give
+  \[
+    \begin{aligned}
+      \tiltstep(Z-x)&\ge F_b^u(x)-F_b^{u-\tiltstep}(x),\\
+      \tiltstep(x_*-x)&\le F_b^{u-\tiltstep}(x)-F_b^{u-2\tiltstep}(x).
+    \end{aligned}
+  \]
+  Subtract, use $y_*>Z$ and apply the three error bounds at $x$.
+  This proves Lemma~\ref{L:path-separation}.
+\end{proof}
+
+The second difference in~\eqref{E:path-separation} must pay for
+the error $4\eta$. We specify the scales at which the line speed
+will be tested. For one direction $\varepsilon$ take $a\ge0$,
+$\tiltstep_*,k>0$, $\curvepower>1$ and set
+\begin{equation}\label{E:tilt-scales}
+  \tiltstep_i=\tiltstep_*2^{-i/(8\curvepower)},\qquad
+  u_i=a+3\sum_{j\ge i}\tiltstep_j\qquad(i=0,1,\ldots).
+\end{equation}
+Condition \bookcondat{C}$\mathrm{(C)}$ in this direction is the existence of
+such parameters with
+\begin{equation}\label{E:curve-condition}
+  v_\varepsilon(u_i)-2v_\varepsilon(u_i-\tiltstep_i)
+  +v_\varepsilon(u_i-2\tiltstep_i)\ge k \tiltstep_i^\curvepower
+  \qquad(i\ge0).
+\end{equation}
+The two directions may have different parameters.
+
+%
+\begin{lemma}[Two sufficient conditions]\label{L:curve-condition}
+  Either of the following implies \eqref{E:curve-condition}
+  in the chosen direction.
+  \begin{itemize}
+    \item For some $a\ge0$, $\gamma_1\in\mathbb{R}$, $\gamma_\curvepower>0$, $\curvepower>1$,
+      \[
+        v_\varepsilon(a+\tiltstep)=v_\varepsilon(a)+\gamma_1 \tiltstep+\gamma_\curvepower \tiltstep^\curvepower
+        +o(\tiltstep^\curvepower)\qquad(\tiltstep\downarrow0).
+      \]
+    \item On some nondegenerate closed interval in $(0,\infty)$,
+      the function $v_\varepsilon(u)-ku^2/2$ is convex for a
+      $k > 0$.
+  \end{itemize}
+  In particular, a two-sided expansion
+  $v(\tiltstep)=v(0)+\gamma_1 \tiltstep+\gamma_2 \tiltstep^2+o(\tiltstep^2)$ as $\tiltstep\to0$, with $\gamma_2>0$,
+  suffices for both directions.
+\end{lemma}
+
+\begin{proof}
+  In the first case put $\Lambda_\curvepower=3/(1-2^{-1/(8\curvepower)})$. The
+  three arguments are $a+(\Lambda_\curvepower-j)\tiltstep_i$ for $j=0,1,2$.
+  On dividing their second difference by $\tiltstep_i^\curvepower$, the
+  linear part cancels and the limit as $\tiltstep_i\downarrow0$ is
+  \[
+    \gamma_\curvepower\big(\Lambda_\curvepower^\curvepower-2(\Lambda_\curvepower-1)^\curvepower+(\Lambda_\curvepower-2)^\curvepower\big)>0
+  \]
+  by strict convexity of the power. Take $k$ half this number
+  and choose $\tiltstep_*$ small enough to cover all $i$. A two-sided
+  expansion at zero gives this argument with slopes $\gamma_1,-\gamma_1$
+  and the same quadratic coefficient. In the interval case
+  take $\curvepower=2$, choose $a$ in the interior and take $\tiltstep_*$
+  small enough that every triple lies in the interval. The
+  second difference of the subtracted quadratic is $k\tiltstep_i^2$.
+  This proves Lemma~\ref{L:curve-condition}.
+\end{proof}
+
+\section{Tracing a large step back to the flat start}\label{S:iterate-steps}
+
+Fix a direction and witnesses for \eqref{E:curve-condition}.
+By~\eqref{E:scaled-range} choose $K_0$ so that at all ages on
+rings the range $\operatorname{osc}(H)=\max H-\min H$,
+twice $R(H)$ in~\eqref{E:pinned-range}, satisfies
+\begin{equation}\label{E:stop-range}
+  \mathbb{P}\{\operatorname{osc}(H_s)\ge z\}\le Ce^{-cz}
+  \qquad(z\ge K_0L).
+\end{equation}
+Indeed, apply the strict tail there at $\sqrt p\,z/2$.
+For a step of size at least $r$ at age $t > 0$ put
+\begin{equation}\label{E:iteration-scales}
+  \begin{aligned}
+    \beta&=\min\{1,1/(k \tiltstep_*^\curvepower)\},&
+    b_i&=\beta 2^i r,& S_i&=\sum_{j<i}b_j,\\
+    \zeta_i&=k \tiltstep_i^\curvepower b_i/4,&
+    \eta_i&=\zeta_i/16,& s_i&=\min(b_i,t-S_i).
+  \end{aligned}
+\end{equation}
+Use indices through the first $n$ with $S_n + b_n \ge t$ or,
+on a ring, $\zeta_n\ge K_0L$. Block $i$ runs from $t-S_i-s_i$
+to $t - S_i$. Only the last block can have length below $b_i$.
+
+%
+\begin{lemma}[Simultaneous score bounds, conditional on \bookcond{C}]\label{L:iteration-scores}
+  Assume \eqref{E:curve-condition}. Take $r$ sufficiently
+  large, with $r\le K_0 L$ on rings. With probability at least
+  $1-Ce^{-cr}$ the following hold in every block $i \le n$ at
+  every integer output $|x|\le 2+1000S_i$. Each backward path
+  has absolute displacement at most $1000b_i$ and
+  \begin{equation}\label{E:iteration-scores}
+    |F_{s_i}^l(x)-s_i v_\varepsilon(l)|\le \eta_i
+    \quad(l=u_i,u_i-\tiltstep_i,u_i-2\tiltstep_i).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The stopping index is finite since the lengths double.
+  We have $S_i < b_i$, $\zeta_0\le r/4$ and $\zeta_{i+1}=2^{7/8}\zeta_i$.
+  Hence, on rings, up to and including the stopping index,
+  \[
+    \zeta_i\le2K_0 L,\qquad b_i\le C 2^{i/8}L .
+  \]
+  The first inequality uses the previous index when $i > 0$,
+  and the second follows from $\tiltstep_i^\curvepower=\tiltstep_*^\curvepower 2^{-i/8}$.
+  Taking $r$ large ensures $L\ge6$ in the stated range.
+
+  All tilts have magnitude at most $u_0$.
+  Lemma~\ref{L:velocity-comparison} bounds the difference between
+  the score mean and $s_i v_{\varepsilon,D}(l)$ by
+  $C\sqrt{b_i\logsize(b_i)}$. On rings the additional error in using
+  the line speed is bounded by
+  \[
+    C b_i\sqrt{\logsize(L)/L}
+    \le C 2^{i/16}\sqrt{b_i\logsize(b_i)} .
+  \]
+  For $L \ge b_i$ use decrease of $\logsize(x)/x$. Otherwise use
+  $b_i\le C2^{i/8}L$ and $\logsize(L)\le\logsize(b_i)$.
+  The two errors together are at most $\eta_i/2$ for large $r$,
+  uniformly in $i$. Indeed,
+  \[
+    \eta_i=k \tiltstep_*^\curvepower b_i 2^{-i/8}/64,\qquad
+    \sup_{i\ge0}2^{3i/16}
+    \sqrt{\frac{\logsize(\beta 2^i r)}{\beta 2^i r}}
+    \longrightarrow0 \quad(r\to\infty).
+  \]
+  The last limit follows by bounding $\logsize(\beta 2^i r)$ by
+  $\logsize(\beta r)+i\log 2$.
+
+  By~\eqref{E:score-tail} the probability of failure of one
+  score bound is at most $C\exp(-c b_i 2^{-i/4})$. Displacement
+  above $1000b_i$ requires depth above $250b_i$, of probability
+  at most $\exp(-(250-24e)b_i)$ by~\eqref{E:depth-exponential}.
+  On the lift an ordered list of offsets prescribes anchor
+  residues, and repetitions require distinct ordered times of
+  the same clock. Thus, the count applies for long blocks as well.
+  A union bound over the three tilts, outputs and blocks costs
+  \[
+    C\sum_{i\ge0}(1+b_i)\exp(-c b_i 2^{-i/4})
+    \le C'e^{-c'r}
+  \]
+  since $b_i 2^{-i/4}=\beta r 2^{3i/4}$.
+  This proves Lemma~\ref{L:iteration-scores}.
+\end{proof}
+
+%
+\begin{lemma}[Exponential moments, conditional on \bookcond{C}]\label{L:exponential-step}
+  If \eqref{E:curve-condition} holds in direction $\varepsilon$,
+  then on the line and every admissible ring,
+  \begin{equation}\label{E:directed-step}
+    \mathbb{P}\{H_t(\varepsilon)-H_t(0)\ge r\}\le Ce^{-cr}
+    \qquad(t,r\ge0).
+  \end{equation}
+  If it holds in both directions then for some $c > 0$,
+  \begin{equation}\label{E:exponential-step}
+    \sup_{D,t}\E e^{cY_t}\le C,\qquad
+    \sup_{D,t}\E Y_t^2\le C .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Work on the event of Lemma~\ref{L:iteration-scores}, taking
+  $t > 0$ and $r\ge2u_0$ sufficiently large in its range.
+  In directed coordinates suppose the specified step is at least
+  $r$. At the output of block $i$ we seek a pair satisfying
+  \begin{equation}\label{E:iteration-pair}
+    \begin{aligned}
+      &x<y,\qquad |x|,|y|\le2+1000S_i,\\
+      &H_{t-S_i}(y)-H_{t-S_i}(x)\ge u_i(y-x)+\zeta_i .
+    \end{aligned}
+  \end{equation}
+  Here $H$ in the iteration denotes actual heights in those
+  coordinates. The initial pair $(0,1)$ works since $\zeta_0\le r/4$.
+  Apply Lemma~\ref{L:path-separation} with $u = u_i$, $\tiltstep=\tiltstep_i$,
+  $\zeta=\zeta_i$, $\eta=\eta_i$, $b = s_i$ and $f = v_\varepsilon$. We have
+  $u_i>3\tiltstep_i$ and $2\eta_i<\zeta_i$. If the block reaches age zero,
+  \eqref{E:earlier-step} forces a strictly positive difference
+  at the flat start, even if this last block is short.
+
+  Otherwise $s_i = b_i$. At the earlier pair $x_*<y_*$,
+  \eqref{E:path-separation} and~\eqref{E:curve-condition} give
+  $\tiltstep_i(y_*-x_*)\ge4\zeta_i-4\eta_i$. Since $u_{i+1}=u_i-3\tiltstep_i$,
+  \eqref{E:earlier-step} now gives
+  \[
+    H_{t-S_i-b_i}(y_*)-H_{t-S_i-b_i}(x_*)
+    \ge u_{i+1}(y_*-x_*)+5\zeta_i-6\eta_i .
+  \]
+  The excess is at least $2\zeta_i\ge \zeta_{i+1}$. Each point moved
+  by at most $1000b_i$, so \eqref{E:iteration-pair} propagates
+  to the next block if there is one.
+
+  The remaining possibility is a ring stop at $\zeta_n\ge K_0L$.
+  Then $\operatorname{osc}(H_{t-S_n-b_n})\ge K_0L$ since the actual
+  heights are periodic regardless of the winding of the paths.
+  The input time is deterministic. By~\eqref{E:stop-range} the
+  probability cost is at most $Ce^{-cK_0L}\le Ce^{-cr}$.
+  Together with the failure probability of
+  Lemma~\ref{L:iteration-scores} this gives \eqref{E:directed-step}
+  in its range. For $r>K_0L$ use \eqref{E:stop-range} directly
+  at $t$. This also covers the large thresholds on small rings.
+  Bounded $r$ and $t = 0$ are immediate.
+
+  Translation identifies the law of the left step with that
+  of the negative right step. With both directions available,
+  sum the tails and integrate with a smaller exponential rate
+  to get \eqref{E:exponential-step}.
+  This proves Lemma~\ref{L:exponential-step}.
+\end{proof}
+
+% Functional counterexample only.
+\begin{remark}[Inferring curvature from strict chords, refuted]\label{R:chord-curvature}
+  Convexity, evenness and~\eqref{E:initial-chords} alone do
+  not imply \eqref{E:curve-condition} for a function. Take
+  $f(u)=\max(a_0,a_1+\lambda|u|)$ with $a_0 > a_1$ and $\lambda > 0$.
+  Both chords from zero can be chosen in its flat interval.
+  For any witnesses in~\eqref{E:tilt-scales} the three arguments
+  approach $a$ from the right and eventually lie in one affine
+  piece, even if $a$ is the corner. Their second differences
+  vanish. This example concerns functions only. Whether a jar
+  realizes such a speed is a separate question.
+\end{remark}
+
+In the record argument the mean
+record increment is $u$, so the lower bound on its probability
+requires a positive tilt. In the separation argument convexity
+alone allows the lower bound in~\eqref{E:path-separation} to be
+as small as $-4\eta$.
+
+\begin{samepage}
+  \readinghead{Which bounds are uniform in time?}
+  For a single cell at fixed $\alpha > 0$ on the line,
+  Theorem~\ref{T:fixed-space} bounds all finite moments of
+  the step. On the line and all admissible rings, the two
+  chords \eqref{E:initial-chords} give moments of orders
+  $1 < q < 3/2$ uniformly in time and width by
+  Lemma~\ref{L:uniform-fractional}. The chords hold for a
+  single cell with $p > 0$. When the only interacting mark is
+  supported \texttt{sz.03} or \texttt{sz.01},
+  Lemma~\ref{L:supported-step} gives the same bounds for
+  one sign of the step. Under~\eqref{E:curve-condition} in
+  both directions, Lemma~\ref{L:exponential-step} bounds
+  an exponential moment uniformly in time and width.
+  For reflection-invariant jars with $p > 0$ the second moment
+  bound \eqref{E:specified-moment} holds at every age and grows
+  with time on the line. A second moment bound uniform in time
+  and width remains open for general interacting jars, even
+  for an average over ages.
+  \par
+\end{samepage}
+
+For the proposed simulations of Chapter~\ref{S:shapes},
+Lemma~\ref{L:supported-step} suggests a measurement question.
+When comparing a shape with its reflection, can we retain the
+sign of each step and examine its two tails separately?
+
+Suppose a piece lands beside a tall column and raises a low
+one. How much of this gain can we still see after the next
+launches? Chapter~\ref{S:sublinear} removes the piece and
+replays the rest of the run.

@@ -1,0 +1,42 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \draw[thin,gray] (0,0) circle (2.33cm);
+    \draw[sea!18,line width=12pt] (90:2.33) arc (90:150:2.33);
+    \draw[sea!18,line width=12pt] (170:2.33) arc (170:230:2.33);
+    \foreach \i in {0,...,17}{
+    \fill (90-20*\i:2.33) circle (1.7pt);
+    \node at (90-20*\i:2.86) {$\i$};
+    }
+    \foreach \a in {150,230}{
+    \draw (\a:2.33) ++(-.14,-.14) rectangle ++(.28,.28);
+    }
+    \foreach \a in {90,170}{
+    \draw[sea,very thick,->] (\a:2.21) -- (\a+80:2.21);
+    }
+    \draw[line width=1.1pt] (250:2.33) circle (4pt);
+    \draw (-10:2.33) ++(-.13,-.13) -- ++(.26,.26) ++(-.26,0) -- ++(.26,-.26);
+    \node at (.54,.35) {$C_{18}$};
+    \node at (6.53,2.7) {\textbf{Reading backwards}};
+    \node at (6.53,1.87) {Current site $z$ to predecessor $z'$};
+    \foreach \x/\a/\b/\c in {4.18/z/0/14,6.53/{A_j=z-3}/15/11,8.88/{z'=A_j-1}/14/10}{
+    \node at (\x,.96) {$\a$};
+    \node at (\x,.06) {$\b$};
+    \node at (\x,-.68) {$\c$};
+    }
+    \draw (3.55,.52) -- (9.96,.52);
+    \draw (3.86,-1.59) rectangle ++(.28,.28);
+    \node[right] at (4.34,-1.45) {Bar anchor};
+    \draw (4,-2.1) circle (4pt);
+    \node[right] at (4.34,-2.1) {Initial difference};
+    \draw (3.87,-2.88) -- ++(.26,.26) ++(-.26,0) -- ++(.26,-.26);
+    \node[right] at (4.34,-2.75) {Skipped launch};
+  \end{tikzpicture}
+  \caption[Tracing a height difference around a ring]{A chain of two four-site steps in Lemma~\ref{L:count-depth}.
+    Compare zero with a profile of height $5$ at $10$ only. Launch
+    a horizontal bar at $11$, a single cell at $5$, then a horizontal
+    bar at $15$, all under E. Each arc spans a bar. The two arrows
+    trace the difference from site $0$ back to $10$. The final heights
+    at $0$ are $1$ and $5$.}
+  \label{F:count-chain}
+\end{figure}

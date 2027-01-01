@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\a/\b/\h in {0/2/1/0,5.1/1/2/2}{
+    \begin{scope}[shift={(\x,0)},x=.71cm,y=.71cm]
+      \draw[thick] (-.1,0) -- (4.1,0);
+      \foreach \i in {0,...,3} \node[below] at (\i+.5,0) {$\i$};
+      \foreach \j in {2,4,6}{
+      \node[left] at (-.12,\j) {$\j$};
+      \draw[gray,densely dotted] (0,\j) -- (4,\j);
+      }
+      \foreach \i/\j/\k in {0/0/1,\a/\h/2,\b/{\h+2}/3}{
+      \draw[thick,fill=sea!10] (\i,\j) rectangle ++(2,2);
+      \draw[thin,gray] (\i+1,\j) -- ++(0,2) (\i,\j+1) -- ++(2,0);
+      \node[fill=white,inner sep=2pt] at (\i+1,\j+1) {$\k$};
+      }
+      \node at (2,6.72) {$0,\a,\b$};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Three squares in two orders]{%
+    Three squares on four columns under rule S. The anchors are listed
+    above each ring and the squares are numbered in order of arrival.
+    On the left the third square rests on both earlier squares, as in
+    Figure~\ref{F:square-envelope}. On the right each square rests on
+    the preceding one. The maximum heights are $4$ and $6$.}
+  \label{F:square-order}
+\end{figure}

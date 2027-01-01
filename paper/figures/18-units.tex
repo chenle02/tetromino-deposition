@@ -1,0 +1,37 @@
+% 12.tex, after the paragraph containing E:signed-flat-height.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \node[align=center] at (2.9,1.03)
+    {Launches per column\\[3pt]$\counttime=n/L$};
+    \draw[->] (5.12,1.03) -- node[above] {$\times\bar{a}$} (7.88,1.03);
+    \node[align=center] at (10.1,1.03)
+    {Mass per column\\[3pt]$m=\bar{a}\counttime$};
+    \draw[gray] (0,.2) -- (13,.2);
+    \node at (6.5,-.38) {proposed fits in mass units};
+    \draw (0,-.96) rectangle (5.8,-2.89);
+    \draw (7.2,-.96) rectangle (13,-2.89);
+    \node[align=center] at (2.9,-1.9)
+    {Squared width\\[6pt]$\E W^2_{\rm sat}(L)\simeq
+    \dfrac{A}{12}L+c_{\rm fit}$};
+    \node[align=center] at (10.1,-1.9)
+    {Speed\\[6pt]$v_L^{(m)}\simeq v_\infty^{(m)}+\dfrac \speedfit L$};
+    \node[draw=sea,very thick,fill=sea!9,align=center,inner sep=6pt] (units) at (6.5,-3.85)
+    {$\Gamma=A|\speedfit|$\\[4pt]$\sigma_{\rm fit}=-\operatorname{sgn}(\speedfit)$};
+    \draw[->] (2.9,-2.89) -- node[left] {$A$} (2.9,-3.85) -- (units.west);
+    \draw[->] (10.1,-2.89) -- node[right] {$\speedfit$} (10.1,-3.85) -- (units.east);
+    \draw[->] (units.south) -- (6.5,-5.31);
+    \node at (6.5,-5.76)
+    {height scale $D_m=(\Gamma m)^{1/3}$,\qquad sign $\sigma_{\rm fit}$};
+  \end{tikzpicture}
+  \caption[Units, scale and sign of the prediction]{%
+    For pieces of constant area $\bar{a}$ the change of clock is exact.
+    Divide the speed per unit $\counttime$ by $\bar{a}$ before fitting in mass
+    units. Under the assumptions of~\eqref{E:scale-sign}, with
+    $A > 0$ and $\speedfit\ne0$, the two fits supply a positive scale and
+    a sign. The intercept $v_\infty^{(m)}$ in the speed fit gives
+    the centring in~\eqref{E:signed-flat-height}. This is
+    Takeuchi's calibration~\cite{takeuchi:18:appetizer}, with the sign
+    separated as in Takeuchi and Sano~\cite{takeuchi.sano:12:evidence}.}
+  \label{F:prediction-units}
+\end{figure}

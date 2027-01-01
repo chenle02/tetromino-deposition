@@ -1,0 +1,1171 @@
+\chapter{Tilting the surface and reaching the edge}\label{S:edge}
+
+Start the Poisson line from $H_0^u(x)=ux$ as in
+Chapter~\ref{S:speeds}. Choose the age independently and
+uniformly in $[0,T]$. By spatial translation the signed step
+has mean $u$. Could increasingly rare, large steps carry some
+of this mean as $T$ tends to infinity?
+
+\readinghead{A first reading}
+For a reflection-invariant jar with $p > 0$,
+Lemma~\ref{L:tilt-retention} gives an exact test. The steps
+at a uniform age are uniformly integrable if and only if
+every chord of the speed curve from a smaller nonnegative
+tilt to $|u|$ has slope strictly below $\lambda_{\rm edge}$,
+the speed of the furthest reachable site.
+See~\ref{S:obs-clip} for two pitfalls in this comparison.
+From Section~\ref{S:edge-shape} onwards we use only one cell
+under E. The same critical tilt then appears in the shape from
+a seed and in the mean of a limiting bond.
+
+\section{The effect of a large step}\label{S:tilted-steps}
+
+Work on $\Z$ with real heights and no floor throughout.
+For the surface started at slope $u$, distinguish its height
+above the initial line, the signed step across a bond and
+the size of the step at zero,
+\begin{equation}\label{E:tilted-bonds}
+  X_t^u(x)=H_t^u(x)-ux,\quad G_t^u(x)=H_t^u(x+1)-H_t^u(x),
+  \quad Y_t^u=|G_t^u(0)|.
+\end{equation}
+Here $t$ is physical time. As in~\eqref{E:stationary-bonds},
+the step is positive when the right column is higher.
+By~\eqref{E:tilt-subtraction}, the field $X_t^u$ equals
+the line score $F_t^u$ of~\eqref{E:lifted-score}. Its law is
+stationary under spatial translations.
+Put $m_u(t)=\E X_t^u(0)$ and
+$\langle Y^u\rangle_T=T^{-1}\int_0^T\E Y_s^u\,ds$.
+Use the same brackets for other processes. Uniform integrability
+at a uniform age means
+\begin{equation}\label{E:tilt-ui}
+  \lim_{r\to\infty}\sup_{T\ge1}
+  \langle Y^u\mathbf1_{\{Y^u\ge r\}}\rangle_T=0 .
+\end{equation}
+The independent choice of age is uniform in $[0,T]$.
+Including $0 < T < 1$ makes no difference by the depth bound through
+time one.
+
+Fix a tilt, suppress its superscript and set
+$\xi_s(z)=X_s(z)-X_s(0)$. In a fresh block $(s,s+b]$ let
+\[
+  F=\max_z\{P_{s,s+b}(z,0)+uz\},
+\]
+and let $Z_b$ be the largest maximizing $z$. Both use only the
+block. Let $N$ denote the maximal backward depth from zero there,
+allowing skips as in Lemma~\ref{L:score-search}. Then $0\le F\le \omega_u N$.
+With $\Delta=H_{s+b}(0)-H_s(0)$ write
+\[
+  \mathcal{R}=\Delta-F-\xi_s(Z_b),\qquad
+  \mathcal{D}(s,b)=m_u(s+b)-m_u(s)-m_u(b).
+\]
+
+For the sum over launches we use the Mecke formula in the form
+of Last and Penrose~\cite[(2.11)]{last.penrose:11:poisson}, with the mark
+included in the point.
+
+%
+\begin{lemma}[Clipping with a remainder]\label{L:tilt-clip}
+  For every jar with $p > 0$, $\mathcal{R}\ge0$, $\E \mathcal{R}=\mathcal{D}(s,b)$, and for $A > 0$,
+  \begin{equation}\label{E:tilt-clip}
+    \begin{aligned}
+      \frac p2\int_s^{s+b}\E(Y_t-2A)_+\,dt
+      &\le \E(\Delta-2A)_+\\
+      &\le \mathcal{D}(s,b)+\E(F-A)_++\E(\xi_s(Z_b)-A)_+ .
+    \end{aligned}
+  \end{equation}
+  Also $\sup_{T>0}\langle Y\rangle_T\le 2v(u)/p$ and
+  $\sup_{t\ge0}\E Y_t\le4v(u)/p+|u|$.
+\end{lemma}
+
+\begin{proof}
+  Compare a path bound with a jump bound, then average over ages.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use the selected path from the
+  actual earlier surface. With $\xi_*=\xi_s(Z_b)$ this gives
+  $\Delta\ge F+\xi_*$. Given the block, $\xi_*$ has mean zero,
+  so $\mathcal{R}\ge0$ and $\E\mathcal{R}=\mathcal{D}(s,b)$.
+  Put $\chi_A(x)=\max(-A,\min(x,A))$. Since $\Delta\ge0$,
+  \[
+    \min(\Delta,2A)\ge\min(F,A)+\chi_A(\xi_*).
+  \]
+  For $\xi_*<-A$ the right side is nonpositive. Otherwise it is
+  bounded by both $F+\xi_*$ and $2A$. Subtract from the mean
+  increment. The clipped mean contributes at most
+  \[
+    -\E\chi_A(\xi_*)=\E(\xi_*-A)_+-\E(-\xi_*-A)_+
+    \le\E(\xi_*-A)_+ .
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}The sum of $(h-2A)_+$ over jumps
+  $h$ at zero is at most $(\Delta-2A)_+$. For $w\ge2$, a common row
+  gives moves $1\to0$ at anchor zero and $-1\to0$ at anchor $-1$
+  with nonnegative weights. At width one an E launch at zero
+  reads both neighbours. In either case the rate sum dominates
+  $p/2$ times
+  \[
+    (H(1)-H(0)-2A)_++(H(-1)-H(0)-2A)_+ .
+  \]
+  By translation this sum of two excesses has mean $\E(Y_t-2A)_+$.
+  Integrate in time. Indeed, designating one uniform time in the
+  Poisson series of a marked anchor leaves all other points with
+  their original law. Use the state just before that time and
+  the depth bound for integrability on bounded intervals.
+
+  \medskip
+  \noindent\textit{Step 3.~}Take $s = 0$, let $A\downarrow0$ and use
+  $m_u(b)\le bv(u)$ to get $\langle Y\rangle_b\le 2v(u)/p$.
+
+  Run an age-$s$ profile and a fresh one of the same tilt for
+  a common time $t$. Their difference is spatially stationary.
+  Summing mean variation changes at bond zero over anchors thus
+  gives the mean sum over bonds at anchor zero, nonpositive by
+  the local calculation in Lemma~\ref{L:slope-ages}. The initial
+  mean variation per bond is at most $\E Y_s+|u|$.
+  For $T = s + t$ the triangle inequality and averaging give
+  \[
+    \E Y_T\le\E Y_s+\E Y_{T-s}+|u|,\qquad
+    \E Y_T\le2\langle Y\rangle_T+|u|\le 4v(u)/p+|u|.
+  \]
+  This proves Lemma~\ref{L:tilt-clip}.
+\end{proof}
+
+%
+\begin{remark}[Cancellation after clipping, refuted]\label{R:tilt-clip}
+  Translation gives $\xi_s(-z)\stackrel{\rm law}=-\xi_s(z)$.
+  The clipped mean is odd in $z$ but can be nonzero. With one
+  cell under E and $u = 1$,
+  \[
+    \E\chi_1(\xi_s(1))=-s^2/2+O(s^3).
+  \]
+  Compare with the clipped difference of the clock counts at
+  $1$ and $0$, of mean zero. With at most two launches in $[-3,4]$
+  the first relevant update adds one. A second at $i=0,1$ adds
+  two exactly when the first was at $i + 1$. The ordered pair
+  $(1,0)$ changes the test from zero to $-1$, while $(2,1)$
+  raises the raw difference from one to two with unchanged test.
+  No other pair changes the test. The former event has probability
+  $e^{-8s}s^2/2$, and three or more launches cost $O(s^3)$.
+\end{remark}
+
+\section{Room for a second path}\label{S:second-path}
+
+In this section and the next assume that the interacting mass
+$p$ is positive.
+For a mark $g$ of width $w_g$ write $e_g = 1$ under E and $e_g = 0$
+under S. The input interval at anchor zero ends at
+$r_g=w_g-1+e_g$. Define
+\begin{equation}\label{E:edge-rate}
+  \lambda_{\rm edge}=\sum_g\mu(g)w_g
+  \left(\frac{w_g-1}{2}+e_g\right)>0 .
+\end{equation}
+For brevity write $\lambda=\lambda_{\rm edge}$ within this
+chapter. It is a speed of propagation.
+
+%
+\begin{lemma}[Distance from the extremes]\label{L:second-path}
+  The sites from which a path reaches zero in the block form an
+  integer interval $[L_b,R_b]$. We have
+  \[
+    \E R_b=\E(-L_b)=\lambda b,\qquad
+    |v(u')-v(u)|\le\lambda|u'-u|.
+  \]
+  Suppose there are $h_+,h_->0$ such that
+  \begin{equation}\label{E:two-chords}
+    v(u+h_+)-v(u)<\lambda h_+,\qquad
+    v(u-h_-)-v(u)<\lambda h_- .
+  \end{equation}
+  Then there are $K\ge256\omega_u$, $b_0\ge1$, $c, C > 0$ depending on
+  the jar and tilt such that, for $b \ge b_0$ and $s\ge0$,
+  \begin{equation}\label{E:second-path}
+    \E(\xi_s(Z_b)-Kb)_+\le C \mathcal{D}(s,b)+C e^{-cb}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The two strict chords leave room for a second path. We use it
+  first for short displacements, then for $Z_b$.
+
+  \medskip
+  \noindent\textit{Step 1.~}Trace backwards. A footprint meeting
+  the interval adds all its inputs. Diagonals retain the old
+  sites. To extend an end the footprint must cover it, since
+  inputs reach at most one site beyond. At offset $j$ the right
+  and left extensions give the rate sums
+  \[
+    \sum_g\mu(g)\sum_{j=0}^{w_g-1}(r_g-j)
+    =\sum_g\mu(g)\sum_{j=0}^{w_g-1}(j+e_g)=\lambda .
+  \]
+  Integrate in reversed time to get $\E R_b=\E(-L_b)=\lambda b$.
+  For a tilt increase $h > 0$ the change in the maximum lies
+  between $hL_b$ and $hR_b$. Take means, divide by $b$ and let
+  $b \to \infty$ for the speed bound.
+
+  \medskip
+  \noindent\jumpmark{step.L-second-path.2}\textit{Step 2.~}Evaluate the two new maxima on
+  the old maximizing path to get
+  \[
+    \pm\E Z_b\le [m_{u\pm h_\pm}(b)-m_u(b)]/h_\pm .
+  \]
+  By~\eqref{E:two-chords} both $\E(R_b-Z_b)$ and $\E(Z_b-L_b)$
+  exceed $3\delta b$ for some $\delta > 0$ and all large $b$.
+  Each distance is at most $8N$. The contribution from $N>200b$
+  is $o(b)$ by~\eqref{E:depth-exponential}. On the remaining event
+  the distance is at most $1600b$. With $\blockdistance=\lfloor\delta b\rfloor$
+  and $\rho = \delta/1600$, we obtain separately
+  \[
+    \begin{aligned}
+      \mathbb{P}(R_b-Z_b\ge\blockdistance,\ N\le200b)&\ge\rho,\\
+      \mathbb{P}(Z_b-L_b\ge\blockdistance,\ N\le200b)&\ge\rho .
+    \end{aligned}
+  \]
+  For $0<|z|\le\blockdistance$ use the event on the side of $z$.
+  A path from $Z_b + z$ exists there. Both scores lie in
+  $[-\omega_u N,\omega_u N]$. From the earlier surface take the
+  better path. Then
+  \[
+    \mathcal{R}\ge\big(X_s(Z_b+z)-X_s(Z_b)-400\omega_u b\big)_+ .
+  \]
+  Given the block, the difference inside has law $\xi_s(z)$.
+  Since $\mathcal{R}\ge0$ everywhere,
+  \[
+    \rho\,\E(\xi_s(z)-400\omega_u b)_+\le\E\mathcal{R}=\mathcal{D}(s,b).
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Increase $b_0$ so
+  $\blockdistance\ge\delta b/2$. If $N\le200b$, split $Z_b$
+  using only the block into steps of size at most $\blockdistance$.
+  Since $|Z_b|\le800b$, $n_0=\lceil1600/\delta\rceil+1$
+  steps suffice. The earlier surface is independent of the block.
+  By translation apply \hyperlink{jump.step.L-second-path.2}{Step~2} to each step and sum the positive
+  parts. On this event, for $K=400\omega_u n_0$,
+  \[
+    \E[(\xi_s(Z_b)-Kb)_+\mid\text{block}]
+    \le n_0\mathcal{D}(s,b)/\rho .
+  \]
+  On $N>200b$ the conditional mean of $|\xi_s(Z_b)|$ is at
+  most $4N(\E Y_s+|u|)$ by telescoping.
+  Lemma~\ref{L:tilt-clip} and~\eqref{E:depth-exponential} bound
+  its contribution by $C e^{-cb}$.
+  This proves Lemma~\ref{L:second-path}.
+\end{proof}
+
+%
+\begin{lemma}[Two strict chords]\label{L:chord-tail}
+  Under~\eqref{E:two-chords}, for $r\ge1$,
+  \[
+    \sup_{T>0}\langle Y^u\mathbf1_{\{Y^u\ge r\}}\rangle_T
+    \le C_{\mu,u}\sqrt{\log(2+r)/r}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  For $r\ge8Kb_0$ put $k=r/(8K)$. When $T \ge k$ use
+  $\lfloor T/k\rfloor$ equal blocks of length $b\in[k,2k]$.
+  In~\eqref{E:tilt-clip} take $A=r/4\ge Kb$.
+  Equation~\eqref{E:second-path} controls the last term. Since
+  $F\le \omega_u N$, integration of $e^{24eb-y/\omega_u}$ above $256\omega_u b$
+  bounds $\E(F-A)_+$ by $\omega_u e^{-(256-24e)b}$. The sum of $\mathcal{D}(s,b)$
+  telescopes to $m_u(T)-(T/b)m_u(b)$. Using
+  $y\mathbf1_{\{y\ge r\}}\le2(y-r/2)_+$ for $y\ge0$ gives
+  \[
+    \langle Y^u\mathbf1_{\{Y^u\ge r\}}\rangle_T
+    \le\frac{C_{\mu,u}}b\big(bv(u)-m_u(b)+e^{-cb}\big).
+  \]
+  Apply \eqref{E:score-deficit}. For $T < k$, use
+  $Y_s^u\le |u|+\max_{i=0,1} X_T^u(i)$ for $s \le T$.
+  Its tail at $y \ge r$ is bounded by $2e^{24eT-(y-|u|)/\omega_u}$.
+  Integration, including the boundary term at $r$, gives an
+  exponentially small cost since $K\ge256\omega_u$. For bounded $r$
+  use Lemma~\ref{L:tilt-clip}.
+  This proves Lemma~\ref{L:chord-tail}.
+\end{proof}
+
+\section{What a strictly smaller tilt costs}\label{S:tilt-loss}
+
+Couple tilts $l<u$ using the same launches. The step of the
+height difference is the difference of the signed steps
+in~\eqref{E:tilted-bonds}. Put
+$f_s(x)=H_s^u(x)-H_s^l(x)$ and $\nabla f_s(x)=f_s(x+1)-f_s(x)$.
+For a mark $g$ with rule $\contactrule$ use the offsets of~\eqref{E:contact-offsets} and set
+\[
+  \contactscore_g(h)=\max_{-e_g\le c\le r_g}\{h(c)+b_\contactrule(c)\}.
+\]
+The loss relative to always reading the rightmost input is
+\[
+  \orderloss_s=\sum_g\mu(g)w_g
+  [f_s(r_g)-\contactscore_g(H_s^u)+\contactscore_g(H_s^l)] .
+\]
+
+%
+\begin{lemma}[Loss in an ordered coupling]\label{L:ordered-loss}
+  The function $f_s$ is nondecreasing, $\E \nabla f_s(0)=u-l$,
+  $\orderloss_s\ge0$ and
+  \begin{equation}\label{E:tilt-loss}
+    \langle\orderloss\rangle_T
+    =\lambda(u-l)-[m_u(T)-m_l(T)]/T .
+  \end{equation}
+  If $\nabla f_s(0)$ at a uniform age is uniformly integrable over
+  $T\ge1$, then $v(u)-v(l)<\lambda(u-l)$.
+\end{lemma}
+
+\begin{proof}
+  Order gives the sign of the loss. We compute its mean and
+  then force both profiles to use the same left input.
+
+  \medskip
+  \noindent\textit{Step 1.~}A launch replaces $f_s$ on the
+  footprint by a constant between its old extremes on the input
+  interval. For nondecreasing $f_s$ these lie between the
+  unchanged exterior values. Induct from $f_0(x)=(u-l)x$ using
+  finite dependence. Hence,
+  \[
+    \contactscore_g(H_s^u)-\contactscore_g(H_s^l)\le f_s(r_g),
+    \qquad \orderloss_s\ge0 .
+  \]
+  Translating the two centred profiles gives $\E\nabla f_s(0)=u-l$.
+
+  \medskip
+  \noindent\textit{Step 2.~}For each launch writing zero at
+  offset $j$, translate its anchor to zero. The tilt constants
+  cancel from the increment. Integrating the rates gives
+  \[
+    m_u(T)-m_l(T)=\int_0^T\sum_g\mu(g)\sum_{j=0}^{w_g-1}
+    \E[\contactscore_g(H_s^u)-\contactscore_g(H_s^l)-f_s(j)]\,ds .
+  \]
+  Insert $f_s(r_g)$ inside the bracket. Since
+  $\E[f_s(r_g)-f_s(j)]=(r_g-j)(u-l)$, the integrand is
+  \[
+    \sum_g\mu(g)\sum_{j=0}^{w_g-1}(r_g-j)(u-l)-\E\orderloss_s
+    =\lambda(u-l)-\E\orderloss_s .
+  \]
+  This gives \eqref{E:tilt-loss}.
+
+  \medskip
+  \noindent\textit{Step 3.~}To make the loss strict, fix an
+  interacting mark $g$ of positive mass. Let $\mathcal{G}_s(R)$
+  require absolute slopes at most $R\ge1$ in both profiles on bonds
+  $-6,\ldots,6$. Put $n=\lceil20R+20\rceil$. In the next unit
+  interval require exactly $n$ copies of $g$ at anchor $a$ and
+  no other launch in $[-10,10]$. Choose $a$ so the repeated
+  footprint ends at the left input $x$ of a test at zero. Use
+  \[
+    (a,x)=
+    \begin{cases}
+      (1-w_g,0)&\text{under S},\\
+      (-w_g,-1)&\text{under E}.
+    \end{cases}
+  \]
+  This event has probability $e^{-21}\mu(g)^n/n!$ independently
+  of the past. Outside anchors cannot write in $[-5,4]$.
+
+  Each launch reads no further right than zero, so the final
+  difference at $x$ is at most $f_s(0)$. In the test interval
+  $[x,r_g]$ only $x$ changes. In either profile it rises by at
+  least $n>5R+4$, enough to beat the initial height gap of at most $5R$
+  on $\mathcal{G}_s(R)$ and the offset gap of at most four.
+  Thus, $x$ wins both tests. Since $r_g\ge1$, the loss in the
+  bracket is at least $f_s(r_g)-f_s(0)\ge\nabla f_s(0)$. Hence,
+  \[
+    \E\orderloss_{s+1}\ge
+    \mu(g)w_g e^{-21}\frac{\mu(g)^n}{n!}
+    \E[\nabla f_s(0)\mathbf1_{\mathcal{G}_s(R)}] .
+  \]
+
+  By Lemma~\ref{L:tilt-clip} the averaged probability of
+  $\mathcal{G}_s(R)^c$ is $O_{\mu,l,u}(1/R)$. For $J > 0$,
+  \[
+    \langle \nabla f(0)\mathbf1_{\mathcal{G}(R)^c}\rangle_T
+    \le\langle(\nabla f(0)-J)_+\rangle_T+O_{\mu,l,u}(J/R).
+  \]
+  By uniform integrability choose $J$ and then $R$ so the sum
+  is at most $(u-l)/2$ for every $T\ge1$. Integrate the bound
+  on $\E\orderloss_{s+1}$ for $0 \le s \le T$. By~\eqref{E:tilt-loss}
+  at $T + 1$, $\lambda(u-l)-v(u)+v(l)>0$.
+  This proves Lemma~\ref{L:ordered-loss}.
+\end{proof}
+
+For the sticky cell at unit tilt this will test the uniform
+integrability assumption of Chatterjee~\cite[Section~1]{chatterjee:21:existence}.
+
+%
+\begin{lemma}[Retention of the tilt]\label{L:tilt-retention}
+  For a reflection-invariant jar with $p > 0$, put $a=|u|$.
+  Uniform integrability \eqref{E:tilt-ui} is equivalent to
+  \begin{equation}\label{E:tilt-retention}
+    v(a)-v(a-h)<\lambda h\qquad(0<h\le a).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Reflect and translate the bond to reduce to $u = a$.
+  At zero the condition is vacuous and Lemma~\ref{L:uniform-age}
+  applies. For $a > 0$ take $l = a - h$. In the ordered coupling,
+  \[
+    0\le \nabla f_s(0)\le G_s^a(0)-G_s^0(0)\le Y_s^a+Y_s^0 .
+  \]
+  Hence, \eqref{E:tilt-ui} at $a$ and Lemma~\ref{L:uniform-age}
+  give the hypothesis of Lemma~\ref{L:ordered-loss}.
+
+  Conversely, for $0 < l < a$ use $h_+=a-l$ and $h_-=l$ at tilt
+  $l$. The first strict chord follows from~\eqref{E:tilt-retention},
+  the second from $v(0)\le v(l)$ by evenness and convexity
+  in Lemma~\ref{L:tilt-dependence}. Thus, Lemma~\ref{L:chord-tail}
+  applies at $l$. The ordered coupling gives
+  $\E|Y_s^a-Y_s^l|\le a-l$. For $y,z\ge0$,
+  \[
+    y\mathbf1_{\{y\ge r\}}\le2|y-z|+2z\mathbf1_{\{z\ge r/2\}} .
+  \]
+  Average with $y=Y_s^a$, $z=Y_s^l$. Take the supremum over $T$,
+  then the upper limit as $r \to \infty$, and finally $l \uparrow a$.
+  This proves Lemma~\ref{L:tilt-retention}.
+\end{proof}
+
+\section{The slope of the seed shape}\label{S:edge-shape}
+
+Take the one-cell E jar for the rest of the chapter.
+Here $\lambda = 1$.
+
+Recall Sepp\"al\"ainen's shape $\seedshape$ from~\eqref{E:seed-shape}. Extend $\seedshape$ continuously to the endpoints
+by evenness and the one-sided limit $\seededge=\seedshape(1-)$, which exists
+by boundedness and concavity. Write
+\begin{equation}\label{E:edge-threshold}
+  \phi_{\rm edge}(u)=v(u)-u\quad(u\ge0),\qquad
+  \edgetilt=\sup_{-1<x<1}\frac{\seedshape(x)-\seededge}{1-x}.
+\end{equation}
+Here $\edgetilt$ is a single tilt. The function $\kappa$ in
+\eqref{E:line-scales} measures a speed difference.
+
+%
+%
+\begin{lemma}[The edge derivative]\label{L:edge-derivative}
+  In the extended sense $\edgetilt=-\seedshape'_-(1)\in[0,\infty]$.
+  The convex function $\phi_{\rm edge}$ decreases to $\seededge$, strictly up to
+  $\edgetilt$, and $\phi_{\rm edge}(u)=\seededge$ exactly when $u\ge\edgetilt$.
+  In particular, the chord condition
+  \begin{equation}\label{E:unit-chord}
+    v(1)-v(1-h)<h\qquad(0<h\le1)
+  \end{equation}
+  is equivalent to $\edgetilt\ge1$.
+\end{lemma}
+
+\begin{proof}
+  The chord ratios increase towards the endpoint by concavity.
+  Lemma~\ref{L:seed-speed} gives
+  \[
+    \phi_{\rm edge}(u)=\sup_{-1<x<1}\{\seedshape(x)-u(1-x)\}.
+  \]
+  This supremum is convex, nonincreasing and at least $\seededge$.
+  Off any neighbourhood of $1$ the expressions tend uniformly
+  to $-\infty$, and near $1$ continuity bounds them above by
+  $\seededge+o(1)$ as the neighbourhood shrinks. Equality with $\seededge$
+  is exactly the condition that $u$ dominates every chord ratio.
+  A convex nonincreasing function equal at two distinct points
+  is constant from the first onward. Hence, equality of
+  $\phi_{\rm edge}(1-h)$ and $\phi_{\rm edge}(1)$ for some $0<h\le1$ occurs exactly
+  when $\edgetilt<1$.
+  This proves Lemma~\ref{L:edge-derivative}.
+\end{proof}
+
+%
+%
+\paragraph*{Chatterjee's implication (imported, conditional).}
+Start with $H_0(x)=x$ and pin by subtracting $H_t(0)$.
+In dimension one \cite[Theorem~1.6]{chatterjee:21:existence}
+(arXiv \texttt{2110.10294v3}) proves boundedness of the first
+absolute step moment at a uniform age for $T\ge1$. It assumes
+uniform integrability of these steps for its conclusion of more
+than one invariant probability measure for the pinned process.
+
+Pinning gives a bijection with gradients by summing from the
+origin. Lemma~\ref{L:tilt-retention} identifies the additional
+assumption exactly with~\eqref{E:unit-chord}.
+For $h = 1$ the strict inequality follows from~\eqref{E:power-strict} of Theorem~\ref{T:power-upper}.
+Whether it holds for every $0<h\le1$ remains open. Distinct
+invariant laws already follow from small tilts by
+Proposition~\ref{P:fixed-laws}. Those tilts do not decide the
+test at one.
+
+For this jar the mass and launch count per column coincide.
+By~\eqref{E:flat-bias} the fit in Chapter~\ref{S:calibration}
+targets $v(0)$. To test \eqref{E:unit-chord} directly we
+would need data at nonzero tilts.
+
+\section{Following the furthest reachable site}\label{S:greedy-edge}
+
+For the growth of the reachable interval compare Penrose's
+delayed dual process in~\eqref{E:penrose-duality}~\cite[Section~4]{penrose:08:growth}
+and the seed of Sepp\"al\"ainen~\cite[Section~2]{seppalainen:00:strong}.
+
+Reverse the direction of a height search. From a site $x$ run a
+path forward on independent rate-one clocks. Whenever its own site
+rings, it stays for reward one or moves one site either way for
+reward zero. Let $Q_t(x,y)$ be the largest reward to $y$, with
+$-\infty$ for an unreachable endpoint. Write
+\begin{equation}\label{E:right-edge}
+  \begin{aligned}
+    M_t^u(x)&=\max_y\{Q_t(x,y)+uy\},\\
+    R_t(x)&=\max\{y:Q_t(x,y)>-\infty\},\qquad
+    J_t(x)=Q_t(x,R_t(x)).
+  \end{aligned}
+\end{equation}
+Omit $x$ for a start at zero. The greedy path always moves right
+at its clock. A path maximizing the reward to the same endpoint
+can make other choices.
+Figure~\ref{F:edge-score} compares the greedy path with one
+that stays once before reaching the same site.
+
+%
+\begin{lemma}[Greedy paths]\label{L:greedy-paths}
+  At fixed time $t$ the fields $M_t^u$ have the joint law of
+  $H_t^u$ under common clocks. The greedy path ends at $R_t(x)$,
+  with $R_t(x)-x$ Poisson of mean $t$. Two greedy paths initially
+  $r_0\ge1$ apart coalesce at a time $\tau$ with
+  $\mathbb{P}_{r_0}(\tau>t)\le Cr_0/\sqrt t$ for $t > 0$. Moreover,
+  \begin{equation}\label{E:greedy-reward}
+    J_t/t\longrightarrow\tipreward=\sup_{s>0}\E J_s/s\le \seededge
+    \qquad\text{in }L^1 .
+  \end{equation}
+\end{lemma}
+
+For Lemma~\ref{L:greedy-paths} we first bound the number of
+launches a path can use by~time~$t$.
+
+\begin{prooflemma}[Number of clock rings on a path]\label{L:cell-depth}
+  For one cell under E on $\Z$, take independent rate-one
+  Poisson clocks. Start a path at $x\in\Z$ at time zero. It
+  waits at each site until that clock rings, then stays or
+  moves to either neighbour.
+  Let $\mathcal{N}_t(x)$ be the largest number of such rings on a
+  path up to time $t$. For $t\ge0$ and integers $j\ge1$,
+  \begin{equation}\label{E:cell-depth}
+    \mathbb{P}(\mathcal{N}_t(x)\ge j)\le(3t)^j/j!,\qquad
+    \E e^{\mathcal{N}_t(x)}\le e^{3et}.
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  Each of the $3^j$ lists of choices prescribes the sites of
+  $j$ ordered rings. Even for repeated sites the expected number
+  of such tuples is $t^j/j!$ by the Poisson factorial moments.
+  This gives the tail. For the exponential moment sum
+  \[
+    \E e^{\mathcal{N}_t(x)}
+    \le \sum_{j\ge0} e^j\,\mathbb{P}(\mathcal{N}_t(x)\ge j)
+    \le \sum_{j\ge0}\frac{(3et)^j}{j!}.
+  \]
+  This proves Lemma~\ref{L:cell-depth}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:greedy-paths}]
+  We first locate the endpoint and bound the meeting time.
+  We then optimize the reward over all paths to that endpoint.
+
+  \medskip
+  \noindent\textit{Step 1.~}Lemma~\ref{L:cell-depth} makes the
+  searches finite. Reversing time on $[0,t]$ turns each choice
+  into an input of the height recursion, giving the joint law.
+  Only the clock at the right end can advance it. The greedy
+  path takes each advance, with independent rate-one exponential
+  waits. Thus, $R_t(x)-x$ is Poisson of mean $t$.
+
+  Greedy paths preserve order and agree after meeting.
+  Before meeting, the separation jumps either way at rate one
+  each. For the corresponding unrestricted walk $S$ from zero,
+  reflection at the first meeting gives, for $j\ge1$,
+  \[
+    \mathbb{P}_{r_0}(\tau>t,\ r_0+S_t=j)
+    =\mathbb{P}(S_t=j-r_0)-\mathbb{P}(S_t=j+r_0).
+  \]
+  Summing over $j$ and using Fourier inversion gives
+  \[
+    \mathbb{P}_{r_0}(\tau>t)
+    =\sum_{i=1-r_0}^{r_0}\mathbb{P}(S_t=i)
+    \le \frac{2r_0}{2\pi}\int_{-\pi}^{\pi} e^{-2t(1-\cos\theta)}\,d\theta
+    \le\frac{Cr_0}{\sqrt t},
+  \]
+  since $1-\cos\theta\ge2\theta^2/\pi^2$ there.
+
+  \medskip
+  \noindent\textit{Step 2.~}Greedy endpoints compose. Concatenating
+  optimal paths to them makes $\E J_t$ superadditive. For blocks
+  of length $s > 0$, translation and fresh clocks give
+  independent copies $J_s^{(k)}$ of $J_s$. By~\eqref{E:cell-depth}
+  they have finite variance and $\E J_t\le3et$. The remaining
+  reward is nonnegative, so
+  \[
+    \frac{J_t}t\ge\frac1t\sum_{k=1}^{\lfloor t/s\rfloor}J_s^{(k)}
+    \xrightarrow[t\to\infty]{L^1}\frac{\E J_s}s.
+  \]
+  Thus, $\limsup_t\E(\tipreward-J_t/t)_+\le\tipreward-\E J_s/s$.
+  Take the supremum over the mean ratios. The other part has
+  no larger mean since $\E J_t/t\le\tipreward$.
+  This gives the convergence in~\eqref{E:greedy-reward}.
+  Finally, $M_t^u(0)\ge J_t+uR_t$ and $\E R_t=t$ give
+  $\phi_{\rm edge}(u)\ge\tipreward$ for $u\ge0$ on taking mean rates.
+  Letting $u \to \infty$ gives $\tipreward\le\seededge$ by
+  Lemma~\ref{L:edge-derivative}.
+  This proves Lemma~\ref{L:greedy-paths}.
+\end{proof}
+
+\input{figures/09-edge}
+
+The shape theorem concerns interior points. To identify the
+reward at the random endpoint we must also control the choice
+of a starting point within a block.
+
+%
+\begin{lemma}[Reward at the moving edge]\label{L:moving-edge}
+  The constant $\tipreward$ in~\eqref{E:greedy-reward} equals $\seededge$.
+\end{lemma}
+
+\begin{proof}
+  We allow a free start by adding time at both ends of a block.
+  We then sum over block positions.
+
+  \medskip
+  \noindent\textit{Step 1.~}For integers $n\ge4$ put $T = n^2$,
+  $I=[0,n)\cap\Z$. Let $\blockreward_{n,z}$ be the largest reward
+  from $I$ to $T+zn+I$ in time $T$, with value $-\infty$ if
+  no path exists. For fixed $z\in\Z$ and $\epsilon > 0$ we claim
+  \begin{equation}\label{E:capture}
+    \mathbb{P}\{\blockreward_{n,z}>(\tipreward+\epsilon)T\}\longrightarrow0 .
+  \end{equation}
+
+  Start at zero at time $-2n$ with fresh clocks up to time zero.
+  Every site of $I$ is reachable at zero except with probability
+  at most $\mathbb{P}(\operatorname{Pois}(2n)<n)=o(1)$, since one
+  can stay on arrival. The greedy endpoint $R'$ at time $T$
+  is Poisson of mean $T+2n$. For $A > 2$,
+  \[
+    \mathbb{P}(R'>T+An)\le\frac{T+2n}{(A-2)^2n^2}.
+  \]
+  Choose a maximizing pair $(x,y)$ in the middle block alone,
+  setting $y = 0$ if none exists. Suppose the pair exists,
+  all sites of $I$ are reached at time zero and $R'\le T+An$.
+  Then $0\le R'-y\le(A+|z|)n$.
+
+  Append $bT$ units of fresh clocks for a fixed positive integer
+  $b$. The greedy paths from $y, R'$ meet by the end except with
+  conditional probability at most $C(A+|z|)/\sqrt b$. On meeting,
+  nonnegative rewards and concatenation give
+  \[
+    J^{\rm whole}_{2n+(1+b)T}(0)\ge \blockreward_{n,z}+J^{\rm future}_{bT}(y).
+  \]
+  The choice of $y$ precedes the continuation, so the last
+  term has law $J_{bT}$. For fixed $b$, \eqref{E:greedy-reward}
+  makes the difference of the two $J$ terms divided by $T$
+  converge in probability to $(1+b)\tipreward-b\tipreward=\tipreward$.
+  Hence, the upper limit in~\eqref{E:capture} is at most
+  $(A-2)^{-2}+C(A+|z|)/\sqrt b$. Let $b \to \infty$, then $A \to \infty$.
+
+  \medskip
+  \noindent\jumpmark{step.L-moving-edge.2}\textit{Step 2.~}To sum over $z$, note that
+  $\blockreward_{n,z}>-\infty$ requires $R_T(n-1)\ge T+zn$.
+  The Poisson exponential moment at $4/n$ and
+  $e^x-1-x\le ex^2$ for $0\le x\le1$ give
+  \[
+    \mathbb{P}(\blockreward_{n,z}>-\infty)\le
+    p_z=\min\{1,\exp(16e-4(z-1))\}.
+  \]
+  For $h > 0$ set
+  \[
+    \Psi_n(h)=\sum_{z\in\Z}e^{z+1}\E e^{h\blockreward_{n,z}/T},
+    \qquad C_*=\sum_{z\in\Z}e^{z+1}p_z<\infty .
+  \]
+  By~\eqref{E:cell-depth},
+  \[
+    \mathbb{P}\{\max_z\blockreward_{n,z}/T>r\}\le ne^{(3e-r)T}.
+  \]
+  Integrating above $3e+2$ bounds the exponential moment of
+  the maximum at $2h$ uniformly for large $n$. Split at
+  $(\tipreward+\epsilon)T$. By Cauchy--Schwarz and~\eqref{E:capture}
+  the upper part vanishes for fixed $z$. Letting $\epsilon\downarrow0$
+  gives
+  \[
+    \limsup_n \E e^{h\blockreward_{n,z}/T}\le p_z e^{h\tipreward}.
+  \]
+  Cauchy--Schwarz also bounds each summand in $\Psi_n(h)$ by
+  $C_h e^{z+1}\sqrt{p_z}$, summable. Hence,
+  $\limsup_n\Psi_n(h)\le C_*e^{h\tipreward}$.
+
+  \medskip
+  \noindent\textit{Step 3.~}At time $jT$ partition space into
+  $jT+kn+I$, $k\in\Z$.
+  Along a fixed list of indices $k_0=0,k_1,\ldots,k_m$ the
+  maxima in successive blocks are independent with laws
+  $\blockreward_{n,k_j-k_{j-1}}$. Their sum bounds any compatible reward.
+  The displacement minus $mT$ is at most
+  $n\sum_{j=1}^m(k_j-k_{j-1}+1)$. Take $u = n/h$, so $hun/T=1$.
+  Sum over lists to bound the exponential of the maximum,
+  \[
+    \E\exp\{h(M_{mT}^u(0)-umT)/T\}\le \Psi_n(h)^m .
+  \]
+  Jensen's inequality and $m \to \infty$ give
+  $\seededge\le\phi_{\rm edge}(n/h)\le h^{-1}\log\Psi_n(h)$. By \hyperlink{jump.step.L-moving-edge.2}{Step~2},
+  letting $n \to \infty$ at fixed $h$ gives
+  $\seededge\le\tipreward+h^{-1}\log C_*$. Let $h \to \infty$.
+  This proves Lemma~\ref{L:moving-edge}.
+\end{proof}
+
+\section{A bond at infinite tilt}\label{S:infinite-tilt}
+
+On a single realization of the path clocks define
+\[
+  U_t^u(i)=M_t^u(i+1)-M_t^u(i),\qquad
+  Z_t(i)=\lim_{u\to\infty}U_t^u(i).
+\]
+We use $U$ to distinguish this coupling across horizons from
+forward evolution of $G$. The two agree in law at any fixed time.
+For two adjacent bonds put $r(a,b)=\max(0,1-b,-a-b)$.
+
+%
+\begin{lemma}[The upper bond]\label{L:upper-bond}
+  The first limit above exists in $\mathbb{R}\cup\{+\infty\}$.
+  As $t$ increases, $Z_t(i)$ decreases to a finite integer
+  $Z(i)$ almost surely. With $Z=Z(0)$,
+  \begin{equation}\label{E:negative-bond}
+    \E r(Z(-1),Z)=\seededge,\qquad 2\E Z^-=\seededge .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  In the original height evolution a ring at $i$ changes the
+  two bonds with indices $i-1,i$ by the map
+  \begin{equation}\label{E:bond-map}
+    (a,b)\longmapsto
+    \big(\max(a+1,0,a+b),\ \min(b-1,a+b,0)\big).
+  \end{equation}
+  Both outputs are nondecreasing in both arguments, including at
+  $+\infty$. Apply these maps in reversed clock order from
+  constant bonds $u$. Thus, $U_t^u(i)$ increases with $u$. For
+  fixed $t$ the endpoint set is finite and eventually
+  $M_t^u(i)=uR_t(i)+J_t(i)$. Hence, $Z_t(i)$ is $+\infty$ if
+  the two greedy endpoints differ and $J_t(i+1)-J_t(i)$ if
+  they agree. Equivalently apply the reversed maps from all
+  $+\infty$. All these comparisons are local by the two height
+  searches.
+
+  Extending the horizon applies the additional reversed maps
+  \emph{before} the previous list. Their output is at most the
+  all-infinite field, so $Z_t(i)$ decreases in time. Coalescence
+  makes it eventually finite from above. Since $Z_t(i)\ge U_t^0(i)$,
+  Lemma~\ref{L:slope-size} bounds $\E Z_t(i)^-$ uniformly.
+  Monotone convergence gives an integrable limiting negative
+  part. The finite values are integers, so each coordinate
+  eventually equals its limit.
+
+  Denote $r(U_s^u(-1),U_s^u(0))$ by $r_s^u$, using $Z_s$
+  for $u = \infty$. The forward jump at zero is $b+r(a,b)$,
+  with $\E b=u$. Integrate its drift, using the fixed-time
+  identity to get
+  \begin{equation}\label{E:residual-drift}
+    m_u(t)-ut=\int_0^t\E r_s^u\,ds,\qquad
+    \E J_t=\int_0^t\E r_s^\infty\,ds .
+  \end{equation}
+  Indeed, for the second identity let $u \to \infty$ in the first.
+  For $u\ge0$, $M_t^u(0)-uR_t$ decreases to $J_t$ between zero
+  and $\mathcal{N}_t(0)$, with $\E R_t=t$. The residuals decrease to
+  $r_s^\infty$ and are bounded by $r_s^0$, integrable on bounded
+  intervals by~\eqref{E:cell-depth}. Now $r_s^\infty$ increases
+  in $s$, and its mean has limiting time average $\seededge$ by
+  Lemma~\ref{L:moving-edge}. This proves the first equality
+  of~\eqref{E:negative-bond}.
+
+  For the second, apply the forward drift to
+  $q_k(b)=\min(b^-,k)$ on bond zero. A ring at zero sends its
+  value to $\min(r(a,b),k)$ and a ring at one to zero.
+  Integrate the drift from zero to $T$ at integer initial tilt
+  tending to infinity. By bounded convergence and reversal at
+  each deterministic time this gives
+  \[
+    \E q_k(Z_T(0))=
+    \int_0^T \E\big[\min(r_s^\infty,k)-2q_k(Z_s(0))\big]\,ds .
+  \]
+  Divide by $T$ and let $T$ tend to infinity. The left side
+  after division vanishes, and the bounded integrands converge.
+  Let $k$ increase by monotone convergence.
+  This proves Lemma~\ref{L:upper-bond}.
+\end{proof}
+
+%
+\begin{lemma}[Critical tilt as a mean]\label{L:critical-tilt}
+  In the extended sense,
+  \begin{equation}\label{E:critical-tilt}
+    -\seedshape'_-(1)=\edgetilt=\E Z .
+  \end{equation}
+  Thus, \eqref{E:unit-chord} is equivalent to
+  $\sum_{k\ge1}\mathbb{P}(Z\ge k)\ge1+\seededge/2$.
+\end{lemma}
+
+\begin{proof}
+  Compare with tilts on both sides of the threshold in
+  Lemma~\ref{L:edge-derivative}. First send the auxiliary integer
+  tilt to infinity at fixed time and cutoff $k$, then the age
+  horizon $T$ to infinity, then $k$ to infinity.
+
+  \medskip
+  \noindent\textit{Step 1.~}Detect a difference of bonds.
+  Let $u\ge0$ satisfy $\phi_{\rm edge}(u)=\seededge$. For integer $k\ge1$
+  let $E_t(k)$ require that $U_t^u$ and $Z_t$ at both $-1,0$
+  have absolute values at most $k$. We claim
+  \begin{equation}\label{E:residual-test}
+    \E(r_{t+1}^u-r_{t+1}^\infty)
+    \ge\frac{e^{-3}}{(2k+2)!}
+    \E\big[(Z_t(0)-U_t^u(0))\mathbf1_{E_t(k)}\big],
+  \end{equation}
+  with the restricted integrand taken as zero off the event.
+
+  To sample the joint law at $t + 1$, append a fresh forward unit
+  of~\eqref{E:bond-map} to the fields at $t$. This reverses the
+  first unit of the path interval separately from the last $t$.
+  Use a finite integer tilt $m > u$ for the upper field. On $E_t(k)$
+  the two upper bonds equal $Z_t(-1),Z_t(0)$ for all large $m$.
+
+  Pin both starting profiles at site zero. Require $2k+2$ rings at
+  $-1$ and none at $0, 1$ in this unit. The probability is the
+  prefactor in~\eqref{E:residual-test}. In each final profile,
+  \[
+    H(-1)\ge -k+2k+2=k+2,\qquad H(0)=0,\qquad H(1)\le k.
+  \]
+  Thus, $-1$ wins the test at zero and the residual is
+  $H(-1)-H(1)$. Write $f$ for the upper minus lower height.
+  Order gives $f(-1)\le f(0)=0$, so
+  \[
+    r_{\rm lower}-r_{\rm upper}=f(1)-f(-1)
+    \ge Z_t(0)-U_t^u(0).
+  \]
+  Let $m \to \infty$ in this comparison. Off the specified event
+  the residual difference is still nonnegative by order.
+  Taking expectations proves \eqref{E:residual-test}.
+
+  \medskip
+  \noindent\textit{Step 2.~}For $\phi_{\rm edge}(u)=\seededge$, the time
+  average of the left side of~\eqref{E:residual-test} tends to
+  $\phi_{\rm edge}(u)-\seededge=0$ by~\eqref{E:residual-drift}. At an independent
+  uniform age $S_T$ in $[0,T]$, the restricted discrepancy thus
+  tends to zero in probability for each $k$. Also
+  $Z_{S_T}(i)\to Z(i)$ in probability and $U_{S_T}^u(i)$ is tight
+  by Lemma~\ref{L:tilt-clip}. Hence,
+  \[
+    \lim_{k\to\infty}\limsup_{T\to\infty}\mathbb{P}(E_{S_T}(k)^c)=0,
+    \qquad U_{S_T}^u(0)\longrightarrow Z\quad\text{in probability}.
+  \]
+  The negative parts are bounded by $(U_{S_T}^0(0))^-$,
+  uniformly integrable by Lemma~\ref{L:uniform-age}. Hence, they
+  converge in mean. Along an almost surely convergent
+  subsequence, Fatou's lemma on positive parts gives
+  \[
+    \E Z\le\liminf_{T\to\infty}\E U_{S_T}^u(0)=u .
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}For the reverse inequality take
+  $u = 0$ or $0<u<\edgetilt$. The absolute bonds at
+  uniform ages are uniformly integrable by Lemma~\ref{L:uniform-age}
+  or Lemma~\ref{L:tilt-retention} and Lemma~\ref{L:edge-derivative}.
+  For $k > 0$ the order gives
+  \[
+    \E\min(Z_{S_T}(0),k)\ge
+    \E\min(U_{S_T}^u(0),k)
+    =u-\E(U_{S_T}^u(0)-k)_+ .
+  \]
+  The left integrand lies between $-Z^-$ and $k$.
+  Let $T \to \infty$ and then $k \to \infty$ to get $\E Z\ge u$.
+  This includes the lower bound at $\edgetilt=0$ and proves
+  divergence when $\edgetilt=\infty$. For finite $\edgetilt$, take
+  $u>\edgetilt$ in the upper bound and decrease $u$ to $\edgetilt$.
+  The tail sum follows from~\eqref{E:negative-bond} and
+  integrality.
+  This proves Lemma~\ref{L:critical-tilt}.
+\end{proof}
+
+\section{A lag behind the edge}\label{S:clipped-lag}
+
+Return to the right edge $R_t$ of~\eqref{E:right-edge} for
+a start at zero. Write $Q_t(y)=Q_t(0,y)$. Initially $Q_0(0)=0$
+and all other entries are $-\infty$. A ring at $j$ adds one
+there and raises
+each neighbour to at least the old $Q(j)$. The reachable sites
+form an interval $[L_t,R_t]$. Put $b_t = R_t - L_t$. We now index
+heights by lag $i$ from the right end, recording
+\begin{equation}\label{E:lag-height}
+  h_i(t)=
+  \begin{cases}
+    Q_t(R_t-i)&0\le i\le b_t,\\
+    0&i>b_t .
+  \end{cases}
+  \qquad \laggain_i(t)=\E[h_i(t)-J_t].
+\end{equation}
+Here $h_0(t)=J_t$ and the padded zeros cannot launch paths. In this
+section and the next, $\edgelag$ denotes an integer lag.
+
+%
+\begin{remark}[An unrestricted fixed lag, refuted]\label{R:fixed-lag}
+  For $\edgelag\ge1$, $Q_T(R_T-\edgelag)$ can be $-\infty$. With probability
+  $e^{-T}$ the clock at zero has not rung and only zero is
+  reachable. A path construction must clip the lag to the
+  reachable interval.
+\end{remark}
+
+At a fixed interior point we shall use Sepp\"al\"ainen's
+limit \eqref{E:seed-shape}.
+
+%
+\begin{lemma}[The mean at a clipped lag, given Sepp\"al\"ainen's theorem]\label{L:clipped-lag}
+  For $T > 0$, $\edgelag\ge1$, put $A=\min(\edgelag,b_T)$, $\lagmean=\E A$,
+  $V=Q_T(R_T-A)$ and $\delta_T=\seededge T-\E J_T$. Then
+  $0<\lagmean\le2T$, $\delta_T\ge0$ and
+  \begin{equation}\label{E:clipped-lag}
+    \seedshape(1-\lagmean/T)\ge\E V/T,\qquad
+    \edgetilt\ge\frac{\E(V-J_T)-\delta_T}{\lagmean}.
+  \end{equation}
+  For each fixed $a\ge1$,
+  \begin{equation}\label{E:lag-shape}
+    \lim_{\edgelag\to\infty}\frac{\laggain_\edgelag(a\edgelag)}\edgelag
+    =a\,[\seedshape(1-1/a)-\seededge] .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Use the mean lag for the upper bound and a fixed interior
+  site for the lower bound.
+
+  \medskip
+  \noindent\textit{Step 1.~}The first ring at zero gives positive
+  breadth. Each extreme advances by a Poisson number of sites
+  of mean $T$, so $0<\E A\le\E b_T=2T$.
+  Nonnegativity of $\delta_T$ follows from~\eqref{E:greedy-reward}
+  and Lemma~\ref{L:moving-edge}. For every $u\in\mathbb{R}$,
+  \[
+    Tv(u)\ge m_u(T)\ge\E V+u(T-\lagmean).
+  \]
+  For $|x|\le1$ the infimum of $v(u)-ux$ over real $u$ is
+  $\seedshape(x)$ by a supporting line in the interior and the edge
+  limit at either end. Apply this at $x=1-\lagmean/T$ and use the
+  definition of $\edgetilt$ in~\eqref{E:edge-threshold}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Take $T=a\edgelag$, $x=1-1/a$.
+  As $b_T/T\to2$ in probability, $\lagmean/T\to1/a$ by boundedness.
+  Since $h_\edgelag(T)\le V$, \eqref{E:clipped-lag} gives
+  $\limsup_\edgelag\E h_\edgelag(T)/T\le\seedshape(x)$.
+  For the reverse bound fix $0 < \eta < 1 - x$ and $z_T=\lfloor xT\rfloor$.
+  By reversing and transposing the product, then translating,
+  $Q_{(1-\eta)T}(z_T)$ has the law of the original seed height
+  at $-z_T$. Reflect to $z_T$ and apply \eqref{E:seed-shape} at
+  scale $\edgelag$, location $a - 1$, time $(1-\eta)a$. This gives
+  \[
+    Q_{(1-\eta)T}(z_T)/T\longrightarrow
+    c_\eta=(1-\eta)\seedshape(x/(1-\eta))\quad\text{in probability}.
+  \]
+
+  With probability tending to one, the two greedy walks from
+  $z_T$ cover $[z_T-\eta T/2,z_T+\eta T/2]$ in the remaining
+  time and $R_T-\edgelag$ lies there, by the Poisson laws.
+  A path can then keep its earlier reward. Thus, for $\epsilon > 0$,
+  \[
+    \mathbb{P}\{h_\edgelag(T)/T\ge c_\eta-\epsilon\}\to1,\qquad
+    \liminf_{\edgelag\to\infty}\E h_\edgelag(T)/T\ge c_\eta-\epsilon .
+  \]
+  Here $h_\edgelag$ is nonnegative even on failure. This avoids
+  integrating the possible value $-\infty$ at $z_T$.
+  Let $\epsilon\downarrow0$ and then $\eta\downarrow0$.
+  Subtract $\E J_T/T\to \seededge$ and multiply by $a$.
+  This proves Lemma~\ref{L:clipped-lag}.
+\end{proof}
+
+\section{Two contributions that cancel}\label{S:lag-cancellation}
+
+Read the heights $h_i$ of~\eqref{E:lag-height} from the
+right edge inwards. Suppress time arguments when all are
+the same. For $i\ge1$ put
+\[
+  \zeta_i=h_i-h_{i-1},\quad \pi_i=\E \zeta_i^+,\quad \nu_i=\E \zeta_i^-,
+  \quad q_i=\mathbb{P}(b_t\ge i),\quad c_t=(\laggain_1(t)-1)/2.
+\]
+For $\edgelag\ge2$ the two quantities of interest are
+\begin{equation}\label{E:lag-corrections}
+  \begin{aligned}
+    \mathcal{B}_\edgelag(t)&=\frac1\edgelag\sum_{i=3}^\edgelag
+    (2(\edgelag-i)+1)(\nu_i(t)-c_t),\\
+    \mathcal{A}_\edgelag(t)&=\frac1\edgelag\sum_{i=1}^{\edgelag-1}(\edgelag-i)\laggain_i'(t).
+  \end{aligned}
+\end{equation}
+The first counts negative increments relative to $c_t$. The
+second records the change of the mean profile with time.
+
+%
+\begin{lemma}[Order and drift by lag]\label{L:lag-drift}
+  Extend $\zeta_i$ by $-\infty$ for $i > b_t$ for the order assertion
+  alone. This extended vector is stochastically nondecreasing in
+  $t$. We have $\laggain_1(t)\uparrow \seededge$, $\nu_2\le1$, and with the
+  original zero padding,
+  \begin{equation}\label{E:lag-drift}
+    \begin{aligned}
+      \laggain_\edgelag={}&1+\edgelag(\edgelag+1)c_t
+      -\sum_{i=2}^\edgelag(2(\edgelag-i)+1)\nu_i\\
+      &+\sum_{i=1}^{\edgelag-1}(\edgelag-i)(1-q_i+\laggain_i').
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We compare the increments with $-\infty$ beyond the breadth.
+  We return to zero padding before taking means and summing
+  their drifts.
+
+  \medskip
+  \noindent\jumpmark{step.L-lag-drift.1}\textit{Step 1.~}Use independent rate-one clocks by
+  lag, ignoring those beyond the current breadth. At each active
+  ring the remaining waits are fresh exponentials. This gives the
+  same law, since the greedy walks bound the breadth on compact
+  time intervals.
+
+  Write $z$ for the extended vector. The first active ring
+  produces $(1,-1,-\infty,\ldots)$ from all $-\infty$.
+  Thereafter $z_1\ge1$ and $z_2 \ge -1$. Indeed, an advance at lag
+  zero then gives
+  \[
+    (1,z_1-1,z_2,z_3,\ldots),
+  \]
+  since the old lag-one height already dominates the old edge.
+  At an active $j\ge1$ only the following coordinates can change,
+  with old values on the right,
+  \[
+    \begin{aligned}
+      z'_{j-1}&=z_{j-1}+z_j^+ &&(j\ge2),\\
+      z'_j&=1+\min(z_j,0),\\
+      z'_{j+1}&=\max(z_{j+1},0)-1,\\
+      z'_{j+2}&=z_{j+2}+\min(z_{j+1},0).
+    \end{aligned}
+  \]
+  These follow by raising both neighbours to at least the
+  previous height at $j$, including a newly reached neighbour.
+  They preserve the first two bounds and are increasing in the
+  inputs. The first advance from the empty vector also lies
+  below every later advance output. If $j$ is active only in the
+  larger vector, the smaller has no entries from $j$ on and
+  entry $j - 1$ in the larger cannot decrease. Give one copy an
+  earlier start and share the remaining lag clocks. This proves
+  the order assertion.
+
+  \medskip
+  \noindent\textit{Step 2.~}Restore zero padding. At fixed lag
+  only finitely many clocks, including the advance, affect the
+  height. Their increments are bounded by a constant times one
+  plus the maximum height, integrable on compact intervals by~\eqref{E:cell-depth}. Integrate the drift. Its mean is continuous
+  by domination and absence of jumps at fixed times. Use right
+  derivatives at zero.
+
+  \hyperlink{jump.step.L-lag-drift.1}{Step~1} gives $\nu_1=0$, $\nu_2\le1$ and $\beta=\laggain_1=\pi_1$
+  nondecreasing. Only lag one raises $J$, by $\zeta_1^+$. Thus,
+  $(\E J_t)'=\beta$, so $\beta\uparrow\seededge$ by the limiting
+  average in Lemma~\ref{L:moving-edge}.
+
+  An advance adds $1-\zeta_1$ to $h_1$ even on the first ring,
+  and $-\zeta_i$ to $h_i$ for $i\ge2$. The own clock contributes
+  $q_i$. The neighbours contribute $\nu_i$ and $\pi_{i+1}$ for
+  $i\ge2$, since at the first extension the entire transmitting
+  height replaces a zero. At lag one, the clock at lag two
+  adds $\zeta_2^+$ to $h_1$, with mean contribution $\pi_2$
+  per unit time. Subtracting the edge drift $\beta$ gives
+  \[
+    \begin{aligned}
+      \beta'&=1+q_1-2\beta+\pi_2,\\
+      \laggain_i'&=-(\pi_i-\nu_i)+q_i+\nu_i+\pi_{i+1}-\beta
+      \qquad(i\ge2).
+    \end{aligned}
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Both identities give
+  \[
+    \pi_{i+1}=\pi_i+\beta-q_i-2\nu_i+\laggain_i'-\mathbf1_{\{i=1\}}
+    \qquad(i\ge1).
+  \]
+  In $\laggain_\edgelag=\sum_{k=1}^\edgelag(\pi_k-\nu_k)$ the increment
+  $\pi_{i+1}-\pi_i$ occurs $\edgelag-i$ times. The constant part is
+  \[
+    \edgelag\beta+\frac{\edgelag(\edgelag-1)}2(\beta-1)-(\edgelag-1)
+    =1+\edgelag(\edgelag+1)c_t .
+  \]
+  Each $\nu_i$ for $i\ge2$ has coefficient $-2(\edgelag-i)-1$.
+  The remaining terms give the last sum in~\eqref{E:lag-drift}.
+  This proves Lemma~\ref{L:lag-drift}.
+\end{proof}
+
+%
+\begin{lemma}[Cancellation at linear order, given Sepp\"al\"ainen's theorem]\label{L:lag-cancellation}
+  For fixed real $a\ge2$ put $\Delta(y)=\seedshape(1-y)-\seededge$. Then
+  \begin{equation}\label{E:lag-cancellation}
+    \lim_{\edgelag\to\infty}\frac{\mathcal{A}_\edgelag(a\edgelag)}\edgelag
+    =\lim_{\edgelag\to\infty}\frac{\mathcal{B}_\edgelag(a\edgelag)}\edgelag
+    =\int_0^1(2-3r)\Delta(r/a)\,dr\ge0 .
+  \end{equation}
+  The integral vanishes exactly when $\seedshape$ is affine on
+  $[1-1/a,1]$.
+\end{lemma}
+
+\begin{proof}
+  Fix $1<l<a<h$. For $l \le s \le h$ put
+  \[
+    \mathcal{K}_\edgelag(s)=\edgelag^{-3}\sum_{i=1}^{\edgelag-1}(\edgelag-i)\laggain_i(s\edgelag).
+  \]
+  For $0 < r < 1$ the proof of~\eqref{E:lag-shape} with lag
+  $\lfloor r\edgelag\rfloor$ gives $\laggain_{\lfloor r\edgelag\rfloor}(s\edgelag)/\edgelag
+  \to s\Delta(r/s)$. Indeed, the mean clipped lag divided by time
+  tends to $r/s$ and the lower bound uses the interior direction
+  $1-r/s$. The rounding changes the target by at most one in
+  the final reachability comparison. Since $|\laggain_i(s\edgelag)|\le3eh\edgelag$
+  by~\eqref{E:cell-depth}, integration of the step functions gives
+  \[
+    \mathcal{K}_\edgelag(s)\longrightarrow \mathcal{K}(s)=
+    s^2\int_0^{1/s}(1-sy)\Delta(y)\,dy .
+  \]
+  The probability of $b_{s\edgelag}<\edgelag$ is bounded by that of $R_{s\edgelag}<\edgelag$,
+  at most $e^{-\rho \edgelag}$ with $\rho=l-1-\log l>0$. Using
+  $\sum_{i=2}^\edgelag(2(\edgelag-i)+1)=(\edgelag-1)^2$ in~\eqref{E:lag-drift},
+  the bounds on $c_t,\nu_2$ and the same depth bound give uniformly
+  \[
+    \mathcal{K}_\edgelag'(s)=\mathcal{A}_\edgelag(s\edgelag)/\edgelag=\mathcal{B}_\edgelag(s\edgelag)/\edgelag+o(1).
+  \]
+
+  For $l\le s\le t\le h$ couple the extended differences in
+  Lemma~\ref{L:lag-drift} in order. On $b_{s\edgelag}\ge i$ the later
+  negative part is no larger. Otherwise bound it by the later
+  maximum, whose unconditional $L^2$ norm is at most $C_h\edgelag$ by~\eqref{E:cell-depth}. Cauchy--Schwarz gives
+  \[
+    \nu_i(t\edgelag)\le \nu_i(s\edgelag)+C_h\edgelag e^{-\rho \edgelag/2}\qquad(i\le \edgelag).
+  \]
+  Also $c_{t\edgelag}\ge c_{s\edgelag}$ and the weights in $\mathcal{B}_\edgelag/\edgelag$
+  sum to at most one. Hence, $\mathcal{K}_\edgelag'(t)\le \mathcal{K}_\edgelag'(s)+o(1)$ uniformly.
+  The right and left secants at $a$ bound $\mathcal{K}_\edgelag'(a)$ from below
+  and above up to $o(1)$. Pass to the limit for fixed secants,
+  then shrink them. Differentiating $\mathcal{K}$ yields
+  \eqref{E:lag-cancellation} after the change $r=ay$.
+
+  By concavity $\Delta(r/a)/r$ is nonincreasing. Subtract its
+  value at $2/3$ before integrating it against $r(2-3r)$, whose
+  integral is zero. The product is now nonnegative and has
+  integral zero exactly for constant ratio by continuity.
+  This proves Lemma~\ref{L:lag-cancellation}.
+\end{proof}
+
+\Needspace{20\baselineskip}
+\readinghead{The chord test at tilt one}
+For a reflection-invariant jar with $p > 0$,
+Lemma~\ref{L:tilt-retention} tests uniform integrability at a
+uniform age by the strict chords of the speed. For one cell under E,
+Lemmas~\ref{L:edge-derivative} and~\ref{L:critical-tilt}
+reduce the test at tilt one to asking whether $\E Z\ge1$.
+Even a zero limit in~\eqref{E:lag-cancellation} would give only
+$\mathcal{B}_\edgelag(a\edgelag)=o(\edgelag)$ on that ray. The cancellation does not
+decide \eqref{E:unit-chord} or whether $\phi_{\rm edge}$ becomes constant
+at a finite tilt.
+
+An average over ages can miss a large step at the very end
+of the run. Chapter~\ref{S:moments} returns to the flat start
+and asks what we can bound at that last time.

@@ -1,0 +1,46 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.88cm,y=.82cm,thick,>=latex]
+    \foreach \dx/\q/\z/\title in {0/0/0/Before,8/-1/2/After}{
+    \begin{scope}[xshift=\dx*.88cm]
+      \node at (.5,4.13) {\textbf{\title\ the launch at $0$}};
+      \foreach \j in {-2,...,3}{
+      \draw[gray!60,thin] (\j,-.14) -- (\j,3.4);
+      \node[below] at (\j,-.14) {$\j$};
+      }
+      \draw[sea,very thick,densely dashed] (\q+.5,-.09) -- (\q+.5,3.42);
+      \foreach \v in {0,1,2,3}{
+      \draw[thin] (-2.62,\v) -- (-2.47,\v);
+      \node[left] at (-2.62,\v) {$\v$};
+      }
+      \draw (-2.4,0) -- (\q+.5,0);
+      \draw (\q+.5,2) -- (1.5,2) -- (1.5,0) -- (3.4,0);
+      \foreach \j/\h in {-2/0,-1/0,0/\z,1/2,2/0,3/0}{
+      \fill (\j,\h) circle (2.1pt);
+      \ifnum\j>\q
+      \draw[sea,->] (\j,\h+.14) -- ++(0,.69);
+      \draw[sea,fill=white] (\j,\h+1) circle (2.2pt);
+      \else
+      \draw[sea] (\j,\h) circle (3.5pt);
+      \fi
+      }
+      \node at (.5,-1.18) {$Q=\q$};
+    \end{scope}
+    }
+    \fill (-1.15,-2.07) circle (2.1pt);
+    \node[right] at (-1.02,-2.07) {Original};
+    \draw[sea,fill=white] (2.55,-2.07) circle (2.2pt);
+    \node[right] at (2.68,-2.07) {With the step};
+    \draw[sea,very thick,densely dashed] (7.35,-2.4) -- (7.35,-1.74);
+    \node[right] at (7.48,-2.07) {Step boundary};
+  \end{tikzpicture}
+  \caption[A step moves one bond to the left]{The moving discrepancy of Lemma~\ref{L:step-motion}.
+    Start from zero on the line and raise the sites to the right of
+    bond $0$ in the second profile. After two one-cell E launches at
+    $1$, launch at $0$. Copying the right neighbour moves the boundary
+    one bond to the left. In both panels the original profile rises
+    at the dashed boundary. Concentric marks indicate agreement.
+    The boundary plays the part of the second class particle
+    in the comparison with~\cite[Theorem~2.2]{balazs.seppalainen:07:exact}.}
+  \label{F:step-motion}
+\end{figure}

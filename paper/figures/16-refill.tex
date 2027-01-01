@@ -1,0 +1,61 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \dy/\fresh in {4.77/0,0/1}{
+    \begin{scope}[yshift=\dy cm]
+      \ifnum\fresh=1
+      \fill[sea!13] (-2.64,-1.38) rectangle (2.64,1.38);
+      \node[anchor=west] at (-6.98,1.1) {After resampling $Q_a$};
+      \else
+      \node[anchor=west] at (-6.98,1.1) {Original clocks};
+      \fi
+      \draw (-2.64,-1.38) rectangle (2.64,1.38);
+      \draw[dashed] (-1.32,-.82) rectangle (1.32,.82);
+      \node at (2,1.03) {$Q_a$};
+      \node at (0,1.11) {$R_{\vartheta_a}$};
+      \draw[->] (-7,-1.7) -- (5.02,-1.7);
+      \foreach \i in {-15,-6,-3,0,3,6,9}
+      \draw (.44*\i,-1.63) -- +(0,-.15) node[below] {$\i$};
+      \ifnum\fresh=0
+      \draw[thick] (-7,-.21) -- (-6.6,-.36) -- (-5.83,-.18) --
+      (-4.94,-.31) -- (-4.18,-.08) -- (-3.28,-.4) -- (-2.64,-.28) --
+      (-1.96,-.46) -- (-1.1,-.27) -- (-.15,-.36) -- (.74,-.11) --
+      (1.6,-.34) -- (2.64,-.23) -- (3.36,-.41) -- (3.96,-.3) --
+      (4.52,-.47) -- (5,-.24);
+      \draw[thick,densely dashed] (-7,.32) -- (-6.24,.5) -- (-5.53,.33) --
+      (-4.32,.57) -- (-3.57,.36) -- (-2.64,.52) -- (-1.83,.25) --
+      (-1.15,.34) -- (.15,.15) -- (.91,.36) -- (1.75,.16) --
+      (2.64,.49) -- (3.66,.29) -- (4.24,.43) -- (5,.33);
+      \node at (-4.94,-.85) {witness};
+      \node at (3.86,.87) {old path};
+      \else
+      \draw[very thick] (-7,.32) -- (-6.24,.5) -- (-5.53,.33) --
+      (-4.32,.57) -- (-3.57,.36) -- (-2.64,.52);
+      \draw[very thick,sea] (-2.64,.52) -- (-1.94,.27) -- (-1.22,.44) --
+      (-.54,.16) -- (.18,.24) -- (1.04,-.29) -- (1.78,-.18) --
+      (2.64,-.4) -- (3.28,-.15) -- (3.96,-.3);
+      \draw[very thick] (3.96,-.3) -- (4.52,-.47) -- (5,-.24);
+      \node at (-4.8,-.22) {kept prefix};
+      \node at (-.13,-.52) {connection};
+      \node at (4.05,.52) {witness};
+      \node at (4.05,.07) {suffix};
+      \fi
+      \ifnum\fresh=0
+      \fill (-6.6,-.36) circle (2pt);
+      \fi
+      \foreach \x/\y in {-2.64/.52,3.96/-.3}
+      \fill (\x,\y) circle (2pt);
+    \end{scope}
+    }
+    \node at (-1,-2.78) {$(t-u)/r$};
+  \end{tikzpicture}
+  \caption[Keeping a prefix when the cylinder is filled again]{%
+    Keeping a prefix in Lemma~\ref{L:tt-refill}. Time is measured
+    from $u$ in units of $r$. The spatial positions are schematic.
+    The dashed rectangle starts at $-3$ and has duration $6$.
+    Only the clocks in $Q_a$ are resampled. The old path first enters
+    $Q_a$ at $-6$ in this example. The new connection reaches the
+    witness at $9$. To keep a suffix instead, use the witness prefix
+    up to $-15$ and connect to the last exit.}
+  \label{F:tt-refill}
+\end{figure}

@@ -1,0 +1,1326 @@
+\chapter{What can a neighbouring column tell us?}\label{S:neighbours}
+
+How much of the growth of a column comes from catching up
+with a neighbour? A launch can fill a large difference in height
+in a single step. If such steps were too frequent, the surface
+would grow too fast.
+
+\readinghead{A first reading}
+Use the common clocks of Lemma~\ref{L:attractive} to compare
+surfaces of two different ages. For interacting mass $p > 0$,
+Lemma~\ref{L:slope-size} bounds the mean step at a specified
+age. On a ring Lemma~\ref{L:scaled-range} bounds the range
+and gives a mean squared width at most $CL^2/p$. At a fixed
+age Lemma~\ref{L:slope-moments} gives moments of every order
+$q > 1$. For neighbours the bound grows at most as
+$p^{-q/2}\min\{\sqrt{1+t},L\}^{q-1}$.
+
+Compare this with a uniform age in Section~\ref{S:uniform-age}.
+In Lemma~\ref{L:capped-growth}, reflection makes the mean of a
+clipped step vanish. Remark~\ref{R:clipped-mean} shows how this
+can fail without reflection. For one cell under E,
+Lemma~\ref{L:gradient-limits} gives moments of stationary limits
+on the line. Section~\ref{S:bond-balance} reads the growth rate
+from stationary bonds. For the supported square on $C_4$,
+Lemma~\ref{L:square-four} gives $\E|G(0)|=4/\sqrt3$.
+
+We use the flat start and the independent rate-one Poisson clocks
+of Section~\ref{S:jar-clock} on $\Z$ or on an admissible $C_L$.
+Until Section~\ref{S:bond-balance}, write $H_t$ on either domain,
+suppressing $L$ on a ring. The marks have law $\mu$ and are
+independent of one another and of the clocks. The step between
+two sites is the absolute difference of their heights. With
+no sites indicated we always compare zero and one. Put
+\begin{equation}\label{E:neighbour-steps}
+  Y_t(x,y)=|H_t(x)-H_t(y)|,\quad Y_t=Y_t(0,1),\quad
+  \sigma_Y(t)=\E Y_t,\quad m(t)=\E H_t(0).
+\end{equation}
+Thus $\sigma_Y(t)$ averages the step size and $m(t)$ averages
+the height. Write $\sitedistance=\sitedistance(x,y)$ for the shortest distance
+between $x$ and $y$. In bounds set $L = \infty$ on the line.
+Constants $c, C, K$ are positive and absolute and may
+change from line to line. A subscript allows dependence on the
+indicated parameter. In particular, $C_\mu$ is uniform in the
+width and time.
+
+In~\eqref{E:jar-masses} the interacting marks have total mass
+$p$. The other marks, the supported cell and upright bar,
+add height in just one column. Alongside the mean area
+$\bar a$ in~\eqref{E:jar-means} we will need their contribution,
+\begin{equation}\label{E:vertical-rate}
+  \nu=\sum_{g\ \mathrm{noninteracting}}\mu(g)|G_g|,
+\end{equation}
+where $G_g$ is the set of cells of mark $g$. Thus, $\nu$ is the
+growth rate contributed by the independent vertical additions
+at one site.
+
+\section{Comparing two ages}\label{S:two-ages}
+
+%
+\begin{lemma}[Variation under a common launch]\label{L:slope-ages}
+  On a ring write $\operatorname{TV}(f)=\sum_z|f(z+1)-f(z)|$.
+  For real profiles $h, k$, any nondecreasing function
+  $\psi\colon\mathbb{R}\to\mathbb{R}$ and one common launch map $F$,
+  \begin{equation}\label{E:variation}
+    \operatorname{TV}\bigl(\psi(Fh-Fk)\bigr)
+    \le\operatorname{TV}\bigl(\psi(h-k)\bigr),
+  \end{equation}
+  with $\psi$ applied coordinatewise. On either Poisson domain,
+  \begin{equation}\label{E:slope-ages}
+    |\sigma_Y(t+s)-\sigma_Y(t)|\le\sigma_Y(s)\qquad(s,t\ge0).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Write $J$ for the footprint of a launch at $a$, with exterior
+  sites $x_-=a-1$, $x_+=a+w$. Put $f = h - k$ and
+  $\bar{J}=J\cup\{x_-,x_+\}$. In~\eqref{E:landing} the two maxima use
+  the same offsets. Their difference $\zeta$ satisfies
+  \[
+    \min_{\bar{J}} f\le\zeta\le\max_{\bar{J}} f,\qquad
+    Fh-Fk=\begin{cases}\zeta&\text{on }J,\\ f&\text{off }J.\end{cases}
+  \]
+  Since $\psi$ is nondecreasing, the linear interpolation of the
+  old $\psi(f)$ along the arc from $x_-$ through $J$ to $x_+$
+  attains $\psi(\zeta)$. Its variation therefore dominates
+  \[
+    |\psi(f(x_-))-\psi(\zeta)|+|\psi(\zeta)-\psi(f(x_+))|,
+  \]
+  the new variation on the arc. The other edges do not change.
+  When $L = w + 1$ the two ends coincide and the arc counts every
+  edge once.
+  This proves \eqref{E:variation}.
+
+  Start a second flat surface at time $s$ and share the next $t$
+  units of launches. Write $G, G'$ for the final signed steps at
+  $(0,1)$. Use $\psi$ equal to the identity, divide the variation
+  bound by $L$ and take expectations. By translation invariance,
+  \[
+    |\sigma_Y(t+s)-\sigma_Y(t)|\le\E|G-G'|
+    \le L^{-1}\E\operatorname{TV}(H_s)=\sigma_Y(s).
+  \]
+  This gives \eqref{E:slope-ages} on the ring.
+
+  For the line apply Lemma~\ref{L:clock-coupling} at both sites.
+  The radius-$4k$ windows fit when $L>8k+2$, so
+  \[
+    \mathbb{P}\{\text{disagreement by time }T\}\le 2(24T)^k/k!.
+  \]
+  The depth bound in the proof of Lemma~\ref{L:clock-moments}
+  gives uniform second moments on $[0,T]$. Cauchy--Schwarz now
+  gives convergence of means and expected absolute steps.
+  The same argument at any fixed pair on sufficiently large rings
+  gives domination for their integrals over bounded intervals.
+  This proves Lemma~\ref{L:slope-ages}.
+\end{proof}
+
+We adapt the growth argument of Chatterjee~\cite[Section~2]{chatterjee:21:existence}
+from the sticky cell to several marks.
+
+%
+\begin{lemma}[Growth above the vertical contribution]\label{L:slope-drift}
+  On either domain for $0 \le s_0 \le s_1$,
+  \begin{equation}\label{E:slope-drift}
+    \begin{aligned}
+      \int_{s_0}^{s_1}\max\{\bar{a},\nu+p\sigma_Y(s)/2\}\,ds
+      &\le m(s_1)-m(s_0)\\
+      &\le\int_{s_0}^{s_1}\bigl(\nu+16p+10p\sigma_Y(s)\bigr)\,ds .
+    \end{aligned}
+  \end{equation}
+  Moreover, $0\le m(t)-\nu t\le96e\sqrt p\,t$. For $p > 0$ and
+  $\theta=\sqrt p/4$, at every site $x$ and for either sign,
+  \begin{equation}\label{E:vertical-exponential}
+    \E\exp\{\pm\theta(H_t(x)-\nu t)\}\le e^{24ept}.
+  \end{equation}
+  This last bound holds also for $H_L^{[n]}(x)$ with $t = n/L$
+  on the right and in the centring term.
+\end{lemma}
+
+\begin{proof}
+  On a ring let $\mathcal{D}_0(f)$ be the sum over anchors of the expected
+  gain at 0 in profile $f$, averaging the mark at each anchor.
+  The rate at each anchor is one, so
+  \[
+    m(s_1)-m(s_0)=\int_{s_0}^{s_1}\E \mathcal{D}_0(H_s)\,ds .
+  \]
+  Indeed, the conditional mean height after $j$ launches lies
+  between zero and $4j$. The Poisson series of mean $Ls$ therefore
+  differentiates term by term on compact intervals, giving $L$
+  times the mean gain from one more uniform launch.
+
+  For each piece column $j$ the launch at $-j$ raises 0 by at
+  least $1+\piecetop_j-\piecebottom_j$, so $\mathcal{D}_0(f)\ge \bar{a}$. By the proof of
+  Lemma~\ref{L:ring-reset}, every interacting mark at 0 transmits
+  from 1 without loss. Thus, $\mathcal{D}_0(f)\ge\nu+p(f(1)-f(0))_+$.
+  By translation a signed step has mean zero, so each part
+  has mean $\sigma_Y(s)/2$.
+
+  A launch at $a$ covering 0 gains at most four there plus the
+  greatest old excess over $H_s(0)$ in $[a-1,a+w]$. Follow this
+  interval from 0 to each end. The sum of the positive increments
+  along the two paths bounds the excess. There are $w + 1$ edges
+  in all, including when the ends coincide. Each mark has $w$
+  covering anchors. The bounds $4w\le16$ and $w(w+1)/2\le10$
+  give the upper bound. Use Lemma~\ref{L:slope-ages} for the line.
+
+  \emph{An exponential estimate.}
+  Suppose $p > 0$. For a noninteracting addition of height $J_{\rm ht}$
+  use $e^{\pm\theta J_{\rm ht}}-1\le\pm\theta J_{\rm ht}+16\theta^2$ since
+  $\theta J_{\rm ht}\le1$. An interacting launch decreases or preserves
+  the negative exponential. For the positive sign bound the
+  exponential after a covering launch by $e^{4\theta}$ times
+  the sum of the old exponentials on the $w + 2$ possible inputs.
+  Count both ends even if they coincide. By translation invariance,
+  summing the relative changes of the expectations over the $w$
+  covering anchors costs at most $w((w+2)e-1)\le24e-4$.
+
+  Thus, one launch multiplies the expected exponential by at most
+  \[
+    1+\frac{\pm\theta\nu+16\theta^2+(24e-4)p}{L}
+    \le1+\frac{\pm\theta\nu+24ep}{L}.
+  \]
+  Iterate from zero and use $1 + x \le e^x$ for a fixed count.
+  For Poisson time mix the powers of the last factor over the
+  count of mean $Lt$ before centring. This proves
+  \eqref{E:vertical-exponential} on rings. Local agreement and
+  Fatou's lemma give the line bound. Jensen's inequality for the
+  positive sign gives the upper bound on $m(t)-\nu t$. The lower
+  bound follows from~\eqref{E:slope-drift}, which also gives
+  $m(t)=\nu t$ for $p = 0$.
+  This proves Lemma~\ref{L:slope-drift}.
+\end{proof}
+
+For adjacent sites and the sticky cell on the line, the
+time-average estimate is Chatterjee's.
+For comparison we also use Chapter~\ref{S:upper-bound}, which
+adapts the passage argument of Sudijono's
+preprint~\cite[Sections~4 and~5]{sudijono:26:linear}.
+
+%
+\begin{lemma}[Size of a step]\label{L:slope-size}
+  For $p > 0$, distinct $x, y$, every $t\ge0$ and $T > 0$,
+  \begin{align}
+    \frac1T\int_0^T\E Y_s(x,y)\,ds
+    &\le\frac{2\sitedistance(m(T)-\nu T)}{pT}\le\frac{192e\,\sitedistance}{\sqrt p},
+    \label{E:slope-first-average}\\
+    \E Y_t(x,y)&\le384e\min\{t,\sqrt t+\sqrt p\,t,\sitedistance/\sqrt p\},
+    \label{E:slope-first-upper}\\
+    \E Y_t(x,y)&\ge\frac{e^{-8}}{\sqrt{19}}\min\{t,\sqrt t,1/\sqrt p\}.
+    \label{E:slope-first-lower}
+  \end{align}
+  In particular, with absolute comparison constants,
+  \begin{equation}\label{E:slope-order}
+    \begin{aligned}
+      \sigma_Y(t)&\asymp\min\{t,\sqrt t,1/\sqrt p\},\\
+      m(t+1)-m(t)-\nu&\asymp p(1+\sigma_Y(t))
+      \asymp\min\{p\sqrt{1+t},\sqrt p\}.
+    \end{aligned}
+  \end{equation}
+  At $p = 0$ let $J_{\rm ht}$ be the random piece height. Then
+  \[
+    \Var(H_t(x)-H_t(y))=2t\E J_{\rm ht}^2,\qquad m(t+1)-m(t)=\E J_{\rm ht} .
+  \]
+  For every fixed $r\ge0$ in this case,
+  $\mathbb{P}(Y_t(x,y)\le r)\to0$ as $t \to \infty$.
+
+  For comparison put $\Delta(t)=m(t+1)-m(t)$ and $D = 288$.
+  For every jar $0\le\Delta(t)-\nu\le16p+3840e\sqrt p$.
+  Direct estimates from Chapter~\ref{S:upper-bound} give
+  \begin{align*}
+    \Delta(t)&\le D+8+4\log(1+64(Dt+8))
+    +2\sqrt{C_0(t+2)/p_*} &&\text{on rings},\\
+    \Delta(t)&\le\frac4\theta
+    \bigl(\log(1+192e\,t)+24e^\theta\bigr)
+    &&\text{on either domain}
+  \end{align*}
+  for $\theta > 0$, where $C_0=1\,990\,784$.
+\end{lemma}
+
+\begin{proof}
+  We bound the step above and below, insert it in the drift
+  and compare the resulting growth bound with two passage estimates.
+
+  \medskip
+  \noindent\jumpmark{step.L-slope-size.1}\textit{Step 1.~}For $p > 0$, sum along a shortest path.
+  Lemma~\ref{L:slope-drift} gives \eqref{E:slope-first-average}
+  since $p\int_0^T\sigma_Y(s)\,ds\le2(m(T)-\nu T)$. At fixed $t$,
+  integrate $\sigma_Y(t)\le\sigma_Y(t+s)+\sigma_Y(s)$ from~\eqref{E:slope-ages} over $0 \le s \le T$. The same drift gives
+  \[
+    \sigma_Y(t)\le\frac{2(m(t+T)-m(t)+m(T)-2\nu T)}{pT}
+    \le\frac{192e}{\sqrt p}(2+t/T).
+  \]
+  Let $T \to \infty$ at fixed $t$. This proves the last entry in~\eqref{E:slope-first-upper} by summing over $\sitedistance$ edges.
+
+  Split each Poisson clock by mark (mix multinomial counts over
+  the Poisson law). The noninteracting sums $V_t(z)\le H_t(z)$
+  are independent with mean $\nu t$ and variance at most $16t$.
+  Since $\E|V_t(x)-V_t(y)|\le\sqrt{32t}$,
+  \[
+    \E Y_t(x,y)\le\sqrt{32t}+2(m(t)-\nu t)
+    \le\sqrt{32t}+192e\sqrt p\,t .
+  \]
+  Also $\E Y_t(x,y)\le2m(t)\le2(4+96e)t$. For $t\le1/p$ the
+  middle entry $\sqrt t+\sqrt p\,t$ is at most $2\sqrt t$.
+
+  \medskip
+  \noindent\textit{Step 2.~}For each mark, the sets of anchors covering
+  $x, y$ are distinct intervals of size $w\le4$ since $w < L$.
+  The rate $\lambda$ of covers of either site is at most eight,
+  the rate $\lambda_x$ of covers of $x$ alone at least one.
+  In the last $s=\min(t,1)$ units preserve a difference by no
+  cover or create one with exactly one cover, of $x$ alone. Thus,
+  \[
+    \E Y_t(x,y)\ge e^{-\lambda s}\min(1,s\lambda_x)\ge se^{-8}.
+  \]
+  This suffices for $t\le1$ or $p\ge1/2$.
+
+  For $t > 1$ and $0 < p < 1/2$ take $s=\min(t,1/p)$. With probability
+  at least $e^{-8ps}\ge e^{-8}$ no interacting launch covers
+  either site in the last $s$ units. The remaining signed increment
+  has the independent symmetric law of $X=V_s(x)-V_s(y)$.
+  For any old difference $\zeta$, symmetry and convexity give
+  $\E|\zeta+X|\ge\E|X|$. With $A_j$ the sum of $\mu(g)|G_g|^j$ over
+  noninteracting marks, expand
+  \[
+    \log\E e^{zX}=s\sum_{g\ \mathrm{noninteracting}}\mu(g)
+    \bigl(e^{z|G_g|}+e^{-z|G_g|}-2\bigr).
+  \]
+  Since $A_2\ge1-p$ and $A_4\le16A_2$,
+  \[
+    \kappa_2=\E X^2=2sA_2\ge s\ge1,\qquad
+    \E X^4=3\kappa_2^2+2sA_4\le19\kappa_2^2 .
+  \]
+  H\"older gives $\E|X|\ge\kappa_2^{3/2}/\sqrt{\E X^4}\ge\sqrt{s/19}$.
+  Multiplying by $e^{-8}$ proves \eqref{E:slope-first-lower}.
+
+  \medskip
+  \noindent\textit{Step 3.~}The step persists if neither site is
+  covered. Thus, \eqref{E:slope-ages} and \hyperlink{jump.step.L-slope-size.1}{Step~1} give for $0\le s\le1$
+  \[
+    e^{-8s}\sigma_Y(t)\le\sigma_Y(t+s)
+    \le\sigma_Y(t)+2(4+96e)s .
+  \]
+  Insert this in~\eqref{E:slope-drift} to obtain
+  \begin{align*}
+    \max\{\bar{a}-\nu,(1-e^{-8})p\sigma_Y(t)/16\}
+    &\le\Delta(t)-\nu\\
+    &\le p(56+960e+10\sigma_Y(t)).
+  \end{align*}
+  Since $\bar{a}-\nu\ge p$, the neighbour estimates give
+  \eqref{E:slope-order}.
+
+  At $p = 0$ the independent compound Poisson heights have mean
+  $t\E J_{\rm ht}$ and variance $t\E J_{\rm ht}^2$. Condition on all counts
+  except one at $x$ of rate $\markprob>0$. At most
+  $\lfloor2r\rfloor+1$ counts can give $Y_t(x,y)\le r$.
+  Each mass is bounded by
+  \[
+    \frac1{2\pi}\int_{-\pi}^{\pi}
+    \exp\{-\markprob t(1-\cos u)\}\,du\longrightarrow0 .
+  \]
+  Here we extract mass $k$ with $e^{-iku}$, take absolute
+  values and use bounded convergence. This proves escape.
+  For $p > 0$ and fixed $\sitedistance$, \eqref{E:slope-first-upper}
+  gives tightness instead.
+
+  \medskip
+  \noindent\textit{Step 4.~}For $p > 0$, integrate the upper drift with
+  $\sigma_Y(s)\le384e/\sqrt p$ for the uniform bound on
+  $\Delta(t)-\nu$. For $p = 0$ the excess vanishes.
+
+  On a ring let $\hitlevel=\hitlevel(t)$, $\hitlevel'=\hitlevel(t+1)$
+  as in Lemma~\ref{L:inversion}. If $\hitlevel'\ge\hitlevel+2$,
+  \eqref{E:passage-spacings} gives
+  \[
+    \frac{\hitlevel'-\hitlevel-1-B_{\hitlevel+1}}D
+    \le a_{\hitlevel'}-a_{\hitlevel+1}<1 .
+  \]
+  Thus, $\hitlevel'-\hitlevel\le D+1+B_{\hitlevel+1}$ in all cases.
+  Use $\hitlevel\le Dt+7$ in $B_{\hitlevel+1}$.
+  Add the two errors $|m(s)-\hitlevel(s)|\le\sqrt{C_0(s+1)/p_*}$
+  from the proof of Lemma~\ref{L:ring-upper} at $s=t,t+1$.
+
+  For the other estimate, use Lemma~\ref{L:transpose} on a ring to
+  write $\Delta(t)=\E(M_{t+1}-M_t)$ for the transposed maximum.
+  By~\eqref{E:transpose-depth}, summing the depth tail gives
+  $\E e^{\theta Q_s}\le e^{24s e^\theta}$. At time $t$ the
+  finite coordinates lie within distance $4Q_t$ of the seed,
+  so their expected number is at most $1+8\E Q_t\le1+192e\,t$.
+  Let $Q$ be the largest fresh depth from these sites in the next
+  unit interval. Sum their exponential moments conditionally on
+  the past, average and apply Jensen's inequality to get
+  \[
+    \Delta(t)\le4\E Q\le\frac4\theta\log\E e^{\theta Q}
+    \le\frac4\theta\bigl(\log(1+192e\,t)+24e^\theta\bigr).
+  \]
+  Lemma~\ref{L:clock-moments} passes the means to the line.
+  Neither passage estimate uses the comparison of two ages.
+  This proves Lemma~\ref{L:slope-size}.
+\end{proof}
+
+\section{A tail bound using total interacting mass}\label{S:slope-tail}
+
+From here until Section~\ref{S:bond-balance} assume $p > 0$. A rare
+mark can make $p_*$ arbitrarily small at fixed $p$. To remove
+$p_*$ from the concentration estimate we bound the time saved
+by a launch using all the interacting marks together.
+We return to the stopped chain of Chapter~\ref{S:upper-bound},
+following the proof of Aldous's Lemma~1.1~\cite{aldous:16:weak}
+and Sudijono's Proposition~4.1~\cite{sudijono:26:linear}.
+
+%
+\begin{lemma}[Transmitting a gain]\label{L:slope-tail}
+  On a ring set $\beta = p/9$ and $D = 288$. Both inequalities
+  \eqref{E:passage-tails} hold with $\beta$ in place of $p_*$
+  for $0 \le \theta \le \beta$. With the same centre $\hitlevel(t)$ as in
+  Lemma~\ref{L:inversion},
+  \begin{equation}\label{E:mass-tail}
+    \mathbb{P}\{|H_t(0)-\hitlevel(t)|\ge r\}
+    \le3\exp\left(-\frac{p r^2}{72D^2(1+t)}\right)+e^{-r/8}
+    \qquad(r\ge0).
+  \end{equation}
+  On both domains put $\tailradius(t)^2=288D^2(1+t)/p$ and
+  $R_t=\tailradius(t)\sqrt{\log(2+t)}$. Then for $r > 0$,
+  \begin{align}
+    \mathbb{P}\{Y_t(x,y)\ge r\}
+    &\le\min\left\{\frac{384e\,\sitedistance}{\sqrt p\,r},
+    6e^{-r^2/\tailradius(t)^2}+2e^{-r/16}\right\},\label{E:pair-tail}\\
+    \E Y_t(x,y)^2&\le\frac{384e\,\sitedistance}{\sqrt p}R_t
+    +\frac{1728D^2}{p}+1024 .\label{E:pair-log}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  We bound the passage time saved by one launch, then use
+  the resulting height tails to control the difference of two sites.
+
+  \medskip
+  \noindent\textit{Step 1.~}Run the transposed process
+  \eqref{E:transpose} until $T_m$, $m\ge1$. Write $u(f)$ for
+  the mean time left from $f$. A launch $i$ at $a$ gives $f_i$
+  and saves $\delta_i=u(f)-u(f_i)$. For footprint $J$,
+  $\bar{J}=[a-1,a+w]$ and $V=\max_{x\in J} f(x)$,
+  \[
+    f_i=f\ \text{off }\bar{J},\qquad f_i(z)\le\max\{f(z),V+4\}
+    \quad(z\in \bar{J}).
+  \]
+  If $V = -\infty$ there is no change. Otherwise take a maximizer
+  $x \in J$ and run the unstopped chain from $f$. Wait for four
+  launches at $x$, of total mean waiting time four. The diagonal
+  choices give at least $V + 4$ there.
+  To reach both ends from $x$ use the following moves from output
+  to input, each with total rate $p$:
+  \[
+    \begin{aligned}
+      z\to z+1&\quad\text{any interacting launch at }z,\\
+      z\to z-1&\quad\text{wide at }z-1\text{ or width-one E at }z .
+    \end{aligned}
+  \]
+  The shared row in the proof of Lemma~\ref{L:ring-reset}
+  gives cross weights at least one for a wide mark.
+  Width-one E reads either neighbour with nonnegative weight
+  by~\eqref{E:contact-offsets}.
+
+  Values persist. Go left from $x$, then right from $x$, using
+  $w+1\le5$ moves in all, even when the ends coincide.
+  Each wait has mean $1/p$ by conditioning on the index and
+  prefix of the preceding launch. The state now dominates $f_i$,
+  so any remaining wait has conditional mean at most $u(f_i)$.
+  With $p_i$ the launch rates, \eqref{E:time-drops} gives
+  \[
+    0\le\delta_i\le4+5/p\le9/p,\qquad
+    \sum_i p_i\delta_i^2\le\frac1\beta\sum_i p_i\delta_i
+    =\frac1\beta.
+  \]
+  For $|\lambda|\le\beta$ we have $|\lambda\delta_i|\le1$.
+  Thus, the stopped exponential of Lemma~\ref{L:passage-tails}
+  has nonpositive drift with $-\lambda^2/\beta$ per unit time
+  in the exponent.
+  This proves both passage tails. In Lemma~\ref{L:inversion}
+  only the two central tails use the new parameter $\beta\le1$.
+  The same spacings, thresholds and large-deviation bound give
+  \eqref{E:mass-tail}.
+
+  \medskip
+  \noindent\textit{Step 2.~}By translation both heights have
+  the same centre. For $Y=Y_t(x,y)$,
+  \[
+    \mathbb{P}(Y\ge r)
+    \le 2\mathbb{P}\{|H_t(0)-\hitlevel(t)|\ge r/2\}.
+  \]
+  Use also Markov's inequality in~\eqref{E:slope-first-upper}.
+  This proves \eqref{E:pair-tail}, which passes to the line
+  even at atoms by the agreement in Lemma~\ref{L:slope-ages}.
+
+  For the second moment put $R = R_t$, $A=\tailradius(t)$.
+  Since $\min(Y,R)^2\le RY$,
+  \[
+    \begin{aligned}
+      \E Y^2-R\E Y
+      &\le\int_R^\infty 2r(6e^{-r^2/A^2}+2e^{-r/16})\,dr\\
+      &=6A^2e^{-R^2/A^2}+64(R+16)e^{-R/16}\\
+      &\le 1728D^2/p+1024 .
+    \end{aligned}
+  \]
+  Apply \eqref{E:slope-first-upper} to $\E Y$.
+  This proves Lemma~\ref{L:slope-tail}.
+\end{proof}
+
+\section{Spreading the maximum around a ring}\label{S:spread-maximum}
+
+The logarithm in~\eqref{E:pair-log} comes from switching between
+two separate tail estimates. We shall remove it by measuring the
+contribution of large differences directly. Subtract the
+growth $\nu$ per unit time from~\eqref{E:vertical-rate} and
+choose units in which an anchor sees one interacting launch
+per unit time on average,
+\begin{equation}\label{E:scaled-slope}
+  X_s(x)=\sqrt p\,(H_{s/p}(x)-\nu s/p),\qquad \tau=pt,\qquad
+  Y_s^*(x,y)=|X_s(x)-X_s(y)|.
+\end{equation}
+In these units the interacting launches at an anchor have total
+rate one. Between launches the centring produces downward motion
+of speed $\nu/\sqrt p$. By~\eqref{E:vertical-exponential},
+\begin{equation}\label{E:scaled-point}
+  \mathbb{P}(|X_s(x)|\ge u)\le2e^{24es-u/4}\qquad(u>0).
+\end{equation}
+The same estimate holds at count $n$ with $s=pn/L$ and
+$X_s=\sqrt p\,(H_L^{[n]}-\nu n/L)$. Set $\eta=10^{-7}$.
+
+%
+\begin{lemma}[A bound on the whole range]\label{L:scaled-range}
+  On a ring write $\operatorname{osc}(f)=\max f-\min f=2R(f)$.
+  At any Poisson time or any fixed count from zero,
+  \begin{equation}\label{E:scaled-range}
+    \begin{aligned}
+      \mathbb{P}\{\sqrt p\,\operatorname{osc}(H)>r\}&\le Ce^{-cr}\quad(r\ge KL),\\
+      \E W^2(H)&\le\tfrac14\E\operatorname{osc}(H)^2\le CL^2/p .
+    \end{aligned}
+  \end{equation}
+  The same upper bound $CL^2/p$ on mean squared width holds
+  under the invariant law of Lemma~\ref{L:stationary-width}.
+\end{lemma}
+
+\begin{prooflemma}[Transmission from a given profile]\label{L:scaled-transmission}
+  Let $\mu$ be a jar with interacting mass $p > 0$ on an admissible
+  ring $C_L$. Start from any $f\in\mathbb{R}^{C_L}$ in the units
+  of~\eqref{E:scaled-slope}. Use fresh independent rate-one
+  Poisson clocks at the anchors with independent marks of law
+  $\mu$. That is, start $H$ from $f/\sqrt p$ and put
+  \[
+    X_\freshlength^f(x)=\sqrt p\,(H_{\freshlength/p}(x)-\nu\freshlength/p),
+    \qquad M=\max_z f(z).
+  \]
+  For $\freshlength\ge0$, $x \in C_L$ and $u > 0$,
+  \begin{equation}\label{E:scaled-transmission}
+    \begin{aligned}
+      \mathbb{P}(X_\freshlength^f(x)>M+u)&\le e^{24e\freshlength-u/4},\\
+      \mathbb{P}(X_\freshlength^f(x)<M-u)&\le e^{L-(1-e^{-1})\freshlength}+e^{24e\freshlength-u/4}.
+    \end{aligned}
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  The upper tail follows by comparison with the flat input $M$
+  in~\eqref{E:vertical-exponential}.
+
+  For the lower tail move right from a maximizer to $x$.
+  Move from $z$ on the first wide launch at $z$ or width-one
+  E launch at $z + 1$. The proof of Lemma~\ref{L:ring-reset}
+  with sides exchanged gives transmission without loss.
+  Otherwise stay, also once at~$x$.
+
+  The split clocks restart at each move. Thus, the waits are
+  independent exponentials of scaled rate one. Continue counting
+  opportunities after arrival. At most $L - 1$ moves are needed,
+  so for $N$ Poisson of mean $\freshlength$,
+  \[
+    \mathbb{P}(\text{failure to reach }x)
+    \le \mathbb{P}(N<L)\le e^L\E e^{-N}
+    =e^{L-(1-e^{-1})\freshlength}.
+  \]
+
+  Only interacting launches select this path. Given the path,
+  independence on disjoint time intervals gives the collected
+  noninteracting additions the law at a single site over
+  $[0,\freshlength]$. Their centred lower tail costs at most
+  $e^{24e\freshlength-u/4}$ by the negative exponential calculation in
+  Lemma~\ref{L:slope-drift} for vertical inputs alone.
+  The other diagonal gains are nonnegative. Adding the two
+  probabilities gives the lower tail.
+  This proves Lemma~\ref{L:scaled-transmission}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:scaled-range}]
+  We first spread the maximum over a fresh time interval by
+  Lemma~\ref{L:scaled-transmission}. For a fixed count we use
+  two such intervals with the same ordered launches.
+
+  \medskip
+  \noindent\textit{Step 1.~}In Poisson time take $r\ge KL$ and
+  $h_r=\eta r$, with $K$ large enough that $h_r\ge16L$.
+  If $\tau < h_r$ apply \eqref{E:scaled-point} at every site
+  with $u = r/2$. Otherwise condition on the input to the last $h_r$
+  units and apply \eqref{E:scaled-transmission} with $u = r/2$.
+  A union bound over $L \le r/K$ sites costs at most $Ce^{-cr}$,
+  since $24e\eta<1/16$. Subtracting the same number from every
+  height leaves the range unchanged.
+
+  \medskip
+  \noindent\textit{Step 2.~}For the count $n$ put
+  $n_*=\lfloor h_r L/p\rfloor$ and $\freshlength=p n_*/L$.
+  Then $h_r/2\le\freshlength\le h_r$.
+  If $n<n_*$ use the count form of~\eqref{E:scaled-point}.
+  Otherwise fix the prefix before the last $n_*$ launches. Use the
+  same ordered launches on a fresh Poisson ring at scaled times
+  $\freshlength_\pm=\freshlength(1\pm\sqrt p/2)$. The counts $N_\pm$ have means
+  $n_*(1\pm\sqrt p/2)$. Except with probability $2e^{-cp n_*}$,
+  \[
+    N_-\le n_*\le N_+ .
+  \]
+  Indeed, use the exponential Markov bound with $\lambda=\sqrt p/8$
+  for $N_-$ and $-\lambda$ for $N_+$, and
+  $e^{\pm\lambda}-1\mp\lambda\le\lambda^2$.
+
+  By monotonicity in the count, the uncentred heights after $n_*$
+  launches lie between those at $\freshlength_-$ and $\freshlength_+$.
+  In scaled units the change of centre costs
+  \[
+    \frac{\nu}{\sqrt p}|\freshlength_\pm-\freshlength|
+    =\nu\freshlength/2\le2h_r.
+  \]
+  Apply \eqref{E:scaled-transmission} with the same prefix maximum
+  at the two times and $u = r/4$. We have $\freshlength_-\ge h_r/4$,
+  $\freshlength_+\le2h_r$ and $2h_r+r/4<r/2$. Since $p n_*=\freshlength L$, the count
+  and site errors sum to at most $Ce^{-cr}$ for large enough $K$.
+
+  Integrating the range tail above $KL$ and using the trivial
+  probability bound below gives $\E\operatorname{osc}(H)^2\le CL^2/p$.
+  Use $W(H)\le R(H)$ and then \eqref{E:width-convergence} to obtain
+  the bound on the stationary expected squared width.
+  This proves Lemma~\ref{L:scaled-range}.
+\end{proof}
+
+\section{Large steps at a specified age}\label{S:large-steps}
+
+Fix distinct sites $x, y$ at distance $\sitedistance$. From here
+through Lemma~\ref{L:clipped-centres} we work on a Poisson ring.
+For this section abbreviate $Y_s^*=Y_s^*(x,y)$ and put
+\[
+  b_{\rm tail}(t,r)=\min\{r^2/(1+t),r\},\qquad
+  \psi_r(z)=\int_0^z\min\{1,(16|v|/r-1)_+\}\,dv .
+\]
+The test $\psi_r$ is constant near zero and has derivative one
+outside $[-r/8,r/8]$. A step of size at least $r/2$ loses at
+most $r/4$ when we apply the test. Thus,
+\begin{equation}\label{E:clipped-step}
+  |v-v'|\mathbf1_{\{|v-v'|\ge r/2\}}
+  \le2|\psi_r(v)-\psi_r(v')|.
+\end{equation}
+
+We apply Chatterjee's comparison of growth and steps
+\cite[Section~2]{chatterjee:21:existence} after clipping the heights.
+
+%
+\begin{lemma}[Integrated large steps]\label{L:clipped-drift}
+  Let $0 \le s_0 < s_1$ in scaled time. Let $Z$ be integrable, measurable
+  at $s_0$ and jointly translation invariant with the process, with
+  $Z$ unchanged under spatial shifts. For $r\ge128$,
+  \begin{equation}\label{E:clipped-drift}
+    \begin{aligned}
+      &\int_{s_0}^{s_1}\E[Y_s^*\mathbf1_{\{Y_s^*\ge r/2\}}]\,ds
+      \le C\sitedistance\,\driftbudget_r(s_0,s_1,Z),\\
+      &\driftbudget_r(s_0,s_1,Z)=
+      \sum_{s\in\{s_0,s_1\}}\E(|X_s(0)-Z|-r/16)_+\\
+      &\hspace{40mm}+\frac1r\int_{s_0}^{s_1}
+      \mathbb{P}(|X_s(0)-Z|\ge r/32)\,ds .
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Test the drift of $\psi_r(z)$ with $z=X_s(0)-Z$. The deterministic
+  downward motion cancels the linear part of the noninteracting
+  jumps. Since $\psi_r'$ is $16/r$-Lipschitz, the absolute
+  remainder from these jumps per unit of scaled time is at most
+  \[
+    \sum_{g\ \mathrm{noninteracting}}\frac{\mu(g)}p
+    \frac8r(\sqrt p\,|G_g|)^2\mathbf1_{\{|z|\ge r/32\}}
+    \le\frac{128}r\mathbf1_{\{|z|\ge r/32\}}.
+  \]
+  Indeed, for $|z|<r/32$ the jump of at most four stays within
+  the constant part of the test.
+
+  Interacting launches have nonnegative contributions. At anchor
+  0 they have combined rate one and transmit from 1 without loss
+  by the proof of Lemma~\ref{L:ring-reset}. Thus, their drift
+  is at least
+  \[
+    \bigl(\psi_r(X_s(1)-Z)-\psi_r(X_s(0)-Z)\bigr)_+ .
+  \]
+  The two transformed values have equal means. The expectation
+  of this positive part is half the mean absolute transformed
+  difference. By~\eqref{E:clipped-step}, summing along a shortest
+  path and using translation invariance, the latter mean is at
+  least $\E[Y_s^*\mathbf1_{\{Y_s^*\ge r/2\}}]/(2\sitedistance)$.
+
+  Integrate the drift and use $|\psi_r(v)|\le(|v|-r/16)_+$ at
+  both endpoints. This gives \eqref{E:clipped-drift}. To justify
+  integration, condition on the past at $s_0$ and integrate the
+  derivative between jumps. The expected jump sum is the integral
+  of the expected changes against the clock rates, by independence
+  of each future Poisson increment. The Lipschitz test, the
+  integrable initial profile and $Z$, and the bound of four on
+  each increase of the unscaled maximum give integrability on
+  bounded intervals by the Poisson count moments.
+  This proves Lemma~\ref{L:clipped-drift}.
+\end{proof}
+
+%
+\begin{lemma}[Changing the age]\label{L:clipped-ages}
+  For $r\ge128$ and $0\le s_*\le\min(\tau,\eta r)$,
+  \begin{equation}\label{E:clipped-ages}
+    \E[Y_\tau^*\mathbf1_{\{Y_\tau^*\ge r\}}]
+    \le2\E[Y_{\tau-s_*}^*\mathbf1_{\{Y_{\tau-s_*}^*\ge r/2\}}]+C\sitedistance e^{-cr}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Start a second copy from zero at scaled time $s_*$. Give it the
+  same launches and downward speed until $\tau$. Its final law is
+  the law of $X_{\tau-s_*}$. The difference $f$ of the two profiles
+  begins at $X_{s_*}$ and is constant between launches. For each
+  common launch the difference on the footprint still lies
+  between the extreme old differences on the footprint and its
+  neighbours, since scaling preserves that order. Thus,
+  \eqref{E:variation} holds with $\psi=\psi_r$.
+
+  Put $F=|f_\tau(x)-f_\tau(y)|$. Use \eqref{E:clipped-step}, sum along
+  a shortest path, and bound the expected transformed variation
+  per edge at $\tau$ by that at $s_*$. Translation invariance gives
+  \[
+    \E[F\mathbf1_{\{F\ge r/2\}}]
+    \le4\sitedistance\,\E(|X_{s_*}(0)|-r/16)_+\le C\sitedistance e^{-cr}.
+  \]
+  For the last inequality fix $s=s_*\le\eta r$ in~\eqref{E:scaled-point} and integrate over $u \ge r/16$.
+  If $\widetilde{Y}$ is the absolute difference between $x, y$ for the second
+  copy, then $Y_\tau^*\le \widetilde{Y}+F$. The larger summand is at least
+  half the sum, so
+  \[
+    (\widetilde{Y}+F)\mathbf1_{\{\widetilde{Y}+F\ge r\}}
+    \le2\widetilde{Y}\mathbf1_{\{\widetilde{Y}\ge r/2\}}+2F\mathbf1_{\{F\ge r/2\}}.
+  \]
+  Taking expectations gives the assertion.
+  This proves Lemma~\ref{L:clipped-ages}.
+\end{proof}
+
+%
+\begin{lemma}[Two choices of centre]\label{L:clipped-centres}
+  Put $h_r=\eta r$, $\tau=pt\ge h_r$, $s_0 = \tau - h_r$ and $U=\sqrt{1+t}$.
+  On the Poisson ring the expression in~\eqref{E:clipped-drift}
+  satisfies
+  \begin{align*}
+    \driftbudget_r(s_0,\tau,\E X_{s_0}(0))&\le Ch_r e^{-c b_{\rm tail}(t,r)}
+    &&(r\ge KU),\\
+    \driftbudget_r(s_0,\tau,\max_z X_{s_0}(z))&\le Ch_r e^{-cr}
+    &&(r\ge KL).
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  \emph{The earlier mean.}
+  For $s_0 \le s \le \tau$ use \eqref{E:mass-tail} at time $s/p$.
+  In scaled units the centre is
+  $b_s^*=\sqrt p\,(\hitlevel(s/p)-\nu s/p)$, and
+  \[
+    \mathbb{P}(|X_s(0)-b_s^*|\ge u)
+    \le3e^{-u^2/(72D^2U^2)}+e^{-u/8},
+    \qquad D=288 .
+  \]
+  Integration bounds the distance of this centre from $\E X_s(0)$
+  by $CU$. Also \eqref{E:slope-drift} and~\eqref{E:slope-first-upper} give
+  \[
+    0\le\E X_s(0)-\E X_{s_0}(0)\le(16+3840e)(s-s_0).
+  \]
+  For $r\ge KU$ with $K$ large enough,
+  $CU+(16+3840e)h_r\le r/64$. Thus, for $Z=\E X_{s_0}(0)$ and $u \ge r/32$,
+  \[
+    \mathbb{P}(|X_s(0)-Z|\ge u)
+    \le C(e^{-cu^2/U^2}+e^{-cu}).
+  \]
+  Integrating from $r/16$ to infinity costs at most
+  $C(U+1)e^{-cb_{\rm tail}(t,r)}$ by halving each exponent. Since
+  $U+1\le Ch_r$ and $r\ge128$ after enlarging $K$, this and the
+  probability bound at $r/32$ give the first estimate.
+
+  \emph{The earlier maximum.}
+  Take $Z=\max_z X_{s_0}(z)$ and $u \ge r/32$ with $r\ge KL$.
+  By~\eqref{E:scaled-transmission} the upper deviation costs at
+  most $e^{24eh_r-u/4}$. For a lower deviation, either the old
+  scaled range is at least $u/2$ or the centred sum of vertical
+  additions at site zero is at most $-u/2$. The former
+  probability is at most $Ce^{-cu}$ by~\eqref{E:scaled-range}
+  with $K$ enlarged. The latter is at most $e^{24eh_r-u/8}$ by
+  the negative exponential calculation. Both exponential bounds
+  decay as $Ce^{-cu}$ since $24e\eta<1/512$. Integrating as
+  above gives the second estimate.
+  This proves Lemma~\ref{L:clipped-centres}.
+\end{proof}
+
+%
+\begin{lemma}[Moments at a specified time]\label{L:slope-moments}
+  On either domain, for $Y^*=Y_\tau^*(x,y)=\sqrt p\,Y_t(x,y)$ and $x \ne y$,
+  \begin{equation}\label{E:clipped-tails}
+    \E[Y^*\mathbf1_{\{Y^*\ge r\}}]\le
+    \begin{cases}
+      C\sitedistance e^{-cb_{\rm tail}(t,r)},&r\ge K\sqrt{1+t},\\
+      C\sitedistance e^{-cr},&L<\infty,\ r\ge KL .
+    \end{cases}
+  \end{equation}
+  Both bounds hold where their ranges overlap. For every $q > 1$
+  on either domain,
+  \begin{equation}\label{E:slope-moments}
+    \E Y_t(x,y)^q\le C_q \sitedistance\,p^{-q/2}
+    \min\{\sqrt{1+t},L\}^{q-1}.
+  \end{equation}
+  For neighbours at $pt\le1$ we also have $\E Y_t^2\le Ct$.
+\end{lemma}
+
+\begin{proof}
+  On a ring with $\tau\ge h_r=\eta r$, average \eqref{E:clipped-ages}
+  over $0\le s_*\le h_r$. Bound the integral on $[\tau-h_r,\tau]$ by~\eqref{E:clipped-drift} and divide by $h_r$. The two centres in
+  Lemma~\ref{L:clipped-centres} give the two estimates, since
+  $b_{\rm tail}(t,r)\le r$. For $\tau < h_r$ take $s_*=\tau$ in~\eqref{E:clipped-ages}.
+  The second copy is flat. On the line use eventual
+  agreement of both sites under the coupling of
+  Lemma~\ref{L:slope-ages} and Fatou's lemma. This also covers
+  a threshold at an atom.
+
+  For $q > 1$ integrate the truncated first moment by
+  \begin{equation}\label{E:integrate-step}
+    \E(Y^*)^q=(q-1)\int_0^\infty r^{q-2}
+    \E[Y^*\mathbf1_{\{Y^*\ge r\}}]\,dr .
+  \end{equation}
+  Below $K\min\{\sqrt{1+t},L\}$ use $\E Y^*\le384e\,\sitedistance$.
+  Above it apply the corresponding line of~\eqref{E:clipped-tails}.
+  For $r\ge U=\sqrt{1+t}$ we have $b_{\rm tail}(t,r)\ge r/U$, and the
+  exponential for rings is bounded by $e^{-cr/L}$. Rescaling the
+  integral and dividing by $p^{q/2}$ proves \eqref{E:slope-moments}.
+
+  Finally, $e^{z/4}+e^{-z/4}-2\ge z^2/16$ and~\eqref{E:vertical-exponential} give
+  $\E X_\tau(x)^2\le32(e^{24e\tau}-1)\le C\tau$ when $\tau\le1$.
+  Sum the two site bounds, multiply by two and divide by $p$.
+  This proves Lemma~\ref{L:slope-moments}.
+\end{proof}
+
+We apply \eqref{E:clipped-step} to the two heights with
+the same centre $Z$ in~\eqref{E:clipped-drift}. A separate
+centre at each site would change the difference.
+
+For neighbours at $q = 2$ the bound is
+$(C/p)\min\{\sqrt{1+t},L\}$, without the logarithm in~\eqref{E:pair-log}. For reflection-invariant jars,
+Lemma~\ref{L:specified-age} reduces the growth in both time
+and width to that of~\eqref{E:specified-moment}, with a
+constant depending on $\mu$. Chapter~\ref{S:moments} gives
+uniform fractional moments under~\eqref{E:initial-chords} and
+an exponential moment under~\eqref{E:curve-condition} in both
+directions. For a single cell at fixed $\alpha > 0$ on the line,
+Theorem~\ref{T:fixed-space} bounds all finite moments uniformly
+in time. A second moment bound uniform in time and width
+remains open for general interacting jars.
+
+\section{Sampling at a uniform age}\label{S:uniform-age}
+
+On the original Poisson clock, averaging over $[0,T]$ amounts to
+sampling at an independent uniform age. We follow
+Chatterjee~\cite[Section~2]{chatterjee:21:existence} in making this choice.
+We use growth over a block to estimate the upper tail of the
+step $Y_s=|H_s(1)-H_s(0)|$ from~\eqref{E:neighbour-steps}
+at this age.
+For a domain $\mathcal{D}$ put $v_{\mathcal{D}}=v_L$
+if $\mathcal{D}=C_L$ and $v_{\mathcal{D}}=v(0)$ if $\mathcal{D}=\Z$.
+We need the flat case of Lemma~\ref{L:velocity-comparison}
+also for admissible rings with $L < 6$. We sum the errors over
+successive doublings in a way that includes these widths.
+
+%
+\begin{lemma}[Mean growth over one block]\label{L:flat-deficit}
+  On either domain, for every jar with $p > 0$,
+  $v_{\mathcal{D}}=\sup_{b'>0}m(b')/b'\le96e$ and for all real $b\ge1$,
+  \begin{equation}\label{E:flat-deficit}
+    0\le v_{\mathcal{D}}b-m(b)\le C_\mu\sqrt{b\log(2+b)},\qquad
+    \E(H_b(0)-1024b)_+\le Ce^{-cb}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  In the last $b$ units choose a maximizing path from the flat
+  start to site 0 by a fixed tie rule. Its start $Z$ and score
+  $F$ use only this block. Thus, $F$ has the law of $H_b(0)$ and
+  \begin{equation}\label{E:flat-block}
+    H_{s+b}(0)\ge H_s(Z)+F .
+  \end{equation}
+  Independence and translation invariance give superadditivity
+  of $m$. Let $N$ be the largest backward depth from 0 in that
+  block. By~\eqref{E:depth-exponential},
+  $\E e^N\le e^{24eb}$ and $F\le4N$. Thus, $m(b)\le96eb$, and
+  integration of $e^{24eb-u/4}$ for $u\ge1024b$ proves the
+  last estimate. For each $b' > 0$, superadditivity gives
+  $m(t)\ge\lfloor t/b'\rfloor m(b')$. Thus, $m(t)/t$ tends to
+  $\sup_{b'>0}m(b')/b'$. By the $L^1$ convergence in
+  Lemmas~\ref{L:ring-speed} and~\ref{L:line-speed}, the same
+  limit is $v_L$ on the ring and $v(0)$ on the line.
+
+  For $s = b$ all starts in the second block are within $4N$ of zero, so
+  \[
+    H_{2b}(0)\le F+\max_{\sitedistance(z,0)\le4N}H_b(z).
+  \]
+  There are at most $8N+1$ sites in this maximum. For $N\le200b$
+  enlarge the interval to the deterministic radius $800b$.
+  By~\eqref{E:ring-upper} and~\eqref{E:line-upper}, each site
+  has upper tail above $m(b)+u$ bounded by
+  $C\exp\{-c_\mu\min(u^2/b,u)\}$. The expected positive excess
+  of the enlarged maximum above $m(b)$ is at most
+  $C_\mu\sqrt{b\log(2+b)}$. Indeed, integrate the trivial bound
+  up to $K_\mu\sqrt{b\log(2+b)}$. Above this threshold half
+  the exponent absorbs the factor $1600b+1$ from the union
+  bound for $K_\mu$ sufficiently large. The remaining Gaussian
+  and exponential integrals cost at most $C_\mu(\sqrt b+1)$.
+
+  On $N>200b$, independence bounds the contribution of the maximum by
+  \[
+    m(b)\E[(8N+1)\mathbf1_{\{N>200b\}}]\le Cb e^{-cb}.
+  \]
+  Use $8N+1\le C e^{N/2}$ and $\E e^N\le e^{24eb}$.
+  We obtain $m(2b)\le2m(b)+C_\mu\sqrt{b\log(2+b)}$.
+  Divide by $2b$ and telescope at $b,2b,4b,\ldots$ up to the
+  limiting speed. The sum of $2^{-j/2}\sqrt{1+j}$ is finite,
+  giving \eqref{E:flat-deficit}.
+  This proves Lemma~\ref{L:flat-deficit}.
+\end{proof}
+
+Reflection invariance means $\mu^\#=\mu$ in
+Lemma~\ref{L:tilt-dependence}. This symmetry lets us truncate
+a signed step and still have mean zero.
+We shall use the growth argument of
+Chatterjee~\cite[Section~2]{chatterjee:21:existence} on the part
+of the jump above the cap.
+
+%
+\begin{lemma}[Capping the growth]\label{L:capped-growth}
+  For a reflection-invariant jar put
+  $\Delta_{s,b}=H_{s+b}(0)-H_s(0)$. For $s,b\ge0$ and $a > 0$,
+  \begin{equation}\label{E:capped-growth}
+    \begin{aligned}
+      \E\min(\Delta_{s,b},2a)&\ge\E\min(H_b(0),a),\\
+      \frac p2\int_s^{s+b}\E(Y_{s'}-2a)_+\,ds'
+      &\le\E(\Delta_{s,b}-2a)_+\\
+      &\le m(s+b)-m(s)-m(b)\\
+      &\quad+\E(H_b(0)-a)_+ .
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Reflection $x\mapsto z-x$ sends a launch of width $w$ at $x$
+  to its reflected mark at $z-x-w+1$. This permutes the split
+  Poisson clocks with their rates, and~\eqref{E:landing} commutes
+  with the reflection. Hence, $H_s(z)-H_s(0)$ has symmetric law.
+  With $Z, F$ chosen from the final block in~\eqref{E:flat-block},
+  $\xi=H_s(Z)-H_s(0)$ is therefore symmetric conditionally on that
+  block. We have $\Delta_{s,b}\ge\max(0,F+\xi)$. Put
+  $\chi_a(\xi)=\max(-a,\min(\xi,a))$. Then
+  \[
+    \min\bigl(\max(0,F+\xi),2a\bigr)\ge\min(F,a)+\chi_a(\xi).
+  \]
+  For $\xi < -a$ the right side is nonpositive. Otherwise it is at
+  most both $F + \xi$ and $2a$. The conditional mean of $\chi_a(\xi)$
+  vanishes. Taking expectations and then subtracting from the
+  mean increment gives the first and last inequalities.
+
+  To bound the excess from below, work first on a ring. For the
+  nonnegative jumps $J_{\rm jump}$ of column zero in the block,
+  \[
+    \sum_{J_{\rm jump}}(J_{\rm jump}-2a)_+\le(\Delta_{s,b}-2a)_+.
+  \]
+  Keep only interacting launches at anchor zero, of rate $p$.
+  The transmission in the proof of Lemma~\ref{L:ring-reset}
+  gives $J_{\rm jump}\ge H_{s'-}(1)-H_{s'-}(0)$ at time $s'$.
+  Take expected sums as in Lemma~\ref{L:clipped-drift}, then
+  use symmetry once more to get
+  \[
+    \begin{aligned}
+      \E(\Delta_{s,b}-2a)_+
+      &\ge p\int_s^{s+b}\E(H_{s'}(1)-H_{s'}(0)-2a)_+\,ds'\\
+      &=\frac p2\int_s^{s+b}\E(Y_{s'}-2a)_+\,ds'.
+    \end{aligned}
+  \]
+  This argument on rings passes to the line by the common clocks
+  and bounded-interval moment bounds of Lemma~\ref{L:slope-ages}.
+  This proves Lemma~\ref{L:capped-growth}.
+\end{proof}
+
+\begin{remark}[Cancellation by translation alone, refuted]\label{R:clipped-mean}
+  A signed step of mean zero can have a nonzero clipped mean.
+  For the single supported mark \texttt{lj.05} on the line put
+  $\xi_s=H_s(1)-H_s(0)$. Suppose there is just one launch by time
+  $s$ among anchors $-2$ through $2$. If it covers either observed
+  site it finds both of its columns empty. Thus,
+  \[
+    \begin{array}{c|rrrrr}
+      \text{anchor}&-2&-1&0&1&2\\ \hline
+      \xi_s&0&-1&-2&3&0\\
+      \chi_1(\xi_s)&0&-1&-1&1&0
+    \end{array}
+  \]
+  Each such event has unconditional probability $s e^{-5s}$.
+  Two or more launches
+  in the window have probability $O(s^2)$. Hence,
+  \[
+    \E\chi_1(\xi_s)=s e^{-5s}(-1-1+1)+O(s^2)=-s+O(s^2)
+    \qquad(s\downarrow0),
+  \]
+  although $\E \xi_s=0$. Thus, translation invariance alone
+  does not give the cancellation in the proof of
+  Lemma~\ref{L:capped-growth}. The moment bound for asymmetric
+  jars is a separate question.
+\end{remark}
+
+%
+\begin{lemma}[Steps at a uniform age]\label{L:uniform-age}
+  For reflection-invariant jars with $p > 0$, for $r\ge1$,
+  $1 < q < 3/2$ and $T > 0$, on either domain,
+  \begin{align}
+    \frac1T\int_0^T\E[Y_s\mathbf1_{\{Y_s\ge r\}}]\,ds
+    &\le C_\mu\sqrt{\frac{\log(2+r)}r},\label{E:uniform-age-tail}\\
+    \frac1T\int_0^T\E Y_s^q\,ds&\le C_{\mu,q},\label{E:uniform-age}\\
+    \frac1T\int_0^T\E Y_s^2\,ds
+    &\le C_\mu\min\bigl\{(1+T)^{1/4}\log^{3/4}(2+T),
+    \sqrt{L\log(2+L)}\bigr\}.\label{E:uniform-age-second}
+  \end{align}
+  The first two bounds hold also for expectations under the
+  stationary relative law on a ring, and the stationary second
+  moment is at most $C_\mu\sqrt{L\log(2+L)}$.
+\end{lemma}
+
+\begin{proof}
+  For $r\ge8192$ put $k = r/8192$ and $a = r/4$. If $T \ge k$,
+  divide $[0,T]$ into $\lfloor T/k\rfloor$ equal intervals
+  of length $b\in[k,2k]$. Thus, $a\ge1024b$. Sum
+  \eqref{E:capped-growth} over the intervals and use $m(T)\le v_{\mathcal{D}}T$.
+  Since $y\mathbf1_{\{y\ge r\}}\le2(y-r/2)_+$ for $y\ge0$,
+  the left side of~\eqref{E:uniform-age-tail} is at most
+  \[
+    \frac4{pb}\bigl(v_{\mathcal{D}}b-m(b)+\E(H_b(0)-1024b)_+\bigr)
+    \le C_\mu\sqrt{\frac{\log(2+r)}r}
+  \]
+  by~\eqref{E:flat-deficit}. For $T < k$ bound every $Y_s$ by
+  the maximum of the two heights at $T$. At $u \ge r$ the tail
+  of this maximum is at most $2e^{24eT-u/4}$ by the depth
+  estimate. Thus, its truncated first moment costs at most
+  $C(1+r)e^{-cr}$. For $1 \le r < 8192$ use \eqref{E:slope-first-upper}.
+
+  Integrate as in~\eqref{E:integrate-step}, using the uniform
+  first moment below one. At infinity the integrand is bounded
+  by $C_{\mu,q}r^{q-5/2}\sqrt{\log(2+r)}$, integrable for
+  $q < 3/2$. For $q = 2$ the integral up to $r_*\ge1$ costs at most
+  $C_\mu\sqrt{r_*\log(2+r_*)}$. For the remaining integral apply
+  \eqref{E:clipped-tails} at threshold $\sqrt p\,r$ and divide
+  by $\sqrt p$. Take $r_*=K_\mu\sqrt{(1+T)\log(2+T)}$.
+  Halving the exponent absorbs the factor $\sqrt{1+T}$ in the
+  Gaussian integral for $K_\mu$ sufficiently large, leaving a
+  bounded tail integral. On a ring we can instead take $r_*=K_\mu L$
+  and integrate the second exponential. Substitution gives
+  \eqref{E:uniform-age-second}.
+
+  Couple a stationary ring start with the flat start. Their
+  relative profiles agree after the first successful block in
+  Lemma~\ref{L:stationary-width}, almost surely in finite time.
+  Time averages of bounded truncations therefore converge in
+  expectation to their stationary values. Remove truncations by
+  monotone convergence, using the ring entry of~\eqref{E:uniform-age-second} for the second moment.
+  This proves Lemma~\ref{L:uniform-age}.
+\end{proof}
+
+Summing from age zero used $m(T)\le v_{\mathcal{D}}T$. To use the same argument
+at a specified age we would need control of $m(s+b)-m(s)-m(b)$
+for individual $s$. Chapter~\ref{S:moments} uses a short interval
+ending at that age. At $q = 3/2$ the integral of the tail bound
+\eqref{E:uniform-age-tail} diverges.
+
+\section{Stationary limits on the line}\label{S:gradient-limits}
+
+Use one cell under E on $\Z$. Pin the profile
+by subtracting its value at zero. Let $\lambda_T$ be the law
+of this pinned profile from the flat start at an independent
+uniform age in $[0,T]$. On integer profiles with the product
+topology write
+\[
+  \nabla f(x)=f(x+1)-f(x),\qquad \pi_T=(\nabla)_*\lambda_T .
+\]
+
+%
+%
+%
+%
+%
+\paragraph*{Chatterjee's results (imported).}
+In dimension one the rule in~\cite{chatterjee:21:existence}
+is the one-cell E update of Lemma~\ref{L:landing}. The following
+numbers refer to arXiv \texttt{2110.10294v3}.
+\begin{itemize}
+  \item From zero, Lemma~2.6 gives
+    $\int_0^T\E Y_s\,ds\le CT$. Lemma~2.8 gives tightness of
+    the family $\lambda_T$.
+  \item Theorem~1.1 gives a time-homogeneous Markov process of
+    pinned heights with a stationary law having finite first
+    moments at each site. The gradient process admits a stationary
+    law invariant under translations and lattice symmetries with
+    finite first moments. On the line the gradients determine the
+    pinned heights by summation, and differences give the inverse.
+  \item Theorem~1.5 gives the Feller property for pinned heights.
+    In particular, the transition semigroup sends bounded continuous
+    functions to bounded continuous functions.
+\end{itemize}
+The first-moment comparison in~\eqref{E:slope-first-average}
+applies to this jar. The fractional moments give information
+about the limits of the same averages.
+For stationarity we follow Chatterjee's use of the Feller property
+to pass to the limit in the time average.
+
+%
+\begin{lemma}[Moments of stationary limits, given Chatterjee's results]\label{L:gradient-limits}
+  For the one-cell E process just described, let $T_j \to \infty$
+  and $\lambda_{T_j}\Rightarrow\lambda$ in the product topology.
+  Then $\pi=(\nabla)_*\lambda$ is a stationary gradient law. For
+  every $x\in\Z$, $1 < q < 3/2$ and $r\ge1$,
+  \begin{align*}
+    \lim_{j\to\infty}\int |g(x)|^q\,d\pi_{T_j}(g)
+    &=\int |g(x)|^q\,d\pi(g)\le C_{\mu,q},\\
+    \int |g(x)|\mathbf1_{\{|g(x)|\ge r\}}\,d\pi(g)
+    &\le C_\mu\sqrt{\frac{\log(2+r)}r}.
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  For a bounded continuous $f$ and a fixed time $u > 0$, write
+  $P_u$ for the pinned transition operator. The Markov property
+  shifts the averaging interval by $u$, so
+  \[
+    \left|\int P_u f\,d\lambda_T-\int f\,d\lambda_T\right|
+    \le 2u\|f\|_\infty/T .
+  \]
+  The Feller property lets us pass both integrals to the limit.
+  Hence, $\lambda$ is invariant and so is its gradient law.
+  Taking gradients is continuous. By translation invariance
+  \eqref{E:uniform-age-tail} and~\eqref{E:uniform-age} apply at
+  each site. Bounded truncations of both integrands are continuous
+  on the integer state space. Pass to the limit on each truncation
+  and use monotone convergence for the bounds. Choosing an exponent
+  strictly between $q$ and $3/2$ in~\eqref{E:uniform-age} gives
+  uniform integrability of the $q$th powers and thus convergence
+  of their expectations.
+  This proves Lemma~\ref{L:gradient-limits}.
+\end{proof}
+
+For one cell under E the limit from the flat start at a uniform
+age is unique by Proposition~\ref{P:fixed-zero}. For uniqueness
+at a prescribed small tilt, see Proposition~\ref{P:fixed-laws}.
+
+\section{Reading a growth rate from adjacent columns}\label{S:bond-balance}
+
+We now begin with stationary bonds, allowing real heights.
+Use either Poisson domain and a single specified mark. Write
+\begin{equation}\label{E:stationary-bonds}
+  G_t(i)=H_t(i+1)-H_t(i),\qquad
+  V=\E[H_1(0)-H_0(0)] .
+\end{equation}
+Assume the bond law is invariant under spatial translations and
+stationary in time, the initial bonds are independent of future
+clocks and $\E|G_0(0)|<\infty$. We can pin the initial height at
+zero since all increments are unaffected by a common shift.
+Only the bonds need be stationary. Below, omit the time index
+when evaluating a function in this law.
+The active heights below are Penrose's next-arrival
+heights~\cite[Section~2]{penrose:08:growth}. Their closed update is the
+one-dimensional case of Proposition~2.1 in Sudijono's
+preprint~\cite{sudijono:26:linear}.
+
+%
+\begin{lemma}[Column tops and active heights]\label{L:active-heights}
+  For the one-cell E mark put
+  $S(i)=\max\{H(i)+1,H(i-1),H(i+1)\}$. The active heights evolve
+  by themselves. At a launch at $i$ the simultaneous changes are
+  \[
+    S'(i)=S(i)+1,\qquad S'(i\pm1)=\max\{S(i\pm1),S(i)\}.
+  \]
+  All other active heights stay fixed. Under the bond hypotheses,
+  \begin{equation}\label{E:active-drift}
+    V=\E[S(0)-H(0)]=\E|G(0)|=1+\E|S(1)-S(0)|.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The new top $H'(i)=S(i)$ dominates both adjacent old tops.
+  In each neighbouring maximum only the argument $H(i)$ changes,
+  to $S(i)$. This gives the update, including on the triangle.
+  Figure~\ref{F:active-update} shows how one launch changes
+  the active heights.
+
+  Write $J_i=S(i)-H(i)=\max\{1,-G(i-1),G(i)\}$. The jumps
+  $J_i$ and the absolute active steps have finite stationary means
+  by the bond assumption. Thus, $S(0)$ and $H(0)$ have the same
+  mean increment. For each observable sum the expected jumps
+  against the rates of its finitely many clocks. The jump sizes
+  are bounded by integrable functions of the neighbouring bonds,
+  so this calculation holds on the line as well. We get
+  \begin{align*}
+    V&=\E J_0\\
+    &=1+\E(S(-1)-S(0))_++\E(S(1)-S(0))_+\\
+    &=1+\E|S(1)-S(0)|
+  \end{align*}
+  by translation. The two possible new values of
+  $|G(0)|$ at launches at 0 and 1 are $J_0-G(0)$ and $G(0)+J_1$,
+  respectively. Both are nonnegative by the landing rule. As
+  both rates are one, stationarity gives
+  $2\E|G(0)|=\E(J_0+J_1)=2V$.
+  This proves Lemma~\ref{L:active-heights}.
+\end{proof}
+\Needspace{20\baselineskip}
+
+\input{figures/08-active}
+
+%
+\begin{lemma}[The supported square]\label{L:square-drift}
+  For the two-by-two square with rule S, a launch at $a$ increases
+  the sum of the two covered heights by $4+|G(a)|$. Under the
+  bond hypotheses,
+  \begin{equation}\label{E:square-drift}
+    V=4+\E|G(0)|.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Both new tops are $\max\{H(a),H(a+1)\}+2$. Subtract the old
+  sum to obtain the pathwise gain. Each of the two gains is
+  nonnegative and integrable. The rate-one launches at 0 and
+  $-1$ give the two contributions to the drift of column 0.
+  By translation their expected gains there sum to the expected
+  total gain at anchor 0. Stationarity gives \eqref{E:square-drift}.
+  This proves Lemma~\ref{L:square-drift}.
+\end{proof}
+
+We specialize the gap chain of Braun~\cite[Section~4]{braun:22:on}
+to the four-cycle. The calculation recovers the speed in his
+table for $(N,n,m)=(0,1,4)$. We then convert from anchor units
+to rows to find a height difference.
+
+%
+%
+\begin{lemma}[The square on four sites]\label{L:square-four}
+  On $C_4$ with the supported square, in the stationary bond law,
+  \[
+    \E|G(0)|=4/\sqrt3 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  On the four-cycle of anchors run \eqref{E:graph-rule}. Start
+  its relative profile in the stationary law of
+  Lemma~\ref{L:graph-range}, independently of future launches.
+  Choose initial minimum zero. The relative heights are integral,
+  since that law is the total variation limit from the flat
+  start. The range has finite mean by~\eqref{E:graph-range}
+  and truncation.
+
+  Let $M$ be the maximum anchor height and $\delta$ the gap between
+  the two largest anchor heights, counting ties. In event order,
+  if $\delta = 0$, every closed neighbourhood contains a maximizer and
+  the next gap is one. If $\delta=j\ge1$, the unique leader, either
+  neighbour and the opposite vertex have the transitions shown
+  in Table~\ref{Tab:gap-transitions}.
+
+  \begin{table}[htbp]
+    \centering
+    \(
+    \begin{array}{c|ccc}
+      \text{chosen vertex}&\text{leader}&\text{neighbour}&\text{opposite}\\ \hline
+      \text{probability}&1/4&1/2&1/4\\
+      \text{new gap}&j+1&1&j-1\\
+      \text{increase of }M&1&1&0
+    \end{array}
+    \)
+    \caption[Gap transitions on the four-cycle]
+    {Gap transitions on the four-cycle of anchors for the supported
+    square. The current gap is $j\ge1$ and $M$ is the maximum anchor height.}
+    \label{Tab:gap-transitions}
+  \end{table}
+
+  Indeed, the opposite vertex sees every vertex except the leader,
+  so it rises to one above the second highest value. At $j = 1$
+  this gives a tie.
+
+  Write $\pi_j$ for the stationary gap probabilities. For $j\ge2$,
+  $4\pi_j=\pi_{j-1}+\pi_{j+1}$, and $\pi_0=\pi_1/4$. Of the
+  two roots of $\rho^2-4\rho+1=0$ only $\rho=2-\sqrt3$ gives a summable
+  sequence. Thus, $\pi_j=\pi_1\rho^{j-1}$ for $j\ge1$, and
+  \[
+    \pi_0=\frac{1-\rho}{5-\rho},\qquad
+    \sum_{j\ge1}\pi_j=\frac4{5-\rho}.
+  \]
+  With four rate-one clocks the expected increase of $M$ per
+  unit time is
+  \[
+    \gamma=4\pi_0+3(1-\pi_0)=2+2/\sqrt3 .
+  \]
+
+  Use $H(i)=2\max\{B_{i-1},B_i\}$ for anchor heights $B$.
+  The update in the proof of Lemma~\ref{L:rectangle-envelope}
+  preserves this relation at every launch. Thus, the physical
+  bonds are stationary and have the unique relative law of
+  Lemma~\ref{L:stationary-width} after pinning. This law is
+  rotation invariant by uniqueness. At every time,
+  \[
+    0\le2M-H(0)\le2(\max B-\min B).
+  \]
+  The right side has bounded expectation by stationarity of
+  the relative anchor profile. Comparing mean increments over
+  $[0,t]$ gives $|2\gamma t-Vt|\le C$ uniformly in $t$.
+  Hence, $V=2\gamma$ and~\eqref{E:square-drift} gives the result.
+  This proves Lemma~\ref{L:square-four}.
+\end{proof}
+
+\paragraph*{The square on the mass clock.}
+For the check in Section~\ref{S:sim-square}, keep each profile in
+column order. By rotation invariance, in stationarity
+\[
+  \E\left[\frac1L\sum_{i\in C_L}|H(i+1)-H(i)|\right]=\E|G(0)|.
+\]
+Sorting the heights would lose the adjacency information required
+by~\eqref{E:square-drift}.
+
+To compare the drift with the speed from zero, couple a stationary
+relative start pinned at zero to the flat start. By
+Lemma~\ref{L:one-map} the height discrepancy stays bounded by the
+initial range, integrable by~\eqref{E:width-equilibrium}. Divide
+the expected increments by time and use \eqref{E:ring-lln}
+to get $V = v_L$. Each square deposits four cells. After $n$
+launches the mass per column is $4n/L$, so the speed on the
+mass clock of Section~\ref{S:mass-clock} is
+\[
+  v_L^{(m)}=v_L/4=V/4 .
+\]
+
+\readinghead{The step at a random age}
+At an age sampled uniformly in $[0,T]$, the absolute step
+between neighbours has bounded moments of orders $1 < q < 3/2$
+for a reflection-invariant jar with $p > 0$. The bound in
+Lemma~\ref{L:uniform-age} is independent of $T$ and of the
+circumference. It applies on the line as well.
+For the supported square on four sites the stationary
+calculation of Lemma~\ref{L:square-four} gives $4/\sqrt3$ for
+the mean absolute step.
+
+Does the same averaging preserve the mean step of a tilted
+surface? Chapter~\ref{S:edge} relates this question to the
+speed on the line.

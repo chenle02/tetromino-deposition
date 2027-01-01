@@ -1,0 +1,758 @@
+\chapter{Random launch positions and the logarithmic lower bound}\label{S:lower-bound}
+
+How much can one predict about the final surface from the position
+of a single launch? If we know where the last piece fell, we know
+which columns it could have raised. For an earlier launch the
+information spreads as later pieces arrive. We shall bound the
+distance it can travel, then add the contributions of different
+launch positions to the variance. The sum grows at least
+logarithmically up to the scale set by the ring. Each term
+comes from conditioning on one launch site. For the power
+bound on the line, Section~\ref{S:every-jar} traces two
+maximizing paths back to their starting columns.
+
+For a single sticky cell Penrose~\cite[Section~2]{penrose:08:growth}
+proved the logarithmic lower bound by the delayed dual process of~\eqref{E:penrose-duality}.
+We work at a fixed count first.
+
+\readinghead{A first reading}
+Fix the count. In Lemma~\ref{L:anchor-projections} we measure
+the height from the spatial mean of its own run. This gives
+a lower bound on the expected squared width.
+Lemma~\ref{L:count-upper} carries the variance bound from
+Chapter~\ref{S:upper-bound} to an exact count.
+
+For a Poisson count, Lemma~\ref{L:count-variance} identifies
+the extra variance. Its proof and that of
+Lemma~\ref{L:anchor-projections} give the two identities in
+Proposition~\ref{P:ring-variance}. We pass to the line using
+Lemma~\ref{L:clock-moments}. At fixed time the squared width
+of one ring converges in mean to the variance on the line as
+the odd circumference grows. Theorem~\ref{T:width-limit} also
+covers deterministic counts per column tending to that time.
+
+Throughout, fix any jar $\mu$ of Chapter~\ref{S:fluctuations}.
+Start flat at zero, and take $L\ge3$ with $L > w$ for every width
+of positive probability. Use independent marks of law $\mu$,
+independent of all anchors and times. We need the mean
+footprint width $\bar w$ in~\eqref{E:jar-means} and the least
+positive mark probability $p_*$ in~\eqref{E:jar-masses}. Put
+\[
+  c_{\log}=\frac{1}{32\,768},\qquad C_0=1\,990\,784.
+\]
+For a profile $h$ on $C_L$ let $\bar{h}$ and $W^2(h)$ be its
+spatial mean and squared width as in~\eqref{E:spatial-width}.
+
+\section{What one anchor tells us}\label{S:anchor-projections}
+
+Let $A_1,\ldots,A_n$ be independent uniform anchors on $C_L$,
+with $n\ge1$. Write $H=H_L^{[n]}$ and put
+\begin{equation}\label{E:within-run}
+  H_\circ=H(0)-\bar{H},\qquad h_j=\E H_L^{[j]}(0).
+\end{equation}
+We centre the height within the run before conditioning. For each
+$i$ define the mean effect of inserting launch $i$ at $x$ by
+\begin{equation}\label{E:anchor-effect}
+  g_i(x)=\E[H(0)\mid A_i=x]-h_{n-1},\qquad
+  S_i=\sum_{x\in C_L}g_i(x).
+\end{equation}
+Only the anchor is specified. The conditional expectation averages
+over the mark of that launch as well as all the other launches.
+This is the first-order Hoeffding projection, here on the
+independent anchors. For the analogous projection on Poisson
+points see Last and Penrose~\cite[Theorem~1.1]{last.penrose:11:poisson}.
+
+%
+\begin{lemma}[Projections on the anchors]\label{L:anchor-projections}
+  For each $i$ we have $g_i\ge0$, $S_i\ge1$ and
+  \[
+    Y_i:=\E[H_\circ\mid A_i]=g_i(A_i)-S_i/L .
+  \]
+  Moreover,
+  \begin{equation}\label{E:anchor-projections}
+    \begin{aligned}
+      \E W^2(H)&=\E H_\circ^2=\Var H(0)-\Var\bar{H}\\
+      &\ge\sum_{i=1}^n\Var Y_i
+      =\frac1L\sum_{i=1}^n
+      \left(\sum_xg_i(x)^2-\frac{S_i^2}{L}\right).
+    \end{aligned}
+  \end{equation}
+  For the last launch $g_n(0)\ge1$, $g_n(1)=0$ and
+  $\Var Y_n\ge1/(2L)$.
+\end{lemma}
+
+\begin{proof}
+  Each launch raises the maximum by at most four, so $0\le H(x)\le4n$.
+  Given $A_i = x$, delete launch $i$. The remaining word has the
+  ordinary law of $n - 1$ launches. Inserting a launch can only raise
+  or preserve heights by Lemma~\ref{L:landing}. Every later map
+  preserves order by Lemma~\ref{L:one-map}. Thus, $g_i(x)\ge0$.
+  Averaging over the uniform anchor gives
+  \[
+    S_i=L(h_n-h_{n-1}).
+  \]
+  The right side is independent of $i$. For the last launch at
+  anchor $0$, the origin gains at least one, giving $g_n(0)\ge1$.
+  Hence, $S_i=S_n\ge1$.
+
+  Shifting every anchor by the same residue preserves the joint
+  law and shifts the entire surface. Thus, $\E H(0)=\E\bar{H}$,
+  $\E H_\circ=0$ and $\E W^2(H)=\E H_\circ^2$. Expanding the spatial square
+  gives
+  \[
+    \E W^2(H)=\E[H(0)^2]-\E[\bar{H}^2]=\Var H(0)-\Var\bar{H} .
+  \]
+  This recovers \eqref{E:ring-variance} at fixed count.
+  The shift taking $x$ to $x'$
+  also takes the conditional law given $A_i = x$ to the one given
+  $A_i = x'$, leaving the spatial mean unchanged. Consequently,
+  $\E[\bar{H}\mid A_i]=h_n$, giving the formula for $Y_i$.
+
+  Each $Y_i$ is centred. For distinct indices the $Y_i$ are
+  orthogonal by independence of the anchors. Also $\E[H_\circ Y_i]=\E Y_i^2$
+  by conditioning on $A_i$. Expanding the square gives
+  \[
+    0\le\E\left(H_\circ-\sum_iY_i\right)^2
+    =\E H_\circ^2-\sum_i\E Y_i^2 .
+  \]
+  Evaluating each variance under a uniform anchor gives
+  \eqref{E:anchor-projections}.
+
+  Finally, at anchor $1$ the last footprint is $\{1,\ldots,w\}$.
+  Since $w < L$ it omits $0$, even when the rule reads the height at
+  $0$ for lateral contact. Thus, $g_n(1)=0$. With $b = S_n/L$,
+  \[
+    L\Var Y_n\ge(g_n(0)-b)^2+(g_n(1)-b)^2
+    \ge\tfrac12(g_n(0)-g_n(1))^2\ge\tfrac12 .
+  \]
+  This proves Lemma~\ref{L:anchor-projections}.
+\end{proof}
+
+\section{How far can a launch matter?}\label{S:localization}
+
+We need to know where the mass $S_i$ lies. Delete launch $i$
+again. The size of the change at insertion depends on the earlier
+launches. Whether there is a path from the insertion to the
+observer depends on the later anchors. Independence will let us
+estimate these two factors separately.
+
+\paragraph*{Chains at a fixed count.}
+For a word of $m$ launches start at $z_0 = z$ and choose indices
+$m\ge j_1>\cdots>j_k\ge1$. At each step choose
+$b_h\in\{0,1,2,3\}$ and $c_h\in\{-1,0,\ldots,4\}$ with
+\begin{equation}\label{E:count-chain}
+  A_{j_h}=z_{h-1}-b_h,\qquad z_h=A_{j_h}+c_h
+  \quad\text{in }C_L .
+\end{equation}
+This is the count version of~\eqref{E:chain}, our adaptation of
+the path count of Penrose~\cite[Section~4]{penrose:08:growth}.
+It permits skipped launches and ignores the marks. Denote the greatest possible
+length by $D_z$, including length zero. Write $\sitedistance$ for shortest
+distance around the ring.
+Figure~\ref{F:count-chain} shows a chain of two steps.
+
+%
+\begin{lemma}[Dependence on earlier columns]\label{L:count-depth}
+  For $m\ge0$ independent uniform anchors and any $z \in C_L$,
+  \begin{equation}\label{E:count-depth}
+    \mathbb{P}(D_z\ge k)\le\binom{m}{k}(24/L)^k\quad(k\ge1),
+    \qquad \E e^{D_z}\le e^{24e\,m/L}.
+  \end{equation}
+  For any realization of the anchors and admissible marks let $U$
+  be the composition of the $m$ maps. Then $(U0)(z)\le4D_z$.
+  If two nonnegative integer profiles $f, h$ agree off $J$ and
+  $(Uf)(z)\ne(Uh)(z)$, some chain from $z$ ends in $J$. Each
+  step moves at most four in ring distance.
+\end{lemma}
+
+\begin{proof}
+  Given the $k$ indices and offset pairs, \eqref{E:count-chain}
+  fixes all $k$ anchors from $z$. The indices are distinct, so
+  the probability is $L^{-k}$ even if some residues coincide.
+  With $24$ offset pairs per index, counting prefixes gives
+  \[
+    \begin{aligned}
+      \mathbb{P}(D_z\ge k)&\le\binom mk 24^kL^{-k},\\
+      \E e^{D_z}&\le\sum_{k=0}^m e^k\mathbb{P}(D_z\ge k)
+      \le(1+24e/L)^m\le e^{24e\,m/L}.
+    \end{aligned}
+  \]
+
+  Expand \eqref{E:launch-matrix} backwards from $z$. Skip
+  uncovered rows, which only stay with weight zero. Each covered
+  row gives an index, a row offset $b_h$ and a predecessor
+  offset $c_h$. These $k$ steps form a backward chain
+  of length $k$. With weights $a_h$ we have
+  \[
+    z_h-z_{h-1}=c_h-b_h\pmod L,\qquad
+    f(z_k)+\sum_{h=1}^k a_h\le f(z_k)+4D_z .
+  \]
+  Indeed, $|c_h-b_h|\le4$, $a_h\le4$ and $k \le D_z$.
+  This gives the bound from zero. If no chain ends in $J$,
+  switching inputs preserves every path score and hence the maximum.
+  This proves Lemma~\ref{L:count-depth}.
+\end{proof}
+
+\input{figures/06-chain}
+
+%
+\begin{lemma}[Size of an insertion]\label{L:insertion-size}
+  After $m\ge0$ independent launches from zero at uniform anchors,
+  prescribe an anchor $x$ and draw a fresh mark $g$ of law $\mu$.
+  With $F_{x,g}$ the corresponding launch map, put
+  \[
+    J_m(x)=\|F_{x,g}H_L^{[m]}-H_L^{[m]}\|_\infty .
+  \]
+  Then
+  \begin{equation}\label{E:insertion-size}
+    \E J_m(x)\le\min\{4L,\ 4(1+\log6+24e\,m/L)\}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Put $V=x+\{-1,0,\ldots,4\}$. No covered height exceeds
+  the previous maximum on $V$ by more than four. Since heights
+  are nonnegative and never decrease, Lemma~\ref{L:count-depth} gives
+  $J_m(x)\le4+4\max_{z\in V}D_z$. Hence,
+  \[
+    \E\max_{z\in V}D_z\le\log\E\exp\bigl(\max_{z\in V}D_z\bigr)
+    \le\log\sum_{z\in V}\E e^{D_z}\le\log6+24e\,m/L .
+  \]
+
+  For a bound independent of $m$, the largest change is at most
+  the sum of all changes. The expected sum is the same at every
+  prescribed anchor by translation invariance. Average over a
+  uniform anchor to obtain the expected total gain on an ordinary
+  last launch. Thus, $\E J_m(x)\le L(h_{m+1}-h_m)$.
+
+  To bound this difference of means, delete the \emph{first}
+  launch in a word of length $m + 1$. The remaining word has the
+  ordinary length-$m$ law. Its two inputs, zero and the profile
+  after one launch from zero, are at sup distance at most four.
+  By Lemma~\ref{L:one-map} this distance cannot increase. Taking
+  expectations at the origin gives $h_{m+1}-h_m\le4$. The two
+  deletions compare expectations. A late insertion can still have
+  a large effect in an individual run.
+  This proves Lemma~\ref{L:insertion-size}.
+\end{proof}
+
+For the rest of the fixed-count argument put
+\[
+  \counttime=n/L,\qquad v=\min\{\counttime,L\},\qquad u_i=(n-i)/L .
+\]
+Here $\counttime$ measures launches per column, $v$ caps that clock at $L$,
+and $u_i$ is the portion of the original clock remaining after
+launch $i$.
+%
+
+%
+\begin{lemma}[Localization]\label{L:localization}
+  For every $n\ge1$, $1 \le i \le n$ and $x \in C_L$,
+  \begin{equation}\label{E:localization}
+    0\le g_i(x)\le288(1+v)
+    \exp\bigl\{24e\,u_i+3/4-\sitedistance(0,x)/4\bigr\}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Conditional on $A_i = x$, compare with deletion of launch $i$.
+  Immediately after insertion the profiles agree off
+  $J=x+\{0,1,2,3\}$ and are at distance $J_{i-1}(x)$ in sup norm.
+  The remaining maps preserve their order and cannot increase
+  that distance. If the final heights at $0$ differ, a chain
+  through the last $n - i$ launches must reach $J$ by
+  Lemma~\ref{L:count-depth}. Thus, their depth $D_0$ from $0$
+  satisfies $4D_0+3\ge \sitedistance(0,x)$, even for a chain of length zero.
+
+  Call this last event $B$. It depends only on later anchors,
+  independently of the first $i - 1$ launches and the inserted mark.
+  By~\eqref{E:count-depth},
+  \[
+    \mathbb{P}(B)\le e^{(3-\sitedistance(0,x))/4}\E e^{D_0}
+    \le\exp\{24e\,u_i+3/4-\sitedistance(0,x)/4\}.
+  \]
+  Taking the expected difference at $0$ therefore gives
+  $0\le g_i(x)\le\E J_{i-1}(x)\,\mathbb{P}(B)$.
+  If $\counttime\le L$, the second bound in~\eqref{E:insertion-size} and
+  $24e<72$ give $\E J_{i-1}(x)\le288(1+v)$. If $\counttime>L$, use
+  $4L=4v$. The argument includes $1 \le n < L$.
+  This proves Lemma~\ref{L:localization}.
+\end{proof}
+
+\section{Summing the anchor contributions}\label{S:sum-projections}
+
+A constant function of the anchor would disappear on centring in~\eqref{E:anchor-projections}. For launches near the end of the run,
+localization puts most of $S_i$ on a small part of the ring. This
+leaves a lower bound after centring. The number of sites needed
+grows at most linearly with $u_i$ for a fixed run, so the sum of
+the bounds has the form of a harmonic sum.
+
+%
+\begin{lemma}[Summation on a large ring]\label{L:local-sum}
+  Let $L\ge2048$ and $n\ge1$. Suppose functions $g_i$ on $C_L$
+  satisfy \eqref{E:localization} and $S_i=\sum_xg_i(x)\ge1$.
+  Put $U=\min\{\counttime,L/2048\}$ and $B=96+8\log(1+v)$. Then
+  \begin{equation}\label{E:local-sum}
+    \frac1L\sum_{i:\,u_i<U}
+    \left(\sum_xg_i(x)^2-\frac{S_i^2}{L}\right)
+    \ge\frac38\int_0^U\frac{du}{B+576u}
+    \ge c_{\log}\log(1+v).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  \emph{The mass left after centring.}
+  Put $a=\log(1+v)$, $R_i=47+4a+288u_i$ and
+  $V_i=\{x:\sitedistance(0,x)\le R_i\}$. There are at most two sites at
+  each positive integer distance. Since $e^{1/4}\ge5/4$, the
+  sum of $e^{-d/4}$ over integers $d > R_i$ is at most
+  $5e^{-R_i/4}$. Hence,
+  \begin{align*}
+    \sum_{x\notin V_i}g_i(x)
+    &\le2880(1+v)\exp\{24e\,u_i+3/4-R_i/4\}\\
+    &=2880\exp\{-11+(24e-72)u_i\}<1/8 ,
+  \end{align*}
+  using $e < 3$ and $e^{11}>(5/2)^{11}>8\cdot2880$.
+  Thus, $\sum_{x\in V_i}g_i(x)\ge7S_i/8$ since $S_i\ge1$.
+
+  Write $b_i=|V_i|$. We have
+  \[
+    b_i\le1+2R_i\le B+576u_i,\qquad
+    B=96+8\log(1+v)\le96+8\log(1+L)\le3L/32 .
+  \]
+  The last inequality holds at $L = 2048$ since $\log(2049)<8$,
+  and thereafter $8/(1+L)<3/32$. If $u_i < U$, then
+  $b_i\le(3/32+576/2048)L=3L/8$. By Cauchy--Schwarz on $V_i$,
+  \[
+    \sum_xg_i(x)^2-\frac{S_i^2}L
+    \ge\frac{S_i^2}{b_i}\left(\frac{49}{64}-\frac{b_i}L\right)
+    \ge\frac{3}{8(B+576u_i)},
+  \]
+  since $49/64-3/8=25/64>3/8$.
+
+  \emph{The logarithm.}
+  The $u_i < U$ are exactly the points $j/L$ for integers
+  $0\le j<LU$, since $U \le n/L$. The integrand decreases, so the
+  left endpoint sum with weight $1/L$, even on a final partial
+  interval, dominates the integral in~\eqref{E:local-sum}.
+
+  For $n \ge L$, both $U\ge1$ and $U \ge v/2048$ hold. Thus,
+  $U\ge\sqrt{v/2048}\ge\sqrt v/48$. Also
+  $B=96(1+a/12)\le96(1+v)^{1/8}$. It follows that
+  \[
+    \frac{576U}B\ge\frac18\frac{\sqrt v}{(1+v)^{1/8}}
+    \ge\frac18\big((1+v)^{3/8}-1\big),
+  \]
+  using $\sqrt v\ge\sqrt{1+v}-1$ and $(1+v)^{-1/8}\le1$.
+  By concavity $\log(1+(z-1)/8)\ge(\log z)/8$ for $z > 0$.
+  With $z=(1+v)^{3/8}$ we get
+  \[
+    \frac38\int_0^U\frac{du}{B+576u}
+    =\frac{3}{8\cdot576}\log\left(1+\frac{576U}{B}\right)
+    \ge\frac{3}{8\cdot576}\frac18\frac38\,a
+    =\frac{a}{32\,768}.
+  \]
+  For $1 \le n < L$ we have $U=\counttime=v<1$. Throughout the interval,
+  $B+576u\le96+8\log2+576<680$. The integral with its factor
+  $3/8$ is at least $3v/(8\cdot680)\ge c_{\log}\log(1+v)$.
+  This proves Lemma~\ref{L:local-sum}.
+\end{proof}
+
+%
+\begin{lemma}[A lower bound from launch positions]\label{L:count-lower}
+  For every jar on every admissible ring with fixed count
+  $n\ge1$, use $H=H_L^{[n]}$, $H_\circ$ and the anchors $A_i$
+  of Section~\ref{S:anchor-projections}. Then
+  \begin{equation}\label{E:count-lower}
+    \begin{aligned}
+      c_{\log}\log(1+\min\{n/L,L\})
+      &\le\sum_{i=1}^n\Var(\E[H_\circ\mid A_i])\\
+      &\le\E W^2(H)=\Var H(0)-\Var\bar{H} .
+    \end{aligned}
+  \end{equation}
+  For $3 \le L < 2048$ the last launch alone gives the lower bound.
+\end{lemma}
+
+\begin{proof}
+  If $3 \le L < 2048$, then $\log(1+v)\le\log2048<8$ and
+  $\Var Y_n\ge1/(2L)\ge8/32\,768$ by
+  Lemma~\ref{L:anchor-projections}. This includes $L = w + 1$.
+  Coincident exterior columns in a contact test do not change
+  which columns the launch covers.
+
+  For $L\ge2048$ the functions in~\eqref{E:anchor-effect}
+  have $S_i\ge1$ and satisfy \eqref{E:localization} for all
+  $n\ge1$. Apply Lemma~\ref{L:local-sum} to the indicated final
+  indices. Every omitted term is a nonnegative variance.
+  Now \eqref{E:anchor-projections} gives the result for both ranges.
+  This proves Lemma~\ref{L:count-lower}.
+\end{proof}
+
+\section{The upper bound at an exact count}\label{S:count-upper}
+
+Chapter~\ref{S:upper-bound} bounded the variance at a Poisson
+count. To return to the experimental clock we compare deviations
+from a common centre. For a high value of a nondecreasing sequence
+at index $n$, every later index witnesses the same deviation or a
+larger one. For a low value we look at earlier indices.
+We include a proof of the classical fact that an integer Poisson
+mean is a median.
+
+%
+\begin{lemma}[Comparison at the Poisson mean]\label{L:count-comparison}
+  Let $n\ge0$ be an integer and $N$ a Poisson variable of mean $n$.
+  Let $(X_j)_{j\ge0}$ be a real random sequence independent of $N$,
+  almost surely nondecreasing, with $X_n$ and $X_N$ square integrable.
+  Then $\mathbb{P}(N\ge n)\ge1/2$ and $\mathbb{P}(N\le n)\ge1/2$.
+  For every deterministic $b\in\mathbb{R}$,
+  \begin{equation}\label{E:count-comparison}
+    \E[(X_n-b)^2]\le2\E[(X_N-b)^2].
+  \end{equation}
+  In particular,
+  $\Var X_n+(\E X_n-\E X_N)^2\le2\Var X_N$.
+\end{lemma}
+
+\begin{proof}
+  If $n = 0$ then $N = 0$ almost surely. For $n\ge1$ write
+  $q_j=e^{-n}n^j/j!$. For $0 \le j < n$,
+  \[
+    \frac{q_{n+j}}{q_{n-1-j}}
+    =\prod_{i=1}^j\frac{n^2}{n^2-i^2}\ge1 .
+  \]
+  The empty product equals one. Pairing the masses as displayed
+  gives $\mathbb{P}(N\ge n)\ge\mathbb{P}(N<n)$.
+
+  Now set $f(x)=e^{-x}x^n/n!$ for $x\ge0$.
+  Differentiating $e^{-x}\sum_{j=0}^n x^j/j!$ gives $-f(x)$,
+  so $\int_0^\infty f(x)\,dx=1$ and
+  $\mathbb{P}(N\le n)=\int_n^\infty f(x)\,dx$. For $0 \le y < n$,
+  \[
+    \log\frac{f(n+y)}{f(n-y)}=n\log\frac{n+y}{n-y}-2y\ge0 .
+  \]
+  The expression vanishes at zero and has derivative
+  $2y^2/(n^2-y^2)$. Reflection about $n$ gives
+  $\int_n^{2n}f(x)\,dx\ge\int_0^n f(x)\,dx$, proving the second
+  probability bound.
+
+  Write $z_\pm=\max(\pm z,0)$. By monotonicity,
+  \[
+    (X_N-b)^2\ge
+    \mathbf{1}_{\{N\ge n\}}(X_n-b)_+^2+
+    \mathbf{1}_{\{N\le n\}}(X_n-b)_-^2 .
+  \]
+  At $N = n$ the two terms sum to the exact square. Take expectations
+  and use independence of $N$ and $X_n$ with the two probability
+  bounds. This gives \eqref{E:count-comparison}. Set $b=\E X_N$
+  and expand the left side about $\E X_n$.
+  This proves Lemma~\ref{L:count-comparison}.
+\end{proof}
+
+%
+\begin{lemma}[The experimental clock]\label{L:count-upper}
+  For every jar on every admissible ring take exactly $n\ge0$
+  launches. Put $H=H_L^{[n]}$ and $\counttime=n/L$. Then
+  \begin{align}
+    \Var H(0)+\bigl(\E H(0)-\E H_{L,\counttime}(0)\bigr)^2
+    &\le2\Var H_{L,\counttime}(0)\le\frac{2C_0}{p_*}(1+\counttime),
+    \label{E:count-centres}\\
+    \E[H(0)^2]&\le156\,672\,\counttime\qquad(0\le n\le L).
+    \label{E:count-short}
+  \end{align}
+  In particular, under the fixed-count law alone,
+  \begin{equation}\label{E:count-bounds}
+    \begin{aligned}
+      c_{\log}\log(1+\min\{\counttime,L\})
+      &\le\E W^2(H)=\Var H(0)-\Var\bar{H}\\
+      &\le\Var H(0)\le\frac{3\,981\,568}{p_*}(1+\counttime).
+    \end{aligned}
+  \end{equation}
+  The final upper bound may also be replaced by $4C_0\counttime/p_*$
+  for all $n$, or by $156\,672\,\counttime$ for $n \le L$.
+\end{lemma}
+
+\begin{proof}
+  \emph{Comparison of heights.}
+  On one infinite sequence of independent launches put
+  $X_j=H_L^{[j]}(0)$. By Lemma~\ref{L:landing} the sequence is
+  nondecreasing and $0\le X_j\le4j$. Let $N$ be independent and
+  Poisson of mean $L\counttime=n$. By the clock calculation in the
+  proof of Lemma~\ref{L:ring-speed}, $X_N$ has the law of $H_{L,\counttime}(0)$.
+  Both second moments are finite since $\E N^2=n^2+n$.
+  Apply Lemma~\ref{L:count-comparison} and then the ring bound
+  \eqref{E:ring-upper} to obtain \eqref{E:count-centres}. The
+  comparison allows the two means to differ.
+
+  \emph{Short runs.}
+  For the depth $D_0$ in~\eqref{E:count-chain} with $m = n$,
+  \eqref{E:count-depth} gives, for $k\ge1$,
+  \[
+    \mathbb{P}(D_0\ge k)\le\frac{(24\counttime)^k}{k!}
+    \le(24e\,\counttime/k)^k ,
+  \]
+  since $k^k/k!\le e^k$. Put $r=\lfloor96\counttime\rfloor$.
+  For $k > r$ we have $24e\,\counttime/k\le72\counttime/k<3/4$. Hence,
+  \begin{align*}
+    \E D_0^2
+    &=\sum_{k\ge1}(2k-1)\mathbb{P}(D_0\ge k)\\
+    &\le r^2+144\counttime\sum_{k>r}(3/4)^{k-1}
+    \le96^2\counttime^2+576\counttime .
+  \end{align*}
+  Since $H(0)\le4D_0$, for $\counttime\le1$ the second moment is at most
+  $16(96^2+576)\counttime=156\,672\,\counttime$.
+
+  For $n\ge1$, combine \eqref{E:count-lower} with~\eqref{E:count-centres}, dropping the squared difference of
+  means. At $n = 0$ both the width and the logarithm vanish.
+  For $\counttime\ge1$ use $1+\counttime\le2\counttime$. For $\counttime\le1$ use
+  \eqref{E:count-short} and $156\,672\le4C_0/p_*$.
+  This proves Lemma~\ref{L:count-upper}.
+\end{proof}
+
+\section{What a random count adds}\label{S:count-fluctuation}
+
+Now let $t\ge0$ be any real Poisson time. At integer $Lt$,
+\eqref{E:count-centres} and~\eqref{E:count-bounds} already give
+a lower bound for $\Var H_{L,t}(0)$ with half the logarithmic
+coefficient. To keep the full coefficient on the line we shall
+condition on the count and estimate the loss in averaging the
+logarithm. This also treats times between the multiples of $1/L$.
+
+%
+\begin{lemma}[Averaging the truncated logarithm]\label{L:poisson-log}
+  For $L\ge3$ and $t\ge0$, let $N$ be Poisson of mean $Lt$,
+  $X = N/L$ and $f_L(x)=\log(1+\min\{x,L\})$ for $x\ge0$. Then
+  \begin{equation}\label{E:poisson-log}
+    \E f_L(X)\ge
+    \max\left\{\tfrac12 f_L(t),\ \log(1+t)-\frac tL\right\}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  \emph{An additive error.}
+  We have $\E X=t$ and $\Var X=t/L$. For $x\ge0$,
+  \[
+    0\le\log(1+x)-f_L(x)\le x/(2L).
+  \]
+  The difference vanishes for $x \le L$. Above $L$ it is at most
+  $\log(x/L)\le x/(2L)$ since $\log y-y/2$ is maximal at $y = 2$.
+  The function $\log(1+x)+x^2/2$ has nonnegative second derivative
+  on $[0,\infty)$. Jensen's inequality gives
+  \[
+    \E\log(1+X)\ge\log(1+t)-\tfrac12\Var X .
+  \]
+  Subtracting at most $\E X/(2L)$ for truncation gives the second
+  bound in~\eqref{E:poisson-log}.
+
+  \emph{A multiplicative bound.}
+  If $Lt\le1$ then $t\le1/3$ and
+  $f_L(t)=\log(1+t)\ge t/(1+t)\ge3t/4$.
+  Hence, $t/L\le f_L(t)/2$ and the additive estimate suffices.
+  If $Lt\ge1$, concavity on $[0,t]$ and monotonicity above $t$
+  give $f_L(x)\ge f_L(t)\min\{x/t,1\}$. Since $\E(X-t)=0$,
+  its positive and negative parts have equal means. By Cauchy--Schwarz,
+  \[
+    \E\min\{X/t,1\}
+    =1-\frac{\E(t-X)_+}t
+    =1-\frac{\E|X-t|}{2t}
+    \ge1-\frac{1}{2\sqrt{Lt}}\ge\frac12 .
+  \]
+  This proves Lemma~\ref{L:poisson-log}.
+\end{proof}
+
+Write $\bar{H}_{L,t}$ for the spatial mean on the ring and
+$W_{L,t}^2=W^2(H_{L,t})$.
+
+%
+\begin{lemma}[Width and count fluctuations]\label{L:count-variance}
+  On every admissible ring, with independent rate-one Poisson clocks
+  at the anchors, let $N$ count all launches up to time $t$. Then
+  \begin{equation}\label{E:count-variance}
+    \begin{aligned}
+      \E W_{L,t}^2&\ge c_{\log}\,\E f_L(N/L),\\
+      \Var\bar{H}_{L,t}&\ge\Var(\E[\bar{H}_{L,t}\mid N])
+      \ge\bar{w}^2\,t/L,\\
+      \Var H_{L,t}(0)&=\E W_{L,t}^2+\Var\bar{H}_{L,t}.
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The total count is Poisson of mean $Lt$. Conditional on $N = j$
+  of positive probability, the full profile has the fixed-count
+  law for $j$ launches by the clock calculation in the proof of
+  Lemma~\ref{L:ring-speed}. Each height is bounded by $4N$,
+  so all second moments exist. Average \eqref{E:count-bounds}
+  over $j$ to get the width estimate. This uses the lower bound
+  also for $1 \le j < L$. At $j = 0$ the width is zero.
+
+  In~\eqref{E:within-run} we defined $h_j$ using just one
+  column. By translation invariance it is also the expected
+  spatial mean after $j$ launches. Thus,
+  $\E[\bar{H}_{L,t}\mid N]=h_N$.
+  Appending one launch raises each of the $w$ distinct footprint
+  columns by at least one. Consequently,
+  $h_{j+1}-h_j\ge\bar{w}/L$ and
+  $|h_j-h_k|\ge(\bar{w}/L)|j-k|$. For an independent copy $N'$,
+  \[
+    \Var h_N=\tfrac12\E(h_N-h_{N'})^2
+    \ge\frac{\bar{w}^2}{2L^2}\E(N-N')^2
+    =\frac{\bar{w}^2}{L^2}\Var N=\bar{w}^2\,t/L .
+  \]
+  The difference $\bar{H}_{L,t}-h_N$ has conditional mean zero
+  given $N$, so its variance adds to $\Var h_N$.
+
+  The unconditional law is translation invariant too. Expand the
+  spatial square as in Lemma~\ref{L:anchor-projections} to get
+  $\E W_{L,t}^2=\E[H_{L,t}(0)^2]-\E[\bar{H}_{L,t}^2]$.
+  The two heights have the same mean. This gives the last equality
+  and recovers \eqref{E:ring-variance} in Poisson time.
+  This proves Lemma~\ref{L:count-variance}.
+\end{proof}
+
+The line estimate in the next lemma recovers the logarithmic
+order of Penrose's lower bound~\eqref{E:penrose-variance} for
+a single sticky cell.
+
+%
+\begin{lemma}[Lower bounds at every real time]\label{L:poisson-lower}
+  For every jar and every real $t\ge0$, each admissible
+  ring in Poisson time satisfies
+  \begin{equation}\label{E:poisson-lower}
+    \begin{aligned}
+      \E W_{L,t}^2&\ge\frac{\log(1+\min\{t,L\})}{65\,536},\\
+      c_{\log}\log(1+t)+(\bar{w}^2-c_{\log})\frac{t}{L}
+      &\le\Var H_{L,t}(0)\le\frac{C_0}{p_*}(1+t).
+    \end{aligned}
+  \end{equation}
+  For the same jar and time on $\Z$, with independent rate-one
+  Poisson clocks at the anchors,
+  \[
+    \frac{\log(1+t)}{32\,768}\le\Var H_t(0)
+    \le\frac{1\,990\,784}{p_*}(1+t).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Use the multiplicative estimate of~\eqref{E:poisson-log} in
+  the first line of~\eqref{E:count-variance} to bound the width.
+  For the site variance use the additive estimate instead and
+  retain the variance due to the count. This gives
+  \[
+    \Var H_{L,t}(0)\ge c_{\log}\left(\log(1+t)-\frac tL\right)
+    +\bar{w}^2\frac tL
+    =c_{\log}\log(1+t)+(\bar{w}^2-c_{\log})\frac tL .
+  \]
+  Thus, the extra term proportional to $t/L$ comes from the
+  random clock on the ring. The upper bound is
+  Lemma~\ref{L:ring-upper}.
+
+  Keep $t$ fixed as $L$ grows. All sufficiently large rings are
+  admissible. By Lemma~\ref{L:clock-moments} the ring variances
+  tend to the variance on the line. The term proportional to
+  $t/L$ vanishes and the two remaining bounds are independent
+  of $L$. This gives the two bounds on the line without
+  any rounding of $Lt$.
+  This proves Lemma~\ref{L:poisson-lower}.
+\end{proof}
+
+\section{Reading the line variance from one ring}\label{S:width-limit}
+
+Compare Penrose~\cite[Section~2]{penrose:08:growth} on growing
+sets at fixed time. Here the boundaries are periodic and the
+marks can vary.
+
+We use odd circumferences to make the centred windows $\{-m,\ldots,m\}$
+periodic. Only their size enters the local truncation. To recover
+the line variance at an exact count, we apply
+Lemma~\ref{L:count-comparison} to the spatial averages of the
+heights and their squares. Both are nondecreasing in the count.
+
+%
+\begin{proof}[\proofmark{width-limit}Proof of Theorem~\ref{T:width-limit}]
+  Fix $T > t$. For $q=1,2$ put
+  \[
+    B_q(h)=\frac1L\sum_{x\in C_L}h(x)^q,\qquad m_q=\E[H_t(0)^q].
+  \]
+  We change clocks on the two moments separately. Both are
+  nondecreasing in the count. We start in Poisson time and
+  form $W^2=B_2-B_1^2$ only at the end.
+
+  \medskip
+  \noindent\jumpmark{step.L-width-limit.1}\textit{Step 1.~}Bound the fluctuations of
+  $A=B_q(H_{L,s})$ uniformly for $0 \le s \le T$. For integer $k\ge1$
+  keep a score only at depth less than $k$. With $D_x^{(L)}(s)$
+  the depth of~\eqref{E:chain} from $x$ during $(0,s]$, put
+  \[
+    A_k=\frac1L\sum_{x\in C_L}
+    H_{L,s}(x)^q\,\mathbf{1}_{\{D_x^{(L)}(s)< k\}}.
+  \]
+  For $L>8k$, testing for a chain of length $k$ and computing
+  the height below this depth use only clocks and marks within
+  $4k$ of $x$, by the proof of Lemma~\ref{L:clock-coupling}.
+  Summands at distance greater than $8k$ are independent.
+  Each is bounded by $(4k)^q$ and has at most $16k+1$
+  summands within this distance, counting itself.
+
+  Sum the covariances for $A_k$. For the error use Jensen's
+  inequality and the depth and height bounds in the proof of
+  Lemma~\ref{L:clock-moments}. This gives
+  \[
+    \Var A_k\le\frac{(16k+1)(4k)^{2q}}L,\qquad
+    \|A-A_k\|_2^2\le4^{2q}\sum_{i\ge k}i^{2q}\frac{(24T)^i}{i!}.
+  \]
+  Centering contracts the $L^2(\mathbb{P})$ norm, so
+  \[
+    \|A-\E A\|_2\le\sqrt{\Var A_k}+\|A-A_k\|_2.
+  \]
+  Let $L \to \infty$ at fixed $k$, then $k \to \infty$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Identify the means. By translation
+  invariance and~\eqref{E:clock-moments},
+  \[
+    \sup_{0\le s\le T}
+    \big|\E B_q(H_{L,s})-\E[H_s(0)^q]\big|\longrightarrow0.
+  \]
+  On the line only finitely many anchors can cover the origin.
+  Their clocks are locally finite and almost surely silent at
+  the deterministic time $t$. The height at that site is thus
+  continuous at $t$ almost surely, from the right at zero.
+  By~\eqref{E:flat-depth}, $(4D_0(0,T))^q$ dominates its $q$th
+  power throughout $[0,T]$ and is integrable. Dominated convergence
+  gives $\E[H_{s_L}(0)^q]\to m_q$ for any deterministic $s_L \to t$.
+  Together with \hyperlink{jump.step.L-width-limit.1}{Step~1} this proves $B_q(H_{L,s_L})\to m_q$ in $L^2(\mathbb{P})$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Pass to the exact count and then to the width.
+  On one sequence of launches put $X_j=B_q(H_L^{[j]})$ and let
+  $N$ be an independent Poisson count of mean $j_L$.
+  The $X_j$ are nondecreasing and bounded by $(4j)^q$, so
+  both $X_{j_L}$ and $X_N$ are square integrable. The latter
+  has the law of $B_q(H_{L,s_L})$ at $s_L = j_L/L$. By~\eqref{E:count-comparison},
+  \[
+    \E[(X_{j_L}-m_q)^2]\le2\E[(X_N-m_q)^2]\longrightarrow0 .
+  \]
+
+  For either clock, both moments converge in $L^2(\mathbb{P})$. Hence,
+  \[
+    \|W^2-(m_2-m_1^2)\|_1
+    \le\|B_2-m_2\|_1+\|B_1-m_1\|_2\|B_1+m_1\|_2
+    \longrightarrow0 .
+  \]
+  The limit is $m_2-m_1^2=\Var H_t(0)$.
+  This proves Theorem~\ref{T:width-limit}.
+\end{proof}
+
+\readinghead{What the launch positions give}
+The logarithmic bound comes from Lemma~\ref{L:poisson-lower}.
+Lemma~\ref{L:variance-constants} gives the two constants
+in~\eqref{E:line-variance}. The power bound \eqref{E:every-jar}
+will take a different argument in Section~\ref{S:every-jar}.
+
+Theorem~\ref{T:width-limit} gives a way to read the line variance
+from the squared width of one large ring. We take admissible odd
+circumferences tending to infinity at fixed Poisson time, or with
+a deterministic count per column tending to that time. The theorem
+gives no error bound for increasing time and circumference together.
+What happens if we keep the ring fixed and let the number of
+launches grow? This is the question of
+Chapter~\ref{S:saturation}.

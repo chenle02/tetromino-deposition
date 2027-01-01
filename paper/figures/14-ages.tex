@@ -1,0 +1,33 @@
+% ages.tex, between P:power-horizon and the estimates for its proof.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \draw[->] (-.25,0) -- (11,0) node[right] {sticky time};
+    \foreach \x/\age in {0/{-t},4.8/{-T},10/0}{
+    \draw (\x,.13) -- (\x,-.13);
+    \node[above] at (\x,.12) {$\age$};
+    \draw[gray,dashed] (\x,-.13) -- (\x,-3);
+    }
+    \fill[sea!10] (4.8,-.53) rectangle (10,-2.93);
+    \draw[thick] (0,-.87) -- (4.8,-.87);
+    \foreach \y/\age in {-.87/t,-2.59/T}{
+    \draw[sea,line width=1.8pt] (4.8,\y) -- (10,\y);
+    \fill (10,\y) circle (2.3pt);
+    \node[anchor=west] at (10.18,\y) {$w_{\age}^u(0)$};
+    }
+    \foreach \x/\y in {0/-.87,4.8/-2.59}{
+    \draw[thick,fill=white] (\x,\y) circle (2.9pt);
+    \node[anchor=west,below] at (\x+.87,\y-.13) {slope $u$};
+    }
+    \node at (7.4,-1.73) {same clocks and noises};
+    \draw[<->] (4.8,-3.58) -- node[fill=white] {duration $T$} (10,-3.58);
+  \end{tikzpicture}
+  \caption[Two ages with the same recent history]{%
+    In Proposition~\ref{P:power-horizon} start twice at slope $u$.
+    The open circles mark the two starts, here with $t > T$.
+    At time zero compare the two gradients across the bond from
+    $0$ to $1$. Only the older profile has evolved by time $-T$.
+    For the Brownian process the common history includes the same
+    Brownian increments.}
+  \label{F:power-ages}
+\end{figure}

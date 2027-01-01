@@ -1,0 +1,25 @@
+%
+\begin{theorem}[Height variance on the line]\label{T:line-variance}
+  Fix any joint law $\mu$ on the $19$ fixed tetromino orientations and
+  the single cell paired with either contact rule. Write $\contactrule$ for
+  the rule and put
+  \[
+    p_*=\min_{g:\,\mu(g)>0}\mu(g),\qquad
+    \logpower=1+\mathbf1_{\{\mu(\contactrule=\mathrm{E})>0\}} .
+  \]
+  On $\Z$ start with height zero at every site. Use independent
+  rate-one Poisson clocks at the anchors and independent marks of law
+  $\mu$, independent of the clocks. Let $H_t(0)$ be the height at the
+  origin at time $t$. For every real $t \ge 0$,
+  \begin{equation}\label{E:line-variance}
+    \frac{\log(1+t)}{146}
+    \le \Var H_t(0)
+    \le 240\,000t.
+  \end{equation}
+  There is also an absolute constant $c > 0$ such that for every
+  such jar and every $t\ge0$,
+  \begin{equation}\label{E:every-jar}
+    \Var H_t(0)\ge c\sqrt{p_*}\,
+    \frac{t}{\sqrt{1+t}\,[\log(2+t)]^{\logpower/2}} .
+  \end{equation}
+\end{theorem}

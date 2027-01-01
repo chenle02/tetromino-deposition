@@ -1,0 +1,22 @@
+\begin{mainresult}{uniform-lower}{A uniform lower bound}
+  For the single cell from a flat start on $\Z$ with
+  sticky fraction $\alpha$, there is an absolute $c > 0$
+  such that in physical time,
+  \begin{equation}\resultnumber{uniform-lower}
+    V_\alpha(t)\ge c\,\frac{t}{\sqrt{1+\alpha t}}
+    \qquad(0\le\alpha\le1,\ t\ge0).
+  \end{equation}
+  On the sticky clock, including the Brownian process at $\alpha = 0$,
+  \begin{equation}\resultnumber{uniform-clock}
+    \scaledvar_\alpha(s,0)\ge c\,\frac{s}{\sqrt{1+s}}
+    \qquad(0\le\alpha\le1,\ s\ge0).
+  \end{equation}
+  For all sufficiently large $s$, uniformly in $\alpha$,
+  \begin{equation}\resultnumber{uniform-first}
+    \begin{aligned}
+      \stickydev_s(0)&\ge c s^{1/4},\\
+      J_s(0,\pairdist)&\ge c\sqrt \pairdist
+      &&\left(2\le \pairdist\le\frac{cs}{(1+\stickydev_s(0))^2},\quad \pairdist\in\Z\right).
+    \end{aligned}
+  \end{equation}
+\end{mainresult}

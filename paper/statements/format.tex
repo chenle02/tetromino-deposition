@@ -1,0 +1,38 @@
+% Each main statement is read once, in Chapter 1.
+\newtcolorbox{resultbox}{
+enhanced, breakable, before upper={\interlinepenalty=10000},
+colback=black!4, colframe=black!22, arc=2.5mm, boxrule=0.4pt,
+left=3mm, right=3mm, top=0.5mm, bottom=0.5mm,
+before skip=\medskipamount, after={\par\nobreak\vskip\smallskipamount}
+}
+\newcommand{\openresultbox}{\begin{resultbox}}
+  \newcommand{\closeresultbox}{\end{resultbox}}
+\newenvironment{mainresult}[2]{
+\openresultbox
+\begin{theorem}[#2]\label{T:#1}
+  }{
+\end{theorem}
+\closeresultbox
+}
+\NewDocumentCommand{\proofnote}{s m m}{
+\par\nobreak\noindent\hfill
+{\footnotesize\sffamily\color{black!55}\hypersetup{linkcolor=black!55}
+\mbox{Proof: \IfBlankTF{#2}{#3}{Chapter~\ref{#2},
+p.~\proofpage{#3}}%
+\IfBooleanF{#1}{\quad\textbullet\quad
+Lean: Table~\ref{Tab:lean-status}}}}
+\par\smallskip
+}
+\newcommand{\goeproofnote}[1]{%
+\par\nobreak
+{\footnotesize\sffamily\color{black!55}\hypersetup{linkcolor=black!55}%
+\raggedleft
+First proof: Sections~\ref{S:geo-point}--\ref{S:geo-proof},
+p.~\proofpage{#1}.\quad
+Second proof: Sections~\ref{S:goe-landscape-inputs}--\ref{S:goe-conclusion},
+p.~\proofpage{#1-second}.\\*
+Both use Sections~\ref{S:goe-statement}--\ref{S:goe-compare}.\quad
+Lean: Table~\ref{Tab:lean-status}\par}
+\smallskip
+}
+\newcommand{\resultnumber}[1]{\label{E:#1}}

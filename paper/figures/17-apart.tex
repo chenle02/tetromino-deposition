@@ -1,0 +1,32 @@
+% ring-chapter.tex, after the proof of L:rc-apart.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.98cm,y=1cm,>=latex]
+    \draw[<->] (0,1.36) -- node[midway,fill=white] {distance at least $L/3$} (7.5,1.36);
+    \foreach \x/\site in {0/x,7.5/y}{
+    \node at (\x,1.88) {$\site$};
+    \draw[gray,dashed] (\x,1.7) -- (\x,0);
+    }
+    \draw[draw=sea,very thick,fill=sea!10] (-2.5,0) rectangle (2.5,-2.3);
+    \draw[thick] (6.4,0) rectangle (8.6,-2.3);
+    \draw[->] (-3.25,.05) -- (-3.25,-2.43);
+    \node[rotate=90] at (-3.66,-1.15) {time $r$};
+    \foreach \x in {0,7.5}
+    \fill (\x,0) circle (2pt);
+    \node[align=center] at (0,-1.15) {every confined path\\[2pt]$R\le -3KA_L$};
+    \node[align=center] at (7.5,-1.15) {a return\\[2pt]$R\ge -KA_L$};
+    \draw[<->] (-2.5,-2.72) -- node[midway,fill=white] {$L/8$} (0,-2.72);
+    \draw[<->] (7.5,-2.72) -- (8.6,-2.72);
+    \node[anchor=west] at (8.64,-2.72) {$\linespan(r)/16$};
+    \foreach \x in {-2.5,0,7.5,8.6}
+    \draw (\x,-2.31) -- (\x,-2.82);
+  \end{tikzpicture}
+  \caption[Independent tests in the last interval]{%
+    The two tests in Lemma~\ref{L:rc-apart} read disjoint sets
+    of fresh clocks, since $L/8+\linespan(r)/16<L/3$. Time runs backwards
+    from the two columns and $R=Q-v(0)r$. The box widths are schematic.
+    To control paths that leave the first
+    box the proof uses association. The clock sets for those
+    paths can overlap the second box.}
+  \label{F:rc-apart}
+\end{figure}

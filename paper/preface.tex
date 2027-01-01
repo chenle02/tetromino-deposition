@@ -1,0 +1,333 @@
+% After the front lists, before the guide.
+\chapter*{Preface}
+\markboth{Preface}{}
+\addcontentsline{toc}{chapter}{Preface}
+
+Imagine a bar of four cells standing upright on an otherwise
+empty floor. Now drop a single cell beside it. Where does it
+stop? If it needs support
+from below, it lands on the floor. If it sticks on edge contact,
+it stops beside the top cell. The new column has height one or four
+(Figure~\ref{F:bar-contact}).
+
+Repeat the experiment on a growing surface. At each site
+of the integer line, an independent rate-one Poisson clock
+drops single cells onto an initially flat floor. Each cell
+independently sticks on edge contact with probability
+$\alpha$ and needs support from below otherwise.
+
+\readinghead{Watch one column}
+Run the experiment many times. At time $t$, let's record the height
+at location zero in each run. If every cell needs support, the height
+counts arrivals and its standard deviation is $\sqrt t$.
+How many sticky cells does it take to change that power?
+
+At a workshop in Banff in Fall 2025, the author showed exploratory
+simulations and asked how the fraction of sticky cells affects
+the growth exponent~\cite[slide~33]{chen:25:analysis}.
+Here we answer the question for mixtures of single cells.
+
+One sticky arrival per site on average sets the time scale
+of the change. With one pair of constants the variance on the
+line has order $t(1+\alpha t)^{-1/3}$ for all times and all
+fractions (Theorem~\ref{T:mix-order}). For example, take
+$t\ge1$ and choose $\alpha = 1/t$ at the start of each run.
+The variance still has order $t$. Both bounds in
+Theorem~\ref{T:single-variance} have this order at that scale.
+
+For any fixed positive fraction, however small, the standard
+deviation at large times has order $t^{1/3}$, the growth power
+predicted by Kardar--Parisi--Zhang (KPZ) scaling
+(Theorem~\ref{T:tt-order}). Centre the height at the flat speed
+times $t$. In units of $t^{1/3}$ its law tends to a multiple
+of the Tracy--Widom law for the Gaussian orthogonal ensemble.
+Theorem~\ref{T:goe-flat} gives the multiplier and
+Corollary~\ref{C:goe-variance} the limiting variance in these units.
+
+\readinghead{Compare columns}
+On a ring we see two kinds of fluctuation. The columns in
+one run vary about their spatial mean, and that mean varies
+from run to run. The first contribution to the variance of
+one column is the expected squared width of the surface.
+The second is the variance of the spatial mean. Measure
+time $\ringage$ by Poisson time $t$ or by $n/L$ after $n$ launches.
+At $\ringage=L^{3/2}$ both terms have order $L$ for fixed $\alpha > 0$
+and large $L$ (Theorem~\ref{T:rc-powers}). Thereafter the first
+stays of order $L$ while the second grows on the scale $\ringage/\sqrt L$.
+
+Proposition~\ref{P:ring-variance} gives their sum on every
+admissible ring starting empty. The distinction matters for
+measurements. Keep time fixed and let the odd circumference
+grow. The squared width in one picture estimates the variance
+on the line (Theorem~\ref{T:width-limit}). We need independent
+runs to measure the variation of the mean on a fixed ring.
+
+\readinghead{Tilt the starting surface}
+Can we read the power $2/3$ from a mean? Tilt the starting
+surface on the line and measure how fast it rises on
+average. For fixed $\alpha > 0$ the variance from the flat
+start has order $t^{2/3}$ if and only if the gain in
+speed has the order of the square of the slope near zero
+(Theorem~\ref{T:fixed-comparison}).
+Theorems~\ref{T:tt-order} and~\ref{T:mix-order} give both orders.
+For small tilts of the one-cell model, Theorem~\ref{T:power-velocity}
+bounds the length of the set of path velocities for which the
+variance can be small at large ages on the sticky clock.
+
+\readinghead{Change the piece}
+A jar specifies the probabilities of the shape,
+orientation and contact rule. Theorem~\ref{T:line-variance}
+bounds the column variance from a flat start on the line
+for every jar of tetrominoes and single cells. On admissible
+rings Theorem~\ref{T:ring-sign} tells us when increasing the
+circumference strictly increases the growth speed.
+For the supported square and the upright four-cell bar
+with edge-first contact, each alone, Theorem~\ref{T:sh-order}
+gives variance of order $t^{2/3}$ on the line.
+
+\readinghead{Development of the work and use of AI}
+We directed Amy, our AI research system. We chose the problem
+and set the goals. As the work progressed, we read some of the
+results, made suggestions and gave further instructions. Amy wrote
+the draft of this book, checked the proofs to varying depths and
+did all the work in Lean. We read and edited this preface and Chapter~1.
+We have not read every line. No person has checked the proofs
+in this book from beginning to end.
+
+The language models that worked within Amy used a common
+set of written rules, a research library and interfaces to
+the papers and their source files. We describe the system
+in more detail in the preface to our book on Stratonovich
+waves~\cite{chen:26:stratonovich}.
+
+Anthropic's Claude models, OpenAI's GPT-6.3 Astra and
+Moonshot AI's Kimi K3.2 Flash wrote proofs in Lean.
+Claude and GPT models reviewed proofs. Our rule barred agents
+from reviewing their own work. A check on 30 December 2026,
+extended on 31 December to four later reviews of Lean work,
+found no review in which the reviewer was the author named
+in the record or its request. Some records name no author.
+
+Of the 5,528 commits in the Lean working history we examined
+on 30 December 2026, 3,151 name a Claude model as coauthor. The agents of one tool
+add a coauthor line, even on merges. The count measures use of that
+tool and cannot tell us who wrote each proof. The other
+2,377 commits include work by GPT and Kimi models.
+
+The appendices \emph{Checks by statement} and \emph{Writing
+and checking the book} describe the independent readings by
+language models and the checks through 21 December. This
+record excludes the proofs of the flat law and its variance
+limit, the order uniform in the fraction and the two four-cell
+estimates in Chapters~\ref{S:goe-chapter}--\ref{S:sh-chapter}.
+A report by a language model cannot take the place of a proof.
+
+\emph{Lean, 30 December 2026.}
+\BookLeanSource{} contains reviewed proofs of all twenty-five
+main results of Chapter~\ref{S:fluctuations}. The Lean proofs of the flat law
+(Theorem~\ref{T:goe-flat}) and the variance limit
+(Corollary~\ref{C:goe-variance}) use the same GOE law and
+require only Lean's three standard axioms.
+These proofs follow the argument by geometric last passage,
+the first of two in Chapter~\ref{S:goe-chapter}.
+Section~\ref{S:lean} lists the results.
+
+Amy is not an author. In this section ``we'' means the author, Le
+Chen, who directed the work and is responsible for what this book
+reports. We will look into every objection and correct, qualify or
+withdraw any claim that does not hold up.
+
+\readinghead{Sources of the arguments}
+We are glad to see how quickly this subject is growing.
+Several groups have made their work on
+ballistic deposition and related growth models public.
+We have learned much from their manuscripts and formal proofs.
+In Section~\ref{S:intro-open} we have tried to give each work
+its due and to say where our results also follow from it.
+Our search ended on 31 December 2026. It is certainly
+incomplete. If we have overlooked a reference, or
+described your work inaccurately or less generously than
+it deserves, please write to us at
+\href{mailto:le.chen@auburn.edu}{\texttt{le.chen@auburn.edu}}.
+We will gladly correct the account in the next version.
+
+When we speak of our arguments we mean the work
+the author directed through Amy.
+
+Lemma~\ref{L:variance-constants} proves the upper bound
+$240\,000t$ in~\eqref{E:line-variance} for every jar.
+We apply the covariance identity of Last and
+Penrose~\cite[Theorem~1.5]{last.penrose:11:poisson} in reverse
+time and use a comparison between growth and gaps adapted
+from Chatterjee~\cite[Section~2]{chatterjee:21:existence}.
+A different argument gives the variance bound and the
+tail estimate in Lemma~\ref{L:line-upper}. There we adapt the passage-time argument in Sudijono's
+preprint~\cite{sudijono:26:linear}.
+
+Two works guide the comparison of paths. The Hexagon preprint on planar first-passage percolation
+contributed by Scott Armstrong~\cite{armstrong:26:fluctuations}
+asks how the minimum passage time changes when two groups of
+starting points move apart. The draft \emph{KPZ scaling for
+ballistic deposition}~\cite{ballistic-kpz:26:draft}, directed
+by James Stephens, adapts this comparison to deposition.
+We are grateful to both projects for making their arguments
+available.
+
+For $\alpha=1$, that draft~\cite[Theorem~1.1]{ballistic-kpz:26:draft}
+proposes the flat law, including the coefficient of $t^{1/3}$.
+We follow its exchange of clocks and
+comparison with a Gaussian walk, and draw on the first-passage
+project's \emph{A conditional mean test for the directed
+landscape}~\cite{fpp-fluctuations:26:conditional-mean}.
+We work out the comparison for every fixed $0<\alpha\le1$ and
+prove the estimates we need for that range. Section~\ref{S:intro-open} traces these arguments and describes
+the Lean proof of the flat law at $\alpha=1$ in
+\texttt{jsmorph/ballistic-kpz-lean}~\cite{ballistic-kpz:26:lean}.
+
+For the reading guide, chapter maps and discussion of failed
+comparisons we followed the example of our book
+\emph{Stratonovich Waves Driven by Space-Time Gaussian
+Noise}~\cite{chen:26:stratonovich} (arXiv \texttt{2611.23014}).
+Its \href{https://chenle02.github.io/stratonovich-ham-second-moment/}{website}
+links to an eleven-episode video introduction on YouTube and to
+the source on GitHub.
+
+\readinghead{What stays open}
+At fixed $\alpha>0$, how fast do the flat law and normalized
+variance converge? How do the rates change as we decrease
+$\alpha$? Fix a sticky time $s>0$ and put $t=s/\alpha$.
+As $\alpha\downarrow0$, the variance of $\sqrt\alpha\,H_t(0)$
+approaches the variance of the height at time $s$ in a model
+with Brownian noise between sticky arrivals
+(Lemma~\ref{L:sticky-window}). How fast can $s$ grow if the
+relative error is to vanish (Section~\ref{S:questions-rare})?
+
+For single cells at $\alpha=0$, $H_t(0)$ is a Poisson count in
+physical time. Then $(H_t(0)-t)/\sqrt t$ has a Gaussian limit
+as $t\to\infty$. For small positive $\alpha$, how do the
+fluctuations pass from this regime to the Tracy--Widom
+scaling of Theorem~\ref{T:goe-flat}?
+
+How large must a ring be to predict the scale of the flat
+law on the line? For single cells at fixed $\alpha>0$, the
+leading coefficients of the speed loss and the stationary
+expected squared width together determine that scale
+(Propositions~\ref{P:rc-speed-limit} and~\ref{P:rc-bridge}).
+
+Chapters~\ref{S:prediction}--\ref{S:crossover} explain how to
+test the predictions.
+
+Preparations for the simulation campaign are under way. The
+simulation program is in the final stages of certification. No
+campaign runs have begun, and this book contains no campaign
+data. We will include the results in a later version once the
+campaign is complete. Subject to validation and approval to
+start the runs, we expect to add the results in the spring of
+2027. This is an estimate.
+
+\readinghead{What a reader needs} Testing the predicted powers and the scale
+inferred from rings requires only elementary probability. For the proofs,
+familiarity with conditional expectation and Poisson processes helps.
+
+For the longer arguments we recommend a course in
+measure-theoretic probability. Readers familiar with last-passage
+percolation will recognize the problem of maximizing a sum
+over paths. Chapters~\ref{S:landing}--\ref{S:speeds} build the
+paths from the landing rule. Chapter~\ref{S:upper-bound} uses
+martingales to prove concentration inequalities for passage
+times. Chapter~\ref{S:lower-bound} conditions on one launch
+site at a time. Chapter~\ref{S:saturation} uses coupling to
+study saturation.
+
+Chapters~\ref{S:neighbours}--\ref{S:power} use convexity of the
+speed, Mecke's formula and a covariance identity for Poisson
+processes. In Chapter~\ref{S:sublinear} we apply Talagrand's
+variance inequality to fair bits and show how to pass from
+bits to Poisson clocks.
+
+Chapter~\ref{S:power-speed} uses Brownian motion. In
+Chapter~\ref{S:fixed-fraction} we use meetings of paths and
+convexity to relate the size of the fluctuations to the speed
+under a tilt. In Chapter~\ref{S:tt-chapter} we compare a
+stationary profile with a Gaussian walk and use Gaussian
+integration. For single cells on the line at fixed $\alpha>0$
+we prove the variance exponent $2/3$ predicted by KPZ scaling.
+Chapter~\ref{S:rc-chapter} uses the scale on the line to find
+the crossover time on the ring.
+
+To read the limit in Theorem~\ref{T:goe-flat}, one can take
+the GOE Tracy--Widom law as a reference distribution
+(Section~\ref{S:flat-reference}). Both proofs in
+Chapter~\ref{S:goe-chapter} use weak convergence of random
+functions. For the first we quote the particle limit of Borodin,
+Ferrari and Pr\"ahofer and the determinant formula of Ferrari
+and~Spohn (Section~\ref{S:geo-flat}).
+The second uses the directed landscape of Dauvergne, Ortmann
+and Vir\'ag. In Section~\ref{S:goe-landscape-inputs} we quote
+its properties, the convergence to it of rescaled last-passage
+times with exponential weights, and the identity relating the
+supremum of the Airy$_2$ process minus a parabola to the GOE
+Tracy--Widom law.
+To transfer the law to deposition we adapt the comparison in
+the draft directed by James Stephens and prove it for every
+fixed $0<\alpha\le1$.
+
+Chapters~\ref{S:mix-chapter} and~\ref{S:sh-chapter} adapt the
+path estimates to rare sticking, the square and the bar.
+For Chapters~\ref{S:prediction}--\ref{S:crossover} it helps to
+know how to compute sample moments and read slopes on
+logarithmic plots.
+Chapter~\ref{S:questions} asks about rates and constants.
+
+\emph{Where to read more.}
+For an introduction to surface growth see Barab\'asi and
+Stanley~\cite{barabasi.stanley:95:fractal}.
+Corwin~\cite{corwin:12:kardar-parisi-zhang}
+and Takeuchi~\cite{takeuchi:18:appetizer} survey KPZ universality.
+Billingsley~\cite{billingsley:95:probability} and
+Durrett~\cite{durrett:19:probability-theory} develop probability
+from measure theory. For martingales see
+Williams~\cite{williams:91:probability}, and for Poisson processes
+see Last and Penrose~\cite{last.penrose:18:lectures}.
+Kesten~\cite{kesten:86:aspects} treats first-passage percolation.
+Johansson~\cite{johansson:00:shape} studies last-passage
+percolation with geometric weights.
+Boucheron, Lugosi and Massart~\cite{boucheron.lugosi.ea:13:concentration}
+give an introduction to concentration inequalities.
+For the variance inequality used in Chapter~\ref{S:sublinear}
+see Talagrand~\cite{talagrand:94:on}.
+For a more advanced treatment of Brownian motion, continuous
+martingales and stochastic calculus see Karatzas and
+Shreve~\cite{karatzas.shreve:91:brownian} and Revuz and
+Yor~\cite{revuz.yor:99:continuous}.
+A standard reference for weak convergence
+is Billingsley~\cite{billingsley:99:convergence}.
+Dauvergne, Ortmann and Vir\'ag~\cite{dauvergne.ortmann.ea:22:directed}
+construct the directed landscape. For the GOE law see
+Tracy and Widom~\cite{tracy.widom:96:on}.
+
+\readinghead{Acknowledgements}
+We thank Mauricio Montes and Ian Ruau for their work with us
+on simulations of deposition on a strip. The project began when
+Mauricio Montes asked, in Math~7820, Applied Stochastic
+Processes~I, at Auburn University in Fall 2023, what happens
+if the $1\times1$ block in ballistic deposition is replaced
+by tetrominoes. It became the final exam
+project for that course and continued as a course project in
+Math~7830, Applied Stochastic Processes~II, in Spring 2024.
+Out of it grew the Python package \texttt{tetris-ballistic},
+which we wrote together with them; Shehzaib Irfan contributed
+its solid-on-solid code. The appendix
+\emph{Writing and checking the book} describes those simulations
+and gives the link to the package. This book reports no results
+from the strip simulations.
+
+Le Chen thanks OpenAI for providing access to its AI tools through
+the ChatGPT for Academic Researchers program.
+
+Le Chen was partially supported by the National Science Foundation
+through grant \mbox{DMS-2246850} and CAREER award \mbox{DMS-2443823}
+and by the Simons Foundation through award \mbox{MPS-TSM-00959981}.
+
+Finally, I thank my wife, Xiuwei Zhang, for her support and for the
+time she gave to our family so that I could work on this project.

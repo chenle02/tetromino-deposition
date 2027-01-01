@@ -1,0 +1,37 @@
+% ring-chapter.tex, the two rows of E:rc-powers.
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \draw[->] (-5.46,-3.23) -- (5.42,-3.23) node[right] {$\ringage/L^{3/2}$};
+    \draw[->] (-5.46,-3.23) -- (-5.46,2.78);
+    \node[anchor=west] at (-5.46,3.13) {size divided by $L$};
+    \foreach \x/\tick in {-4.8/{1/8},0/1,4.8/8}{
+    \draw (\x,-3.32) -- (\x,-3.14);
+    \node[below] at (\x,-3.32) {$\tick$};
+    }
+    \foreach \y/\tick in {-2.4/{1/16},-1.2/{1/4},0/1,1.8/8}{
+    \draw (-5.55,\y) -- (-5.37,\y);
+    \node[anchor=east] at (-5.58,\y) {$\tick$};
+    }
+    \draw[gray,dotted] (-5.36,1.8) -- (4.8,1.8);
+    \draw[gray,dotted] (-5.36,0) -- (0,0);
+    \draw[gray,dashed] (0,-3.13) -- (0,2.49);
+    \draw[sea,line width=1.7pt] (-4.8,-1.2) -- (0,0) -- (4.8,0);
+    \draw[thick,dashed] (-4.8,-2.4) -- (0,0) -- (4.8,1.8);
+    \node at (-3.35,-.28) {$\widthmean/L$};
+    \node at (-3.35,-2.31) {$\meanvariance/L$};
+    \node at (3.56,-.49) {$\widthmean/L$};
+    \node at (3.93,.69) {$\meanvariance/L$};
+    \node at (0,2.93) {$\ringage=L^{3/2}$};
+  \end{tikzpicture}
+  \caption[Two contributions to the variance on a ring]{%
+    The two rows of~\eqref{E:rc-powers} on logarithmic axes.
+    Use $\ringage=t$ in Poisson time and $\ringage=n/L$ at
+    fixed count. The expected squared width $\widthmean$ (solid)
+    and variance of the spatial mean $\meanvariance$ (dashed),
+    both divided by $L$, add to $\sitevariance/L$. The first
+    dominates as $\ringage/L^{3/2}$ tends to zero and the second
+    as the ratio tends to infinity. At $\ringage=L^{3/2}$ their
+    orders agree. Each power is drawn with coefficient one.}
+  \label{F:rc-scales}
+\end{figure}

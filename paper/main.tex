@@ -1,0 +1,118 @@
+% Build from this directory with latexmk.
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+% Four-digit page numbers in the contents.
+\contentsmargin{2.2em}
+
+\title{Tetromino deposition, height fluctuations and KPZ scaling}
+\author{Le Chen}
+
+% Use the exact tag (including v) and the DOI without its URL prefix.
+\newcommand*{\BookVersion}{1.0.0}
+\newcommand*{\BookDate}{31 December 2026}
+\newcommand*{\BookDOI}{}
+% If the book has no DOI, show the book repository URL when supplied.
+\newcommand*{\BookRepository}{https://github.com/chenle02/tetromino-deposition}
+% The licence for the book is independent of the licence for the code.
+\newcommand*{\BookLicence}{CC BY-NC-ND 4.0}
+% The companion Lean repository has its own release tag.
+\newcommand*{\BookLeanRepository}{https://github.com/chenle02/tetromino-deposition-lean}
+\newcommand*{\BookLeanVersion}{v1.0.0}
+\date{\BookDate}
+
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+\input{abstract}
+\begingroup
+\value{tocdepth}=1\relax
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\endgroup
+\input{preface}
+\input{front-guide}
+\mainmatter
+\let\BookChapterContents\BookSectionList
+\part{From a falling piece to~a~random~surface}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{%
+\ifnum\value{section}=0 \thechapter\else\thesection\fi.\arabic{equation}}
+\input{chapters/01}
+\numberwithin{theorem}{section}
+% Allow extra stretch on the final line-breaking pass for the longer references.
+\setlength{\emergencystretch}{1em}
+\input{chapters/02}
+\input{chapters/03}
+\input{chapters/04}
+
+\part{Bounds for fluctuations}
+\input{chapters/05}
+\input{chapters/06}
+\input{chapters/07}
+
+\part{Slopes and bounds for general~pieces}
+\input{chapters/08}
+\input{chapters/09}
+\input{chapters/10}
+\input{chapters/11}
+\input{chapters/discrepancy}
+\input{chapters/power}
+\input{chapters/ring-sign-section}
+
+\part{The fluctuation scale for one cell}
+\input{chapters/speed}
+\input{chapters/ages}
+\input{chapters/fixed}
+\input{chapters/uniform}
+\input{chapters/comparisons}
+\input{chapters/position}
+\input{chapters/sticky-comparison}
+\input{chapters/two-thirds-chapter}
+
+\part{The ring, the flat law and changes~of~the~rule}
+\input{chapters/ring-chapter}
+\input{chapters/goe}
+\input{chapters/alpha}
+\input{chapters/square}
+\stopcontents
+\let\BookChapterContents\relax
+\input{chapters/obstructions}
+\let\BookChapterContents\BookSectionList
+\part{Measuring a growing surface}
+\input{chapters/12}
+\input{chapters/13}
+\input{chapters/14}
+\input{chapters/15}
+\input{chapters/16}
+\input{chapters/17}
+
+\part{What remains open}
+\input{chapters/18}
+\input{chapters/questions-draft}
+\begingroup
+\titlespacing*{\chapter}{0pt}{0pt}{6pt}
+\let\BookReadingHead\readinghead
+\let\readinghead\BookAppendixHead
+\input{appendices/checks}
+\input{appendices/work}
+\endgroup
+\stopcontents
+\let\BookChapterContents\relax
+\backmatter
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{plain}
+\bibliography{../All,../extra}
+\input{index/notation}
+\printindex
+\end{document}

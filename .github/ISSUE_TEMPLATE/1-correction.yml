@@ -1,0 +1,28 @@
+name: A correction or a gap
+description: An error, a step that does not follow, or a passage that is hard to follow.
+title: "[correction] <label>: "
+body:
+  - type: input
+    id: label
+    attributes:
+      label: Which result or passage?
+      description: The label of the result (for example T:tt-order), or the section and page.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version did you read?
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What fails, and where?
+      description: Quote the step, and say what does not follow. A counterexample or a repair is welcome, but not needed.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Please do not include unpublished work of others.

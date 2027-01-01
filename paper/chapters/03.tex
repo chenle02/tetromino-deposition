@@ -1,0 +1,937 @@
+\chapter{When do two growth rules give the same heights?}\label{S:earlier-work}
+
+Launch a square at column $i$. The launch has one anchor, yet it
+changes two column tops. A record indexed by the anchor and a record
+indexed by the columns will therefore describe the same history in
+different ways. The distinction matters even for a question about
+one site. A column may be the maximum of several anchor heights.
+A lower bound for the variance at an anchor need not give
+the same bound for a column. We need to control the difference
+between the two heights.
+
+\readinghead{A first reading}
+Start with the landing offsets in~\eqref{E:contact-offsets}.
+For one interacting mark on the line, Lemma~\ref{L:anchor-envelope}
+uses them to express the column height in terms of the last arrivals
+at nearby anchors. Here $\kernelunit$ in~\eqref{E:anchor-kernel} converts
+height units. On a ring, follow the supported square through
+Lemma~\ref{L:rectangle-envelope}. Our next test asks whether
+the strip rule describes one cell under E. The two launches
+in Remark~\ref{R:strip-cell} give height two under the strip
+rule and one under E. See also \ref{S:obs-strip} in
+\hyperref[S:obstructions]{\emph{Where comparisons fail}}
+on page~\pageref{S:obs-strip}.
+
+For the supported square and horizontal bar, fix the ring.
+Given Braun's speed law, Lemmas~\ref{L:graph-variance}
+and~\ref{L:graph-count} give the variance rate of a column per
+launch and per unit of Poisson time. With two results of
+Fleurke, Formentin and K\"ulske, Lemma~\ref{L:graph-tail}
+bounds the tails. Its constants can depend on the circumference.
+
+\section{Two heights at one site}\label{S:penrose-heights}
+
+Throughout this chapter start flat at zero unless another
+start is specified. Thus, the last-arrival heights $\xi_0$
+and the graph heights $B$ start at zero, and the deposit
+starts empty.
+
+%
+%
+\paragraph*{Imported model.}
+We use the one-dimensional lattice model of Penrose
+\cite[Section~2]{penrose:08:growth}, with numbering from arXiv
+\texttt{math/0608540v1}. Fix
+$D\colon\Z\to\mathbb{R}\cup\{-\infty\}$ with $D(0)=1$ and
+$\mathcal{N}=\{\anchoroff:D(\anchoroff)>-\infty\}$ finite of size at least two.
+Finite displacements may be negative. The \emph{last-arrival height}
+$\xi_t(z)$ stays constant between arrivals at $z$. The
+\emph{next-arrival height} there is
+\begin{equation}\label{E:penrose-next}
+  \eta^{\mathrm{P}}_t(z)=\max_{\anchoroff\in\mathcal{N}}\{\xi_t(z-\anchoroff)+D(\anchoroff)\}.
+\end{equation}
+When the rate-one clock at $z$ rings, set $\xi_t(z)=\eta^{\mathrm{P}}_{t-}(z)$,
+leaving every other last-arrival height unchanged. The clocks are
+independent. An arrival elsewhere can change $\eta^{\mathrm{P}}_t(z)$ even while
+$\xi_t(z)$ stays fixed.
+
+%
+%
+\paragraph*{Imported speed and variance.}
+Penrose \cite[Theorems~2.1 and~2.2]{penrose:08:growth} gives a
+constant $\rho_1\in(0,\infty)$ such that
+\[
+  \frac{\xi_t(0)}t\longrightarrow\rho_1
+  \quad\text{in }L^r\quad(1\le r<\infty).
+\]
+If $\mathcal{N}$ is an integer interval, the variance bound in
+dimension one is
+\begin{equation}\label{E:penrose-variance}
+  \liminf_{t\to\infty}\frac{\Var\xi_t(0)}{\log t}>0 .
+\end{equation}
+Both statements concern the last arrival. The variance in~\eqref{E:penrose-variance} is taken across realizations at one site.
+
+\paragraph*{Imported duality and the delay convention.}
+Penrose uses the delayed dual process to prove the logarithmic
+lower bound in~\eqref{E:penrose-variance}.
+In Penrose's dual process
+\cite[Theorem~2.3 and its proof]{penrose:08:growth}, reflect the
+displacement to $\widehat{D}(\anchoroff)=D(-\anchoroff)$ and put
+$\widehat\xi_0(0)=0$, with $\widehat\xi_0(z)=-\infty$ elsewhere.
+Let $Q_t=\sup_z\widehat{\eta}^{\mathrm{P}}_t(z)$ for this process, and take a
+mean-one exponential time $T$ independent of it. For each fixed $t > 0$
+we have the two laws
+\begin{equation}\label{E:penrose-duality}
+  \eta^{\mathrm{P}}_t(0)\ \stackrel{\rm law}{=}\ Q_t,\qquad
+  \xi_t(0)\ \stackrel{\rm law}{=}\
+  \begin{cases}
+    0 & T\ge t,\\
+    Q_{t-T} & T<t.
+  \end{cases}
+\end{equation}
+In~\eqref{E:penrose-duality} the delay assigns zero if the clock at
+the origin has not rung by time $t$. Otherwise we look back to the
+last arrival and use the next-arrival law just before it, at time
+$t-T$. These identities specify one-time marginals only.
+
+\section{One interacting mark on the line}\label{S:anchor-envelope}
+
+Fix one interacting mark $(G,\contactrule)$ of width $w$.
+Two lists of offsets enter the calculation. The top rows
+$\piecetop_j$ in~\eqref{E:piece-rows} describe the piece already
+in place. The offsets $b_\contactrule$ in~\eqref{E:contact-offsets}
+test the incoming piece for contact. Extend $b_\contactrule$
+by $-\infty$ outside $\{-1,\ldots,w\}$ and put
+$\piecetop_*=\max_{0\le j<w}\piecetop_j$. Define
+\begin{equation}\label{E:anchor-kernel}
+  \begin{aligned}
+    K_{\mathrm{ker}}(\anchoroff)
+    &=\max_{0\le j<w}\{1+\piecetop_j+b_\contactrule(j-\anchoroff)\},\\
+    \kernelunit&=K_{\mathrm{ker}}(0),\\
+    D(\anchoroff)&=K_{\mathrm{ker}}(\anchoroff)/\kernelunit .
+  \end{aligned}
+\end{equation}
+Here $K_{\mathrm{ker}}$ is the kernel on displacements.
+The argument $\anchoroff$ is the displacement from a previous anchor to the
+new one. The index $j$ refers to a column of the earlier piece.
+In the proof we use the ordered path count of
+Penrose~\cite[Section~4]{penrose:08:growth} and apply his
+Theorem~2.1 at each of the anchors that cover the column.
+
+%
+\begin{lemma}[From anchors to columns, given Penrose's theorem for the speed]\label{L:anchor-envelope}
+  For each of the $38$ single interacting marks, $\kernelunit\ge 1$ and~\eqref{E:anchor-kernel} gives a Penrose displacement. Its finite
+  offsets form the integer interval of radius $w - 1$ under S and $w$
+  under E, centred at zero. On $\Z$ start empty and use the same
+  rate-one clocks for deposition and the flat last-arrival process.
+  Then, almost surely, for all $t \ge 0$ and $x\in\Z$,
+  \begin{equation}\label{E:anchor-envelope}
+    H_t(x)=\max_{0\le j<w}\{\kernelunit\,\xi_t(x-j)+\piecetop_j-\piecetop_*\}.
+  \end{equation}
+  With $\bar{\xi}(t)=\E\xi_t(0)$,
+  \begin{equation}\label{E:anchor-variance}
+    \Var H_t(0)
+    \le \kernelunit^2\E\max_{0\le j<w}|\xi_t(-j)-\bar{\xi}(t)|^2
+    \le w\kernelunit^2\Var\xi_t(0).
+  \end{equation}
+  Given the imported speed theorem, $H_t(x)/t\to\kernelunit\rho_1$ in
+  every $L^r$, $1 \le r < \infty$, for each $x$.
+\end{lemma}
+
+\begin{proof}
+  We prove the envelope for finitely many anchors, remove the
+  restriction by counting paths, then compare the heights.
+
+  \medskip
+  \noindent\textit{Step 1.~}The diagonal choice gives
+  $1+\piecetop_j+b_\contactrule(j)\ge 1+\piecetop_j-\piecebottom_j\ge1$,
+  so $\kernelunit\ge1$ and $D(0)=1$. The finite offsets $c$
+  run from 0 to $w - 1$ under S and from $-1$ to $w$ under E.
+  Subtract these from $j=0,\ldots,w-1$. The differences
+  $\anchoroff=j-c$ fill the stated intervals, each with at
+  least two sites.
+
+  Restrict launches to a finite interval of anchors.
+  Store $Y(z)=\kernelunit\,\xi(z)-\piecetop_*$ at each anchor. Initially the
+  envelope $\max_j\{Y(x-j)+\piecetop_j\}$ is zero. Suppose it agrees with
+  the old profile $H$. At a launch at $z$ the new value required
+  for $Y(z)$ is one plus the landing row. Substitution gives
+  \begin{align*}
+    1+\max_c\{H(z+c)+b_\contactrule(c)\}
+    &=\max_{c,j}\{Y(z+c-j)+1+\piecetop_j+b_\contactrule(c)\}\\
+    &=\max_\anchoroff\{Y(z-\anchoroff)+K_{\mathrm{ker}}(\anchoroff)\}.
+  \end{align*}
+  This is precisely the update of $\kernelunit\,\xi(z)-\piecetop_*$ in~\eqref{E:penrose-next}. In each covered column $z + j$ the new
+  value $Y(z)+\piecetop_j$ strictly exceeds the old top height by
+  Lemma~\ref{L:landing}, with ordinary addition on the line.
+  It therefore wins the maximum in every affected column. All
+  other columns keep their old envelopes.
+
+  \medskip
+  \noindent\textit{Step 2.~}Fix a positive integer horizon $t$.
+  The search for a column height stops almost surely by
+  Lemma~\ref{L:graphical}. For a last-arrival height the
+  factorial count used for \eqref{E:chain-bound} gives
+  \[
+    \mathbb{P}\{\text{a search from }z\text{ reaches depth }m\}
+    \le |\mathcal{N}|^m\,\frac{t^m}{m!}\longrightarrow0 .
+  \]
+  Each of the $|\mathcal{N}|^m$ lists fixes all anchors, including
+  repeats, and gives $t^m/m!$ expected choices of ordered arrivals.
+  Thus, both searches are finite at every site and on every
+  such horizon, hence also at earlier times. Enlarging
+  the interval to include all queries gives \eqref{E:anchor-envelope}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Replace each $\xi_t(-j)$ in the
+  envelope by $\bar{\xi}(t)$. Since $\max_j(\piecetop_j-\piecetop_*)=0$,
+  \[
+    |H_t(0)-\kernelunit \bar{\xi}(t)|^2
+    \le \kernelunit^2\max_{0\le j<w}|\xi_t(-j)-\bar{\xi}(t)|^2
+    \le \kernelunit^2\sum_{0\le j<w}|\xi_t(-j)-\bar{\xi}(t)|^2 .
+  \]
+  Use the constant $\kernelunit \bar{\xi}(t)$ to bound the variance from
+  above and translation invariance for \eqref{E:anchor-variance}.
+  Similarly,
+  \[
+    \left|\frac{H_t(x)}t-\kernelunit\rho_1\right|
+    \le \kernelunit\sum_{0\le j<w}
+    \left|\frac{\xi_t(x-j)}t-\rho_1\right|\qquad(t>0).
+  \]
+  The triangle inequality and the imported $L^r$ limit give the
+  speed assertion.
+  This proves Lemma~\ref{L:anchor-envelope}.
+\end{proof}
+
+Figure~\ref{F:square-envelope} gives the column heights in~\eqref{E:anchor-envelope} for three launches of a square.
+
+\input{figures/03-envelope}
+
+For a single cell under E we have $\kernelunit=1$ and $D(\pm1)=0$.
+For the upright bar under E we have $\kernelunit=4$ and $D(\pm1)=3/4$.
+For both, $H=\kernelunit\xi$. Thus, the logarithmic lower
+bound \eqref{E:penrose-variance} passes directly from anchor
+to column. The variance has order $t^{2/3}$ by
+Theorem~\ref{T:tt-order} at $\alpha = 1$ for the cell and
+Theorem~\ref{T:sh-order} for the bar.
+
+For the supported horizontal bar $\kernelunit=1$
+and $D = 1$ on the seven offsets $-3,\ldots,3$. The column is the
+maximum of four translates. For such wider footprints
+\eqref{E:anchor-variance} carries a lower bound from the column to
+the anchor. A lower bound in the opposite direction needs another
+argument. Chapter~\ref{S:lower-bound} treats the columns directly.
+
+The two supported marks of width one would give a singleton
+$\mathcal{N}$. For mixtures the calculation also has a limitation.
+The top offsets belong to the previous piece and the landing offsets
+to the incoming one. The proof used a single fixed displacement for
+every such pair and supplies no general reduction for mixtures.
+
+\section{Two strips and a graph of anchors}\label{S:strip-model}
+
+%
+%
+%
+\paragraph*{Imported strip rules.}
+On $C_L$ start with $B_i = 0$ at every site. When site $i$ is chosen,
+change only its value, by
+\begin{equation}\label{E:strip-rule}
+  B'_i=1+\max\{B_{i-1},B_i,B_{i+1}\}.
+\end{equation}
+Atar, Athreya and Kang \cite[p.~33, (1)]{atar.athreya.ea:01:ballistic}
+use independent rate-one clocks in the 2001 journal article.
+Mansour, Rastegar and Roitershtein
+\cite[(1)--(3)]{mansour.rastegar.ea:19:on}, in arXiv
+\texttt{1903.12548v2}, choose independent uniform sites at successive
+steps.
+
+This is the embedded chain of the first model. Indeed, the
+minimum of $L$ independent rate-one exponential waiting times has
+rate $L$, and the winning index is uniform and independent of that
+minimum. The same description applies afresh after every arrival.
+Thus, we may run the chain for a Poisson count $N_t$ of mean $Lt$
+independent of the launch sequence.
+
+\begin{remark}[Identification with the single cell under E, refuted]\label{R:strip-cell}
+  Launch first at $0$ and then at $1$. The strip height at $1$
+  becomes two. Under E the new height for a single cell is
+  $\max\{H(1)+1,H(0),H(2)\}=1$. In~\eqref{E:strip-rule} the extra
+  unit applies also to a winning neighbour.
+\end{remark}
+
+%
+\paragraph*{Imported graph rule.}
+Braun \cite[(1)]{braun:22:on}, in arXiv \texttt{2001.09836v1}, takes a
+finite nonempty connected simple undirected graph $\mathcal{G}$.
+Write $N[i]$ for $i$ together with its neighbours. A launch at $i$
+changes only $B_i$, by
+\begin{equation}\label{E:graph-rule}
+  B'_i=1+\max_{j\in N[i]}B_j .
+\end{equation}
+The cycle gives \eqref{E:strip-rule}. Braun also describes a second
+rule in Section~7 of~\cite{braun:22:on}, with update
+$\max_{j\in N[i]}\{B_j+\mathbf{1}_{\{j=i\}}\}$. On the cycle this
+second rule is precisely the single cell under E. The finite-graph
+results we use below concern \eqref{E:graph-rule}.
+
+For the rest of the chapter fix a rectangle of width $w$ and height
+$\rectheight$, with $(w,\rectheight)=(2,2)$ or $(4,1)$, on a ring with $L > w$.
+Use the graph $\mathcal{G}_w$ whose vertices are anchors in $C_L$.
+Two distinct vertices are adjacent if their ring distance is at
+most $w - 1$. We obtain the cycle for the square and its third power
+for the horizontal bar. A vertex records a launch at an anchor.
+To read a physical column we look at all anchors that cover it.
+We use Braun's rule~\eqref{E:graph-rule} at these anchors.
+
+%
+\begin{lemma}[The rectangle envelope]\label{L:rectangle-envelope}
+  Use the supported rule and the same launches for the rectangle and
+  the graph $\mathcal{G}_w$, starting both at zero. Under either ring
+  clock, after every launch,
+  \begin{equation}\label{E:rectangle-envelope}
+    H(i)=\rectheight\max_{0\le j<w}B_{i-j},\qquad
+    \max_i H(i)=\rectheight\max_i B_i .
+  \end{equation}
+  In particular, the supported square has
+  $H(i)/2=\max\{B_{i-1},B_i\}$ for the strip process.
+  For $w<L\le 2w-1$ the same identities hold for any mixture of S
+  and E on this one rectangle.
+\end{lemma}
+
+\begin{proof}
+  Suppose the identities hold before a launch at $a$. Two footprints
+  intersect exactly when the difference of their anchors is congruent
+  to $j - k$ for some $0\le j,k<w$. These differences run through the
+  integers from $-(w-1)$ to $w - 1$, so the anchors whose footprints
+  meet that of $a$ are exactly $N[a]$. Hence,
+  \[
+    \max_{0\le j<w} H(a+j)/\rectheight=\max_{i\in N[a]}B_i .
+  \]
+  A supported rectangle has bottom offsets zero and top offsets $\rectheight-1$.
+  By~\eqref{E:landing} it sets all $w$ covered heights to $\rectheight$ times
+  the new $B'_a$. In every window in~\eqref{E:rectangle-envelope}
+  that contains $a$, the other entries are strictly below $B'_a$.
+  Windows that omit $a$ are unchanged. This proves the first identity
+  by induction from zero. Every anchor occurs in a window, which
+  gives the second identity.
+
+  The graph is complete exactly when $\lfloor L/2\rfloor\le w-1$,
+  or $L\le 2w-1$. Then every footprint meets the preceding one,
+  which carries the global maximum. The supported landing row is
+  already that maximum, and a lateral candidate is at most the
+  maximum minus one. On the first launch the two rules also agree.
+  Thus, any sequence of the two rules gives the supported evolution
+  at these widths.
+  This proves Lemma~\ref{L:rectangle-envelope}.
+\end{proof}
+
+For example, at $L \ge 4$ launch a square at $0$ and then at $2$.
+The two footprints are disjoint. On the second launch S gives a
+top height of two, whereas E gives three. This explains the width
+restriction on the last part of Lemma~\ref{L:rectangle-envelope}.
+
+\section{A common surface after two sweeps}\label{S:graph-reset}
+
+Write $B(n)$ for the graph heights after $n$ independent uniform
+launches. Record the two extremes, their difference and the
+\emph{relative profile} $\delta_n$, measured from the lowest point,
+\begin{equation}\label{E:graph-extremes}
+  \begin{aligned}
+    M_n&=\max_i B_i(n),& m_n&=\min_i B_i(n),\\
+    R_n&=M_n-m_n,& \delta_n&=B(n)-m_n\mathbf{1}.
+  \end{aligned}
+\end{equation}
+For this graph a word
+need only list the anchors, since the update is fixed.
+The update commutes with
+constant shifts, so $\delta_n$ is a Markov chain. Write $P$ for
+its transition kernel. The state space used by Braun
+\cite[(11)--(13), Lemma~1]{braun:22:on} is
+\[
+  S=\{z\in\Z_{\ge 0}^{C_L}:\min_i z_i=0,\quad
+  z_i\ne z_j\ \text{on every edge }\{i,j\}\}.
+\]
+On our two graphs the flat profile has equal heights on every
+edge. We adapt Braun's return argument to follow the chain from
+flat into $S$.
+
+For the deposition problems the cycle has $L\ge3$ and its
+third power has $L\ge5$, since $L > w$ in each case.
+
+%
+\begin{lemma}[Reset and communication]\label{L:graph-reset}
+  On the cycle or its third power, $L\ge3$, let $U$ be the launch
+  word $(0,1,\ldots,L-1)$ and let $z_*=(0,1,\ldots,L-1)$ be a
+  staircase profile. For every real input, the word $UU$ leaves relative
+  profile $z_*$. For every $z \in S$ there is a word $V_z$ of length
+  at most $\sum_i(L+z_i)$ taking $z_*$ to $L\mathbf{1}+z$ before
+  subtracting the minimum. Thus, with $m(z)=2L+|V_z|$,
+  \begin{equation}\label{E:graph-communication}
+    \inf_{y\in S}P^{m(z)}(y,\{z\})\ge L^{-m(z)} .
+  \end{equation}
+  The set $S$ is one closed communicating class. From flat it is
+  entered almost surely.
+\end{lemma}
+
+\begin{proof}
+  Consecutive sites in a sweep are adjacent. Each new height exceeds
+  the preceding new height, so at the end of the first sweep site
+  $L - 1$ holds the maximum. Site zero sees that maximum across the
+  closing edge. Every launch of the second sweep then raises the
+  running maximum by one. Subtracting the final minimum leaves $z_*$.
+
+  To reach $z$ from $z_*$, visit sites in order of increasing
+  $z_i$, breaking ties by index. At $i$ aim for $L + z_i$.
+  Unvisited sites are below $L$. Each visited neighbour has
+  strictly smaller target since $z \in S$. Thus, at the first
+  launch there the current heights give
+  \[
+    B'_i=1+\max_{j\in N[i]}B_j\le L+z_i .
+  \]
+  Now $i$ exceeds all its neighbours. Each further launch
+  there adds one. We reach the target in at most $L + z_i$
+  launches.
+
+  By shift equivariance $UU$ followed by $V_z$ takes every input
+  to $z$ after normalization. Its probability gives
+  \eqref{E:graph-communication}. Each launch makes the chosen
+  height strictly greater than its neighbours and preserves all
+  differences on edges away from it. Hence, $S$ is closed. From flat
+  the last launch at either endpoint of an edge breaks any tie.
+  Once every site has been chosen, which happens almost surely,
+  all edge inequalities hold.
+  This proves Lemma~\ref{L:graph-reset}.
+\end{proof}
+
+We use the return in Braun's argument for a Doeblin coupling. The same
+word applied to two profiles will couple their relative heights.
+
+%
+%
+\begin{lemma}[Range and relative heights]\label{L:graph-range}
+  Fix $L$ and one of the two supported rectangles of
+  Lemma~\ref{L:rectangle-envelope}, allowing the mixtures specified
+  there. From flat there are $C, c > 0$ depending on the graph such that
+  \begin{equation}\label{E:graph-range}
+    \sup_{n\ge 0}\mathbb{P}\{R_n>y\}\le C e^{-cy}\qquad(y\ge0).
+  \end{equation}
+  Under either ring clock the relative graph profile converges in
+  total variation to the same invariant law. The physical profile
+  relative to site zero converges in law. For the supported square
+  the mean squared width converges to the same limit under both clocks.
+\end{lemma}
+
+\begin{proof}
+  The maximum increases by at most one at a launch and the minimum
+  never decreases. In a block of $2L$ launches the word $UU$ occurs
+  with probability $\epsilon=L^{-2L}$. It leaves range $L - 1$.
+  If any of the last $k$ disjoint blocks ending at $n$ gives this
+  word, the range is at most $L-1+2Lk$. If $n<2Lk$, the flat start
+  gives $R_n \le n$. Thus,
+  \[
+    \mathbb{P}\{R_n>L-1+2Lk\}\le (1-\epsilon)^k .
+  \]
+  Taking the integer part of $(y-L+1)/(2L)$ for $y \ge L - 1$ proves
+  \eqref{E:graph-range}. In particular, all fixed moments of $R_n$
+  are bounded uniformly in $n$ at fixed $L$.
+
+  Couple any two initial laws $\lambda, \lambda'$ by common
+  launches. One successful block gives equality of the relative
+  profiles. Taking the supremum over events gives
+  \[
+    \|\lambda P^n-\lambda'P^n\|_{\rm TV}
+    \le(1-\epsilon)^{\lfloor n/(2L)\rfloor}.
+  \]
+  Let $\nu$ be the point mass at the flat relative profile.
+  Take $\lambda = \nu$, $\lambda'=\nu P^k$.
+  The bound is uniform in $k$, so $(\nu P^n)_n$ is Cauchy.
+  Its limit $\pi$ is invariant by continuity of $P$ in total
+  variation and supported on $S$ by Lemma~\ref{L:graph-reset}.
+  Mixing over the independent count $N_t \to \infty$ almost surely
+  gives the same convergence and invariance in Poisson time.
+
+  Apply \eqref{E:rectangle-envelope} to the relative graph profile
+  and subtract its value at zero. Thus, the physical profile
+  relative to zero also converges in law.
+  For the square the squared width is at most $4R_n^2$. The
+  uniform fourth moment gives uniform integrability under either
+  clock and hence convergence of its mean.
+  This proves Lemma~\ref{L:graph-range}.
+\end{proof}
+
+\section{From a limit law to a variance rate}\label{S:graph-variance}
+
+%
+%
+\paragraph*{Imported speed and central limit theorem.}
+For the graph rule \eqref{E:graph-rule} on a finite connected graph
+with $L$ vertices, write $\gamma$ for the almost sure speed of the
+maximum and minimum under rate-one clocks. Braun
+\cite[(2)--(3), Theorem~2]{braun:22:on}, in \texttt{2001.09836v1},
+gives $0 < \gamma < \infty$. For $V_n = M_n$ or $V_n = m_n$, from flat
+with one independent uniform vertex per step,
+\begin{equation}\label{E:braun-law}
+  \frac{V_n}{n}\longrightarrow\frac{\gamma}{L}
+  \quad\text{almost surely},\qquad
+  \frac{V_n-n\gamma/L}{\sqrt n}
+  \ \Longrightarrow\ \mathcal{N}(0,\sigma_B^2).
+\end{equation}
+The same $\sigma_B^2$ works for both extremes and vanishes exactly
+on complete graphs. Here $\mathcal{N}(0,0)$ denotes a point mass at zero.
+
+%
+\paragraph*{What the proof uses.}
+We use the first limit in~\eqref{E:braun-law} to identify the mean
+gain per launch. On our two graphs Lemma~\ref{L:graph-reset}
+proves irreducibility on $S$. To prove the normal limit and the criterion
+for zero variance we count unit gains of the maximum between returns
+to the staircase. At launch $n$ we bound the remainder by the
+longest of the first $n+1$ return intervals. A fourth moment bound
+lets us pass from the normal limit to variances.
+
+\newpage
+%
+%
+\begin{lemma}[Variance per launch, given Braun's speed law]\label{L:graph-variance}
+  Under the hypotheses of Lemma~\ref{L:graph-range}, put
+  $\beta_L=\gamma/L$. At each fixed $L$, for every $i$,
+  \begin{align}
+    \lim_{n\to\infty}\frac{\Var M_n}{n}
+    &=\lim_{n\to\infty}\frac{\Var B_i(n)}n=\sigma_B^2,
+    \label{E:graph-variance}\\
+    \E H_L^{[n]}(i)&=\rectheight\beta_L n+O_L(1),\qquad
+    \lim_{n\to\infty}\frac{\Var H_L^{[n]}(i)}n=\rectheight^2\sigma_B^2 .
+    \label{E:rectangle-variance}
+  \end{align}
+  In particular, for the supported square the variance rate is
+  $4\sigma_B^2$ and
+  \[
+    \frac{H_L^{[n]}(i)-2\beta_L n}{\sqrt n}
+    \ \Longrightarrow\ \mathcal{N}(0,4\sigma_B^2).
+  \]
+  The variance rate in~\eqref{E:rectangle-variance} vanishes precisely
+  for $w<L\le 2w-1$. This gives $L = 3$ for the square and $L=5,6,7$
+  for the horizontal bar.
+\end{lemma}
+
+We use the following return estimate in the proof of
+Lemma~\ref{L:graph-variance}.
+
+\begin{prooflemma}[Returns to the staircase, given Braun's speed law]\label{L:graph-returns}
+  Use \eqref{E:graph-rule} at independent uniform sites of
+  the cycle ($L\ge3$) or its third power ($L\ge5$), one per launch.
+  Fix $L$, put $\beta_L=\gamma/L$ and start at the staircase
+  $z_*$ of Lemma~\ref{L:graph-reset}. Let $T$ be the number of
+  launches to the first positive return of the relative profile
+  to $z_*$ and $A$ the gain of the maximum by that return.
+
+  From flat, the normal limit in~\eqref{E:braun-law} holds for
+  both extremes with
+  \[
+    \sigma_B^2=\frac{\E(A-\beta_L T)^2}{\E T}.
+  \]
+  On each graph this is zero exactly when the graph is complete,
+  that is, $L = 3$ on the cycle and $5\le L\le7$ on its third power.
+\end{prooflemma}
+
+\begin{proof}
+  %
+  %
+  We use Braun's speed law and follow his renewal argument
+  \cite[proof of Theorem~2]{braun:22:on}. On the cycle and its
+  third power we centre the return gains by this law, replace
+  the return count by a fixed count, then test for zero variance
+  with two words. In the proof of Lemma~\ref{L:graph-variance}
+  we use our fourth moment bound to pass to variances.
+
+  \medskip
+  \noindent\textit{Step 1.~}Drive the staircase and flat starts
+  by the same launches. A maximum followed by addition of one
+  preserves the bound $L - 1$ on their sup distance, so their
+  normalized limits agree.
+
+  Count the staircase start as a visit. Fresh launches after
+  each visit give independent copies $(T_j,A_j)$ of $(T,A)$.
+  The maximum rises by zero or one, and the two sweeps
+  in Lemma~\ref{L:graph-reset} give
+  \[
+    0\le A\le T,\qquad
+    \mathbb{P}(T>2Lk)\le(1-L^{-2L})^k\qquad(k=0,1,\ldots).
+  \]
+  Put $a=\E T$. The strong law along visits and the first
+  limit in~\eqref{E:braun-law} identify $\E A/a=\beta_L$.
+  Thus, $Y_j=A_j-\beta_L T_j$ are centred with finite variance.
+
+  \medskip
+  \noindent\textit{Step 2.~}For $J_n$ completed returns by
+  launch $n$, the strong law gives $J_n/n\to1/a$ almost surely.
+  Write $S_k=\sum_{j=1}^kY_j$. Since $0\le\beta_L\le1$,
+  \[
+    |M_n-M_0-n\beta_L-S_{J_n}|\le T_{J_n+1}.
+  \]
+  Since $J_n\le n$, we take a union over the first $n+1$ intervals.
+  For every $\varepsilon > 0$,
+  \[
+    \mathbb{P}\{T_{J_n+1}>\varepsilon\sqrt n\}
+    \le (n+1)\mathbb{P}\{T_1>\varepsilon\sqrt n\}\longrightarrow0 .
+  \]
+
+  Put $k_n=\lfloor n/a\rfloor$ and $b=\lceil\delta n\rceil$
+  for $0 < \delta < 1/a$. For large $n$ we have $k_n \ge b$ and
+  \[
+    \begin{aligned}
+      \mathbb{P}\{|S_{J_n}-S_{k_n}|>\varepsilon\sqrt n\}
+      &\le\mathbb{P}\{|J_n-k_n|>b\}\\
+      &\quad+\sum_{\pm}\mathbb{P}\Big\{\max_{1\le i\le b}
+      |S_{k_n\pm i}-S_{k_n}|>\varepsilon\sqrt n\Big\}\\
+      &\le o(1)+\frac{2b\,\E Y_1^2}{\varepsilon^2 n}.
+    \end{aligned}
+  \]
+  In each direction, at the first crossing the conditional
+  second moment of the sum at step $b$ is at least $\varepsilon^2n$
+  by independence and centring of the remaining terms. Its
+  unconditional second moment is $b\,\E Y_1^2$. Send $n$ to
+  infinity, then $\delta$ to zero.
+
+  Since $k_n/n\to1/a$, the ordinary central limit theorem for
+  $S_{k_n}/\sqrt n$ gives the stated variance. The term
+  $M_0/\sqrt n$ disappears. Return to flat and use
+  \eqref{E:graph-range} for the minimum.
+
+  \medskip
+  \noindent\textit{Step 3.~}On a complete graph the maximum
+  rises at every launch. Then $A = T$, so $\beta_L=1$ and
+  $\sigma_B=0$. Otherwise choose $i$ outside $N[L-1]$.
+  At $z_*$ a launch at $i$ sees heights at most $L - 2$, so
+  site $L - 1$ still holds a maximum. The sweep $U$ from
+  Lemma~\ref{L:graph-reset} starts at its neighbour 0, so
+  every launch of the sweep raises the maximum. The two returns
+  to $z_*$ have respective pairs (length, gain)
+  \[
+    U\colon (L,L),\qquad iU\colon (L+1,L).
+  \]
+  Their centred gains cannot both vanish. Splitting at visits
+  gives a first return of nonzero centred gain with positive
+  probability. Lemma~\ref{L:rectangle-envelope} gives the widths.
+  This proves Lemma~\ref{L:graph-returns}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:graph-variance}]
+  To pass from the normal limit in Lemma~\ref{L:graph-returns}
+  to variances, we bound the bias and the fourth moment of
+  the maximum. Then we pass to one column.
+
+  \medskip
+  \noindent\jumpmark{step.L-graph-variance.1}\textit{Step 1.~}Bound the mean error.
+  At profile $z$ the maximum gains one if the chosen neighbourhood
+  contains a maximizer, zero otherwise. Let $r(z)$ be the mean
+  gain and $\pi r$ its invariant average. Since $0\le r\le1$,
+  the word of Lemma~\ref{L:graph-reset} and the coupling in
+  Lemma~\ref{L:graph-range} give, also for the flat start outside $S$,
+  \[
+    |P^i r(z)-\pi r|\le
+    (1-L^{-2L})^{\lfloor i/(2L)\rfloor}.
+  \]
+  Summing, the expected gain in $j$ steps satisfies
+  \[
+    f_j(z)=\sum_{i=0}^{j-1}P^i r(z)=j\pi r+O_L(1)
+  \]
+  uniformly in $j, z$. From flat, $0 \le M_n \le n$, so the strong
+  law in~\eqref{E:braun-law} also holds in mean. Thus,
+  $\pi r=\beta_L$ and $\E M_n=n\beta_L+O_L(1)$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Use this uniform bound to control
+  the effect of one launch.
+  Expose the first $k$ launches, generating $\mathcal{F}_k$.
+  For fixed $n$, the martingale
+  \[
+    Z_k=\E[M_n\mid\mathcal{F}_k]-\E M_n
+    =M_k+f_{n-k}(\delta_k)-\E M_n
+  \]
+  starts at zero. The next maximum varies by at most one
+  given $\mathcal{F}_k$. Hence, the conditional range of $Z_{k+1}$
+  has length at most
+  \[
+    K_L=1+\sup_{j\ge0}\bigl(\sup_z f_j(z)-\inf_z f_j(z)\bigr)<\infty.
+  \]
+  Since the conditional mean is $Z_k$, the increment has
+  absolute value at most $K_L$. Thus, $\E Z_k^2\le kK_L^2$.
+  Expand the fourth power and condition. The linear term
+  drops out, leaving
+  \[
+    \begin{aligned}
+      \E Z_{k+1}^4-\E Z_k^4
+      &\le6K_L^2\E Z_k^2+4K_L^3\E|Z_k|+K_L^4\\
+      &\le(6k+4\sqrt k+1)K_L^4 .
+    \end{aligned}
+  \]
+  Sum over $k < n$ and use \hyperlink{jump.step.L-graph-variance.1}{Step~1} to obtain
+  \[
+    \E|M_n-\E M_n|^4=O_L(n^2),\qquad
+    \sup_{n\ge1}\E\left|\frac{M_n-n\beta_L}{\sqrt n}\right|^4<\infty .
+  \]
+  The normalized squares are uniformly integrable. Their means
+  tend to $\sigma_B^2$ by Lemma~\ref{L:graph-returns}. The
+  normalized bias tends to zero, so $\Var M_n/n\to\sigma_B^2$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Transfer the result to a column.
+  With the range $R_n$ of~\eqref{E:graph-extremes}, both $B_i(n)$
+  and $H_L^{[n]}(i)/\rectheight$ lie in $[M_n-R_n,M_n]$.
+  Their differences from $M_n$ are bounded in $L^2$ uniformly
+  in $n$ by~\eqref{E:graph-range}. For square-integrable $X, Y$,
+  the triangle inequality after centring gives
+  \[
+    \bigl|\sqrt{\Var X}-\sqrt{\Var Y}\bigr|
+    \le \sqrt{\Var(X-Y)}\le \|X-Y\|_2 .
+  \]
+  Division by $\sqrt n$ now transfers the variance limit. The
+  same range estimate transfers the bounded bias and, for the
+  square, makes the error in the normalized height tend to zero
+  in $L^2$. This gives the stated normal limit. The widths of
+  zero variance follow from Lemma~\ref{L:graph-returns}.
+  This proves Lemma~\ref{L:graph-variance}.
+\end{proof}
+
+We now use Braun's law~\eqref{E:braun-law} through
+Lemma~\ref{L:graph-variance} to pass to a Poisson count.
+
+%
+\begin{lemma}[The random count, given Braun's speed law]\label{L:graph-count}
+  For the rectangles and clocks of Lemma~\ref{L:graph-range},
+  at each fixed $L$ and each column $i$,
+  \begin{equation}\label{E:graph-count}
+    \lim_{t\to\infty}\frac{\Var H_{L,t}(i)}{t}
+    =\rectheight^2\left(L\sigma_B^2+\frac{\gamma^2}{L}\right).
+  \end{equation}
+  For the supported square,
+  \[
+    \frac{H_{L,t}(i)-2\gamma t}{\sqrt t}
+    \ \Longrightarrow\
+    \mathcal{N}\left(0,4\left(L\sigma_B^2+\frac{\gamma^2}{L}\right)\right).
+  \]
+  In particular, the Poisson variance rate stays positive on the
+  triangle.
+\end{lemma}
+
+\begin{proof}
+  Write $a_n=\E H_L^{[n]}(i)$ and $v_n=\Var H_L^{[n]}(i)$.
+  Condition on the independent Poisson count $N_t$ to get
+  \[
+    \Var H_{L,t}(i)=\E v_{N_t}+\Var a_{N_t}.
+  \]
+  By Lemma~\ref{L:graph-variance},
+  $v_n=\rectheight^2\sigma_B^2 n+o(n)$. For each $\varepsilon > 0$ the absolute
+  remainder is at most $\varepsilon n+C_\varepsilon$ for all $n$ at
+  this fixed width. Taking expectations and using $\E N_t=Lt$ gives
+  $\E v_{N_t}=\rectheight^2\sigma_B^2 Lt+o(t)$. Since
+  $a_n=\rectheight\beta_L n+O_L(1)$, the standard deviation of $a_{N_t}$
+  differs from $\rectheight\beta_L\sqrt{Lt}$ by $O_L(1)$. Squaring and
+  dividing by $t$ gives the second term in~\eqref{E:graph-count}.
+  On the triangle with the square, $M_n = n$, so $\gamma = 3$ and
+  this term equals $12$.
+
+  For the square put $X_n=(H_L^{[n]}(i)-2\beta_L n)/\sqrt n$
+  for $n\ge1$, and $X_0 = 0$. The pair
+  \[
+    \left(X_{N_t},\frac{N_t-Lt}{\sqrt{Lt}}\right)
+  \]
+  converges to independent centred normals of variances $4\sigma_B^2$
+  and one. Indeed, conditional on $N_t$ the first characteristic
+  function is that of $X_n$ at $n = N_t$. It tends in $L^1$ to the
+  limiting characteristic function by boundedness and $N_t \to \infty$.
+  In the joint characteristic function the other factor has modulus
+  one, so we may make this replacement before taking the ordinary
+  Poisson normal limit. Finally,
+  \[
+    \frac{H_{L,t}(i)-2\gamma t}{\sqrt t}
+    =\sqrt{\frac{N_t}{t}}\,X_{N_t}
+    +2\beta_L\sqrt L\,\frac{N_t-Lt}{\sqrt{Lt}} .
+  \]
+  Since $N_t/t \to L$ almost surely, the independent limiting
+  variances add with the indicated factors.
+  This proves Lemma~\ref{L:graph-count}.
+\end{proof}
+
+\section{Concentration for a column at fixed width}\label{S:graph-concentration}
+
+%
+%
+\paragraph*{Imported maximum bound and speed.}
+Fleurke, Formentin and K\"ulske
+\cite[Theorem~1(2), (2.4)]{fleurke.formentin.ea:11:dependent},
+in arXiv \texttt{1003.4599v2}, consider \eqref{E:graph-rule} on a finite
+connected graph with more than two vertices. We use their independent
+uniform launches from flat. For a constant $c > 0$ depending on the
+model, their maximum satisfies
+\begin{equation}\label{E:graph-ffk}
+  \mathbb{P}\{|M_n-\E M_n|>y\}\le 2\exp\left(-\frac{cy^2}{2n}\right)
+  \qquad(n\ge1,\ y>0).
+\end{equation}
+Their separate strong law
+\cite[(3.33)]{fleurke.formentin.ea:11:dependent} gives
+$M_n/n\to\beta_L$ almost surely. In their normalization the profile
+is seen from its maximum. They express $\beta_L$ as one minus the
+equilibrium probability that exactly one coordinate of this relative
+profile changes at a launch. For uniform launches the limit is
+$\gamma/L$ in~\eqref{E:braun-law}.
+We combine the maximum estimate of Fleurke, Formentin and
+K\"ulske with Lemma~\ref{L:graph-range} to control one column.
+
+%
+%
+\begin{lemma}[Column estimates, given the two imports above]\label{L:graph-tail}
+  Fix a ring $L > w$ and a supported rectangle $(w,\rectheight)=(2,2)$ or
+  $(4,1)$. When $w<L\le2w-1$, also allow any independent mixture
+  of S and E on that rectangle with a fixed law. From the empty
+  start, for every column $i$,
+  \[
+    \frac{H_L^{[n]}(i)}{n/L}\longrightarrow v_L,\qquad
+    \frac{H_{L,t}(i)}{t}\longrightarrow v_L,\qquad
+    v_L=\rectheight L\beta_L=\rectheight\gamma ,
+  \]
+  almost surely and in $L^1$ as $n \to \infty$ and $t \to \infty$,
+  respectively. There are positive constants $C, c, C'$ depending on
+  the graph and rectangle such that for $r\ge0$,
+  \begin{align}
+    \mathbb{P}\{|H_L^{[n]}(i)-\E H_L^{[n]}(i)|>r\}
+    &\le C\exp(-cr^2/n) &&(n\ge1),\label{E:graph-count-tail}\\
+    \mathbb{P}\{|H_{L,t}(i)-\E H_{L,t}(i)|>r\}
+    &\le C\exp\left(-\frac{cr^2}{1+t+r}\right) &&(t\ge0).
+    \label{E:graph-time-tail}
+  \end{align}
+  In particular, $\Var H_{L,t}(i)\le C'(1+t)$.
+\end{lemma}
+
+\begin{proof}
+  Pass first from the graph maximum to one column. To bound
+  deviations compare with the same centre at a fixed count,
+  then control its change at a random count. Constants may
+  depend on the graph and rectangle.
+
+  \medskip
+  \noindent\textit{Step 1.~}By~\eqref{E:rectangle-envelope},
+  \begin{equation}\label{E:graph-gap}
+    0\le \rectheight M_n-H_L^{[n]}(i)\le \rectheight R_n .
+  \end{equation}
+  For every $\varepsilon > 0$, \eqref{E:graph-range} makes the
+  probabilities of $R_n>\varepsilon n$ summable. Thus, $R_n/n\to0$
+  almost surely. The strong law for $M_n$ gives the first limit,
+  also in $L^1$ since $H_L^{[n]}(i)\le \rectheight n$. At Poisson time
+  $N_t/t \to L$ almost surely and $\E(N_t/t)^2=L^2+L/t$ is bounded
+  for $t\ge1$. This gives the second limit and uniform integrability
+  of the normalized heights.
+
+  \medskip
+  \noindent\jumpmark{step.L-graph-tail.2}\textit{Step 2.~}At fixed count use
+  $b_n=\rectheight\,\E M_n$. By~\eqref{E:graph-gap},
+  \eqref{E:graph-ffk} and~\eqref{E:graph-range},
+  \[
+    \mathbb{P}\{|H_L^{[n]}(i)-b_n|>r\}
+    \le 2e^{-c r^2/(8\rectheight^2 n)}+C e^{-c' r/(2\rectheight)}
+    \qquad(r>0).
+  \]
+  Both the height and $b_n$ lie in $[0,\rectheight n]$, so we need only
+  $r\le\rectheight n$. There $r\ge r^2/(\rectheight n)$, giving
+  $C e^{-cr^2/n}$ for the sum. Since the true mean differs from
+  $b_n$ by at most $\rectheight\sup_j\E R_j<\infty$, use $r/2$
+  above twice this bound and enlarge $C$ below it. This gives
+  \eqref{E:graph-count-tail}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Pass to Poisson time.
+  Put $\lambda=Lt$, $k=\lfloor\lambda\rfloor$, $N = N_t$.
+  One launch changes $M_n$ by at most one. Thus,
+  $|b_j-b_k|\le\rectheight|j-k|$. Since $\E|N-\lambda|\le\sqrt\lambda$,
+  conditioning gives
+  \[
+    |\E H_{L,t}(i)-b_k|\le C+\rectheight(1+\sqrt\lambda).
+  \]
+  On $|N-\lambda|\le r/(4\rectheight)$ the second shift
+  $|b_N-b_k|$ is at most $r/4+\rectheight$. For
+  $r\ge A\sqrt{1+t}$ with $A$ large enough the two shifts
+  total at most $r/2$. Apply \hyperlink{jump.step.L-graph-tail.2}{Step~2} about $b_N$ at $r/2$
+  for $0<N\le\lambda+r/(4\rectheight)$ in this event. The bound is
+  \[
+    C\exp\left(-\frac{cr^2}{4(\lambda+r/(4\rectheight))}\right).
+  \]
+  At count zero the height equals $b_0 = 0$.
+
+  To bound the complementary event, use the power series for
+  $0 < \theta < 1$,
+  \[
+    \log\E e^{\pm\theta(N-\lambda)}
+    =\lambda(e^{\pm\theta}-1\mp\theta)
+    \le\frac{\lambda\theta^2}{2(1-\theta)} .
+  \]
+  At $x=r/(4\rectheight)$ take $\theta=x/(\lambda+x)$ to get
+  $\mathbb{P}\{|N-\lambda|>x\}\le2e^{-x^2/(2(\lambda+x))}$
+  when $\lambda > 0$. At $\lambda = 0$ the count is deterministic.
+  Combining gives \eqref{E:graph-time-tail}. For smaller $r$,
+  $r^2/(1+t+r)\le A^2$, so enlarge $C$.
+
+  Finally, integrate \eqref{E:graph-time-tail}. Since
+  $1+t+r\le2\max(1+t,r)$,
+  \[
+    \Var H_{L,t}(i)
+    \le 2C\int_0^{1+t} r e^{-cr^2/(2(1+t))}\,dr
+    +2C\int_{1+t}^\infty r e^{-cr/2}\,dr=O_L(1+t).
+  \]
+  This proves Lemma~\ref{L:graph-tail}.
+\end{proof}
+
+For these rectangles $\beta_L$ is the graph speed per launch
+and $v_L$ the column speed per unit of Poisson time. In the
+notation of Lemma~\ref{L:height-rate}, \eqref{E:rectangle-variance}
+gives
+\[
+  \gamma_L=v_L/L=\rectheight\beta_L,\qquad
+  \sigma^2(L)=\rectheight^2\sigma_B^2 .
+\]
+Lemma~\ref{L:ring-speed} uses the same $v_L$ for a general jar.
+The constants here can deteriorate with $L$. The reset word alone
+has probability $L^{-2L}$. Chapter~\ref{S:upper-bound} takes a
+different route to an upper bound uniform in the circumference.
+
+\newpage
+\begin{table}[htbp]
+  \begin{minipage}{\linewidth}
+    Which height should a simulation compare with a source observable?
+    The following cases of~\eqref{E:anchor-envelope} and~\eqref{E:rectangle-envelope} give the conversion at a common time
+    or launch count within each pair of models.
+
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+      \textcolor{sea}{\bfseries Mark} &
+      \textcolor{sea}{\bfseries Anchor process} &
+      \textcolor{sea}{\bfseries Column height at $i$}\\
+      Single cell, E & Line, Penrose & $\xi_t(i)$\\
+      Upright bar, E & Line, Penrose & $4\xi_t(i)$\\
+      Square, S & Cycle & $2\max\{B_{i-1},B_i\}$\\
+      Horizontal bar, S & Third power of cycle & $\max_{0\le j<4}B_{i-j}$
+    \end{tabular*}
+    \end{center}
+    \caption[Converting anchor heights to column heights for four marks]
+    {Converting the anchor heights of Penrose and Braun
+    to column heights by Lemmas~\ref{L:anchor-envelope}
+    and~\ref{L:rectangle-envelope}, respectively.}
+    \label{Tab:anchor-column}
+  \end{minipage}
+\end{table}
+
+\readinghead{From the anchor to the column}
+For the supported square, doubling the graph maximum gives the
+highest column. To recover a particular column we need the two
+neighbouring anchor values in Table~\ref{Tab:anchor-column}.
+The speed calculation in Lemma~\ref{L:graph-tail} also uses the
+clock. In one unit of Poisson time the ring receives $L$ launches
+on average, so the column speed for this square is $2L\beta_L$.
+
+Can we find a speed when successive pieces have different shapes?
+Chapter~\ref{S:speeds} returns to the paths of
+Lemma~\ref{L:graphical} and asks the question on both the ring
+and the line.

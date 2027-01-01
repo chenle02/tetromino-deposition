@@ -1,0 +1,30 @@
+% Chapter 19, conditioning in E:mix-n-33-8.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \draw (0,1.02) rectangle (5.2,1.86);
+    \filldraw[draw=black,fill=sea!13,thick] (5.2,1.02) rectangle (12.6,1.86);
+    \node at (2.6,1.44) {\strut fresh clocks};
+    \node at (8.9,1.44) {\strut given clocks};
+    \foreach \x/\age in {0/0,5.2/T,12.6/{r=T+L}}
+    \node[above=2pt] at (\x,1.86) {\strut$\age$};
+    \node at (1.68,.27) {start};
+    \draw[->] (7.98,1) -- (7.98,.61);
+    \node at (7.98,.27) {offer at the cut};
+    \draw (0,-.17) -- (12.6,-.17);
+    \draw (3.36,-.17) -- (3.36,-2.96);
+    \foreach \y/\a in {-.64/{-m},-1.57/0,-2.5/m}{
+    \node at (1.68,\y) {$\a$};
+    \node at (4.96,\y) {$F_L(z-1)$};
+    \node at (7.2,\y) {$F_L(z)$};
+    \node at (9.44,\y) {$F_L(z+1)$};
+    \node at (11.69,\y) {$\cdots$};
+    }
+  \end{tikzpicture}
+  \caption[The suffix fixes the list of offers]{%
+    Ages increase along the backward path. We condition only on
+    the clocks in the shaded interval. For each integer $|z|\le K\stickyspan_T$ the free
+    score $F_L(z)$ is the same offer for every start $i \in I$.
+    The table shows three rows and three consecutive columns of~\eqref{E:mix-n-33-8}. No good event enters the conditioning.}
+  \label{F:mix-offers}
+\end{figure}

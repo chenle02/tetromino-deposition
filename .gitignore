@@ -1,0 +1,16 @@
+# What a build of the book leaves in paper/.
+/paper/main.aux
+/paper/main.bbl
+/paper/main.blg
+/paper/main.fdb_latexmk
+/paper/main.fls
+/paper/main.idx
+/paper/main.ilg
+/paper/main.ind
+/paper/main.lof
+/paper/main.log
+/paper/main.lot
+/paper/main.out
+/paper/main.ptc
+/paper/main.toc
+/paper/main.synctex.gz

@@ -1,0 +1,1095 @@
+\chapter{Passage times, heights and speeds}\label{S:upper-bound}
+
+A single cell can bring a low column level with a much taller
+neighbour. How can we control fluctuations when one launch can
+produce such a large jump? On a ring we can change the observable.
+Reverse the order of the launches and transpose their matrices.
+The height at the origin becomes a maximum grown from one seed.
+This maximum rises by at most four in a launch.
+
+\readinghead{A first reading}
+Start with the matrix of one launch in~\eqref{E:launch-matrix}.
+Lemma~\ref{L:transpose} gives the law at one time. Follow the
+maximum in the transposed process until it first reaches level
+$m$ or higher. Several levels can have the same passage time.
+Lemma~\ref{L:inversion} turns these times back into a height.
+At Poisson time $t$, Lemma~\ref{L:ring-upper} bounds the
+variance at the origin by $C(t+1)/p_*$, where $p_*$ is the
+least positive mark probability. It also gives a tail bound.
+The constants are independent of the ring.
+Lemma~\ref{L:line-upper} takes both bounds to the line.
+For the speed on a ring allow the weights to be
+real in Section~\ref{S:real-passage}. Lemma~\ref{L:velocity-comparison}
+then bounds the errors at finite times and finite circumferences
+for positive interacting mass and bounded slopes. Slope zero
+gives the comparison of the two flat surfaces.
+
+%
+%
+%
+\paragraph*{Imported comparison.}
+In his preprint~\cite[Theorem~1.1, (2)--(3)]{sudijono:26:linear},
+Sudijono uses duality and a passage-time argument based on
+the martingale of Aldous~\cite[proof of Lemma~1.1]{aldous:16:weak}.
+In arXiv \texttt{2609.24056v1}, start flat on $\Z^\spacedimension$ and at each
+independent rate-one clock ring at $x$ replace $f(x)$ by
+\[
+  \max\bigl\{f(x)+1,\ \max_{\|y-x\|_1=1}f(y)\bigr\}.
+\]
+For each $\spacedimension\ge1$ there are $c_\spacedimension,C_\spacedimension>0$ such that, with $X=f(t,0)$,
+for $t\ge1$ and $r\ge0$,
+\[
+  \mathbb{P}\{|X-\E X|\ge r\}
+  \le C_\spacedimension\exp\left(-\frac{c_\spacedimension r^2}{t+r}\right),
+  \qquad \Var X\le C_\spacedimension t .
+\]
+In dimension one this is exactly the single cell under E by
+Lemma~\ref{L:landing}. We cite the theorem for comparison only.
+We adapt Sudijono's passage-time argument to both rules and their mixtures.
+A mark can have small probability, and one launch can carry the
+maximum past several levels at once.
+
+\section{One column and one seed}\label{S:transpose}
+
+For the single cell compare the delayed duality of
+Penrose~\cite[Section~2]{penrose:08:growth} and the seed construction
+in Sudijono's preprint~\cite[Section~2]{sudijono:26:linear}.
+We reverse the order of the launches and transpose each matrix.
+
+Fix a jar $\mu$ and an integer $L\ge3$ larger than every width of
+positive probability. Use $C_L$ with the clocks of
+Section~\ref{S:jar-clock}. The forward profile starts at zero.
+Write $\mathsf{M}=\mathsf{M}(a,g)$ for the matrix of~\eqref{E:launch-matrix} at
+anchor $a$ with mark $g$. We use $M_t$ for a maximum.
+Compare the two simultaneous updates
+\begin{equation}\label{E:transpose}
+  H'(x)=\max_z\{\mathsf{M}_{xz}+H(z)\},\qquad
+  \eta'(z)=\max_x\{\eta(x)+\mathsf{M}_{xz}\}.
+\end{equation}
+Start the second process from a single seed. At Poisson time
+$t$ follow its highest value,
+\begin{equation}\label{E:transpose-seed}
+  \eta_0(0)=0,\qquad\eta_0(z)=-\infty\ (z\ne0),\qquad
+  M_t=\max_z\eta_t(z).
+\end{equation}
+A summand of $-\infty$ makes the sum $-\infty$.
+The transposed update sends values from rows to columns. It can
+raise several sites even for a single cell under E.
+
+%
+\begin{lemma}[One-time duality]\label{L:transpose}
+  With independent uniform anchors, for each fixed integer $n\ge0$,
+  \[
+    H_L^{[n]}(0)\ \stackrel{\rm law}{=}\ \max_z\eta^{[n]}(z).
+  \]
+  With independent rate-one Poisson clocks at the anchors, for
+  each fixed real $t\ge0$,
+  \[
+    H_{L,t}(0)\ \stackrel{\rm law}{=}\ M_t,\qquad M_t=\max_z\eta_t(z).
+  \]
+  These are identities of scalar marginals at one observation time.
+\end{lemma}
+
+\begin{proof}
+  For a fixed word of matrices $\mathsf{M}_1,\ldots,\mathsf{M}_n$, the height at
+  the origin is the largest entry of row $0$ of the max-plus
+  product $\mathsf{M}_n\cdots \mathsf{M}_1$. Transposition takes that row to column
+  $0$ of $\mathsf{M}_1^\top\cdots \mathsf{M}_n^\top$. Applying this product to the
+  seed selects precisely that column. Hence, the two maxima agree
+  when the transposed updates use the reversed word. This also
+  holds for the empty word.
+
+  Reversal preserves the law of the independent identically
+  distributed launches. By the clock calculation in the proof of
+  Lemma~\ref{L:ring-speed}, conditional on $N_t = n$ the Poisson
+  launches have the same word law. Average over $n$. The reversal
+  depends on the observation time, so the argument gives no joint
+  identity at several times.
+  This proves Lemma~\ref{L:transpose}.
+\end{proof}
+
+\section{Mean time remaining}\label{S:remaining-time}
+
+As in Sudijono's Section~4 we follow Aldous in using the
+mean time remaining.
+
+From here on use Poisson time, with fresh independent marks of law
+$\mu$ independent of the clocks. Define, for integers $m\ge0$,
+\begin{equation}\label{E:passage-level}
+  T_m=\inf\{s\ge0:M_s\ge m\},\qquad a_m=\E T_m,\qquad
+  p_*=\min_{g:\,\mu(g)>0}\mu(g).
+\end{equation}
+Here $m$ is a height level. In particular, $T_0 = a_0 = 0$.
+We will use two sets of matrix
+hypotheses to distinguish which estimates require locality.
+
+\paragraph*{Entry bounds.}
+Allow a finite mark law and matrices at $(a,g)$ whose entries are
+$-\infty$ or integers in $[-3,4]$. Require a nonnegative diagonal
+and $\mathsf{M}_{aa}\ge1$. The deposition matrices satisfy these bounds.
+Indeed, $0\le \piecetop_j\le3$ and each finite $b_\contactrule(c)$ belongs to $[-4,0]$.
+On the footprint, $b_\contactrule(j)\ge-\piecebottom_j$ and $\piecebottom_j\le \piecetop_j$ give
+a diagonal entry of at least one in~\eqref{E:launch-matrix}.
+Taking the largest coefficient at coincident residues preserves
+these bounds. Every other row is an identity row.
+
+%
+%
+%
+\paragraph*{Imported finite-chain inequality.}
+Let $T$ be the first hit of a fixed subset by a continuous-time
+Markov chain on a finite state space. Suppose $u(f)=\E_f T$ is
+finite in every state and $u(f')\le u(f)$ on each possible transition
+$f \to f'$. For each fixed initial state, Aldous
+\cite[Lemma~1.1, p.~926]{aldous:16:weak} gives
+\begin{equation}\label{E:aldous}
+  \Var T\le \E T\ \max_{f\to f'}\{u(f)-u(f')\}.
+\end{equation}
+The journal numbering is used here. This is Lemma~1 in
+arXiv \texttt{1604.06418v1}.
+
+We adapt the calculation of the drops in~\cite[(17)]{sudijono:26:linear}
+to the rates of the marks.
+
+%
+\begin{lemma}[Passage-time variance, given Aldous's lemma]\label{L:passage-variance}
+  For every jar on every admissible ring and every integer $m\ge1$,
+  the time $T_m$ has finite second moment and
+  \begin{equation}\label{E:passage-variance}
+    \Var T_m\le a_m/p_* .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Freeze the process at $T_m$. We check \eqref{E:aldous} using
+  only the entry bounds. The diagonal makes each coordinate
+  nondecreasing. The maximum gains at most four per launch.
+  The least finite value starts at zero and can fall only when
+  a new coordinate becomes finite. There are at most $L - 1$
+  such falls, each of size at most three. Thus, even at the hit,
+  \[
+    \eta(x)>-\infty
+    \quad\Longrightarrow\quad
+    \eta(x)\in[-3(L-1),m+3]\cap\Z .
+  \]
+  Hence, the stopped chain has finitely many reachable states.
+
+  From any such state $f$ the origin has value at least zero
+  and gains at least one at each ring of its clock until the hit.
+  The wait for $m$ points of this rate-one clock bounds the
+  remaining time, giving a finite second moment and $u(f)\le m$.
+  Couple two ordered profiles with common future launches up to
+  the first hit by either copy. Since \eqref{E:transpose} preserves
+  order, the larger copy hits no later.
+
+  Index the launches by $i=(a,g)$ with rate $p_i=\mu(g)>0$.
+  In a state $f$ before the hit, let $f_i$ be its update.
+  By the coupling $\delta_i=u(f)-u(f_i)\ge0$ since $f_i \ge f$.
+  Condition on the first launch, including unchanged states.
+  Then
+  \[
+    u(f)=1/L+\sum_i(p_i/L)u(f_i).
+  \]
+  Subtract and use $\sum_i p_i=L$ to obtain
+  \begin{equation}\label{E:time-drops}
+    \sum_i p_i\delta_i=1,\qquad
+    0\le\delta_i\le1/p_i\le1/p_*,\qquad
+    \sum_i p_i\delta_i^2\le1/p_* .
+  \end{equation}
+  The last inequality follows by bounding one factor of each
+  square. Apply \eqref{E:aldous} to the stopped chain and use the
+  bound on each drop.
+  This proves Lemma~\ref{L:passage-variance}.
+\end{proof}
+
+Sudijono's unit bound in~\cite[(17)]{sudijono:26:linear} uses unit
+rates. The following example rules out extending that step to
+all mixtures.
+
+%
+\begin{remark}[A unit bound for all mixtures, refuted]\label{R:unit-drop}
+  A mixture can violate the bound $\delta_i\le1$ on each drop
+  in mean remaining time. Take the single cell and the upright
+  bar \texttt{i.01} under S
+  with both probabilities positive. Only the origin can grow
+  from the seed. For $m = 4$ we have $u(\eta_0)>1$ since the first
+  origin launch takes mean time one and a single cell misses the
+  target. An upright bar there from the seed reaches four at
+  once, so its drop in $u$ exceeds one.
+\end{remark}
+
+\section{How far apart are the levels?}\label{S:passage-spacings}
+
+Several levels can have the same first passage time
+(Figure~\ref{F:passage-overshoot}). Even after allowing for this
+overshoot, a fast path could start from any site reached by
+the time of the first hit. We need a bound on the number of
+such sites that stays useful as $L$ grows.
+We adapt the spacing argument of Sudijono~\cite[Lemma~5.1]{sudijono:26:linear},
+allowing one hit to cross several levels. In Remark~\ref{R:unit-drop}
+a single launch of the upright bar under S reaches level four
+from the seed. For the count of fast
+paths compare Penrose~\cite[Section~4]{penrose:08:growth} and
+Sudijono~\cite[Section~3]{sudijono:26:linear}.
+
+\paragraph*{Locality.}
+For the spacing estimate assume in addition that the matrices
+are translates of one matrix per mark. A mark of width
+$1\le w=w(G_g)\le4$, $w < L$, has identity rows outside the footprint
+$a+\{0,\ldots,w-1\}$. Each row inside has diagonal at least one
+and all its finite entries in columns $a+\{-1,\ldots,w\}$.
+The deposition matrices have this form by
+Lemma~\ref{L:landing}. Recall the mean width $\bar{w}$
+from Section~\ref{S:jar-clock}. Write
+\[
+  D=288,\qquad B_m=7+4\log(1+64m).
+\]
+
+%
+\begin{lemma}[Overshoot and mean spacings]\label{L:passage-spacings}
+  Under the entry and locality hypotheses, for the transposed
+  process from one seed, every integer $m\ge0$ satisfies
+  $a_m < \infty$ and $m \le M_{T_m} \le m + 3$ almost surely.
+  For integers $m\ge0$ and $k\ge1$,
+  \begin{equation}\label{E:passage-spacings}
+    \frac{k-B_m}{D}\le a_{m+k}-a_m\le\frac{k}{\bar{w}}.
+  \end{equation}
+\end{lemma}
+
+\begin{prooflemma}[Sites at a hit and steps in fresh time]\label{L:passage-counts}
+  On $C_L$, $L\ge3$, start the transposed process
+  \eqref{E:transpose} from zero at 0 and $-\infty$ elsewhere.
+  Use independent rate-one Poisson clocks at the anchors with
+  fresh independent marks of finite law $\mu$. Assume the entry
+  bounds of Section~\ref{S:remaining-time} and the locality
+  conditions of Section~\ref{S:passage-spacings}. Recall $\bar{w}=\E_\mu w$.
+
+  For integers $m\ge0$ let $J_m$ be the launch index at $T_m$
+  in~\eqref{E:passage-level}, with $J_0 = 0$. Write $R_j$ for
+  the greatest ring distance from 0 of any site with finite value
+  after $j$ launches and $S_m=\{x:\eta_{T_m}(x)>-\infty\}$.
+  Then $\E J_m\le mL/\bar{w}$ and
+  \begin{equation}\label{E:passage-support}
+    \E R_{J_m}\le\frac{32\bar{w}}{L}\E J_m\le32m,
+    \qquad \E|S_m|\le1+64m .
+  \end{equation}
+
+  In a fresh interval of length $s\ge0$ start at any fixed site.
+  Read launches in time order. Skip or step from $x$ to $x-j+c$
+  at anchor $x - j$, with $0\le j\le3$ and $-1\le c\le4$ integers.
+  Ignore the marks. With $N$ the number of launches and $Q_s$
+  the largest possible step count, for integers $q\ge1$,
+  \begin{equation}\label{E:transpose-depth}
+    \mathbb{P}(Q_s\ge q)
+    \le \E\binom{N}{q}(24/L)^q
+    =\frac{(24s)^q}{q!}\le e^{72s-q}.
+  \end{equation}
+  All constants are uniform in $L$ and the mark law.
+\end{prooflemma}
+
+\begin{proof}
+  First bound the support by following its outermost sites.
+  Then count prescribed sequences of steps from a single site.
+
+  \medskip
+  \noindent\textit{Step 1.~}A launch covers a given site with
+  probability $\bar{w}/L$ since $w < L$. Each cover of 0 adds
+  at least one there. Waiting for $m$ covers gives
+  $\E J_m\le mL/\bar{w}$.
+
+  By locality, a site newly finite is reached from a covered finite row
+  at distance at most four. Thus, $0\le R_{j+1}-R_j\le4$.
+  To increase the radius we must cover one of at most eight sites
+  at distances in $(R_j-4,R_j]$. Given the prefix $\mathcal{F}_j$,
+  \[
+    \E[R_{j+1}-R_j\mid\mathcal{F}_j]\le4\cdot8\bar{w}/L .
+  \]
+  The event $J_m > j$ is known then. Summing gives
+  \[
+    \E R_{J_m}=\sum_{j\ge0}\E[\mathbf1_{\{J_m>j\}}(R_{j+1}-R_j)]
+    \le(32\bar{w}/L)\E J_m .
+  \]
+  Now use $|S_m|\le1+2R_{J_m}$.
+
+  \medskip
+  \noindent\textit{Step 2.~}As in~\eqref{E:chain}, there are
+  $24$ offset pairs per step. Given the Poisson count $N$
+  of mean $Ls$, choose $q$ indices in increasing order and
+  prescribe the pairs. This fixes the anchors with probability
+  $L^{-q}$ even when residues repeat. Count prefixes and use
+  \[
+    \E\binom Nq=\frac{(Ls)^q}{q!},\qquad
+    \frac{(24es)^q}{q!}\le e^{24es}\le e^{72s}.
+  \]
+  This proves Lemma~\ref{L:passage-counts}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:passage-spacings}]
+  Waiting for covers gives the upper bound. For the lower
+  bound count paths that could make up the gap after the overshoot.
+
+  \medskip
+  \noindent\textit{Step 1.~}By Lemma~\ref{L:passage-counts}
+  and independence of waiting times and launches,
+  \[
+    a_m=\E J_m/L\le m/\bar{w} .
+  \]
+  For $m\ge1$ the hit raises the maximum by at most four
+  from an integer below $m$, so $m \le M_{T_m} \le m + 3$.
+  At $m = 0$ use the seed.
+
+  On $J_m = j$, conditioning on the first $j$ triples of waiting
+  time, anchor and mark leaves a fresh independent sequence.
+  Sum over $j$. At the hit pick a maximizer by a fixed site
+  order. Waiting for $k$ covers there gives
+  \[
+    a_{m+k}-a_m\le\frac1L\,\frac{kL}{\bar{w}}
+    =\frac{k}{\bar{w}},
+  \]
+  the upper bound in~\eqref{E:passage-spacings}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Bound the chance of a fast path.
+  A transposed path takes a finite entry from row $x$ to column
+  $z$. Outside the footprint this is a stay of weight zero.
+  Count every covered row, even if $z = x$. Each counted step
+  gains at most four and is allowed in Lemma~\ref{L:passage-counts}.
+
+  Put $\Delta=T_{m+k}-T_m$. On $\Delta \le s$ some path from
+  $S_m$ gains at least $k - 3$ in time $s$, by expansion of the
+  maxima and the overshoot bound. For $k > 3$ apply
+  \eqref{E:transpose-depth} with $q=\lceil(k-3)/4\rceil$,
+  conditional on the history through $J_m$. Sum over $S_m$
+  and use \eqref{E:passage-support} to get
+  \[
+    \mathbb{P}(\Delta\le s)\le(1+64m)\exp\{72s-(k-3)/4\}.
+  \]
+  For $k\le3$ the right side is at least one. Write
+  $h=(k-3)/4-\log(1+64m)$. If $h > 0$,
+  \[
+    \E\Delta\ge\int_0^{h/72}(1-e^{72s-h})\,ds
+    =\frac{h-1+e^{-h}}{72}.
+  \]
+  Thus, in all cases $\E\Delta\ge(h-1)/72=(k-B_m)/D$.
+  This proves Lemma~\ref{L:passage-spacings}.
+\end{proof}
+
+\Needspace{26\baselineskip}
+\input{figures/05-passage}
+
+\section{Two tails for a passage time}\label{S:passage-tails}
+
+To invert the passage times we need to control early and late
+hits at many different levels. The two bounds on drops in~\eqref{E:time-drops} let us use the same exponential estimate
+for both events.
+We adapt the exponential martingale argument in the proof
+of Sudijono's Proposition~4.1 to the weighted drops.
+
+%
+\begin{lemma}[Early and late hits]\label{L:passage-tails}
+  Assume the entry bounds of Section~\ref{S:remaining-time}.
+  For the transposed process from the seed and every integer
+  $m\ge1$, the mean $a_m$ is finite. For deterministic $s,d\ge0$
+  and $0\le\theta\le p_*$,
+  \begin{equation}\label{E:passage-tails}
+    \begin{aligned}
+      a_m\ge s+d &\quad\Longrightarrow\quad
+      \mathbb{P}(T_m\le s)\le\exp(-\theta d+\theta^2s/p_*),\\
+      a_m\le s-d &\quad\Longrightarrow\quad
+      \mathbb{P}(T_m\ge s)\le\exp(-\theta d+\theta^2s/p_*).
+    \end{aligned}
+  \end{equation}
+  In either line one may use $e^{-p_*d^2/(4s)}$ if $s > 0$ and
+  $0\le d\le2s$, and $e^{-p_*(d-s)}$ if $d\ge2s$.
+\end{lemma}
+
+\begin{proof}
+  One stopped exponential will give both tails. We check the
+  conditional drift, then choose the sign for each event.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use the entry bounds alone.
+  By the proof of Lemma~\ref{L:passage-variance} the stopped
+  chain is finite, $u \le m$ and~\eqref{E:time-drops} holds.
+  For $|\lambda|\le p_*$ and $\tau=s\wedge T_m$ put
+  \[
+    Z_s=\exp\left\{\lambda\bigl(\tau+u(\eta_\tau)-a_m\bigr)
+    -\lambda^2\tau/p_*\right\}.
+  \]
+  This starts at one and stays constant after the hit. In a
+  state $f$ before the hit the rate of change of its conditional
+  mean, divided by $Z_s$, is
+  \begin{align*}
+    &\lambda-\lambda^2/p_*+\sum_i p_i(e^{-\lambda\delta_i}-1)\\
+    &\qquad\le\lambda-\lambda^2/p_*-\lambda\sum_i p_i\delta_i
+    +\lambda^2\sum_i p_i\delta_i^2\le0 .
+  \end{align*}
+  Indeed, $|\lambda\delta_i|\le1$, and $e^v\le1+v+v^2$ for
+  $|v|\le1$ by the power series and $e - 2 < 1$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Pass from the drift to the mean.
+  In time $h$ the probabilities of no launch, one launch of
+  type $i$ alone and at least two launches are respectively
+  \[
+    1-Lh+O(h^2),\qquad p_i h+O(h^2),\qquad O(h^2).
+  \]
+  With one launch the possible stop changes the continuous
+  factor by $O(h)$, hence the mean by $O(h^2)$. On bounded
+  time intervals $Z$ is bounded for fixed $m, L, \mu$. Thus,
+  uniformly in time and reachable state, given the past
+  $\mathcal{F}_s$,
+  \[
+    \E[Z_{s+h}\mid\mathcal{F}_s]\le Z_s+O(h^2).
+  \]
+  Sum over equal subdivisions and send the mesh to zero
+  to get $\E Z_s\le1$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Choose the sign. Put
+  $Y=\tau+u(\eta_\tau)-a_m$. Since $u$ vanishes at a hit and
+  is nonnegative before it,
+  \[
+    \begin{array}{llcl}
+      a_m\ge s+d,\quad T_m\le s:&Y=T_m-a_m&\le-d,&\lambda=-\theta,\\
+      a_m\le s-d,\quad T_m\ge s:&Y\ge s-a_m&\ge d,&\lambda=\theta .
+    \end{array}
+  \]
+  In both cases $Z_s\ge e^{\theta d-\theta^2s/p_*}$ on the event
+  in question. Taking expectations gives \eqref{E:passage-tails}.
+  Choose $\theta=p_*d/(2s)$ in the first range of $d$ and
+  $\theta=p_*$ in the second.
+  This proves Lemma~\ref{L:passage-tails}.
+\end{proof}
+
+\section{Returning to height}\label{S:inversion}
+
+Return to the deposition matrices. By~\eqref{E:passage-level},
+the maximum $M_t$ in~\eqref{E:transpose-seed} reaches level $m$
+by time $t$ exactly when $T_m\le t$. It is natural to compare
+$M_t$ with the last level whose \emph{mean} passage time is at
+most $t$. The upper and lower deviations use different indices
+because a hit includes equality with the level.
+
+We adapt the inversion in Sudijono's proof of
+Theorem~1.1~\cite[Section~5]{sudijono:26:linear}. We take the last
+level below or at the time threshold and give a separate bound
+for large deviations.
+
+%
+\begin{lemma}[Inverting the mean passage times]\label{L:inversion}
+  For every jar on every admissible ring take $D = 288$.
+  For each real $t\ge0$ the integer
+  \[
+    \hitlevel(t)=\max\{m\in\Z:m\ge0,\ a_m\le t\}
+  \]
+  exists and satisfies $0\le \hitlevel(t)\le Dt+7$. From the flat start,
+  for every $r\ge0$,
+  \begin{equation}\label{E:inversion}
+    \mathbb{P}\{|H_{L,t}(0)-\hitlevel(t)|\ge r\}
+    \le 3\exp\left(-\frac{p_*r^2}{8D^2(t+1)}\right)+e^{-r/8}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  By~\eqref{E:passage-spacings} from level zero,
+  $a_m\ge(m-7)/D$ for $m\ge1$. Since $a_0 = 0$, the maximum
+  $\hitlevel=\hitlevel(t)$ exists and has the stated bounds. We have
+  $a_\hitlevel\le t<a_{\hitlevel+1}$ even when some consecutive means coincide.
+  At this fixed $t$ Lemma~\ref{L:transpose} lets us work with
+  $M_t$ throughout. Put
+  \[
+    U=t+1,\qquad K=8+4\log(1+64(Dt+8)).
+  \]
+  Then $1 + B_m \le K$ for $0\le m\le \hitlevel+1$.
+
+  \emph{The two thresholds.}
+  Suppose $K<r\le2DU$. Take $j=\lceil r\rceil$ and
+  $d=(r-K)/D$, so $0<d\le2U$. The upper event
+  $M_t\ge \hitlevel+j$ is $T_{\hitlevel+j}\le t$. Measuring from level $\hitlevel+1$
+  in~\eqref{E:passage-spacings} gives
+  \[
+    a_{\hitlevel+j}\ge a_{\hitlevel+1}+\frac{j-1-B_{\hitlevel+1}}D\ge t+d .
+  \]
+  The lower event $M_t\le \hitlevel-j$ is empty if $j>\hitlevel$. Otherwise
+  it is $T_{\hitlevel-j+1}>t$. Measuring up to level $\hitlevel$ gives
+  \[
+    a_{\hitlevel-j+1}\le a_\hitlevel-\frac{j-1-B_{\hitlevel-j+1}}D\le t-d .
+  \]
+  Both spacings use $j-1\ge1$. In~\eqref{E:passage-tails} take
+  $s = t$ and $\theta=p_*d/(2U)\le p_*$. Each event has probability
+  at most $\exp(-p_*d^2/(4U))$. Including $r \le K$ by the trivial
+  bound gives, for $0\le r\le2DU$,
+  \[
+    \mathbb{P}\{|M_t-\hitlevel|\ge r\}
+    \le 2\exp\left(-\frac{p_*(r-K)_+^2}{4D^2U}\right).
+  \]
+  Here $x_+=\max(x,0)$. Since $1+64(Dt+8)\le(1+64D)U$,
+  $\log(1+64D)<10$ and $\log U\le\sqrt U$ for $U\ge1$, we have
+  $K\le52\sqrt U\le D\sqrt U$. Now $(r-K)_+^2\ge r^2/2-K^2$
+  and $2e^{1/4}<3$ give the first term of~\eqref{E:inversion}.
+
+  \emph{Large deviations.}
+  For $r>2DU$ we have $r>\hitlevel$ and $M_t\ge0$, leaving only
+  $M_t\ge \hitlevel+r$. To reach even $r$ from the single seed requires
+  at least $\lceil r/4\rceil$ steps. By~\eqref{E:transpose-depth}
+  this has probability at most $e^{72t-r/4}\le e^{-r/8}$.
+  This proves Lemma~\ref{L:inversion}.
+\end{proof}
+
+As in Sudijono's proof, integrate the height tail. Here we keep
+the dependence on the mark probabilities.
+
+%
+\begin{lemma}[Height on a Poisson ring]\label{L:ring-upper}
+  For every jar and every admissible ring start flat at zero.
+  With $D = 288$ and $C_0=24D^2+128=1\,990\,784$, for all
+  real $t,r\ge0$,
+  \begin{equation}\label{E:ring-upper}
+    \begin{aligned}
+      \Var H_{L,t}(0)&\le \frac{C_0}{p_*}(t+1),\\
+      \mathbb{P}\{|H_{L,t}(0)-\E H_{L,t}(0)|\ge r\}
+      &\le e^4\exp\left(-\frac{p_*r^2}{32D^2(t+1+r)}\right).
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Write $X=H_{L,t}(0)$, $U = t + 1$ and $\hitlevel=\hitlevel(t)$. Integrating
+  \eqref{E:inversion} against $2r\,dr$ on $[0,\infty)$ yields
+  \[
+    \Var X\le\E(X-\hitlevel)^2
+    \le 24D^2U/p_*+128\le C_0U/p_* .
+  \]
+  In particular, $|\E X-\hitlevel|\le\sqrt{C_0U/p_*}$. For
+  $r\ge2\sqrt{C_0U/p_*}$ a deviation of at least $r$ from
+  the mean forces a deviation of at least $r/2$ from $\hitlevel$.
+  By~\eqref{E:inversion} the probability is bounded by
+  \[
+    3\exp\left(-\frac{p_*r^2}{32D^2U}\right)+e^{-r/16}
+    \le4\exp\left(-\frac{p_*r^2}{32D^2(U+r)}\right).
+  \]
+  For smaller $r$, the quantity $p_*r^2/(32D^2(U+r))$ is
+  at most $C_0/(8D^2)<4$, so the claimed bound is at least one.
+  This proves Lemma~\ref{L:ring-upper}.
+\end{proof}
+
+\section{One coupling for all large rings}\label{S:common-clocks}
+
+The stopped chain in~\eqref{E:aldous} used a finite ring. We can
+now let its circumference tend to infinity. Fix a time horizon $t$ and
+compare the \emph{forward} searches for the height at the origin.
+Sudijono~\cite[Sections~3 and~5]{sudijono:26:linear} couples growing
+boxes to the lattice by common clocks and bounds the paths
+that can reach the boundary. We use periodic rings.
+Take the marked clocks of the line and use on each $C_L$ the
+clocks of the representatives
+\[
+  I_L=\{-\lfloor(L-1)/2\rfloor,\ldots,\lfloor L/2\rfloor\}.
+\]
+These are $L$ consecutive integers, so the clocks on each ring
+have the correct joint law. In both spaces start flat at zero.
+Write $D^{(L)}(t)$ for the largest length of a chain
+\eqref{E:chain} from $0$ in $(0,t]$ on $C_L$, with indices
+taken modulo $L$, and $D^{(\infty)}(t)=D_0(0,t)$ on $\Z$.
+
+%
+\begin{lemma}[Agreement up to a fixed time]\label{L:clock-coupling}
+  For each finite $t\ge0$ and integer $k\ge1$, almost surely
+  for every $L>8k$,
+  \[
+    D^{(L)}(t)\wedge k=D^{(\infty)}(t)\wedge k .
+  \]
+  On $\{D^{(\infty)}(t)<k\}$ all these rings give the same height
+  as the line at the origin throughout $[0,t]$. In particular,
+  \begin{equation}\label{E:clock-coupling}
+    \mathbb{P}\{\exists\,L>8k,\ \exists\,s\in[0,t]:
+    H_{L,s}(0)\ne H_s(0)\}\le\frac{(24t)^k}{k!}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Work on the event of Lemma~\ref{L:graphical} with locally
+  finite clocks and no ties. For $L>8k$ we have $[-4k,4k]\cap\Z
+  \subset I_L$.
+
+  First compare chains. Given at most $k$ offset pairs in~\eqref{E:chain}, compute the positions as integers. At step
+  $1 \le h \le k$ the movement is at most four, so
+  \[
+    |x_h|\le4h,\qquad |a_h|\le4(h-1)+3 .
+  \]
+  Each anchor represents its own residue. The same decreasing
+  clock times are available on both domains. Longer chains have
+  prefixes of length $k$, proving equality of the truncated depths.
+
+  Now suppose the common depth is less than $k$. Expand the
+  height at $(0,s)$ for $0 \le s \le t$. At depth $h \le k - 1$ query
+  the latest cover at the current lift $z$. Inspect the clocks
+  at $z - j$ for $0\le j\le3$, keeping points of width greater than $j$.
+  For any predecessor offset $c$,
+  \[
+    |z|\le4h,\quad |z-j|\le4h+3\le4k-1,\quad
+    |z-j+c|\le4(h+1)\le4k.
+  \]
+  Thus, even a query finding no launch agrees. Otherwise the two
+  searches take the same launch, weights and predecessors and
+  continue strictly before that launch. The finite expansions agree.
+
+  This argument holds for all $s$ and all these rings on the same
+  event. By right continuity, discrepancies can be tested at rational
+  times below $t$ and at $t$, over countably many rings. Apply
+  \eqref{E:chain-bound} to the line.
+  This proves Lemma~\ref{L:clock-coupling}.
+\end{proof}
+
+%
+\begin{lemma}[Convergence of moments]\label{L:clock-moments}
+  For finite $t\ge0$, integers $k\ge1$, $L>8k$ and $q\in\{1,2\}$,
+  the moments are finite and
+  \begin{equation}\label{E:clock-moments}
+    \sup_{0\le s\le t}
+    \left|\E[H_{L,s}(0)^q]-\E[H_s(0)^q]\right|
+    \le2\cdot4^q\sum_{j=k}^\infty j^q\frac{(24t)^j}{j!}.
+  \end{equation}
+  At each fixed time the ring means and variances converge to the
+  line means and variances as $L \to \infty$.
+\end{lemma}
+
+\begin{proof}
+  In either space write $N$ for the corresponding depth at $t$
+  and $X_s$ for the height at the origin at time $s$. Then
+  \[
+    \mathbb{P}(N\ge j)\le(24t)^j/j!\quad(j\ge1),\qquad
+    0\le X_s\le4N\quad(0\le s\le t).
+  \]
+  On the line use \eqref{E:chain-bound} and~\eqref{E:flat-depth}.
+  On the ring apply the count of~\eqref{E:transpose-depth} with
+  the indices in decreasing time order. Every backward path in
+  the expansion of the height gains at most four per step and
+  is a chain at horizon $t$. This proves both bounds and
+  finiteness of the moments.
+
+  For $L>8k$, Lemma~\ref{L:clock-coupling} identifies the events
+  $\{N\ge k\}$ in the two spaces. Off that common event the
+  heights agree. On it each contribution to the moment is at most
+  \[
+    4^q\E\bigl[N^q\mathbf{1}_{\{N\ge k\}}\bigr]
+    \le4^q\sum_{j=k}^\infty j^q\frac{(24t)^j}{j!}.
+  \]
+  Add the two bounds. For $L\ge9$ take $k=\lfloor(L-1)/8\rfloor$.
+  The series converges by the ratio test, so its tail vanishes
+  as $L$ grows. Subtract the squared means from the second moments
+  to obtain variance convergence.
+  This proves Lemma~\ref{L:clock-moments}.
+\end{proof}
+
+% Keep the statement and proof of the line bound together.
+\newpage
+%
+\begin{lemma}[Height on the line]\label{L:line-upper}
+  For every jar on $\Z$, with the flat start at zero and independent
+  rate-one marked Poisson clocks, for all real $t,r\ge0$,
+  \begin{equation}\label{E:line-upper}
+    \begin{aligned}
+      \Var H_t(0)&\le\frac{C_0}{p_*}(t+1),\\
+      \mathbb{P}\{|H_t(0)-\E H_t(0)|\ge r\}
+      &\le e^4\exp\left(-\frac{p_*r^2}{32D^2(t+1+r)}\right),
+    \end{aligned}
+  \end{equation}
+  with $D = 288$ and $C_0=1\,990\,784$.
+\end{lemma}
+
+\begin{proof}
+  Fix $t$ and write $X=H_t(0)$ and $X_L=H_{L,t}(0)$ under the
+  common clocks. Variance convergence in Lemma~\ref{L:clock-moments}
+  passes the first inequality of~\eqref{E:ring-upper} to the line.
+
+  Let $r > 0$ and put $\delta_L=|\E X_L-\E X|$. For all large $L$
+  we have $\delta_L<r$. On $X = X_L$, the event $|X-\E X|\ge r$
+  implies $|X_L-\E X_L|\ge r-\delta_L$. Taking
+  $k=\lfloor(L-1)/8\rfloor$ in~\eqref{E:clock-coupling} and
+  applying \eqref{E:ring-upper} gives
+  \[
+    \mathbb{P}\{|X-\E X|\ge r\}\le
+    \frac{(24t)^k}{k!}
+    +e^4\exp\left(-\frac{p_*(r-\delta_L)^2}
+    {32D^2(t+1+r-\delta_L)}\right).
+  \]
+  The first term vanishes and $\delta_L\to0$. The bound is
+  continuous in the threshold, so the limit gives the desired
+  weak inequality even at an atom of $|X-\E X|$. For $r = 0$
+  the estimate is immediate.
+  This proves Lemma~\ref{L:line-upper}.
+\end{proof}
+
+\section{A passage bound with real weights}\label{S:real-passage}
+
+A flat start gives the height itself as the maximum over
+paths. For a tilted start we also need the displacement of
+each path. On the ring two paths can end at the same site
+after different numbers of turns.
+
+On the line, or on a ring with $L\ge6$, use the following
+score. On the ring, repeat each
+launch periodically in integer coordinates, using the \emph{same}
+time and mark at all copies of an anchor. Starting from a specified
+integer representative of the output $x$, trace paths backwards
+for time $t$ and set
+\begin{equation}\label{E:lifted-score}
+  F_t^u(x)=\max_\pi\{\operatorname{wt}(\pi)+u(\pi(0)-x)\}.
+\end{equation}
+The displacement is measured before reducing modulo $L$. The
+score is independent of the representative, since changing it
+shifts the entire path by a multiple of $L$. On the line use
+$F_t^u(x)=I^u_{0,t}(x)$ from~\eqref{E:two-scores}. A nonzero $u$ on a ring describes
+only the auxiliary path score. We start the deposit on the
+ring from a flat profile.
+
+Keep the Poisson clocks. In this section and the next assume
+that the interacting mass $p$ in~\eqref{E:jar-masses} is positive.
+There $p_*$ is the least positive mark probability.
+In Lemma~\ref{L:real-passage}
+the proof uses $p_*>0$ and does not need $p > 0$. On the auxiliary
+cycle $L\ge6$ of~\eqref{E:lifted-score}, start at zero and use
+\[
+  1+\piecetop_j+b_\contactrule(c)+u(c-j)
+\]
+from input $c$ to output $j$, taking the difference of offsets
+before reduction modulo $L$. All finite weights are bounded in
+absolute value by $\omega_u=4(1+|u|)$. The diagonals are unchanged.
+Use the single seed and maximum $M_t$ of~\eqref{E:transpose-seed}
+with these real weights. As in~\eqref{E:passage-level} put
+$T_m=\inf\{t:M_t\ge m\}$ and $a_m=\E T_m$ for integers $m\ge0$.
+We adapt to these real weights the passage argument of
+Sections~\ref{S:transpose}--\ref{S:inversion}, following Aldous~\cite[proof of
+Lemma~1.1]{aldous:16:weak} and Sudijono's
+preprint~\cite[Proposition~4.1 and Lemma~5.1]{sudijono:26:linear}.
+
+%
+\begin{lemma}[Passage for a tilted score]\label{L:real-passage}
+  On this auxiliary cycle with $L\ge6$, at every fixed
+  $t\ge0$ the maximum $M_t$ has the law of $F_t^u(0)$. Put
+  $D=72\omega_u$ and $B_m=\omega_u(2+\log(1+64m))$.
+  Then the level $\hitlevel=\hitlevel(t)=\max\{m:a_m\le t\}$
+  exists, $0\le\hitlevel\le Dt+2\omega_u$, and
+  \begin{equation}\label{E:real-passage}
+    \mathbb{P}\{|M_t-\hitlevel|\ge r\}\le
+    \begin{cases}
+      2\exp\!\left\{-\dfrac{p_*(r-2-B_{\hitlevel+1})_+^2}
+      {4D^2(1+t)}\right\}
+      & 0\le r\le2D(1+t),\\[4pt]
+      e^{-r/(2\omega_u)} & r>2D(1+t).
+    \end{cases}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Use the three steps of Sections~\ref{S:passage-spacings}
+  to~\ref{S:inversion}. Real weights change the overshoot and
+  require separate rounding of the two thresholds. In place
+  of the spacing constants of Section~\ref{S:passage-spacings}
+  we use the $D, B_m$ above. At $u = 0$ we again have $D = 288$
+  and the allowance $B_m$ exceeds that in~\eqref{E:passage-spacings} by one.
+
+  \medskip
+  \noindent\jumpmark{step.L-real-passage.1}\textit{Step 1.~}Condition on the number of launches
+  and reverse and transpose as in Lemma~\ref{L:transpose}.
+  Every cover of a finite site adds at least one there. Thus,
+  the index $J_m$ of the hit satisfies $\E J_m\le mL/\bar{w}$ by
+  waiting at zero. Recall $\bar{w}=\E_\mu w$ from~\eqref{E:jar-means}.
+  After the hit, $k$
+  covers of a maximizer give $a_{m+k}-a_m\le k$.
+
+  The support radius can grow only at a cover of one of at most
+  eight sites in the outer four distance levels, by at most four.
+  Whether the next launch is needed is known before drawing it.
+  For the radius $R$ and support $S$ at the hit this gives
+  \[
+    \E R\le\frac{32\bar{w}}L\E J_m\le32m,\qquad
+    \E|S|\le1+2\E R\le1+64m .
+  \]
+  At the hit the overshoot is at most $\omega_u$. Reaching
+  $m + k$ thus requires depth at least $k/\omega_u-1$ from some
+  site of $S$. Conditional on the prefix, the clocks are fresh.
+  Apply \eqref{E:depth-exponential} to each transposed search
+  over time $s$. For depth $N$ we have $\E e^N\le e^{24es}$, so
+  \[
+    \mathbb{P}\{T_{m+k}-T_m\le s\}
+    \le(1+64m)\exp(72s+1-k/\omega_u).
+  \]
+  Integrating the positive part of one minus this bound yields
+  \[
+    (k-B_m)/D\le a_{m+k}-a_m\le k \qquad(k\ge1).
+  \]
+  With $m = 0$ this gives existence and the claimed bound on $\hitlevel$.
+
+  \medskip
+  \noindent\jumpmark{step.L-real-passage.2}\textit{Step 2.~}Write $U$ for the mean time
+  remaining, denoted by $u$ in Section~\ref{S:remaining-time}.
+  Here $u$ is the tilt. The mean is zero at a hit and at most
+  $m$ by waiting at zero. Coupling the future
+  gives a nonnegative drop $\delta_i$ for a launch of rate $p_i$.
+  Before the hit, conditioning on the first launch gives
+  \[
+    \sum_i p_i\delta_i=1,\qquad
+    \delta_i\le1/p_i\le1/p_*,\qquad
+    \sum_i p_i\delta_i^2\le1/p_*.
+  \]
+  For $|\lambda|\le p_*$, state $\eta$ and $\tau=s\wedge T_m$, put
+  \[
+    Z_s=\exp\{\lambda(\tau+U(\eta_\tau)-a_m)-\lambda^2\tau/p_*\}.
+  \]
+  Before stopping the drift divided by $Z_s$ satisfies
+  \[
+    \lambda-\lambda^2/p_*+\sum_i p_i(e^{-\lambda\delta_i}-1)
+    \le-\lambda^2/p_*+\lambda^2\sum_i p_i\delta_i^2\le0
+  \]
+  by $e^x\le1+x+x^2$ for $|x|\le1$ and $|\lambda\delta_i|\le1$.
+  Even for real states, bounded
+  $U$ and finite total rate give a uniform $O(h^2)$ step error
+  on bounded intervals by separating zero, one and multiple
+  arrivals. Sum and let $h\downarrow0$. Thus, $\E Z_s\le1$.
+  The two choices $\lambda=\pm\theta$ give both bounds of~\eqref{E:passage-tails} for the present $T_m$, $a_m$ and $p_*$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Take $2+B_{\hitlevel+1}<r\le2D(1+t)$.
+  Set $k=\lfloor r\rfloor$ and $d=(r-2-B_{\hitlevel+1})/D$.
+  At the two integer levels, $a_\hitlevel\le t<a_{\hitlevel+1}$ and \hyperlink{jump.step.L-real-passage.1}{Step~1} give
+  \[
+    \begin{aligned}
+      M_t\ge \hitlevel+r&\ \Longrightarrow\ T_{\hitlevel+k}\le t,
+      &a_{\hitlevel+k}-t&\ge(k-1-B_{\hitlevel+1})/D\ge d,\\
+      M_t\le \hitlevel-r&\ \Longrightarrow\ T_{\hitlevel-k+1}>t,
+      &t-a_{\hitlevel-k+1}&\ge(k-1-B_{\hitlevel-k+1})/D\ge d.
+    \end{aligned}
+  \]
+  The second row uses $r\le \hitlevel$ and $\hitlevel-k+1>\hitlevel-r$.
+  Take $\theta=p_*d/(2(1+t))\le p_*$ in \hyperlink{jump.step.L-real-passage.2}{Step~2} and add.
+  The lower event is empty for $r>\hitlevel$ and the bound is trivial
+  for $r\le2+B_{\hitlevel+1}$.
+
+  For $r>2D(1+t)$ only the upper event remains. The depth bound
+  from the seed gives $e^{72t-r/\omega_u}\le e^{-r/(2\omega_u)}$,
+  completing \eqref{E:real-passage}.
+  This proves Lemma~\ref{L:real-passage}.
+\end{proof}
+
+\section{How close is the ring speed?}\label{S:velocity-comparison}
+
+Couple a ring to the line near the origin. For a short enough time
+the same launches usually determine both heights. To use this
+observation for speeds, we need to know how much the mean height
+at that time can fall short of its limiting linear growth. We give
+the comparison for a whole bounded interval of path slopes. The
+flat case is the one that compares the two physical processes.
+
+In this section $D$ denotes the domain. Take $D=\Z$ or
+$D = C_L$ with $L\ge6$. Write $m_D^u(t)=\E F_t^u(0)$ for the mean of
+the score in~\eqref{E:lifted-score}. For the concentration
+estimate we use Lemma~\ref{L:real-passage}, which adapts the
+passage argument in Sudijono's
+preprint~\cite[Sections~4 and~5]{sudijono:26:linear}.
+
+We bound the error in doubling the time and sum over
+successive doublings. For the related problem of centring
+passage times at their limiting rate see
+Kesten~\cite[Section~3]{kesten:93:on}.
+
+%
+%
+\begin{lemma}[Finite ring and finite time]\label{L:velocity-comparison}
+  Suppose $p > 0$. For every $0 \le U < \infty$, uniformly in $|u|\le U$
+  and the domains above, the limit
+  $v_D(u)=\lim_{t\to\infty}m_D^u(t)/t$ exists. There are $C, c > 0$
+  depending only on $\mu, U$ such that, for $t,r\ge0$,
+  \begin{align}
+    \mathbb{P}\{|F_t^u(x)-m_D^u(t)|\ge r\}
+    &\le C\exp\bigl\{-c\min(r^2/(1+t),r)\bigr\},\label{E:score-tail}\\
+    0\le t v_D(u)-m_D^u(t)
+    &\le C\sqrt{(1+t)\log(2+t)},\label{E:score-deficit}\\
+    |v_{C_L}(u)-v(u)|&\le C\sqrt{\frac{\log(2+L)}L}.\label{E:score-bias}
+  \end{align}
+  In particular, with a constant depending only on the jar,
+  \begin{equation}\label{E:flat-bias}
+    |v_L-v(0)|\le C_\mu\sqrt{\frac{\log(2+L)}L}\qquad(L\ge6).
+  \end{equation}
+\end{lemma}
+
+\begin{prooflemma}[Agreement of the lifted scores]\label{L:lifted-agreement}
+  Let $p > 0$, $0 \le U < \infty$, $|u|\le U$, $t\ge0$ and $L\ge6$.
+  For the jar $\mu$ use on $C_L$ the marked line clocks
+  of the representatives $I_L$ of Section~\ref{S:common-clocks}.
+  Write $F_L, F_\infty$ for the scores \eqref{E:lifted-score}
+  at zero at time $t$.
+  For $D=C_L,\Z$ with corresponding score $F$, the following
+  bounds hold with $C_U$ depending only on $U$. Recall the bound $\omega_u$ for one weight.
+  \[
+    0\le m_D^u(t)\le24e\omega_u t,\qquad
+    \|F\|_2\le C_U(1+t).
+  \]
+  For every integer $k\ge1$ with $L>8k+10$,
+  \[
+    \mathbb{P}(F_L\ne F_\infty)
+    \le\mathbb{P}(D^I_0(0,t)\ge k)
+    \le\min\left\{\frac{(24t)^k}{k!},e^{24et-k}\right\}.
+  \]
+  Here $D^I_0(0,t)=D_0(0,t)$ is the backward depth on the line,
+  written $D^{(\infty)}(t)$ in Section~\ref{S:common-clocks}.
+  It is the supremum of the lengths of chains \eqref{E:chain}
+  from zero in $(0,t]$.
+\end{prooflemma}
+
+\begin{proof}
+  On both domains the centred update starts at zero and uses
+  weights
+  \[
+    1+\piecetop_j+b_\contactrule(c)+u(c-j)
+  \]
+  in~\eqref{E:line-update}. The added terms telescope along each
+  path. For $L\ge6$ the at most six consecutive input offsets are
+  distinct modulo $L$, so each step lifts uniquely. A prescribed
+  chain still fixes its sequence of clock anchors modulo $L$,
+  and~\eqref{E:depth-exponential} applies by counting distinct
+  points of the original clocks. All finite
+  step weights have absolute value at most $\omega_u$ and
+  the diagonal choices are unchanged. Thus, \eqref{E:score-depth}
+  holds with the depth $D^{(L)}(t)$ on the ring and
+  $D^{(\infty)}(t)$ on the line. For either depth $D'$ use
+  $\E D'\le24et$ and integrate $\mathbb{P}(D'>24et+r)\le e^{-r}$
+  for $r\ge0$.
+
+  When the line depth is below $k$, the search inspects only
+  anchors at distance at most $4k+4<L/2$, including queries that
+  return no launch. It finds the same marks and the same lifted
+  predecessors on both domains. Apply \eqref{E:depth-exponential}.
+  This proves Lemma~\ref{L:lifted-agreement}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:velocity-comparison}]
+  We transfer concentration at fixed time, sum the doubling
+  errors and compare the means at time proportional to $L$.
+  Constants may depend on $\mu, U$.
+  Lemma~\ref{L:lifted-agreement} uses only the search.
+  Lemma~\ref{L:real-passage} uses finite searches and the
+  clocks, so its bound is available before taking the speed limit.
+
+  \medskip
+  \noindent\jumpmark{step.L-velocity-comparison.1}\textit{Step 1.~}Identify the limit. Suppress $D, u$
+  in $m_D^u$. Follow a maximizing path in the last $t$ units back
+  to time $s$. Its site there is independent of the first block,
+  which gives expected score $m(s)$ at that site by stationarity.
+  Concatenation and Lemma~\ref{L:lifted-agreement} give
+  \[
+    m(s+t)\ge m(s)+m(t),\qquad
+    \lfloor t/h\rfloor m(h)\le m(t)\le24e\omega_u t\quad(h>0).
+  \]
+  Divide by $t$ and take the lower limit at fixed $h$, then the
+  supremum over $h$. This gives $v_D(u)=\sup_{h>0}m(h)/h$. On the line
+  this is $v(u)$ by Lemmas~\ref{L:line-speed} and~\ref{L:velocity-formula}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Prove concentration, first on a cycle.
+  Only this step uses Lemma~\ref{L:real-passage}. Its first
+  assertion identifies the law of $M_t$ with that of $F_t^u(0)$.
+  Write $D_\omega=72\omega_u$ for the constant $D$ in~\eqref{E:real-passage}. With $B_j$ from that lemma the centre
+  $\hitlevel=\hitlevel(t)$ satisfies
+  \[
+    0\le \hitlevel\le D_\omega t+2\omega_u,\qquad 2+B_{\hitlevel+1}\le C_U\sqrt{1+t}.
+  \]
+  For $2(2+B_{\hitlevel+1})\le r\le2D_\omega(1+t)$ the positive part
+  is at least $r/2$. Use a larger prefactor below this threshold
+  and the exponential tail above $2D_\omega(1+t)$. This gives
+  \eqref{E:score-tail} about $\hitlevel$ since the least positive mark
+  mass $p_*$ is fixed. Integration gives
+  $|m(t)-\hitlevel|\le C\sqrt{1+t}$. Split again at twice this error
+  to centre the bound at $m(t)$.
+
+  Fix $t$. Lemma~\ref{L:lifted-agreement} with $L \to \infty$ then
+  $k \to \infty$ gives $\mathbb{P}(F_L\ne F_\infty)\to0$ and convergence
+  of the means by Cauchy--Schwarz. For $r > 0$ apply the cycle bound
+  at $r - \eta$, $0 < \eta < r$. Let $L \to \infty$, then $\eta\downarrow0$.
+  Continuity of the bound gives \eqref{E:score-tail} even at atoms.
+  At zero take $C\ge1$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Sum the errors in doubling the time.
+  For two blocks of length $t\ge1$ use only the later one to find
+  its score $F'$ at zero, backward depth $N$ and possible sites
+  $S$ at the join, in integer coordinates. Each path takes at
+  most $N$ steps, hence
+  \begin{equation}\label{E:score-reach}
+    S\subset[-4N,4N],\qquad |S|\le8N+1,\qquad
+    F_{2t}^u(0)\le F'+\max_{z\in S}F_t^u(z).
+  \end{equation}
+  The two extremes can come from different paths. On a cycle
+  repeated residues in the maximum cause no difficulty.
+
+  Conditional on the later block, use \eqref{E:score-tail} at
+  each $z \in S$ in the independent first block. Since $\E N\le24et$,
+  \[
+    \mathbb{P}\{\max_{z\in S}F_t^u(z)>m(t)+r\}
+    \le C(1+t)\exp[-c\min(r^2/(1+t),r)] .
+  \]
+  Integrate using one up to $K\sqrt{(1+t)\log(2+t)}$.
+  For large fixed $K$ half the exponent absorbs $C(1+t)$
+  beyond this point. The remaining tails cost $O(\sqrt{1+t})$.
+  Thus, $0\le m(2t)-2m(t)\le C\sqrt{t\log(2+t)}$.
+  Put $t_j=2^jt$. Since $m(t_j)/t_j\to v_D(u)$,
+  \[
+    \begin{aligned}
+      v_D(u)-\frac{m(t)}t
+      &=\sum_{j\ge0}\frac{m(2t_j)-2m(t_j)}{2t_j}\\
+      &\le C\sqrt{\frac{\log(2+t)}t}
+      \sum_{j\ge0}2^{-j/2}\sqrt{1+j}.
+    \end{aligned}
+  \]
+  This proves \eqref{E:score-deficit}, using \hyperlink{jump.step.L-velocity-comparison.1}{Step~1} for $t < 1$.
+
+  \medskip
+  \noindent\textit{Step 4.~}Compare the speeds before wraparound.
+  Take $L\ge100$, $t=10^{-5}L$ and $k=\lfloor L/20\rfloor$.
+  Since $L>8k+10$, Lemma~\ref{L:lifted-agreement} gives
+  \[
+    |m_{C_L}^u(t)-m_{\Z}^u(t)|
+    \le\|F_L-F_\infty\|_2\,e^{(24et-k)/2}
+    \le C(1+t)e^{-cL}.
+  \]
+  Apply \eqref{E:score-deficit} on both domains and divide by $t$.
+  This gives \eqref{E:score-bias}, enlarging $C$ for the remaining
+  rings by the bound $v_D(u)\le24e\omega_u$. At zero tilt
+  Lemma~\ref{L:ring-speed} identifies $v_{C_L}(0)=v_L$.
+  This proves Lemma~\ref{L:velocity-comparison}.
+\end{proof}
+
+\paragraph*{The finite-size correction.}
+Equation~\eqref{E:flat-bias} bounds the error in using a ring to
+estimate the flat line speed. Theorem~\ref{T:ring-sign} in
+Section~\ref{S:ring-sign} gives its sign. For one cell at each
+fixed $\alpha > 0$, Theorem~\ref{T:rc-powers} gives
+$v(0)-v_L\asymp L^{-1}$ for large $L$.
+Proposition~\ref{P:rc-speed-limit} gives the leading coefficient
+$\Lambda D/2$ with $D$ and $\Lambda$ as in~\eqref{E:intro-step-variance}
+and~\eqref{E:intro-response}. The fit in~\eqref{E:velocity-fit}
+uses the opposite difference. The order of the correction
+remains open for general interacting jars.
+
+\readinghead{What passage times control}
+Lemma~\ref{L:ring-upper} bounds the variance at a given Poisson
+time independently of the circumference. Passing to the line
+gives the two estimates in~\eqref{E:line-upper}. For the
+upper bound in~\eqref{E:line-variance}, which is uniform
+in the jar, see Lemma~\ref{L:variance-constants}.
+
+For a single cell from a flat start on the line,
+Theorem~\ref{T:power-upper} saves a power of $1+\alpha t$.
+Theorem~\ref{T:mix-order} gives order $t(1+\alpha t)^{-1/3}$
+uniformly in the fraction, hence order $t^{2/3}$ at each fixed
+$\alpha > 0$, as in Theorem~\ref{T:tt-order}. The supported square
+alone and the upright bar alone under E each give order
+$t^{2/3}$ by Theorem~\ref{T:sh-order}. A sublinear bound for
+every interacting jar remains open. Chapter~\ref{S:sublinear}
+gives a sufficient condition.
+
+To get a lower bound we will keep just one piece of information
+about a launch, its position. Chapter~\ref{S:lower-bound} first
+fixes the count and then returns to the Poisson clock.

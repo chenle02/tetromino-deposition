@@ -1,0 +1,3070 @@
+\chapter{Introduction}\label{S:fluctuations}
+
+\input{statements/format}
+
+\bookmarksetup{depth=section}
+\phantomsection
+\section*{How do surfaces grow?}
+\addcontentsline{toc}{section}{How do surfaces grow?}
+\markboth{Introduction}{}
+
+\begin{wrapfigure}{r}{3.8cm}
+  \centering
+  \begin{tikzpicture}[x=0.27cm,y=0.27cm]
+    \drawpiece{clay}{0/0,1/0,1/1,1/2,2/0,2/1,2/2,2/3,2/4,2/5,3/0,3/1,3/2,3/3,3/4,4/0,4/1,
+    4/2,4/3,5/0,6/0,6/1,6/2,6/3,7/0,7/1,7/2,7/3,7/4,8/0,8/1,9/0,10/0,
+    10/1,10/2,10/3,10/4,11/0,11/1,11/2}
+    \draw[ink,semithick] (-0.5,-0.08) -- (12.44,-0.08);
+    \node[below,font=\footnotesize] at (5.97,-0.28) {Forty grains of sand};
+    \begin{scope}[yshift=-2.75cm]
+      \drawpiece{sea}{0/2,1/2,1/4,1/6,2/1,2/2,2/3,2/4,2/5,2/6,3/0,3/1,3/2,3/5,3/6,4/1,4/2,
+      4/3,4/4,5/5,6/0,6/1,6/4,6/5,7/1,7/2,7/3,7/4,7/5,8/4,8/5,9/5,10/0,
+      10/1,10/2,10/3,10/5,11/2,11/3,11/5}
+      \draw[ink,semithick] (-0.5,-0.08) -- (12.44,-0.08);
+      \node[below,font=\footnotesize] at (5.97,-0.28) {The same drops, as snow};
+    \end{scope}
+  \end{tikzpicture}
+\end{wrapfigure}
+Imagine dropping a grain of sand beside a tall pile. It might
+fall all the way to the ground. A flake of wet snow might
+stick to the side of the pile, leaving an empty space below it.
+After many drops, how much does this difference in the landing
+rule matter? Does a rough surface grow rougher for ever?
+What changes if the surface has only a hundred columns?
+
+We can try three rules on the same surface. Take a row of
+columns and drop one unit cell at a time. Measure the height of
+a column to the top of its highest cell. In
+Figure~\ref{F:landing-rules} the chosen column has height one.
+Its neighbours have heights three and zero. Watch where a
+single cell lands.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[x=0.45cm,y=0.45cm]
+    \foreach \offset/\xx/\yy/\name in {
+    0/2/1/Random deposition,
+    10.5/3/0/With surface relaxation,
+    21/2/2/Ballistic deposition}{
+    \begin{scope}[xshift=\offset*0.45cm]
+      \drawpiece{ink}{1/0,1/1,1/2,2/0,5/0}
+      \drawpiece{clay}{\xx/\yy}
+      \draw[ink,semithick] (-1,-0.08) -- (7,-0.08);
+      \draw[clay,dashed,semithick] (2,5) rectangle ++(0.94,0.94);
+      \ifnum\xx=3
+      \draw[clay,->,thick,rounded corners=1pt]
+      (2.47,4.85) -- (2.47,1.47) -- (3.47,1.47) -- (3.47,1.04);
+      \else
+      \draw[clay,->,thick] (2.47,4.85) -- (2.47,\yy+1.04);
+      \fi
+      \node[below,font=\small] at (3,-0.28) {\name};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Three rules for the same drop]{Three rules for the same
+    drop. The outline marks the launch column. The dark cells are
+    already in place. The arrow leads to the new cell.}
+  \label{F:landing-rules}
+\end{figure}
+
+\emph{Random deposition.} The cell falls until it has support
+from below. It lands on the cell already in the chosen column,
+bringing the height to two. Neither neighbour matters.
+
+\emph{Random deposition with surface relaxation.} The cell
+can move one step to a lower neighbour. It chooses the lowest,
+breaking a tie fairly, and stays if neither neighbour is lower.
+In the middle panel of Figure~\ref{F:landing-rules} it settles
+on the floor to the right.
+\mbox{Family~\cite[p.~L442]{family:86:scaling}} introduced random
+deposition with surface relaxation.
+For the fair choice in a tie see Silveira and Aar\~ao
+Reis~\cite[Section~II, Fig.~1(a)]{silveira.aarao-reis:12:langevin}.
+
+\emph{Ballistic deposition.} The cell stops at the first
+contact along an edge, from the side or from below. Here the
+left stack catches it in the third row. The second row in the
+chosen column remains empty. For the rule see
+Sepp\"al\"ainen~\cite[Section~2]{seppalainen:00:strong}.
+
+\paragraph*{What power of time?}
+Start with a flat surface on the integer line and give each
+column an independent rate-one Poisson clock. Each clock
+launches a cell at its own column, as in Figure~\ref{F:clocks}.
+Repeat the experiment and
+compare the heights at a single site at time $t$. If their
+standard deviation grows as a power $t^\beta$, we call
+$\beta$ the growth exponent.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[x=0.45cm,y=0.45cm]
+    \drawpiece{clay}{0/0,1/0,1/1,3/0,5/0,8/0,9/1,10/0,11/0,11/1,13/0}
+    \drawpiece{sea}{2/1,4/0,5/1,6/1,9/0,9/2,10/2,12/0,13/1}
+    \foreach \col/\lev in {2/1,4/0,5/1,6/1,9/0,9/2,10/2,12/0,13/1}{
+    \node[white,font=\footnotesize,inner sep=0pt]
+    at (\col+0.47,\lev+0.47) {$\ast$};
+    }
+    \draw[ink,semithick] (-0.6,-0.08) -- (14.54,-0.08);
+    \node[ink,inner sep=0pt] at (-1.3,-0.08) {$\cdots$};
+    \node[ink,inner sep=0pt] at (15.24,-0.08) {$\cdots$};
+    \foreach \col/\hand in {0/300,1/190,2/340,3/60,4/25,5/305,6/140,
+    7/255,8/260,9/110,10/45,11/215,12/330,13/75}{
+    \draw[ink,semithick] (\col+0.47,-0.7) circle[radius=0.36];
+    \draw[ink,semithick] (\col+0.47,-0.7) -- ++(\hand:0.26);
+    }
+    \draw[ink,densely dashed] (-0.6,4) -- (14.54,4);
+    \foreach \col/\wait in {0/6.1,1/7.6,3/8.2,4/4.9,5/7.4,8/6.4,
+    10/7.1,11/5.8,13/4.7}{
+    \draw[clay,dashed,semithick,fill=clay!15]
+    (\col,\wait) rectangle ++(0.94,0.94);
+    }
+    \foreach \col/\wait in {1/4.5,2/5.6,4/6.7,7/5.2,7/8.4,9/4.3,
+    11/8.5,12/7.2}{
+    \draw[sea,dashed,semithick,fill=sea!15]
+    (\col,\wait) rectangle ++(0.94,0.94);
+    \node[sea,font=\footnotesize,inner sep=0pt]
+    at (\col+0.47,\wait+0.47) {$\ast$};
+    }
+    \draw[ink,->,semithick] (-1.1,4) -- (-1.1,9.6);
+    \node[rotate=90,anchor=south,font=\footnotesize] at (-1.2,6.8)
+    {time until the launch};
+  \end{tikzpicture}
+  \caption[One clock for each column]
+  {One clock for each column. A dashed box is a cell that the clock
+  of its column will launch. Its height above the dashed line is the
+  time until then. As time passes, the boxes come down. When a box
+  reaches the dashed line, its cell is launched and lands at once.
+  A star marks snow, which sticks at the first contact along an edge.
+  The other cells are sand and need support from below.}
+  \label{F:clocks}
+\end{figure}
+
+For random deposition the height counts the arrivals in that
+column. It has the Poisson law of mean $t$, so its standard
+deviation is exactly $\sqrt t$. Barab\'asi and
+Stanley~\cite[Eqs.~(4.4)--(4.5)]{barabasi.stanley:95:fractal}
+obtain the same growth exponent $1/2$ when the total number
+of drops is fixed.
+
+Relaxation tends to fill hollows. Edwards and Wilkinson
+\cite[Eqs.~(2.13) and~(3.1)]{edwards.wilkinson:82:surface}
+describe the smoothing of a granular surface by the heat
+equation with additive noise. For the Edwards--Wilkinson
+equation with white noise see Barab\'asi and
+Stanley~\cite[Eq.~(5.6)]{barabasi.stanley:95:fractal}.
+On the line, after subtracting the mean growth, it reads
+\[
+  \partial_t u=\nu\,\partial_x^2 u+\sigma\xi,\qquad
+  u(0,x)=0,
+\]
+where $\nu,\sigma>0$ and $\xi$ is standard space-time white noise.
+A pulse of noise spreads out according to the heat kernel
+$(4\pi\nu r)^{-1/2}\exp(-x^2/(4\nu r))$ at age $r>0$.
+Its square integrates over space to $(8\pi\nu r)^{-1/2}$.
+The isometry for white noise gives the variance at a point,
+\[
+  \Var u(t,x)=\sigma^2\int_0^t(8\pi\nu r)^{-1/2}\,dr
+  =\frac{\sigma^2}{\sqrt{2\pi\nu}}\sqrt t .
+\]
+The exponent for the standard deviation is now $1/4$.
+This is a prediction for the relaxing lattice rule. For the
+rule and the calculation for the equation see Barab\'asi and
+Stanley~\cite[Sections~5.1--5.4,
+Eqs.~(5.6) and~(5.16)]{barabasi.stanley:95:fractal}.
+
+In ballistic deposition a tall column can lift the next
+arrival beside it. How does this change the growth exponent?
+We mix sand and snow. Some cells stick at the first contact
+along an edge. The others need support from below. Both
+kinds stay in their launch column. We use relaxation only
+for comparison.
+
+Take a photograph of the surface. Even if the tops nearly
+line up, they can all be high or all be low compared with
+those in a second run. Over what distance do columns move
+together? On a ring, when does this distance reach the
+circumference?
+
+\Needspace{8\baselineskip}
+\phantomsection
+\section*{What changes when a cell can stick?}
+\addcontentsline{toc}{section}{What changes when a cell can stick?}
+
+Suppose each falling cell has one chance in a thousand of
+sticking to a higher neighbour. How long must we wait to
+see a change in the variance of the height? On the line
+the change takes place on the scale of a thousand arrivals
+per site. On a ring a second time scale depends on the
+number of columns.
+
+Start flat at height zero on the integer line $\Z$.
+Independent rate-one Poisson clocks drop unit cells into
+the columns. Write $H_t(i)$ for the height at site $i$ and
+time $t$, with gaps included.
+
+Independently of the clocks and other cells, each cell sticks
+at first edge contact (E) with probability $0\le\alpha\le1$.
+Otherwise it needs support from below (S). A drop at $i$
+changes only $h(i)$ in the current profile $h$, replacing it by
+\begin{equation}\label{E:cell-landing}
+  \begin{cases}
+    h(i)+1 &\text{under S with probability $1-\alpha$},\\
+    \max\{h(i)+1,h(i-1),h(i+1)\}
+    &\text{under E with probability $\alpha$}.
+  \end{cases}
+\end{equation}
+
+Beside the upright bar of four cells in Figure~\ref{F:bar-contact}
+the empty column rises to four under E and one under S.
+Under S the falling cell touches both the bar and the floor.
+Only the floor stops it.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[x=0.42cm,y=0.42cm]
+    \foreach \offset/\landing/\name in {0/0/Supported,9/3/Edge-first}{
+    \begin{scope}[xshift=\offset*0.42cm]
+      \drawpiece{ink}{0/0,0/1,0/2,0/3}
+      \drawpiece{clay}{1/\landing}
+      \draw[ink,semithick] (-1,-0.08) -- (3,-0.08);
+      \draw[clay,->,thick] (1.47,5.25) -- (1.47,\landing+1.15);
+      \node[below,font=\small] at (1,-0.28) {\name};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Supported and edge-first landings beside an upright bar]
+  {Supported and edge-first landings beside an upright bar.}
+  \label{F:bar-contact}
+\end{figure}
+
+At $\alpha = 0$, the height at zero counts arrivals. Its mean
+and its variance both equal $t$. A sticky cell can raise the
+height by several units in one drop. If such drops are rare,
+does the variance still grow linearly in time?
+For every fixed positive chance of sticking the variance
+eventually grows as $t^{2/3}$, so the growth exponent is
+$1/3$. This is our first main result, Theorem~\ref{T:tt-order}.
+
+\input{statements/tt-order}
+
+\proofnote{S:tt-chapter}{tt-order}
+
+Here and below, we let $\E$ denote expectation and
+$\mathbb{P}$ probability. We write $f \asymp g$,
+or say that $f$ has order $g$, if $f$ lies between two positive
+constant multiples of $g$ in the indicated range. In
+Theorem~\ref{T:tt-order} these constants and the starting time
+may depend on $\alpha$. When does the power change?
+Theorem~\ref{T:mix-order} gives the order
+$t(1+\alpha t)^{-1/3}$ for the variance throughout the
+transition. The change occurs when $\alpha t$ is of order one.
+
+For fixed $\alpha>0$ the flat law and the positive limit of
+$t^{-2/3}\Var H_t(0)$ are given in
+Theorem~\ref{T:goe-flat} and Corollary~\ref{C:goe-variance}.
+
+At $\alpha=1$, the model is nearest-neighbour ballistic deposition.
+For this case the draft directed by James
+Stephens~\cite[Theorem~1.1]{ballistic-kpz:26:draft} proposes the
+flat law with convergence of moments and the variance limit. A
+separate Lean development~\cite{ballistic-kpz:26:lean} proves both.
+We draw on the draft and on the planar comparison contributed
+by Scott Armstrong~\cite{armstrong:26:fluctuations}.
+What changes when some cells need support from below?
+Braunstein and Lam~\cite[Sections~I and~II,
+Eqs.~(2)--(3)]{braunstein.lam:05:exact} credit Horowitz
+and Albano~\cite{horowitz.albano:01:dynamic} with the model
+that mixes ballistic and random deposition, with a scaling
+form for the surface width found in simulations, and with the
+conjecture $y=1$, $\delta=1/2$ for its exponents. As the
+ballistic fraction $p$ tends to zero, Braunstein and Lam
+derive these values. The time and height units in that form
+are $p^{-y}$ and $p^{-\delta}$, respectively.
+
+Here $p=\alpha$. Theorem~\ref{T:mix-order} gives two-sided
+bounds on the variance at one column on the line, with the
+same constants for all fractions and times. At $t=1/\alpha$
+for $\alpha>0$ the standard deviation has order
+$1/\sqrt{\alpha}$, the height scale above.
+We also prove the flat law for every fixed $\alpha>0$.
+For each fixed positive fraction we show how the growth of
+the variance changes on a ring of $L$ columns at times of
+order $L^{3/2}$. On the line we obtain variance of order
+$t^{2/3}$ for two tetrominoes, the $2\times2$ square that
+needs support from below and the upright bar that sticks
+on edge contact.
+Section~\ref{S:intro-open} gives the sources.
+
+Why expect the power $2/3$?
+
+Kardar, Parisi and Zhang~\cite{kardar.parisi.ea:86:dynamic}
+proposed the KPZ equation for the height of a growing
+surface. In one space dimension their scaling argument
+predicts height differences of order $\sqrt L$ over a
+distance $L$, reached in time of order $L^{3/2}$.
+Eliminating $L$ gives the growth exponent $1/3$.
+Theorem~\ref{T:tt-order} gives this order for the standard
+deviation of one column from the deposition rule itself.
+
+To see the two scales $L$ and $L^{3/2}$ in the same experiment,
+close the line into a ring. We first give the orders on a ring
+and then return to the distribution on the line.
+
+\paragraph*{Conventions in the titles.}
+A title may say which cases the proof covers or which
+results it uses. With \emph{given} we name
+an imported result used directly. In a case marked
+\emph{conditional} we assume the extra hypothesis stated for
+that case. A letter after a result number marks a lemma used
+in its proof.
+Section~\ref{S:intro-proofs} gives the proof pages for the main
+results. The Preface describes the work in Lean.
+
+\section{When the ring feels its circumference}\label{S:intro-ring}
+
+On a ring $C_L=\Z/L\Z$ of $L\ge3$ columns we can separate
+two sources of fluctuation. A shift of the entire surface
+changes the height at zero and leaves the differences
+between heights unchanged.
+
+Keep the flat start and a fixed $0<\alpha\le1$. Take neighbours
+modulo $L$. Under the independent Poisson clocks observe the
+profile $H_{L,t}$ at time $t$. In a second experiment stop
+after $n$ launches at independent uniform sites and write
+$H_L^{[n]}$ for the resulting profile. In both experiments
+the choices of rule are independent of the times and sites.
+We give times in launches per column, using
+\begin{equation}\label{E:observation-time}
+  \ringage=t\quad\text{in Poisson time},\qquad
+  \ringage=\counttime=n/L\quad\text{at fixed count}.
+\end{equation}
+The first equality uses the expected number of launches per
+column. We specify rates per launch separately.
+
+For either profile $H$, define its spatial mean and squared width by
+\begin{equation}\label{E:spatial-width}
+  \bar{H}=\frac1L\sum_{x\in C_L}H(x),
+  \qquad
+  W^2=\frac1L\sum_{x\in C_L}\bigl(H(x)-\bar{H}\bigr)^2 .
+\end{equation}
+
+The two terms in Proposition~\ref{P:ring-variance} have a
+direct interpretation. One can measure $W^2$ in a single
+picture. To estimate the variance of $\bar{H}$, repeat the
+experiment many times at the same time or count. By rotation
+symmetry the sum of $\E W^2$ and $\Var\bar{H}$ is $\Var H(0)$.
+
+The width in Family and Vicsek's scaling
+proposal~\cite[Eq.~(3)]{family.vicsek:85:scaling} accounts for the
+first term. The second measures how much the rise of the
+whole surface varies from run to run.
+
+At fixed $L$, the relative profile $H(i)-H(0)$ has a unique
+stationary law, the same for both clocks. From a flat start
+$\E W^2$ tends to its value under this law
+(Lemma~\ref{L:stationary-width}). For the limiting
+shape and the mean squared width on a large ring see
+\eqref{E:intro-ring-width} in Section~\ref{S:intro-ring-line}.
+
+For the variance rate in Poisson time divide by $t$ and
+let $t \to \infty$. At fixed count divide by $n$ and let
+$n \to \infty$. For each clock the
+column and the spatial mean have the same rate since the
+expected squared width stays bounded (Lemma~\ref{L:height-rate}
+and~\eqref{E:ring-variance}).
+
+\paragraph*{The crossover time.}
+We seek the time scale $T$ at which the variance of the
+spatial mean becomes comparable with the expected squared
+width. To specify it we use a tilted line.
+Apply the same update to real heights without a floor.
+Start at height $zi$ at each site $i$ of the line and
+write $H_t^z(i)$ for the height at time $t$. We call $z$
+the slope or tilt. Write $H_t^0=H_t$. The speeds on the
+line and on the flat ring are
+\begin{equation}\label{E:intro-speeds}
+  v(z)=\lim_{t\to\infty}\frac{\E H_t^z(0)}t,\qquad
+  v_L=\lim_{t\to\infty}\frac{\E H_{L,t}(0)}t
+\end{equation}
+by Lemmas~\ref{L:velocity-formula} and~\ref{L:ring-speed}.
+
+A slope $1/\sqrt L$ gives a height difference $\sqrt L$
+over a distance $L$. At this slope the surface rises faster
+than at slope zero (Section~\ref{S:intro-speed}). Let
+$T=T(L)$ be the time the tilted surface needs to gain
+$\sqrt L$ over the flat one at their limiting speeds,
+\begin{equation}\label{E:intro-crossover}
+  T\bigl(v(1/\sqrt L)-v(0)\bigr)=\sqrt L .
+\end{equation}
+
+This definition uses only the speed on the line. The
+next theorem shows why it gives the time scale on a ring.
+
+For each fixed $0<\alpha\le1$ there are thresholds $t_0, L_0$
+and positive comparison constants depending only on $\alpha$.
+Take $t_0$ at least as large as the starting time in
+Theorem~\ref{T:tt-order}. With these choices the table below and
+the one in Theorem~\ref{T:rc-scales} hold for every $L \ge L_0$
+and every observation time $\ringage$ in the indicated row.
+
+% The table shows the three quantities in full on this first reading.
+\begingroup
+\renewcommand{\arraystretch}{1.38}
+\renewcommand{\widthmean}{\E W^2}
+\renewcommand{\sitevariance}{\Var H(0)}
+\renewcommand{\meanvariance}{\Var\bar H}
+
+\input{statements/rc-powers}
+\endgroup
+
+\proofnote{S:rc-chapter}{rc-powers}
+
+To compare rings of different lengths, let $x=\ringage/L^{3/2}$
+denote rescaled time for the rest of this section. Put
+$x_0=t_0/L^{3/2}$.
+Figure~\ref{F:width-orders} shows how the two rows of
+\eqref{E:rc-powers} meet at $x=1$.
+
+\begin{figure}[!tb]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=.93cm,>=latex,font=\small]
+    \foreach \a in {0,6.95}{
+    \begin{scope}[xshift=\a cm]
+      \fill[black!10] (0,0) rectangle (1.0,6.34);
+      \draw[ink,->] (0,0) -- (6.32,0) node[below] {$x$};
+      \draw[ink,->] (0,0) -- (0,6.52);
+      \draw[ink!65,densely dotted] (1.0,0) -- (1.0,6.34);
+      \draw[ink!65,densely dashed] (3.55,0) -- (3.55,6.34);
+      \node[below] at (1.0,0) {$x_0$};
+      \node[below] at (3.55,0) {$1$};
+    \end{scope}
+    }
+    \node at (3.12,7.02) {(a) Bounds on $(\E W^2)^{1/2}/\sqrt L$};
+    \fill[sea!16] (1.0,1.73) -- (3.55,2.58) -- (5.70,2.58)
+    -- (5.70,3.62) -- (3.55,3.62) -- (1.0,2.77) -- cycle;
+    \foreach \b in {2.58,3.62}{
+    \draw[sea,very thick] (1.0,\b-.85) -- (3.55,\b) -- (5.70,\b);
+    }
+    \node[right,sea] at (5.70,2.58) {$c$};
+    \node[right,sea] at (5.70,3.62) {$C$};
+    \node[ink] at (2.25,4.64) {Growth};
+    \node[ink] at (4.98,4.64) {Saturation};
+    \node[ink] at (2.25,1.04) {Slope $1/3$};
+    \node[ink] at (4.98,1.04) {Slope $0$};
+    \begin{scope}[xshift=6.95cm]
+      \node at (3.12,7.02) {(b) Orders after division by $L$};
+      \draw[clay,very thick,dashed] (1.0,.35) -- (3.55,3.75);
+      \draw[sea,very thick,dashed] (3.55,3.75) -- (5.70,3.75);
+      \draw[ink,very thick] (1.0,2.05) -- (3.55,3.75)
+      -- (5.70,5.90);
+      \node[ink,align=center] at (2.27,4.44)
+      {$\Var H(0),\,\E W^2$\\Slope $2/3$};
+      \node[clay,align=center] at (2.59,.99)
+      {$\Var\bar H$\\Slope $4/3$};
+      \node[ink] at (4.88,6.27) {$\Var H(0),\,\Var\bar H$};
+      \node[ink] at (4.35,5.59) {Slope $1$};
+      \node[sea,align=center] at (4.84,3.00)
+      {$\E W^2$\\Slope $0$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption[Growth and saturation on logarithmic axes]{
+    Schematic, not data. For fixed $0<\alpha\le1$, $L\ge L_0$
+    and $\ringage\ge t_0$, Theorem~\ref{T:rc-powers} gives
+    the orders shown for both clocks. The grey strips mark
+    $\ringage<t_0$. Both panels use logarithmic axes.
+    Panel~(a) follows Family and
+    Vicsek~\cite[Fig.~3]{family.vicsek:85:scaling}, whose axes
+    are linear. The bounds leave open whether there is a
+    single limiting curve. In~(b) quantities of the same
+    order share a line.}
+  \label{F:width-orders}
+\end{figure}
+
+\Needspace{10\baselineskip}
+\paragraph*{What does this prove about Family--Vicsek scaling?}
+Family and Vicsek~\cite[Eq.~(3) and Fig.~3]{family.vicsek:85:scaling}
+propose a single curve for widths measured at different
+system sizes. Theorem~\ref{T:rc-powers} proves the two
+orders of growth and saturation. Take square roots in the
+first column of \eqref{E:rc-powers}. The edges of the band in
+Figure~\ref{F:width-orders}(a) are the bounds
+\[
+  c\min\{x^{1/3},1\}\le\frac{(\E W^2)^{1/2}}{\sqrt L}
+  \le C\min\{x^{1/3},1\},\qquad x\ge x_0.
+\]
+For each fixed sticky fraction $0<\alpha\le1$, the same
+band works for all sufficiently large rings and both clocks.
+The constants and thresholds may depend on $\alpha$. As $L$
+grows, the left endpoint $x_0$ tends to zero. The bounds concern a
+mean square over runs and give no lower bound on the width
+in each run. They leave open whether the rescaled root mean
+square width converges to a single function as $L\to\infty$
+and $x$ tends to a fixed positive number.
+
+Let $\roughness$ be the roughness exponent and, for this
+comparison only, let $z$ be the dynamic exponent.
+In the scaling form of Family and
+Vicsek~\cite[Eq.~(3)]{family.vicsek:85:scaling} one divides
+the width by $L^{\roughness}$ and time by $L^z$.
+Thus saturation sets in at time of order $L^z$ with width
+of order $L^{\roughness}$. Matching the growth power $\ringage^\beta$
+to $L^{\roughness}$ at that time gives $\beta=\roughness/z$
+\cite[Eqs.~(2.8)--(2.11)]{barabasi.stanley:95:fractal}.
+Here $\roughness=1/2$ and $z=3/2$, so $\beta=1/3$.
+These powers also satisfy the KPZ scaling relation
+$\roughness+z=2$~\cite[Eq.~(6.13)]{barabasi.stanley:95:fractal}.
+
+We can read the time scale directly from the speeds.
+By the definition of $T$ and Theorem~\ref{T:rc-powers},
+\[
+  v(1/\sqrt L)-v(0)=\sqrt L/T\asymp L^{-1}
+  \asymp v(0)-v_L .
+\]
+The speed gained by tilting the line thus has the same
+order as the speed lost on the ring. A speed difference
+of order $1/L$ builds up a height difference of order
+$\sqrt L$ in time of order $L^{3/2}$.
+
+To see how much tilt makes up this loss to leading order,
+turn to~\eqref{E:intro-ring-speed} in Section~\ref{S:intro-ring-line}.
+
+\paragraph*{Why does one column keep fluctuating?}
+By Proposition~\ref{P:ring-variance}, $\Var H(0)$ is the sum
+of $\E W^2$ and $\Var\bar H$. Divide all three by $L$ as in
+Figure~\ref{F:width-orders}(b). For $x_0\le x\le1$ the two
+contributions have orders $x^{2/3}$ and $x^{4/3}$, respectively.
+At $x=1$ they are comparable. For $x\ge1$ the first stays
+of order one and the second has order $x$. It is now the
+motion of the mean that accounts for the linear growth of
+the column variance. Thus this return to linear growth and
+saturation of the root mean square width occur on the same
+time scale. In the grey strip $\E W^2$ and $\Var H(0)$ both
+have order $\ringage$ in the original units
+(Proposition~\ref{P:rc-short}).
+
+\input{chapters/intro}
+
+\section{How the speed sets a scale}\label{S:intro-speed}
+
+Fix $0<\alpha\le1$ again and work on the line. How much does the
+height at zero fluctuate about its mean? For the flat start
+we use two measures of this fluctuation, the variance
+from~\eqref{E:mix-physical} and the mean absolute deviation,
+\begin{equation}\label{E:line-deviation}
+  \cellvar(t)=\Var H_t(0),\qquad
+  \meanabs(t)=\E|H_t(0)-\E H_t(0)|.
+\end{equation}
+We use the change in speed under a tilt to estimate both.
+Here and below $c, C$ denote
+positive constants that can change from one use to the next.
+In this section they may depend on $\alpha$.
+
+Read the updates backwards from column $j$ at time $t$.
+At the last arrival in the current column we can stay
+for a reward of one. At a sticky arrival we can instead
+move to a neighbour for a reward of zero. Continue
+strictly before that arrival. Let $\backreward_t(j,i)$
+be the largest sum of rewards on such a backward path to
+site $i$ at time zero, with value $-\infty$ if there is
+no path. Add the initial height to get the score.
+For initial slope $z$ this gives the height at zero
+\begin{equation}\label{E:line-score}
+  H_t^z(0)=\max_{i\in\Z}\{zi+\backreward_t(0,i)\}.
+\end{equation}
+A path attaining the maximum is a \emph{winning path}.
+A maximum of affine functions of $z$ is convex. Taking
+expectations, dividing by $t$ and passing to the limit
+preserves convexity. Thus, the limiting speed $v$ of
+Lemma~\ref{L:velocity-formula} is convex. For the representation
+by single seeds at full stickiness see
+Sepp\"al\"ainen~\cite{seppalainen:00:strong}.
+
+\paragraph*{The height and length scales.}
+Compare the two flat heights at sites $0$ and $\pairdist$
+in the same run, for a positive integer $\pairdist$.
+Theorem~\ref{T:fixed-space} bounds the second moment of
+their difference by $C\pairdist$. At distance $a^2$ this
+suggests a fluctuation of size $a$. A slope of $1/a$ adds
+exactly $a$ to the initial height over that distance.
+
+Write $\kappa(x)$ for the speed gain at slope $x$. Choose $a$
+so that at their limiting speeds the tilted surface gains
+$a$ over the flat one by time $t$. For $t>0$ call this value
+$b(t)$ and the corresponding distance $\linespan(t)$. Thus
+\begin{equation}\label{E:line-scales}
+  \kappa(x)=v(x)-v(0),\qquad
+  t\,\kappa\!\left(\frac{1}{b(t)}\right)=b(t),\qquad \linespan(t)=b(t)^2 .
+\end{equation}
+The speed is also even and strictly convex near zero.
+Consequently, $\kappa$ is continuous and strictly increasing
+on the positive half-line, with $\kappa(0)=0$. The equation
+has a unique positive solution. See Lemma~\ref{L:tilt-dependence},
+Proposition~\ref{P:power-strict} and the change of units
+in~\eqref{E:power-physical-gap}.
+
+The height $H_t(0)$ is random. The two scales in~\eqref{E:line-scales}
+are deterministic and depend on the fixed fraction $\alpha$.
+The scale $b(t)$ measures the size of the fluctuations of
+$H_t(0)$ about its mean.
+
+\Needspace{6\baselineskip}
+Keep the single cell on the line, the flat start and fixed
+$0<\alpha\le1$. Both $r$ and $t$ are physical times, measured
+on the rate-one Poisson clocks at the sites. The constants
+$a_0, c, C$ and the starting time $t_0$ in this theorem may
+depend on $\alpha$.
+
+\input{statements/fixed-comparison}
+
+\proofnote{S:fixed-fraction}{fixed-comparison}
+
+So the variance has order $t^{2/3}$ exactly when the speed
+grows quadratically near its minimum. Indeed, if
+$\kappa(x)\asymp x^2$ near zero, the defining equation reads
+$t/b(t)^2\asymp b(t)$. Conversely, if the variance has order
+$t^{2/3}$, then $b(t)^3\asymp t$. For any small $x > 0$ choose
+$t=1/(x\kappa(x))$. Then $b(t) = 1/x$ and $\kappa(x)\asymp x^2$.
+Both orders hold by Theorems~\ref{T:tt-order}
+and~\ref{T:fixed-comparison}.
+
+Take the ring time $T$ from~\eqref{E:intro-crossover}. Then
+$T\kappa(1/\sqrt L)=\sqrt L$. Thus, $b(T)=\sqrt L$ and
+$\linespan(T)=L$. Theorem~\ref{T:rc-scales} matches length
+to circumference before we use the power $2/3$.
+
+For the scale constants see~\eqref{E:intro-tilt-limits}
+in Section~\ref{S:intro-ring-line}.
+
+\section{What a ring tells us about the line}\label{S:intro-ring-line}
+
+Can measurements on two saturated rings predict the law of a
+column still growing on the line? Start flat with the single
+cell at fixed $0<\alpha\le1$. For the limit of
+$(H_t(0)-vt)/t^{1/3}$ with $v=v(0)$ we need the scale $\sigma$
+in Theorem~\ref{T:goe-flat}. Measure the speeds on rings of
+lengths $L$ and $2L$ and the mean squared width on the smaller
+ring.
+
+On the line the variance of the sum of $l$ consecutive
+stationary slopes grows as $Dl$ by~\eqref{E:intro-step-variance}.
+In~\eqref{E:intro-response} we found $\Lambda$ by tilting a
+Gaussian walk. Why should the same two constants govern a ring?
+
+\begingroup
+\newcommand{\limitproof}[1]{%
+\par\nobreak\noindent\hfill
+{\footnotesize\sffamily\color{black!55}\hypersetup{linkcolor=black!55}%
+\mbox{Proposition~#1\quad\textbullet\quad
+proved on paper; Lean proof in progress}}\par\smallskip}
+
+\paragraph*{How much does a tilt gain?}
+At full stickiness the draft directed by
+Stephens~\cite[Theorem~39.1]{ballistic-kpz:26:draft}
+gives limits for its height and length scales. For each fixed
+$0<\alpha\le1$, the response to tilting the walk equals the
+curvature of the speed from a straight line. In the units of
+\eqref{E:line-scales}, as $t$ and $L$ tend to infinity,
+\begin{equation}\label{E:intro-tilt-limits}
+  v''(0)=\Lambda,\qquad
+  \frac{b(t)^3}{t}\to\frac{\Lambda}{2},\qquad
+  \frac{\linespan(t)}{t^{2/3}}\to
+  \left(\frac{\Lambda}{2}\right)^{2/3},\qquad
+  \frac{T(L)}{L^{3/2}}\to\frac{2}{\Lambda}.
+\end{equation}
+\limitproof{\ref{P:goe-small-slopes}}
+Indeed, at slope $1/b(t)$ the gain in speed is asymptotic
+to $\Lambda/(2b(t)^2)$. Over time $t$ the gain is $b(t)$.
+
+\paragraph*{What do several columns look like together?}
+At full stickiness the draft compares several heights by
+testing one maximum~\cite[Proposition~36.1 and proof of
+Theorem~40.1]{ballistic-kpz:26:draft}. Here $D$ and $\Lambda$
+set both units. Put $\sigma^3=\Lambda D^2/2$. Measure height
+in units of $\sigma n^{1/3}$ and distance in units of
+$(2\sigma^2/D)n^{2/3}$. Subtract $vnh$ from the largest path
+reward over time $nh$. In any subsequential limit $G$
+of~\eqref{E:goe-profile-kernel}, $G(0,x;h,y)$ is the reward
+from $x$ to $y$ over time $h$. Its counterpart $K_h(x,y)$
+comes from a geometric last-passage limit
+\eqref{E:geo-convergence} or any reference meeting the
+conditions of Section~\ref{S:goe-adjoint}.
+
+Take a deterministic continuous $f$ with $f(x)=o(x^2)$ as
+$|x|\to\infty$. Add the initial height as in~\eqref{E:line-score}.
+At each dyadic time $h=m/2^j$ in $(0,1]$ the output profiles
+agree in law,
+\begin{equation}\label{E:intro-profile-law}
+  \left(\max_x\{f(x)+G(0,x;h,y)\}\right)_y
+  \ \stackrel{\rm law}{=}\
+  \left(\max_x\{f(x)+K_h(x,y)\}\right)_y .
+\end{equation}
+\limitproof{\ref{P:goe-profile-law}}
+This is equality in law on continuous functions with locally
+uniform convergence.
+The law also agrees if $f$ is finite on a nonempty finite set
+and $-\infty$ elsewhere. For an independent random continuous
+input of the stated growth, both sides have the same joint
+law with the input. For each such start the right side fixes
+the law of the whole profile, whichever subsequence gave $G$.
+
+\paragraph*{What if two starts share the same arrivals?}
+At full stickiness three manuscripts state a joint limit
+\cite[Theorem~40.1]{ballistic-kpz:26:draft},
+\cite[Theorem~C]{groisman.ramirez.ea:26:kpz},
+\cite[Theorem~1.1(2), zero payment and velocity]{ballistic-landscape:26:draft}.
+Dauvergne and Zhang~\cite[arXiv:2412.13032v3, Theorem~1.3 and
+Eq.~(6)]{dauvergne.zhang:24:characterization} characterize
+the coupling through the KPZ fixed point. Assume their
+characterization and the landscape inputs to the second proof
+in Section~\ref{S:goe-landscape-inputs}. Then the interpolated
+rewards converge in law to the directed landscape, locally
+uniformly in the sites and times $s<t$
+(Proposition~\ref{P:goe-field-law}). In this limit all starts
+use the same random rewards.
+
+\paragraph*{How much speed does a ring lose?}
+For the periodic KPZ equation, Krug and Meakin
+\cite[Eqs.~(4)--(7) and~(13)]{krug.meakin:90:universal}
+relate the loss to the missing mode of the slope.
+Krug, Meakin and Halpin-Healy
+\cite[Eqs.~(14)--(15)]{krug.meakin.ea:92:amplitude}
+express the correction in terms of the spatial amplitude
+and the curvature of the speed.
+
+Start at $H_0(i)=ui$ and repeat the rate-one clocks and marks
+every $L\ge3$ sites. Thus $H_t(i+L)=H_t(i)+Lu$. Take time to
+infinity first. Define $v_L(u)$ by the second limit
+in~\eqref{E:intro-speeds} with this tilted start. Put $u=p/\sqrt L$.
+As $L\to\infty$, uniformly for $p$ in bounded intervals,
+\begin{equation}\label{E:intro-ring-speed}
+  L\bigl(v_L(p/\sqrt L)-v\bigr)
+  \longrightarrow\frac{\Lambda}{2}(p^2-D).
+\end{equation}
+\limitproof{\ref{P:rc-speed-limit}}
+At zero tilt $v-v_L\sim\Lambda D/(2L)$.
+Either tilt $\pm\sqrt{D/L}$ cancels it to this order. The
+corresponding rise or fall in one turn is $\sqrt{DL}$.
+Where does this height appear on an untilted ring?
+
+\paragraph*{The stationary shape around the ring.}
+For the periodic KPZ equation, Krug, Meakin and Halpin-Healy
+\cite[Eq.~(13)]{krug.meakin.ea:92:amplitude} give the stationary
+mean squared width in terms of the spatial amplitude.
+For continuous periodic random walks, Foltin and coauthors
+\cite[abstract]{foltin.oerding.ea:94:width} find the distribution
+of the squared width divided by its mean.
+
+Subtract the rise $ui$ and pin the profile at zero. Join the
+values $Z_L(i/L)=(H(i)-H(0)-ui)/\sqrt L$ by straight lines.
+The endpoints now agree. Write $W_L^2$ for the squared width
+after subtracting the tilt, in the original height units.
+
+\begin{center}
+\begin{tikzpicture}[scale=.955,x=1cm,y=1cm,>=latex,font=\small]
+  \foreach \s/\tilt in {0/1.35,7.4/0}{
+  \begin{scope}[xshift=\s cm]
+    \draw[ink,->] (-.15,0) -- (5.55,0) node[right] {$i/L$};
+    \draw[ink,->] (0,-.87) -- (0,1.92);
+    \draw[ink,densely dotted] (5,-.85) -- (5,1.67);
+    \node[below left] at (0,0) {$0$};
+    \node[below right] at (5,0) {$1$};
+    \ifdim\tilt pt>0pt
+    \draw[clay,thick,dashed] (0,0) -- (5,\tilt);
+    \fi
+    \draw[sea,very thick] plot coordinates {
+    (0,0) (.5,{.42+.1*\tilt}) (1,{.26+.2*\tilt})
+    (1.5,{.76+.3*\tilt}) (2,{.12+.4*\tilt})
+    (2.5,{.29+.5*\tilt}) (3,{-.34+.6*\tilt})
+    (3.5,{-.19+.7*\tilt}) (4,{-.61+.8*\tilt})
+    (4.5,{-.29+.9*\tilt}) (5,\tilt)};
+    \fill[sea] (0,0) circle (1.7pt);
+    \fill[sea] (5,\tilt) circle (1.7pt);
+  \end{scope}
+  }
+  \node[above right] at (0,1.63) {$(H(i)-H(0))/\sqrt L$};
+  \node[above right] at (7.4,1.63) {$Z_L(i/L)$};
+  \node[right] at (5,1.35) {$p$};
+  \draw[ink,->,thick] (5.68,.71) -- (6.98,.71)
+  node[midway,above] {$-ui/\sqrt L$};
+\end{tikzpicture}\\[-1pt]
+{\small One turn, sketched before and after subtracting the dashed line.}
+\end{center}
+
+Let $L$ grow and keep $p$ bounded. Use the stationary law of
+the pinned profile, or start at $H_0(i)=ui$ and observe at
+times with $\ringage/L^{3/2}\to\infty$ on either clock
+of~\eqref{E:observation-time}. For Brownian motion $B$ of
+variance rate $D$ form the bridge $\beta(x)=B(x)-xB(1)$. Then
+\begin{equation}\label{E:intro-ring-width}
+  Z_L\ \Longrightarrow\ \beta,\qquad
+  \frac{\E W_L^2}{L}\longrightarrow\frac{D}{12}.
+\end{equation}
+\limitproof{\ref{P:rc-bridge}}
+The profile limit uses the uniform norm on the circle.
+At zero tilt let $q_L$ be the stationary mean of $W^2$.
+Then $\sqrt{12q_L}\sim\sqrt{DL}$, the rise that makes up the
+speed loss. Why take a mean? The width still varies from
+picture to picture. In stationarity $\Var(W^2)/q_L^2\to2/5$
+by~\eqref{E:rc-width-moments}.
+
+\paragraph*{Back to the law on the line.}
+Takeuchi~\cite[Eqs.~(51)--(56)]{takeuchi:18:appetizer}
+describes how to find the scale from the spatial amplitude
+and the curvature, and credits the procedure to Krug and
+coworkers~\cite{krug.meakin:90:universal, krug.meakin.ea:92:amplitude}.
+One of the two ways to measure the curvature uses the speeds
+of rings of different sizes.
+The rest is algebra. Multiply $L(v-v_L)\to\Lambda D/2$
+from~\eqref{E:intro-ring-speed} by $q_L/L\to D/12$
+from~\eqref{E:intro-ring-width}. Doubling $L$ halves the leading
+loss. Thus
+\[
+  12(v-v_L)q_L\to\frac{\Lambda D^2}{2}=\sigma^3,
+  \qquad 24(v_{2L}-v_L)q_L\to\sigma^3 .
+\]
+Two rings give both the scale $\sigma$ and the centring
+speed, since $2v_{2L}-v_L=v+o(1/L)$. By
+Theorem~\ref{T:goe-flat} the limiting law on the line
+is that of $4^{-1/3}\sigma X_{\rm GOE}$.
+
+How accurate is a fit on finite rings? That remains open
+even for one cell. For general interacting jars we still lack
+the orders of the speed loss and the stationary mean squared
+width.
+\endgroup
+
+\section{Growth from a tilted line}\label{S:intro-limits}
+
+A tilt also changes the position at which a winning path reaches
+the initial line. We now vary the slope. How large is the set
+of velocities for which the variance can be small?
+
+Use the sticky clock of Theorem~\ref{T:mix-order}, including
+the Brownian process at $\alpha=0$. In sticky units the initial
+height at site $i$ is $ui$. At output $y$ we subtract $uy$.
+For $\alpha>0$ we also subtract the mean S reward. In the
+units of~\eqref{E:intro-units} this gives
+\begin{equation}\label{E:intro-tilted-score}
+  G_s(u,y)=dH_{s/\alpha}^{u/d}(y)-uy-d\lambda s
+  \qquad(\alpha>0).
+\end{equation}
+At zero fraction $G_s(u,y)$ is the Brownian model's height at
+$y$ less $uy$.
+
+\paragraph*{From slopes to velocities.}
+At site zero write the mean, variance and mean absolute deviation as
+\begin{equation}\label{E:intro-score-moments}
+  m_s(u)=\E G_s(u,0),\quad
+  \scaledvar_\alpha(s,u)=\Var G_s(u,0),\quad
+  \stickydev_s(u)=\E|G_s(u,0)-m_s(u)|.
+\end{equation}
+Then $\scaledvar_\alpha(s)=\scaledvar_\alpha(s,0)$, and the
+speed in Theorem~\ref{T:mix-order} is
+$\stickyvelocity(u)=\lim_{s\to\infty}m_s(u)/s$.
+This limit exists by Lemma~\ref{L:power-score}. Choose a
+fixed interval $\speedinterval=[-\velradius,\velradius]$
+with $\velradius>0$ sufficiently small, common to all
+fractions, as in Section~\ref{S:intro-velocities} of
+Chapter~\ref{S:power-speed}.
+On this interval $\stickyvelocity'$ is continuous and
+strictly increasing (Proposition~\ref{P:power-strict}
+and Lemma~\ref{L:power-modulus}).
+
+For either process trace a winning path backwards from
+zero. In the Brownian process the path collects the
+Brownian increment at its current column between clock
+points and can move to a neighbour at a point for zero
+reward. If it reaches $i$ at the initial time, the score
+includes $ui$. The displacement $i$ divided by $s$ converges
+in probability to $\stickyvelocity'(u)$
+(Corollary~\ref{C:power-modulus}). We call this derivative
+the velocity. Each velocity in $\stickyvelocity'(\speedinterval)$
+therefore selects one slope. Measure a Borel set $A$ of
+slopes in $\speedinterval$ by the length of its set of
+velocities,
+\begin{equation}\label{E:intro-velocity-measure}
+  \speedmeasure(A)=\operatorname{Leb}\{\stickyvelocity'(u):u\in A\}.
+\end{equation}
+This measure can depend on $\alpha$.
+
+\paragraph*{Which velocities are exceptional?}
+Begin observing at time $\firstage\ge2$ on the sticky clock.
+The first bound below uses a threshold $\velthreshold$ for
+$1+\stickydev_s(u)$.
+The second bound limits
+the length of the set of velocities at which the variance
+falls to $\firstage^{2/3-\eta}$ or below at some
+$s\ge\firstage$. The constants $C_\zeta$ and $C_\eta$
+depend only on their respective subscripts.
+
+\input{statements/power-velocity}
+
+\proofnote{S:power-speed}{power-velocity}
+
+Fix the fraction and $0 < \eta < 2/3$. At almost every
+velocity in $\stickyvelocity'(\speedinterval)$ the variance
+eventually exceeds $s^{2/3-\eta}$. The exceptional set of
+length zero may depend on $\alpha$. The starting time may
+also depend on the velocity and $\eta$.
+A single velocity has length zero, so this conclusion
+alone gives no bound at velocity zero.
+For that velocity the flat estimates in
+Theorem~\ref{T:mix-order} hold for every fraction.
+
+\section{How a piece lands}\label{S:individual-landing}
+
+A tetromino can raise several columns in one landing. We
+now allow a single cell or a tetromino.
+
+The horizontal coordinate $x$ runs through $\Z$ or through the ring
+$C_L=\Z/L\Z$. The vertical coordinate $\launchrow$ is an integer increasing
+upwards from row zero. A floor lies just below that row. There is no
+upper wall. Starting from the empty set, let $\mathcal{O}$ denote the aggregate
+of cells already deposited. Its height profile is
+\begin{equation}\label{E:occupied-height}
+  h(x)=\max\bigl(\{0\}\cup\{\launchrow+1:(x,\launchrow)\in \mathcal{O}\}\bigr).
+\end{equation}
+Thus, an empty column has height zero. In a column with cavities the
+height measures the location of the top, including the gaps below it.
+
+\paragraph*{The pieces.}
+A \emph{cell} is a $1\times1$ block. A tetromino consists of
+four cells connected by shared edges. We call the $2\times2$
+tetromino the \emph{square}. The upright bar consists of four
+cells in one column.
+Take the rotations and reflections of the five families I, L/J, O,
+S/Z and T. Identify shapes that differ only by translation.
+Figure~\ref{F:catalogue} shows the resulting fixed orientations
+and the single cell.
+The orientation is chosen before descent and stays fixed.
+
+% Coordinates are (column,row).
+\begin{figure}[htbp]
+  \centering
+  \begingroup
+  \newcommand{\piece}[2]{%
+  \begin{tabular}[b]{@{}c@{}}
+    \begin{tikzpicture}[x=0.25cm,y=0.25cm]
+      \drawpiece{sea}{#2}
+    \end{tikzpicture}\\[1pt]
+    \footnotesize\texttt{#1}
+  \end{tabular}%
+  }
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}*{10}{c}@{}}
+    \piece{i.00}{0/0,1/0,2/0,3/0} &
+    \piece{i.01}{0/0,0/1,0/2,0/3} &
+    \piece{lj.00}{0/0,0/1,1/1,2/1} &
+    \piece{lj.01}{0/1,1/1,2/0,2/1} &
+    \piece{lj.02}{0/0,0/1,0/2,1/2} &
+    \piece{lj.03}{0/2,1/0,1/1,1/2} &
+    \piece{lj.04}{0/0,0/1,1/0,2/0} &
+    \piece{lj.05}{0/0,0/1,0/2,1/0} &
+    \piece{lj.06}{0/0,1/0,1/1,1/2} &
+    \piece{lj.07}{0/0,1/0,2/0,2/1}\\[8pt]
+    \piece{o.00}{0/0,0/1,1/0,1/1} &
+    \piece{sz.00}{0/1,1/0,1/1,2/0} &
+    \piece{sz.01}{0/1,0/2,1/0,1/1} &
+    \piece{sz.02}{0/0,1/0,1/1,2/1} &
+    \piece{sz.03}{0/0,0/1,1/1,1/2} &
+    \piece{t.00}{0/1,1/0,1/1,2/1} &
+    \piece{t.01}{0/0,0/1,0/2,1/1} &
+    \piece{t.02}{0/0,1/0,1/1,2/0} &
+    \piece{t.03}{0/1,1/0,1/1,1/2} &
+    \piece{cell}{0/0}
+  \end{tabular*}
+  \endgroup
+  \caption[The 19 fixed tetromino orientations and the single cell]
+  {The 19 fixed tetromino orientations and the single cell.}
+  \label{F:catalogue}
+\end{figure}
+
+The labels distinguish orientations. For example, the straight bar
+\texttt{i.00} spans four columns and \texttt{i.01} occupies one.
+
+Write $G$ for the set of cell offsets $(j,r)$, horizontal coordinate
+first. Translate $G$ so that the minimum of each coordinate is zero.
+Write $|G|$ for the area, the number of cells. The anchor $a$ is
+the leftmost column before wrapping. With lowest row $\launchrow$,
+the width and placement of the piece are
+\begin{equation}\label{E:piece-placement}
+  w(G)=1+\max_{(j,r)\in G}j,\qquad P_G(a,\launchrow)=\{(a+j,\launchrow+r):(j,r)\in G\}.
+\end{equation}
+On a ring, reduce horizontal coordinates modulo $L$ in the
+placement and when checking neighbours. We require $L\ge3$ and
+$L>w(G)$ for each piece the experiment can choose. Call such a
+ring admissible. When $L=w(G)+1$, the column just to the left
+of the piece is also the column just to its right. Both sides
+enter the contact test.
+
+\paragraph*{The contact rules.}
+A placement is valid if it has $|G|$ distinct cells, all at nonnegative
+rows and none in $\mathcal{O}$. It has downward support if moving it down by one
+row would cross the floor or intersect $\mathcal{O}$. A lateral contact means
+that some cell of the piece has an immediate horizontal neighbour
+in $\mathcal{O}$. A corner contact alone does not qualify.
+
+\begin{description}
+  \item[Supported (S).] Choose the largest integer $\launchrow$ giving a valid
+    placement with downward support.
+  \item[Edge-first (E).] Choose the largest integer $\launchrow$ giving a valid
+    placement with downward support or a lateral contact.
+\end{description}
+
+In both cases add the piece once, without sliding, rolling or rotating.
+Record all contacts at landing, including contacts that did
+not stop the piece. For a single cell these two choices
+give the updates in~\eqref{E:cell-landing}.
+
+Will the foot of the T on the title page reach the floor?
+Under S it does. Under E its left arm catches the tall green
+column while the foot is still one row above the floor.
+
+\paragraph*{From the deposit to its surface.}
+The cell in Figure~\ref{F:bar-contact} leaves three empty rows
+beneath it under E and none under S. Thus, a column's height
+can exceed its occupied mass. How much space does a given amount
+of solid material occupy? For the connection between porous
+colloidal aggregates and the surfaces of vapour-deposited
+films see Barab\'asi and Stanley
+\cite[Sections~2.1 and~2.2]{barabasi.stanley:95:fractal}.
+Now look at the boundary. How does the spread of its heights
+change as more particles arrive? This is the question of
+kinetic roughening.
+
+In 1985 Family and Vicsek
+\cite[Figs.~1 and~2]{family.vicsek:85:scaling}
+studied both Eden growth on a percolation network, where
+one fills a random perimeter site, and ballistic deposition,
+where a particle falls down a chosen column.
+They plot the width of the active zone against cluster size
+in the first model and against the number of deposits per
+site in the second.
+In 1986 Meakin, Ramanlal, Sander and Ball
+\cite[Section~II]{meakin.ramanlal.ea:86:ballistic}
+simulated lattice rules with and without diagonal contact.
+In Figure~\ref{F:bar-contact} diagonal contact would stop the
+cell at height five. Under the Family rule simulated by
+Chame and Aar\~ao Reis~\cite[Fig.~1(b)]{chame.aarao-reis:02:crossover}
+a particle can change columns to reach a lower site, as in the
+middle panel of Figure~\ref{F:landing-rules}.
+
+\section{The jar and the clock}\label{S:jar-clock}
+
+A \emph{mark} is a pair $g=(G,\contactrule)$ with $\contactrule\in\{\mathrm{S},\mathrm{E}\}$.
+Its law $\mu$ is the \emph{jar}. It can assign different
+contact probabilities to different orientations. Give the
+clock points independent marks of law $\mu$.
+On an admissible ring $L$ must exceed the width of every
+piece the jar can produce.
+Write $G_g$ for the piece of mark $g$ and $w(G_g)$ for its width.
+We call a launch, specified by its anchor and mark, a \emph{letter}.
+We use \emph{arrival}, \emph{launch} and \emph{drop} for the
+same event. In a path description on the line, a ring at
+a site means an arrival there. The circle of $L$ sites is
+the ring $C_L$.
+A \emph{word} lists a finite sequence of letters in chronological
+order. A single launch brings $|G|$ cells and covers $w(G)$
+columns. Their means are
+\begin{equation}\label{E:jar-means}
+  \bar a=\E_\mu |G|,\qquad \bar w=\E_\mu w(G).
+\end{equation}
+The width enters the effect of an extra launch on the ring
+in Chapter~\ref{S:lower-bound}. The area enters the bound on
+growth in Chapter~\ref{S:neighbours}.
+
+Call a mark \emph{interacting} if its piece has width at
+least two or its rule is E. We need two probabilities. One
+is the total mass $p$ of the interacting marks. The other is
+the smallest positive mass $p_*$ of any single mark in the jar,
+\begin{equation}\label{E:jar-masses}
+  p=\mu\{w(G)\ge2\text{ or }\contactrule=\mathrm{E}\},\qquad
+  p_*=\min_{g:\,\mu(g)>0}\mu(g).
+\end{equation}
+Write $\mu_\alpha$ for the single-cell jar with probability
+$\alpha$ of rule E. For this jar $p = \alpha$.
+
+\paragraph*{The clocks.}
+We can run both experiments of Section~\ref{S:intro-ring}
+with the same sequence of launches. On the ring, giving
+each anchor an independent rate-one Poisson clock is
+equivalent to running one Poisson clock of rate $L$ and
+choosing an anchor uniformly at each tick. The choices
+are independent of one another, of the clock and of the
+marks (see the proof of Lemma~\ref{L:ring-speed}).
+
+We can stop after $n$ launches or at time $t$. In the
+latter case the number $N_t$ of launches has the Poisson
+law of mean $Lt$. The height at column $x$ and the clock
+in~\eqref{E:observation-time} are
+\begin{equation}\label{E:ring-profiles}
+  \begin{aligned}
+    H_L^{[n]}(x)&\quad\text{after $n$ launches},&
+    \ringage&=\counttime=n/L,\\
+    H_{L,t}(x)&\quad\text{at Poisson time $t$},&
+    \ringage&=t=\E N_t/L.
+  \end{aligned}
+\end{equation}
+For $t>0$, given $N_t=n$, the whole profile $H_{L,t}$
+has the law of $H_L^{[n]}$. Chapter~\ref{S:lower-bound}
+uses this fact to isolate the effect of the random count.
+
+For example, start empty and drop single cells under S.
+After $L$ launches the spatial mean height is exactly one.
+At time one it is $N_1/L$, with mean one and variance $1/L$.
+
+There is no uniform choice of a site on $\Z$, so we keep
+the independent clocks there and write $H_t$ for the
+height profile. To find one height, Lemma~\ref{L:graphical}
+traces back the finitely many arrivals that can affect it.
+For a single sticky cell compare the graphical constructions
+of Penrose~\cite{penrose:08:growth} and Sepp\"al\"ainen~\cite{seppalainen:00:strong}.
+
+\section{The two sources of variance on a ring}\label{S:two-variances}
+
+The separation of the two contributions to the variance used
+in Section~\ref{S:intro-ring} applies to the whole catalogue.
+Use $\bar{H}$ and $W^2$ as in~\eqref{E:spatial-width}.
+
+Figure~\ref{F:ring-mean} shows how the mean can change while the
+width stays fixed.
+\input{figures/01-ring-mean}
+
+\openresultbox
+\begin{proposition}[Variance decomposition]\label{P:ring-variance}
+  Fix any jar $\mu$ and any admissible ring $C_L$. Start from the
+  empty aggregate. Let $H$ be the profile either after a fixed number
+  $n \ge 1$ of independent uniform choices of anchor or at a fixed real time
+  $t \ge 0$ under independent rate-one Poisson clocks at the anchors.
+  In either experiment the marks are independent with law $\mu$ and
+  independent of the launch times and sites. Then
+  \begin{equation}\label{E:ring-variance}
+    \Var H(0)=\E W^2+\Var\bar{H} .
+  \end{equation}
+\end{proposition}
+\closeresultbox
+\proofnote{S:fluctuations}{ring-variance}
+
+\noindent\textit{\proofmark{ring-variance}Proof of
+Proposition~\ref{P:ring-variance}.}
+Shift every anchor by one column. The law of the launches is
+unchanged, even for a jar that favours one orientation, and every
+landing shifts by one column. Thus, the height at a uniformly
+chosen column, independent of the run, has the law of $H(0)$.
+Given the profile, its mean is $\bar{H}$ and its variance is
+$W^2$. The law of total variance gives \eqref{E:ring-variance}.
+This proves Proposition~\ref{P:ring-variance}.\hfill$\square$
+
+We use this rotation symmetry in Lemmas~\ref{L:anchor-projections}
+and~\ref{L:count-variance}.
+
+\paragraph*{When are columns independent?}
+Keep $L$ fixed. Even if each launch adds one cell to its own
+column without reading either neighbour, the answer depends
+on the clock. Stopping at launch $n$ fixes the sum of the
+counts over all columns.
+
+\input{statements/independence}
+
+\proofnote{S:landing}{independence}
+
+\paragraph*{When does the expected squared width settle?}
+Under Poisson clocks the columns lose independence as soon
+as the chance $p$ of an interacting launch in~\eqref{E:jar-masses}
+is positive. The same condition decides whether the first term
+of~\eqref{E:ring-variance} has a finite limit
+on either clock.
+
+\input{statements/width-classification}
+
+\proofnote{S:saturation}{width-classification}
+
+\paragraph*{When is the long-run variance per launch zero?}
+Once the expected squared width has settled, any linear growth of the column
+variance must come from the motion of the spatial mean.
+For $p>0$ Lemma~\ref{L:height-rate} gives a finite limiting
+variance per launch. We fix the count to remove the
+fluctuations in the number of arrivals.
+
+\input{statements/rate-classification}
+
+\proofnote{S:saturation}{rate-classification}
+
+For example, the supported square on three columns has
+bounded expected squared width and zero variance rate per
+launch. Any two squares share a column, so each launch raises
+the maximum by two. At a fixed column the lag behind this
+maximum is twice the number of consecutive misses at the end
+of the run. This count has a geometric tail
+(Lemma~\ref{L:full-gain}). On four columns the expectation
+still settles, but the rate is positive. In Poisson time even
+the three-column ring has a positive variance rate.
+Equation~\eqref{E:clock-rates} gives the contribution from
+the random number of launches.
+
+\paragraph*{What does one photograph tell us?}
+Now fix the time and let the odd circumference grow.
+Even with dependent columns, the squared width estimates
+the variance at one site on the line.
+
+\input{statements/width-limit}
+
+\proofnote{S:lower-bound}{width-limit}
+
+\section{What holds for every jar}\label{S:intro-jars}
+
+On the line we can no longer average over the whole surface.
+What bounds on one column survive for every choice of the jar?
+Use Poisson time. Each of the $20$ pieces can
+have either rule, giving $40$ possible marks. Write $\log$
+for the natural logarithm and $\mathbf1$ for an indicator.
+The first two bounds below have the same constants for
+every jar. The last lower bound uses the smallest positive
+mass $p_*$ in~\eqref{E:jar-masses}. Its parameter
+$\logpower$ is two if rule E has positive probability
+and one otherwise.
+
+\Needspace{8\baselineskip}
+\openresultbox
+\input{statements/line-variance}
+\closeresultbox
+
+\proofnote{}{Chapter~\ref{S:discrepancy},
+p.~\proofpage{variance-constants}, and Chapter~\ref{S:power},
+p.~\proofpage{jar-variance}}
+
+The rule may depend on the orientation. No invariance under
+reflection is required.
+For a single cell that always sticks,
+Penrose~\cite[Theorem~2.2, (2.13)]{penrose:08:growth}
+gave a logarithmic lower bound on the variance.
+Sudijono's preprint~\cite[Theorem~1.1]{sudijono:26:linear}
+gives a linear upper bound. The bounds in~\eqref{E:line-variance}
+have these two orders for every jar.
+For a fixed jar, \eqref{E:every-jar}
+gives the larger lower bound at all sufficiently large times.
+If even one mark of positive probability uses rule E, the
+logarithm in its denominator has power one. If all pieces
+need support from below, the power is one half.
+
+Lemma~\ref{L:graphical} in Chapter~\ref{S:landing} constructs
+the process on the line. Lemma~\ref{L:variance-constants} proves
+\eqref{E:line-variance}. Lemma~\ref{L:jar-variance} proves
+\eqref{E:every-jar} by following two winning paths back
+to their starting columns.
+
+\begin{remark}[Piece area and the single cell]\label{R:variance-constants}
+  In~\eqref{E:line-variance} one can multiply the lower
+  bound by $\bar{a}^2$, where $\bar{a}\ge1$ is the mean piece
+  area. If every piece is a single cell, the upper bound is
+  $60t$ for every sticky fraction. Both improvements
+  hold also on admissible rings in Poisson time.
+  Lemma~\ref{L:variance-constants} averages the effect of one
+  extra launch, over the future for the lower bound and
+  over the past for the upper.
+\end{remark}
+
+In each direction we use the Poisson covariance identity
+of Last and Penrose~\cite[Theorem~1.5]{last.penrose:11:poisson}.
+
+Lemma~\ref{L:poisson-lower} gives another proof of a
+logarithmic lower bound. It isolates the contribution of
+the launch positions on a ring and passes to the line.
+For one sticky cell this recovers the order found by
+Penrose~\cite{penrose:08:growth}. For an upper
+bound with a deviation estimate, Lemma~\ref{L:line-upper}
+adapts the passage-time argument of Sudijono's
+preprint~\cite{sudijono:26:linear} to random marks. Its variance
+bound $1\,990\,784(1+t)/p_*$ in~\eqref{E:line-upper} can
+be large when one mark is rare.
+For a related passage-time estimate,
+Lemma~\ref{L:passage-variance} uses the hitting-time inequality
+of Aldous~\cite[Lemma~1.1]{aldous:16:weak} in~\eqref{E:aldous}.
+Lemmas~\ref{L:passage-tails} and~\ref{L:slope-tail} use
+\eqref{E:time-drops} directly.
+
+\paragraph*{The cost of a finite circumference.}
+Take any jar $\mu$, start empty and define $v_L$ and $v(0)$
+as in~\eqref{E:intro-speeds}. Lemmas~\ref{L:ring-speed}
+and~\ref{L:line-speed} give the two limits. Write $v_\mu(0)$
+for the line speed when specifying the jar. To compare rings
+of different sizes we insert an anchor at a cut as in
+Lemma~\ref{L:jar-cut}.
+
+\input{statements/ring-sign}
+
+\proofnote{S:power}{ring-sign}
+
+At roughness exponent $1/2$ the finite-size prediction
+of Krug and Meakin~\cite{krug.meakin:90:universal}, as given
+in~\cite[Eq.~(7)]{alves.oliveira.ea:14:origins}, gives a speed
+correction of order $1/L$. For the single cell at fixed
+$\alpha>0$, Theorem~\ref{T:rc-powers} gives this order and
+Proposition~\ref{P:rc-speed-limit} gives the coefficient.
+For wider pieces the strict inequalities leave the size of the
+difference open.
+
+\section{The square and the upright bar on the line}
+
+Write $H$ for the heights just before the clock at $i$ rings
+and $H'$ for those just after. A supported square rests on
+the higher of columns $i$ and $i+1$.
+\begin{equation}\label{E:sh-square-rule}
+  H'(i)=H'(i+1)=\max\{H(i),H(i+1)\}+2.
+\end{equation}
+An upright four-cell bar stops at first edge contact. Its bottom cell
+lands on column $i$ or catches on the top cell of a neighbour.
+In the second case three cells rise above that neighbour
+(Figure~\ref{F:sh-landings}).
+\begin{equation}\label{E:sh-bar-rule}
+  H'(i)=\max\{H(i)+4,H(i-1)+3,H(i+1)+3\}.
+\end{equation}
+Each rule leaves the other columns unchanged.
+In Theorem~\ref{T:sh-order} we use one rule throughout each run.
+We turn to two mixtures after the theorem.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[x=.35cm,y=.35cm]
+    \foreach \offset/\toprow/\edge/\name in {
+    0/6/2.04/Supported square,
+    13/7/1.04/Bar caught on the left,
+    26/8/1.04/Bar on its own column}{
+    \begin{scope}[xshift=\offset*.35cm]
+      \draw[ink,semithick] (-3.5,-.08) -- (4.5,-.08);
+      \node[below,font=\small] at (.47,-.16) {$i$};
+      \node[below,font=\small] at (.47,-1.6) {\name};
+      \ifnum\toprow=6
+      \drawpiece{ink}{-1/0,-1/1,-1/2,-1/3,0/0,0/1,0/2,0/3,
+      1/0,1/1,2/0,2/1}
+      \drawpiece{clay}{0/4,1/4,0/5,1/5}
+      \draw[clay,dashed,semithick] (0,12) rectangle ++(1.94,1.94);
+      \draw[clay,->,thick] (.97,11.85) -- (.97,6.10);
+      \else
+      \ifnum\toprow=7
+      \drawpiece{ink}{-1/0,-1/1,-1/2,-1/3}
+      \drawpiece{clay}{0/3,0/4,0/5,0/6}
+      \else
+      \drawpiece{ink}{0/0,0/1,0/2,0/3}
+      \drawpiece{clay}{0/4,0/5,0/6,0/7}
+      \fi
+      \draw[clay,dashed,semithick] (0,10) rectangle ++(.94,3.94);
+      \draw[clay,->,thick] (.47,9.85) -- (.47,\toprow+.10);
+      \fi
+      \draw[ink,densely dotted,semithick]
+      (\edge,\toprow-.04) -- (3.2,\toprow-.04)
+      node[right,inner sep=2pt] {$\toprow$};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Landings of the square and the upright bar]{
+    The dashed outline shows the falling piece. The dark cells
+    are already in place. The arrow points to the landing. The
+    number gives the new height at $i$.}
+  \label{F:sh-landings}
+\end{figure}
+
+\Needspace{9\baselineskip}
+\begin{mainresult}{sh-order}{Two four-cell pieces}
+  Start at height zero on $\Z$ with independent rate-one Poisson
+  clocks at the anchors $i\in\Z$. Use either the square
+  rule~\eqref{E:sh-square-rule} or the bar rule~\eqref{E:sh-bar-rule},
+  the same one throughout the run. Then there are constants
+  $0<c\le C<\infty$ and $t_0<\infty$, depending on the rule,
+  such that for all real $t\ge t_0$,
+  \[
+    c t^{2/3}\le\Var H_t(0)\le C t^{2/3}.
+  \]
+\end{mainresult}
+
+\proofnote{S:sh-chapter}{sh-order}
+
+For the square let $F_t(i)$ be half the height of the last
+square placed at anchor $i$, measured to its top, and take
+zero if there was none. Then
+\[
+  H_t(i)=2\max\{F_t(i-1),F_t(i)\}.
+\]
+For the bar let $F_t(i)=H_t(i)/4$. In the backward search
+for $F$, a stay earns one. A move earns one for the square
+and $3/4$ for the bar. A path can move only when the
+clock at its current site rings.
+
+In \emph{Ballistic deposition and the directed landscape}
+a path earns a fixed reward $a\in[0,1]$ for each lateral move.
+The estimates there~\cite[Corollary~17.2, (17.3) and
+(32.4)]{ballistic-landscape:26:draft} would also give both
+bounds in Theorem~\ref{T:sh-order} for all large $t$.
+Take $a=3/4$ for the bar and $a=1$ for the square.
+For the square, Proposition~12.1 of that manuscript
+bounds the second moment of the difference between scores
+at neighbouring anchors uniformly in time.
+
+\paragraph*{Two mixtures.}
+The method of Chapter~\ref{S:sh-chapter}, which follows the
+draft directed by James Stephens~\cite{ballistic-kpz:26:draft},
+can be adapted to two mixtures.
+Keep the flat start on $\Z$ and the independent rate-one Poisson
+clocks at the anchors. Fix the supported piece, either the
+square or the horizontal bar. At anchor $i$ the latter sets
+columns $i$ through $i+3$ to one above their previous maximum.
+Fix $0<\vartheta<1$. Each arrival independently uses the
+supported piece with probability $\vartheta$ and the edge-first
+upright bar with probability $1-\vartheta$. For either mixture
+we prove on paper that $c t^{2/3}\le\Var H_t(0)\le C t^{2/3}$
+for every physical time $t\ge t_0$, with $c,C,t_0>0$ depending
+only on the law. We claim no limit for the rescaled variance
+and no limit law. The proof is in unpublished notes, each read
+twice by language models. This book neither includes the proof
+nor uses the result.
+We plan to give the proof and its Lean formalization in a later version.
+For the proof we follow the draft directed by James
+Stephens~\cite[Sections~6, 17--19, 22--33, 38 and~39]{ballistic-kpz:26:draft},
+from its equilibrium law, path estimates and vacancies to its
+count of encounters, exchange of clocks and Gaussian comparison.
+The draft adapts the count and the exchange from the planar
+comparison contributed by Scott
+Armstrong~\cite[Theorem~22.1 and Sections~24--31]{armstrong:26:fluctuations}.
+For the maxima with added offers and the second derivative
+in the slope the draft credits the manuscript
+\emph{A conditional mean test for the directed
+landscape}~\cite[Sections~5--7]{fpp-fluctuations:26:conditional-mean}.
+We also adapt the passage estimates of
+Sudijono~\cite[Sections~4 and~5]{sudijono:26:linear} and the
+disjoint occurrence argument of van den Berg and
+Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}.
+
+Theorem~\ref{T:sh-order} concerns the line. The sign of the speed
+difference on a ring follows from Theorem~\ref{T:ring-sign} for each of
+these jars. Its order for a general interacting jar is open.
+
+Section~\ref{S:intro-order} explains why the power is $2/3$
+for the single cell. At the end of that section we give the
+comparisons for the two rewards in Chapter~\ref{S:sh-chapter}.
+
+\section{Estimates used in the proofs}
+
+For the single cell we use two estimates on the sticky clock,
+four at a fixed fraction on the line and one on the ring.
+
+\paragraph*{The sticky clock.}
+The upper bound in Theorem~\ref{T:single-variance} comes
+from a fourth moment estimate at small slopes. To bound
+the variance from below we compare two sites. Recall
+the score $G_s(u,y)$ and its moments from
+\eqref{E:intro-tilted-score} and~\eqref{E:intro-score-moments}. For a positive integer distance
+$\pairdist$ put
+\begin{equation}\label{E:intro-two-scores}
+  J_s(u,\pairdist)=\E|G_s(u,0)-G_s(u,\pairdist)|.
+\end{equation}
+The mean absolute deviation $\stickydev_s(u)$ measures variation
+from run to run. The quantity $J_s$ compares two sites in one run.
+
+\input{statements/power-upper}
+
+\proofnote{S:power-speed}{power-upper}
+
+\Needspace{8\baselineskip}
+\input{statements/uniform-lower}
+
+\proofnote{S:fixed-fraction}{uniform-lower}
+
+\paragraph*{A fixed fraction.}
+Keep $0<\alpha\le1$ fixed. Use physical time, the flat start
+on the line and the notation $\meanabs(t)$ and $V_\alpha(t)$
+of~\eqref{E:line-deviation}. Here the constants may depend
+on $\alpha$. In the proof of the first estimate we count contacts
+between two competing sources at integer prices. In the second
+we ask how accurately we can locate a path from observations
+on just one side of a time cut.
+
+\input{statements/fixed-gain}
+
+\proofnote{S:fixed-fraction}{fixed-gain}
+
+\input{statements/position}
+
+\proofnote{S:fixed-fraction}{position}
+
+For a single fraction the first line of~\eqref{E:uniform-first}
+gives Theorem~\ref{T:fixed-gain} in physical units. Indeed,
+$\meanabs(t)=\stickydev_{\alpha t}(0)/\sqrt\alpha$ and
+$\cellvar(t)\ge\meanabs(t)^2$.
+Theorems~\ref{T:position} and~\ref{T:fixed-scale} use
+Theorem~\ref{T:fixed-gain}. The strict improvement over $1/2$
+in Theorem~\ref{T:position} enters the passage from Poisson
+time to fixed count on the ring. Theorem~\ref{T:tt-order}
+gives the exact power on the line. For the mean absolute
+deviation Theorem~\ref{T:mix-order} gives order $s^{1/3}$ at
+long sticky times, hence order $t^{1/3}$ in physical units
+at each fixed positive fraction.
+
+\Needspace{10\baselineskip}
+\paragraph*{Height differences.}
+Keep this same fraction and flat start on the line. For
+integers $\pairdist\ge1$ and $\pricephys\in\Z$ write
+\begin{equation}\label{E:intro-price}
+  X_\pairdist=H_t(0)-H_t(\pairdist),\quad
+  A_\pairdist=\tfrac12\E X_\pairdist^2,\quad
+  U_\pairdist(\pricephys)=\E(X_\pairdist-\pricephys)_+ ,
+\end{equation}
+where $x_+=\max(x,0)$. The last quantity in the display is the expected
+gain from offering the height at zero against the height at
+$\pairdist$ plus a price $\pricephys$. Constants may depend on
+$\alpha$. For $\priceorder\ge0$ put
+\begin{equation}\label{E:intro-weight}
+  w_\priceorder(\pricephys)=(1+|\pricephys|)^\priceorder,\qquad
+  \pricemoment(\priceorder)=\big(\E(1+|X_\pairdist|)^{\priceorder+2}\big)^{\priceorder/(\priceorder+2)} .
+\end{equation}
+In particular, $\pricemoment(0)=1$. All moments at a fixed time are
+finite by the ordered launch count.
+
+\Needspace{10\baselineskip}
+\input{statements/fixed-space}
+
+\proofnote{S:fixed-fraction}{fixed-space}
+
+How far apart must the two columns be before their difference
+has the same order as the fluctuation at a single column?
+Here we compare powers of time. Recall the speed gain $\kappa$
+and the height scale $b(t)$ from~\eqref{E:line-scales}.
+For two positive quantities write $f(t)\doteq g(t)$ if
+$\log(f(t)/g(t))=o(\log t)$ as $t \to \infty$. When another
+range is given, the error is uniform over that range.
+We keep $\alpha$ and the moment order fixed.
+
+\Needspace{10\baselineskip}
+\input{statements/fixed-scale}
+
+\proofnote{S:fixed-fraction}{fixed-scale}
+
+Thus, the change occurs at distances of order $b(t)^2$ up to
+factors $t^{o(1)}$. For the variance itself
+Theorem~\ref{T:fixed-comparison} bounds the ratio to $b(t)^2$
+above and below by positive constants.
+The proof of Theorem~\ref{T:fixed-comparison} uses
+Theorem~\ref{T:fixed-scale} (Figure~\ref{F:intro-dependencies}).
+The exponent identities do not require a power law.
+Once we have Theorems~\ref{T:tt-order} and~\ref{T:fixed-comparison},
+$\kappa(x)\asymp x^2$ near zero. Thus, $q_{\kappa,-}=q_{\kappa,+}=2$
+and both limits in~\eqref{E:fixed-exponents} are $2/3$.
+
+\Needspace{10\baselineskip}
+\paragraph*{From the line to the ring.}
+Fix $0<\alpha\le1$ and start flat in both ring experiments
+of Section~\ref{S:intro-ring}. For the profile $H$ and time
+$\ringage$ in~\eqref{E:ring-profiles} put
+\begin{equation}\label{E:intro-ring-variances}
+  \widthmean=\E W^2(H),\qquad
+  \sitevariance=\Var H(0),\qquad \meanvariance=\Var\bar{H} .
+\end{equation}
+Write $\sigma^2(L)$ for the limiting variance per launch at
+fixed count. The theorem defines the speed $\gamma_L$ per launch.
+Recall $\linespan(t)=b(t)^2$ from~\eqref{E:line-scales}. By definition
+of $T$ in~\eqref{E:intro-crossover}, $\linespan(T)=L$.
+Both tables use the starting time $t_0$ of
+Section~\ref{S:intro-ring}. All comparison constants and
+thresholds may depend on $\alpha$.
+
+\Needspace{8\baselineskip}
+\input{statements/rc-scales}
+
+\proofnote{S:rc-chapter}{rc-scales}
+
+By Theorems~\ref{T:fixed-comparison} and~\ref{T:tt-order},
+$\linespan(t)\asymp t^{2/3}$. Substituting this in~\eqref{E:rc-table} gives the two rows of~\eqref{E:rc-powers}.
+
+\section{Why two thirds?}\label{S:intro-order}
+
+For every fixed $0<\alpha\le1$, Theorems~\ref{T:fixed-comparison}
+and~\ref{T:tt-order} together prove quadratic growth,
+\[
+  v(z)-v(0)\asymp z^2\qquad(z\to0).
+\]
+The proof does not assume this growth. By
+Theorem~\ref{T:fixed-comparison} it suffices to show
+$b(t)^3\asymp t$ for the scale in~\eqref{E:line-scales}. Why a cube?
+In this argument the constants and the exponents $\delta$
+may depend on $\alpha$.
+
+\paragraph*{The scale of a tilt (heuristic).}
+Give the Gaussian walk $\gausswalk$ the increment variance $D$
+of~\eqref{E:intro-step-variance}. How large is the response
+$\mathcal{R}$ in~\eqref{E:intro-response}?
+Take $t$ through the large integers. Give the walk a slope $z$
+by adding $zi$ at each $i$.
+
+Over $\linespan(t)=b(t)^2$ columns the walk fluctuates on the
+scale $b(t)$. A tilt competes with these fluctuations when
+$|z|b(t)^2$ is of order $b(t)$, that is, when $|z|$ has order
+$1/b(t)$. If the mean height changes by order $b(t)$ on this
+scale of slopes, the size to expect for its second derivative is
+\[
+  \frac{b(t)}{(1/b(t))^2}=b(t)^3 .
+\]
+Split $2t$ into two equal intervals. If the profile halfway
+through acts like a fresh walk, each half should contribute
+about the same amount to the derivative. We would then have
+$\mathcal{R}(2t)\approx 2\mathcal{R}(t)$. If the relative
+errors over successive doublings are summable, this suggests
+linear growth of $\mathcal{R}(t)$, hence $b(t)^3\asymp t$
+and variance of order $b(t)^2\asymp t^{2/3}$.
+
+\paragraph*{Outline of the proof in Chapter~\ref{S:tt-chapter}.}
+The rest of this section explains how we justify the
+comparison at the halfway point and control the errors.
+Write $P_i=P(i)$ for the stationary profile used to define
+$D$ in~\eqref{E:intro-step-variance}.
+In Chapter~\ref{S:tt-chapter} we write $D_{\rm G}$ for the
+walk variance and take $D_{\rm G}=D$ in~\eqref{E:tt-step-variance}.
+On the second interval, given the clocks, each possible
+start $i$ halfway through has a fixed reward $f_i$, its
+best reward for reaching the final column. Call $f_i$ the
+offer at $i$. We add it to the starting height there.
+Thus, we need to compare
+\[
+  \E\max_{i\in I}(P_i+f_i)
+  \quad\text{and}\quad
+  \E\max_{i\in I}(\gausswalk_i+f_i).
+\]
+For the sets $I$ of Proposition~\ref{P:tt-gaussian} the
+error is smaller than $b(t)$ by a power of $t$, uniformly in
+the offers. Compare with $P$ at times zero and $t$. By
+stationarity, this lets us compare the walk evolved up to $t$
+and pinned again at zero with a fresh walk~\eqref{E:tt-middle}.
+
+\paragraph*{The two sides of the profile.}
+To compare the maxima we replace increments by Gaussian
+increments one at a time. The walk has independent increments.
+For $P$ we need to control the dependence of a height on
+the right and a maximum on the left. The estimate for
+the linear term in the replacement is
+\[
+  \left|\E\left[P_k\max_{i\in A}(P_i+f_i)\right]\right|
+  \le C m^{1-\delta}
+\]
+for some $\delta > 0$, all integers $1 \le k \le m$, any
+nonempty list of sites $A\subset[-m,0]$ and any real
+offers $f_i$ (Proposition~\ref{P:tt-mixed}). For the quadratic
+term we also need Lemma~\ref{L:tt-squares} on the squares
+of the increments.
+
+\paragraph*{What moving one site measures.}
+First use a surface grown from a flat start for time $N$.
+On the same clocks run the backward searches from the
+sites of $A$ and from a single site $j > 0$. With the rewards of~\eqref{E:line-score} put
+\begin{equation}\label{E:intro-offers}
+  S_N(i)=\max_y\backreward_N(i,y),\qquad
+  M_A=\max_{i\in A}(S_N(i)+f_i),\qquad
+  \Delta_j(A)=M_A-S_N(j).
+\end{equation}
+Figure~\ref{F:intro-lists} shows the two choices of the lone site
+in the comparison below.
+\input{figures/01-lists}
+
+Choose the rightmost winner on the list and the rightmost
+winner from $j$. They meet if they occupy the same site at
+the same time. Compare
+\[
+  x_j(A)=\tfrac12\E\bigl(\Delta_{j+1}(A)^2-\Delta_j(A)^2\bigr),
+  \qquad
+  y_j(A)=\mathbb{P}\{\text{the winners meet by time }N\}.
+\]
+The first quantity measures the change in mean square on
+moving the lone site one step. For the list $O$ consisting
+of zero alone with offer zero, subtraction cancels the
+squares and gives
+\[
+  x_j(O)-x_j(A)
+  =\E\bigl[(M_A-S_N(0))(S_N(j+1)-S_N(j))\bigr].
+\]
+On summing over $j$ the increments telescope. We get
+the desired product for the profile $S_N$ pinned by
+subtracting $S_N(0)$, up to the gap between zero and
+the first $j$. This is why we want $x_j$ to depend
+very little on the list.
+
+\paragraph*{Why exchange clocks?}
+A meeting and a change in score can both be counted at the
+place where two searches come up against one another.
+Lemma~\ref{L:tt-integrals} writes both $x_j$ and $y_j$ as
+integrals over the site and time of an extra sticky launch.
+For $y_j$ we count first meetings. For $x_j$ we vary an
+extra offer at $j$ and integrate the gain at the boundary
+between the two choices.
+
+Take two independent runs with the same fraction and
+duration. Use superscripts for the runs, allowing different
+lists and offers. If $x$ were the same multiple of the
+meeting probability in both runs, we would have
+\[
+  x^{(1)}y^{(2)}-y^{(1)}x^{(2)}=0.
+\]
+This test avoids dividing by a small probability.
+Write each product as a double integral. Around the two
+places of comparison exchange the clocks in windows of
+the same size. If the swap interchanges the local
+weights for $x$ and also those for $y$, the contribution
+at that pair of places changes sign. The difficulty is
+that different paths may win after the exchange.
+
+Proposition~\ref{P:tt-match} matches data outside the windows
+to ensure that the swap interchanges both pairs of
+weights after suitable cutoffs. Try decreasing radii.
+At the first successful exchange the test still passes
+at that radius after the swap, and all earlier tests
+still fail. Thus, a second exchange restores the clocks.
+Each fixed swap preserves their law, so this choice does too
+(Lemma~\ref{L:tt-first-stop}).
+
+For the separations and durations in
+Proposition~\ref{P:tt-weights}, this bounds the absolute
+difference of products by a negative power of the scale.
+We translate each run so that the rightmost site of its
+list is zero. In this range the meeting probabilities
+are close enough to one to give a power saving for
+$|x^{(1)}-x^{(2)}|$ as well
+(\eqref{E:tt-late-mass} and~\eqref{E:tt-mass-bound}).
+Returning to the original coordinates, we compare $A$ with
+$O$ in the subtraction above. Proposition~\ref{P:tt-mixed}
+sums the differences, handles short separations by a second
+moment bound and passes to the stationary profile $P$.
+
+\paragraph*{From the comparison to the exponent.}
+First restrict the starting sites to a finite interval.
+Differentiating the Gaussian density twice gives, up to
+the factor $D^{-2}$, the covariance of the height
+gain with the squared difference of the walk at the two
+ends. Lemma~\ref{L:tt-local} controls the cost of restricting
+the paths.
+At the halfway point we only need the gain on the second
+interval and two heights of the middle profile. The comparison
+of maxima controls their joint moments through degree three.
+For a lower bound on the derivative, the proof shows how
+a tilt can shift the winning start between distant sites.
+For large integers $t$, Lemmas~\ref{L:tt-curvature}
+and~\ref{L:tt-double} give, for some $\delta > 0$,
+\[
+  \mathcal{R}(t)\asymp b(t)^3,\qquad
+  |\mathcal{R}(2t)-2\mathcal{R}(t)|\le C t^{-\delta}b(t)^3 .
+\]
+The relative errors at $t=2^j$ are summable. The ratio
+$\mathcal{R}(2^j)/2^j$ therefore tends to the positive finite
+limit $\Lambda$ in~\eqref{E:intro-response}. This gives
+$b(t)^3\asymp t$ at these times and hence between them by
+Theorem~\ref{T:fixed-comparison}. Applying the same theorem
+to the variance proves Theorem~\ref{T:tt-order}.
+
+\paragraph*{Why the two rewards give the same power.}
+Return to the square and the upright bar in Theorem~\ref{T:sh-order}.
+For each rule we need the estimates below with its own rewards
+and prices. See Section~\ref{S:sh-statement} for the two path
+comparisons. The constants here may depend on the rule.
+Write $v$ for the flat speed in units of $F$ and $\kappa$ for
+the speed gain with the initial slope in these same units.
+As in~\eqref{E:line-scales}, use $b=b(t)$ given by $t\kappa(1/b)=b$.
+Use the stationary profile $P$ obtained from the flat past
+in these units, with $P(0)=0$.
+
+\begin{enumerate}
+  \item The speed gain is even and strictly increasing for
+    positive slopes. The stationary increments have mean zero.
+    At separation $l\ge1$ the flat height difference has $q$th
+    norm at most $C_q\sqrt l$ uniformly in the duration, and
+    $c\sqrt l\le\E|P(l)|\le\|P(l)\|_q\le C_q\sqrt l$ for every
+    $1 \le q < \infty$. The mean absolute deviation and standard
+    deviation of $F_t(0)$ are comparable to $b(t)$ at large times.
+    For some $0<a_*<b_*<1/2$ and $t \ge r \ge t_0$,
+    \[
+      c(t/r)^{a_*}\le b(t)/b(r)\le C(t/r)^{b_*}.
+    \]
+    For $0 \le r \le t$ and $h\ge1$ count the sites at backward
+    time $r$ visited by paths from zero with reward at least
+    $F_t(0)-h$. The $q$th moment of this count is at most
+    $C_q\exp(C_q h^{1-\lambda_0})$ for some $\lambda_0>0$.
+  \item Use the same fresh clocks for the flat start and the
+    evolution from $P$. Take the difference of heights at
+    sites one and zero in each run. At large $t$ the mean
+    absolute difference of these two increments is at most
+    $C/b$. The upper excess of a path
+    reward over speed times duration, with the penalty
+    $|x-y|/(2b)$ added for endpoints $x, y$, has an exponential
+    upper tail in units of $b$, simultaneously for durations
+    up to $t$ with common terminal time and outputs in any given
+    deterministic interval of diameter at most $2b^2$. The flat shortfall at
+    any fixed duration up to $t$ has the same tail bound.
+    For each output we make two measurable choices of a path
+    over time $t$, using only the clocks during this time
+    and an independent coin.
+    Their displacements have means at least $cb^2$ and at most
+    $-cb^2$, respectively. For either choice, with displacement
+    $Z$ and reward $Q$, we have
+    $\E\exp(c(|Z|/b^2+(tv-Q)_+/b))\le C$.
+  \item For paths with prescribed endpoints we bound the cost
+    of a connection and estimate the chance of a meeting.
+    When we add a launch we specify which path wins a tie.
+    A rewarded stay uses the clock point. Each run keeps its
+    own offers when we exchange the clocks in the two windows.
+    For the exchange see
+    Proposition~\ref{P:sh-exchange} for the square and
+    Proposition~\ref{P:sh-bar-exchange} and Lemmas~\ref{L:sh-i13}
+    and~\ref{L:sh-i14} for the bar.
+  \item Subtracting the two price integrals for a list and a
+    singleton gives the mixed moment bound
+    \[
+      \left|\E\left[P(k)\max_{i\in A}\{P(i)+f_i\}\right]\right|
+      \le C m^{1-\delta}
+    \]
+    for some $\delta > 0$, all integers $m\ge1$, $1 \le k \le m$,
+    every nonempty $A\subset[-m,0]\cap\Z$ and \emph{arbitrary}
+    deterministic real offers $f_i$. We use the Gaussian comparison
+    and the two response bounds above, with one variance per
+    step from this same $P$. The response at large integers $n$ is comparable
+    to $b(n)^3$ and its change on doubling, after subtracting twice
+    the response at $n$, is at most $C n^{-\delta'} b(n)^3$ in
+    absolute value for some $\delta' > 0$.
+\end{enumerate}
+
+For the square see Propositions~\ref{P:sh-variance},
+\ref{P:sh-paths}, \ref{P:sh-mixed}
+and~\ref{P:sh-order}. For the bar see Proposition~\ref{P:sh-bar-price},
+Lemmas~\ref{L:sh-i8} and~\ref{L:sh-i9}, and Propositions~\ref{P:sh-bar-count} and~\ref{P:sh-bar-order}.
+
+\Needspace{10\baselineskip}
+\section{A short way through the proofs}\label{S:intro-proofs}
+
+The numbers at the left link to the statements. The page
+numbers link to the proofs. For a bound obtained from two
+results, both pages are given. The rows for
+Theorem~\ref{T:goe-flat} and Corollary~\ref{C:goe-variance}
+link to both proofs.
+
+\begingroup
+\addtolength{\smallskipamount}{-.5pt}
+\newcommand{\proofplace}[3]{%
+\par\smallskip\noindent
+\makebox[3em][l]{\ref{#1}}\enspace #2\hfill #3\par
+}
+\proofplace{T:tt-order}{How much does one column fluctuate?}
+{p.~\proofpage{tt-order}}
+\proofplace{T:rc-powers}{When does the circumference matter?}
+{p.~\proofpage{rc-powers}}
+\proofplace{T:goe-flat}{What is the limiting law at one column?}
+{pp.~\proofpage{goe-flat}, \proofpage{goe-flat-second}}
+\proofplace{C:goe-variance}{What is the coefficient in the variance?}
+{pp.~\proofpage{goe-variance}, \proofpage{goe-variance-second}}
+\proofplace{T:mix-order}{How rare can sticking be?}
+{p.~\proofpage{mix-order}}
+\proofplace{T:exit-up}{Which way does the variance ratio move first?}
+{p.~\proofpage{exit-up}}
+\proofplace{T:no-spatial-limit}{Can the early surface have a continuous limit?}
+{p.~\proofpage{no-spatial-limit}}
+\proofplace{T:single-variance}{Two bounds used for all fractions}
+{pp.~\proofpage{uniform-lower}, \proofpage{power-upper}}
+\proofplace{T:fixed-comparison}{How does a tilt set the height scale?}
+{p.~\proofpage{fixed-comparison}}
+\proofplace{T:power-velocity}{How large is the exceptional set of velocities?}
+{p.~\proofpage{power-velocity}}
+\proofplace{P:ring-variance}{The two terms in the variance on a ring}
+{p.~\proofpage{ring-variance}}
+\proofplace{T:independence}{When are columns independent?}
+{p.~\proofpage{independence}}
+\proofplace{T:width-classification}{When does the expected squared width settle?}
+{p.~\proofpage{width-classification}}
+\proofplace{T:rate-classification}{When is the variance rate zero at fixed count?}
+{p.~\proofpage{rate-classification}}
+\proofplace{T:width-limit}{What does one large ring measure at fixed time?}
+{p.~\proofpage{width-limit}}
+\proofplace{T:line-variance}{What holds for every jar?}
+{pp.~\proofpage{variance-constants}, \proofpage{jar-variance}}
+\proofplace{R:variance-constants}{How the piece area enters}
+{p.~\proofpage{variance-constants}}
+\proofplace{T:ring-sign}{Does an extra column change the speed?}
+{p.~\proofpage{ring-sign}}
+\proofplace{T:sh-order}{The square and the upright bar}
+{p.~\proofpage{sh-order}}
+
+\medskip
+\proofplace{T:power-upper}{A fourth moment at small slopes}
+{p.~\proofpage{power-upper}}
+\proofplace{T:uniform-lower}{Two lower bounds on the sticky clock}
+{p.~\proofpage{uniform-lower}}
+\proofplace{T:fixed-gain}{A gain from two competing columns}
+{p.~\proofpage{fixed-gain}}
+\proofplace{T:position}{The position of a winning path}
+{p.~\proofpage{position}}
+\proofplace{T:fixed-space}{The cost of one more site}
+{p.~\proofpage{fixed-space}}
+\proofplace{T:fixed-scale}{The powers of the height and length scales}
+{p.~\proofpage{fixed-scale}}
+\proofplace{T:rc-scales}{The ring in terms of these scales}
+{p.~\proofpage{rc-scales}}
+\endgroup
+
+\par\bigskip
+\noindent
+Figure~\ref{F:intro-dependencies} shows how the bounds for
+one column enter the different proofs.
+Table~\ref{Tab:intro-chapters} gives the chapter references.
+
+For a general jar trace a height back through the launches
+of Lemma~\ref{L:graphical}. Compare two such searches from
+nearby columns. If the variance is small, their winning
+paths often lead back to the same column. The proof of
+Lemma~\ref{L:jar-variance} inserts an extra clock between
+the searches at a cut chosen according to the mark. This
+gives~\eqref{E:every-jar}. To compare speeds, give one ring
+an extra column and couple the launches on the two rings.
+
+For the single cell at fixed positive fraction, use the
+spatial bounds to compare variance with speed. Then follow
+Section~\ref{S:intro-order} on the line. For the ring
+start again from the variance identity, keeping $b(t)$ and
+$\linespan(t)$ of~\eqref{E:line-scales} as variables until the last step
+$\linespan(t)\asymp t^{2/3}$.
+
+For the flat law, Chapter~\ref{S:goe-chapter} uses the dyadic
+limit to fix the scale. Read Section~\ref{S:goe-small-slopes}
+for the two scale constants and Section~\ref{S:goe-profile-law}
+for the passage from one column to a profile. For the speed
+loss on a ring, Section~\ref{S:rc-speed-limit} uses the mean
+current of Lemma~\ref{L:goe-drift}. Follow the same comparison
+to the Brownian bridge in Section~\ref{S:rc-bridge}.
+For the uniform bounds,
+follow the change of clocks in Section~\ref{S:mix-conclusion}.
+For the two rules of Theorem~\ref{T:sh-order}, follow the
+two path comparisons in Section~\ref{S:sh-statement}.
+
+In Figure~\ref{F:intro-dependencies} the arrow from
+Theorem~\ref{T:fixed-scale} to
+Theorem~\ref{T:fixed-comparison} passes through
+Lemma~\ref{L:fixed-penalty}. That lemma uses the meeting
+estimate~\eqref{E:fixed-meet-lower} in the proof of the
+first theorem.
+
+Theorem~\ref{T:line-variance} controls the height scale
+in the proof of Theorem~\ref{T:fixed-scale}.
+For Theorem~\ref{T:uniform-lower} we need the time estimate
+of Proposition~\ref{P:fixed-contact} uniformly in the
+sticky fraction. Proposition~\ref{P:uniform-contact} gives it.
+
+\paragraph*{Which estimate comes first?}
+In Chapter~\ref{S:upper-bound}, finite search and
+Lemma~\ref{L:transpose} give the passage comparison for
+real weights in Lemma~\ref{L:real-passage}. It enters only
+the concentration step in Lemma~\ref{L:velocity-comparison}.
+In Section~\ref{S:variance-exit}, Lemma~\ref{L:exit-band} comes
+before the use of~\eqref{E:power-upper}.
+The two rows for Chapter~\ref{S:discrepancy} in
+Table~\ref{Tab:intro-chapters} separate the bounds from their
+applications. For the latter we use
+Chapters~\ref{S:power-speed}--\ref{S:tt-chapter}
+and~\ref{S:mix-chapter} to compare estimates at zero tilt,
+to bound the time of exit and to estimate the mean overlap.
+The bounds those chapters take from Chapter~\ref{S:discrepancy}
+are independent of these applications.
+
+\input{figures/01-dependencies}
+\begin{table}[p]
+  \centering
+  \hypersetup{linkcolor=black}
+  \renewcommand{\arraystretch}{1.27}
+  \begin{tabular}{@{}llp{.585\linewidth}@{}}
+    \textcolor{sea}{\bfseries Chapter} & \textcolor{sea}{\bfseries Uses}
+    & \textcolor{sea}{\bfseries What passes between chapters}\\
+    \noalign{\vskip 2pt}
+    \ref{S:landing} & \ref{S:fluctuations}
+    & The two rules for contact.\\
+    \ref{S:earlier-work} & \ref{S:landing}
+    & The height update.\\
+    \ref{S:speeds} & \ref{S:landing}
+    & Paths from one start or to one output.\\
+    \ref{S:upper-bound} & \ref{S:landing}, \ref{S:speeds}
+    & The paths, the ring clock and the limiting speeds.\\
+    \ref{S:lower-bound} & \ref{S:speeds}, \ref{S:upper-bound}
+    & The clock and Lemmas~\ref{L:ring-upper} and~\ref{L:clock-moments}.\\
+    \ref{S:saturation} & \ref{S:earlier-work}, \ref{S:speeds}
+    & The rectangular pieces and the speed per launch.\\
+    \ref{S:neighbours} & \ref{S:saturation}
+    & A sequence of launches that resets a ring.\\
+    \ref{S:edge} & \ref{S:speeds}, \ref{S:upper-bound}, \ref{S:neighbours}
+    & Tilted scores, finite search and local slopes.\\
+    \ref{S:moments}, \ref{S:sublinear} & \ref{S:neighbours}
+    & Bounds on differences of adjacent heights.\\
+    \ref{S:discrepancy} & \ref{S:landing}, \ref{S:speeds}, \ref{S:saturation}, \ref{S:sublinear}
+    & Paths, speed, resets and one extra arrival.\\
+    \ref{S:discrepancy} & \ref{S:power-speed}--\ref{S:tt-chapter}, \ref{S:mix-chapter}
+    & Applications to overlap, exit and zero tilt.\\
+    \ref{S:power} & \ref{S:speeds}, \ref{S:upper-bound}, \ref{S:discrepancy}
+    & The sticky clock, reversed paths and the variance at short times.\\
+    \ref{S:power-speed} & \ref{S:landing}, \ref{S:speeds}, \ref{S:sublinear}--\ref{S:power}
+    & Paths, speed, variance and the height unit.\\
+    \ref{S:fixed-fraction} & \ref{S:neighbours}--\ref{S:power-speed}
+    & Paths, stationary increments and speed.\\
+    \ref{S:tt-chapter} & \ref{S:power-speed}, \ref{S:fixed-fraction}
+    & Bounds on winning paths and the scale set by the speed.\\
+    \ref{S:rc-chapter} & \ref{S:saturation}, \ref{S:power},
+    \ref{S:fixed-fraction}--\ref{S:tt-chapter}, \ref{S:goe-chapter}
+    & Ring variance rates, line estimates and the mean current
+    for the speed loss and stationary profile.\\
+    \ref{S:goe-chapter} & \ref{S:landing}, \ref{S:speeds}, \ref{S:fixed-fraction}, \ref{S:tt-chapter}
+    & Paths, speeds, stationary increments, the height scale and bounds on distant inputs.\\
+    \ref{S:mix-chapter} & \ref{S:speeds}, \ref{S:upper-bound}, \ref{S:moments}, \ref{S:power}--\ref{S:tt-chapter}
+    & The two clocks, path comparisons and the argument by doubling.\\
+    \ref{S:sh-chapter} & \ref{S:power}, \ref{S:power-speed}--\ref{S:tt-chapter}
+    & The lower bound for a jar and the exchange of paths for the two move rewards in Section~\ref{S:sh-statement}.\\
+    \ref{S:prediction}--\ref{S:crossover}
+    & \ref{S:fluctuations}, \ref{S:speeds}, \ref{S:saturation}, \ref{S:tt-chapter}--\ref{S:sh-chapter}
+    & Predictions for the ring tests and comparisons with the line.\\
+    \ref{S:questions} & \ref{S:fluctuations}, \ref{S:rc-chapter}--\ref{S:sh-chapter}
+    & Rates of convergence, the crossover on a ring and
+    the dependence on the piece.\\
+  \end{tabular}
+  \caption[Where the chapters use one another]{Where the chapters use
+    one another. Each row names selected inputs to the chapter or
+    group on the left.}
+  \label{Tab:intro-chapters}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Sources and related results}\label{S:intro-open}
+
+As we say in the preface, we would be grateful for
+corrections and for references we have missed.
+
+Readers interested in what can be measured can go directly
+to Section~\ref{S:intro-measure}.
+
+\paragraph*{Ballistic deposition.}
+At $\alpha = 1$ our single-cell model is nearest-neighbour
+ballistic deposition.
+For the flat start on the line, Penrose
+\cite[Theorem~2.2, (2.13)]{penrose:08:growth} gave a lower
+bound of order $\log t$ for the variance. Sudijono~\cite[Theorem~1.1]{sudijono:26:linear} gives an upper
+bound of order $t$. We cite Sudijono's preprint in version
+\texttt{2609.24056v1} and use the numbering of arXiv
+\texttt{math/0608540v1} for Penrose.
+
+The GitHub draft
+\href{https://github.com/jameshstephens/ballistic-kpz/blob/6cb3e62d6407c4e98dd852c9f33c070bc48aac68/kpz.tex}{\emph{KPZ scaling for ballistic deposition}}
+\cite[Theorem~1.1]{ballistic-kpz:26:draft} takes the same flat
+start, rate-one clocks and update rule as we do at $\alpha=1$.
+Theorem~1.1 of that draft proposes that $(H_t(0)-v(0)t)/t^{1/3}$
+converges in law and in every fixed moment to a positive
+multiple of a GOE Tracy--Widom variable. We use the draft's numbering
+at revision \texttt{6cb3e62}.
+James Stephens directed the work. Stephens reports that GPT-6.3 Astra wrote the draft and that his
+own check was confined to the statement of the flat one-point
+law. The project describes the proof as under review and the
+results as provisional.
+
+The separate Lean development~\cite{ballistic-kpz:26:lean}
+proves the flat law for $\alpha=1$. Its statement
+\href{https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/verification/StatementCheck.lean}{\texttt{FlatDeposition}}
+includes the positive limit of $\Var H_t(0)/t^{2/3}$.
+We built revision \texttt{eccd6f8} and replayed the proof in one
+Lean kernel with the three standard axioms. Our check concerned the Lean proof of the flat one-point law. We also read parts of the written argument in the draft.
+Remark~\ref{R:sticky-outside} explains where the two proofs
+differ.
+
+Pablo Groisman, Alejandro Ram\'irez, Santiago Saglietti and
+Sebasti\'an Zaninovich contributed \emph{KPZ Universality
+for Ballistic Deposition and Convergence to the Directed
+Landscape} to the archive of Ahmed Bou-Rabee, Zongrui Yang and
+Lingfu Zhang. We cite the contributors' repository~\cite{groisman.ramirez.ea:26:kpz}
+and the archive copy of \emph{Ballistic deposition and
+the directed landscape}~\cite{ballistic-landscape:26:draft}.
+Both groups describe how they used AI to write the manuscripts.
+We have not checked the proofs in full.
+
+For the fully sticky cell, Theorem~D of the first
+manuscript and Corollary~1.2 of the second both state the
+flat GOE limit with convergence of all moments, including
+the variance limit. Theorem~C of the first manuscript
+also gives convergence of the rescaled field to the
+directed landscape. Theorem~1.1(2) of the second states
+this convergence for a range of velocities and payments.
+At payment zero the rule is the fully sticky cell. The limit
+here is at velocity zero.
+
+At full stickiness ($\alpha=1$) we could also deduce
+Theorems~\ref{T:mix-order},
+\ref{T:single-variance}--\ref{T:power-velocity},
+\ref{T:power-upper}--\ref{T:position} and~\ref{T:fixed-scale}
+from the estimates in \emph{Ballistic deposition and the
+directed landscape}~\cite[Theorem~1.1(1), Corollary~17.2
+and (32.4)]{ballistic-landscape:26:draft}, and
+Theorem~\ref{T:fixed-space} by also using estimates in the
+proof of Proposition~12.1 there for~\eqref{E:fixed-weight} and
+the comparison in the draft directed by James
+Stephens~\cite[Theorem~25.1]{ballistic-kpz:26:draft} for
+the lower bound in~\eqref{E:fixed-cost}.
+This book also treats mixtures
+in which a cell uses the sticky rule with probability
+$0<\alpha<1$.
+
+\Needspace{7\baselineskip}
+\paragraph*{From passage times to deposition.}
+In the FPP-fluctuations project's
+\href{https://hexagonmath.org/2612.02098v1}{\emph{Fluctuations
+and curvature in planar first-passage
+percolation}}~\cite{armstrong:26:fluctuations}, Theorem~14.1
+relates the variance of a passage time to a second difference
+of the time constant. We cite the Hexagon preprint
+contributed by Scott Armstrong.
+Armstrong reports that, at his prompting, Astra obtained the
+results and wrote the text. The record also reports a complete
+Lean formalization of the results. For deposition, the comparison
+corresponding to Theorem~14.1 uses the increase in growth speed
+$v(x)-v(0)$ to set the height scale in~\eqref{E:fixed-inverse}.
+
+The deposition draft cites the project's archive of 13 December
+2026. For the planar argument we give the
+section numbers of the Hexagon version \texttt{2612.02098v1}. We adapt arguments from both works and
+prove the estimates we need for the mixture.
+
+Inserting a column between two searches gives an extra
+clock. Giving the new site score $-\infty$ gives a vacancy
+(Section~\ref{S:fixed-hole}).
+At $\alpha=1$ the draft directed by James
+Stephens~\cite[Sections~25 and~26]{ballistic-kpz:26:draft} also
+gives the extra clock of Chapter~\ref{S:power} and the vacancy
+identity of Chapter~\ref{S:fixed-fraction}. We give our derivations in those chapters.
+
+\paragraph*{Two paths.}
+Chapter~\ref{S:power} relates the change in mean squared
+height difference on moving one start by one site to the
+chance that the winners meet. We also add a price in height
+units to one of the two offers in~\eqref{E:power-difference}.
+These ideas come from Section~3 of the Hexagon preprint
+and Section~2 of its companion
+\emph{Two sources and the fluctuation scale in planar first-passage
+percolation}~\cite{fpp-fluctuations:26:two-sources}.
+For the planar random metrics in \emph{Two sources}, Theorem~A
+states a stretched exponential bound with exponent $3/2$ on
+$|T_s-\mu s|/s^{1/3}$ for the passage time $T_s$ over distance
+$s\ge1$ and time constant $\mu$, giving $\Var T_s\le K s^{2/3}$.
+
+For Theorem~\ref{T:fixed-gain} we use the separation of
+secant slopes in Proposition~\ref{P:power-secants}.
+To count close scores we change a later part of a path
+and compare one gain with two disjoint gains
+(Lemma~\ref{L:power-return} and Proposition~\ref{P:fixed-contact}).
+Here we draw on Sections~4 and~5 of the Hexagon preprint.
+For setting a scale by a second difference and summing
+shortfalls over successive intervals
+(Section~\ref{S:fixed-doubling}, Theorem~\ref{T:fixed-comparison}),
+compare Sections~6 and~14 of that preprint.
+
+The location of a winning path in the middle third of its
+time interval gives a lower power above $1/2$
+(Theorem~\ref{T:position}), used for the fixed count on a ring.
+For another use of an extra launch at full stickiness see
+Section~16 of the all-sticky draft.
+
+\paragraph*{From two paths to many.}
+For Theorem~\ref{T:tt-order} we adapt the draft's path
+estimates in Sections~17--19 and~22--24. The comparison
+of lists in Section~\ref{S:intro-order} follows
+Sections~26--32, including the exchange in Section~30 and
+the subtraction in Section~32. The draft adapts the exchange from
+the planar comparison~\cite[Theorem~22.1 and Sections~24--31]{armstrong:26:fluctuations}.
+In particular, the matching of the two windows in
+Section~\ref{S:tt-match} and the choice of radius in
+Proposition~\ref{P:tt-exchange} follow Sections~30 and~31 of the
+Hexagon preprint through the deposition draft.
+
+We follow
+Sections~33, 38 and~39 of the draft for the Gaussian
+change of slope and doubling. Sections~38 and~39 credit the project's \emph{A conditional
+mean test for the directed
+landscape}~\cite{fpp-fluctuations:26:conditional-mean}.
+Theorem~A of \emph{A conditional mean test} states that for
+first-passage percolation on the square lattice, the field
+obtained by subtracting passage times from the tangent plane
+and rescaling converges in law to the directed landscape under
+the estimates of Section~2 of that manuscript and the vanishing
+covariance condition~(M).
+Compare Section~6 of that manuscript for the maxima with
+added offers and Sections~5 and~7 for the second derivative
+and doubling.
+
+For the flat law in Theorem~\ref{T:goe-flat} we follow the
+comparison of stationary evolutions in Sections~33--36 of the
+draft. Its Theorem~39.1 gives the two scale limits at full
+stickiness in the draft's units. Proposition~\ref{P:goe-small-slopes}
+relates those units to the tilt in~\eqref{E:line-scales}.
+
+At $\alpha=1$ the draft directed by Stephens
+\cite[Theorem~40.1]{ballistic-kpz:26:draft} states joint
+convergence of the deposition field, the flat profile and the
+point-source profile. The separate Lean development proves
+this result~\cite[Theorem~40.1 and Corollary~40.2]{ballistic-kpz:26:lean}.
+Our replay covered the flat one-point law alone.
+For each fixed $0<\alpha\le1$ we adapt the test of several
+heights in the proof of Proposition~36.1 of the draft.
+Section~\ref{S:goe-profile-law} gives the law from one initial
+profile. Under the hypotheses of Proposition~\ref{P:goe-field-law}
+it passes to the joint field.
+
+\subsection*{What a measurement of width tells us}
+Family and Vicsek~\cite[p.~L78, Eq.~(3) and Fig.~3]{family.vicsek:85:scaling}
+dropped particles on a periodic line. For the width they
+measured deviations from the mean height across the deposit.
+They plotted the rescaled width against the rescaled number
+of drops per site for four lengths of the line.
+
+For totally asymmetric exclusion on a ring of $L$ sites,
+Derrida, Evans and Mukamel~\cite[pp.~4912--4913, Eqs.~(4),
+(5) and~(8)]{derrida.evans.ea:93:exact*1} derive an exact formula
+for the diffusion constant of a marked particle. At fixed
+density between zero and one it has order $L^{-1/2}$.
+For single-step growth they predict the crossover time
+$L^{3/2}$ by asking when $t/\sqrt L$ reaches order $L$.
+Baik and Liu~\cite[Theorems~3.1 and~3.3 (Theorems~3.1 and~3.2 in
+the arXiv version)]{baik.liu:18:fluctuations}
+consider a flat start for exclusion on the ring, with one
+particle every $d$ sites for a fixed integer $d\ge2$ dividing
+$L$. Writing $\rho=1/d$, they subtract $(1-\rho)t$ from the
+number of jumps of a tagged particle up to time $t$ and
+$\rho(1-\rho)t$ from the integrated current across a bond.
+As $L\to\infty$ with $t/L^{3/2}$ fixed and positive, they
+obtain a limiting law for each on the $t^{1/3}$ scale.
+The current law also holds for one vacant site every $d$
+sites, with $\rho=1-1/d$. For the flat start at density
+$1/d$ they also give joint limiting laws for the rescaled
+heights at finitely many points with distinct positive
+rescaled times~\cite[Theorems~6.4 and~7.1(i)]{baik.liu:21:periodic}.
+At half filling Prolhac~\cite[Eqs.~(7)--(10) in the arXiv
+version]{prolhac:16:finite-time} used the Bethe ansatz to derive
+formulas for the limiting distributions of the current fluctuations
+on the relaxation scale for flat, step and stationary starts.
+Baik and Liu~\cite[Section~1]{baik.liu:18:fluctuations} describe
+the two assumptions on the eigenstates, not proved at the time, on
+which this calculation rests, and report that the two studies were
+carried out independently and at the same time.
+
+For the KPZ equation on a circle of length $L=\lambda t^a$
+with a standard Brownian bridge as initial height,
+Dunlap, Gu and Komorowski~\cite[Theorem~1.1]{dunlap.gu.ea:23:fluctuation}
+prove that the variance at one point has order $t/\sqrt L$
+for fixed $\lambda>0$ and $0\le a<2/3$. At $a=2/3$ they give
+an upper bound of order $t^{2/3}$ for every $\lambda>0$ and a
+matching lower bound for sufficiently small $\lambda>0$.
+Gu and Komorowski~\cite[pp.~1010--1011, item~(i)]{gu.komorowski:24:effective}
+explain the time scale $L^{3/2}$ by comparing $t/\sqrt L$
+with the variance scale $L$ of stationary height differences.
+
+For deposition from a flat start, Theorem~\ref{T:rc-powers}
+bounds the root mean square width above and below by constant
+multiples of $\min\{\ringage^{1/3},\sqrt L\}$ through the
+crossover. The bounds hold for each fixed $0<\alpha\le1$
+under both clocks, for $L\ge L_0$ and $\ringage\ge t_0$.
+Figure~\ref{F:width-orders} on page~\pageref{F:width-orders}
+shows how fluctuations of the spatial mean take over in the
+variance of one column.
+
+\paragraph*{A prediction from physics.}
+Kardar, Parisi and Zhang~\cite[Eq.~(1)]{kardar.parisi.ea:86:dynamic}
+proposed the KPZ equation for a growing surface. We take
+one space dimension.
+With smoothing coefficient $\nu > 0$, noise intensity
+$2D_{\rm noise}>0$ and standard white noise $\dot{W}$, the
+formal equation in a moving frame is
+\[
+  \partial_t h=\nu\,\partial_x^2 h+
+  \tfrac12\lambda_{\rm KPZ}(\partial_x h)^2+
+  \sqrt{2D_{\rm noise}}\,\dot{W} .
+\]
+The squared slope needs interpretation.
+Setting $\lambda_{\rm KPZ}=0$ gives the Edwards--Wilkinson
+equation, with growth exponent $1/4$ on the line
+\cite[Eq.~(5.16)]{barabasi.stanley:95:fractal}.
+Kardar, Parisi and Zhang predict faster roughening. In one
+dimension their renormalization argument and the
+fluctuation-dissipation relation give exponents $1/2$ for
+roughness and $3/2$ for time. In the scaling form of Family
+and Vicsek this gives $(1/2)/(3/2)=1/3$ for growth before
+saturation.
+
+For the connection to particle systems see
+Corwin~\cite[Sections~1.1 and~1.2]{corwin:12:kardar-parisi-zhang}.
+On the circle Hairer~\cite[Theorem~1.1]{hairer:13:solving}
+constructs a solution from the initial height and a random
+object built from the noise. For each fixed initial height of
+H\"older exponent strictly between zero and $1/2$, it agrees
+almost surely with the Cole--Hopf solution.
+
+Hairer and Labb\'e~\cite[Theorem~1.1]{hairer.labbe:18:multiplicative}
+use regularity structures to solve the multiplicative stochastic
+heat equation on the line, even from a Dirac mass.
+For a unit mass at zero, Amir, Corwin and Quastel
+\cite[Eqs.~(1.4)--(1.6), (1.10) and Theorem~1.1]{amir.corwin.ea:11:probability}
+give the exact one-point law of the narrow wedge KPZ height,
+in their convention the negative logarithm of the heat equation
+solution.
+
+Perkowski and Rosati~\cite[Assumption~3.7, Theorem~3.19,
+arXiv \texttt{1808.00354v2}]{perkowski.rosati:18:kpz}
+prove existence and uniqueness of paracontrolled KPZ solutions
+on the line. They require weighted H\"older regularity of the
+initial height after subtraction of a random term. The
+remainder $h^P$ in their decomposition of the solution must
+satisfy a sublinear growth bound in space.
+Zhang, Zhu and Zhu~\cite[Theorems~1.2 and~6.3]{zhang.zhu.ea:22:singular}
+obtain unique paracontrolled solutions of KPZ-type equations
+on the line in polynomially weighted H\"older spaces without
+the Cole--Hopf transform. For KPZ itself they improve the
+weight in the solution space of Perkowski and Rosati.
+
+Gon\c{c}alves and Jara~\cite[Definitions~5 and~8, arXiv
+\texttt{1309.5120v1}]{goncalves.jara:14:nonlinear}
+introduced energy solutions.
+Gubinelli and Jara~\cite[Definitions~1 and~2, arXiv
+\texttt{1208.6551v2}]{gubinelli.jara:12:regularization}
+refined the notion for the stochastic Burgers equation on the
+circle. For KPZ on the line, Gubinelli and Perkowski
+\cite[Theorem~2.10, arXiv \texttt{1508.07764v2}]{gubinelli.perkowski:18:energy}
+use this refinement to prove uniqueness in law for a given
+initial law with spatial white noise as the initial slope.
+
+\paragraph*{The squared slope (heuristic).}
+A line of slope $z$ moving normally at speed $c$ rises at
+a fixed column at speed $c\sqrt{1+z^2}=c+cz^2/2+O(z^4)$
+\cite[Fig.~1]{kardar.parisi.ea:86:dynamic}.
+Figure~\ref{F:normal-rise} shows why the rise exceeds the
+normal displacement when $z\ne0$.
+For deposition, a tilt can change the number of gaps left
+by side contacts as in Figure~\ref{F:bar-contact}. See
+Barab\'asi and Stanley
+\cite[Eqs.~(6.2)--(6.4) and Section~8.1]{barabasi.stanley:95:fractal}.
+For one cell with $0<\alpha\le1$, Theorem~\ref{T:mix-order}
+bounds $(v(z)-v(0))/z^2$ between constant multiples of
+$\alpha^{3/2}$ for $0<|z|\sqrt\alpha\le h_*$, with absolute
+constants. These bounds alone do not give the second derivative
+in Lemma~\ref{L:curvature-sign}. For each fixed $0<\alpha\le1$,
+Proposition~\ref{P:goe-small-slopes} gives $v''(0)=\Lambda$,
+so the quotient tends to $\Lambda/2$ as $z\to0$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.8cm,y=.8cm,>=latex]
+    \coordinate (P) at (0,0);
+    \coordinate (Q) at (-1.2,2.4);
+    \coordinate (R) at (0,3);
+    \fill[sea!10] (P) -- (Q) -- (R) -- cycle;
+    \draw[ink,thick] (-3,-1.5) -- (2.6,1.3) node[right] {Before};
+    \draw[ink,thick] (-3,1.5) -- (2.6,4.3) node[right] {After};
+    \draw[ink,dashed] (0,-.78) -- (0,3.93);
+    \draw[ink] (-1.1,2.2) -- (-.9,2.3) -- (-1,2.5);
+    \draw[sea,very thick,->] (P) -- (Q)
+    node[midway,left=3pt] {$c\Delta t$};
+    \draw[clay,very thick,->] (P) -- (R)
+    node[midway,right=3pt] {$\Delta h$};
+    \draw[ink] (0,.78) arc (90:116.565:.78);
+    \node at (103.28:1.18) {$\theta$};
+    \node[below right] at (P) {$P$};
+    \node[above left] at (Q) {$Q$};
+    \node[above left] at (R) {$R$};
+  \end{tikzpicture}
+  \caption[Normal motion and the rise at a fixed column]{
+    Schematic, not data. Our triangle for a straight front,
+    after Kardar, Parisi and Zhang~\cite[Fig.~1]{kardar.parisi.ea:86:dynamic}.
+    In time $\Delta t$ the front moves $PQ=c\Delta t$ along
+    its normal. At a fixed column the rise is
+    $PR=\Delta h=PQ/\cos\theta$, where $\tan\theta=|z|$.}
+  \label{F:normal-rise}
+\end{figure}
+
+The choice of rule matters even in a formal calculation.
+Katzav and Schwartz~\cite[Eqs.~(1), (9) and~(17)]{katzav.schwartz:04:what}
+allow diagonal contact. In a version with simultaneous
+updates and additive noise their calculation gives a term
+$|\partial_x h|$. We use the numbering of arXiv
+\texttt{cond-mat/0309437v1}.
+
+\subsection*{The landing rule in related models}
+At $\alpha = 1$, Sepp\"al\"ainen
+\cite[Theorems~1 and~2(a)]{seppalainen:00:strong} gives the
+limiting shape from one seed and, under his Assumption~A,
+the limiting profile from more general initial heights.
+The second limit takes a supremum over possible starting
+points, adding the seed shape to the initial profile.
+Lemma~\ref{L:seed-speed} applies \eqref{E:hydrodynamic} to
+a straight line, a step in the proof of
+Lemma~\ref{L:edge-derivative} for the seed shape.
+For the two calculations at an integer lag in
+Lemmas~\ref{L:clipped-lag} and~\ref{L:lag-cancellation}
+we use his one-seed limit \eqref{E:seed-shape} directly.
+Chatterjee~\cite{chatterjee:21:existence} proves that the
+differences between neighbouring heights admit a translation
+invariant stationary law with finite first moments.
+
+Yanxi Chen~\cite[Theorem~1.1]{chen:26:nonuniqueness} considers
+the fully sticky cell with $2d$ nearest neighbours on $\Z^d$,
+$d\ge1$. Subtract the height at the origin. For starts
+$0$ and $x\mapsto x_1$, Chen states that the laws averaged
+over $[0,T]$ have, as $T\to\infty$, disjoint nonempty sets
+of weak limit points, all stationary. Chen deduces the
+multiplicity conjectured by
+Chatterjee~\cite[Conjecture~1.4]{chatterjee:21:existence}.
+Chen credits work by \texttt{dzako} at Left to Solve as a basis
+for the speed comparison and the strategy in high dimensions.
+On the line, Chen's computer-assisted bounds
+\cite[Sections~3.2--3.3]{chen:26:nonuniqueness} give $v(0)>49/25$
+and $v(1)<74/25$. Since $g_1=v$, these imply~\eqref{E:power-strict}
+at $\alpha=1$.
+We have not verified Chen's arguments.
+
+In one of Chatterjee's simultaneous update
+models~\cite{chatterjee:23:superconcentration}, each site
+adds an independent uniform number between zero and one
+to its old height and takes the maximum of that sum and
+the old heights of its neighbours. From a flat start he bounds
+the variance at one site after $n\ge2$ steps by $C n/\log n$.
+For the single cell at a fixed positive fraction and the two
+pieces of Theorem~\ref{T:sh-order}, the variance has order
+$t^{2/3}$ by path comparisons. For a general interacting jar,
+Chapter~\ref{S:sublinear} asks what bound on the effect of deleting
+a launch would give sublinear variance under Poisson clocks.
+The deletion argument uses Talagrand's inequality
+\cite[Theorem~1.5]{talagrand:94:on} for a function of
+independent fair bits, in the form used by Benjamini,
+Kalai and Schramm~\cite[Eq.~(2)]{benjamini.kalai.ea:03:first}.
+
+\paragraph*{The extra unit on a strip.}
+Atar, Athreya and Kang~\cite[p.~33, (1)]{atar.athreya.ea:01:ballistic}
+use Poisson clocks. Mansour, Rastegar and Roitershtein
+\cite{mansour.rastegar.ea:19:on} choose a uniform site at each
+step. Both put the unit above the largest of three heights.
+From an empty strip drop a cell at zero and the next at one.
+The second column reaches height two by their rule and height
+one under E (Remark~\ref{R:strip-cell}).
+On a ring of $L\ge5$ sites, Atar, Athreya and Kang
+\cite[Theorem~1.1]{atar.athreya.ea:01:ballistic} put the speed
+of the maximum in $(3.21,5.35)$. Their theorem includes $L=4$, where
+Braun~\cite[arXiv \texttt{2001.09836v1}, pp.~2--3]{braun:22:on}
+finds $2+2/\sqrt3\approx3.155$. Braun confirms their bounds
+and proof for $L\ge5$.
+For independent rate-one Poisson clocks, Cyrus White
+\cite[\texttt{PREUVE.md}, Theorems~1 and~2,
+table in Section~4]{white:26:certified}
+reports flat speeds on $\Z$ in $[3.688,4.415]$ for rule~A
+(the extra unit) and $[1.973,2.301]$ for rule~B (the cell
+under E). White's README marks both intervals \texttt{[P]},
+``proved here (script + exact check)''. They apply to the
+speed of the maximum on rings of $L\ge11$ sites for A and
+$L\ge12$ for B. For $L\ge9$ the upper bounds are $4.433$ for A
+and $2.301$ for B.
+
+Rule~A tracks the supported square's anchors in units of two
+rows (Lemma~\ref{L:rectangle-envelope} and
+Section~\ref{S:sh-equilibrium}). At $\alpha=1$, White's bounds
+for B sharpen those for $v(0)$ in Lemma~\ref{L:mix-units}.
+White's lower bound and Yanxi Chen's upper bound on
+$v(1)$~\cite[Section~3.3]{chen:26:nonuniqueness} give
+$g_1(1)-g_1(0)<74/25-1.973=0.987$, hence~\eqref{E:power-strict}
+with $\omega=0.013$ at this endpoint.
+We have not verified White's arguments or certificates.
+
+For the rule with the extra unit on a finite connected graph, Braun
+\cite{braun:22:on} proves a central limit theorem for the
+maximum and for the minimum at a fixed count of launches.
+The limiting variance is the same for both and vanishes
+exactly on complete graphs.
+For independent uniform drops on a finite connected graph
+with more than two vertices, Fleurke, Formentin and K\"ulske
+\cite[Theorem~1(2), (2.4)]{fleurke.formentin.ea:11:dependent}
+(arXiv \texttt{1003.4599v2})
+bound the probability of a departure greater than $y > 0$
+of the maximum from its mean by $2\exp(-cy^2/(2n))$
+after $n$ steps, with $c > 0$ depending on the graph.
+
+For columns on a fixed ring, Chapter~\ref{S:saturation}
+discusses Merlet's work~\cite{merlet:05:limit}.
+For independent identically distributed maps preserving
+order and commuting with vertical translations, his
+moment and memory loss hypotheses give the same possibly
+degenerate Gaussian limit for all coordinates after
+centring and division by $\sqrt n$.
+See also his later article~\cite[Theorem~2.3]{merlet:07:central},
+which treats mixing sequences.
+
+\paragraph*{Contact and measurement.}
+Family and Vicsek~\cite[p.~L78 and Fig.~2]{family.vicsek:85:scaling}
+stop the falling particle at the first nearest-neighbour
+contact, as in the right panel of Figure~\ref{F:landing-rules}.
+In the nearest-neighbour strip simulations of Meakin,
+Ramanlal, Sander and
+Ball~\cite[Fig.~1 and Table~II]{meakin.ramanlal.ea:86:ballistic}
+the active sites are the possible landing sites, one per column.
+Even the choice of heights to record matters. On a
+two-dimensional substrate Alves, Oliveira and
+Ferreira~\cite{alves.oliveira.ea:14:origins} retain only the
+highest point in each box of sites. They report a smaller
+correction to scaling from deep, narrow valleys.
+
+Per column the mass clock counts unit cells and the
+launch clock counts pieces.
+
+Marquis, Gallotti and Barthelemy
+\cite[Appendix~B.5]{marquis.gallotti.ea:26:beyond}
+drop the seven tetromino shapes with a uniform choice from
+a fixed set of orientations. See arXiv \texttt{2604.01820v3}.
+Each piece fits inside the strip and stops at first contact.
+A comparison with a ring would need to match the orientation
+weights, contacts and boundary rule. At time $n/L$ in their
+units the mass clock~\eqref{E:mass-clock} reads $4n/L$.
+They report a width growing roughly as $(n/L)^{1/3}$ at
+intermediate times and saturating at order $L^{1/2}$.
+To recover the column variance on our ring we also need
+the variance of the spatial mean
+(Proposition~\ref{P:ring-variance}).
+
+Comets, Dalmau and Saglietti~\cite[pp.~5--6, Fig.~1 and
+Eq.~(2), arXiv
+\texttt{2203.06133v1}]{comets.dalmau.ea:23:scaling}
+also toss a coin for sticking. They call the case of unit
+blocks that always stick the usual ballistic deposition
+model. Their convention counts contact at a corner, as
+their Figure~1 shows.
+Our sticky cell must share an edge. They add the height
+$\eta$ of the sticky block \emph{after} taking the maximum.
+Our rule E adds one to the chosen height \emph{before}
+taking the maximum. For a drop in column $i$ the new heights
+are
+\[
+  \begin{aligned}
+    \text{Comets, Dalmau and Saglietti}\quad&
+    \max\{h(i-1),h(i),h(i+1)\}+\eta,\\
+    \text{Rule E}\quad&
+    \max\{h(i-1),h(i)+1,h(i+1)\}.
+  \end{aligned}
+\]
+For $\eta=1$ and integer heights the rules agree if neither
+neighbour is higher than column $i$, and otherwise their
+block lands one unit higher (Figure~\ref{F:sticky-heights}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.52cm,y=.52cm,>=latex,font=\small]
+    \foreach \offset/\landing/\newheight/\name in {
+    0/3/4/{Comets, Dalmau and Saglietti},
+    12/2/3/{Rule E}}{
+    \begin{scope}[xshift=\offset*.52cm]
+      \drawpiece{ink}{0/0,0/1,0/2,1/0}
+      \drawpiece{clay}{1/\landing}
+      \draw[ink,semithick] (-.75,-.05) -- (3.75,-.05);
+      \ifnum\landing=3
+      \draw[ink,densely dotted] (1.04,2.97) -- (3.6,2.97);
+      \fill[sea] (.97,2.97) circle (1.9pt);
+      \else
+      \draw[ink,line width=4pt,line cap=round]
+      (.97,1.89) -- (.97,3.05);
+      \draw[white,line width=2.5pt,line cap=round]
+      (.97,1.89) -- (.97,3.05);
+      \fi
+      \draw[clay,dashed] (1,5) rectangle ++(.94,.94);
+      \draw[clay,thick,->] (1.47,4.87) -- (1.47,\newheight+.07);
+      \draw[ink] (2.05,\newheight-.03) -- (3.6,\newheight-.03)
+      node[right] {$\newheight$};
+      \node[below] at (1.47,-.30) {\name};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Two updates for a sticky block]{
+    Schematic, not data. Our unit drop onto heights $3,1,0$.
+    Left, after Comets, Dalmau and Saglietti~\cite[Eq.~(2),
+    arXiv \texttt{2203.06133v1}]{comets.dalmau.ea:23:scaling},
+    whose blocks have random heights. Right, our rule E.
+    The dot marks a corner contact and the segment a shared
+    edge.}
+  \label{F:sticky-heights}
+\end{figure}
+
+For a continuous distribution of positive block heights with
+a regularly varying tail of index in $(-2,0)$, Comets, Dalmau
+and Saglietti prove a
+limit in law from a flat start at each fixed positive sticking
+probability. They divide the height at the origin by a high
+quantile of the block height. The limit is the supremum of
+Poisson weights collected by paths of Lipschitz constant at
+most one ending at the origin.
+See the section entitled ``Main Results'' in the version
+arXiv \texttt{2203.06133v1}.
+Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite{groisman.ramirez.ea:25:gue} study a one-sided
+rule on the positive integers. A column to the right of the first
+takes one plus the larger of its own height and that of its
+left neighbour. Start flat and observe a column $k=k(t)$
+tending to infinity with
+$k=o(t^{3/7}(\log t)^{-6/7})$. They obtain the unitary
+Tracy--Widom law after centring by $t+2\sqrt{tk}$ and
+dividing by $\sqrt{t}\,k^{-1/6}$.
+Their Theorem~1.1(i) in arXiv \texttt{2504.15837v2} gives
+the same limit in this regime near the boundary from a
+single seed at site one.
+
+\paragraph*{A ring with a one-sided rule.}
+For comparison with Theorems~\ref{T:rc-powers}
+and~\ref{T:rc-scales}, the Spanish notes
+\emph{OSBD a densidad fija}~\cite[U59 and U63, Section~6]{osbd:26:densidad}
+use independent rate-one clocks and the update
+$h_i\gets 1+\max\{h_i,h_{i-1}\}$.
+The ring has $h_{i+L}=h_i-Lr$. Write $v(r)$ and $v_L(r)$
+for the line and ring speeds in that model, and $W_L$
+for the width of the periodic heights $h_i+ri$.
+
+The notes use two-sided bounds on the curvature of $v$
+and a cubic bound on the excess pressure. The latter says
+that for initial heights $-ri$ on the line, the growth rate
+of $\log\E\exp\{b h_0(t)\}$ is $bv(r)+O(b^3)$ as
+$b\downarrow0$. For the stationary ring laws of U59,
+Section~1, their estimates give, uniformly on compact
+intervals of slopes with $0<v'(r)<1$,
+\[
+  \begin{gathered}
+    0\le v(r)-v_L(r)\le C/L,\qquad \E W_L^2\le CL,\\
+    \lim_{t\to\infty}
+    \frac{\Var(h_0(t)-h_0(0))}{t}\le C/\sqrt L.
+  \end{gathered}
+\]
+The period is fixed in the limit in time. In the same
+range of slopes, for even $L$ and integer $Lr$, they
+also find that the probability of
+synchronization by time $s_L$ tends to zero whenever
+$s_L=o(L^{3/2})$. At synchronization all initial profiles
+with that twist have the same gradients under the same
+clocks. The notes leave open whether zero is an interior
+slope~\cite[Q118, Section~4, and Question~PZ.5]{osbd:26:densidad}.
+
+\paragraph*{Rare sticky arrivals.}
+In the units suggested by Braunstein and
+Lam~\cite[Section~II]{braunstein.lam:05:exact},
+Lemma~\ref{L:sticky-window} gives a Brownian limit on
+each fixed finite set of sites over bounded intervals
+of the sticky clock.
+
+In a Langevin description of this competition, Silveira and
+Aar\~ao Reis~\cite{silveira.aarao-reis:12:langevin} predict
+powers $1$ and $3/2$ of the sticky fraction for the coefficients
+of the second derivative and the squared slope, respectively.
+Braunstein and Lam~\cite[Sections~I and~IV]{braunstein.lam:05:exact}
+credit both powers for the mixture of random and ballistic deposition
+to Horowitz and Albano~\cite{horowitz.albano:01:dynamic} and derive
+them from a scaling argument.
+The same power $3/2$ enters the bounds for the speed gain
+in Theorem~\ref{T:mix-order}.
+
+Chame and Aar\~ao Reis~\cite{chame.aarao-reis:02:crossover}
+simulate a different competition. A particle that does not
+stick can move to a lower neighbouring column. Muraca,
+Braunstein and Buceta~\cite{muraca.braunstein.ea:04:universal}
+derive growth equations for this rule and for deposition
+with a random choice of whether to allow such relaxation.
+In our model a cell that needs support from below
+stays in the chosen column.
+
+\subsection*{Exact laws and bounds on fluctuations}
+Put independent exponential weights of mean one on the sites
+of an $n$ by $n$ square. Walk from one corner to the opposite
+one, moving right or up. Take the largest sum along such a
+path, counting both endpoints. Johansson
+\cite[Theorem~1.6]{johansson:00:shape} proves that after
+subtracting $4n$ and dividing by $2^{4/3}n^{1/3}$ the result
+converges in law to the Tracy--Widom distribution for the
+Gaussian unitary ensemble.
+Now scatter Poisson points of intensity one in a square of
+side $n$. Count the largest number one can visit with both
+coordinates increasing. Baik, Deift and Johansson
+\cite[Theorems~1.1 and~1.2 and the paragraph after (1.11)]{baik.deift.ea:99:on}
+obtain the same law after subtracting $2n$ and dividing by
+$n^{1/3}$. Here they also prove convergence of moments.
+In both examples the endpoints are fixed.
+
+Change one endpoint to a line. For exponential weights,
+Bisi and Zygouras~\cite{bisi.zygouras:19:goe} treat paths from a
+point to a line. For paths from a line to a point, Ferrari
+and Occelli~\cite[Appendix~B]{ferrari.occelli:19:time-time} recall the
+limit. They credit Sasamoto and Borodin, Ferrari, Pr\"ahofer
+and Sasamoto for the exclusion result and Borodin and
+Ferrari for the proof. With the appropriate
+centring and scaling, both limits have the Tracy--Widom law
+for the Gaussian orthogonal ensemble. In our flat experiment
+a path traced back from one column can end anywhere on the
+initial line. Theorem~\ref{T:goe-flat} gives the limit law at
+each fixed positive sticky fraction.
+
+How does integrability help? In totally asymmetric simple
+exclusion with a rightmost particle, take several particles
+at one time. Matetski, Quastel and Remenik
+\cite[Theorem~2.6]{matetski.quastel.ea:21:kpz} express the
+probability that each lies to the right of its own threshold
+as a Fredholm determinant. The kernel gives access to the limiting
+law. We use the numbering of arXiv \texttt{1701.00018v3}.
+Chapter~\ref{S:tt-chapter} bounds fluctuations directly by
+exchanging clocks between experiments.
+Chapter~\ref{S:goe-chapter} compares the limiting field of
+rewards with a reference field (Proposition~\ref{P:goe-compare}).
+The first proof constructs it from last passage with geometric
+weights as in Johansson~\cite{johansson:00:shape} and obtains
+the law from the particle limit of Borodin, Ferrari and
+Pr\"ahofer~\cite[Theorem~2.2 (Theorem~2.5 in the
+arXiv version)]{borodin.ferrari.ea:07:fluctuations}.
+The second uses the directed landscape of Dauvergne, Ortmann
+and Vir\'ag~\cite[Definition~10.1]{dauvergne.ortmann.ea:22:directed},
+the convergence to it from exponential weights proved by
+Dauvergne and Vir\'ag~\cite[version~4,
+Theorem~13.8(2)]{dauvergne.virag:21:scaling}, and
+Johansson's identity~\cite[Corollary~1.3]{johansson:03:discrete}
+in the form proved by Corwin, Quastel and
+Remenik~\cite[Theorem~1]{corwin.quastel.ea:13:continuum}.
+
+\paragraph*{Bounds without an exact distribution.}
+In the stationary Hammersley process, take Poisson sources
+and sinks of rate one and interior points of intensity one.
+Cator and Groeneboom
+\cite[Theorem~2.1 and Corollaries~4.3 and~6.2]{cator.groeneboom:06:second}
+express the variance of the flux at $(t,t)$ as twice the
+expected distance by which a second class particle falls
+short of $t$, counting zero if it is ahead. They bound
+this variance above and below by positive multiples of $t^{2/3}$
+for large $t$.
+
+Return to exponential last passage. Start at the origin with
+weight zero and give the two axes exponential weights of
+mean two. Keep mean one in the interior and take all weights
+independent. In this case the variance of the maximum to
+$(n,n)$ has order $n^{2/3}$ by Bal\'azs, Cator and
+Sepp\"al\"ainen~\cite[Theorem~2.1]{balazs.cator.ea:06:cube}.
+Their proof couples different boundary weights and follows
+the point where the maximizing path leaves the axes.
+Emrah, Janjigian and Sepp\"al\"ainen
+\cite{emrah.janjigian.ea:23:optimal-order} use a generating
+function with two boundary parameters in the coupling argument.
+For instance, for all large $n$ and $a\ge1$ the chance that
+the path follows a given axis for more than $a n^{2/3}$ steps
+is at most $\exp(-c a^3)$ for some $c > 0$.
+
+A related argument for particle systems follows a single
+discrepancy. Add one particle at the origin and let the two
+systems use common clocks. In the product equilibria of
+Bal\'azs and Sepp\"al\"ainen
+\cite[Corollary~2.4]{balazs.seppalainen:07:exact}, the
+variance of the current is the variance of one occupation
+times the expected distance of the discrepancy from the
+observation site. In the expectation the initial law at
+the origin is modified.
+
+For exclusion with independent Bernoulli occupations,
+Ferrari and Fontes~\cite{ferrari.fontes:94:current} couple
+two configurations that agree off one site, occupied in
+just one of them. In a discrete-time version of totally
+asymmetric exclusion, Pr\"ahofer and Spohn
+\cite{prahofer.spohn:02:current} give a stationary law
+that is a Markov chain in space. Remark~\ref{R:markov-signs}
+couples two ways of conditioning this law at one site.
+
+For the stationary asymmetric simple exclusion process with
+rates summing to one, drift to the right and density strictly
+between zero and one, Bal\'azs and Sepp\"al\"ainen obtain variance
+of order $t^{2/3}$ along the characteristic
+\cite[Corollary~2.3]{balazs.seppalainen:10:order}.
+Bal\'azs, Komj\'athy and Sepp\"al\"ainen
+\cite[Assumptions~2.1 and~2.2 and Corollary~2.4]{balazs.komjathy.ea:12:microscopic}
+prove the same order for a class of particle systems.
+Their hypotheses include a coupling expressing microscopic
+concavity and a tail bound on the position of the discrepancy.
+Chapter~\ref{S:discrepancy} follows the motion of an extra
+unit of height. Remark~\ref{R:excess-identity} explains
+why the current identity fails at small times for the sticky
+cell under any invariant, spatially stationary law of height
+differences with finite second moment.
+
+\paragraph*{Profiles and passage values.}
+In~\eqref{E:line-score} we write $\backreward_t(j,i)$ for
+the best reward of a backward search from $j$ to $i$ in
+time $t$. From a flat start we take the largest reward over
+all $i$. From a single seed we keep only $i = 0$, putting the
+initial height at zero there and at $-\infty$ elsewhere.
+Section~\ref{S:intro-clocks} of Chapter~\ref{S:power-speed}
+illustrates the two starts on the same four arrivals.
+
+There is a related description in the limit for certain
+exactly solvable models.
+Matetski, Quastel and Remenik~\cite{matetski.quastel.ea:21:kpz}
+construct the KPZ fixed point, a Markov process whose state
+is a height profile. They start with the totally asymmetric
+simple exclusion process (TASEP). On scales in the ratio
+$1:2:3$ for the exponents of height, space and time, the
+centred profiles at any finite list of positive times converge
+jointly in law to the fixed point when the rescaled
+deterministic initial profiles converge in their space of
+upper semicontinuous functions.
+The directed landscape of Dauvergne, Ortmann and Vir\'ag
+\cite[Definition~1.4]{dauvergne.ortmann.ea:22:directed} keeps
+a value for each pair of starting and ending points in space
+and time. Split the time interval in two. Add the two values
+through an intermediate point and maximize over its position.
+One recovers the value for the whole interval.
+For Brownian last passage they couple the centred and scaled
+values to the landscape so that the error tends to zero in
+probability, uniformly on compact sets with the starting
+time strictly before the ending time
+\cite[Theorem~1.5]{dauvergne.ortmann.ea:22:directed}.
+For geometric and more general vertex weights,
+\emph{LPP-general-weights}~\cite[Theorem~1.1 and
+Proposition~18.1]{bou-rabee:26:lpp} gives a Lean formalization
+of convergence to the directed landscape and of the
+fixed-endpoint variance limit. Ahmed Bou-Rabee directed the AI
+agents that carried out the formalization.
+The formalized text was produced with AI agents run by
+Bou-Rabee, Zongrui Yang and Lingfu Zhang.
+
+The landscape $\mathcal{L}$ supplies the rewards for all starts
+at once. For a deterministic upper semicontinuous profile $f$,
+finite somewhere and bounded above by $C(1+|x|)$, Nica, Quastel
+and Remenik
+\cite[Corollary~4.2]{nica.quastel.ea:20:one-sided}
+represent the fixed point at $t > 0$ by
+\[
+  \mathfrak{h}(t,y;f)=
+  \sup_{x\in\mathbb{R}}\{f(x)+\mathcal{L}(x,0;y,t)\}.
+\]
+Compare $\backreward_t(j,i)$ in~\eqref{E:line-score}.
+Here the input comes first. On disjoint time intervals we
+get independent scaled copies of a random function of two
+positions, the Airy sheet with the parabola included
+\cite[Definition~1.4 and Remark~1.2]{dauvergne.ortmann.ea:22:directed}.
+See Section~\ref{S:flat-reference} for both starts at time one.
+
+Dauvergne and Zhang~\cite[arXiv:2412.13032v3, Theorem~1.3 and
+Eq.~(6)]{dauvergne.zhang:24:characterization} characterize
+the joint law using the KPZ fixed point on rational time
+intervals. They test initial profiles with rational heights
+at finitely many rational sites and $-\infty$ elsewhere.
+They also require independence on disjoint time intervals,
+monotonicity and commutation with vertical shifts.
+Proposition~\ref{P:goe-field-law} checks these conditions
+for each subsequential limit of the passage field.
+
+Which limit gives which object? Bertini and Giacomin
+\cite[Theorem~2.3]{bertini.giacomin:97:stochastic} obtain
+the KPZ equation from weakly asymmetric single-step growth
+under diffusive scaling, for instance from alternating slopes.
+For flat initial data the centred solution of the KPZ equation
+under $1:2:3$ scaling converges in law to the KPZ fixed point.
+Wu~\cite[Theorem~1.8, with $f=0$ in (1.11)--(1.12)]{wu:26:kpz}
+proves convergence locally uniformly in space and positive time.
+Vir\'ag~\cite[Theorem~1]{virag:20:heat} gives convergence of
+finite-dimensional distributions and locally uniform convergence
+in space at each fixed positive time.
+Quastel and Sarkar~\cite{quastel.sarkar:23:convergence} compare
+transition probabilities of exclusion processes with those
+of TASEP. In the abstract of their
+corrigendum~\cite{quastel.sarkar:26:corrigendum} they state
+tightness under $1:2:3$ scaling for exclusion with jumps
+beyond nearest neighbours and convergence to the KPZ fixed
+point only for vanishing perturbations of TASEP.
+Lemma~\ref{L:sticky-window} keeps the sites on $\Z$ and
+$s=\alpha t$ bounded as $\alpha\downarrow0$.
+
+\paragraph*{The constants in a prediction.}
+We follow Takeuchi's account~\cite{takeuchi:18:appetizer} of the method he
+credits to Krug and coworkers. To set two scales for comparison
+with solvable models, measure
+the mean square of the height difference at two sites as
+a function of their separation. Measure also how the speed
+changes under a small tilt.
+Krug and Meakin~\cite[Eqs.~(4)--(7) and~(13)]{krug.meakin:90:universal}
+relate the change of speed on a ring to the missing mode
+of the slope. Krug, Meakin and Halpin-Healy
+\cite[Eqs.~(7), (11), (13)--(15) and Table~I]{krug.meakin.ea:92:amplitude}
+give $A/12$ for the coefficient of $L$ in the stationary
+mean squared width and $-\lambda A/2$ for that of $1/L$ in
+the speed for the periodic KPZ equation. They compare
+estimates of the curvature $\lambda$
+from ring sizes and from tilts for ballistic deposition.
+For continuous periodic random walks, Foltin, Oerding,
+R\'acz, Workman and Zia~\cite[abstract]{foltin.oerding.ea:94:width}
+calculate the distribution of the squared width in units of
+its mean.
+For the single cell at fixed $0<\alpha\le1$, the spatial
+amplitude and the curvature are $D$ and $\Lambda$
+by~\eqref{E:intro-step-variance} and
+Proposition~\ref{P:goe-small-slopes}. Propositions~\ref{P:rc-speed-limit}
+and~\ref{P:rc-bridge} give the two coefficients in these
+units. The fit in~\eqref{E:velocity-fit} subtracts the line
+speed from the ring speed, so its coefficient is $-\Lambda D/2$.
+
+Barab\'asi and Stanley~\cite{barabasi.stanley:95:fractal}
+give a mean square proportional to the separation for the
+one-dimensional KPZ equation in its stationary state.
+For the linear Edwards--Wilkinson equation on
+a circle of length $L$, Majumdar and Comtet
+\cite{majumdar.comtet:04:exact} give a Gaussian stationary
+height at a point relative to the spatial mean. In their
+units its variance is $L/12$.
+
+Recall the GOE variable $X_{\mathrm{GOE}}$ in Theorem~\ref{T:goe-flat}.
+For flat polynuclear growth, the variable $\chi_1$ of
+Pr\"ahofer and Spohn~\cite[Eq.~(3)]{prahofer.spohn:00:universal} has
+the law of $2^{-2/3}X_{\mathrm{GOE}}=4^{-1/3}X_{\mathrm{GOE}}$,
+the limit in Theorem~\ref{T:goe-flat}.
+Takeuchi and Sano~\cite{takeuchi.sano:12:evidence}
+use this same factor. In TASEP started with every other site
+occupied, write $X(t)$ for the position of the particle that
+started at zero. Ferrari and Frings~\cite{ferrari.frings:11:finite}
+recall the limit for $2(t/2-X(t))/t^{1/3}$, which has the
+standard law of $X_{\mathrm{GOE}}$. They credit the underlying kernel
+limit to Borodin, Ferrari, Pr\"ahofer and Sasamoto.
+
+\Needspace{9\baselineskip}
+\section{What can be measured?}\label{S:intro-measure}
+
+How large must $t$ be for the distribution of the height
+to be close to the law in Theorem~\ref{T:goe-flat}? How
+long does the Brownian approximation describe the process
+when sticky arrivals are rare? On a large ring, how does
+the width approach its stationary law?
+
+These questions call for different measurements. A single
+picture of a ring gives the width. Use its square to estimate
+the variance at one site on the line. At fixed time the mean
+absolute error tends to zero as the odd circumference grows
+(Theorem~\ref{T:width-limit}). To estimate the two variances on
+a fixed ring, keep $H(0)$ and $\bar{H}$ in many independent runs
+at the same count or time. To compare a height distribution
+with the flat law we need both a speed and a scale.
+
+The order of the limits matters. In stationarity a single
+picture still has appreciable variation as $L$ grows.
+For one cell at fixed $\alpha>0$,
+Section~\ref{S:intro-ring-line} explains why we average
+over runs to estimate the stationary mean $q_L$. The speed
+difference between two ring sizes then lets us estimate
+the scale in Theorem~\ref{T:goe-flat}. See
+Chapter~\ref{S:prediction} for the fits at finite sizes.
+
+Chapter~\ref{S:controls} explains why the mean height can
+exceed the deposited mass per column. At a fixed count,
+Section~\ref{S:sim-variance} separates variation across the
+ring from variation in its mean height across runs.
+Chapters~\ref{S:growth} and~\ref{S:calibration} propose
+tests of the growth power and its predicted scale.
+Chapter~\ref{S:shapes} proposes varying the shape and contact rule.
+Chapter~\ref{S:crossover} asks why a long wait for the change
+in growth can look like a threshold in the sticky fraction. Chapter~\ref{S:questions}
+takes up the rates of convergence on the line and the size
+of the speed difference for other jars on a ring. No proof
+depends on a simulation.
+
+Preparations for the simulation campaign are under way. The
+simulation program is in the final stages of certification. No
+campaign runs have begun, and this book contains no campaign
+data. We will include the results in a later version once the
+campaign is complete. Subject to validation and approval to
+start the runs, we expect to add the results in the spring of
+2027. This is an estimate.
+
+To compute any of the three quantities in~\eqref{E:ring-variance} we must first update the surface
+after a launch. Two piles can have the same column tops
+and different cavities. Can a falling piece tell them apart?
+Chapter~\ref{S:landing} starts with this question.
+
+\section{Verification in Lean}\label{S:lean}
+
+\BookLeanSource{} contains proofs of all twenty-five main results
+of Chapter~\ref{S:fluctuations}, reviewed by language models.
+None of these proofs needs an outside hypothesis.
+The four limits displayed in
+\eqref{E:intro-tilt-limits}--\eqref{E:intro-ring-width} are
+proved on paper and their Lean proofs are in progress.
+We used \texttt{lean-pkg}~\cite{chen:26:lean-pkg} to build and check the Lean development.
+Table~\ref{Tab:lean-status} skips Remark~\ref{R:variance-constants}.
+
+The Lean proofs of Theorem~\ref{T:goe-flat} and
+Corollary~\ref{C:goe-variance} give the two limits for the same
+GOE law. They use only Lean's three standard axioms
+(\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}).
+In particular, neither proof assumes any properties of the
+directed landscape. Of the two proofs of these limits in
+the book, only the second uses the landscape
+(Sections~\ref{S:goe-landscape-inputs}--\ref{S:goe-conclusion}).
+
+The Lean proofs follow the first route, by geometric last
+passage, and establish the one-point limit that
+Section~\ref{S:geo-flat} quotes from Borodin, Ferrari and
+Pr\"ahofer~\cite[Theorem~2.2]{borodin.ferrari.ea:07:fluctuations}
+for discrete-time TASEP with alternating initial data and
+jump probability $1/2$.
+The Lean statements define the GOE law by the Fredholm series
+for the determinant in~\eqref{E:geo-goe}, due to Ferrari and
+Spohn~\cite[Proposition~1]{ferrari.spohn:05:determinantal}.
+
+\begin{table}[!htbp]
+  \centering
+  \hypersetup{linkcolor=black}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.04}
+  \begin{tabular}{@{}rlp{.50\linewidth}@{}}
+    \textcolor{sea}{\bfseries No.} & \textcolor{sea}{\bfseries Label}
+    & \textcolor{sea}{\bfseries Status}\\
+    \noalign{\vskip 2pt}
+    \ref{T:tt-order} & \texttt{T:tt-order}
+    & Verified in Lean.\\
+    \ref{T:rc-powers} & \texttt{T:rc-powers}
+    & Verified in Lean.\\
+    \ref{T:goe-flat} & \texttt{T:goe-flat}
+    & Verified in Lean.\\
+    \ref{C:goe-variance} & \texttt{C:goe-variance}
+    & Verified in Lean.\\
+    \ref{T:mix-order} & \texttt{T:mix-order}
+    & Verified in Lean.\\
+    \ref{T:exit-up} & \texttt{T:exit-up}
+    & Verified in Lean.\\
+    \ref{T:no-spatial-limit} & \texttt{T:no-spatial-limit}
+    & Verified in Lean.\\
+    \ref{T:single-variance} & \texttt{T:single-variance}
+    & Verified in Lean.\\
+    \ref{T:fixed-comparison} & \texttt{T:fixed-comparison}
+    & Verified in Lean.\\
+    \ref{T:power-velocity} & \texttt{T:power-velocity}
+    & Verified in Lean.\\
+    \ref{P:ring-variance} & \texttt{P:ring-variance}
+    & Verified in Lean.\\
+    \ref{T:independence} & \texttt{T:independence}
+    & Verified in Lean.\\
+    \ref{T:width-classification} & \texttt{T:width-classification}
+    & Verified in Lean.\\
+    \ref{T:rate-classification} & \texttt{T:rate-classification}
+    & Verified in Lean.\\
+    \ref{T:width-limit} & \texttt{T:width-limit}
+    & Verified in Lean.\\
+    \ref{T:line-variance} & \texttt{T:line-variance}
+    & Verified in Lean.\\
+    \ref{T:ring-sign} & \texttt{T:ring-sign}
+    & Verified in Lean.\\
+    \ref{T:sh-order} & \texttt{T:sh-order}
+    & \raggedright Verified in Lean (the supported square and the upright~bar).\tabularnewline
+    \ref{T:power-upper} & \texttt{T:power-upper}
+    & Verified in Lean.\\
+    \ref{T:uniform-lower} & \texttt{T:uniform-lower}
+    & Verified in Lean.\\
+    \ref{T:fixed-gain} & \texttt{T:fixed-gain}
+    & Verified in Lean.\\
+    \ref{T:position} & \texttt{T:position}
+    & Verified in Lean.\\
+    \ref{T:fixed-space} & \texttt{T:fixed-space}
+    & Verified in Lean.\\
+    \ref{T:fixed-scale} & \texttt{T:fixed-scale}
+    & Verified in Lean.\\
+    \ref{T:rc-scales} & \texttt{T:rc-scales}
+    & Verified in Lean.\\
+  \end{tabular}
+  \caption{Lean status of the main results of
+    Chapter~\ref{S:fluctuations}.}\label{Tab:lean-status}
+\end{table}
+\bookmarksetup{depth=chapter}

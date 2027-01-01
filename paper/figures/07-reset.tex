@@ -1,0 +1,38 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \foreach \x/\k/\title/\word in {0/0/{Repeat $0$}/{0},4.61/2/{Two more sites}/{5,4},9.22/5/{Finish the sweep}/{3,2,1}}{
+    \begin{scope}[xshift=\x cm]
+      \node at (0,2.42) {\textbf{\strut\title}};
+      \draw[gray!65] (0,0) circle (1.54cm);
+      \foreach \j in {0,...,5}{
+      \pgfmathtruncatemacro{\site}{mod(6-\j,6)}
+      \ifnum\j>\k
+      \node[circle,draw,fill=white,minimum size=.63cm,inner sep=1pt] at (90+60*\j:1.54) {$\site$};
+      \else
+      \node[circle,draw,double,fill=sea!15,minimum size=.63cm,inner sep=1pt] at (90+60*\j:1.54) {$\site$};
+      \fi
+      }
+      \ifnum\k>0
+      \foreach \j in {1,...,\k}{
+      \draw[sea,very thick,->] (44+60*\j:1.54) arc ({44+60*\j}:{76+60*\j}:1.54);
+      }
+      \fi
+      \node at (0,0) {$\word$};
+    \end{scope}
+    }
+    \draw[double,fill=sea!15] (1.14,-2.66) circle (.22cm);
+    \node[right] at (1.56,-2.66) {Height $Y + 1$};
+    \draw (6.02,-2.66) circle (.22cm);
+    \node[right] at (6.44,-2.66) {Height at most $Y$};
+  \end{tikzpicture}
+  \caption[Two sweeps that reset the relative profile]{The reset of Lemma~\ref{L:ring-reset} for one-cell E.
+    After the sweep $5, 4, 3, 2, 1, 0$ the maximum height equals the
+    landing row $Y$ of the repeated launch at $0$. That launch
+    writes $Y + 1$. Each centre lists the launches made in that panel.
+    The arrows show how this value passes round the ring. Every
+    starting profile now has the same relative profile. The drawing
+    follows the repeated launch and the second sweep. The reset
+    gives the regeneration used in Lemma~\ref{L:stationary-width}.}
+  \label{F:reset-sweep}
+\end{figure}

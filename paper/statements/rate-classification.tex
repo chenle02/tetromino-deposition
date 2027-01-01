@@ -1,0 +1,28 @@
+\begin{mainresult}{rate-classification}{When the variance rate vanishes}
+  Fix an admissible ring $C_L$ and a jar $\mu$ with $p>0$.
+  Start empty and use independent uniform anchors and independent
+  marks of law $\mu$, independent of the anchors. The variance
+  rate per launch at fixed count
+  \[
+    \sigma^2(L)=\lim_{n\to\infty}\frac{\Var H_L^{[n]}(0)}{n}
+  \]
+  vanishes exactly for jars supported entirely on the square
+  at $L=3$ or entirely on the horizontal bar at $L=5,6,7$.
+  In each case we allow either contact rule or any mixture
+  of the two.
+
+  Let $p_*$ be the smallest positive mark probability.
+  With $\tau=1/1024$ put
+  \[
+    c(m,a)=\frac{e^{-20\tau}\tau^{m-1}a^m}{312\,m!}.
+  \]
+  In every other case with $p>0$,
+  \begin{equation}\resultnumber{rate-classification}
+    \frac1{L^2}
+    \begin{cases}
+      c(146,p_*),&3\le L\le9,\\
+      c(44,p/38),&L\ge10
+    \end{cases}
+    \ \le\ \sigma^2(L).
+  \end{equation}
+\end{mainresult}

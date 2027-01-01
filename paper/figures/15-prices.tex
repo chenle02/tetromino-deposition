@@ -1,0 +1,39 @@
+% uniform.tex, after the proof of L:uniform-prices.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \y/\prob/\mesh/\last in {0/1/1/1,-2.06/{1/16}/{1/4}/4}{
+    \begin{scope}[yshift=\y cm]
+      \node[anchor=east,align=right] at (-.83,0)
+      {$\alpha=\prob$\\$d=\mesh$};
+      \fill[sea!12] (0,-.20) rectangle (8,.20);
+      \draw[thick,->] (-.76,0) -- (9.03,0) node[right] {$\pricesticky-x$};
+      \draw[sea,very thick] (0,0) -- (8,0);
+      \foreach \j in {0,...,\last}{
+      \draw[black,thick,fill=white] ({8*\j/\last},0)
+      circle (2.7pt);
+      }
+      \node[below] at (0,-.19) {$0$};
+      \node[below] at (8,-.19) {$1$};
+      \ifnum\last=4
+      \node[below] at (2,-.19) {$1/4$};
+      \node[below] at (4,-.19) {$1/2$};
+      \node[below] at (6,-.19) {$3/4$};
+      \fi
+    \end{scope}
+    }
+    \draw[gray,dashed] (0,-.85) -- (0,-1.78);
+    \draw[gray,dashed] (8,-.85) -- (8,-1.78);
+    \draw[<->] (0,.64) -- node[fill=white] {one unit} (8,.64);
+  \end{tikzpicture}
+  \caption[An interval of prices on two different meshes]{%
+    On the sticky clock put $d=\sqrt\alpha$. Fix a value $x$ of
+    $\scaledjump(\pairdist)=G_s(0,0)-G_s(0,\pairdist)$, which lies in $d\Z$. The segment
+    shows $[x,x+1]$ in the price $\pricesticky$. Circles mark prices in
+    $d\Z$, which we may omit in the integral. If the two paths
+    selected by the fair order meet by $s/2$, at every remaining
+    price the path from zero has changed colour by $s/2$.
+    See Lemma~\ref{L:uniform-prices} for the two-source
+    comparison on these intervals.}
+  \label{F:uniform-prices}
+\end{figure}

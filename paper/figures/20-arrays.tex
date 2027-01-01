@@ -1,0 +1,40 @@
+% Chapter 20, the windows of S:sh-match.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \draw (0,-1.64) rectangle (5.56,1.64);
+    \filldraw[fill=sea!8,draw=black,dashed] (1.76,-1.64) rectangle (3.8,1.64);
+    \node at (.74,1.16) {$C_r$};
+    \node at (2.78,1.16) {$I_r$};
+    \foreach \x/\b in {1.76/{-h},3.8/h}{
+    \draw[sea,line width=2pt] (\x,-.58) -- (\x,.58);
+    \foreach \y in {-.5,0,.5}
+    \fill (\x,\y) circle (1.7pt);
+    \node[below] at (\x,-1.72) {$\b$};
+    }
+    \node[left] at (1.62,0) {$V_-$};
+    \node[right] at (3.94,0) {$V_+$};
+    \node[below] at (0,-1.72) {$-1$};
+    \node[below] at (5.56,-1.72) {$1$};
+    \node[above] at (2.78,1.72) {windows};
+    \draw[->] (0,-2.45) -- (5.56,-2.45) node[right] {$u$};
+    \node[above] at (9.89,1.72) {differences at three sites};
+    \draw (6.44,1.33) -- (13.34,1.33);
+    \foreach \y/\arr/\a in {.7/{prefix $A$}/{\Delta_{\rm pre}^A},
+    -.4/{prefix $j$}/{\Delta_{\rm pre}^j},
+    -1.5/{free suffix}/{\Delta_{\rm free}}}{
+    \node[right] at (6.44,\y) {\strut\arr};
+    \foreach \x in {9.72,11.22,12.72}
+    \node at (\x,\y) {$\a$};
+    }
+    \draw (6.44,-2.12) -- (13.34,-2.12);
+  \end{tikzpicture}
+  \caption[Agreement of the three cost arrays]{%
+    The middle strip is enlarged. At $V_-$ take the minimum
+    prefix cost for each class. At $V_+$ take the minimum free
+    suffix cost. Two assignments agree if all entries are
+    finite and the difference in each row is independent of the
+    site. The prefix differences $\Delta_{\rm pre}^A,\Delta_{\rm pre}^j$
+    and the suffix difference $\Delta_{\rm free}$ need not be equal.}
+  \label{F:sh-arrays}
+\end{figure}

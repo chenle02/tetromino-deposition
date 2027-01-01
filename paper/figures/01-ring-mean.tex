@@ -1,0 +1,26 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.35cm,y=.35cm,font=\small]
+    \foreach \offset/\m in {0/2,12/4}{
+    \begin{scope}[xshift=\offset*.35cm]
+      \drawpiece{ink}{0/0,1/0,1/1,1/2,2/0,2/1,3/0,3/1}
+      \ifnum\m=4
+      \drawpiece{clay}{0/1,0/2,1/3,1/4,2/2,2/3,3/2,3/3}
+      \fi
+      \draw[ink,semithick] (-.6,-.08) -- (4.54,-.08);
+      \foreach \j in {0,...,3}{
+      \node[below] at (\j+.47,-.16) {$\j$};
+      }
+      \draw[white,line width=1.5pt] (-.6,\m-.03) -- (5.1,\m-.03);
+      \draw[sea,semithick,densely dashed] (-.6,\m-.03) -- (5.1,\m-.03)
+      node[right,inner sep=2pt] {$\bar H=\m$};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[The same width at two different mean heights]{%
+    Two profiles on a four-column ring. The dashed lines mark the
+    means. Raising each column by two (the orange cells) leaves
+    the deviations $(-1,1,0,0)$ unchanged. Thus $W^2=1/2$ in
+    both profiles.}
+  \label{F:ring-mean}
+\end{figure}

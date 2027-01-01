@@ -1,0 +1,104 @@
+\section{A survey with two contact rules}\label{S:sim-survey}
+
+Under S the upright bar raises one column by four.
+Turn it through a right angle and it levels four columns.
+If we keep it upright and change S to E, a neighbour
+can affect the landing. Thus we can vary the span of the
+piece and the range of contact separately.
+
+Compare S and E for each of the nineteen tetromino orientations
+and the single cell (Section~\ref{S:individual-landing}).
+In~\eqref{E:observed-clocks}, fix the mass $m$ to compare
+equal inputs or the mean height $\bar H$ to compare equal
+thicknesses. At equal $m$ and $L$ the cell gets four times
+as many launches as a tetromino.
+
+\section{Two rows without a stationary width}\label{S:sim-exceptions}
+
+For the supported single cell and the supported upright bar
+\texttt{i.01}, let $N_i$ be the number of launches at $i$.
+Exactly,
+\[
+  H_L^{[n]}(i)=\bar{a}N_i,\qquad \bar{H}=m,\qquad
+  \E W^2=\bar{a}^2\counttime(1-1/L).
+\]
+Indeed, $N_i$ has the binomial law with parameters $n$ and $1/L$.
+Since $\bar{H}$ is deterministic, $\E W^2=\bar{a}^2\Var N_i$.
+Thus, even at equal $m$ the two
+squared widths have different expectations. Dividing by $\bar{a}m$
+gives the same reference value for both when $m > 0$.
+
+Both expectations diverge at fixed $L$, ruling out stationary
+calibration. For an interacting jar Theorem~\ref{T:width-classification}
+gives convergence but a run may end too early to see it.
+
+\section{Randomizing the orientation}\label{S:sim-uniform}
+
+Draw a fresh uniform tetromino orientation at each launch.
+The weights of I, L/J, O, S/Z and T are proportional to
+$(2,8,1,4,4)$. Independently choose E with probability
+$\theta$ and S otherwise. Only the upright bar under S is
+noninteracting, so $p=1-(1-\theta)/19$ in
+Section~\ref{S:jar-clock}. Even at $\theta=0$ columns interact.
+Averaging runs with fixed orientations would miss the effect
+of mixing orientations within each run.
+
+\section{A local check of a global speed}\label{S:sim-square}
+
+By~\eqref{E:sh-square-rule} a launch of the supported square
+\texttt{o.00} over heights $u,v$
+replaces both by $\max(u,v)+2$. The increase in their sum is
+$4+|u-v|$. Thus, conditional on the current profile and averaging
+over the next uniform anchor, the expected increase in the height
+sum is $4 + Y_L$, where
+\begin{equation}\label{E:observed-step}
+  Y_L=\frac1L\sum_{i\in C_L}|H(i+1)-H(i)|.
+\end{equation}
+The quantity $Y_L$ in~\eqref{E:observed-step} averages the
+step of~\eqref{E:neighbour-steps} over the ring. At stationarity
+the bond identity of Chapter~\ref{S:neighbours} reads
+$4v_L^{(m)}=4+\E Y_L$ in mass units by~\eqref{E:mass-speed}.
+The factor four is the area of the square.
+Estimate both sides on the same histories and include
+their covariance in the error of the difference. A sample of
+profiles at intervals need not give the average over all
+launches.
+
+There is also an exact check after every launch. Apply
+Braun's rule~\eqref{E:graph-rule} to the same anchors on the
+cycle. A square can cover column $i$ from either $i-1$ or
+$i$, so Lemma~\ref{L:rectangle-envelope} gives
+$H(i)=2\max\{B_{i-1},B_i\}$.
+
+Keep reflected pieces separate. The bounds for supported
+\texttt{sz.03} and \texttt{sz.01} in Chapter~\ref{S:moments}
+concern opposite signs of the step. Lemma~\ref{L:specified-age}
+requires reflection symmetry, $p>0$, a flat start, independent
+rate-one Poisson clocks and independent marks. On a ring it
+also requires $L\ge3$ and $w<L$ for every mark of positive mass.
+
+\section{Reading a row of the survey}\label{S:sim-agreement}
+
+Does the width slope $e_L(x)$ in~\eqref{E:sim-octaves} approach $1/3$? Do the signed skewness
+and the excess kurtosis settle near the flat values? Do the
+speed, scale and sign predict the moments at a fixed column?
+Check how each comparison changes with age and circumference.
+The roughness estimate~\eqref{E:paired-widths} and the
+estimate of $z$ from the mass at crossing cannot answer
+these questions on their own.
+
+For a target $\testtarget$ and a margin $\delta$ chosen in
+advance, a symmetric uncertainty interval with half-width
+$h$ lies strictly inside the target interval if and only if
+$|\widehat \testtarget-\testtarget|+h<\delta$. These are two
+one-sided checks. For the sign of $\speedfit$ a two-sided
+interval must exclude zero. Distinguish a band that straddles
+a margin from one lying entirely beyond it. The former can
+reflect low precision even when the estimate is on target.
+
+Suppose agreement requires every comparison to pass.
+Given the correct sign, if any true value is on or outside
+a margin, false agreement for the jar requires an error on
+that component. This argument needs a valid bound for each
+component. It gives no simultaneous guarantee across jars.
+Agreement concerns only the range examined.

@@ -1,0 +1,1180 @@
+\chapter{Speeds on a ring, on the line and under tilt}\label{S:speeds}
+
+Suppose we know the highest column on a ring at the end of an hour.
+How far can the maximum rise in the next hour? Start a second ring
+empty and give it the same launches during the second hour. Its
+largest height bounds the rise of the first ring's maximum. On the
+line this comparison would require a maximum over infinitely many
+columns. The finite search of Lemma~\ref{L:graphical} lets us fix
+one observer instead.
+
+\readinghead{A first reading}
+Compare the two scores in~\eqref{E:two-scores}. Which end of
+the path is fixed? Follow the flat speeds to
+Lemmas~\ref{L:ring-speed} and~\ref{L:line-speed}, then see how
+Lemma~\ref{L:tilt-dependence} changes the starting surface.
+Lemma~\ref{L:velocity-formula} gives the common speed of the
+two scores. Given Sepp\"al\"ainen's theorem,
+Lemma~\ref{L:seed-speed} identifies it for the single cell under E.
+In the last section the cell is sticky with probability $\alpha$.
+Lemma~\ref{L:sticky-window} gives the Brownian limit on bounded
+windows of the sticky clock and Lemma~\ref{L:sticky-speed}
+gives the coefficient of $\sqrt\alpha$ in the excess of the
+flat speed over one.
+
+\section{Fixing either end of a path}\label{S:score-directions}
+
+Until Section~\ref{S:rare-sticky} we fix the jar $\mu$. We use the
+independent rate-one marked clocks of Section~\ref{S:jar-clock}.
+From a flat start at zero, the limits in~\eqref{E:intro-speeds}
+at slope zero will have a second description,
+\begin{equation}\label{E:flat-speeds}
+  v_L=\sup_{m\ge1}\frac{\E H_{L,m}(0)}m,\qquad
+  v(0)=\sup_{m\ge1}\frac{\E H_m(0)}m .
+\end{equation}
+Both suprema use positive integer values of \emph{Poisson time}.
+The subscript $L$ refers to a fixed admissible ring. We shall also
+identify $v_L$ on the clock that counts launches per column.
+
+On the line let $P_{s,t}(x,y)$ be the largest weight of a path from
+$x$ at time $s$ to $y$ at time $t$, with value $-\infty$ if there is
+no such path. Use the paths of~\eqref{E:path-maximum}, including
+the compulsory choice of an input at a covering launch. For $s = t$
+only the path staying at its site, of weight zero, is available.
+For the sticky cell see the envelope of
+Sepp\"al\"ainen~\cite[Corollary~3.1]{seppalainen:00:strong} and
+the path formula of Penrose~\cite[Section~4]{penrose:08:growth}.
+
+A tilt $u\in\mathbb{R}$ gives a path an additional score $u(x-y)$.
+This is the difference between the initial heights at its two ends
+for the profile $h_0(x)=ux$. Here $u$ plays the part of the
+physical slope $z$ in~\eqref{E:intro-speeds}, now for any jar.
+Write $H_t^u$ for the solution of~\eqref{E:line-update} from
+this profile, using real heights without a floor. The two
+ways of fixing one end give
+\begin{equation}\label{E:two-scores}
+  \begin{aligned}
+    I^u_{s,t}(y)&=\max_x\{P_{s,t}(x,y)+u(x-y)\},\\
+    O^u_{s,t}(x)&=\max_y\{P_{s,t}(x,y)+u(x-y)\}.
+  \end{aligned}
+\end{equation}
+The incoming score $I$ fixes the observer. The outgoing score $O$
+fixes the starting site. In formulas with $M$ choose one of $I, O$
+throughout. On a ring this chapter uses only $I^0$, defined by the same
+paths with indices reduced modulo $L$. Thus, $I^0_{0,t}$ is the
+flat height on either space.
+Figure~\ref{F:fixed-ends} compares the two scores for the
+same three launches.
+
+%
+\begin{lemma}[Two finite searches]\label{L:score-search}
+  Almost surely, for all finite intervals $(s,t]$ and fixed sites,
+  the sets of possible opposite endpoints are finite and nonempty.
+  For $s \le r \le t$ the weights satisfy
+  \begin{equation}\label{E:passage-composition}
+    P_{s,t}(x,y)=\max_z\{P_{s,r}(x,z)+P_{r,t}(z,y)\}.
+  \end{equation}
+  On the line the graphical solution exists uniquely for any initial
+  profile finite and real at each site. In particular,
+  \begin{equation}\label{E:tilt-subtraction}
+    H_t^u(y)-uy=I^u_{0,t}(y).
+  \end{equation}
+  The scores are jointly stationary in space, including across
+  intervals, slopes and directions on the line. For $T = t - s$,
+  \[
+    0\le\E M^u_{s,t}(z)\le96e(1+|u|)T,\qquad
+    \E|M^u_{s,t}(z)-M^{u'}_{s,t}(z)|\le96e|u-u'|T .
+  \]
+\end{lemma}
+
+\begin{proof}
+  Use the backward depth $D^I_z(s,t)=D_z(s,t)$ of~\eqref{E:chain}. For the forward depth $D^O_z(s,t)$ use increasing
+  times and reverse the step. From $x$ choose the anchor $x - c$ and
+  move to $x-c+j$. Both searches allow skips and ignore marks.
+  There are $24$ choices of $(j,c)$ per step. In either order each
+  prescribed sequence of $k$ pairs fixes the anchors. Even when some
+  coincide on a ring, the factorial moment calculation in
+  Lemma~\ref{L:graphical} gives $T^k/k!$ expected assignments of
+  distinct points in the required order. Thus, with $D=D^M_z(s,t)$,
+  \begin{equation}\label{E:depth-exponential}
+    \mathbb{P}(D\ge k)\le\frac{(24T)^k}{k!},\qquad
+    \E e^D\le\sum_{k\ge0}e^k\mathbb{P}(D\ge k)\le e^{24eT}.
+  \end{equation}
+  In particular, $\E D\le24eT$. The same series gives all positive
+  exponential moments.
+
+  Intersect the events of finite depth for every site, both orders
+  and all intervals $(0,m]$ with positive integer $m$. These cover
+  all bounded subintervals. Every path with the given end fixed
+  travels at most $4D$ and has absolute weight at most $4D$.
+  Identity rows can be omitted from the count. The path staying
+  at its site has nonnegative weight. Cutting paths at $r$ and
+  joining through a common site gives \eqref{E:passage-composition}.
+
+  The finite tree in Lemma~\ref{L:graphical} uses only addition and
+  finite maxima at its internal vertices. Arbitrary finite real
+  values at its leaves therefore give the same existence, uniqueness
+  and measurability conclusions, with right-continuous paths constant
+  between covers. Substitution gives \eqref{E:tilt-subtraction}.
+  Translation of the marked clocks shifts both endpoints together,
+  preserving the weights and the displacement. This proves spatial
+  stationarity. Finally,
+  \begin{equation}\label{E:score-depth}
+    0\le M^u_{s,t}(z)\le4(1+|u|)D,\qquad
+    |M^u_{s,t}(z)-M^{u'}_{s,t}(z)|\le4D|u-u'|.
+  \end{equation}
+  The second bound compares each path with itself. Take expectations.
+  This proves Lemma~\ref{L:score-search}.
+\end{proof}
+
+\section{A common lower bound and the ring law}\label{S:ring-speed}
+
+On the line write
+\[
+  v_M(u)=\sup_{m\in\Z,\,m\ge1}\frac{\E M^u_{0,m}(0)}m.
+\]
+On either space let $v_*$ denote the corresponding supremum for
+the score being considered, in particular $v_*=v_L$ for the ring.
+It is finite by Lemma~\ref{L:score-search} and at least one, since
+a path staying at $z$ collects at least one at each launch anchored
+there. Both scores from time zero are nondecreasing in terminal
+time. For $I$ extend the path at its fixed terminal site. For $O$
+extend at the endpoint it has chosen.
+
+%
+\begin{lemma}[Concatenating blocks]\label{L:speed-lower}
+  On the line for either direction and each fixed tilt, and on a
+  ring for the incoming flat score, $M^u_{0,t}(z)/t$ converges to
+  $v_*$ in $L^1$ at each site. For each $\varepsilon > 0$ its
+  probability of falling below $v_*-\varepsilon$ is at most
+  $C e^{-ct}$ for real $t\ge1$, with $C, c > 0$ independent of $z$.
+\end{lemma}
+
+\begin{proof}
+  Divide $(0,nT]$ into $n$ blocks of duration $T > 0$. From the fixed
+  site choose a maximizing segment in the last block for $I$, in
+  the first for $O$. Break ties by the least opposite endpoint in
+  a fixed ordering. Continue from that endpoint in the next unused
+  block in the same direction. The displacement scores telescope.
+  The resulting path gives
+  \begin{equation}\label{E:block-lower}
+    M^u_{0,nT}(z)\ge B_1+\cdots+B_n,
+    \qquad B_i\ \text{independent},\quad B_i\stackrel{\rm law}{=}M^u_{0,T}(0).
+  \end{equation}
+  Indeed, condition on the blocks already used. The next site is
+  fixed, the new block independent, and the score law the same
+  at every site. The construction is for each $n$ separately.
+
+  For $a<v_*$ choose an integer $T$ with $\E B_1>aT$. The derivative
+  at zero gives $q=\E e^{\theta(aT-B_1)}<1$ for some $\theta > 0$,
+  using~\eqref{E:depth-exponential} and~\eqref{E:score-depth}.
+  Thus, $\mathbb{P}\{M^u_{0,nT}(z)\le anT\}\le q^n$. If
+  $v_*-\varepsilon>0$, choose $a$ strictly between this threshold
+  and $v_*$. With $n=\lfloor t/T\rfloor$ we have
+  $anT>(v_*-\varepsilon)t$ for all large $t$. Monotonicity gives
+  the exponential bound, enlarging $C$ on bounded intervals.
+  For a nonpositive threshold the event is empty.
+
+  For positive integers $m$, put $V_m=M^u_{0,m}(z)/m$. Since
+  $\E V_m\le v_*$ and $V_m\ge0$, for every $\eta > 0$,
+  \[
+    \E|V_m-v_*|\le2\E(v_*-V_m)_+
+    \le2\eta+2v_*\mathbb{P}(V_m<v_*-\eta).
+  \]
+  Let $m$ tend to infinity and then $\eta$ to zero. The scores at
+  the two nearest integers bound the score at real $t$, giving
+  the same convergence after division by $t$.
+  This proves Lemma~\ref{L:speed-lower}.
+\end{proof}
+
+For growth on graphs compare Braun's law~\eqref{E:braun-law}.
+For products of topical operators see the results of Vincent
+and of Baccelli and Mairesse as reported in Merlet's
+preprint~\cite[Section~1]{merlet:05:limit}.
+
+%
+\begin{lemma}[The two clocks at fixed width]\label{L:ring-speed}
+  For every jar and every fixed admissible $C_L$, from the empty
+  substrate,
+  \begin{equation}\label{E:ring-lln}
+    \lim_{t\to\infty}\frac{H_{L,t}(x)}t
+    =v_L=\lim_{n\to\infty}\frac{H_L^{[n]}(x)}{n/L}.
+  \end{equation}
+  Under each law the limit holds almost surely simultaneously in
+  all columns, and in $L^1$ at each column. The speed per individual
+  launch is $v_L/L$.
+\end{lemma}
+
+\begin{proof}
+  Put $Y_T=\max_{x\in C_L}H_{L,T}(x)$. By
+  Lemma~\ref{L:speed-lower}, $Y_T/T \to v_L$ in $L^1$, since the
+  absolute error is bounded by the sum of the $L$ column errors.
+  Given $a > v_L$, fix an integer $T$ with $\E Y_T<aT$. Each path
+  through $n$ successive blocks has weight at most the sum of
+  their flat maxima. These are independent copies of $Y_T$, so
+  \[
+    \mathbb{P}\{Y_{nT}\ge anT\}
+    \le\bigl(\E e^{\theta(Y_T-aT)}\bigr)^n .
+  \]
+  The base is less than one for small positive $\theta$, by the
+  exponential moments and the choice of $T$. Summing the probabilities
+  bounds the chance of any failure after block $k$ by a quantity
+  tending to zero with $k$. Monotonicity between multiples of $T$
+  and a sequence $a \downarrow v_L$ give the upper limit. The lower
+  limit follows in the same way from Lemma~\ref{L:speed-lower}
+  at integer times. Intersect over the columns.
+
+  As in Section~\ref{S:strip-model}, we use the first arrival,
+  this time with its mark. The density that a given anchor rings first
+  at time $h > 0$ is $e^{-h}e^{-(L-1)h}=e^{-Lh}$. Thus, the next
+  anchor is uniform and independent of the rate-$L$ exponential
+  wait. After each arrival the unused waits are fresh by memorylessness
+  and the winning clock starts afresh. Iteration gives independent
+  uniform anchors independent of the jump times, with independent
+  marks of law $\mu$. The total count $N_t$ is Poisson of mean $Lt$
+  by addition of the independent counts. For integer $m$,
+  \[
+    \E e^{\theta(N_m-Lm)}=\exp\{Lm(e^\theta-1-\theta)\}.
+  \]
+  Small positive and negative $\theta$ give summable bounds for
+  deviations of size $\eta m$ for any $\eta > 0$. By monotonicity,
+  $N_t/t \to L$ almost surely. At the $n$th arrival $\tau_n$, almost surely
+  $N_{\tau_n}=n$ and $\tau_n/(n/L)\to1$. Evaluate the Poisson
+  limit there. Since one launch raises the global maximum by at
+  most four, the count ratio is bounded by $4L$. This gives its
+  convergence in $L^1$ as well.
+  This proves Lemma~\ref{L:ring-speed}.
+\end{proof}
+
+\section{Controlling the maximum on the line}\label{S:line-speed}
+
+The intermediate column on the line can be arbitrarily far away.
+First we show how to connect a high score anywhere in a short
+interval to a prescribed site. Then we bound the number of such
+intervals a path can reach in one block.
+
+Suppose $p > 0$. A path can move from $z$ to $z - 1$ at any interacting
+launch at $z - 1$. For a move from $z$ to $z + 1$ use a wide mark
+($w\ge2$) at $z$, or a width-one E mark at $z + 1$. Each move has
+nonnegative weight. Indeed, columns zero and one of a wide mark
+share a row by edge connectivity. Thus,
+\[
+  1+\piecetop_0-\piecebottom_1\ge1,\qquad 1+\piecetop_1-\piecebottom_0\ge1.
+\]
+For a width-one E mark the exposed sides at row zero give weight
+$\piecetop_0\ge0$ from either neighbour. For each prescribed direction
+the eligible launches have total rate $p$. In the rightward case
+the two rates add because the two clocks are independent.
+In a fresh interval of length $h$, the probability of at least one
+opportunity is $1-e^{-ph}$, by summing over the Poisson counts.
+Use the first opportunity and take the same-column choice at all
+other required steps.
+
+%
+\begin{lemma}[A short interval of columns]\label{L:speed-window}
+  On the Poisson line with $p > 0$, fix $u$, one direction $M$ and
+  $\varepsilon > 0$. There is a $\delta\in(0,1)$ such that, for
+  $b=\lfloor\delta T\rfloor$ and integers $T \to \infty$,
+  \begin{equation}\label{E:speed-window}
+    \mathbb{P}\left\{\max_{0\le z<b}M^u_{0,T}(z)>
+    (v_M(u)+\varepsilon)T\right\}\longrightarrow0 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Write $v_*=v_M(u)$. Choose $\timeportion>0$ with
+  $\timeportion v_*<\varepsilon/3$. Put $q=1-e^{-p}$,
+  $d=-\log(1-q+qe^{-1})>0$ and choose $\delta\in(0,1)$ with
+  \[
+    \delta<\timeportion d/2,\qquad |u|\delta<\varepsilon/3 .
+  \]
+  Reserve $m=\lfloor\timeportion T\rfloor$ units of time to connect a
+  maximizing site $z$ to the origin. Take the least such $z$ in a tie.
+
+  For $I$, find the maximum over the indicated sites in $(0,T]$.
+  Append a path from $z$ to zero in $(T,T+m]$ using left moves.
+  For $O$, find the maximum in $(m,m+T]$, which has the same law
+  as the one in~\eqref{E:speed-window}. Prepend a path from zero
+  to $z$ in $(0,m]$ using right moves.
+
+  In the reserved interval test for one move per unit of time from
+  the current site. Conditional on the maximizing block, successive
+  tests have probability $q$ of success given all preceding tests.
+  They are therefore independent. For counting, continue even after
+  reaching the destination. The number $S_m$ of successes satisfies
+  \[
+    \mathbb{P}(S_m<b)\le e^b\E e^{-S_m}
+    =\exp(b-dm)\longrightarrow0 .
+  \]
+  The actual path stays upon reaching its destination. On success
+  the connecting path costs at most $|u|b$ in score, since its
+  weights are nonnegative and its net distance is less than $b$.
+  Thus, the maximum for duration $T + m$ at zero is at least the
+  selected maximum minus $|u|b$. By Lemma~\ref{L:speed-lower} the
+  longer score divided by $T$ converges in probability to
+  $(1+\timeportion)v_*<v_*+\varepsilon-|u|\delta$. This gives
+  \eqref{E:speed-window}.
+  This proves Lemma~\ref{L:speed-window}.
+\end{proof}
+
+For a single mark, Lemma~\ref{L:anchor-envelope} uses
+Penrose's Theorem~2.1. We now allow random marks.
+
+%
+\begin{lemma}[Line speeds]\label{L:line-speed}
+  For every jar on the line, each direction $M$, fixed $u\in\mathbb{R}$
+  and $\varepsilon > 0$, there are $C, c > 0$ depending only on
+  $M, \mu, u, \varepsilon$ such that for $t\ge1$ and $z\in\Z$,
+  \begin{equation}\label{E:speed-deviation}
+    \mathbb{P}\left\{\left|\frac{M^u_{0,t}(z)}t-v_M(u)\right|
+    >\varepsilon\right\}\le C e^{-ct}.
+  \end{equation}
+  The proof gives no effective values for these constants.
+  The ratio converges to $v_M(u)$ almost surely and in $L^r$ for
+  every $1 \le r < \infty$. Almost surely the convergence holds
+  simultaneously for both directions and every site, locally
+  uniformly in $u$. In particular, from the flat start,
+  \[
+    H_t(z)/t\longrightarrow v(0)
+  \]
+  almost surely at all sites and in $L^1$ at each site.
+\end{lemma}
+
+\begin{proof}
+  For the lower tail use Lemma~\ref{L:speed-lower}. For the upper
+  tail count the intervals reachable in each block. Put $v_*=v_M(u)$.
+
+  When $p = 0$ every path stays put. The unit increments are
+  independent copies of $M^u_{0,1}(0)$ with mean $v_*$ and all
+  exponential moments. For $v_*<a<v_*+\varepsilon$ and small $\theta > 0$,
+  $\E e^{\theta(M^u_{0,1}(0)-a)}<1$. Multiply over unit intervals
+  and compare to the next integer.
+
+  \medskip
+  \noindent\textit{Step 1.~}Weight the score by the interval count.
+  For $p > 0$ take $\eta > 0$ with $3\eta<\varepsilon$ and fix
+  $\delta$ from Lemma~\ref{L:speed-window} with tolerance $\eta$.
+  For large integer $T$ set $b=\lfloor\delta T\rfloor\ge\delta T/2$.
+  Partition $\Z$ into $J_i=ib+\{0,\ldots,b-1\}$. In one block set
+  \[
+    Y=\max_{z\in J_0}M^u_{0,T}(z),\qquad
+    Z=\frac4T\max_{z\in J_0}D^M_z(0,T),\qquad
+    R=1+\lfloor TZ/b\rfloor .
+  \]
+  We have $Y/T\le(1+|u|)Z$. A path with its specified end in $J_0$
+  has the other end in some $J_i$ with $|i|\le R$. In particular,
+  $2R+1\le3+4Z/\delta$. We choose $\lambda > 0$ and then $T$ so that
+  \begin{equation}\label{E:weighted-block}
+    A_T(\lambda)=\E\big[(2R+1)e^{\lambda Y/T}\big]
+    <e^{\lambda(v_*+2\eta)}.
+  \end{equation}
+
+  Fix an integer $K>192e$. For $r \ge K$, sum
+  \eqref{E:depth-exponential} over at most $T$ sites to get
+  $\mathbb{P}(Z\ge r)\le T e^{24eT-rT/4}\le T e^{-rT/8}$.
+  For fixed $\lambda > 0$ the part with $Z \ge K$ is bounded by
+  \[
+    \sum_{j=K}^\infty
+    (3+4(j+1)/\delta)e^{\lambda(1+|u|)(j+1)}\,T e^{-jT/8},
+  \]
+  tending to zero geometrically. On $Z < K$ the integrand is
+  bounded, with $\mathbb{P}(Y/T>v_*+\eta)\to0$ by~\eqref{E:speed-window}.
+  Choose $\lambda$ so large that
+  \[
+    \limsup_{T\to\infty} A_T(\lambda)
+    \le(3+4K/\delta)e^{\lambda(v_*+\eta)}<e^{\lambda(v_*+2\eta)}.
+  \]
+  Now fix $T$ for \eqref{E:weighted-block}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Iterate with this partition.
+  Put $Q_{n,i}=\max_{z\in J_i}M^u_{0,nT}(z)$ and
+  $F_n=\E e^{\lambda Q_{n,0}/T}$. Separate the block adjacent
+  to the specified end, last for $I$ and first for $O$. Its
+  maximum and range $(Y',R')$ have the law of $(Y,R)$.
+  Denote the remaining maxima by $Q'_{n-1,i}$. Cutting paths gives
+  \[
+    Q_{n,0}\le Y'+\max_{|i|\le R'}Q'_{n-1,i}.
+  \]
+  Conditional on the separated block, each $Q'_{n-1,i}$ has
+  the law of $Q_{n-1,0}$ by independence and translation. Thus,
+  \[
+    F_n\le\E\left[e^{\lambda Y'/T}
+    \sum_{|i|\le R'} e^{\lambda Q'_{n-1,i}/T}\right]
+    =A_T(\lambda)F_{n-1}\le A_T(\lambda)^n
+  \]
+  since $F_0 = 1$. Spatial dependence is allowed. By~\eqref{E:weighted-block},
+  \[
+    \mathbb{P}\{M^u_{0,nT}(0)>(v_*+3\eta)nT\}
+    \le e^{-\lambda\eta n}.
+  \]
+  For large $t$ compare to the next multiple of $T$ since $3\eta<\varepsilon$.
+  Enlarge $C$ for bounded $t$ and translate to $z$ for \eqref{E:speed-deviation}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Pass to the limits.
+  Sum \eqref{E:speed-deviation} over the integers for a countable
+  sequence of tolerances tending to zero. Monotonicity fills the
+  intervals between integers. For $a>24e$ and $t\ge1$,
+  \[
+    \mathbb{P}\{D^M_z(0,t)/t>a\}\le e^{-(a-24e)t}\le e^{24e-a}.
+  \]
+  By~\eqref{E:score-depth} the score ratios have bounded moments of
+  order $2r$, uniformly in $t\ge1$ for each $u$. Cauchy--Schwarz
+  on the deviation event gives convergence in $L^r$.
+
+  Intersect the almost sure events for rational slopes, both
+  directions and all sites. The same summable bound at integer
+  times and monotonicity give $D^M_z(0,t)/t=O(1)$ almost surely.
+  On a compact interval take a finite rational mesh $\mathcal{U}$ of
+  spacing at most $\delta'$ covering the interval. Put
+  $f_t(u)=M^u_{0,t}(z)/t$. Lemma~\ref{L:score-search} bounds the
+  Lipschitz constant of each normalized mean by $96e$. Their
+  supremum $v_M$ has the same bound. By~\eqref{E:score-depth},
+  \[
+    |f_t(u)-v_M(u)|
+    \le\max_{a\in \mathcal{U}}|f_t(a)-v_M(a)|
+    +\delta'\bigl(4D^M_z(0,t)/t+96e\bigr).
+  \]
+  Let $t \to \infty$, then $\delta'\downarrow0$. Taking $I$ and
+  $u = 0$ yields the flat limit in~\eqref{E:flat-speeds}.
+  This proves Lemma~\ref{L:line-speed}.
+\end{proof}
+
+For $M = I$ and $u = 0$, Lemma~\ref{L:line-speed} gives $H_t(z)/t\to v(0)$
+in every $L^r$, $1 \le r < \infty$, at each site.
+
+\section{The response to a tilt}\label{S:tilted-speed}
+
+The outgoing score $O$ in~\eqref{E:two-scores} fixes the start.
+A path starting at zero may end at a random site far from zero.
+To compare the speeds for $I$ and $O$ it is enough to control
+all the likely
+endpoints at once. This is where the exponential bound in
+Lemma~\ref{L:line-speed} enters a second time.
+
+%
+\begin{lemma}[A variational formula]\label{L:velocity-formula}
+  On the Poisson line $v_I(u)=v_O(u)$. Write $v(u)=v_\mu(u)$ for
+  their common value. For every real $u$,
+  \begin{equation}\label{E:velocity-formula}
+    \begin{aligned}
+      v(u)&=\lim_{t\to\infty}\frac{H_t^u(0)}t
+      =\lim_{t\to\infty}\frac1t\max_{x\in\Z}\{P_{0,t}(0,x)-ux\}\\
+      &=\sup_{T>0}\frac1T\,\E\max_{x\in\Z}\{P_{0,T}(0,x)-ux\}.
+    \end{aligned}
+  \end{equation}
+  Both limits have the modes of convergence in Lemma~\ref{L:line-speed}.
+  The supremum is unchanged if $T$ ranges over positive integers.
+
+  For deterministic $T > 0$ choose an integer endpoint $X$ measurably
+  from the marked clocks in $(0,T]$, with $P_{0,T}(0,X)>-\infty$
+  almost surely. Let $K_\mu$ be the closed convex hull of all pairs
+  \[
+    \left(\frac{\E X}T,\frac{\E P_{0,T}(0,X)}T\right)
+  \]
+  obtained this way as $T$ and the choice of $X$ vary. This set is
+  nonempty and compact, and
+  \begin{equation}\label{E:velocity-hull}
+    v(u)=\max_{(\xi,b)\in K_\mu}(b-u\xi).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Fix $K>96e$ and $a>v_I(u)$. An outgoing path from zero can end
+  outside $[-Kt,Kt]$ only if $4D^O_0(0,t)>Kt$. At its terminal
+  site it is a candidate for the incoming maximum with the very
+  same score. Hence,
+  \[
+    \mathbb{P}\{O^u_{0,t}(0)>at\}
+    \le e^{(24e-K/4)t}
+    +(2\lfloor Kt\rfloor+1)\mathbb{P}\{I^u_{0,t}(0)>at\}.
+  \]
+  The right side tends to zero by~\eqref{E:speed-deviation}, so
+  $v_O(u)\le v_I(u)$. Fixing the terminal site and using $D^I$
+  gives the reverse inequality. We need no identity in law between
+  the two finite-time maxima.
+
+  Equation~\eqref{E:tilt-subtraction} identifies the first limit.
+  The second is the outgoing limit, with the integer supremum by
+  definition. For any real $T > 0$ take expectations in~\eqref{E:block-lower} for $O$, divide by $nT$ and let $n$ tend
+  to infinity. Convergence in mean gives
+  $v(u)\ge\E O^u_{0,T}(0)/T$, proving \eqref{E:velocity-formula}.
+
+  Both $|X|$ and $|P_{0,T}(0,X)|$ are bounded by $4D^O_0(0,T)$.
+  Thus, $K_\mu\subset[-96e,96e]^2$, and $X = 0$ is admissible.
+  For each $T$ the expected score at any admissible endpoint is
+  at most $\E O^u_{0,T}(0)$, with equality for the least maximizing
+  endpoint. The latter is measurable by the finite searches.
+  Taking a closed convex hull preserves the supremum of the
+  continuous linear functional $(\xi,b)\mapsto b-u\xi$. Compactness
+  gives attainment.
+  This proves Lemma~\ref{L:velocity-formula}.
+\end{proof}
+
+\input{figures/04-scores}
+
+%
+\begin{lemma}[Tilt dependence]\label{L:tilt-dependence}
+  Recall the mean area $\bar{a}=\E_\mu|G|$ of
+  Section~\ref{S:jar-clock}. Reflect each piece
+  by $(j,r)\mapsto(w-1-j,r)$ and keep its rule, obtaining the jar
+  $\mu^\#$. For every jar on the line, the speed is deterministic,
+  finite, convex and globally $96e$-Lipschitz in $u$, with
+  \begin{equation}\label{E:tilt-bounds}
+    \max\{\bar{a},p|u|\}\le v_\mu(u)\le96e(1+|u|),\qquad
+    v_{\mu^\#}(u)=v_\mu(-u).
+  \end{equation}
+  For a reflection-invariant jar the speed is even and minimized
+  at zero. It is constant as a function of tilt exactly when $p = 0$,
+  in which case it equals $\bar{a}$.
+\end{lemma}
+
+\begin{proof}
+  In~\eqref{E:velocity-hull} the affine functions of $u$ have slopes
+  bounded in absolute value by $96e$. This gives convexity and
+  the Lipschitz bound. The upper bound follows from
+  Lemma~\ref{L:score-search}.
+
+  Reflect the line about zero. A launch at $a$ becomes a launch
+  of the reflected mark at $-a-w+1$. To see why the dependence on
+  $w$ is harmless, separate the clocks by mark. At one anchor in
+  time $T$ the generating function of the counts is
+  \[
+    \exp\left\{T\sum_g\mu(g)(z_g-1)\right\},
+  \]
+  by conditioning on the total. It factors over marks, with
+  independent counts on disjoint intervals. Reflection permutes
+  the independent anchor and mark processes bijectively, giving
+  the law for $\mu^\#$. It reverses column offsets and interchanges
+  the two neighbours in~\eqref{E:contact-offsets}. It also negates
+  the initial slope and fixes zero. This proves the reflection
+  identity. The midpoint inequality gives the minimum in the
+  even case.
+
+  A path staying at one site gains at least $1+\piecetop_j-\piecebottom_j$ when
+  covered at offset $j$. For each mark there is one such anchor
+  per offset. The cells in each column are contiguous, so these
+  lower bounds sum to $|G|$. The expected gain per unit time
+  is at least $\bar{a}$, with zero displacement.
+
+  For $u > 0$ use left moves from zero, and for $u < 0$ right moves,
+  as in Section~\ref{S:line-speed}. Divide $(0,T]$ into $m$ equal
+  intervals and attempt one move in each. The conditional success
+  probability is $1-e^{-pT/m}$. Every weight is nonnegative and
+  the displacement contributes $|u|$ per success. Therefore,
+  \[
+    \frac1T\E O^u_{0,T}(0)\ge |u|\frac mT(1-e^{-pT/m}).
+  \]
+  Let $m$ tend to infinity in this bound and use
+  \eqref{E:velocity-formula}. If $p > 0$, the resulting lower bound
+  makes the speed unbounded as $|u|\to\infty$. If $p = 0$, every
+  launch adds its cell count only at its anchor. The mean gain
+  per unit time is exactly $\bar{a}$ at every tilt.
+  This proves Lemma~\ref{L:tilt-dependence}.
+\end{proof}
+
+\paragraph*{Small tilts.}
+For a general reflection-invariant interacting jar it remains open
+whether $v(u)>v(0)$ at every sufficiently small nonzero tilt.
+Convexity alone supplies neither differentiability nor curvature
+at zero. For an asymmetric jar the reflection identity compares
+two different laws.
+
+For the single cell with $p = \alpha > 0$, Theorem~\ref{T:mix-order}
+bounds $v(u)-v(0)$ between $c\alpha^{3/2}u^2$ and
+$C\alpha^{3/2}u^2$ for $\sqrt\alpha\,|u|\le h_*$. By~\eqref{E:power-score} and Propositions~\ref{P:power-strict}
+and~\ref{P:power-secants}, $v$ is strictly convex near zero
+with $v'(0)=0$. Symmetry and convexity then give $v(u)>v(0)$
+for every nonzero tilt.
+
+For the square under S and the upright bar under E, see \shpart{E3}
+of Proposition~\ref{P:sh-equilibrium} and \shpart{I3} of
+Lemma~\ref{L:sh-i3} for strict convexity and a H\"older
+continuous derivative near zero. In their respective height
+units $g(u)=v(2u)/2$ and $g(u)=v(4u)/4$. For
+$\kappa(u)=g(u)-g(0)$ the proofs of
+Propositions~\ref{P:sh-order} and~\ref{P:sh-bar-order}
+give $t\kappa(1/b(t))=b(t)$ with $b(t)^3\asymp t$ for large $t$.
+
+\section{The single cell under edge-first contact}\label{S:seed-speed}
+
+%
+%
+%
+\paragraph*{Imported seed shape.}
+For the single cell under E the update is exactly (2.1) of
+Sepp\"al\"ainen \cite{seppalainen:00:strong} in dimension one.
+We use the numbering of arXiv \texttt{math/9906193v1}. The source
+allows infinite initial heights. Its seed process $Z$ starts at
+zero at the origin and $-\infty$ elsewhere. In dimension one
+$B_0=[-1,1]$. By~\cite[Theorem~1]{seppalainen:00:strong} there is
+a bounded positive, continuous, even, concave function $\seedshape$ on
+$(-1,1)$ such that, almost surely, simultaneously for $t > 0$ and
+$|x|<t$,
+\begin{equation}\label{E:seed-shape}
+  \lim_{n\to\infty}\frac{Z_{[nx]}(nt)}n=t\seedshape(x/t).
+\end{equation}
+Here $[\,\cdot\,]$ denotes the integer part. This statement concerns
+interior directions.
+
+\paragraph*{Imported hydrodynamic limit.}
+We use the continuous initial profile case of~\cite[Theorem~2(a), Assumption~A]{seppalainen:00:strong}.
+The processes $\sigma^n$ use common Poisson clocks. For a continuous
+macroscopic profile $\psi_0$, assume on a countable dense set of
+$y$ that almost surely $n^{-1}\sigma^n_{[ny]}(0)\to\psi_0(y)$,
+and that each such $y$ has arbitrarily small closed neighbourhoods
+$V$ with
+\[
+  \limsup_{n\to\infty}\frac1n\max_{j\in nV\cap\Z}\sigma_j^n(0)
+  \le\sup_{z\in V}\psi_0(z)\quad\text{almost surely}.
+\]
+Then, almost surely for all $x\in\mathbb{R}$ and $t > 0$ simultaneously,
+the source's (2.9)--(2.10) give
+\begin{equation}\label{E:hydrodynamic}
+  \lim_{n\to\infty}\frac{\sigma^n_{[nx]}(nt)}n
+  =\sup_{|x-y|<t}\left\{\psi_0(y)+t \seedshape\left(\frac{x-y}t\right)\right\}.
+\end{equation}
+
+%
+\begin{lemma}[Linear data, given Sepp\"al\"ainen's theorem]\label{L:seed-speed}
+  For the single cell under E on the Poisson line, the speed in~\eqref{E:velocity-formula} equals the function in~\cite[equation~(2.14)]{seppalainen:00:strong},
+  \begin{equation}\label{E:seed-speed}
+    v(u)=f(u)=\sup_{|z|<1}\{uz+\seedshape(z)\}.
+  \end{equation}
+  In particular, $v(0)=\seedshape(0)$ and $v$ is $1$-Lipschitz.
+\end{lemma}
+
+\begin{proof}
+  Use $\sigma^n_j(0)=\lfloor uj\rfloor$ for every $n$, with common
+  clocks. The error relative to $\psi_0(y)=uy$ after rescaling at
+  $[ny]$ is at most $(1+|u|)/n$. For the neighbourhood bound use
+  $\lfloor uj\rfloor/n\le u(j/n)$ for each $j\in nV$. In~\eqref{E:hydrodynamic} set $y=x+tz$ and use evenness of $\seedshape$.
+  The right side becomes $ux+t f(u)$.
+
+  By the path formula the height from the real initial data lies
+  between the integer solution and that solution plus one. Take
+  $x = 0$, $t = 1$ in~\eqref{E:hydrodynamic} and compare with~\eqref{E:velocity-formula}. Evenness and concavity give
+  $f(0)=\seedshape(0)$, and $|z|<1$ bounds the Lipschitz constant by one.
+  This proves Lemma~\ref{L:seed-speed}.
+\end{proof}
+
+\section{When sticky arrivals are rare}\label{S:rare-sticky}
+
+An isolated column gains one cell at each arrival. If a small
+fraction $\alpha$ of the arrivals can also copy a neighbour, how much
+faster does the surface grow? In time $1/\alpha$ the column has
+one opportunity to copy on average. Its total arrival count
+has standard deviation $1/\sqrt \alpha$. We shall keep the random
+times of the copying opportunities and identify the coefficient
+of $\sqrt \alpha$ in the excess speed.
+These units come from the scaling argument of Braunstein and
+Lam~\cite[Section~II]{braunstein.lam:05:exact}. They point out the need
+to account for the randomness of the copying times.
+
+\paragraph*{Two clocks at each site.}
+In this section we vary the jar. On $\Z$ start flat at zero and
+use only the single cell. At each point of a site's rate-one
+Poisson clock choose E with probability $\alpha\in(0,1]$ and S otherwise,
+independently at every arrival. This is the jar $\mu_\alpha$
+of Section~\ref{S:jar-clock}. Write
+$H^{(\alpha)}$ for the height and $v_{\mu_\alpha}(0)$ for its flat speed
+in Lemma~\ref{L:line-speed}. The argument of the speed is still
+the tilt. The two updates at $x$ are
+\[
+  \mathrm{S}:\ h(x)+1,\qquad
+  \mathrm{E}:\ \max\{h(x)+1,h(x-1),h(x+1)\}.
+\]
+Return to the sticky clock $s=\alpha t$ of~\eqref{E:intro-units}.
+Each site
+has one sticky arrival per unit time on average. Consider
+\begin{equation}\label{E:sticky-scale}
+  \mathcal{X}^\alpha_s(x)=\sqrt \alpha\big(H^{(\alpha)}_{s/\alpha}(x)-s/\alpha\big).
+\end{equation}
+Here we subtract the expected number of \emph{all} arrivals at
+the site. For the score $G_s$ in~\eqref{E:intro-tilted-score}
+we subtract only the mean number of S arrivals, in the same
+height units. Thus, at zero slope,
+\begin{equation}\label{E:sticky-shift}
+  G_s(0,x)=\mathcal{X}^\alpha_s(x)+\sqrt\alpha\,s
+  \qquad(\alpha>0).
+\end{equation}
+This shift affects the speed and leaves the variance unchanged.
+Write $N_x^{\mathrm{S}}(s)$ for the number of S arrivals through
+scaled time $s$ and put
+\begin{equation}\label{E:sticky-driving-noise}
+  \drivenoise_x^\alpha(s)=\sqrt \alpha\big(N_x^{\mathrm{S}}(s)-(1-\alpha)s/\alpha\big).
+\end{equation}
+We use the same rate-one E clocks in scaled time for the process
+below. Write $\mathcal{E}$ for this family of clocks.
+
+\paragraph*{The Brownian process.}
+Take independent standard Brownian motions $\drivenoise_x^0$ from zero,
+independent of $\mathcal{E}$. The superscript zero in $\mathcal{X}^0$
+denotes a limiting process. The original jar at $\alpha = 0$ would have
+only S arrivals. Start $\mathcal{X}^0$ at zero. For $0\le \alpha\le1$,
+between E points at $x$ let $\mathcal{X}^\alpha(x)$ follow the increments
+of $\drivenoise_x^\alpha(s)-\sqrt \alpha\,s$. At an E point at $x$ set
+\begin{equation}\label{E:sticky-update}
+  \mathcal{X}^\alpha_s(x)=\max\big\{
+  \mathcal{X}^\alpha_{s-}(x)+\sqrt \alpha,\,
+  \mathcal{X}^\alpha_{s-}(x-1),\,
+  \mathcal{X}^\alpha_{s-}(x+1)\big\}.
+\end{equation}
+Leave the other coordinates unchanged at that point. Use
+right-continuous paths with left limits. At $\alpha = 0$ the three
+predecessors have equal standing in the maximum.
+
+\paragraph*{Paths on the sticky clocks.}
+On a deterministic interval $(a,b]$, $0\le a<b<\infty$, put $T = b - a$.
+Trace a path backwards from $(x,b)$. At the latest E point at
+its current site choose predecessor offset $-1,0,1$, then search
+strictly below that time. Stop at $a$ when no further point lies
+in the interval. Let $k(\pi)$ count all choices and $\staycount(\pi)$
+the stays. Sum the forward noise increments of $\drivenoise^\alpha$ along the
+successive segments at their respective sites to get $Z^\alpha_{\mathrm{sum}}(\pi)$.
+Write
+\[
+  \mathcal{S}^\alpha(\pi)=Z^\alpha_{\mathrm{sum}}(\pi)+\sqrt \alpha\,(\staycount(\pi)-T).
+\]
+
+%
+\begin{lemma}[Paths between sticky arrivals]\label{L:sticky-paths}
+  In scaled time the E and S processes at each site are independent
+  with rates $1$ and $(1-\alpha)/\alpha$ for $\alpha > 0$. For every integer $k\ge0$,
+  \begin{equation}\label{E:sticky-depth}
+    \begin{aligned}
+      \E\#\{\text{completed paths to }(x,b):k(\pi)=k\}
+      &=e^{-T}(3T)^k/k!,\\
+      \mathbb{P}\{\text{some path to }(x,b)\text{ makes at least }k
+      \text{ choices}\}&\le(3T)^k/k!.
+    \end{aligned}
+  \end{equation}
+  Almost surely, for each finite set of sites throughout each
+  compact time interval, finitely many sites and E points suffice.
+  The inputs determine a unique process for each $0\le \alpha\le1$, with
+  \[
+    \mathcal{X}^\alpha_b(x)=\max_\pi
+    \big\{\mathcal{X}^\alpha_a(\pi(a))+\mathcal{S}^\alpha(\pi)\big\}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Conditioning on the total count in a scaled interval of length
+  $h$ gives the joint generating function
+  \[
+    \exp\{h(z_{\mathrm{E}}-1)\}
+    \exp\{h(1-\alpha)(z_{\mathrm{S}}-1)/\alpha\}.
+  \]
+  Disjoint intervals and distinct sites use independent inputs.
+  In~\eqref{E:sticky-scale} we subtract the full mean count.
+  After centring the S noise this leaves drift $-\sqrt\alpha$
+  per scaled unit. At E the stay alone earns $\sqrt\alpha$,
+  giving \eqref{E:sticky-update}.
+
+  Fix a list of $k\ge1$ choices. For $b=t_0>t_1>\cdots>t_k>a$
+  the density of the selected E points and the extra factor
+  for completion are
+  \[
+    \prod_{i=1}^k e^{-(t_{i-1}-t_i)}=e^{-(b-t_k)},
+    \qquad e^{-(t_k-a)}.
+  \]
+  Indeed, the current site has no point between successive choices.
+  These intervals are disjoint in time even on revisits. Require
+  a point in a small bin at each choice and shrink the bins.
+  The completed density is $e^{-T}$ and the prefix density is at
+  most one. Integrate over the simplex of volume $T^k/k!$ and sum
+  over $3^k$ lists. For $k = 0$ the completion probability is $e^{-T}$.
+
+  The tree thus has bounded depth almost surely and no visited site
+  is farther from $x$ than that depth. A path to any earlier time
+  at $x$ extends to $b$ by staying. Intersect these events for
+  all sites and integer horizons from zero. The clocks are locally
+  finite on each resulting finite set. There are almost surely
+  no ties or S jumps at E times.
+
+  Substitution on the finite tree forces the maximum formula.
+  Suppress the clocks outside increasing finite intervals.
+  The paths eventually agree throughout each window, giving
+  consistent paths with the prescribed continuity and updates.
+  This proves Lemma~\ref{L:sticky-paths}.
+\end{proof}
+
+%
+\begin{lemma}[Coupling the noises]\label{L:sticky-noise}
+  For each $0<\alpha\le1$ the noises $\drivenoise^\alpha,\drivenoise^0$ can be coupled independently
+  of $\mathcal{E}$ with independent, identically distributed pairs
+  of increment paths over sites and unit intervals $(j,j+1]$,
+  $j=0,1,\ldots$, so that as $\alpha\downarrow0$,
+  \begin{equation}\label{E:sticky-noise}
+    \sup_{0\le s\le1}|\drivenoise^\alpha_0(s)-\drivenoise^0_0(s)|
+    \longrightarrow0\quad\text{in probability}.
+  \end{equation}
+  For finite nonempty $K\subset\Z$, $0 < T < \infty$ and $\theta > 0$,
+  \begin{equation}\label{E:sticky-moments}
+    \sup_{0\le \alpha\le1}\E\exp\left\{\theta
+    \max_{x\in K}\sup_{0\le s\le T}|\mathcal{X}^\alpha_s(x)|\right\}
+    <\infty .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Couple increments on a grid, then control both paths inside
+  each grid cell. For the exponential moments we condition on
+  the E clocks and count completed paths.
+
+  \medskip
+  \noindent\jumpmark{step.L-sticky-noise.1}\textit{Step 1.~}Couple one increment.
+  For a noise increment of length $h > 0$ the characteristic
+  function at $\zeta$ satisfies
+  \[
+    \exp\{h(1-\alpha)(e^{i\zeta\sqrt \alpha}-1-i\zeta\sqrt \alpha)/\alpha\}
+    \longrightarrow e^{-h\zeta^2/2}.
+  \]
+  Let $F$ be the distribution function of the centred Poisson
+  or Brownian increment and $F_\varepsilon$ its smoothing by an independent normal
+  of variance $\varepsilon^2$. The Fourier integrand for the
+  smoothed density is bounded by $e^{-\varepsilon^2\zeta^2/2}/(2\pi)$.
+  Hence, the smoothed densities converge on bounded intervals.
+  Second moments control the tails. By Chebyshev,
+  \[
+    F_\varepsilon(x-\sqrt\varepsilon)-\varepsilon
+    \le F(x)\le F_\varepsilon(x+\sqrt\varepsilon)+\varepsilon .
+  \]
+  Let $\alpha\downarrow0$, then $\varepsilon\downarrow0$. Continuity
+  and strict increase of the limiting normal distribution function
+  give almost sure convergence under a common uniform quantile.
+
+  \medskip
+  \noindent\textit{Step 2.~}Control the discrepancy throughout a unit interval.
+  Divide the interval into $m$ equal cells. Transform independent
+  Brownian increments by their normal distribution functions.
+  Use these uniforms as quantiles for the Poisson counts and
+  place the points independently and uniformly given the counts.
+  By \hyperlink{jump.step.L-sticky-noise.1}{Step~1} choose a decreasing sequence $\alpha_m\downarrow0$ with
+  \[
+    \mathbb{P}\left\{\max_{j=0,\ldots,m}
+    |\drivenoise^\alpha_0(j/m)-\drivenoise^0_0(j/m)|>1/m\right\}
+    \le1/m\qquad(0<\alpha\le\alpha_m).
+  \]
+  Use grid $m$ for $\alpha_{m+1}<\alpha\le\alpha_m$.
+  For $h=1/m$ expand the characteristic functions in
+  \hyperlink{jump.step.L-sticky-noise.1}{Step~1} to fourth order.
+  For the centred, scaled increment in~\eqref{E:sticky-driving-noise}
+  and the Brownian increment this gives
+  \[
+    \E(\drivenoise^\alpha_0(h))^4=3(1-\alpha)^2h^2+\alpha(1-\alpha)h,
+    \qquad \E(\drivenoise^0_0(h))^4=3h^2 .
+  \]
+  The probability of ever exceeding $\eta$ in absolute increment
+  from the left endpoint is at most the fourth moment divided
+  by $\eta^4$. On a finite grid condition at the first crossing
+  and apply conditional Jensen at the endpoint. Exhaust a dense
+  set including the endpoint and use right continuity. The union
+  over the two noises and all cells costs at most
+  \[
+    \frac{m(6h^2+\alpha h)}{\eta^4}
+    =\frac{6/m+\alpha}{\eta^4}\longrightarrow0.
+  \]
+  This proves \eqref{E:sticky-noise}. Repeat independently over
+  sites and unit intervals.
+
+  \medskip
+  \noindent\textit{Step 3.~}Pass from one path to the maximum.
+  Condition on $\mathcal{E}$ and fix one completed path to $(x,T)$.
+  Its cumulative noise $Z^\alpha_{\mathrm{sum},s}$ through time $s \le T$ has the
+  ordinary one-site increment law. The intervals along the path are
+  disjoint in time, even on revisits. This applies to each marginal
+  of the coupling. For $\theta > 0$ put $D_\theta=\theta^2e^\theta/2$.
+  For either sign,
+  \[
+    \E[e^{\pm\theta Z^\alpha_{\mathrm{sum},T}}\mid\mathcal{E}]\le e^{TD_\theta}
+    \qquad(0\le \alpha\le1).
+  \]
+  Expand $(1-\alpha)(e^{\pm\theta\sqrt \alpha}-1\mp\theta\sqrt \alpha)/\alpha$
+  for $\alpha > 0$ and use the Gaussian formula at zero. The same crossing
+  argument applied to both exponentials bounds the conditional
+  probability of $\sup_{s\le T}|Z^\alpha_{\mathrm{sum},s}|>z$ by
+  $2e^{TD_\theta-\theta z}$.
+
+  On a path with $k$ choices the drift and bonuses of any prefix
+  contribute at most $k + T$ in absolute value. By vertical extension
+  every maximizing path to an earlier time at $x$ is such a prefix.
+  Equation~\eqref{E:sticky-depth} therefore gives
+  \[
+    \mathbb{P}\left\{\sup_{s\le T}|\mathcal{X}^\alpha_s(x)|>z\right\}
+    \le 2e^{T(D_\theta+\theta)-\theta z}
+    \sum_{k\ge0}e^{-T}(3Te^\theta)^k/k! .
+  \]
+  Take a union over $K$ and use twice the desired exponential
+  parameter to integrate the tail.
+  This proves Lemma~\ref{L:sticky-noise}.
+\end{proof}
+
+We can now justify the Braunstein--Lam scaling on any fixed
+finite set of sites over a bounded interval of sticky time.
+
+%
+\begin{lemma}[A bounded observation window]\label{L:sticky-window}
+  For finite nonempty $K\subset\Z$, $0 < T < \infty$ and $1 \le q < \infty$,
+  the couplings of Lemma~\ref{L:sticky-noise} give, as $\alpha\downarrow0$,
+  \begin{equation}\label{E:sticky-window}
+    \E\left[\max_{x\in K}\sup_{0\le s\le T}
+    |\mathcal{X}^\alpha_s(x)-\mathcal{X}^0_s(x)|^q\right]\longrightarrow0 .
+  \end{equation}
+  The laws converge weakly in $D([0,T],\mathbb{R}^K)$ with the joint
+  Skorokhod $J_1$ topology. Also,
+  \begin{equation}\label{E:sticky-variance}
+    \sup_{0\le s\le T}
+    \left|\alpha\Var H^{(\alpha)}_{s/\alpha}(0)-\Var\mathcal{X}^0_s(0)\right|
+    \longrightarrow0 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  On the event that the common E trees to $K$ through time $T$
+  have depth at most $k$, the discrepancy on every prefix is at most
+  \[
+    2(k+1)\max_{\operatorname{dist}(y,K)\le k}
+    \sup_{s\le T}|\drivenoise_y^\alpha(s)-\drivenoise_y^0(s)|+\sqrt \alpha\,(T+k).
+  \]
+  Each segment uses two endpoints and all distances are in $\Z$.
+  The bound survives taking maxima. For fixed $k$ the noise term
+  tends to zero in probability by~\eqref{E:sticky-noise} and a
+  finite sum over unit intervals. Let $k$ tend to infinity in~\eqref{E:sticky-depth} to get uniform convergence in probability
+  in the coupling. Equation~\eqref{E:sticky-moments} gives uniform
+  integrability of every finite power, proving \eqref{E:sticky-window}.
+
+  The identity time change is admissible in $J_1$. Along any
+  sequence $\alpha\downarrow0$ the construction can use the same Brownian
+  paths and E clocks, with separate auxiliary randomness for the
+  counts and locations. Every subsequence then has a further
+  subsequence converging almost surely in that metric. This gives
+  weak convergence.
+
+  For $K=\{0\}$ put $\sigma_\alpha(s)=\sqrt{\Var\mathcal{X}^\alpha_s(0)}$.
+  This is the $L^2$ distance to the constants. Thus,
+  \[
+    \sup_{s\le T}|\sigma_\alpha(s)-\sigma_0(s)|
+    \le\Big\|\sup_{s\le T}|\mathcal{X}^\alpha_s(0)-\mathcal{X}^0_s(0)|\Big\|_2
+    \longrightarrow0.
+  \]
+  By~\eqref{E:sticky-moments} both distances are bounded on
+  the window uniformly in $\alpha$. Square and use
+  $\sigma_\alpha(s)^2=\alpha\Var H^{(\alpha)}_{s/\alpha}(0)$ for $\alpha > 0$.
+  This proves Lemma~\ref{L:sticky-window}.
+\end{proof}
+
+\paragraph*{From one interval to an arbitrarily long horizon.}
+Window convergence controls a fixed time in the scaled clock.
+For speeds we need to control the error per unit time even when
+the number of intervals tends to infinity. The maximizing paths
+for the two processes can differ. We compare their scores on
+every path at once.
+
+For integers $n\ge1$ let $\mathcal{P}_n$ be the completed paths on
+$(0,n]$ ending at $(0,n)$. Split $\pi$ at the integers and write
+$\pi_j$ for its segment on $(j-1,j]$, with the drift for that
+unit included in its score. Under the couplings of
+Lemma~\ref{L:sticky-noise}, for $\theta > 0$ put
+\[
+  \mathcal{Z}_\alpha(\theta)=
+  \E\sum_{\pi\in\mathcal{P}_1}
+  \exp\{\theta|\mathcal{S}^\alpha(\pi)-\mathcal{S}^0(\pi)|\}.
+\]
+
+%
+\begin{lemma}[Error along paths]\label{L:sticky-error}
+  Under the couplings of Lemma~\ref{L:sticky-noise} and for
+  fixed $\theta > 0$, $\mathcal{Z}_\alpha(\theta)$ is finite and
+  tends to $e^2$ as $\alpha\downarrow0$. For every integer $n\ge1$,
+  \begin{equation}\label{E:sticky-error}
+    \begin{aligned}
+      \E e^{\theta|\mathcal{X}^\alpha_n(0)-\mathcal{X}^0_n(0)|}
+      &\le \E\sum_{\pi\in\mathcal{P}_n}
+      \exp\left\{\theta\sum_{j=1}^n
+      |\mathcal{S}^\alpha(\pi_j)-\mathcal{S}^0(\pi_j)|\right\}\\
+      &=\mathcal{Z}_\alpha(\theta)^n .
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Condition on the E clocks of a unit interval. There are almost
+  surely finitely many paths to the endpoint. For each of them the
+  score discrepancy tends to zero in conditional probability by~\eqref{E:sticky-noise} and independence from $\mathcal{E}$.
+  For $\lambda > 0$ the bound with $D_{2\lambda}$ in the proof of
+  Lemma~\ref{L:sticky-noise} gives
+  \[
+    \E\left[e^{\lambda|\mathcal{S}^\alpha(\pi)-\mathcal{S}^0(\pi)|}
+    \mid\mathcal{E}\right]
+    \le 2\exp\{\lambda(k(\pi)+1)+D_{2\lambda}\}.
+  \]
+  Indeed, use Cauchy--Schwarz on $e^{\lambda|Z^\alpha_{\mathrm{sum}}|}e^{\lambda|Z^0_{\mathrm{sum}}|}$ and
+  both signs for each marginal. This avoids assuming independence
+  of increments of the pair along a path. Take $\lambda=2\theta$ for
+  conditional uniform integrability on each path and $\lambda = \theta$
+  for a summable majorant over clocks by~\eqref{E:sticky-depth}.
+  The limit is the expected path count $\sum_{k\ge0}e^{-1}3^k/k!=e^2$.
+
+  The two maxima use the same path set. Their absolute difference
+  is bounded by the largest sum of absolute discrepancies along
+  the unit segments. Exponentiate and sum over paths. Conditional
+  on the last unit interval each suffix has a specified starting
+  site. The expected sum over prefixes is independent of that
+  interval and has the same value at every site by translation.
+  Thus, each interval contributes a factor $\mathcal{Z}_\alpha(\theta)$,
+  even though paths can share many points.
+  This proves Lemma~\ref{L:sticky-error}.
+\end{proof}
+
+%
+\begin{lemma}[The coefficient in the speed]\label{L:sticky-speed}
+  Put $\gamma_0=\sup_{s>0}\E\mathcal{X}^0_s(0)/s$. Then
+  \begin{equation}\label{E:sticky-speed}
+    0<\int_0^1 e^{-r}\sqrt{r/\pi}\,dr\le \gamma_0\le2,\qquad
+    \lim_{s\to\infty}\frac{\mathcal{X}^0_s(x)}{s}=\gamma_0
+  \end{equation}
+  almost surely simultaneously at all sites and in $L^1$ at
+  each site. In the original clock,
+  \begin{equation}\label{E:sticky-expansion}
+    \lim_{\alpha\downarrow0}\frac{v_{\mu_\alpha}(0)-1}{\sqrt \alpha}=\gamma_0 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  First find the speed of the mean at $\alpha = 0$. Then use the
+  error over integer times twice, to compare the speeds and
+  to get convergence of the random scores.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bound the limiting mean.
+  Write $m_0(s)=\E\mathcal{X}^0_s(0)$ in scaled time. Staying
+  gives $m_0(s)\ge0$. On the last $s$ units of $(0,t+s]$ maximize
+  from zero, breaking ties by a fixed order on the choice lists.
+  By independence and translation the earlier process has
+  conditional mean $m_0(t)$ at the selected site. Thus,
+  \[
+    m_0(t+s)\ge m_0(t)+m_0(s).
+  \]
+  Given $\mathcal{E}$, each complete path has centred Gaussian
+  score of variance $s$. By~\eqref{E:sticky-depth},
+  \[
+    e^{\theta m_0(s)}
+    \le\E e^{\theta\mathcal{X}^0_s(0)}
+    \le e^{(2+\theta^2/2)s}\qquad(\theta>0).
+  \]
+  Take $\theta = 2$. Fitting $\lfloor t/s\rfloor$ blocks into $t$
+  and keeping the nonnegative mean of the remainder shows
+  $m_0(t)/t\to \gamma_0\le2$.
+
+  Let $r$ be the first E time at zero. For $r\le1$ compare
+  staying at zero throughout with staying at site one until $r$,
+  moving to zero at $r$ and staying there.
+  Conditional on $r$ the gain is the positive part of a centred
+  normal of variance $2r$. Stay throughout if $r > 1$. This gives
+  \[
+    \gamma_0\ge m_0(1)\ge\int_0^1 e^{-r}\sqrt{r/\pi}\,dr.
+  \]
+
+  \medskip
+  \noindent\jumpmark{step.L-sticky-speed.2}\textit{Step 2.~}Compare the speeds.
+  For fixed $\alpha > 0$, Lemma~\ref{L:line-speed} applied
+  in physical time to a flat start gives
+  \[
+    \frac{\mathcal{X}^\alpha_s(0)}s\longrightarrow
+    \gamma_\alpha=\frac{v_{\mu_\alpha}(0)-1}{\sqrt \alpha}
+    \qquad\text{almost surely and in }L^1 .
+  \]
+  By~\eqref{E:sticky-error} and Jensen,
+  \[
+    \frac{\E|\mathcal{X}^\alpha_n(0)-\mathcal{X}^0_n(0)|}{n}
+    \le\frac{\log\mathcal{Z}_\alpha(\theta)}{\theta}
+    \qquad(n\ge1).
+  \]
+  Let $n \to \infty$ in the difference of the means, using
+  $m_0(n)/n\to\gamma_0$ and this $L^1$ limit. Thus,
+  \[
+    |\gamma_\alpha-\gamma_0|\le\frac{\log\mathcal{Z}_\alpha(\theta)}{\theta},\qquad
+    \limsup_{\alpha\downarrow0}|\gamma_\alpha-\gamma_0|\le 2/\theta .
+  \]
+  Let $\theta \to \infty$ to obtain \eqref{E:sticky-expansion}.
+
+  \medskip
+  \noindent\textit{Step 3.~}At integer times the triangle inequality
+  and the bound in \hyperlink{jump.step.L-sticky-speed.2}{Step~2} give
+  \[
+    \E\left|\frac{\mathcal{X}^0_n(0)}n-\gamma_0\right|
+    \le\frac{\log\mathcal{Z}_\alpha(\theta)}{\theta}
+    +\E\left|\frac{\mathcal{X}^\alpha_n(0)}n-\gamma_\alpha\right|+|\gamma_\alpha-\gamma_0|.
+  \]
+  By Lemma~\ref{L:line-speed} the middle term tends to zero.
+  Let $n \to \infty$ first, then $\alpha\downarrow0$, then $\theta \to \infty$.
+
+  For almost sure convergence fix $\eta > 0$. Choose $\theta\eta>3$
+  and then $\alpha > 0$ so small that $\log\mathcal{Z}_\alpha(\theta)<3$
+  and $|\gamma_\alpha-\gamma_0|<\eta$. On a single coupling for
+  every integer horizon, \eqref{E:sticky-error} gives
+  \[
+    \sum_{n\ge1}\mathbb{P}\{|\mathcal{X}^\alpha_n(0)-\mathcal{X}^0_n(0)|>n\eta\}
+    \le\sum_{n\ge1}e^{-n(\theta\eta-\log\mathcal{Z}_\alpha(\theta))}<\infty .
+  \]
+  The discrepancy divided by $n$ is eventually at most $\eta$
+  almost surely. Lemma~\ref{L:line-speed} at this fixed $\alpha$
+  gives $\limsup_n|\mathcal{X}^0_n(0)/n-\gamma_0|\le2\eta$ almost surely.
+  This event involves only $\mathcal{X}^0$. Intersect over a sequence
+  $\eta\downarrow0$.
+
+  \medskip
+  \noindent\textit{Step 4.~}Fill the gaps between integers.
+  The process $\mathcal{X}^0_s(0)-\drivenoise^0_0(s)$ is nondecreasing because
+  every E update allows staying. With
+  $\noiseosc(n)=\sup_{n\le r\le n+1}|\drivenoise^0_0(r)-\drivenoise^0_0(n)|$, for $n \le s \le n + 1$
+  we have
+  \[
+    \mathcal{X}^0_n(0)-\noiseosc(n)\le\mathcal{X}^0_s(0)
+    \le\mathcal{X}^0_{n+1}(0)+2\noiseosc(n) .
+  \]
+  The exponential maximal bound in the proof of
+  Lemma~\ref{L:sticky-noise} gives $\noiseosc(n)/n\to0$ almost surely
+  and in $L^1$. Divide the endpoint bounds by $s$ for both
+  limits in~\eqref{E:sticky-speed}. Translate and intersect
+  over the sites for the simultaneous almost sure statement.
+  This proves Lemma~\ref{L:sticky-speed}.
+\end{proof}
+
+\paragraph*{An inference from bounded windows, refuted.}
+Even for nonnegative superadditive functions, convergence on
+bounded windows alone cannot justify passing to the limiting
+speed. The functions $s\mapsto(s-1/\alpha)_+$ converge to zero on
+each bounded window and have limiting slope one for every $\alpha > 0$.
+Here \eqref{E:sticky-error} controls all integer horizons.
+
+\readinghead{The two clocks at small fractions}
+For one cell, Lemma~\ref{L:sticky-speed} gives the coefficient
+$\gamma_0$ of $\sqrt\alpha$ in the excess speed over one.
+For the variance the proof of Theorem~\ref{T:mix-order}
+uses the two bounds in Section~\ref{S:intro-uniform}.
+On the Brownian clock their counterparts for $s\ge1$ are
+\[
+  c\sqrt s\le\Var\mathcal{X}^0_s(0)\le Cs^{1-2\gamma}.
+\]
+The lower bound follows from~\eqref{E:uniform-clock}, obtained
+at large ages by comparing two sites. The fourth moment in~\eqref{E:power-saving}
+at zero tilt gives the upper bound, with $\gamma > 0$ from
+Theorem~\ref{T:power-upper}.
+
+Theorem~\ref{T:mix-order} gives order $s^{2/3}$ for $s\ge1$ with
+common constants for $0\le\alpha\le1$. At positive fraction
+the shift in~\eqref{E:sticky-shift} is deterministic, so
+$\Var G_s(0,0)=\Var\mathcal{X}^\alpha_s(0)
+=\alpha\Var H^{(\alpha)}_{s/\alpha}(0)$ by~\eqref{E:sticky-scale}.
+At zero fraction $\mathcal{X}^0$
+uses the Brownian motions. In physical time at zero fraction
+the height still counts arrivals.
+
+Return now to a fixed jar and the original Poisson clock.
+How far can one column be from its typical height at a given
+time? Chapter~\ref{S:upper-bound} starts on a ring. In place
+of the limiting speed it uses the mean time to reach each
+level, with bounds independent of the circumference.

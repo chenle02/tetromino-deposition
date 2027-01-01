@@ -1,0 +1,53 @@
+% Load before hyperref. Each write travels with the label to the shipped page.
+\usepackage{makeidx,multicol}
+\makeindex
+\makeatletter
+\newcommand{\BookIndexAt}[2]{\expandafter\def\csname bookindex@#1\endcsname{#2}}
+\newcommand{\BookIndexWrite}[2]{%
+\protected@write\@indexfile{}{\string\indexentry{#1|#2}{\thepage}}}
+\newcommand{\BookIndexLabel}[1]{%
+\ifcsname bookindex@#1\endcsname\csname bookindex@#1\endcsname\fi}
+\input{index/subjects}
+\IfFormatAtLeastTF{2023-06-01}{%
+\AddToHookWithArguments{label}{\BookIndexLabel{#1}}%
+}{%
+\AddToHook{begindocument/end}{%
+\g@addto@macro\label@hook{\BookIndexLabel{\label@name}}}%
+}
+
+% A page in the list of notation need not introduce a numbered label.
+% The table on its first page uses the page number recorded at shipout.
+\newcommand{\BookNotationAt}[2]{%
+\expandafter\gdef\csname booknotation@#1\endcsname{#2}}
+\newcommand{\notationstop}[1]{%
+\hypertarget{notation.#1}{}%
+\protected@write\@auxout{}{\string\BookNotationAt{#1}{\thepage}}}
+\newcommand{\notationlink}[2]{%
+\hyperlink{notation.#1}{#2, p.~\ifcsname booknotation@#1\endcsname
+\csname booknotation@#1\endcsname\else??\fi}}
+
+% MakeIndex passes the page as the last argument. Link to the precise label.
+\newcommand{\BookPage}[2]{\hyperref[#1]{#2}}
+\newcommand{\BookSee}[3]{\emph{see} \hyperref[#1]{#2}}
+\def\BookIndexNext#1#2\@nil{%
+\def\BookIndexLetters{#2}%
+\par\addvspace{.65\baselineskip}\noindent
+{\large\bfseries\color{sea}#1}\par\nobreak\smallskip}
+\renewenvironment{theindex}{%
+\chapter*{Subject index}
+\markboth{Subject index}{}
+\addcontentsline{toc}{chapter}{Subject index}
+\begingroup
+\setlength{\columnsep}{2em}
+\begin{multicols}{2}
+  \raggedcolumns\raggedright\small\interlinepenalty=10000
+  \setlength{\parskip}{.45pt}
+  \renewcommand{\indexspace}{\expandafter\BookIndexNext\BookIndexLetters\@nil}
+  \renewcommand{\item}{\par\hangindent=1em\noindent\ignorespaces}
+  \renewcommand{\subitem}{\par\nobreak\hangindent=2em\noindent\hspace*{1em}\ignorespaces}
+  \indexspace
+  }{%
+\end{multicols}
+\endgroup
+}
+\makeatother

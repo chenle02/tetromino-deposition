@@ -1,0 +1,130 @@
+\section{Following a width over successive doublings}\label{S:sim-growth}
+
+Follow each history twice. The two readings in
+\eqref{E:observed-clocks} are the mass $m$ and the mean height
+$\bar{H}$. Use the first launch at which the chosen clock reaches
+or passes a label $x>0$. One launch can cross several labels.
+For example, if $P_1$ is the sum of the heights, a crossing on
+the height clock satisfies
+\[
+  P_{1,\mathrm{before}} < Lx \leq P_1 .
+\]
+For $x=2^{k/4}$ this is the integer comparison
+$P_{1,\mathrm{before}}^4<L^4 2^k\leq P_1^4$ for integers $k\geq0$.
+Keep the attained value as well as the label. A large overshoot
+can change the apparent slope.
+
+For $R$ independent repetitions, let $W_r^2(x)$ be the squared
+width in repetition $r$ at its own crossing of $x$. Define
+\begin{equation}\label{E:sim-octaves}
+  \runwidth_L(x)=\left(\frac1R\sum_{r=1}^R W_r^2(x)\right)^{1/2},
+  \qquad
+  e_L(x)=\frac{\log\runwidth_L(2x)-\log\runwidth_L(x)}{\log 2}.
+\end{equation}
+Take the square root after averaging the squared widths. Each ordinate
+of the second curve spans one doubling, often called an octave.
+Use positive widths for the logarithms. Overlapping octaves
+reuse part of the same time interval. Even disjoint octaves
+from a single history can be correlated.
+
+\section{Test one. Does the local slope settle?}\label{S:sim-slope}
+
+\paragraph*{Candidate correction model.}
+Consider a width of the form $C x^{1/3}(1+\octavecoef x^{-\omega})$ at large
+$x$. Substitution in~\eqref{E:sim-octaves} gives the first correction
+to the slope,
+\[
+  e_L(x)-\tfrac13 =
+  \frac{\octavecoef(2^{-\omega}-1)}{\log 2}\,x^{-\omega}
+  +O(x^{-2\omega}).
+\]
+An additive constant in a width proportional to $x^{1/3}$ suggests
+$\omega = 1/3$. A constant in its square suggests $\omega = 2/3$ after
+taking a square root. These are trial forms. There is no assertion
+that either describes the leading correction for a particular jar.
+
+The growth prediction comes from the scaling of Family and
+Vicsek~\cite[Eq.~(3)]{family.vicsek:85:scaling}. To test it, leave
+the limiting slope free. For each trial value of $\omega$ fit
+\[
+  e_L(x)=\beta_\omega+\slopefit_\omega(x/x_0)^{-\omega}
+  +\text{residual}
+\]
+over an interval starting at $x_0$. Plot the continuation
+beside the slopes on later doublings. If the fitted intercept
+is near $1/3$, do the later slopes move towards it? Compare
+$e_{2L}(x)-e_L(x)$ at the same labels. A downturn that moves
+to later times on the larger ring can signal saturation.
+Repeat the comparison on both clocks over a common range.
+To check the effect of overshoots, plot widths against the mean
+attained values and use their actual log spacing for each slope.
+Agreement over a finite range cannot identify an asymptotic power.
+
+\section{Which fluctuations enter a height distribution?}\label{S:sim-variance}
+
+At an exact common mass with $R>1$, let $V_0$ be the sample
+variance of $H(0)$ across runs and $V_{\rm av}$ that of $\bar H$.
+Use divisor $R-1$ for both. With the root mean square width
+of~\eqref{E:sim-octaves}, compare
+\begin{equation}\label{E:sample-residual}
+  V_0,\qquad \runwidth_L^2,\qquad V_{\rm av},\qquad
+  V_0-\runwidth_L^2-V_{\rm av}.
+\end{equation}
+The last quantity has expectation zero by
+Proposition~\ref{P:ring-variance}. It need not vanish in a finite
+sample. Compute its uncertainty from the same runs for all three
+terms. At a height stop the launch count can vary between runs.
+
+Read the fixed-count bounds of Chapter~\ref{S:lower-bound} at
+$\counttime=m/\bar{a}$. Theorem~\ref{T:line-variance} concerns
+the Poisson line. Theorem~\ref{T:width-limit} connects the two
+settings at a fixed age as the odd circumference grows. It
+gives no uniform error for a growing time window and hence
+no last octave before saturation.
+
+\section{Test two. Do the shape statistics stabilize?}\label{S:sim-shape}
+
+For the spatial estimate use all sites in all runs at a
+common mass. Give equal weight to every pair $(r,i)$. Write
+\begin{equation}\label{E:pooled-heights}
+  h_\circ=\frac1R\sum_r \bar{H}_r,\qquad
+  M_j=\frac1{RL}\sum_{r,i}\bigl(H_r(i)-h_\circ\bigr)^j .
+\end{equation}
+Using one common centre retains the shifts between runs. Expand
+the square around each $\bar{H}_r$. The cross term sums to zero
+over $i$, so
+\[
+  M_2-\runwidth_L^2=\frac1R\sum_r(\bar{H}_r-h_\circ)^2 .
+\]
+Compare this identity with the last difference
+in~\eqref{E:sample-residual}. At a common mass we have
+\[
+  \begin{aligned}
+    \E\bigl[V_0-\runwidth_L^2-V_{\rm av}\bigr]&=0,\\
+    M_2-\runwidth_L^2-\frac{R-1}{R}V_{\rm av}&=0
+    \quad\text{in every sample}.
+  \end{aligned}
+\]
+The first residual can be nonzero in a sample. Thus, $M_2$ and
+the unbiased estimate $\runwidth_L^2+V_{\rm av}$ answer slightly
+different finite-sample questions. The fixed-site prediction in
+Chapter~\ref{S:calibration} uses its own variance.
+
+At each snapshot with $M_2>0$ use the pooled moments
+in~\eqref{E:pooled-heights} to compute the skewness
+$S=M_3/M_2^{3/2}$ and excess kurtosis $K=M_4/M_2^2-3$. For the
+flat prediction multiply $S$ by the independently calibrated sign
+from Chapter~\ref{S:calibration}. A reflection about the mean leaves
+$K$ unchanged. If the sign is unknown, retain the raw observations
+and leave the signed comparison unresolved.
+
+Compare the two statistics with Table~\ref{Tab:flat-reference},
+from Pr\"ahofer and Spohn~\cite[Table~I]{prahofer.spohn:00:universal}.
+Standardize at each age before comparing ages. Pooling heights
+from different masses can mix a shift of the mean into the
+observed shape. Look for stability with age and circumference.
+Repeat at a common height to see how the stopping rule matters.
+Allow for dependence within each run. Even an exact match of
+skewness and excess would leave the rest of the distribution
+undetermined. It would tell us neither the speed nor the scale.
+Chapter~\ref{S:calibration} tests both at a fixed site.

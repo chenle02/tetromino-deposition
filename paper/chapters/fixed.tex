@@ -1,0 +1,3009 @@
+\chapter{Variance at a fixed sticky fraction}\label{S:fixed-fraction}
+
+Single cells arrive at rate one at each site of $\Z$. Start
+flat, fix the sticky probability $0<\alpha\le1$ and use physical
+time. How can we read the size of a fluctuation from the
+speed at small tilts? Theorem~\ref{T:fixed-comparison} compares
+both the mean absolute deviation and the standard deviation
+with $b(t)$ from~\eqref{E:line-scales}. To prove the comparison we need a lower bound on
+the first of these quantities and bounds on spatial differences.
+
+The lower bound in~\eqref{E:fixed-gain} is $c_\alpha t^{1/4}$
+at large times. Its square gives the bound for the variance
+in Theorem~\ref{T:fixed-gain}, without the logarithm in~\eqref{E:power-fixed}. The constant and the starting time may
+depend on $\alpha$. Theorem~\ref{T:tt-order}, proved in
+Chapter~\ref{S:tt-chapter} from the comparison here, gives
+the order $t^{2/3}$ for the variance.
+
+Recall the two searches from $0$ and $\pairdist$ in
+Chapter~\ref{S:power}. At the price that makes their scores
+equal, the extra clock between them can raise the winning
+score. We use two launches of this clock, the second one
+sticky. The logarithm in Lemma~\ref{L:power-tie} comes from
+allowing for the busiest places in the whole region reached
+by the searches.
+For the sticky cell Section~25 of the draft directed
+by Stephens~\cite{ballistic-kpz:26:draft} also uses the spacing after the selected
+meeting and obtains a logarithmic loss.
+
+Here we count the times when the two sites next to the
+cut can both attain the winning score up to a fixed loss.
+First we compare heights at nearby sites and bound the
+probability of a fast return with a high score. We then sum
+over the integer prices. For each fixed loss the expected
+total time in this count is bounded independently of $\pairdist$ and
+$t$ by Proposition~\ref{P:fixed-contact}. This lets us bound
+the cost of excluding short waits between ordinary launches.
+
+We adapt three arguments from Sections~3--5 of the
+FPP-fluctuations project's Hexagon preprint
+\cite{armstrong:26:fluctuations}, described in Chapter~\ref{S:power}. We compare
+two sources (Chapter~\ref{S:power}), test for two disjoint
+gains (Lemma~\ref{L:power-return}) and change a later part of
+a path to locate an earlier contact
+(Proposition~\ref{P:fixed-contact}). For the first
+and last ideas the preprint draws on the project's
+two-source manuscript~\cite[Sections~2, 5 and~7]{fpp-fluctuations:26:two-sources}.
+For the separate argument on shortfalls see
+Section~\ref{S:fixed-doubling}.
+
+\readinghead{A first reading}
+How much can we gain by moving one of the two sources a single
+site? Start with the cut in Lemma~\ref{L:power-competition}.
+Sections~\ref{S:power-rates} and~\ref{S:fixed-gain} estimate
+the time near a tie and use it to bound the gain from below. In
+Section~\ref{S:fixed-space} we need an upper bound on the gain
+as well. It will control differences of heights along the surface.
+
+If the sticky fraction can be very small, keep the change of
+units in~\eqref{E:power-units} beside
+Section~\ref{S:uniform-lower}. This is where we obtain the lower
+bound in Theorem~\ref{T:single-variance} with one constant for
+every fraction.
+
+For the exponent, follow the stationary increments of
+Proposition~\ref{P:fixed-stationary} in Section~\ref{S:fixed-scale}
+to the comparison in Section~\ref{S:fixed-comparison}. Then look
+at one position on a winning path in Section~\ref{S:position}.
+Section~\ref{S:fixed-limits} concerns $\alpha = 1$.
+Section~\ref{S:sticky-comparison} explains a difficulty with
+carrying a comparison over to a mixture.
+
+\section{Spatial differences and fast returns}\label{S:power-rates}
+
+We fix $0<\alpha\le1$ and use physical time on the line.
+A launch at the current site of a backwards path lets
+it stay for one point. At an E launch it can instead
+move to either neighbour for zero. The total
+rate at each site is one. A path uses a launch if it moves or
+earns a point there. We write $H_t^u(i)$ for the height at $i$
+from the initial line of slope $u$ through zero, including the
+value of this line at the chosen start. Thus, $H_t^u(i)-ui$
+is the straight score in Lemma~\ref{L:velocity-comparison}.
+Write $H_t(i)=H_t^0(i)$. Recall the speed difference of
+\eqref{E:line-scales} and put
+\begin{equation}\label{E:physical-gradient}
+  \kappa(u)=v(u)-v(0),\qquad
+  \nabla H_t^u(i)=H_t^u(i+1)-H_t^u(i).
+\end{equation}
+For the flat start, $V_\alpha(t)$ in~\eqref{E:mix-physical}
+is the variance of $H_t(0)$ and $\meanabs(t)$
+in~\eqref{E:line-deviation} is its mean absolute deviation.
+
+In the units $d=\sqrt\alpha$, $s=\alpha t$ and
+$\lambda=(1-\alpha)/\alpha$ the physical slope $u$
+becomes $du$. The score subtracts $(du)i$ at site $i$, so
+\eqref{E:gradient-score} adds $du$ to the difference of
+neighbouring scores. By~\eqref{E:power-units} and~\eqref{E:power-score},
+\begin{equation}\label{E:physical-to-sticky}
+  \begin{aligned}
+    G_s(du,i)&=d(H_t^u(i)-ui)-d\lambda s,&
+    w_s^{du}(i)&=d\nabla H_t^u(i),\\
+    v(0)&=1-\alpha+d g_\alpha(0),&
+    \kappa(u)&=d[g_\alpha(du)-g_\alpha(0)].
+  \end{aligned}
+\end{equation}
+In particular, $\stickydev_s(0)=d\meanabs(t)$ and
+$\scaledvar_\alpha(s,0)=\alpha V_\alpha(t)$.
+The positive constants $c_\alpha, C_\alpha$ may change from line
+to line. They may depend on the fraction. We indicate additional
+parameters when they matter. Powers in the estimates below are
+finite and may also depend on $\alpha$.
+
+We need a spatial estimate valid at all ages. The event of
+interest depends on the entire past. We cover a failure of the estimate
+by events that can each be checked in a specified space and
+time interval. We then use the same comparison to find the cost
+of a return to the starting site with an unusually high score.
+
+\subsection{Comparing two ages}\label{S:power-ages-local}
+
+\begin{lemma}[A local cover]\label{L:power-local-cover}
+  There is a finite $D=D(\alpha)>0$ with the following property.
+  Fix $0 < \omega < 1$, $t\ge0$, an output $i$, an integer $\pairdist\ge1$,
+  $0<b\le1$ and $x\ge0$. Write $Y=\pairdist+x$. The event
+  \begin{equation}\label{E:power-spatial-failure}
+    |H_t(i+\pairdist)-H_t(i)|>b\pairdist+x
+  \end{equation}
+  is covered by a union of events, one at each scale
+  $S=YA^j$, $j\ge0$, for some fixed $A=A_{\alpha,\omega}>1$.
+  Each uses only the last $\min(t,AS)$ units and sites within
+  $C_{\alpha,\omega} S$ of $i$. Its probability is at most
+  \begin{equation}\label{E:power-cover}
+    C_{\alpha,\omega}(1+S)^{C_\alpha}
+    \exp(-c_{\alpha,\omega} b^D S A^{-j\omega}).
+  \end{equation}
+  The power $D$ can be chosen before $\omega$.
+\end{lemma}
+
+We first compare one bond at two ages. We then change the
+slope as we step down through the ages.
+
+\begin{prooflemma}[One change of age]\label{L:fixed-age-order}
+  Fix $0<b\le1$, $A > 1$, an integer $j\ge0$ and a site $i$.
+  Use the slopes of Proposition~\ref{P:power-secants} in physical units, with
+  $\Delta_j$ reduced if necessary to be at most one.
+  Give both runs the same recent clocks. For
+  $1\le S\le T\le AS$ the failure of
+  \begin{equation}\label{E:power-age-order}
+    \nabla H_T^{u_{j+1}}(i)\le\nabla H_S^{u_j}(i)
+  \end{equation}
+  is covered by a test using age at most $T$ and sites within
+  $C_{\alpha,A}S$ of $i$, of failure probability at most
+  \[
+    C_{\alpha,A}(1+S)^2\exp(-c_{\alpha,A} S\Delta_j^2).
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  We use the comparison in Lemma~\ref{L:power-spatial}.
+  We must keep track of the clocks used in the test.
+  Translate the bond to $0, 1$. The probability of a search
+  of depth at least $k$ from one output in time $S$ is at
+  most $(3S)^k/k!$. Thus, all possible starts in the latest
+  $S$ units lie within $C_\alpha S$ of zero except with
+  probability $C_\alpha e^{-c_\alpha S}$.
+
+  For the straight scores, subtract the linear parts.
+  Require the following errors to be at most $S\Delta_j/16$.
+  \begin{itemize}
+    \item In the latest $S$ units compare both outputs at all
+      three slopes with $S$ times the corresponding speed.
+    \item In the earlier $T - S$ units compare all candidate
+      starts at slope $u_{j+1}$ with their common mean.
+  \end{itemize}
+  Restrict the searches to the stated region. A first exit
+  counts as a failure. The launch count with $AS$ in place
+  of $S$ pays for this enlargement. Lemma~\ref{L:velocity-comparison}
+  gives the bound when $S\Delta_j^2\ge C_{\alpha,A}\log(2+S)$.
+  This absorbs the mean deficit and gives $S\Delta_j\ge4$.
+  Otherwise use the sure event and decrease the exponential constant.
+
+  On success take a winner in the longer run to 1. Its part
+  in the latest $S$ units is within $S\Delta_j/8$ of optimal
+  for the straight input of slope $u_{j+1}$. Call its start
+  in that interval $y$. Write $z$ for the start of a winner
+  to zero from the line at $u_j$. Test both at $\beta_j$.
+  Then
+  \[
+    \frac{y-1}{S}\le s_j^-+\frac{\Delta_j}{4m_j},\qquad
+    \frac zS\ge s_j^+-\frac{\Delta_j}{8m_j}.
+  \]
+  By~\eqref{E:power-secants},
+  \[
+    z-y\ge S(s_j^+-s_j^-)-\frac{3S\Delta_j}{8m_j}-1
+    \ge\frac{5S\Delta_j}{8m_j}-1>0.
+  \]
+  By Lemma~\ref{L:exchange-starts} we can exchange the ends
+  of the two paths while keeping the input values at $y, z$.
+  Hence,
+  \[
+    H_T^{u_{j+1}}(1)+H_S^{u_j}(0)
+    \le H_T^{u_{j+1}}(0)+H_S^{u_j}(1),
+  \]
+  which gives \eqref{E:power-age-order}.
+  This proves Lemma~\ref{L:fixed-age-order}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-local-cover}]
+  Increasing the starting slope increases the gradients.
+  Indeed, the difference of two ordered initial lines, higher
+  slope first, is nondecreasing. At an S launch the difference
+  is unchanged. At an E launch its new value at the site lies
+  between the two old differences at the neighbouring sites,
+  by taking maxima with the same offsets. Thus, the order is
+  preserved.
+
+  Write $S_j=YA^j$. For $t > Y$ choose $k$ with $S_k<t\le S_{k+1}$.
+  On each of the $\pairdist$ bonds first raise the slope, then
+  use Lemma~\ref{L:fixed-age-order} at each change of age.
+  Outside the exceptional events, at each such site $z$,
+  \[
+    \nabla H_t(z)\le\nabla H_t^{u_{k+1}}(z)
+    \le\nabla H_{S_k}^{u_k}(z)\le\cdots\le\nabla H_Y^{u_0}(z).
+  \]
+  For $t \le Y$ just raise the slope to $u_0$.
+  At age $\min(t,Y)$ the two straight scores
+  from $u_0$, after subtraction of their linear parts, have
+  equal means. On success an upper deviation in~\eqref{E:power-spatial-failure} needs a difference of at
+  least $(b\pairdist+x)/2\ge bY/2$. The cost is at most
+  $C_\alpha e^{-c_\alpha b^2Y}$ by~\eqref{E:score-tail}.
+  Localize this test at scale $Y$ by the same first exit rule.
+  Reflect about the midpoint for the lower deviation.
+
+  Choose $A$ so that $2^{-2P_{\rm sec}}\ge A^{-\omega}$ and
+  $A2^{-2P_{\rm sec}}\ge4$. Group all failures at each scale, including
+  those on the reflected list. Their centres are within $\pairdist$
+  of $i$. This gives \eqref{E:power-cover} with $D=2P_{\rm sec}$.
+  This proves Lemma~\ref{L:power-local-cover}.
+\end{proof}
+
+\begin{lemma}[Spatial differences at every age]\label{L:power-spatial-tail}
+  In the setting of Lemma~\ref{L:power-local-cover}, for some
+  fixed $D_1$,
+  \begin{equation}\label{E:power-spatial-tail}
+    \mathbb{P}\{|H_t(i+\pairdist)-H_t(i)|>b\pairdist+x\}
+    \le C_\alpha\exp(-c_\alpha b^{D_1}(\pairdist+x)).
+  \end{equation}
+  The bound also holds in any local limit of the gradients as
+  $t \to \infty$.
+\end{lemma}
+
+\begin{proof}
+  Take $\omega = 1/2$. The construction gives the sum
+  \[
+    C_\alpha \pairdist\sum_{j\ge0}(1+YA^j)^2
+    \exp(-c_\alpha Y b^{2P_{\rm sec}}4^j)
+  \]
+  as an upper bound, increasing $C_\alpha$ for the last
+  straight tests. Take $D_1=2P_{\rm sec}+2$. When $Y b^{D_1}\ge1$,
+  $Y b^{2P_{\rm sec}}\ge Y^{1/(P_{\rm sec}+1)}$. Hence, the polynomial factors
+  and the sum are absorbed by reducing $c_\alpha$. Otherwise
+  increase $C_\alpha$. For a local limit let $Y'$ be the
+  absolute value of the sum of the $\pairdist$ consecutive gradients.
+  Pass to the limit for the bounded continuous functions
+  $\min\{1,m(Y'-b\pairdist-x)_+\}$ and then let $m$ increase to infinity.
+  This proves Lemma~\ref{L:power-spatial-tail}.
+\end{proof}
+
+\begin{lemma}[The first part traced backwards]\label{L:power-segment}
+  There is a finite $D_2=D_2(\alpha)>0$ with the following property.
+  Fix an output site $i$ of age $t$ from flat heights,
+  $1 \le r \le t$ and $0<\delta\le1$. On every maximizing path
+  let $Z$ be its displacement and $Q$ its reward in the
+  first $r$ units traced backwards. Except with probability
+  $C_\alpha\exp(-c_\alpha\delta^{D_2}r)$, all these paths satisfy
+  \begin{equation}\label{E:power-motion}
+    |Z|\le\delta r,\qquad |Q-v(0)r|\le\delta r .
+  \end{equation}
+  Given $0 < \omega < 1$ the failure is covered at radii $R=2^jr$,
+  $j\ge0$, by events using at most the last $C_{\alpha,\omega}R$
+  units and sites within $C_{\alpha,\omega}R$ of $i$.
+  At each radius the probability is at most
+  \begin{equation}\label{E:power-segment-cover}
+    C_{\alpha,\omega}(1+R)^{C_\alpha}
+    \exp(-c_{\alpha,\omega}\delta^{D_2}R^{1-\omega}).
+  \end{equation}
+  The power $D_2$ is independent of $\omega$.
+\end{lemma}
+
+\begin{proof}
+  Take $h=c_\alpha\delta^{1/\gamma_{\mathrm{H}}}\le1$ so small that
+  $\kappa(h)\le\delta h/16$ by~\eqref{E:power-physical-upper},
+  and put $\epsilon=\delta h/100$. We test the latest $r$
+  units at slopes $0,\pm h$ and control the earlier profile
+  only at possible starts.
+
+  Require all starts to be within $C_0r$ of $i$ for a large
+  absolute $C_0$. Write $G(u)$ for the straight score on these
+  $r$ units with its linear part removed. Require
+  \[
+    \begin{aligned}
+      |G(u)-rv(u)|&\le\epsilon r &&(u=0,\pm h),\\
+      |H_{t-r}(z)-H_{t-r}(i)|&\le\epsilon r &&(|z-i|\le C_0r).
+    \end{aligned}
+  \]
+  Compare with a flat winner and test the given path at $\pm h$.
+  Then
+  \[
+    v(0)r-3\epsilon r\le Q\le Q+h|Z|
+    \le r(v(0)+\kappa(h)+\epsilon).
+  \]
+  This gives \eqref{E:power-motion}.
+
+  The test on the earlier profile uses
+  Lemma~\ref{L:power-spatial-tail} with
+  $b=\epsilon/(2C_0)$ and $x=\epsilon r/2$. Its total cost is
+  at most $C_\alpha(1+r)\exp(-c_\alpha\epsilon^{D_1+1}r)$.
+  The other two requirements use the launch count and
+  Lemma~\ref{L:velocity-comparison}. If
+  $\epsilon^2r\ge C_\alpha\log(2+r)$ the deficit of the
+  mean is absorbed. Taking $D_2$ sufficiently large pays for
+  the factor $1 + r$ and for the case of smaller $\epsilon^2r$,
+  as in the proof of Lemma~\ref{L:power-spatial-tail}.
+
+  Localize the depth and straight tests at $r$. On the
+  earlier profile use Lemma~\ref{L:power-local-cover} with
+  exponent $\omega/2$ at each $z \ne i$. Round each scale
+  $S$ upwards to the first $R=2^jr$ with $R \ge S$.
+  This includes the offset of $r$ in time and at most
+  $C_0r$ in space after increasing the box constants.
+  The first scale is $Y=|z-i|+\epsilon r/2$. At level $k$
+  we have $S=YA^k\ge A^k$, since $z \ne i$. Hence,
+  \[
+    S\ge c\epsilon R,\qquad
+    SA^{-k\omega/2}\ge S^{1-\omega/2}.
+  \]
+  At most $C_{\alpha,\omega}(1+\log(2+r))$
+  levels at one site round to the same $R$, since the first
+  scale is at least one. Increasing $D_2$ before choosing
+  $\omega$ gives \eqref{E:power-segment-cover}.
+  This proves Lemma~\ref{L:power-segment}.
+\end{proof}
+
+\subsection{The cost of a fast path}\label{S:power-cost}
+
+Write $I(b)$ for the exponential rate of a gain of at least
+$b$ per unit time above the speed. More precisely set $I(0)=0$
+and, for $b > 0$,
+\begin{equation}\label{E:power-rate}
+  I(b)=\inf_{m\ge1,\ m\in\Z}
+  -\frac1m\log\mathbb{P}\{H_m(0)\ge(v(0)+b)m\}.
+\end{equation}
+
+We adapt the rate argument of Section~4.1 of the Hexagon
+preprint~\cite{armstrong:26:fluctuations}. It uses Kesten's lower-tail rate
+\cite[Theorem~5.2]{kesten:86:aspects} and credits Bates and Chatterjee
+for changing weights by taking minima with fresh samples.
+Here we increase the launch rate in a thin region containing
+a winning path.
+
+\begin{lemma}[A choice of gain]\label{L:power-rate}
+  The infimum in~\eqref{E:power-rate} is the limit as
+  $m \to \infty$. The rate is finite, nondecreasing and convex
+  on $[0,\infty)$. For some $0<\sigma_I<1$,
+  \begin{equation}\label{E:power-cost}
+    c_\alpha b^2\le I(b)\le C_\alpha b^{1+\sigma_I}
+    \qquad(0<b\le1).
+  \end{equation}
+  For every sufficiently small $y > 0$ there is
+  $b\in[y^4,y]$ with $I(2b)\le8I(b)$.
+\end{lemma}
+
+The upper bound on the cost needs a small region in which
+to add launches. We choose it before changing the law.
+
+\begin{prooflemma}[A region for a fast path]\label{L:fixed-thin}
+  Fix $\tau > 0$ with $1-\tau-\tau D_2>0$, where $D_2$ is from
+  Lemma~\ref{L:power-segment}. For integers $k\ge k_0(\alpha,\tau)$
+  put $n = k^4$. There is a deterministic set
+  $A\subset\Z\times[0,n]$ of total time $|A|\le Cnk^{1-\tau}$
+  summed over sites, with $C$ absolute, such that
+  \[
+    \mathbb{P}\{\text{some path to zero in } A
+    \text{ earns at least }v(0)n-n^{3/5}\}\ge e^{-C_\alpha n/k}.
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  Divide the backwards search into $n/k$ intervals of length $k$.
+  With probability tending to one, in each interval every
+  maximizing path stays within $k^{1-\tau}$ of its site at
+  the start of that interval.
+
+  Indeed, the full search stays in $[-10n,10n]$ except with
+  exponentially small probability by the ordered launch
+  bound. At each interval boundary and each site in that
+  range, consider the remaining flat problem. Apply
+  Lemma~\ref{L:power-segment} at every integer length
+  $k^{1-\tau}/100\le r\le k$, with $\delta=k^{-\tau}/4$.
+  Every remaining part of a winner is optimal. The union
+  bound tends to zero since
+  \[
+    \delta^{D_2}r\ge c k^{1-\tau-\tau D_2}.
+  \]
+  Shorter times cost at most the depth
+  on the first $\lceil k^{1-\tau}/100\rceil$ units. To cover
+  the times between integers use also the depth from each
+  possible intermediate site in each unit interval. For both
+  tests depth $\lceil k^{1-\tau}/3\rceil$ suffices except with
+  probability tending to zero, again by the launch count.
+
+  By Lemma~\ref{L:velocity-comparison}, with probability at
+  least $1/2$ for large $k$ the preceding bounds hold and
+  a winner earns at least $v(0)n-n^{3/5}$. Round its sites at
+  interval starts to the nearest multiple of
+  $\lceil k^{1-\tau}\rceil$.
+  Each rounded site leaves at most five choices for the next.
+  Keep sites within twice the mesh in each interval.
+  The number of possible regions is at most $5^{n/k}$.
+
+  Some deterministic union $A$ of these strips therefore
+  contains a path of the required score with probability at
+  least $\exp(-C_\alpha n/k)$.
+  Its total time is at most $Cnk^{1-\tau}$.
+  This proves Lemma~\ref{L:fixed-thin}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-rate}]
+  Write $p_m(b)$ for the probability in~\eqref{E:power-rate}.
+  Staying at zero gives $p_m(b)>0$. Follow a flat winner and
+  start afresh at its endpoint. By translation and independence,
+  \[
+    p_{m+s}\left(\frac{mb+sb'}{m+s}\right)
+    \ge p_m(b)p_s(b')\qquad(b,b'>0).
+  \]
+  Equal thresholds give the limit by subadditivity.
+  Taking multiples gives convexity for rational weights.
+  For other weights approximate the coefficient of the higher
+  threshold from above and use monotonicity.
+  The lower bound in~\eqref{E:power-cost} follows from~\eqref{E:score-tail} and $\E H_m(0)\le v(0)m$.
+
+  For the other bound take $k, n, \tau, A$ from Lemma~\ref{L:fixed-thin}.
+  Add independent launches at rate $\lambda_k=k^{-1+\tau/2}$
+  in $A$ with the usual marks. Given an old witnessing path,
+  stay on it at all new launches. The gain has Poisson law
+  of mean $n\lambda_k$, hence is at least $n\lambda_k/2$ with
+  probability at least $1/2$ for large $k$. Since
+  $n^{3/5}\le n\lambda_k/4$, under the new law
+  \[
+    \mathbb{P}_{\rm new}\{H_n(0)\ge v(0)n+n\lambda_k/4\}
+    \ge e^{-C_\alpha n/k}.
+  \]
+  Given the count $N_A$ in $A$, locations and marks have
+  their old conditional law. The density $\mathcal{L}$ with respect
+  to the old law satisfies
+  \[
+    \mathcal{L}=e^{-\lambda_k|A|}(1+\lambda_k)^{N_A},\qquad
+    \E \mathcal{L}^2=e^{\lambda_k^2|A|}\le e^{Cn/k}.
+  \]
+  By Cauchy--Schwarz $I(\lambda_k/4)\le C_\alpha/k$.
+  Consecutive choices of $k$
+  have bounded ratios of $\lambda_k$. This gives the upper
+  bound with $1+\sigma_I=1/(1-\tau/2)$, increasing $C_\alpha$
+  away from zero. In particular, the rate is continuous at
+  zero and convex there as well.
+
+  If the last assertion fails, halve $y$ successively down
+  to the last $b=2^{-j}y\ge y^4$. Then
+  \[
+    c_\alpha b^2\le I(b)\le 2^{-3j} I(y)
+    \le C_\alpha b^3 y^{-2+\sigma_I}.
+  \]
+  Since $b<2y^4$, this is impossible for small $y$.
+  This proves Lemma~\ref{L:power-rate}.
+\end{proof}
+
+We use the van den Berg--Kesten inequality for disjoint
+occurrence~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}, as in the planar
+argument~\cite[Section~2]{armstrong:26:fluctuations}. We give the induction for
+the small probabilities on our time mesh.
+
+\begin{lemma}[Disjoint sets of launches]\label{L:power-disjoint}
+  Consider two events, each requiring a path to earn at least
+  a prescribed score, with specified starting sets, deterministic
+  initial scores and specified finite time intervals.
+  A certificate for an event is a finite subset of the observed
+  launches for which the event holds with those launches alone.
+  The probability that the two events have disjoint certificates
+  is at most the product of their probabilities.
+\end{lemma}
+
+\begin{proof}
+  First take finitely many independent bits of probabilities
+  at most $1/2$. For increasing events $A_1, A_2$ let $B$
+  mean that disjoint subsets of occupied bits suffice to
+  force the two events. For the last bit, of probability $p$,
+  let $A_{i,j}$ be section $j=0,1$ of $A_i$ and $a_{i,j}$
+  its probability. Use $\square$ for disjoint occurrence.
+  The sections of $B$ are
+  \[
+    B_0=A_{1,0}\square A_{2,0},\qquad
+    B_1=(A_{1,0}\square A_{2,1})\cup(A_{1,1}\square A_{2,0}).
+  \]
+  Both events in the union for $B_1$ contain $B_0$. By
+  induction starting with no bits, since $1-2p\ge0$,
+  \[
+    \mathbb{P}(B)\le(1-2p)a_{1,0}a_{2,0}
+    +p(a_{1,1}a_{2,0}+a_{1,0}a_{2,1})
+    \le\mathbb{P}(A_1)\mathbb{P}(A_2).
+  \]
+  The last difference is
+  $p^2(a_{1,1}-a_{1,0})(a_{2,1}-a_{2,0})$.
+
+  Restrict to a finite set of sites. Divide time into small
+  intervals, including all the specified endpoints in the
+  partition. Use the presence bits for each site and mark,
+  fixing any order inside a time interval. They are independent
+  with probabilities at most $1/2$ for a sufficiently fine
+  partition. Adding launches preserves a lower bound on the
+  score, since a path can stay at each new launch.
+
+  Almost surely a sufficiently fine partition separates
+  all launch times.
+  Then a pair of disjoint certificates occupies disjoint sets
+  of bits, and conversely. Let the mesh tend to zero, then
+  increase the spatial box. Each witnessing path and each pair
+  of certificates use only finitely many sites.
+  This proves Lemma~\ref{L:power-disjoint}.
+\end{proof}
+
+Section~4 of the Hexagon preprint compares one fast crossing
+with two disjoint crossings. In our version we require a
+return to the starting site for the single path and disjoint
+sets of launches for the other two.
+
+\begin{lemma}[One fast return and two exclusions]\label{L:power-return}
+  Let $0<b\le1/2$ satisfy $I(2b)\le8I(b)$. For a fixed finite
+  $D_3$ there exist integers $w,l_0\ge1$ at most
+  $C_\alpha b^{-D_3}$ with the following properties on
+  $[0,l]$ for each multiple $l\ge C_\alpha b^{-D_3}$ of $l_0$.
+  \begin{enumerate}
+    \item With probability at least $\exp(-1.1l I(b))$ a path
+      stays in $[-w,w]$, starts and ends at zero, and earns
+      at least $(v(0)+b)l$.
+    \item The probability of two paths using disjoint sets
+      of launches, each starting in $[-w,w]$, with path $i$
+      earning at least $v(0)q_i+0.995bl$ on a subinterval of
+      length $q_i$ for $i=1,2$, is at most $\exp(-1.75l I(b))$.
+    \item The same upper bound holds for one path starting in
+      $[-w,w]$ and earning at least $v(0)q+3bl$ on a subinterval
+      of length $q$.
+  \end{enumerate}
+  In the last two tests the paths are free to leave the box
+  and may use launches at both endpoints. The two subintervals
+  in the second test need not coincide.
+\end{lemma}
+
+We construct a return by reflecting a path in each successive
+pair of intervals. To control its cost we need a list of
+scores for the separate intervals.
+
+\begin{prooflemma}[Scores for the return]\label{L:fixed-return-list}
+  Fix $0<b\le1/2$. Choose $\theta_*=\theta_*(\alpha)>0$ with
+  $e^{\theta_*}-1>(v(0)+1)\theta_*$. Put
+  $Z_m(\theta)=\E e^{\theta H_m(0)}$. For all sufficiently
+  large integers $m$ and every $0\le\theta\le\theta_*$,
+  \begin{equation}\label{E:power-mgf}
+    e^{\theta(v(0)+y)-I(y)}
+    \le \big(C_\alpha m Z_m(\theta)\big)^{1/m}
+    \qquad(y>0).
+  \end{equation}
+  Now take $m=\lceil C_2 b^{-4}\rceil$, with $C_2$ sufficiently
+  large depending on $\alpha$. There is a $\theta\in(0,\theta_*)$
+  such that $(\log Z_m)'(\theta)=(v(0)+1.001b)m$.
+  For this $\theta$ and every integer $N\ge C_\alpha b^{-2}$
+  there are scores $z_1,\ldots,z_N$ with
+  \[
+    v(0)+b\le\frac1{mN}\sum_{i=1}^N z_i\le v(0)+1.002b .
+  \]
+  For each $z = z_i$ one can fix a site $x$ such that a path
+  traced from zero to $x$ in $m$ units in $[-C_1m,C_1m]$
+  earns $z$ with probability at least
+  $c_\alpha m^{-5}Z_m(\theta)e^{-\theta z}$, with $C_1=C_1(\alpha)$.
+\end{prooflemma}
+
+\begin{proof}
+  First prove \eqref{E:power-mgf} on $[0,\theta_*]$.
+  Let $N_m$ be the greatest depth from zero in the
+  first $m$ units traced backwards. There are at most
+  $1+2N_m$ endpoints, all with scores at most $H_m(0)$.
+  By the ordered launch count and $H_m(0)\le N_m$,
+  \[
+    \E[(1+2N_m)e^{\theta H_m(0)}]\le C_\alpha m Z_m(\theta).
+  \]
+  The contribution above $N_m>C_1m$ is exponentially small
+  for $C_1$ sufficiently large depending on $\theta_*$.
+  Bound the exponential of the best total by the sum over
+  the endpoints. From each endpoint the remaining clocks
+  have their usual law. Iteration gives
+  \[
+    e^{\theta(v(0)+y)im}\mathbb{P}\{H_{im}(0)\ge(v(0)+y)im\}
+    \le Z_{im}(\theta)\le(C_\alpha m Z_m(\theta))^i.
+  \]
+  Take roots of order $im$ and apply Lemma~\ref{L:power-rate} as
+  $i \to \infty$.
+
+  Under the density $e^{\theta H_m(0)}/Z_m(\theta)$ the mean
+  score is $(\log Z_m)'(\theta)$. The depth bound justifies
+  differentiation. At zero the mean is at most $v(0)m$.
+  At $\theta_*$ convexity and the option of staying give
+  \[
+    (\log Z_m)'(\theta_*)\ge\frac{\log Z_m(\theta_*)}{\theta_*}
+    \ge m\frac{e^{\theta_*}-1}{\theta_*}>(v(0)+1)m .
+  \]
+  Since $1.001b<1$, some $\theta\in(0,\theta_*)$ gives the
+  required mean.
+
+  Under the tilted law discard $N_m>C_1m$. Its mass and first
+  moment of the score are exponentially small. Discard also
+  any remaining score atoms of tilted mass below $m^{-4}$.
+  The additional mass is $O_\alpha(m^{-3})$ since scores
+  are integers between zero and $C_1m$. On renormalizing,
+  the mean divided by $m$ changes by $O_\alpha(m^{-3})$.
+
+  Therefore, for every $N\ge C_\alpha b^{-2}$ one can choose
+  $N$ retained scores with average in $m[v(0)+b,v(0)+1.002b]$.
+  Indeed, sample independently and use Chebyshev's inequality
+  for the average of the scores divided by $m$, bounded by
+  $C_1$.
+
+  Each retained score $z$ has tilted mass at least $m^{-4}$
+  with $N_m\le C_1m$ before renormalizing. In the original law,
+  \[
+    \mathbb{P}\{H_m(0)=z,\ N_m\le C_1m\}
+    \ge m^{-4}Z_m(\theta)e^{-\theta z}.
+  \]
+  There are at most $2C_1m+1$ possible endpoints. For one
+  of them the chance of a path in this box attaining $z$
+  there is at least $c_\alpha m^{-5}Z_m(\theta)e^{-\theta z}$.
+  This proves Lemma~\ref{L:fixed-return-list}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:power-return}]
+  We compare the cost of a return with the cost of two
+  disjoint gains. The disjointness is needed
+  only in the second test.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use $m$ and the positive $\theta$ of
+  Lemma~\ref{L:fixed-return-list}. Set $l_0=2m$ and $N = l/l_0$.
+  Take $D_3\ge6$. Then $l\ge C b^{-D_3}$ gives
+  \[
+    N\ge\frac{C}{2(C_2+1)}b^{4-D_3}\ge C_\alpha b^{-2}
+  \]
+  for $C$ large enough. Thus, we can take the $N$ scores
+  and endpoints from that lemma.
+
+  For each score follow the path to its endpoint in one block.
+  In the next independent block translate and reflect from
+  this endpoint to return to zero. Concatenate the $N$ pairs.
+  With $w=\lceil 2C_1m\rceil$ the path stays in $[-w,w]$
+  and earns at least $(v(0)+b)l$. If $p_l$
+  is the probability of this return, multiply the block
+  probabilities and use the upper bound on the average of
+  the chosen scores. This gives
+  \[
+    \begin{aligned}
+      -\frac{\log p_l}{l}
+      &\le \theta(v(0)+1.002b)-\frac{\log Z_m(\theta)}m
+      +C_\alpha\frac{\log m}{m}\\
+      &\le I(1.002b)+C_\alpha\frac{\log m}{m}\le1.1 I(b).
+    \end{aligned}
+  \]
+  Here we used \eqref{E:power-mgf} at $y=1.002b$ and
+  $I(1.002b)\le1.014 I(b)$ by convexity and the
+  choice of $b$. The last error is absorbed by
+  $I(b)\ge c_\alpha b^2$, taking $C_2$ large.
+
+  \medskip
+  \noindent\textit{Step 2.~}Round both subintervals out to
+  integer endpoints. The path
+  can stay in the added time. Almost surely no launch is at
+  an integer time, so even a single used launch gives a
+  rounded duration $j\ge1$. The score required in the second
+  test is at least $v(0)j+0.99bl$ for large enough $bl$,
+  since rounding costs at most $2v(0)$. At one starting site
+  on one rounded interval the probability is at most
+  \[
+    \exp(-j I(0.99bl/j))\le\exp(-l I(0.99b)).
+  \]
+  This uses $j \le l$ and convexity at zero. Also
+  \[
+    I(0.99b)\ge I(b)-0.01(I(2b)-I(b))\ge0.93 I(b).
+  \]
+  The original sets of used launches are disjoint certificates
+  for the rounded tests. With either set alone its path simply
+  waits in the added times. Thus, Lemma~\ref{L:power-disjoint}
+  applies even if both paths must use a common launch in the
+  full field after rounding. The cost before counting intervals
+  and sites is at most $\exp(-1.86l I(b))$.
+
+  For the last test round in
+  the same way, keeping $v(0)j+2bl$, and use $I(2b)\ge2I(b)$.
+  There are at most $(2w+1)^2(l+1)^4$ choices in either
+  case. Since $I(b)\ge c_\alpha b^2$ and $w$ is bounded by
+  a power of $1/b$ times a fixed constant, the factors are
+  absorbed for $l\ge C_\alpha b^{-D_3}$ by choosing $D_3$
+  sufficiently large.
+  This proves Lemma~\ref{L:power-return}.
+\end{proof}
+
+\begin{lemma}[Ordinary connections]\label{L:power-connection}
+  Let $0<\varepsilon_{\rm con}\le1$, $l\ge C_\alpha \varepsilon_{\rm con}^{-D_4}$ and
+  $0\le w\le c_\alpha \varepsilon_{\rm con}^2l$, for a fixed finite $D_4$.
+  Except with probability at most
+  $C_\alpha\exp(-c_\alpha \varepsilon_{\rm con}^{D_4}l)$, every ordered pair
+  of sites in $[-w,w]$ can be joined on every subinterval
+  of $[0,l]$ of length $q\ge \varepsilon_{\rm con}l$ by a path in
+  $[-C_\alpha l,C_\alpha l]$ earning at least $v(0)q-\varepsilon_{\rm con}l$.
+\end{lemma}
+
+\begin{proof}
+  First use an interval with integer endpoints and length
+  $j\ge \varepsilon_{\rm con}l/2$. Put $\delta=\varepsilon_{\rm con}/(16(1+v(0)))$. Follow a flat
+  winner from the first site over $(1-\delta)j$ units.
+  Its reward is at least $v(0)j-\varepsilon_{\rm con}j/4$ and its displacement
+  is at most $\alpha\delta j/4$ in absolute value, except
+  with probability $C_\alpha\exp(-c_\alpha \varepsilon_{\rm con}^{D_2}j)$.
+  Indeed, apply Lemma~\ref{L:power-segment} with tolerance
+  $\alpha\delta/4$ to that entire search. The ordered
+  launch count also keeps the whole search in
+  $[-C_\alpha l,C_\alpha l]$ except with probability
+  $C_\alpha\exp(-c_\alpha l)$.
+
+  By the choice of $w$, at most $\alpha\delta j/2$ steps
+  remain to the second site. In the reserved $\delta j$
+  units move towards it at each E launch until it is
+  reached, staying otherwise. Each move takes us to a fresh
+  site. By independence and stationary increments the successive
+  waits for E launches are independent exponentials of rate
+  $\alpha$. For $\mu=\alpha\delta j$, exponential Markov gives
+  \[
+    \mathbb{P}\{\operatorname{Pois}(\mu)\le\mu/2\}
+    \le \exp\{-(1/2-e^{-1})\mu\}.
+  \]
+  Thus, the probability of failure is at most
+  $C_\alpha\exp(-c_\alpha\varepsilon_{\rm con}j)$.
+
+  For a general subinterval use the inner integer interval,
+  staying at both ends. Its length is at least $\varepsilon_{\rm con}l/2$ for
+  our choice of $l$, and $2v(0)+\varepsilon_{\rm con}l/4\le \varepsilon_{\rm con}l$. Sum over the
+  polynomial number of integer intervals and site pairs.
+  Increasing $D_4$ and then the lower cutoff constant for
+  $l$ absorbs this factor, since $j\ge \varepsilon_{\rm con}l/2$. This proves
+  Lemma~\ref{L:power-connection}.
+\end{proof}
+
+\section{How long do the two searches stay close in score?}\label{S:fixed-gain}
+
+We now remove the logarithm in~\eqref{E:power-fixed}.
+At an integer price the two best scores can tie.
+For a gain at this price we need time
+for two extra launches after a change of colour. The paths which
+give the tie have been chosen using the future, so the waiting
+time there need not have the law at a fixed time. We shall
+count the possible places of the change, with the price included
+in the count.
+For the contact test we adapt Section~3.2 of the Hexagon
+preprint. For locating old contacts after a change see its
+Section~5 and Sections~5 and~7 of the two-source manuscript
+\cite{fpp-fluctuations:26:two-sources}.
+
+Use $H_t,\meanabs(t),V_\alpha(t)$ from
+Section~\ref{S:power-rates}. We use Proposition~\ref{P:power-secants}
+and the estimates of Section~\ref{S:power-rates}.
+
+For Theorem~\ref{T:fixed-gain} we shall count the contacts
+that contribute to the first absolute moment.
+
+Numbered constants may depend on $\alpha$.
+After $\omega$ is fixed in a local test, the constants in
+that test may depend on $\omega$ as well.
+
+\paragraph*{The two sources.}
+Fix an integer distance $\pairdist\ge1$ and an integer price. We write
+$\pricephys$ for the price in physical units, reserving $b$ for a gain
+per unit time. Use Lemma~\ref{L:power-competition}. Run
+backwards from $0,\pairdist$ with offers $0,\pricephys$ and write $r$ for
+elapsed time. Use the better score $\Psi_i(r)$ of~\eqref{E:two-colour-score}
+and the cut $k$ of that lemma.
+Finite scores are left if attainable from zero, right otherwise.
+The colour records whether the left source can attain the score.
+Choosing one parent in a search from a single site is a
+separate convention.
+Write $\phi_r(i)$ for the best remaining score from $i$ up to
+age $t$. Thus, writing $M^\pricephys$ for $M_\pairdist(\pricephys)$,
+\[
+  M^\pricephys=\max_i(\Psi_i+\phi_r(i))=\max\{H_t(0),\pricephys+H_t(\pairdist)\}.
+\]
+At a launch time the prefix includes the launch. The
+continuation starts just after it.
+
+For $h\ge1$ put
+\begin{equation}\label{E:fixed-contact}
+  \begin{aligned}
+    E_r(\pricephys,h)&=\{\min_{i=k,k+1}(\Psi_i+\phi_r(i))\ge M^\pricephys-h\},\\
+    J(h)&=\sum_{\pricephys\in\Z}\int_0^t\mathbb{P}(E_r(\pricephys,h))\,dr .
+  \end{aligned}
+\end{equation}
+On this event both sites must be reached. With
+$X_\pairdist=H_t(0)-H_t(\pairdist)$ and $U_\pairdist(\pricephys)=\E(X_\pairdist-\pricephys)_+$, the event
+requires $|\pricephys-X_\pairdist|\le h$. Hence, $J(h)\le(2h+1)t$. The main
+estimate removes $t$ from this bound.
+
+\begin{proposition}[Time near a tie]\label{P:fixed-contact}
+  For some $C_\alpha < \infty$ and $0 < \eta < 1$, uniformly for $\pairdist\ge1$,
+  $t > 0$ and $h\ge1$,
+  \begin{equation}\label{E:fixed-budget}
+    J(h)\le C_\alpha\exp(h^{1-\eta}).
+  \end{equation}
+\end{proposition}
+
+Let $\mathcal{C}_\pairdist^{\rm early}$ be the event that two maximizing paths in
+the separate searches from $0$ and $\pairdist$ can be chosen to meet
+by age $t/2$. We shall prove Proposition~\ref{P:fixed-contact}
+and then use it to prove the next lemma.
+
+\begin{lemma}[Gain on a set of prices]\label{L:fixed-prices}
+  For each $\varepsilon > 0$ there is $c_{\alpha,\varepsilon}>0$
+  such that for all $S\subseteq\Z$, $\pairdist\ge1$ and $t\ge2$,
+  \begin{equation}\label{E:fixed-prices}
+    \sum_{\pricephys\in S}\big(U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys)\big)
+    \ge c_{\alpha,\varepsilon}
+    \big(\mathbb{P}(\mathcal{C}_\pairdist^{\rm early},\ X_\pairdist\in S)-\varepsilon\big).
+  \end{equation}
+\end{lemma}
+
+We also obtain, with $A_\pairdist=\E X_\pairdist^2/2$ and $t$ large,
+\begin{equation}\label{E:fixed-increment}
+  A_{\pairdist+1}-A_\pairdist\ge c_\alpha
+  \qquad(1\le \pairdist\le c_\alpha t/(1+V_\alpha(t))).
+\end{equation}
+
+\begin{proof}[\proofmark{fixed-gain}Proof of Theorem~\ref{T:fixed-gain}]
+  Take a window of length $C_0(1+\meanabs(t))$ about the mean at
+  each output. Its miss probability is at most $2/C_0$.
+  Apply Lemma~\ref{L:power-meeting} at age $t/2$ in physical
+  units. For a window of length $B$ and miss probability
+  $\rho$ it bounds the chance of distinct ancestors by
+  $C_\alpha(\rho+\pairdist(1+B)^2/t)$. Thus,
+  $\mathbb{P}(\mathcal{C}_\pairdist^{\rm early})\ge3/4$ for
+  \[
+    1\le \pairdist\le N=\left\lfloor\frac{c_0t}{(1+\meanabs(t))^2}\right\rfloor
+  \]
+  at large $t$. Choose $C_0$ large first, then $c_0$ small.
+  A meeting under the common parent rule suffices.
+  With $S=\Z$ the left side of~\eqref{E:fixed-prices} is
+  $A_{\pairdist+1}-A_\pairdist$ by~\eqref{E:power-tie-sum}. Thus,
+  \eqref{E:fixed-increment} follows with $\varepsilon = 1/8$,
+  since $(1+\meanabs(t))^2\le2(1+\cellvar(t))$.
+
+  Since $\E|X_\pairdist|\le2\meanabs(t)$, the integers $|\pricephys|\le16(1+\meanabs(t))$
+  contain $X_\pairdist$ except with probability at most $1/8$.
+  Use this set in~\eqref{E:fixed-prices}, with
+  $\varepsilon = 1/8$, and sum over $\pairdist\le N$. At each price
+  $U_1(\pricephys)\ge(-\pricephys)_+$ by centring and
+  $U_{N+1}(\pricephys)\le(-\pricephys)_++2\meanabs(t)$. Telescoping now gives
+  \[
+    c_\alpha N\le C_\alpha(1+\meanabs(t))\meanabs(t).
+  \]
+  If the ratio inside the floor is less than two, then
+  $1+\meanabs(t)\ge c_\alpha\sqrt t$ already. Otherwise
+  $(1+\meanabs(t))^4\ge c_\alpha t$. Use $\cellvar(t)\ge \meanabs(t)^2$.
+  This proves Theorem~\ref{T:fixed-gain}.
+\end{proof}
+
+\subsection{The local tests}\label{S:fixed-inputs}
+
+Fix $0 < \omega < 1$. A box of radius $R$ based at age $r$ and
+site $i$ uses the clocks in
+\begin{equation}\label{E:fixed-box}
+  (r,\min(r+R,t)]\times [i-MR,i+MR],
+\end{equation}
+where $M = 256$ and the sites are integers. We say a
+test is local at this radius if its failure is measurable in
+this box. The point requiring care is that $\phi_r$ uses the
+whole remaining time. We cover a failure by a union of local
+events, possibly at different radii.
+
+Here are two consequences of Section~\ref{S:power-rates}. Use
+dyadic radii starting at one. The constants outside the powers
+may depend on $\omega$ as well as $\alpha$.
+\begin{enumerate}
+  \item For specified $i, r$, integer $m\ge1$ and $x\ge0$,
+    the failure of
+    \begin{equation}\label{E:fixed-spatial}
+      |\phi_r(i+m)-\phi_r(i)|\le m+x
+    \end{equation}
+    is covered at radii $R\ge c_\alpha(m+x)$ about $(r,i)$.
+    At each radius the union of the local events has probability
+    at most $C_\alpha\exp(-c_\alpha R^{1-\omega/4})$.
+  \item From a specified $(r,i)$ consider all best continuations
+    to age $t$. There is a finite $D=D(\alpha)>0$ independent
+    of $\omega$. Fix $1 \le l \le t - r$ and $0<\delta\le1$.
+    On their first $l$ units let $z$ be the displacement and
+    $Q$ the reward. The failure of
+    \begin{equation}\label{E:fixed-motion}
+      |z|\le\delta l,\qquad |Q-v(0)l|\le\delta l
+    \end{equation}
+    on any of these paths is covered at radii $R \ge l$
+    about $(r,i)$. The union at each radius has probability
+    at most
+    \[
+      C_\alpha(1+R)^D\exp(-c_\alpha\delta^D R^{1-\omega/4}).
+    \]
+\end{enumerate}
+Indeed, $\phi_r$ has the law of the flat profile at time $t - r$.
+Use Lemma~\ref{L:power-local-cover} with slope tolerance one
+and exponent $\omega/8$. Its scale $S=(m+x)A^j$ satisfies
+$SA^{-j\omega/8}\ge S^{1-\omega/8}$. Absorb the polynomial
+in~\eqref{E:power-cover} by using $\omega/4$ in the conclusion.
+For the second test use Lemma~\ref{L:power-segment} with
+exponent $\omega/4$. In both cases enlarge the radii by a
+fixed factor and round upwards to powers of two to use
+\eqref{E:fixed-box}. Only boundedly many levels round to the
+same radius. Neither test selects a random path in advance.
+
+\subsection{Replacing the clocks after the cut}\label{S:fixed-redraw}
+We adapt the replacement of an exceptional square in
+Section~3.4 of the Hexagon preprint~\cite{armstrong:26:fluctuations}.
+Here we replace clocks after the cut in time.
+
+
+A rare failure at a specified point need not be rare at a point
+chosen by a winning path. We first prove the estimate which
+allows us to sum the cost of such failures. An offset from
+$(r,k)$ has the form $(r+u,k+z)$ with $0 \le u \le t - r$ and
+$z\in\Z$. At fixed $r,\pricephys$, it can be specified using the prefix
+through age $r$. In particular, the centre may be far from $k$.
+
+\begin{lemma}[Cost of a local failure]\label{L:fixed-redraw}
+  Fix $0 < \omega < 1$ and $h\ge1$. At each price $\pricephys$ and age $r$
+  specify a list of at most $C_\alpha(1+h)^{C_\alpha}$ offsets
+  and the tests at each offset, using only the prefix through
+  age $r$. Require joint measurability in the clocks and $r$.
+  Let $\mathcal{B}$ be the union of the failures. Each failure
+  at a dyadic radius $R\ge c_\alpha h$ is measurable from the
+  prefix and the indicated box alone. Suppose that given the
+  prefix, the chance of any failure at a given offset and
+  radius is at most $C_\alpha\exp(-c_\alpha R^{1-\omega})$. Then
+  \begin{equation}\label{E:fixed-failure}
+    \sum_\pricephys\int_0^t\mathbb{P}(E_r(\pricephys,h)\cap\mathcal{B})\,dr
+    \le C_\alpha\sum_{R\ge c'_\alpha h\ {\rm dyadic}}
+    \exp(-c'_\alpha R^{1-\omega})J(C'_\alpha R).
+  \end{equation}
+  The constants on the right can depend on the bounds in
+  the assumptions.
+\end{lemma}
+
+We test a redraw at radius $R$ by using larger boxes. Thus,
+at the largest radius of failure we can still redraw.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \draw[dashed] (0,-1.9) rectangle (6.8,1.9);
+    \draw[draw=sea,fill=sea!10,thick] (0,-.95) rectangle (3.4,.95);
+    \node at (1.7,0) {Redraw};
+    \node at (4.95,1.46) {Depth test};
+    \draw[very thick] (6.8,-1.14) -- (6.8,1.14);
+    \node[anchor=west,align=left] at (7,0) {Compare\\scores};
+    \foreach \y/\lab in {-1.9/{z'-2MR},-.95/{z'-MR},0/{z'},.95/{z'+MR},1.9/{z'+2MR}} {
+    \draw (-.1,\y) -- (0,\y);
+    \node[anchor=east] at (-.1,\y) {$\lab$};
+    }
+    \draw[->] (0,-2.22) -- (7.2,-2.22) node[right] {Age};
+    \foreach \x/\lab in {0/{r'},3.4/{r'+R},6.8/{r''}} {
+    \draw (\x,-2.15) -- (\x,-2.29);
+    \node[below] at (\x,-2.29) {$\lab$};
+    }
+  \end{tikzpicture}
+  \caption[The clocks replaced at radius $R$]{The clocks replaced at
+    radius $R$ and the larger box for the depth test, when
+    $r''=r'+2R\le t$. At $r''$ we compare the remaining scores
+    within $(M+51)R$ sites of $z'$, shown by the heavy line.
+    The replacement adapts Section~3.4 of the Hexagon
+    preprint~\cite{armstrong:26:fluctuations}.}
+  \label{F:fixed-redraw}
+\end{figure}
+
+\begin{prooflemma}[Scores after a redraw]\label{L:fixed-replay}
+  Fix $0 < \omega < 1$, a price and an age $r\in[0,t]$. Given the
+  prefix through $r$, fix one centre $(r',z')$, $r \le r' \le t$,
+  and $z'\in\Z$. At each dyadic radius
+  $S\ge2$ there is a failure local to~\eqref{E:fixed-box}
+  at this centre of conditional probability at most
+  $C_\alpha\exp(-c_\alpha S^{1-\omega})$.
+
+  There is a constant $C_{\rm osc}$ depending only on the
+  fixed parameters. Put $C_{\rm rep}=50+C_{\rm osc}$.
+  For each dyadic $R\ge1$ set $r''=\min(r'+2R,t)$. If no
+  failure occurs at any $S\ge2R$, every path from the radius
+  $R$ box uses at most $50R$ launches through $r''$. The range
+  of $\phi_{r''}$ within $(M+51)R$ of $z'$ is at most
+  $C_{\rm osc}R$.
+
+  Suppose again that no failure occurs at any $S\ge2R$.
+  Redraw the box of radius $R$ independently. Write $\phi'_r$
+  for the continuation scores after the redraw. Given the old
+  clocks, with probability at least $1/2$ the same depth bound
+  holds and
+  \begin{equation}\label{E:fixed-replay}
+    \sup_i|\phi'_r(i)-\phi_r(i)|\le C_{\rm rep}R .
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  For each $R$ we check the depth up to $r''=\min(r'+2R,t)$
+  and the scores needed at $r''$. See Figure~\ref{F:fixed-redraw}.
+
+  \medskip
+  \noindent\textit{Step 1.~}Require every path starting
+  anywhere in the box to use at most $50R$ launches through
+  $r''$. A path can be extended back by waiting at the same
+  site to $r'$. The probability of failure is bounded by
+  \[
+    (2MR+1)(6R)^j/j!,\qquad j=\lfloor 50R\rfloor+1,
+  \]
+  by counting ordered launches, with at most three choices
+  at each launch. This is at most $C_\alpha e^{-c_\alpha R}$. Stopping at
+  the first violation makes this a test of radius $2R$.
+
+  Also require that given the exterior of the radius $R$
+  box, the chance of failure after the redraw be at most
+  $1/2$. This conditional probability uses only the rest of
+  the radius $2R$ box. By Markov's inequality its test
+  fails with probability at most $2C_\alpha e^{-c_\alpha R}$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Require the range of $\phi_{r''}$ on the sites within
+  $(M+51)R$ of $z'$ to be at most $C_{\rm osc}R$. This holds
+  automatically for $r''=t$. Otherwise use
+  \eqref{E:fixed-spatial} with $x = R$ to compare each score
+  there with that at $z'$. Record the constituent local
+  failures at dyadic radii $S\ge2R$ about $(r',z')$ by
+  increasing the radii by a fixed factor and rounding up.
+  Their total probability at $S$, including the sum over
+  $R \le S/2$ and over sites, is at most
+  $C_\alpha\exp(-c_\alpha S^{1-\omega})$. Here we used the stronger
+  exponent $1-\omega/4$ in the spatial comparison.
+
+  \medskip
+  \noindent\jumpmark{step.L-fixed-replay.3}\textit{Step 3.~}If no test fails at $S\ge 2R$,
+  the old depth and the range are bounded as required.
+  With conditional probability at least $1/2$ the new
+  depth is bounded too. On this event we prove \eqref{E:fixed-replay}.
+
+  Replay an old winner up to its first use of a
+  removed launch. Extra launches permit stays. If the path
+  used no removed launch, replay the whole path. Otherwise
+  wait at the first affected site until $r''$, then use
+  the best continuation. The old path from this first use
+  earns at most $50R$ through $r''$ and stays within
+  $(M+51)R$ of $z'$. Changing the continuation costs at
+  most $C_{\rm osc} R$. Thus, for every $i$,
+  \[
+    \phi_r(i)-\phi'_r(i)\le(50+C_{\rm osc})R .
+  \]
+  Use the new depth bound for the reverse comparison.
+  This proves Lemma~\ref{L:fixed-replay}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:fixed-redraw}]
+  Fix a price, age and offset. For each allowed redraw radius
+  $R$ add the tests of Lemma~\ref{L:fixed-replay} at $S\ge2R$,
+  even if there is no original test at $R$. Let $F_R$ be the
+  union of all failures recorded at $R$. The probabilities
+  are summable, so on an original failure there is a largest
+  failed radius almost surely.
+
+  At this radius \eqref{E:fixed-replay} holds with probability
+  at least $1/2$ over the redraw. The prefix is unchanged.
+  Both the optimum and the two boundary totals change by
+  at most $C_{\rm rep}R$, so
+  \[
+    E_r(\pricephys,h)\ \Longrightarrow\ E'_r(\pricephys,h+2C_{\rm rep}R).
+  \]
+  Pay a factor two, then drop the restriction on larger
+  radii. Given the prefix $\mathcal{F}_r$, $F_R$ uses only
+  the old box, independently of the new field. The new field
+  has the ordinary conditional law. Thus,
+  \[
+    \begin{aligned}
+      &\mathbb{P}(E_r(\pricephys,h),\ R\text{ largest failed radius}\mid\mathcal{F}_r)\\
+      &\qquad\le 2\mathbb{P}(F_R\mid\mathcal{F}_r)
+      \mathbb{P}(E_r(\pricephys,h+2C_{\rm rep}R)\mid\mathcal{F}_r).
+    \end{aligned}
+  \]
+  Taking expectations bounds the probability at this offset
+  and radius by
+  \[
+    C_\alpha\exp(-c_\alpha R^{1-\omega})\,
+    \mathbb{P}(E_r(\pricephys,h+2C_{\rm rep}R)).
+  \]
+  Here the number of offsets can be made deterministic by
+  padding the list with empty tests. Since $R\ge c_\alpha h$,
+  the polynomial factor for the list is absorbed by reducing
+  the exponential constant. Sum over prices and integrate over
+  ages.
+  This proves Lemma~\ref{L:fixed-redraw}.
+\end{proof}
+
+\subsection{Finding an interval that can be changed}\label{S:fixed-interval}
+
+Our aim is to count the ages in~\eqref{E:fixed-contact}.
+First we find a later interval on which one quick return can
+raise the scores of both competitors. In the changed clocks
+two separate paths cannot both make such a gain. This will
+tell us how far back to look for the age being counted.
+The choice of a later region for one gain against two
+disjoint gains adapts Section~5 of the Hexagon preprint.
+
+\paragraph*{Choice of lengths.}
+Take $h$ large. Choose a small fixed $\beta > 0$. Take
+$b\in[y^4,y]$ as in Lemma~\ref{L:power-rate} with
+$y=h^{-\beta}$. Use $w, l_0$ of Lemma~\ref{L:power-return}
+and put
+\[
+  \lambda_0=\beta\sigma_I,\qquad 0<\omega<\lambda_0/4,\qquad
+  \delta=b/10^5,\qquad \varepsilon_{\rm con}=\delta/(1+v(0)).
+\]
+Choose $l$ to be the least multiple of $l_0$ at least $A_{\rm len}h/b$,
+where $A_{\rm len}$ is a sufficiently large fixed constant.
+In particular,
+\begin{equation}\label{E:fixed-lengths}
+  A_{\rm len}h\le bl\le2A_{\rm len}h,\qquad
+  c_\alpha h b\le l I(b)\le C_\alpha h^{1-\lambda_0}.
+\end{equation}
+Take $K=\lceil h^{P_{\rm slab}}\rceil$ for a sufficiently
+large fixed $P_{\rm slab}$ chosen after $P_{\rm sec}$ and
+$\omega$. Put $R_0=2h+5+Kl$. If $t - r < R_0$ the contribution to
+$J(h)$ is at most $(2h+1)R_0$ by counting prices. Otherwise
+let
+\[
+  r_0=\lceil r\rceil+\lceil h\rceil+1.
+\]
+Use the $K$ consecutive time intervals of length $l$ starting
+at $r_0$. We call each interval with all its sites a slab.
+All the lengths chosen here grow at most polynomially in $h$.
+
+Figure~\ref{F:fixed-slabs} locates the interval of the change
+within the time allowed by $R_0$.
+\input{figures/15-slabs}
+
+\paragraph*{Which sites to change.}
+In a slab, for a site $x$, the change will replace the clocks
+in $[x-w,x+w]$ throughout the slab. Call $x$ suitable there
+if the following two tests pass.
+\begin{enumerate}
+  \item The connections of Lemma~\ref{L:power-connection}
+    hold about $x$ with radius $w + 1$ and tolerance $\varepsilon_{\rm con}$ in
+    this slab.
+  \item Given the exterior of the sites to be replaced within
+    this slab, the conditional probability of either of the
+    two exclusions in Lemma~\ref{L:power-return} failing
+    after replacement is at most
+    $\exp(-1.3l I(b))$. We test paths from $[x-w,x+w]$ in
+    the slab up to distance $C_3l$ from $x$. Count a first
+    exit on any subinterval as a failure too.
+\end{enumerate}
+Choose $C_3$ large enough to include the ordinary connections.
+Every start time for the exit test is covered by
+extending the path back to the beginning of the slab by stays.
+The ordered launch bound therefore charges at most $C_\alpha e^{-c_\alpha l}$
+for an exit. By the two exclusions and Markov's inequality
+the second test fails at a prescribed site with probability
+at most
+\[
+  \exp(1.3l I(b))\big(2\exp(-1.75l I(b))+C_\alpha e^{-c_\alpha l}\big).
+\]
+In particular, the tests use only the specified finite region
+of the slab. Their success pays also for paths leaving that
+region.
+
+We make the parameter choices explicit. Fix
+$\xi_*=c_1\delta^{1/\gamma_{\mathrm{H}}}\le1$ so that
+$\kappa(\xi_*)\le\delta\xi_*/16$ by~\eqref{E:power-physical-upper}. The powers controlling
+$l_0, w$, the lower cutoffs on $l$, and the rate of failure
+of ordinary connections are fixed before $\omega$ is chosen.
+As $b\ge h^{-4\beta}$, we may take $\beta$ so
+small that $0<\lambda_0<1$, $w+1=o(\varepsilon_{\rm con}^2l)$, $w=o(h)$,
+$l_0=o(h)$ and all the length restrictions hold. We can also
+require
+\[
+  \varepsilon_{\rm con}^{D_4} l,\quad bh,\quad (\delta\xi_*)^2l
+  \ \ge c_\alpha h^{1/2}.
+\]
+For example, for the maximum $D_5$ of the finitely many
+positive powers of $b^{-1}$ needed here it suffices to take
+$4\beta(D_5+2)<1/2$. In particular, the probability that a
+specified site is unsuitable is at most $C_\alpha\exp(-c_\alpha b^{D_6}l)$
+with $b^{D_6}l\ge c_\alpha h^{1/2}$, increasing $D_5$ first if
+necessary.
+
+\begin{lemma}[An interval on a winning path]\label{L:fixed-slab}
+  There are constants $C_4, C_5 > 0$ with the following property.
+  We take $C_4$ large enough to cover the paths in the second
+  assertion up to the end of the slabs and the regions of
+  radius $C_3l$ about their slab starts.
+  Suppose $t - r \ge R_0$. Outside a union of failures as in
+  Lemma~\ref{L:fixed-redraw}, the following assertions hold.
+  \begin{enumerate}
+    \item For $r\le u\le u'\le r+R_0$, in the region within
+      $C_4 R_0$ of $k$,
+      \begin{align}
+        |\phi_u(i)-\phi_u(j)|&\le |i-j|+h,\label{E:fixed-space}\\
+        0\le\phi_u(i)-\phi_{u'}(i)&\le C_5(u'-u+h).
+        \label{E:fixed-time}
+      \end{align}
+      A path starting there at $u$ uses at most $C_5(u'-u+h)$
+      launches up to $u'$. There is an E launch at $k + 1$
+      between $r$ and $r_0$.
+    \item On every best continuation from $(r_0,k)$ there
+      is a slab in which its starting site $x$ is suitable,
+      its displacement has absolute value at most $\delta l$
+      and its reward is at most $(v(0)+\delta)l$.
+  \end{enumerate}
+\end{lemma}
+
+First test the possible starting sites in all the slabs.
+This leaves just one estimate on the whole continuation.
+
+\begin{prooflemma}[Tests on lists of sites]\label{L:fixed-good-list}
+  Fix $C_7 > 0$ and $C_4>C_7+C_3+2$. For all sufficiently large
+  $h$ depending on these constants and $\alpha$, use the lengths
+  and suitability tests of Section~\ref{S:fixed-interval}.
+  Fix $r$ with $t - r \ge R_0$ and the cut $k$ at age $r$.
+  Consider lists of one site $x_i$ per slab, with $|x_i-k|\le C_7R_0$.
+  Conditional on the prefix, except on an event local to
+  a box of radius $C_\alpha R_0$ at $(r,k)$, every list has
+  more than half its sites suitable. For any such list take
+  paths starting at $x_i$ in the respective slabs and staying
+  within $C_4R_0$ of $k$. Their scores $Q_i$ and displacements
+  $z_i$ satisfy
+  \[
+    \sum_i(Q_i+\xi_*|z_i|-v(0)l)_+\le\delta\xi_* Kl/8.
+  \]
+  The exceptional probability is at most
+  $C_\alpha\exp[-c_\alpha\min(b^{D_6},(\delta\xi_*)^2)Kl]$.
+  Here the constants may depend on $C_4, C_7$.
+\end{prooflemma}
+
+\begin{proof}
+  Test all lists of $K$ sites within $C_7R_0$ of $k$, one
+  starting site per slab. There are at most $(2C_7R_0+3)^K$
+  lists. On a fixed list the tests of suitability are independent
+  across slabs. The chance some list has at least half its sites
+  unsuitable is at most
+  \[
+    (2C_7R_0+3)^K\,2^K\big(C_\alpha\exp(-c_\alpha b^{D_6}l)\big)^{K/2}
+    \le C_\alpha\exp(-c_\alpha b^{D_6}Kl).
+  \]
+  Indeed, $b^{D_6}l\ge c_\alpha h^{1/2}$ and $\log R_0=O(\log h)$.
+
+  For each site $x$ on the list let $Z(x)$ be the maximum
+  of zero and the two excesses of the straight scores from
+  $x$ over $l(v(0)+\kappa(\xi_*))$, at tilts
+  $\pm\xi_*$, in the indicated slab. Restrict the searches
+  to the region of radius $C_4R_0$ about $k$. For any path
+  in that region with reward $Q$ and displacement $z$ we have
+  \[
+    Q+\xi_*|z|\le l(v(0)+\kappa(\xi_*))+Z(x).
+  \]
+  By~\eqref{E:score-tail} and~\eqref{E:score-deficit},
+  \[
+    \begin{aligned}
+      \mathbb{P}(Z(x)>y)&\le C_\alpha e^{-c_\alpha\min(y^2/l,y)} &&(y>0),\\
+      \E e^{pZ(x)}&\le C_\alpha(1+\sqrt l)e^{C_\alpha p^2l} &&(0<p<c_\alpha).
+    \end{aligned}
+  \]
+  The first bound uses unrestricted scores. Integrate the
+  tail for the second.
+  Use independence for a fixed list, take $p$ equal to
+  a sufficiently small constant times $\delta\xi_*$ and
+  sum over the lists. Except with probability
+  $C_\alpha\exp(-c_\alpha(\delta\xi_*)^2 Kl)$, on every list
+  \[
+    \sum_{i=1}^K Z_i(x_i)\le \delta\xi_* Kl/16 .
+  \]
+  Here $Z_i$ is the excess in slab $i$. Add
+  $Kl\kappa(\xi_*)\le\delta\xi_* Kl/16$.
+  Both tests use only the indicated box.
+  This proves Lemma~\ref{L:fixed-good-list}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:fixed-slab}]
+  We first control the whole region by a mesh. We then use
+  Lemma~\ref{L:fixed-good-list} on the sites visited by each
+  best continuation.
+
+  \medskip
+  \noindent\textit{Step 1.~}Use a unit mesh in $[r,r+R_0]$ with
+  its endpoints added.
+  In a mesh interval or a union of consecutive mesh intervals
+  of length $q$, test the depth from a prescribed site up to
+  its first violation of $C_\alpha(q+h/C_6)$, for a fixed large
+  $C_6$. By the ordered launch count the chance of a failure
+  is at most $C_\alpha e^{-c_\alpha(q+h/C_6)}$, and the test is local at
+  radius $C'_\alpha(q+h/C_6)$ from the start of the interval.
+
+  Rounding outwards covers arbitrary subintervals. The E
+  wait fails with probability at most $e^{-\alpha h}$,
+  locally at scale $h$.
+
+  At mesh times impose \eqref{E:fixed-spatial} with $x = h/C_6$
+  in a region enlarged by a sufficiently large constant times
+  $R_0$ to include every site reached in the depth comparison.
+  For two mesh times, staying gives the lower bound in~\eqref{E:fixed-time}. For the upper bound follow a best path
+  up to the second time. Its gain and displacement are bounded
+  by the depth just tested. Use the spatial bound at that time
+  to compare its continuation to one from the original site.
+  Thus, the time difference is at most $C_\alpha(q+h/C_6)$.
+
+  Monotonicity in time extends this to the intervening times.
+  Comparing two sites at one such time to the enclosing mesh
+  times now gives \eqref{E:fixed-space} by choosing $C_6$
+  sufficiently large. The depth constant can be fixed before
+  choosing $C_4$ and $C_6$. In particular, the sites visited
+  from $(r_0,k)$ are within $C_7R_0$ of $k$ for a fixed
+  $C_7$. Take $C_4>C_7+C_3+2$.
+
+  The offsets for all these tests form a list of length
+  polynomial in $h$. Each spatial test is based at the
+  observation itself, even if it is far from $(r,k)$.
+  Its least radius is at least $ch$. Thus, every failure
+  so far has the required form.
+
+  \medskip
+  \noindent\textit{Step 2.~}Test the lists with these $C_7, C_4$.
+  Apply \eqref{E:fixed-motion} once from $(r_0,k)$ at length
+  $Kl$ with tolerance $\delta\xi_*/16$. Every best
+  continuation earns at least $(v(0)-\delta\xi_*/16)Kl$
+  over the slabs.
+
+  To cover the exceptional events here and
+  in both list tests, let $D_{\max}$ be the largest of the
+  fixed powers $D'$ of $b$ in their rates. Take
+  $(P_{\rm slab}+1)\omega/4>4\beta D_{\max}$. Since
+  $R\ge Kl\ge h^{P_{\rm slab}+1}$ and $b\ge h^{-4\beta}$,
+  we have $b^{D'}\ge R^{-\omega/4}$ for large $h$.
+  This gives the probability bound in Lemma~\ref{L:fixed-redraw}
+  after rounding the radii. Only the tests at given centres
+  and lengths were used. The choice of the continuation need
+  not be determined by the clocks in those boxes.
+
+  For the actual list, subtract the lower bound for
+  $\sum_i Q_i$ from the score estimate. Thus,
+  \[
+    \sum_i|z_i|\le3\delta Kl/16,\qquad
+    \sum_i(Q_i-v(0)l)_+\le\delta\xi_* Kl/8 .
+  \]
+  Fewer than half the slabs violate either path requirement,
+  and more than half their starting sites are suitable.
+  This proves Lemma~\ref{L:fixed-slab}.
+\end{proof}
+
+\subsection{A last time read from the changed clocks}\label{S:fixed-last}
+For the idea of recognizing an old contact near the last
+one in a new field see Section~5 of the Hexagon preprint
+and the two-source argument it follows~\cite[Sections~5 and~7]{fpp-fluctuations:26:two-sources}.
+
+
+The new field must tell us which ages to count. We prove
+first that the old age admits both colours at one score
+level, while no age past the changed slab does.
+
+\begin{helpersfor}{P:fixed-contact}
+  \begin{prooflemma}[The two colours after a change]\label{L:fixed-last}
+    Use the choices of Section~\ref{S:fixed-interval} with
+    $A_{\rm len}$ sufficiently large and then $h$ sufficiently
+    large. Fix a price $\pricephys\in\Z$ and $r$ with $t - r \ge R_0$.
+    Suppose $E_r(\pricephys,h)$ and the conclusions of
+    Lemma~\ref{L:fixed-slab} hold. In the ordinary field choose
+    a best continuation from $(r_0,k)$ and a slab and centre
+    as in that lemma. Replace the clocks within $w$ sites of
+    the centre in that slab by independent copies. Put
+    \begin{equation}\label{E:fixed-target}
+      D_*=M^\pricephys+0.999bl .
+    \end{equation}
+    With conditional probability at least $e^{-1.2l I(b)}$,
+    the new maximum $M'^\pricephys$ is at most
+    $M^\pricephys+3.001bl$. On the same event optimal
+    prefixes of both colours can continue to reach $D_*$ at
+    age $r$, and no such pair can do so at any age past the slab.
+  \end{prooflemma}
+
+  \begin{proof}
+    We raise both scores by a single return, then use the
+    exclusions of Lemma~\ref{L:power-return}.
+
+    \medskip
+    \noindent\jumpmark{step.L-fixed-last.1}\textit{Step 1.~}Both boundary prefixes can reach
+    $k$ at age $r_0$,
+    one by staying and the other by one E step. By~\eqref{E:fixed-space} and~\eqref{E:fixed-time} they can
+    use the same best continuation from there, with total
+    scores at least $M^\pricephys-C_8h$. Here $C_8$ is independent of
+    $A_{\rm len}$. Fix $A_{\rm len}>10^5(C_8+10+v(0))$. We only need their original
+    colours up to age $r$.
+
+    Given the ordinary field, the chance
+    of a fast return with neither exclusion violated is at least
+    \[
+      \exp(-1.1lI(b))-\exp(-1.3lI(b))\ge\exp(-1.2lI(b)).
+    \]
+    Indeed, the return in Lemma~\ref{L:power-return} uses only
+    the replaced clocks, and $lI(b)\to\infty$. Use the return in place of the old
+    piece. Its gain is at least $(b-\delta)l$. Resume optimally
+    from the return site. The cost of this last change is at
+    most $\delta l+h$ by~\eqref{E:fixed-space}, since the
+    clocks after the slab are unchanged. Thus, from either
+    prefix the new total is at least
+    \[
+      M^\pricephys-C_8h+(b-\delta)l-\delta l-h\ge D_* .
+    \]
+
+    \medskip
+    \noindent\textit{Step 2.~}Every path of total
+    score at least $D_*$ uses a new launch. Otherwise it can
+    be replayed in the old field by staying at additional
+    launches. Take the portion from just before its first
+    new launch through its last new launch, including both.
+    Write $q$ for its duration and $Q$ for its score.
+
+    If its sites at the two ends are $i, j$, then $i$ is within
+    $w$ and $j$ within $w + 1$ of the centre. The old prefix
+    can still reach $i$ with at least the same score, and
+    the suffix can be replayed from $j$. Almost surely the
+    old clocks have no launches exactly at the times of the
+    new ones, simultaneously for all the possible choices
+    of slab and centre at a fixed $r$.
+
+    If $q\ge \varepsilon_{\rm con}l$, replace the portion by an ordinary connection
+    of score at least $v(0)q-\varepsilon_{\rm con}l$. If $q<\varepsilon_{\rm con}l$, stay at $i$ and
+    continue optimally from there. Relative to continuing from
+    $j$ the loss is at most $2w+2+h$ by~\eqref{E:fixed-space}.
+    This includes the case $q = 0$ of a single launch. Thus, the
+    total in the changed field is at most
+    \[
+      M^\pricephys+Q-v(0)q+\max\{\varepsilon_{\rm con}l,v(0)\varepsilon_{\rm con}l+2w+2+h\}
+      \le M^\pricephys+Q-v(0)q+0.001bl
+    \]
+    for large $h$. Consequently, $Q\ge v(0)q+0.998bl$.
+
+    The exclusion of a single larger gain gives
+    $M'^\pricephys\le M^\pricephys+3.001bl$.
+    The exclusion of two disjoint gains says that two paths
+    reaching $D_*$ cannot have disjoint sets of used launches
+    through the end of the slab.
+
+    \medskip
+    \noindent\textit{Step 3.~}At a reached left site choose
+    an optimal prefix from the left.
+    It has left colour throughout, since every part of
+    this prefix must be optimal. At a reached right site a
+    winning prefix can never have tied with the left, by
+    copying its remainder. The two prefixes chosen in this
+    way at the same age use disjoint sets of launches. A
+    shared launch would put them at the same site just before
+    it.
+
+    Replacing an optimal prefix at a given site by another
+    preserves its score and every available continuation.
+    Thus, after the slab no two sites of opposite colours can
+    continue their optimal prefixes to reach $D_*$.
+    This proves Lemma~\ref{L:fixed-last}.
+  \end{proof}
+\end{helpersfor}
+
+\begin{proof}[Proof of Proposition~\ref{P:fixed-contact}]
+  We mark ages in the changed field, count the possible
+  replacements, then pay for failed tests at larger scales.
+
+  \medskip
+  \noindent\textit{Step 1.~}Given a field, price $\pricephys$
+  and integer $j\ge0$, form the set
+  of ages at which sites of both colours have optimal prefixes
+  that can each be continued to within $j$ of the best total.
+  If the set is nonempty, mark its ages within $R_0$ of its
+  supremum. The test is measurable by finite search.
+
+  On the success event of Lemma~\ref{L:fixed-last}, $r$
+  belongs to this set for
+  \[
+    j=\lfloor M'^\pricephys-D_*\rfloor,\qquad 0\le j\le4bl .
+  \]
+  Indeed, $M'^\pricephys-j=\lceil D_*\rceil$ since $M'^\pricephys$ is an integer.
+  No age past the slab belongs to it. Since the slab ends by
+  $r + R_0$, this marks $r$. Testing every such $j$ requires
+  only the new field.
+
+  \medskip
+  \noindent\textit{Step 2.~}In any one field, for fixed $j$
+  there are at most $2j+1$
+  prices at which any age can be marked, since $|\pricephys-X_\pairdist|\le j$
+  is necessary. For each such price the marked times have
+  measure at most $R_0$.
+
+  For fixed $r,\pricephys$ sum over all $K$ slab indices and integer
+  centres. Each fixed replacement gives the ordinary law.
+  On a successful change keep only the mark for some
+  $0\le j\le4bl$ and the restriction that the centre lies
+  within $C_7R_0$ of the cut at age $r$, which has not
+  changed. The chosen pair contributes at least
+  $\exp(-1.2lI(b))$ to the conditional sum.
+
+  Return each
+  summand to the ordinary law before counting the centres.
+  In any one field at most $K(2C_7R_0+3)$ pairs are possible
+  at a given price and age. Hence, the contribution under
+  consideration to $J(h)$ is at most
+  \[
+    \exp(1.2lI(b))K(2C_7R_0+3)
+    \sum_{0\le j\le4bl}(2j+1)R_0
+    \le C_\alpha\exp(C_\alpha h^{1-\lambda_0})
+  \]
+  by~\eqref{E:fixed-lengths}. All sums and integrals here
+  have nonnegative terms.
+
+  \medskip
+  \noindent\textit{Step 3.~}Include the terminal part
+  $(2h+1)R_0$ and apply
+  Lemma~\ref{L:fixed-redraw} to the failed tests. We have
+  for all sufficiently large $h$,
+  \begin{equation}\label{E:fixed-recursion}
+    J(h)\le C_\alpha\exp(C_\alpha h^{1-\lambda_0})
+    +C_\alpha\sum_{R\ge c'_\alpha h\ {\rm dyadic}}
+    e^{-c'_\alpha R^{1-\omega}}J(C'_\alpha R).
+  \end{equation}
+  Increase $C'_\alpha$ so that $C'_\alpha R\ge h$ throughout the sum.
+  Put $\eta=\lambda_0/2$. At fixed $t,\pairdist$ the quantity
+  \[
+    B=\sup_{h\ge h_0}J(h)\exp(-h^{1-\eta})
+  \]
+  is finite by $J(h)\le(2h+1)t$. Since $\omega < \eta$, the
+  sum with its coefficient in~\eqref{E:fixed-recursion}
+  is at most $B/2$ for $h \ge h_0$ by taking $h_0$ large,
+  independently of $t,\pairdist$. Divide by $\exp(h^{1-\eta})$
+  and take the supremum to get $B\le C_\alpha+B/2$. Monotonicity
+  covers smaller $h$.
+  This proves Proposition~\ref{P:fixed-contact}.
+\end{proof}
+
+\subsection{Time for two extra launches}\label{S:fixed-wait}
+For the extra clock at $\alpha = 1$ see Section~25 of the
+draft~\cite{ballistic-kpz:26:draft}. To count the possible launches at which
+the colour changes we apply Mecke's formula~\cite[Eq.~(2.11)]{last.penrose:11:poisson}.
+
+
+\begin{proof}[Proof of Lemma~\ref{L:fixed-prices}]
+  At a tie we need time for two launches of the extra
+  clock. We count short waits by deleting the launch
+  which changes the colour. The choice of this launch
+  may use later clocks.
+
+  \medskip
+  \noindent\textit{Step 1.~}At each integer price use
+  Lemma~\ref{L:power-competition} in physical units. By~\eqref{E:power-gap} and~\eqref{E:power-hinge} the gain
+  is nonnegative with mean
+  \[
+    U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys).
+  \]
+  On $\mathcal{C}_\pairdist^{\rm early}$ choose
+  two best paths meeting by age $t/2$ and use the same
+  continuation from the meeting onwards. A fixed ordering of
+  the finite lists suffices. Use only the ordinary clocks.
+
+  Suppose $X_\pairdist=\pricephys$. The right path attains the joint
+  maximum and has left colour by the meeting. By the argument
+  in the proof of Lemma~\ref{L:power-tie}, at the first change
+  of colour the two scores at the cut just before the launch
+  coincide. The path is now at the new last left site and
+  the gap has at least the path score. A gain of one is
+  available if two extra launches occur, the second E,
+  before the next ordinary launch at either new boundary
+  site and before the end.
+
+  \medskip
+  \noindent\textit{Step 2.~}Fix $0 < \Delta < 1$. Count a short wait
+  if $X_\pairdist=\pricephys$ and the meeting occurs but an ordinary
+  launch at either boundary site follows within $\Delta$ of the change.
+  Remove a candidate E launch at age $r$. For the cut $k$
+  just before it, the two sets of possible sites are
+  \[
+    \{k,k+1\}\quad\text{for the change},\qquad
+    \{k,k+1,k+2\}\quad\text{for the next launch}.
+  \]
+  In the field with the E launch removed we have
+  \begin{equation}\label{E:fixed-necessary}
+    \Psi_k=\Psi_{k+1}=q>-\infty,\qquad
+    M^\pricephys=q+\max\{\phi_r(k),\phi_r(k+1)\}.
+  \end{equation}
+  Indeed, the old suffix from the path's position just
+  after the change can still be taken from one of the
+  two sites with score $q$. Removing the launch cannot
+  increase the maximum, since any extra launch permits
+  a stay.
+
+  Thus, summing the short wait probabilities over all
+  prices costs at most
+  \begin{equation}\label{E:fixed-wait-cost}
+    2\alpha\sum_{\pricephys\in\Z}\int_0^{t/2}
+    \mathbb{P}\big(\eqref{E:fixed-necessary}\text{ holds and }
+    D_r(\Delta)\big)\,dr ,
+  \end{equation}
+  where $D_r(\Delta)$ means a launch at one of $k,k+1,k+2$
+  in $(r,r+\Delta]$. To justify the removal, condition at
+  a given site on $m$ E launches in $[0,t]$ and the other
+  clocks. Their times before ordering are independent uniforms.
+  For the Poisson probabilities $p_m$ we have
+  \[
+    (m/t)p_m=\alpha p_{m-1}\qquad(m\ge1).
+  \]
+  Summing over the distinguished launch therefore leaves
+  the ordinary law of the remaining clocks, with factor
+  $\alpha\,dr$. Sum over sites by nonnegativity.
+  Only the two sites given by the prefix can contribute.
+  This gives \eqref{E:fixed-wait-cost} without a stopping time.
+
+  \medskip
+  \noindent\textit{Step 3.~}Take a large dyadic $H$ and use
+  Lemma~\ref{L:fixed-replay} at $(r,k)$
+  for each dyadic radius from $H$ upwards. Take
+  $0 < \omega < \eta$. If there is a failure, take the largest
+  radius $R$ at which one is recorded. The requirements
+  concerning the redraw at $R$ hold in the old field. They
+  give
+  \[
+    |\phi_r(k)-\phi_r(k+1)|\le C_\alpha R .
+  \]
+  In fact, either site can wait until $\min(t,r+2R)$.
+  Either best path earns at most $50R$ up to that age
+  and ends in the tested range. Consequently,
+  \eqref{E:fixed-necessary} gives $E_r(\pricephys,C_\alpha R)$.
+  After the redraw we have $E'_r(\pricephys,C'_\alpha R)$ with probability
+  at least $1/2$ by~\eqref{E:fixed-replay}. Keeping the
+  local failure alone in the old box, as in
+  Lemma~\ref{L:fixed-redraw}, bounds this contribution to~\eqref{E:fixed-wait-cost} by
+  \[
+    C_\alpha\sum_{R\ge H\ {\rm dyadic}}e^{-c_\alpha R^{1-\omega}}J(C'_\alpha R).
+  \]
+  This tends to zero uniformly in $t,\pairdist$ by
+  Proposition~\ref{P:fixed-contact}.
+
+  If there is no failure, redraw at $H$. The same range and
+  replay estimates apply. In the old box keep just
+  $D_r(\Delta)$. Its conditional probability given the
+  prefix is at most $3\Delta$, and it is independent of the
+  redrawn clocks and the exterior. The resulting bound is
+  $C_\alpha\Delta J(C'_\alpha H)$. Choose $H$ large first,
+  then $\Delta$ small, to make \eqref{E:fixed-wait-cost}
+  at most $\varepsilon$.
+
+  Since $r \le t/2$ and $t\ge2$, the full interval is
+  available. Given the ordinary clocks,
+  \[
+    \mathbb{P}\{\text{exactly two extra launches, the second E}\}
+    =\alpha e^{-\Delta}\Delta^2/2 .
+  \]
+  Sum the gains over $\pricephys\in S$. For each ordinary field
+  exactly one integer $\pricephys$ satisfies $X_\pairdist=\pricephys$, so the error
+  is paid only once.
+  This proves Lemma~\ref{L:fixed-prices}.
+\end{proof}
+
+\section{Spatial moments at a fixed fraction}\label{S:fixed-space}
+
+How much can the extra column raise the score? A winner may
+be far from the two sites at the change of colour. To estimate
+the gain from above we shall count the possible positions
+of a winner as well as the times when the colours compete.
+We return to the change of clocks of
+Section~\ref{S:fixed-redraw} and the last contact test of
+Section~\ref{S:fixed-last}.
+
+We continue in physical time at fixed $0<\alpha\le1$.
+For the gain at a price use~\eqref{E:intro-price},
+$X_\pairdist=H_t(0)-H_t(\pairdist)$, $A_\pairdist=\E X_\pairdist^2/2$ and
+$U_\pairdist(\pricephys)=\E(X_\pairdist-\pricephys)_+$. Throughout this section constants may
+depend on $\alpha$. For $\priceorder\ge0$ recall the weight and
+moment factor from~\eqref{E:intro-weight},
+\[
+  w_\priceorder(\pricephys)=(1+|\pricephys|)^\priceorder,\qquad
+  \pricemoment(\priceorder)=\big(\E(1+|X_\pairdist|)^{\priceorder+2}\big)^{\priceorder/(\priceorder+2)} .
+\]
+In particular, $\pricemoment(0)=1$. All moments at a fixed time are
+finite by the ordered launch count.
+
+To prove Theorem~\ref{T:fixed-space} we change the
+distance by one, keeping the same price for the two offers.
+
+\subsection{Inserting a vacant site}\label{S:fixed-hole}
+Section~26 of the all-sticky draft~\cite{ballistic-kpz:26:draft} gives the
+same vacancy identity in the proof of the comparison for
+two lists of starts. See Section~\ref{S:intro-open} for the
+relation of the two accounts. Here each list has one site. We allow
+ties at an integer price and distinguish sticky launches
+from those giving only a stay.
+
+
+Use the two searches of Lemma~\ref{L:power-competition} with
+price $\pricephys\in\Z$. At age $r$ write $Z$ for the joint scores
+$\Psi_i(r)=\max\{A_i(r),B_i(r)+\pricephys\}$ with their colours
+and cut $k$. Write $TZ$ for the scores
+alone with a vacancy at $k + 1$, of value $-\infty$. Thus, the
+old site $j$ has image $f_k(j)$. Let $Z^i$ be the state just
+after an E launch at $i$ and let $g_i$ denote the vacancy
+in $TZ^i$. The cut used here is the one after that launch.
+With the remaining scores $\phi_r$ of
+Section~\ref{S:fixed-gain} set
+\[
+  q_*=\min(\Psi_k(r),\Psi_{k+1}(r)),\quad
+  D_i=\left(q_*+\phi_r(g_i)
+  -\max_j\big((TZ^i)_j+\phi_r(j)\big)\right)_+ .
+\]
+Use $D_i = 0$ if $q_*=-\infty$.
+
+\begin{lemma}[The gain from the extra entry]\label{L:fixed-hole}
+  For every $t > 0$, $\pairdist\ge1$ and $\pricephys\in\Z$,
+  \begin{equation}\label{E:fixed-hole}
+    U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys)=\alpha\int_0^t\E(D_k+D_{k+1})\,dr .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Move the insertion time from zero to $t$. We compute the
+  derivative by comparing the two orders of a launch and an
+  insertion, and justify the calculation on finite intervals.
+
+  Write $Z_r$ for the ordinary state at age $r$. With
+  independent clocks for the remaining time, set
+  \[
+    F(r)=\E\mathcal{M}_{t-r}(TZ_r),\qquad
+    \mathcal{M}_l(Y)=\E\max_j(Y_j+H_l(j)).
+  \]
+  The source distances at the two endpoints are $\pairdist+1$
+  and $\pairdist$. Hence,
+  \[
+    F(0)-F(t)=U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys).
+  \]
+
+  To compute $-F'(r)$, match a launch at $i$ to one at
+  $f_k(i)$ with the same mark. A launch at the vacancy
+  contributes zero. The two orders agree except possibly
+  at an E launch at $k$ or $k + 1$.
+
+  For either launch the enlarged state after the update is
+  $TZ^i$ with an extra entry $q_*$ at $g_i$. If the receiving
+  colour stays the same, the offer to the vacancy is the
+  smaller score. If it changes, the receiver moves to the old
+  vacancy and its former score remains in the new vacancy.
+  This includes equality by left priority.
+
+  Both orders add one at the sender. For an empty boundary
+  site the extra entry is empty. On applying the same remaining
+  clocks, the gain is $D_i$. Since the E rate is $\alpha$
+  at each site, the integrand for $F(0)-F(t)$ is
+  $\alpha\,\E(D_k+D_{k+1})$, as in~\eqref{E:fixed-hole}.
+
+  To justify the derivative, first suppress offers leaving
+  $[-m,m]$ and $[-m,m+1]$, respectively, with $m>\pairdist$.
+  Differentiate the two Poisson series and integrate. Their
+  maxima grow at most linearly with the total number of
+  launches. A boundary discrepancy requires that the ordinary
+  prefix reach an end.
+
+  On the line let $N$ be the greatest
+  depth from the two sources up to $r$. The reached sites
+  are in $[-N,N]\cup[\pairdist-N,\pairdist+N]$. Scores there have absolute
+  value at most $|\pricephys|+N$ when finite. Let $Y$ be the largest
+  remaining depth from sites within two steps of these
+  intervals. The absolute integrands, including possible end
+  terms, are bounded in expectation by that of
+  \[
+    C(1+N)(1+|\pricephys|+N+Y).
+  \]
+  Only reached sites can send finite offers. At fixed $t,\pairdist,\pricephys$
+  this bound inside the expectation has bounded second moment
+  uniformly in $m, r$, by the ordered launch count first for
+  $N$ and then conditionally for $Y$. Thus, finite search and
+  uniform integrability give the identity on the line.
+  This proves Lemma~\ref{L:fixed-hole}.
+\end{proof}
+
+\input{figures/15-vacancy}
+
+\subsection{How many positions can still win?}\label{S:fixed-count}
+
+At age $r$ let $N_r(h)$ count the distinct sites through
+which some path from the single source zero can earn at
+least $H_t(0)-h$ in total. Write $N_r^\pricephys(h)$ for the count
+with the two sources and offers $0,\pricephys$ at distance $\pairdist$, using
+the threshold $M^\pricephys-h$. In particular, the counts include
+every tie. For a fixed $0 < r < t$ the exact count at forward
+time $r$ in Lemma~\ref{L:power-extra} is $N_{t-r}(0)$ here,
+almost surely. It is at most $N_{t-r}(1)$.
+The cut between the colours is still denoted by $k$.
+Use the event $E_r(\pricephys,h)$ of~\eqref{E:fixed-contact}.
+
+Recall from Section~\ref{S:power-rates} that
+$\kappa(u)=v(u)-v(0)$. For large $h$ use a small
+$\beta > 0$ and a gain $h^{-4\beta}\le b\le h^{-\beta}$
+from Lemma~\ref{L:power-rate}, with $\sigma_I$ as in~\eqref{E:power-cost}. The return in Lemma~\ref{L:power-return}
+uses radius $w$ and a multiple of the time unit $l_0$. As in
+Section~\ref{S:fixed-interval}, take the least such multiple
+$l\ge A_{\rm len}h/b$ with $A_{\rm len}$ fixed and large.
+
+\begin{lemma}[Positions near the end of a search]\label{L:fixed-count}
+  For any sufficiently large fixed $P$, there is $\lambda_1>0$
+  such that for each integer $j\ge1$,
+  \begin{equation}\label{E:fixed-count}
+    \E N_r(h)^j\le C_j\exp(C_j h^{1-\lambda_1}),
+    \qquad 0\le r\le t,\quad t-r\le3h^P,\quad h\ge1 .
+  \end{equation}
+  The constants may depend on $P$.
+\end{lemma}
+
+The duration restriction includes $r = t$. In particular, the
+number of possible initial sites of a maximizing path has
+bounded moments, uniformly in the time.
+
+We change the clocks just before age $r$. A new winner
+will tell us where to look for an old position at $r$.
+The change must preserve both ends of a piece of path.
+We first price that change and find a place to make it.
+Then we count separately on success and failure.
+
+\begin{prooflemma}[Two prescribed ends]\label{L:fixed-ends}
+  Take $b, l, l_0, w$ as in Section~\ref{S:fixed-count}, with
+  $A_{\rm len}$ fixed sufficiently large. Use
+  \eqref{E:fixed-lengths} and put
+  \[
+    \delta=c_0b^3,\quad \varepsilon_{\rm con}=\frac{b}{10^5(1+v(0))},
+    \quad w'=w+\lceil\delta l\rceil+2 .
+  \]
+  Take $c_0 > 0$ sufficiently small depending on $\alpha$.
+  For $\beta$ sufficiently small and all sufficiently large $h$
+  the following bounds hold on any slab of length $l$.
+
+  Fix a centre $y$ and a target $z$ with $|z-y|\le\delta l$.
+  A path from $y$ to $z$ in $[y-w',y+w']$ earns at least
+  $v(0)l+0.97bl$ with probability at least $e^{-1.1lI(b)}$.
+
+  Call $y$ suitable if the following tests pass.
+  \begin{enumerate}
+    \item The ordinary connections of Lemma~\ref{L:power-connection}
+      hold at $y$ with radius $w' + 1$ and tolerance $\varepsilon_{\rm con}$.
+    \item Given the clocks outside radius $w'$ in the slab, redraw
+      inside. Test all paths starting within $w'$ on all
+      subintervals. The conditional probability that some path
+      gains at least $3bl$ above speed or leaves radius $C_3l$
+      is at most $e^{-1.3lI(b)}$.
+  \end{enumerate}
+  For $C_3$ sufficiently large the tests use only the clocks
+  within $C_3l$. At fixed $y$ the failure probability is at most
+  $C\exp(-cb^D l)$ for some fixed $D$.
+\end{prooflemma}
+
+\begin{proof}
+  Reserve a multiple $l'$ of $l_0$ in $[c_1bl,2c_1bl]$ at
+  the end, with $2c_1(1+v(0))<0.02$. This is possible since
+  $l_0=o(h)$. Use Lemma~\ref{L:power-return} for $l - l'$.
+  The return alone earns at least
+  \[
+    (v(0)+b)(l-l')\ge v(0)l+0.97bl .
+  \]
+  Move towards $z$ at successive E launches until arrival.
+  Since $\delta l\le\alpha l'/2$ for small $c_0$, the total
+  probability is at least
+  \[
+    e^{-1.1(l-l')I(b)}(1-Ce^{-cbl})\ge e^{-1.1lI(b)},
+  \]
+  using $l'I(b)\ge c b^3l\to\infty$.
+
+  The first test applies since $w'+1\le c_\alpha\varepsilon_{\rm con}^2l$.
+  For the second translate the single exclusion in
+  Lemma~\ref{L:power-return} over at most $2w'+1$ sites.
+  The factor costs at most $0.05lI(b)$ in the exponent,
+  since $lI(b)\ge chb$. Include exits as in
+  Section~\ref{S:fixed-interval}. Markov's inequality bounds
+  the chance of failure by
+  \[
+    e^{1.3lI(b)}\big(e^{-1.7lI(b)}+Ce^{-cl}\big).
+  \]
+  Combine this with Lemma~\ref{L:power-connection}.
+  This proves Lemma~\ref{L:fixed-ends}.
+\end{proof}
+
+\begin{prooflemma}[Where to change the clocks]\label{L:fixed-before}
+  Fix $A_{\rm len}$ and then $c_0$ as in Lemma~\ref{L:fixed-ends}.
+  Choose $\beta > 0$ small, put $\lambda_0=\beta\sigma_I$,
+  $\lambda_1=\lambda_0/2$ and fix $0<\omega<\lambda_0/10$.
+  Then take $P$ sufficiently large depending on these choices.
+  For all sufficiently large $h$ put
+  \[
+    K=\lceil h^P/l\rceil,\qquad R=Kl,\qquad h^P\le R\le2h^P .
+  \]
+  Fix $R \le r \le t$, $t-r\le3h^P$, and a site $i$ at age $r$.
+  Divide $[r-R,r]$ into $K$ slabs.
+
+  Outside an event $B_i$, every path counted at $i$ by $N_r(h)$
+  has a slab with suitable start, displacement at most $\delta l$
+  in absolute value and reward at most $(v(0)+\delta)l$.
+  In each such slab take the path's starting site as centre.
+  The box to be changed consists of the sites within $w'$ of
+  that centre during the slab. All these centres lie within
+  $CR$ of $i$. Throughout each slab \eqref{E:fixed-space}
+  holds within $w' + 1$ of its centre. Any path through the box
+  or its neighbours can move at most $CR$ from there to age
+  $r$ on the old clocks.
+
+  The event $B_i$ is a union of local failures as in~\eqref{E:fixed-box} at dyadic radii $u\ge ch$, each of cost
+  at most $C\exp(-cu^{1-\omega})$ per radius and offset.
+  Use a common deterministic list of polynomially many offsets
+  $(r',i+z)$, with $r - R \le r' \le t$ and $|z|\le CR$.
+\end{prooflemma}
+
+\begin{proof}
+  We test lists of sites before choosing a witness.
+  The extra point here is that the witness may lose $h$
+  against the best path.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bound all displacements and depths of paths arriving
+  at $i$ over the slabs by $C_4R$. For each possible site
+  $x$ at age $r - R$ in this range, require the same bounds
+  with a larger constant from $x$ through $t$. Require also
+  the depth bounds in both directions on all subintervals
+  of the slabs from the sites in the resulting region. In
+  particular these tests cover starts in or next to each
+  possible box of change.
+
+  To count in the opposite order there are at most three
+  choices of sending site per launch. Since $t-(r-R)\le4R$,
+  the ordered count summed over $O(R)$ sites gives, for a
+  large depth constant $C$,
+  \[
+    C'R(12R)^m/m!\le C'e^{-cR},\qquad m=\lceil CR\rceil .
+  \]
+  Count first exits as failures. This keeps the tests local.
+
+  \medskip
+  \noindent\textit{Step 2.~}By~\eqref{E:power-physical-upper} choose
+  $\xi_*=c_*\delta^{1/\gamma_{\mathrm{H}}}$ with $c_*$ small enough
+  that $\kappa(\xi_*)\le\delta\xi_*/32$.
+  Adapt the list tests in the proof of Lemma~\ref{L:fixed-good-list} with
+  the new suitability condition. Use one starting
+  site $x_j$ per slab in the region just specified. For the
+  rewards $Q$ and displacements $z$ of paths from $x_j$ in
+  slab $j$ restricted to this region, put
+  \[
+    Y_j(x_j)=\max_{Q,z}\big(Q+\xi_*|z|-l(v(0)+\kappa(\xi_*))\big)_+ .
+  \]
+  Test that fewer than half the sites are unsuitable and
+  that $\sum_j Y_j(x_j)\le\delta\xi_* R/16$.
+
+  On a fixed list the slabs are independent. By
+  Lemma~\ref{L:fixed-ends} and the exponential moment estimate
+  in Lemma~\ref{L:fixed-good-list}, the failure probabilities
+  before summing over lists are at most
+  \[
+    Ce^{-cb^D Kl},\qquad Ce^{-c(\delta\xi_*)^2Kl}.
+  \]
+  Take the moment parameter a small multiple of $\delta\xi_*$.
+  Choose $\beta$ so small that both exponents are at least
+  $cKh^{1/2}$. This absorbs the logarithm $O(K\log R)$ of
+  the number of lists, including every possible $x$, since
+  $R$ grows at most polynomially in $h$.
+
+  \medskip
+  \noindent\textit{Step 3.~}From $x$ at age $r - R$ the
+  remaining part of a witness loses at most $h$.
+  Make the following tests for every candidate $x$.
+  Put $\tau=\delta\xi_*/200$. Require that a flat
+  winner from $x$ over the slabs earn at least $(v(0)-\tau)R$
+  and that at age $r$ all possible endpoints $y$ satisfy
+  $|\phi_r(y)-\phi_r(x)|\le\tau R$. For the latter use
+  Lemma~\ref{L:power-spatial-tail} with tolerance a small
+  constant times $\tau$ and additive allowance $\tau R/2$.
+  Use Lemma~\ref{L:velocity-comparison} for the former.
+
+  Outside a further probability $C\exp(-c b^{D''}R)$ both
+  requirements hold, increasing $P$ to absorb the mean
+  deficit and the sum over sites. Compute the two remaining
+  scores inside the region of radius $CR$, counting a first
+  exit as a failure.
+
+  Every tested $y$ is reached from $x$ through the slabs,
+  and stays reach $x$ itself at $r$. Either continuation
+  extends a path from $x$ at $r - R$. Since $t-r\le3R$,
+  the depth test through $t$ covers both searches.
+  Comparison with the flat winner gives
+  \[
+    \sum_j Q_j\ge(v(0)-3\tau)R-h\ge(v(0)-\delta\xi_*/16)R .
+  \]
+  As at the end of Lemma~\ref{L:fixed-slab}, fewer than half
+  the slabs violate a path requirement. This gives the desired
+  slab. The cost so far is $C\exp(-cR^{1-\omega})$. Indeed,
+  for each fixed power $D$ used above take $P\ge16\beta D/\omega$.
+  Then $b^D\ge h^{-4\beta D}\ge R^{-\omega/4}$.
+
+  For short portions also require \eqref{E:fixed-space} in
+  the region of all possible changes throughout the slabs.
+  Use the unit mesh and depth comparisons of
+  Lemma~\ref{L:fixed-slab}, adjoining $r-R,r,t$ to the mesh.
+  Keep the separate local failures from~\eqref{E:fixed-spatial}
+  and the depth tests. Their radii $u$ need only satisfy
+  $u\ge ch$, and their probabilities are at most
+  $C\exp(-c u^{1-\omega})$ per radius and offset. The number
+  of offsets is polynomial in $h$. All tests have deterministic
+  origins once $r, t, h, i$ are fixed.
+  This proves Lemma~\ref{L:fixed-before}.
+\end{proof}
+
+For the next two lemmas write $N = N_r$. If $\mathcal{I}$ is
+a subset of the sites counted by $N(h)$, its contribution
+to $\E N(h)^j$ means
+\[
+  \E\sum_{i\in\mathcal{I}} N(h)^{j-1}.
+\]
+
+\begin{prooflemma}[Counting on success]\label{L:fixed-count-success}
+  In Lemma~\ref{L:fixed-before} take $h$ sufficiently large
+  and $C_5\ge1+8A_{\rm len}$. For a counted $i$ outside
+  $B_i$ we can choose a slab and a centre within $CR$ of
+  $i$. Redraw within $w'$ of this centre in the slab.
+  Call any path attaining the maximum after this redraw a
+  new winner. With probability at least $e^{-1.2lI(b)}$ given
+  the old field, every new winner is within $CR$ of $i$ at
+  age $r$ and the new count $N'$ satisfies
+  \begin{equation}\label{E:fixed-recover}
+    N(h)\le N'(C_5 h)+CR .
+  \end{equation}
+  For each integer $j\ge1$ the contribution of the sites
+  outside $B_i$ is at most
+  \begin{equation}\label{E:fixed-count-good}
+    C_j(1+h)^{C_j}\exp(C_jh^{1-\lambda_0})
+    \big(1+\E N(C_5h)^{j-1}\big).
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  On $B_i^c$ choose a witness and a slab at a counted
+  $i$ by a fixed rule. Redraw within $w'$ of the slab start. By
+  Lemma~\ref{L:fixed-ends}, the conditional probability of a
+  fast path between the old ends with no failure of the
+  single exclusion is at least
+  \[
+    e^{-1.1lI(b)}-e^{-1.3lI(b)}\ge e^{-1.2lI(b)} .
+  \]
+  The optimum increases strictly since $(0.97b-\delta)l>h$.
+
+  It increases by at most $4bl$. Use the portion of a new
+  winner from its first through its last new launch as in
+  Lemma~\ref{L:fixed-last}. For a long portion use the old
+  connection. For a short one the cost is at most
+  \[
+    v(0)\varepsilon_{\rm con}l+2w'+2+h<0.001bl
+  \]
+  for large $A_{\rm len},h$, by the old spatial test.
+  The single exclusion now gives the upper bound.
+
+  Every new winner uses a new launch. After the last
+  such launch it can be
+  replayed on the old clocks by stays at additional launches.
+  Hence, by the old depth bounds, its position at $r$ is
+  within $CR$ of $i$. Any old witness passing at $r$ farther
+  from $i$ than this, increasing $C$ if necessary, misses
+  the changed region. It keeps its position with allowance
+  $C_5h$, since $h+4bl\le C_5h$. This gives
+  \eqref{E:fixed-recover}.
+
+  Fix a rule for choosing one new winner. Pay $e^{1.2lI(b)}$
+  for success, then sum over deterministic
+  choices of slab and centre. Restore the ordinary law for
+  each choice before counting. Increase $C$ to cover both
+  distances. In one field the chosen winner fixes $i$ to
+  within $CR$, each centre is within $CR$ of $i$ and there
+  are $K$ slabs. Thus, the contribution is at most
+  \[
+    e^{1.2lI(b)}K(2CR+3)^2\,\E(N(C_5h)+CR)^{j-1}.
+  \]
+  Use \eqref{E:fixed-lengths} and the polynomial bounds on $K, R$.
+  This proves Lemma~\ref{L:fixed-count-success}.
+\end{proof}
+
+\begin{prooflemma}[Counting on failure]\label{L:fixed-count-failure}
+  Use the setting of Lemma~\ref{L:fixed-before}. There is a
+  fixed $C_7$ such that for each integer $j\ge1$ and all
+  sufficiently large $h$, the contribution of the sites
+  where $B_i$ occurs is at most
+  \begin{equation}\label{E:fixed-count-bad}
+    C_j\sum_{u\ge ch\ {\rm dyadic}}
+    \exp(-c_j u^{1-\omega})\,\E N(C_7u)^j .
+  \end{equation}
+  We can take $C_7u\ge h$ throughout the sum.
+
+  For this bound we cover $B_i$ by an enlarged union. At
+  each offset add the depth and score tests for a redraw,
+  and for $r' < r$ also test displacement up to $r$. Record
+  these tests at radii strictly larger than the redraw radius.
+  Given the exterior, require the probability of failure
+  after the redraw to be at most $1/4$ for depth and at
+  most $1/4$ for displacement.
+\end{prooflemma}
+
+\begin{proof}
+  A redraw before $r$ can move the observed site.
+  We control this motion first. Only then can we sum
+  over $i$.
+
+  \medskip
+  \noindent\textit{Step 1.~}Apply the largest failure argument
+  of Lemma~\ref{L:fixed-redraw} at each offset $(r',i+z)$.
+  For a redraw of radius $u$ with $r' < r$, require paths
+  starting in or next to this box at any time in it up to
+  $r$ to move at most $C_6(R+u)$ by $r$. They can wait
+  there from $r'$. The ordered launch count gives cost
+  $Ce^{-c(R+u)}$.
+
+  At a strictly larger dyadic radius of order $R + u$ covering
+  the test, record both displacement failures, old and
+  conditional on the exterior. In Lemma~\ref{L:fixed-replay}
+  now require that given the exterior the chance after redraw
+  that any path from the box uses more than $50u$ launches
+  through $\min(r'+2u,t)$ be at most $1/4$.
+
+  Markov's inequality costs a factor four for each conditional
+  test. Only polynomially many smaller radii contribute.
+  At the largest failed radius $u$ in the enlarged family,
+  the chance that the redraw satisfies both bounds is at
+  least $1-1/4-1/4=1/2$.
+
+  \medskip
+  \noindent\textit{Step 2.~}On success the old tests pass at every
+  $S\ge2u$ and the new depth bound holds. \hyperlink{jump.step.L-fixed-replay.3}{Step~3} of the proof
+  of Lemma~\ref{L:fixed-replay} then gives \eqref{E:fixed-replay}
+  from $r'$. Optimizing over the unchanged prefixes bounds the
+  change in the total optimum by $Cu$.
+
+  Replay an old witness at $i$
+  up to its first affected launch and then wait and continue
+  as in that comparison. If the observation precedes that
+  launch the position is unchanged. Otherwise the new path
+  is within $C(R+u)$ of $i$ at $r$. Indeed, it waits at
+  the affected site through $\min(r'+2u,t)$. If that time
+  precedes $r$, the added displacement test covers its new
+  continuation.
+
+  An old witness farther than $C(R+u)$ from $i$ at $r$
+  keeps its position, by the old displacement test when the
+  box starts before $r$. The same depth and continuation
+  bounds give $Q'\ge Q-Cu$ for any witness of score $Q$.
+  Write $M_0, M_0'$ for the old and new maxima. Then
+  \[
+    Q'\ge M_0-h-Cu\ge M_0'-h-2Cu\ge M_0'-C_7u ,
+  \]
+  choosing $C_7$ large enough since $u\ge ch$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Fix an offset and radius and put
+  $L = R + u$, $N_*=N(C_7u)$. Let $G_i$ mean that one of
+  the $N_*$ sites lies within $CL$ of $i$. Let $F_i$ be the
+  local failure recorded at $u$. We have $G_i'$ and
+  $N(h)\le N_*'+CL$ on successful redraw. Pay a factor
+  two and drop the restriction that $u$ was largest.
+  The old box is independent of its own image. The cost is
+  at most
+  \[
+    \begin{aligned}
+      &2\sum_i\E\big[\mathbf1_{F_i}\mathbf1_{G_i'}(N_*'+CL)^{j-1}\big]\\
+      &\quad=2\sum_i\mathbb{P}(F_i)\E\big[\mathbf1_{G_i}(N_*+CL)^{j-1}\big].
+    \end{aligned}
+  \]
+  Now $\sum_i\mathbf1_{G_i}\le C'L N_*$ and $N_*\ge1$.
+  Sum over offsets and absorb all polynomial factors in
+  the exponential in~\eqref{E:fixed-count-bad}.
+  This proves Lemma~\ref{L:fixed-count-failure}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:fixed-count}]
+  We induct on $j$ starting at zero. Take the parameters
+  of Lemma~\ref{L:fixed-before}. For $r < R$ the depth bound
+  gives all moments with polynomial cost in $h$.
+  For $r \ge R$ sum the estimates of
+  Lemmas~\ref{L:fixed-count-success} and~\ref{L:fixed-count-failure}.
+
+  In~\eqref{E:fixed-count-good} the order drops by one.
+  Since $t-r\le3h^P\le3(C_5h)^P$ and $\lambda_1<\lambda_0$,
+  induction bounds this part by $C_j\exp(C_j h^{1-\lambda_1})$.
+  In~\eqref{E:fixed-count-bad} the order is still $j$, but the
+  allowance increases. At fixed $r, t$ set
+  \[
+    B=\sup_{\substack{h\ge h_0\\t-r\le3h^P}}
+    e^{-C_j h^{1-\lambda_1}}\E N_r(h)^j .
+  \]
+  This is finite by depth. Since $C_7u\ge h$, the failure
+  term is at most
+  \[
+    B C_j'\sum_{u\ge ch\ {\rm dyadic}}
+    \exp\big\{-c_j u^{1-\omega}+C_j(C_7u)^{1-\lambda_1}\big\}.
+  \]
+  As $\omega<\lambda_1$, choose $h_0$ after $C_j$ to make
+  this at most $B/2$. Thus, $B\le C_j+B/2$ uniformly.
+  Enlarge the allowance to cover smaller $h$.
+  This proves Lemma~\ref{L:fixed-count}.
+\end{proof}
+
+\subsection{Counting a position as well as a time}\label{S:fixed-pair}
+We now include the position in the test of
+Section~\ref{S:fixed-last}, adapted from the contact count
+in Section~5 of the Hexagon preprint.
+
+
+For $\priceorder\ge0$ and $h\ge1$ define
+\[
+  \begin{aligned}
+    J_\priceorder(h)&=\sum_{\pricephys\in\Z} w_\priceorder(\pricephys)\int_0^t\mathbb{P}(E_r(\pricephys,h))\,dr,\\
+    J_\priceorder^*(h)&=\sum_{\pricephys\in\Z} w_\priceorder(\pricephys)\int_0^t
+    \E\big[\mathbf1_{E_r(\pricephys,h)}N_r^\pricephys(h)\big]\,dr .
+  \end{aligned}
+\]
+The first quantity includes $J(h)$ as the case $\priceorder=0$.
+The second will allow us to measure a height difference
+at the position of a winner.
+
+\begin{lemma}[Counting with the price]\label{L:fixed-pair}
+  For some $0 < \lambda < 1$, uniformly in $\pairdist\ge1$, $t > 0$ and
+  $h\ge1$,
+  \begin{equation}\label{E:fixed-pair}
+    J_\priceorder(h)\le J_\priceorder^*(h)\le C_\priceorder \pricemoment(\priceorder)\exp(C_\priceorder h^{1-\lambda}).
+  \end{equation}
+\end{lemma}
+
+First count with the price only. This pays for positions
+near the cut and for the new contact after a change
+far from the cut.
+
+\begin{prooflemma}[A weight on the price]\label{L:fixed-priced}
+  Use $\beta,\lambda_0,\lambda_1$ and $\omega$ from
+  Lemma~\ref{L:fixed-before}.
+  For $\priceorder\ge0$, $\pairdist\ge1$, $t > 0$ and $h\ge1$,
+  \begin{equation}\label{E:fixed-priced}
+    J_\priceorder(h)\le C_\priceorder \pricemoment(\priceorder)\exp(C_\priceorder h^{1-\lambda_1}).
+  \end{equation}
+\end{prooflemma}
+
+\begin{proof}
+  Take $P$ sufficiently large. Use $K$ slabs of total length $R=Kl$ with
+  $2h+5+R\le3h^P$ for large $h$.
+  Return to $\delta=b/10^5$, radius $w$ and both exclusions
+  in Section~\ref{S:fixed-interval}. In the proof of
+  Proposition~\ref{P:fixed-contact} use these $K$ slabs
+  after the original wait to $r_0$, and keep the weight of
+  each price. Use Lemma~\ref{L:fixed-good-list}, increasing
+  $P$ so that $P\omega/4>4\beta D_{\max}$ for the motion
+  test as in the proof of Lemma~\ref{L:fixed-slab}, since
+  $Kl\ge h^P$.
+
+  At a marked age with integer deficit $j$,
+  the price satisfies $|\pricephys-X_\pairdist|\le j$ in the changed field.
+  Thus,
+  \[
+    \sum_{|\pricephys-X_\pairdist|\le j}w_\priceorder(\pricephys)
+    \le (2j+1)(1+j)^\priceorder(1+|X_\pairdist|)^\priceorder .
+  \]
+  Here $j\le4bl$. The same bound with $h$ in place of $j$
+  applies to the original field when the remaining time
+  is short. The last factor has expectation at most $\pricemoment(\priceorder)$.
+
+  For exceptional events the proof of
+  Lemma~\ref{L:fixed-redraw} preserves the price. Hence,
+  \eqref{E:fixed-recursion} holds for $J_\priceorder$ with an extra
+  factor $\pricemoment(\priceorder)$ in its first term and constants allowed to
+  depend on $\priceorder$. The direct price count at fixed $t,\pairdist$
+  gives finiteness after division by $\exp(C_\priceorder h^{1-\lambda_1})$.
+  Absorb the sum as in Proposition~\ref{P:fixed-contact}.
+  This proves Lemma~\ref{L:fixed-priced}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:fixed-pair}]
+  Keep the same parameters. We separate the positions
+  according to the remaining time and their distance from
+  the cut. A redraw here takes place after age $r$, so
+  we can keep the observed site.
+
+  \medskip
+  \noindent\textit{Step 1.~}For $t-r\le3h^P$, $N_r^\pricephys(h)$
+  is at most the sum of the two single source counts at
+  allowance $h$. Indeed, a path
+  counted for the pair must be within $h$ of the best in
+  its own family. Sum over $|\pricephys-X_\pairdist|\le h$ as above. For
+  $\priceorder>0$ use H\"older's inequality with exponents
+  $(\priceorder+2)/\priceorder,(\priceorder+2)/2$ and Lemma~\ref{L:fixed-count} at
+  an integer order at least $(\priceorder+2)/2$. For $\priceorder=0$ use just
+  the first moment. This part of $J_\priceorder^*(h)$ is bounded
+  by the right side of~\eqref{E:fixed-priced}, absorbing
+  $3h^P$ in the constant in the exponential.
+
+  \medskip
+  \noindent\textit{Step 2.~}Suppose $t-r>3h^P$.
+  The positions within $C_8R$ of $k$ cost at most
+  $(2C_8R+1)J_\priceorder(h)$ by Lemma~\ref{L:fixed-priced}.
+  For each other counted site $i$ take its best continuation
+  at $r$. Use the proof of Lemma~\ref{L:fixed-slab}
+  with centre $i$ and the same $\delta=b/10^5$. Start the
+  slabs and the motion test at $(r,i)$. The list bounds are
+  unchanged, and a single continuation needs no initial
+  wait for an E launch.
+
+  Also require
+  that every path reaching any possible box of change
+  in those slabs has its site at age $r$ within $C_8R-2$
+  of $i$.
+
+  This is the reverse depth bound in the proof of
+  Lemma~\ref{L:fixed-before} with $C_8$ sufficiently large.
+  The test is local at radius $CR$ with failure probability
+  at most $Ce^{-cR}$.
+
+  On success keep the old prefix at $i$ and use the fast
+  return. As in \hyperlink{jump.step.L-fixed-last.1}{Step~1} of Lemma~\ref{L:fixed-last}, the new
+  score reaches the target in~\eqref{E:fixed-target}, since
+  \[
+    M^\pricephys-h+(b-\delta)l-\delta l-h\ge D_*>M^\pricephys .
+  \]
+  The single exclusion bounds the increase by $4bl$.
+  The two old boundary paths at $k,k+1$ miss the changed
+  region by the reverse depth bound.
+  Thus, $E_r(\pricephys,C_9h)$ holds after the change.
+
+  A new winner has to use a new launch. Its part up to
+  the first such use can be replayed on the old clocks.
+  Its position at $r$ is therefore within $C_8R$ of $i$.
+
+  Return each deterministic replacement to the original
+  law as in~\eqref{E:fixed-recover}. For given $\pricephys,r$ the
+  field then allows only polynomially many choices of $i$,
+  slab and centre. The conditional probability of the change
+  was at least $\exp(-1.2lI(b))$. This part costs at most
+  \[
+    C\exp(C h^{1-\lambda_0})J_\priceorder(C_9 h).
+  \]
+
+  \medskip
+  \noindent\jumpmark{step.L-fixed-pair.3}\textit{Step 3.~}On failure keep $i$ fixed while applying
+  Lemma~\ref{L:fixed-redraw} about the indicated offsets.
+  Lemma~\ref{L:fixed-replay} controls all the scores at $r$
+  simultaneously by~\eqref{E:fixed-replay}. Thus, for largest failure
+  radius $u$ it retains both $E_r(\pricephys,C_{10}u)$ and the same
+  counted $i$ at allowance $C_{10}u$ after a successful
+  redraw. Sum over $i$ after the independence calculation,
+  then over prices and integrate over $r$. This contributes
+  at most
+  \[
+    C\sum_{u\ge ch\ {\rm dyadic}}
+    \exp(-c u^{1-\omega})J_\priceorder^*(C_{10}u).
+  \]
+  Choose $\omega<\lambda<\lambda_1$. At fixed $t,\pairdist$ the
+  supremum of $J_\priceorder^*(h)/\exp(h^{1-\lambda})$ is finite by
+  depth and the direct price count. Using~\eqref{E:fixed-priced}, absorb the last sum as in~\eqref{E:fixed-recursion}. Enlarging the allowance
+  covers bounded $h$. The first inequality follows from $N_r^\pricephys(h)\ge1$.
+  This proves Lemma~\ref{L:fixed-pair}.
+\end{proof}
+
+\begin{proof}[\proofmark{fixed-space}Proof of Theorem~\ref{T:fixed-space}]
+  We bound the gain at a winner by four local height
+  differences. The weighted estimate then controls the
+  second differences of every even power.
+
+  \medskip
+  \noindent\textit{Step 1.~}At each $r,\pricephys$ take $i$ with
+  $\Psi_i(r)+\phi_r(i)=M^\pricephys$.
+  Write
+  \[
+    Y=1+\max_{j\in\{i-1,i,k,k+1\}}
+    |\phi_r(j+1)-\phi_r(j)|.
+  \]
+  Consider either term $D_z$, $z=k,k+1$, of
+  Lemma~\ref{L:fixed-hole}. If it is positive, both
+  boundary sites are reached. The vacancy $g_z$ is in
+  $\{k,k+1,k+2\}$. The ordinary updated scores followed by
+  insertion retain the old score at $i$ or a higher score,
+  displaced by at most one. Thus, their best total is at
+  least $M^\pricephys-Y$. Comparing $q_*+\phi_r(g_z)$ with each old
+  boundary score gives
+  \[
+    D_z\le3Y,\qquad E_r(\pricephys,4Y)\ \text{holds}.
+  \]
+  Indeed, the added total exceeds $M^\pricephys-Y$, and each old
+  boundary total is at least the added total less $2Y$.
+  The added total is at most $M^\pricephys+2Y$.
+
+  \medskip
+  \noindent\textit{Step 2.~}For bounded $Y$ use \eqref{E:fixed-priced}.
+  On a large dyadic level $y<Y\le2y$ sum over all possible
+  $i$, keeping $E_r(\pricephys,8y)$ and $i$ in the count
+  $N_r^\pricephys(8y)$.
+
+  There is a failure of~\eqref{E:fixed-spatial} with $m = 1$,
+  $x = y/2$ at one of the four bonds. For fixed $i$ its
+  location is specified by the prefix and the choice of
+  bond. Apply Lemma~\ref{L:fixed-redraw} as in \hyperlink{jump.step.L-fixed-pair.3}{Step~3} of
+  the proof of Lemma~\ref{L:fixed-pair}.
+  Even when the failure is at the change of colour, the
+  same $i$ is still counted at the enlarged allowance.
+  The contribution to the weighted integral in~\eqref{E:fixed-hole} is at most
+  \[
+    C\sum_{y\ {\rm dyadic}} y
+    \sum_{u\ge cy\ {\rm dyadic}}
+    \exp(-cu^{1-\omega}) J_\priceorder^*(C u)
+    \le C_\priceorder \pricemoment(\priceorder)
+  \]
+  by~\eqref{E:fixed-pair} with $\lambda > \omega$.
+  This proves \eqref{E:fixed-weight}. Take $\priceorder=0$ and
+  use \eqref{E:power-tie-sum} and Lemma~\ref{L:fixed-hole}
+  for \eqref{E:fixed-cost}.
+
+  \medskip
+  \noindent\textit{Step 3.~}For $f(x)=x^{2j}$, $j\ge1$ an
+  integer, set $d_z=f(z+1)-2f(z)+f(z-1)$. We have
+  $0\le d_z\le C_j(1+|z|)^{2j-2}$ and
+  \[
+    f(x)=a_0+a_1x+\sum_{z\ge0}d_z(x-z)_+
+    +\sum_{z<0}d_z(z-x)_+
+    \quad(x\in\Z).
+  \]
+  Indeed, the sums are finite at each $x$ and have the
+  same second differences as $f$. This gives the identity
+  for suitable $a_0, a_1$.
+
+  Take expectations and subtract between $X_\pairdist$ and
+  $X_{\pairdist+1}$. Both are centred, so the affine terms
+  cancel. Use monotone convergence for the two nonnegative
+  sums before subtraction. At negative prices use
+  $(z-x)_+-(x-z)_+=z-x$ term by term in the difference.
+  With $B_\pairdist=1+\E|X_\pairdist|^{2j}$, equation
+  \eqref{E:fixed-weight} at $\priceorder=2j-2$ gives
+  \[
+    0\le B_{\pairdist+1}-B_\pairdist\le C_j B_\pairdist^{1-1/j},
+    \qquad B_{\pairdist+1}^{1/j}-B_\pairdist^{1/j}\le C_j .
+  \]
+  The last inequality is concavity. The first bond has
+  uniformly bounded moments by Lemma~\ref{L:power-spatial-tail}.
+  Sum in $\pairdist$ and increase $2j$ to cover any given $q$.
+  This proves Theorem~\ref{T:fixed-space}.
+\end{proof}
+
+\section{Reading the variance scale from the speed}\label{S:fixed-scale}
+
+The upper bound \eqref{E:fixed-cost} has a consequence for
+the time variable. If two columns a distance $\pairdist$ apart
+usually differ by much less than a typical fluctuation at
+one column, their paths have an appreciable chance of
+meeting. This gives a lower bound on the distance travelled
+by a winner. The estimate on paths with a penalty for
+displacement gives an upper bound.
+For a related use of curvature to set the fluctuation scale
+see Sections~6 and~14 of the Hexagon preprint~\cite{armstrong:26:fluctuations}.
+There a second difference sets the scale. We use the change
+in speed under a tilt. For scales defined by pressure and
+path velocity at $\alpha = 1$ see Sections~17 and~18 of the
+draft~\cite{ballistic-kpz:26:draft}.
+
+As in \eqref{E:physical-gradient}, write
+$\kappa(x)=v(x)-v(0)$. By
+Lemma~\ref{L:tilt-dependence}, $\kappa$ is even and convex.
+By Proposition~\ref{P:power-strict} and~\eqref{E:power-physical-gap}, it is strictly convex near zero.
+Thus, $\kappa$ is positive and strictly increasing on
+$(0,\infty)$. We no longer use
+the slab gain $b$. The scale $b(t) > 0$ of
+\eqref{E:line-scales} is defined by
+\begin{equation}\label{E:fixed-inverse}
+  t\kappa(1/b(t))=b(t).
+\end{equation}
+The solution is unique for each $t > 0$. Indeed,
+$x\mapsto1/(x\kappa(x))$ decreases continuously from infinity
+to zero on $(0,\infty)$.
+
+Figure~\ref{F:fixed-inverse} shows how to read both coordinates
+of the point specified by~\eqref{E:fixed-inverse}.
+\input{figures/15-inverse}
+
+\paragraph*{The estimates at two ages.}
+The weighted supremum below is of the form used in Section~6
+of the Hexagon preprint~\cite{armstrong:26:fluctuations}. That section credits
+Basu, Sidoravicius and Sly for the supremum and the choice
+of record lengths.
+We keep the physical units of Section~\ref{S:power-rates}.
+Write $\nabla H_t(i)$ for $\nabla H_t^0(i)$. Use the same most
+recent clocks when comparing ages. Fix $0 < \theta < 1/4$,
+$d=\sqrt\alpha$ and a small $h_0 > 0$.
+For $t\ge1/\alpha$ put
+\begin{equation}\label{E:fixed-age-scale}
+  B=\sup_{1/\alpha\le s\le t}
+  (d^{-1}+\meanabs(s))(t/s)^\theta,\qquad
+  h=\max\{x\in[0,h_0]:t\kappa(x)\le B\}.
+\end{equation}
+We shall use the following consequences of the bounds in
+Chapter~\ref{S:power-speed}. They hold for all large $t$.
+Throughout this section we suppress the dependence of
+constants and starting times on the fixed fraction $\alpha$,
+also in the moment bounds. Constants may depend on $\theta$.
+Let $R_t$ be the largest $|x|$ among the initial sites of all
+maximizers to zero from the flat start.
+\begin{align}
+  \cellvar(t)&\le C t^{1-\delta}\quad\text{for some }\delta>0,
+  \label{E:fixed-save}\\
+  B&\le C_\theta t^\theta(1+\meanabs(t)),\qquad
+  \sup_{s\ge t}\E|\nabla H_s(0)-\nabla H_t(0)|\le C_\theta h,
+  \label{E:fixed-ages}
+\end{align}
+\begin{equation}\label{E:fixed-age-tail}
+  \mathbb{P}\{|H_t(0)-tv(0)|+hR_t>zB\}
+  \le C_\theta e^{-c_\theta z}\qquad(z\ge1).
+\end{equation}
+By~\eqref{E:power-upper} we have \eqref{E:fixed-save}
+with $\delta=2\gamma$ and constant $C\alpha^{-2\gamma}$.
+
+Take $u = 0$ and $T=\alpha t$ in~\eqref{E:power-horizon}.
+By symmetry and~\eqref{E:power-physical-gap},
+\[
+  T\stickygap(dx)=dt\kappa(x),\qquad
+  \envelopeheight(T)=dB,\qquad \envelopetilt(T)=dh
+\]
+for all large $t$. Indeed, the change of time in the
+supremum uses $\stickydev_{\alpha s}(0)=d\meanabs(s)$. By Theorem~\ref{T:line-variance}
+we have $B\le C_{\alpha,\theta}\sqrt t$. Indeed, in~\eqref{E:fixed-age-scale} use $\meanabs(s)\le C_\alpha\sqrt{s}$
+and $\theta < 1/2$. The two cutoffs are
+eventually inactive since $\kappa(x)>0$ for $x > 0$.
+With both ages equal to $T$, the first estimate in~\eqref{E:power-horizon-compare} gives
+\[
+  B\le C_\theta(\alpha t)^\theta(d^{-1}+\meanabs(t)).
+\]
+For any $s \ge t$ use its second estimate at ages $T,\alpha s$.
+The gradients on the sticky clock are $d$ times the physical
+gradients. Dividing by $d$ gives \eqref{E:fixed-ages}.
+
+Take the admissible $K \le C_\theta$ of
+Lemma~\ref{L:power-multiplier}. At the horizon $T$ we have
+$D_T=KdB$ and $h_T\ge dh$. Use \eqref{E:power-horizon-path}
+and the lower tail just after it in Lemma~\ref{L:power-two-choices},
+with $r=\suffixage=T$ and $J=\{0\}$. The centred path score on the
+sticky clock is $d(Q-tv(0))$ for physical reward $Q$. Thus,
+except with probability at most $C_\theta e^{-c_\theta z}$,
+\[
+  tv(0)-H_t(0)\le KzB,\qquad
+  Q-tv(0)+\tfrac12 h|x-\xi|\le KzB
+\]
+for every path from any initial site $x$ to zero,
+where $\xi=\xi_T T$ is deterministic. By reflection the
+same probability bound holds with $-\xi$. Require both
+estimates. On a maximizing path use
+$\max\{|x-\xi|,|x+\xi|\}\ge|x|$. We get
+$|H_t(0)-tv(0)|\le KzB$ and $hR_t\le4KzB$. Changing the
+constants gives \eqref{E:fixed-age-tail} for all $z\ge1$.
+
+\begin{proposition}[Stationary increments at zero]\label{P:fixed-stationary}
+  The gradients from flat data converge locally in first
+  mean on the common clocks to stationary gradients.
+  Each limiting gradient has mean zero. Let $P$ be the profile
+  with these gradients and $P(0)=0$. Evolve $P$ for any fixed
+  time on independent fresh clocks with independent marks, using
+  Lemma~\ref{L:graphical} for real profiles as in
+  Section~\ref{S:step-motion}. Its gradients retain their joint
+  law. Moreover,
+  \begin{equation}\label{E:fixed-rough}
+    c\sqrt \pairdist\le\E|P(\pairdist)|\le\|P(\pairdist)\|_q\le C_q\sqrt \pairdist
+    \qquad(\pairdist\ge1,\ 1\le q<\infty).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  As above, $h\to0$ and $t\kappa(h)=B$ for all large $t$.
+  The estimate
+  \eqref{E:fixed-ages} makes each bond Cauchy in first mean.
+  The limit is translation invariant with mean zero.
+  We check invariance under fresh clocks, then pass the
+  spatial estimates to the limit.
+
+  \medskip
+  \noindent\textit{Step 1.~}Run for a further fixed duration $s$ on
+  fresh marked clocks. By~\eqref{E:composition} this gives the
+  law at age $t + s$. Pin the input at zero, which leaves output
+  gradients unchanged. Fix a finite set $F$ containing both ends
+  of each output bond in question. Then
+  \[
+    A_n=\{\max_{x\in F} D_x(0,s)<n\},\qquad
+    \mathbb{P}(A_n^c)\le |F|(24s)^n/n!
+  \]
+  by~\eqref{E:chain-bound}. On $A_n$, Lemma~\ref{L:graphical}
+  needs only the input heights within $4n$ of $F$.
+  The event depends only on the fresh clocks.
+
+  For fixed $n$ those pinned heights converge in first
+  mean to the corresponding values of $P$. Pass to the
+  limit in the finite maxima by continuity and then let
+  $n$ increase. Thus, the output gradients have the limiting law.
+
+  \medskip
+  \noindent\textit{Step 2.~}For fixed $\pairdist$,
+  \[
+    -X_\pairdist=\sum_{i=0}^{\pairdist-1}\nabla H_t(i)\longrightarrow P(\pairdist)
+    \quad\text{in }L^1 .
+  \]
+  Take an almost surely convergent subsequence and apply
+  Fatou's lemma to~\eqref{E:fixed-moments} for the upper bound.
+
+  Fix $\pairdist\ge2$. By~\eqref{E:fixed-save} all distances
+  $1,\ldots,\pairdist-1$ are in the range of~\eqref{E:fixed-increment}
+  for large $t$. Summing gives $\E X_\pairdist^2\ge2c_\alpha(\pairdist-1)$.
+  By H\"older's inequality and~\eqref{E:fixed-moments} at $q = 4$,
+  \[
+    \E|X_\pairdist|\ge\frac{(\E X_\pairdist^2)^{3/2}}{(\E X_\pairdist^4)^{1/2}}
+    \ge c\sqrt \pairdist .
+  \]
+  Since $\E|X_\pairdist|\to\E|P(\pairdist)|$, the lower bound passes to the limit.
+  For $\pairdist=1$ use
+  $\E|P(2)|\le2\E|P(1)|$ by stationary increments.
+  This proves Proposition~\ref{P:fixed-stationary}.
+\end{proof}
+
+For two positive quantities write $f(t)\doteq g(t)$ if
+$\log(f(t)/g(t))=o(\log t)$ as $t \to \infty$. When another
+range is given, the error is uniform over that range.
+We keep $\alpha$ and the moment order fixed.
+
+For Theorem~\ref{T:fixed-scale} we compare the starting sites
+of paths chosen at two outputs.
+
+A common start has two uses. Its distance from one of the
+outputs bounds the scale of the motion from below. The
+same event also gives a lower bound for a height difference.
+
+\begin{prooflemma}[A spatial bound from a common start]\label{L:fixed-same-start}
+  Select parents with the same fixed priority as in
+  Section~\ref{S:power-paths}. For $t\ge2$ and an integer
+  $2 \le m \le t$ let $E_m$ be the event that zero and $m$
+  select the same initial site from a flat start. Then
+  \[
+    \E|X_m|\ge\frac{c\sqrt m}{\logsize(t)^2}
+    \big(\mathbb{P}(E_m)-Ct^{-3}\big),\qquad \logsize(t)=\log(2+t).
+  \]
+\end{prooflemma}
+
+\begin{proof}
+  Sum \eqref{E:power-tie} over distances $1,\ldots,m-1$
+  and integer prices $|\pricephys|\le\sqrt m$.
+  On $E_m$ all intermediate sites have the same selected
+  start by order. This gives $\mathcal{C}_i$ of
+  Lemma~\ref{L:power-tie} for every $1 \le i < m$. A common
+  maximizing initial site suffices here, even if the paths
+  have not met by half time. At each price the sum telescopes
+  to at most $\E|X_m|$. Taking $M = 3$ in Lemma~\ref{L:power-tie}
+  gives, with $\logsize(t)=\log(2+t)$,
+  \[
+    C\sqrt m\,\E|X_m|\ge
+    \frac{c}{\logsize(t)^2}\left[(m-1)(\mathbb{P}(E_m)-Ct^{-3})
+    -\sum_{i=1}^{m-1}\mathbb{P}\{|X_i|>\sqrt m\}\right].
+  \]
+  By Markov's inequality and monotonicity of
+  $\E|X_i|=2U_i(0)$ in Lemma~\ref{L:power-competition},
+  \[
+    \sum_{i=1}^{m-1}\mathbb{P}\{|X_i|>\sqrt m\}\le\sqrt m\,\E|X_m|.
+  \]
+  Move this term to the left and use $m - 1 \ge m/2$.
+  This proves Lemma~\ref{L:fixed-same-start}.
+\end{proof}
+
+\begin{proof}[\proofmark{fixed-scale}Proof of Theorem~\ref{T:fixed-scale}]
+  We bound $1/h$ from above using the stationary profile
+  and from below using common starts. This locates the
+  fixed point in~\eqref{E:fixed-inverse}.
+
+  \medskip
+  \noindent\textit{Step 1.~}Set $\meanabs=\meanabs(t)$ and
+  $V=\cellvar(t)$. Theorem~\ref{T:fixed-gain}
+  gives $\meanabs\ge c t^{1/4}$. Integrating
+  \eqref{E:fixed-age-tail} and using~\eqref{E:fixed-ages}
+  gives, for every fixed $q\ge1$,
+  \begin{equation}\label{E:fixed-age-norm}
+    \meanabs\le\|H_t(0)-\E H_t(0)\|_q
+    \le C_{q,\theta}B\le C'_{q,\theta}t^\theta \meanabs .
+  \end{equation}
+  In particular, $\meanabs\doteq\sqrt V$ by taking $\theta$
+  arbitrarily small after the time limit.
+
+  Put $\envelopereach=B/h$. This is the width $\envelopereach(T)$ in~\eqref{E:power-horizon} at $T=\alpha t$ and $u = 0$.
+  By Proposition~\ref{P:fixed-stationary}
+  and~\eqref{E:fixed-ages} on the $\pairdist$ bonds,
+  \[
+    c\sqrt \pairdist\le\E|P(\pairdist)|\le2\meanabs+C_\theta \pairdist h .
+  \]
+  Take $\pairdist=\lceil D \meanabs^2\rceil$ with $c\sqrt D\ge4$.
+  Thus, $1/h\le C_\theta \meanabs$. For the opposite bound
+  we compare $\envelopereach$ with the displacement of a winning path.
+
+  \medskip
+  \noindent\jumpmark{step.T-fixed-scale.2}\textit{Step 2.~}Select parents as in
+  Lemma~\ref{L:fixed-same-start}. Write $Y$ for the initial
+  site selected at zero, and $E_m$ for the same event of
+  a common start at any distance $m\ge1$.
+  For $p(z)=\mathbb{P}(H_t(0)>z)$ put
+  \[
+    \mathcal{I}=\int_0^\infty\sqrt{p(z)(1-p(z))}\,dz.
+  \]
+  By~\eqref{E:fixed-age-tail}, $\mathcal{I}\le C_\theta B$, integrating
+  on both sides of $tv(0)$. Write $D(z)$ for the probability
+  that just one of $H_t(0),H_t(m)$ exceeds $z$. On
+  $E_m^c$ the selected paths have disjoint sets of used
+  launches, since they agree after meeting. By
+  Lemma~\ref{L:power-disjoint} the probability that both
+  exceed $z$ is at most $p(z)^2+\mathbb{P}(E_m)$. Hence, with
+  $p=p(z)$,
+  \[
+    2p(1-p)-D(z)\le2\min\{\mathbb{P}(E_m),p(1-p)\}
+    \le2\sqrt{\mathbb{P}(E_m)p(1-p)} .
+  \]
+  The integral of $D$ is $\E|X_m|$. The integral of
+  $2p(1-p)$ is the expected absolute difference of two
+  independent copies of $H_t(0)$, at least $\meanabs$ by Jensen's
+  inequality. We obtain
+  \begin{equation}\label{E:fixed-meet-lower}
+    \meanabs-\E|X_m|\le2\mathcal{I}\sqrt{\mathbb{P}(E_m)} .
+  \end{equation}
+
+  Take $m_0=\lfloor c_1 \meanabs^2\rfloor$ for small $c_1 > 0$.
+  By~\eqref{E:fixed-cost} and the first bond bound,
+  $\E|X_m|\le C\sqrt m\le \meanabs/2$ for $1 \le m \le m_0$.
+  Therefore, $\mathbb{P}(E_m)\ge c_\theta t^{-2\theta}$
+  throughout this range. A common start requires a
+  displacement of at least $m/2$ at one of the two
+  terminals. By translation and~\eqref{E:fixed-age-tail},
+  \[
+    c_\theta \meanabs^2 t^{-2\theta}\le
+    \tfrac14m_0\mathbb{P}(E_{m_0})\le\E|Y|\le C_\theta \envelopereach .
+  \]
+  For the last inequality use $|Y|\le R_t$ and integrate
+  the tail with $B/h=\envelopereach$.
+
+  \medskip
+  \noindent\textit{Step 3.~}We have $\meanabs\le B\le C_\theta t^\theta \meanabs$. Thus,
+  \[
+    \frac1h=\frac \envelopereach B
+    \ge\frac{c_\theta \meanabs^2t^{-2\theta}}{C_\theta t^\theta \meanabs}
+    =c'_\theta \meanabs t^{-3\theta},
+    \qquad \frac1h\le C_\theta \meanabs .
+  \]
+  The decreasing function $y\mapsto t\kappa(1/y)$ takes
+  $1/h$ to $B$. Its fixed point lies between the two in
+  either order. Letting $\theta$ be arbitrarily small
+  proves $V\doteq b(t)^2$. Among the spatial estimates,
+  the inversion uses directly only the second moment bound
+  and the stationary first moment bound.
+
+  \medskip
+  \noindent\textit{Step 4.~}By~\eqref{E:fixed-save}, $m_0 \le t$
+  for large $t$. Combine \hyperlink{jump.step.T-fixed-scale.2}{Step~2} with Lemma~\ref{L:fixed-same-start}
+  to obtain
+  \[
+    \E|X_m|\ge c_\theta\sqrt m\,t^{-2\theta}/\logsize(t)^2
+    \qquad(2\le m\le m_0).
+  \]
+  For $m = 1$ use
+  Proposition~\ref{P:fixed-stationary} and convergence
+  in first mean. For $m > m_0$ use monotonicity again.
+  Since $\sqrt{m_0}\ge c_\theta\sqrt V\,t^{-\theta}$,
+  this proves the lower estimate of~\eqref{E:fixed-scale}
+  by taking $\theta$ arbitrarily small. For the upper estimate
+  use \eqref{E:fixed-moments} and twice the centred norm
+  in~\eqref{E:fixed-age-norm}.
+
+  Finally, with $x = 1/b(t)$,
+  \[
+    \frac{2\log b(t)}{\log t}
+    =\frac{2}{1+\log\kappa(x)/\log x}.
+  \]
+  Every sufficiently small $x > 0$ occurs as $t$ increases.
+  This gives \eqref{E:fixed-exponents}, reversing the lower
+  and upper limits. Theorem~\ref{T:fixed-gain} excludes
+  $q_{\kappa,+}>3$ and~\eqref{E:fixed-save} excludes $q_{\kappa,-}\le1$.
+  This proves Theorem~\ref{T:fixed-scale}.
+\end{proof}
+
+\begin{remark}[A test at zero slope]\label{R:fixed-exponent}
+  By Theorem~\ref{T:fixed-scale}, the lower variance
+  exponent is at least $2/3$ exactly
+  when, for every $\epsilon > 0$, there is $c_\epsilon > 0$
+  such that $\kappa(x)\ge c_\epsilon x^{2+\epsilon}$
+  for all sufficiently small $x > 0$. Indeed, the latter
+  says $q_{\kappa,+}\le2$, since $\log x<0$. Theorem~\ref{T:power-velocity}
+  alone does not decide the case of zero velocity.
+  Theorems~\ref{T:fixed-comparison}
+  and~\ref{T:tt-order} give $\kappa(x)\asymp x^2$ as $x\downarrow0$
+  for each fixed $0<\alpha\le1$. Thus, $q_{\kappa,-}=q_{\kappa,+}=2$.
+  The exponents alone would give only $V_\alpha(t)=t^{2/3+o(1)}$
+  by Theorem~\ref{T:fixed-scale}.
+\end{remark}
+
+\begin{corollary}[The number of descendants]\label{C:fixed-ancestors}
+  Use the same parent rule as in the proof of
+  Theorem~\ref{T:fixed-scale}. Let $Y$ denote the initial
+  site selected at zero. Let $\widehat{d}_t$ count all
+  terminals selecting the initial site zero, and $d_t$
+  all terminals having zero as a maximizing initial site,
+  including ties. Both counts can be zero. Then for each
+  $q > 1$,
+  \begin{equation}\label{E:fixed-ancestors}
+    \|Y\|_q\doteq(\E\widehat{d}_t^q)^{1/(q-1)}
+    \doteq(\E d_t^q)^{1/(q-1)}\doteq V_\alpha(t).
+  \end{equation}
+  The assertion for $Y$ also holds at $q = 1$.
+\end{corollary}
+
+\begin{proof}
+  Keep $m_0,E_m,\envelopereach$ from the proof of Theorem~\ref{T:fixed-scale}.
+  Write $Y_i$ for the initial site selected at terminal
+  $i$. By translation as in~\eqref{E:power-mass},
+  \[
+    \mathbb{P}(E_m)=\sum_{i\in\Z}\mathbb{P}(Y_i=Y_{i+m}=0)
+    =\E(\widehat{d}_t-m)_+ .
+  \]
+  The last equality counts pairs at distance $m$ in the
+  interval of terminals selecting zero. Thus,
+  $\E\widehat{d}_t^q\ge m_0^{q-1}\mathbb{P}(E_{m_0})$.
+  Together with $\widehat{d}_t\le d_t$ this gives the lower
+  estimates by taking $\theta$ arbitrarily small. The proof
+  of the theorem already bounds $\E|Y|$ from below.
+  By~\eqref{E:fixed-age-tail},
+  $\|Y\|_q\le\|R_t\|_q\le C_{\theta,q}\envelopereach$.
+
+  Now include all ties. Write $D$ for the set counted by
+  $d_t$ and $S_i$ for the set of all maximizing initial
+  sites at terminal $i$. For any even nonnegative $f$,
+  translation gives
+  \[
+    \E\sum_{i\in D}f(i)
+    =\sum_{i\in\Z} f(i)\mathbb{P}(0\in S_i)
+    =\E\sum_{x\in S_0} f(x).
+  \]
+  Use $f(x)=(1+|x|)^{q-1}$. By Lemma~\ref{L:fixed-count}
+  at $r=t,h=1$ and Cauchy--Schwarz,
+  \[
+    \E\sum_{x\in S_0} f(x)
+    \le \E\big[N_t(1)(1+R_t)^{q-1}\big]
+    \le C_{\theta,q}(1+\envelopereach)^{q-1}.
+  \]
+  The sum on $D$ is at least $c_q d_t^q$, by filling the
+  positions nearest zero first. This uses only distinct
+  integers and requires no interval property for $D$.
+  Since $\envelopereach\le C_\theta t^\theta \meanabs^2$
+  and $\meanabs^2\le V_\alpha(t)$, letting $\theta$ decrease to zero
+  proves the upper estimates. This proves
+  Corollary~\ref{C:fixed-ancestors}.
+\end{proof}
+
+\section{Stationary laws for one-cell E}\label{S:fixed-limits}
+
+We apply the spatial bounds to the hypotheses of
+Chapter~\ref{S:discrepancy}. A reader interested in the exponent
+can go on to Section~\ref{S:fixed-comparison}. Take $\alpha = 1$,
+so physical time and sticky time agree and $g_1 = v$. Use
+$I=(-U,U)$ with $0<U<\min(1,\convexradius/2)$ for $\convexradius$ as in
+Proposition~\ref{P:power-strict}.
+For the stationary distribution problem see
+Chatterjee~\cite{chatterjee:21:existence} and Chapter~\ref{S:neighbours}.
+For the zero slope compare Section~6 of the all-sticky
+draft~\cite{ballistic-kpz:26:draft}.
+
+\begin{proposition}[Attaining a small tilt]\label{P:fixed-laws}
+  For each $u \in I$ there is a unique law $\pi_u$ attaining $u$
+  in the sense of~\eqref{E:attained-tilt}. It is mixing
+  under spatial shifts. The invariant ring laws of
+  Lemma~\ref{L:past-letter} with totals $\lfloor Lu\rfloor$
+  converge locally to $\pi_u$ as $L \to \infty$. For the
+  profile $h$ pinned at zero and every fixed $q\ge1$,
+  \[
+    \sup_{u\in I}\E_{\pi_u}|h(1)|^q<\infty .
+  \]
+\end{proposition}
+
+\begin{proof}
+  Proposition~\ref{P:power-strict} gives strict convexity on $I$.
+  Thus, the argument for the second alternative in the proof of
+  Lemma~\ref{L:past-limit} gives tightness of the ring laws
+  and shows that every local limit attains $u$. This part
+  uses no estimate on the effect of a past launch.
+  Lemma~\ref{L:initial-covariance} gives uniqueness and mixing.
+  Different tilts give distinct laws since the means differ.
+
+  To bound the moments, start on the line at heights
+  $\lfloor ui+\Theta\rfloor$, $i\in\Z$, with $\Theta$ uniform
+  on $[0,1)$ and independent of the clocks. Write $F_t(i)$ for
+  the resulting height. The gradients are stationary in space
+  since translating the start adds a constant to the phase
+  modulo one. By order and vertical translation,
+  $|F_t(i)-H_t^u(i)|\le1$. Thus,
+  \[
+    |F_t(m)-F_t(0)-um|\le |G_t(u,m)-G_t(u,0)|+2 .
+  \]
+  Apply \eqref{E:power-spatial} to the right side.
+
+  At distance one we get the moment bounds uniformly in age,
+  hence tightness on every finite set. Average over ages from
+  zero to $T$ and take a local limit as $T \to \infty$. It is
+  invariant by the time shift in the proof of
+  Lemma~\ref{L:gradient-limits}. Use Lemma~\ref{L:graphical}
+  to restrict each search to a finite interval before passing
+  to the limit. The gradients are integer. By truncation the
+  moment bounds pass to the limit, as does
+  \[
+    \frac1\pairdist\E|h(\pairdist)-u\pairdist|\le\eta+\frac{C_\eta+2}{\pairdist}
+    \qquad(\eta>0,\ \pairdist\ge1).
+  \]
+  Let $\pairdist$ increase and then $\eta$ decrease to zero. Thus,
+  the limit attains $u$ and is $\pi_u$.
+  This proves Proposition~\ref{P:fixed-laws}.
+\end{proof}
+
+\begin{proposition}[The spatial bounds at zero]\label{P:fixed-zero}
+  From the flat start the gradient law at a uniform age in
+  $[0,T]$ converges locally to $\pi_0$ as $T \to \infty$.
+  With $h$ pinned at zero, for $\pairdist\ge1$ and $1 \le q < \infty$,
+  \[
+    \|h(\pairdist)\|_{L^q(\pi_0)}\le C_q\sqrt \pairdist,\qquad
+    \Var_{\pi_0}h(\pairdist)\ge 2c(\pairdist-1),\qquad
+    \E_{\pi_0}\max_{|z|\le \pairdist}|h(z)|^4\le C \pairdist^2 .
+  \]
+  In particular, the centred test \eqref{E:past-centred}
+  fails at zero without assuming \bookcond{H2}.
+\end{proposition}
+
+\begin{proof}
+  Lemma~\ref{L:power-invariant} and
+  Proposition~\ref{P:power-strict} give tightness and
+  attainment at zero for every local limit. Use
+  Proposition~\ref{P:fixed-laws} to identify the limit.
+
+  The bound on the $L^q$ norm passes from~\eqref{E:fixed-moments} by truncation. In particular, the
+  fourth moment bound at each fixed $\pairdist$ gives uniform
+  integrability of $X_\pairdist^2$ over the ages.
+  Theorem~\ref{T:power-upper} gives $t/(1+V_1(t))\to\infty$.
+  Thus, for fixed $\pairdist\ge2$, \eqref{E:fixed-increment} applies
+  at $1,\ldots,\pairdist-1$ for all sufficiently large $t$. Sum to
+  get $\E X_\pairdist^2\ge2c(\pairdist-1)$ since $A_1\ge0$. Average over
+  ages and pass to the limit. Since $\E_{\pi_0}h(\pairdist)=0$,
+  this proves the variance bound. By Remark~\ref{R:past-chain}
+  it excludes \eqref{E:past-centred} since $\pi_0$ attains zero.
+  No passage of second moments from the rings is needed.
+
+  On $[0,2^k]$ the largest absolute increment over the
+  $2^{k-j}$ consecutive dyadic intervals of length $2^j$ has
+  $L^4$ norm at most $C2^{(k-j)/4}2^{j/2}$ by stationary
+  increments. Each $h(z)$ on this interval is a sum using
+  at most one such increment at each level. Sum the norms
+  over $0 \le j \le k$ to get $C2^{k/2}$. Apply the same
+  bound on the negative half and round $\pairdist$ up to a power
+  of two.
+  This proves Proposition~\ref{P:fixed-zero}.
+\end{proof}
+
+Together with mixing this gives \bookcond{H1} at zero, and the variance
+bound gives the spatial part of \bookcond{H4} there. This argument alone
+gives neither the spatial bounds on a whole interval nor the
+speed inequality of \bookcond{H4}. For the order of the speed increment
+at zero see Remark~\ref{R:fixed-exponent}.
+
+\begin{proposition}[The two speed tests near zero]\label{P:fixed-speed-tests}
+  Both tests in Remark~\ref{R:past-speed} hold on $I$.
+\end{proposition}
+
+\begin{proof}
+  Fix a nontrivial interval $[x-h,x+h]\subset I$ with rational
+  endpoints. For the first test, pass to the limit in the three
+  ring speeds by~\eqref{E:score-bias} and use the strict midpoint
+  inequality of Proposition~\ref{P:power-strict}.
+
+  For the second test use the notation of
+  Remark~\ref{R:past-speed}. Let $N_T$ count the reachable
+  starts. Each end of the interval in Lemma~\ref{L:second-path}
+  advances at rate one. Hence, $\E N_T^2\le C(1+T)^2$, without
+  requiring independence of the ends. Put
+  $H=\max_y(P_T(y)+xy)=H_T^x(0)=G_T(x,0)$. For large $T$,
+  Cauchy--Schwarz and~\eqref{E:power-score-mgf} give
+  \[
+    \begin{aligned}
+      \exp\{\sqrt T(B_T(x)-l_T(x))\}
+      &\le\E[N_T e^{(H-\E H)/\sqrt T}]\\
+      &\le(\E N_T^2)^{1/2}
+      (\E e^{2(H-\E H)/\sqrt T})^{1/2}
+      \le C(1+T).
+    \end{aligned}
+  \]
+  By~\eqref{E:score-deficit}, $l_T(x)\to v(x)$.
+  Since $B_T(x)\ge l_T(x)$, also $B_T(x)\to v(x)$.
+  Thus, $l_T(x-h)+l_T(x+h)>2B_T(x)$ for all sufficiently
+  large $T$ by strict convexity. The choice of $T$ can depend
+  on the interval.
+  This proves Proposition~\ref{P:fixed-speed-tests}.
+\end{proof}

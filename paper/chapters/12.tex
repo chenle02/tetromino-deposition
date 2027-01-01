@@ -1,0 +1,563 @@
+\chapter{Predicting the height of a growing surface}\label{S:prediction}
+
+\noindent\emph{Preparations for the simulation campaign are under way. The
+simulation program is in the final stages of certification. No
+campaign runs have begun, and this book contains no campaign
+data. We will include the results in a later version once the
+campaign is complete. Subject to validation and approval to
+start the runs, we expect to add the results in the spring of
+2027. This is an estimate.}
+
+Can measurements taken after the width has settled predict the
+height of a surface that is still roughening? Measure the speed
+and the width on rings of several circumferences. The two fits
+give a candidate scale and sign for the fluctuations. Test the
+prediction on an independent sample grown from the empty
+substrate.
+
+For interacting jars, Chapters~\ref{S:speeds} and~\ref{S:saturation}
+give the ring speed and the saturation of the width. For one
+cell on the line with a flat start and fixed $0<\alpha\le1$,
+Theorem~\ref{T:goe-flat} gives the limiting one-point law.
+Its scale follows from two limits on the ring. How well
+can we estimate it from fits at finite sizes?
+
+The factors in the prediction come from the scaling of Family and
+Vicsek~\cite{family.vicsek:85:scaling}, the calibration described by
+Takeuchi~\cite[Eqs.~(51)--(58)]{takeuchi:18:appetizer} and the flat
+reference law reported by Pr\"ahofer and Spohn~\cite{prahofer.spohn:00:universal}.
+For general jars the relation between the two limiting
+coefficients and the law on the line is a hypothesis about
+Kardar--Parisi--Zhang (KPZ) scaling.
+
+\readinghead{A first reading}
+Start with the two clocks in~\eqref{E:mass-clock}. At fixed
+count the observation time $\ringage$ of Chapter~\ref{S:rc-chapter}
+is $\counttime=n/L$. For pieces of common area $\bar{a}$ the mass
+per column is $m=\bar{a}\counttime$.
+Read the proposed fits \eqref{E:width-fit} and~\eqref{E:velocity-fit} together. Figure~\ref{F:prediction-units}
+shows how they would set the scale and sign of a height in
+a fresh run. Keep Table~\ref{Tab:flat-reference} beside the
+moment predictions in~\eqref{E:flat-moments}.
+
+\section{One clock for the comparison}\label{S:mass-clock}
+
+\paragraph*{Definitions.}
+On an admissible ring of $L$ columns, let $G_i$ be the piece
+at the $i$th launch. After $n$ launches from the empty start
+write
+\begin{equation}\label{E:mass-clock}
+  \counttime=\frac nL,\qquad m=\frac1L\sum_{i=1}^n|G_i| .
+\end{equation}
+Thus, $\counttime$ counts launches per column and $m$ counts deposited
+cells per column. The mean height $\bar{H}$ in~\eqref{E:spatial-width} also counts empty space below the tops.
+The edge-first example in Chapter~\ref{S:fluctuations} shows
+how this happens. Stopping at a specified mean height is a
+hitting-time rule, generally with a random launch count.
+
+\paragraph*{Changing units (conditional on constant area).}
+The common area is the mean area $\bar{a}$ in~\eqref{E:jar-means}.
+Then $m=\bar{a}\counttime$ exactly. For a jar
+of tetrominoes $\bar{a}=4$, and for single cells $\bar{a}=1$.
+Lemma~\ref{L:ring-speed} gives, in mass units,
+\begin{equation}\label{E:mass-speed}
+  \lim_{n\to\infty}\frac{H_L^{[n]}(x)}{m}
+  =v_L^{(m)}=\frac{v_L}{\bar{a}}
+\end{equation}
+almost surely and in $L^1$ at each column. The superscript
+$(m)$ indicates units. For unequal areas the mass at fixed
+count can fluctuate. Replacing each $|G_i|$ by its mean in~\eqref{E:mass-clock} would lose that randomness.
+
+At deterministic Poisson time $t$ the expected count is $Lt$.
+Even when all areas agree, matching $\counttime$ to $t$ only matches
+the mean count. Chapter~\ref{S:lower-bound} accounts for the
+extra variance from the random count. For the proposed comparison
+at a common mass, write $H$ for the marginal height.
+Centre it by subtracting a deterministic speed times $m$.
+Subtracting the instantaneous $\bar{H}$ would remove the mean
+correction we wish to measure.
+
+\paragraph*{Two quantities for calibration.}
+Fix $p > 0$. First hold $L$ fixed. By Lemma~\ref{L:stationary-width}
+the relative profile has a unique stationary law $\pi_L$ and
+\[
+  \E W_{\rm sat}^2(L):=\int W^2\,d\pi_L
+  =\lim_{n\to\infty}\E W^2(H_L^{[n]}).
+\]
+Absolute heights keep growing. Now compare their speeds as
+$L$ grows. For pieces of common area $\bar{a}$, divide the speeds
+in~\eqref{E:flat-bias} by $\bar{a}$ to obtain
+\begin{equation}\label{E:mass-bias}
+  v_\infty^{(m)}=\frac{v(0)}{\bar{a}},\qquad
+  |v_L^{(m)}-v_\infty^{(m)}|
+  \le\frac{C_\mu}{\bar{a}}\sqrt{\frac{\log(2+L)}L}
+  \qquad (L\ge6).
+\end{equation}
+For every $L\ge3$ larger than all widths, $p > 0$ gives
+$v_L^{(m)}-v_\infty^{(m)}<0$ by Theorem~\ref{T:ring-sign}.
+
+Krug, Meakin and Halpin-Healy
+\cite[Eqs.~(13)--(15)]{krug.meakin.ea:92:amplitude} express
+the stationary width and the speed correction for the periodic
+KPZ equation in terms of the spatial amplitude and the
+curvature of the speed. For one cell at fixed $\alpha=p>0$,
+take time to infinity first. Propositions~\ref{P:rc-speed-limit}
+and~\ref{P:rc-bridge} give
+\[
+  L(v(0)-v_L)\longrightarrow\Lambda D/2,\qquad
+  \E W_{\rm sat}^2(L)/L\longrightarrow D/12
+  \qquad(L\to\infty),
+\]
+with $D$ and $\Lambda$ as in~\eqref{E:intro-step-variance}
+and~\eqref{E:intro-response}. For general interacting jars
+even the two orders remain open.
+
+\section{From spatial differences to a width}\label{S:spatial-amplitude}
+
+%
+%
+%
+\paragraph*{The amplitude (heuristic for general jars).}
+Here $A$ denotes a spatial amplitude. We follow Takeuchi's
+account of the procedure of Krug and coworkers. Takeuchi
+\cite[Eq.~(51)]{takeuchi:18:appetizer} measures $A$ through the mean
+squared height difference,
+\begin{equation}\label{E:local-amplitude}
+  C_{\rm h}(\seplag,t)
+  =\E[(h(x+\seplag,t)-h(x,t))^2]\simeq A\seplag .
+\end{equation}
+The separation should be large on the lattice scale and small
+compared with the correlation length. This probes a sum of
+successive slopes. Correlations between slopes can therefore
+enter $A$ even if the variance of a single slope is known.
+For the stationary profile of a single cell on the line,
+at fixed $\alpha>0$, the limit of the mean square divided by
+the separation is precisely $D$ in~\eqref{E:intro-step-variance}.
+
+%
+%
+\paragraph*{The noise convention (imported).}
+For stationary one-dimensional KPZ, Barab\'asi and Stanley
+\cite[p.~275, Eq.~(25.13)]{barabasi.stanley:95:fractal}
+write the mean squared height difference as $C^2(\seplag)=(D_{\rm noise}/\laplacecoef)\seplag$.
+Here $\laplacecoef$ is the coefficient of the Laplacian. Their noise covariance
+is $2D_{\rm noise}\delta(x-x')\delta(t-t')$
+\cite[p.~41, Eq.~(4.9), and p.~58, text after Eq.~(6.4)]{barabasi.stanley:95:fractal}.
+Writing $D_{\rm cov}=2D_{\rm noise}$ for the full covariance coefficient
+gives $D_{\rm cov}/(2\laplacecoef)$ as the coefficient of $\seplag$.
+Identifying this slope with $A$ in~\eqref{E:local-amplitude}
+is heuristic for our jars.
+
+%
+%
+%
+\paragraph*{A Gaussian benchmark (imported).}
+Majumdar and Comtet
+\cite[Eqs.~(1)--(2), the discussion after (2) and Eq.~(11)]{majumdar.comtet:04:exact}
+study the Edwards--Wilkinson equation on a circle of length $L$,
+\[
+  \partial_t H=\partial_x^2 H+\eta,\qquad
+  \E[\eta(x,t)\eta(x',t')]=2\delta(x-x')\delta(t-t'),
+\]
+with centred Gaussian white noise. In stationarity the relative
+height has the law of a standard Brownian bridge on $[0,L]$
+with its spatial mean subtracted. The slope covariance is
+$\delta(x-x')-1/L$. In these units $A = 1$ and the stationary
+mean squared width is exactly $L/12$.
+For continuous periodic random walks, Foltin and coauthors
+\cite[abstract]{foltin.oerding.ea:94:width} compute the law
+of the squared width divided by its mean. For one cell
+at fixed $\alpha>0$, \eqref{E:rc-width-limit} gives the
+limiting law of $W^2/L$ on a large stationary ring through
+a Brownian bridge of variance parameter $D$.
+
+\paragraph*{Why twelve enters (conditional calculation).}
+Suppose the periodic mean squared difference at distance $r$
+has the bridge form $C_L(r)=Ar(1-r/L)$ for $0 \le r \le L$.
+Given a profile $H$, sample two positions $U, V$ independently
+and uniformly over one period. Write a bar for spatial average.
+Expanding the square gives
+\[
+  \E[(H(U)-H(V))^2\mid H]
+  =2\bigl(\overline{H^2}-\bar{H}^2\bigr)=2W^2(H).
+\]
+Now average over the profile. At separation $r$ the mean
+squared difference is $C_L(r)$. Since $V - U$ modulo $L$ is
+uniform, we average $C_L(r)/2$ over one period, first in
+the continuum and then on the integer grid,
+\begin{equation}\label{E:bridge-width}
+  \frac1{2L}\int_0^L C_L(r)\,dr=\frac{AL}{12},\qquad
+  \frac1{2L}\sum_{r=0}^{L-1}C_L(r)=\frac A{12}(L-L^{-1}).
+\end{equation}
+The second calculation samples the same bridge covariance at
+integer separations. It already has a correction of order $1/L$.
+
+\paragraph*{The periodic width fit (heuristic).}
+We use the leading coefficient suggested by~\eqref{E:bridge-width}
+and allow an additive correction, as in the intrinsic width
+prescription of Barab\'asi and Stanley discussed below,
+\begin{equation}\label{E:width-fit}
+  \E W_{\rm sat}^2(L)\simeq \frac{A}{12}L+c_{\rm fit}.
+\end{equation}
+For one cell at fixed $\alpha>0$, \eqref{E:rc-width-moments}
+gives $A=D$ in the leading term. This uses second moments
+over the whole ring. The local relation~\eqref{E:local-amplitude}
+alone cannot give that control. The constant correction is
+a choice of fit. Even for the single cell the limit leaves
+open whether the remainder tends to a constant.
+
+%
+%
+\paragraph*{Intrinsic width (imported).}
+Barab\'asi and Stanley
+\cite[p.~309, Eq.~(A.16), and p.~310]{barabasi.stanley:95:fractal}
+allow a model-dependent intrinsic width $w_i$ independent of $L$.
+Their scaling form for the width $w$ is
+\[
+  w^2(L,t)-w_i^2\sim L^{2\roughness}f(t/L^z),
+\]
+where $\roughness$ and $z$ are the roughness and dynamic exponents.
+For our jars, the idea that $w_i^2$ could contribute to
+$c_{\rm fit}$ in~\eqref{E:width-fit} is heuristic. We leave
+the intercept free.
+
+\section{How the circumference enters the speed}\label{S:periodic-shift}
+
+%
+%
+\paragraph*{The velocity shift (heuristic for general jars).}
+Takeuchi \cite[Eqs.~(52)--(54)]{takeuchi:18:appetizer}
+describes two ways to estimate the nonlinear coefficient,
+both credited there to Krug and coworkers.
+One varies the mean tilt and measures the curvature of the
+asymptotic speed at zero. The other varies the circumference
+at zero tilt. In the latter prescription the difference is
+the speed at finite size minus its limit at infinite size.
+In mass units the proposed leading terms are
+\begin{equation}\label{E:velocity-fit}
+  v_L^{(m)}\simeq v_\infty^{(m)}+\frac \speedfit L,\qquad
+  \speedfit=-\frac{\lambda_{\rm KPZ}A}{2}.
+\end{equation}
+The limit in time at each size comes first. A change of speed
+with age on a growing surface is a separate effect.
+We make no assumption of isotropic normal growth that would
+identify $\lambda_{\rm KPZ}$ with the speed itself.
+
+For a single cell at fixed $0<\alpha\le1$, the mass and
+launch units agree. Proposition~\ref{P:goe-small-slopes}
+gives $v''(0)=\Lambda$. By Proposition~\ref{P:rc-speed-limit}
+the coefficient in~\eqref{E:velocity-fit} is
+$\speedfit=-\Lambda D/2$. Thus the two prescriptions agree
+with $A=D$ from~\eqref{E:rc-width-moments}. For general jars
+the proposed shift remains a hypothesis.
+
+%
+%
+%
+%
+\paragraph*{A positive scale and a separate sign (conditional).}
+Takeuchi \cite[Eqs.~(55)--(56)]{takeuchi:18:appetizer} puts
+the signed coefficient $A^2\lambda_{\rm KPZ}/2$ under the
+cube root in the height formula. We take the positive scale of
+Takeuchi and Sano \cite[Eq.~(12)]{takeuchi.sano:12:evidence}
+and carry the sign separately. Assuming this amplitude relation
+and~\eqref{E:velocity-fit}, with $A > 0$ and $\speedfit\ne0$, gives
+\begin{equation}\label{E:scale-sign}
+  \begin{aligned}
+    \lambda_{\rm KPZ}&=-\frac{2\speedfit}A,\\
+    \Gamma&=\frac{A^2|\lambda_{\rm KPZ}|}{2}=A|\speedfit|,\\
+    \sigma_{\rm fit}&=\operatorname{sgn}(\lambda_{\rm KPZ})
+    =-\operatorname{sgn}(\speedfit).
+  \end{aligned}
+\end{equation}
+Thus, a negative $\speedfit$ gives a positive sign. If $\speedfit=0$ the
+prescription gives zero scale and cannot normalize the height.
+For constant area $\bar{a}$, changing from $\counttime$ to $m=\bar{a}\counttime$ divides
+the speeds, $\speedfit$, $\lambda_{\rm KPZ}$ and $\Gamma$ by $\bar{a}$.
+The spatial amplitude stays fixed and the product of the scale
+parameter and elapsed time is unchanged.
+
+%
+%
+\paragraph*{Measuring the curvature (imported).}
+Barab\'asi and Stanley
+\cite[p.~308, Eq.~(A.13)]{barabasi.stanley:95:fractal}
+propose fitting $v(u)=v(0)+\lambda u^2/2$ to speeds measured
+at different tilts. Their tilt variable $m$ is our $u$.
+For one cell at fixed $0<\alpha\le1$, the quadratic term
+follows from~\eqref{E:goe-small-slopes}. For general jars
+the fit remains heuristic. For constant
+area $\bar{a}$, a curvature $v''(0)$ in launch units becomes $v''(0)/\bar{a}$
+in mass units under $m=\bar{a}\counttime$. For an asymmetric jar the speed may
+also have a linear term in $u$. That term cancels in the symmetric
+difference below.
+
+%
+\begin{lemma}[Sign from the tilt, conditional]\label{L:curvature-sign}
+  For any jar, suppose that $\lambda_{\rm KPZ}$ is the nonzero
+  second derivative at zero tilt of the line speed in matching
+  units. Then $\lambda_{\rm KPZ}>0$.
+\end{lemma}
+
+\begin{proof}
+  Lemma~\ref{L:tilt-dependence} gives convexity of $v(u)$ on
+  the line with Poisson clocks and initial height $ux$ at $x$.
+  Hence, for $h > 0$,
+  \[
+    \frac{v(h)+v(-h)-2v(0)}{h^2}\ge0.
+  \]
+  Its limit is the second derivative when that derivative exists.
+  A positive change of time units preserves the sign, in
+  particular division of the speed by $\bar{a}$ for constant area.
+  The nonzero hypothesis gives strict positivity.
+  This proves Lemma~\ref{L:curvature-sign}.
+\end{proof}
+
+\paragraph*{What the sign check leaves open.}
+Convexity supplies neither a nonzero second derivative nor the
+identification in Lemma~\ref{L:curvature-sign}. The coefficient
+$\lambda_{\rm edge}$ of~\eqref{E:edge-rate} measures how fast a
+reachable set spreads. It gives no measurement of the curvature
+at the origin. A calibration that uses \eqref{E:velocity-fit}
+to infer $\lambda_{\rm KPZ}$ cannot independently test that
+relation.
+
+\section{The flat reference law}\label{S:flat-reference}
+
+%
+%
+%
+\paragraph*{Polynuclear growth (imported).}
+For flat polynuclear growth with unit nucleation rate and unit
+lateral speed, Pr\"ahofer and Spohn
+\cite[Eq.~(3)]{prahofer.spohn:00:universal} report the
+one-point asymptotic law
+\begin{equation}\label{E:flat-png}
+  \frac{H_{\rm PNG}(t)-\sqrt{2}\,t}{(t/\sqrt{2})^{1/3}}
+  \ \Longrightarrow\ \chi_1\qquad (t\to\infty).
+\end{equation}
+This gives a reference variable with a definite normalization.
+
+%
+%
+\paragraph*{The normalization (imported).}
+Let $X_{\mathrm{GOE}}$ have the standard Tracy--Widom law for the Gaussian
+orthogonal ensemble (GOE), with distribution function $F_1$.
+Following Takeuchi and Sano \cite[discussion of the GOE scale]{takeuchi.sano:12:evidence}
+and Takeuchi \cite[Eq.~(44)]{takeuchi:18:appetizer}, we use
+\begin{equation}\label{E:goe-scale}
+  \chi_1=2^{-2/3}X_{\mathrm{GOE}},\qquad
+  \mathbb{P}(\chi_1\le y)=F_1(2^{2/3}y).
+\end{equation}
+In particular, $\Var\chi_1=2^{-4/3}\Var X_{\mathrm{GOE}}$.
+The $F_1$ printed just after (3) in Pr\"ahofer and Spohn
+uses a rescaled argument. Table~\ref{Tab:flat-reference} gives
+their numerical values for $\chi_1$ from Painlev\'e~II
+\cite[Table~I]{prahofer.spohn:00:universal}.
+
+\begin{table}[htbp]
+  \centering
+  \(
+  \begin{array}{cccc}
+    \text{mean}&\text{variance}&\text{skewness}&\text{excess kurtosis}\\
+    -0.76007&0.63805&0.2935&0.1652
+  \end{array}
+  \)
+  \caption[Numerical values for the flat reference law]
+  {Numerical values for the flat reference law $\chi_1$ from
+  the flat column of Table~I of Pr\"ahofer and Spohn~\cite{prahofer.spohn:00:universal}.}
+  \label{Tab:flat-reference}
+\end{table}
+
+The last two entries are the third and fourth cumulants
+divided by the corresponding powers of the standard deviation.
+In particular, the fourth entry subtracts three from the
+standardized fourth central moment.
+
+\paragraph*{Two profiles at time one (imported).}
+Return to the two starts of Section~\ref{S:intro-clocks}.
+For the single seed the profile is zero at the origin and
+$-\infty$ elsewhere. On $\Z$ its exponential is the unit mass
+at zero. The corresponding initial profile for the KPZ fixed
+point is called the \emph{narrow wedge}. For the KPZ equation,
+start the stochastic heat equation from a unit point mass
+at zero and take the logarithm of its solution
+\cite[Section~1.2, Eqs.~(1.2)--(1.3)]{wu:26:kpz}.
+
+Use the Airy processes $\mathcal{A}_1$ and $\mathcal{A}_2$ of
+Matetski, Quastel and Remenik
+\cite[Eqs.~(4.14)--(4.15) and Theorem~4.18]{matetski.quastel.ea:21:kpz},
+with the numbering of arXiv \texttt{1701.00018v3}.
+Each row gives a fixed point profile in law as the output
+position $y$ varies.
+\[
+  \begin{aligned}
+    \text{Seed}\qquad \mathcal{L}(0,0;y,1)
+    &\ \stackrel{\mathrm{law}}{=}\ \mathcal{A}_2(y)-y^2,\\
+    \text{Flat}\qquad \sup_{x\in\mathbb{R}}\mathcal{L}(x,0;y,1)
+    &\ \stackrel{\mathrm{law}}{=}\ 2^{1/3}\mathcal{A}_1(2^{-2/3}y).
+  \end{aligned}
+\]
+At $y = 0$ the first row gives the standard Tracy--Widom
+law for the Gaussian unitary ensemble (GUE). The second
+gives the scaled GOE law $\chi_1$ of~\eqref{E:goe-scale}.
+The standard GUE and GOE laws describe the rescaled largest
+eigenvalue of a complex Hermitian and a real symmetric
+Gaussian matrix, respectively. See Tracy and Widom
+\cite[Section~I.E]{tracy.widom:94:level-spacing}
+and~\cite[Section~VII]{tracy.widom:96:on}.
+
+To see the factor in the flat law, hold the output at zero
+and vary the input. The supremum in the second row then
+has the same law as the maximum of Airy$_2$ minus a
+parabola. Johansson's identity
+\cite[Corollary~1.3]{johansson:03:discrete}, in the form proved
+directly by Corwin, Quastel and Remenik
+\cite[Theorem~1]{corwin.quastel.ea:13:continuum},
+reads (with $4^{1/3}=2^{2/3}$)
+\[
+  \mathbb{P}\!\left(\sup_{x\in\mathbb{R}}
+  \{\mathcal{A}_2(x)-x^2\}\le z\right)=F_1(2^{2/3}z).
+\]
+Moving the output as well requires the joint law of the
+sheet \cite[Remark~4.19 and Example~4.20]{matetski.quastel.ea:21:kpz}.
+Pr\"ahofer and Spohn~\cite[Table~I]{prahofer.spohn:00:universal}
+compare the one-point statistics for curved and flat
+polynuclear growth. For spatial correlations see Sasamoto's
+kernel $\mathcal{K}_1$ for the flat region in exclusion
+\cite[calculation for $x < 0$]{sasamoto:05:spatial}.
+Takeuchi~\cite[Section~6.3]{takeuchi:18:appetizer} includes
+both powers of two in his definition of Airy$_1$.
+
+\paragraph*{A spatial comparison (experimental).}
+Takeuchi and Sano~\cite[Fig.~10]{takeuchi.sano:12:evidence}
+compared spatial covariances of growing liquid-crystal
+interfaces with those of Airy$_2$ for circular fronts and
+Airy$_1$ for flat fronts. They found agreement at late times
+and appreciable finite-time effects for circular fronts.
+In panel (a) their horizontal variable is the separation
+divided by the length $\xi$ in~\eqref{E:growth-window}, in
+their units.
+A comparison at several separations tests information that
+a histogram at one column cannot give.
+
+\paragraph*{The one-column limit for the single cell.}
+For a flat start on the line and fixed $0<\alpha\le1$,
+Theorem~\ref{T:goe-flat} gives the law of $\chi_1$ in~\eqref{E:goe-scale} as the limit of $(H_t(0)-vt)/(\sigma t^{1/3})$,
+where $v$ is the flat speed and $\sigma > 0$ is the scale in that theorem.
+Lemma~\ref{L:goe-lattice} controls distant inputs to the maximum.
+Lemma~\ref{L:goe-compact} gives subsequential limits of passage
+values. The comparison in Section~\ref{S:goe-compare} reduces
+the limit at one point to a flat maximum.
+The first proof in Section~\ref{S:geo-proof} identifies its law
+by Proposition~\ref{P:geo-flat-law}, and the second does so in
+Section~\ref{S:goe-conclusion}.
+Proposition~\ref{P:goe-profile-law} compares whole output
+profiles for one initial profile. Under the extra hypotheses
+of Proposition~\ref{P:goe-field-law}, the rescaled passage
+field converges to the directed landscape in law.
+Corollary~\ref{C:goe-variance} uses tail control to pass to
+the variance. For the separate calculation
+at $\alpha = 1$ see Remark~\ref{R:sticky-outside}.
+
+\section{A prediction before saturation}\label{S:flat-prediction}
+
+\paragraph*{A growth window (heuristic).}
+Fix the spatial amplitude $A$ of~\eqref{E:width-fit} and
+the scale parameter $\Gamma$ of~\eqref{E:scale-sign} from the
+periodic samples. For a surface grown independently from
+the empty substrate, write the height and length scales as
+\begin{equation}\label{E:growth-window}
+  D_m=(\Gamma m)^{1/3},\qquad
+  \xi(m)=\frac{2D_m^2}{A}.
+\end{equation}
+We use the normalization of Takeuchi
+\cite[Eq.~(56)]{takeuchi:18:appetizer}.
+
+%
+%
+\paragraph*{The transient length scale (imported).}
+At wave number $k$, Barab\'asi and Stanley
+\cite[p.~275, Eq.~(25.14)]{barabasi.stanley:95:fractal}
+use the argument $k(\lambda^2 A)^{1/3}t^{2/3}$ in their scaling
+function. For comparison, suppose that $A$ is the slope in
+their Eq.~(25.13). In mass units ($t = m$, $\lambda=\lambda_{\rm KPZ}$),
+\eqref{E:scale-sign} and~\eqref{E:growth-window} then give
+\[
+  k(\lambda_{\rm KPZ}^2 A)^{1/3}m^{2/3}
+  =\frac{k\xi(m)}{2^{1/3}} .
+\]
+The scaling function can absorb this fixed factor. The comparison
+concerns only the dependence on the parameters and remains
+heuristic for our jars.
+
+\paragraph*{The flat prediction (heuristic).}
+We need $m$ large enough for the growth law to apply while
+$\xi(m)\ll L$. At fixed circumference this comparison cannot
+persist indefinitely. In such a window we adapt Takeuchi's
+prescription~\cite[Eqs.~(55)--(58)]{takeuchi:18:appetizer} to the mass
+clock, with the sign convention of Takeuchi and
+Sano~\cite[Eq.~(12)]{takeuchi.sano:12:evidence}. We compare the law of
+\begin{equation}\label{E:signed-flat-height}
+  \sigma_{\rm fit}\,\frac{H-v_\infty^{(m)}m}{D_m}
+\end{equation}
+with the law of $\chi_1$ in~\eqref{E:goe-scale}. The sign enters once.
+
+\input{figures/18-units}
+
+\paragraph*{Moment predictions (conditional).}
+The numerical targets come from Pr\"ahofer and Spohn as
+in Table~\ref{Tab:flat-reference}.
+If the rescaled heights approach this law and their moments
+converge through the orders being compared, the leading
+predictions in the original height units are
+\begin{equation}\label{E:flat-moments}
+  \begin{aligned}
+    \E H &\simeq v_\infty^{(m)}m-0.76007\,\sigma_{\rm fit} D_m,
+    &\Var H &\simeq 0.63805\,D_m^2,\\
+    \operatorname{skew}(H)&\simeq 0.2935\,\sigma_{\rm fit},
+    &\operatorname{excess}(H)&\simeq 0.1652 .
+  \end{aligned}
+\end{equation}
+A negative $\lambda_{\rm KPZ}$ reverses the mean correction and the
+skewness, leaving the variance and excess kurtosis unchanged.
+Convergence in distribution alone would not justify these
+moment comparisons. For one cell on the flat line, fix
+$0<\alpha\le1$. By Theorem~\ref{T:mix-order}, for each
+$1 \le q < \infty$ the $L^q$ norm of $(H_t(0)-vt)/t^{1/3}$
+stays bounded for large $t$. The change from sticky to physical
+units contributes the factor $s^{1/3}/(d t^{1/3})=\alpha^{-1/6}$.
+A comparison on growing rings needs its own moment bounds.
+
+\paragraph*{Questions for the experiment.}
+Sections~\ref{S:sim-periodic} and~\ref{S:sim-prediction} describe
+the calibration and the comparison with the growing surfaces of
+Chapter~\ref{S:growth}. Are the two samples independent?
+Is there a range of masses for which the correlation length
+is small compared with the circumference? No parameter in~\eqref{E:flat-moments} is fitted to those growth moments.
+
+For a single cell at fixed $\alpha = p > 0$, compare the line
+and the ring. On the line from a flat start the standard deviation
+has order $t^{1/3}$ by Theorem~\ref{T:tt-order}. On large rings,
+at a fixed count $n=Lm$, the standard deviation at one column
+has order $m^{1/3}$ for sufficiently large $m\le L^{3/2}$ by
+Theorem~\ref{T:rc-powers}. With the limiting coefficients in
+Propositions~\ref{P:rc-speed-limit} and~\ref{P:rc-bridge},
+\eqref{E:scale-sign} gives
+$\Gamma=D|\speedfit|=\Lambda D^2/2=\sigma^3$
+and the positive sign in Theorem~\ref{T:goe-flat}.
+The symbol $\sigma_{\rm fit}$ in~\eqref{E:scale-sign} denotes
+a sign. How accurately can we estimate the scale from finite
+rings? For interacting jars in general the $1/L$ speed
+correction, the exponent $1/3$ and the flat law are predictions.
+
+\readinghead{The scale and the sign}
+Given the fits and the amplitude relation, \eqref{E:scale-sign}
+gives $\Gamma=A|\speedfit|$ and the sign $-\operatorname{sgn}(\speedfit)$
+when $A > 0$ and $\speedfit\ne0$. The prediction
+\eqref{E:signed-flat-height} concerns a column on a growing
+surface. Can we check the clock, the centring and the sign
+before interpreting a measured height?
+In Chapter~\ref{S:controls} a supported cell gives an exact
+check on both the fraction of empty columns and the squared
+width at fixed count.

@@ -1,0 +1,35 @@
+% Two independent samples, Section 24.1.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \hypersetup{linkcolor=black}
+    \node at (3.1,.61) {\textbf{Calibration}};
+    \node at (10.11,.61) {\textbf{Growth}};
+    \draw (0,0) rectangle (6.2,-3.21);
+    \draw (7.01,0) rectangle (13.21,-3.21);
+    \node[align=center] at (3.1,-.74)
+    {Smaller rings\\[4pt]after saturation};
+    \node[align=center] at (10.11,-.74)
+    {Larger rings\\[4pt]grown from a flat start};
+    \foreach \x in {.28,7.29}
+    \draw[gray] (\x,-1.48) -- ++(5.64,0);
+    \node[align=center] at (3.1,-2.32)
+    {Late squared widths\\[4pt]and changes of mean height};
+    \node[align=center] at (10.11,-2.32)
+    {Column $0$ at fixed mass\\[4pt]before saturation};
+    \draw[->] (3.1,-3.21) -- (3.1,-3.86);
+    \draw[->] (10.11,-3.21) -- (10.11,-3.86);
+    \node at (3.1,-4.29)
+    {$\widehat{v}_\infty^{(m)},\quad\widehat{\Gamma},\quad\widehat\sigma_{\rm fit}$};
+    \node at (10.11,-4.29) {$H_{L,r}^{[Lm/\bar{a}]}(0)$};
+    \node[align=center,draw=sea,very thick,fill=sea!9,inner sep=6pt] (test) at (6.605,-5.53)
+    {test at each $L, m$\\[4pt]$Z_r$ in~\eqref{E:sim-fixed-site}};
+    \draw[->] (3.1,-4.77) -- (3.1,-5.53) -- (test.west);
+    \draw[->] (10.11,-4.77) -- (10.11,-5.53) -- (test.east);
+  \end{tikzpicture}
+  \caption[Separate samples for the fit and the test]{%
+    The two samples are independent. Only the smaller rings
+    enter the fit. Each height on the right is tested with
+    the speed, scale and sign from the left.}
+  \label{F:calibration-samples}
+\end{figure}

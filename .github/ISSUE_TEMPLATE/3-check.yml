@@ -1,0 +1,38 @@
+name: I checked a result
+description: Tell us what you read and checked, so that VERIFICATION.md can record it. This page is public and shows your account name; CONTRIBUTING.md gives an address for a private report.
+title: "[check] <label>"
+body:
+  - type: input
+    id: label
+    attributes:
+      label: Which result?
+      placeholder: "T:..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version did you read?
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: What did you check?
+      description: The statement, each step of the proof, the results it cites. Say how, for example by hand or with a computer.
+    validations:
+      required: true
+  - type: textarea
+    id: notchecked
+    attributes:
+      label: What did you not check?
+    validations:
+      required: true
+  - type: checkboxes
+    id: name
+    attributes:
+      label: Your name
+      description: This box is about VERIFICATION.md only. Without it we record the check without a name.
+      options:
+        - label: You may record this check in VERIFICATION.md under my name.

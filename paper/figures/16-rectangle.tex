@@ -1,0 +1,36 @@
+% two-thirds-chapter.tex, after the proof of L:tt-rectangle.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \node at (2.8,1.22) {\textbf{Entries of the reward array}};
+    \node at (2.8,.62) {end};
+    \node[rotate=90] at (-1.17,-1.92) {start};
+    \foreach \x/\y in {0/{-J},2.8/0,4.37/y,5.6/J}{
+    \node at (\x,.09) {$\y$};
+    \draw[gray,dashed] (\x,-.3) -- (\x,-3.6);
+    }
+    \foreach \h/\i in {-.3/{-m},-1.95/0,-2.94/i,-3.6/m}{
+    \node[anchor=east] at (-.1,\h) {$\i$};
+    \draw[gray,dashed] (0,\h) -- (5.6,\h);
+    }
+    \foreach \x in {0,5.6} \foreach \y in {-.3,-3.6}
+    \fill (\x,\y) circle (2pt);
+    \draw[draw=sea,fill=sea!10,very thick] (2.8,-1.95) rectangle (4.37,-2.94);
+    \foreach \x/\h/\sign in {2.8/-1.95/+,4.37/-1.95/-,2.8/-2.94/-,4.37/-2.94/+}
+    \node[circle,draw,fill=white,inner sep=1.3pt] at (\x,\h) {$\sign$};
+    \node[align=left,anchor=west] at (6.32,-.25)
+    {$D(z)=\backreward_r(-m,z)-\backreward_r(m,z)$};
+    \node at (9.3,-1.22) {$D(-J)-D(J)=0$};
+    \draw[->,thick] (9.3,-1.58) -- (9.3,-2.17);
+    \node[align=center] at (9.3,-3.04)
+    {$\backreward_r(0,0)-\backreward_r(0,y)$\\[2pt]$-\backreward_r(i,0)+\backreward_r(i,y)=0$};
+  \end{tikzpicture}
+  \caption[Four entries of the reward array]{%
+    In Lemma~\ref{L:tt-rectangle} the four black dots determine the
+    drop of $D$. On the event that all connections exist, the drop
+    is a sum of nonnegative integers. If it vanishes, every
+    successive row difference is constant over the end sites shown.
+    The four marked entries then cancel. The drawing takes
+    $0 < i < m$ and $0 < y < J$.}
+  \label{F:tt-rectangle}
+\end{figure}

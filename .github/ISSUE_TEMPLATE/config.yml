@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The Lean proofs
+    url: https://github.com/chenle02/tetromino-deposition-lean/issues
+    about: For the Lean code, please use the issue page of its own repository.

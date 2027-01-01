@@ -1,0 +1,31 @@
+Licences of this repository
+
+Copyright 2026 Le Chen
+
+Three licences apply, each to its own part. The full texts are in LICENSES/.
+
+1. The book: CC BY-NC-ND 4.0
+   (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International,
+   LICENSES/CC-BY-NC-ND-4.0.txt)
+   The PDF, its TeX source, the figures and everything else in paper/ except
+   the files named under 2 and 3.
+
+2. The other texts: CC BY 4.0
+   (Creative Commons Attribution 4.0 International, LICENSES/CC-BY-4.0.txt)
+   The pages written for this repository, such as README.md, and the other
+   files that are not named under 1 or 3. Also paper/README.md, and the two
+   bibliographies All.bib and extra.bib.
+
+3. The scripts: Apache License 2.0 (LICENSES/Apache-2.0.txt)
+   All program files, in every folder, and the settings file
+   paper/.latexmkrc.
+
+The texts of the licences in LICENSES/ belong to their publishers. They stand
+here unchanged and are not covered by the three licences above.
+
+The fonts embedded in paper/main.pdf belong to their makers and stay under
+their own terms, which the notices inside the font files name. The three
+licences above do not cover them.
+
+Short quotations from the works of others belong to their authors. They are
+not covered by these licences.

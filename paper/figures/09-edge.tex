@@ -1,0 +1,50 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \node at (2,5.48) {\textbf{\strut Two paths to the edge}};
+    \draw[->] (-.9,0) -- (-.9,4.78) node[above] {Time};
+    \foreach \x/\i in {0/0,2/1,4/2}{
+    \draw[thin,gray!65] (\x,0) -- (\x,4.65);
+    \node[below] at (\x,-.06) {$\i$};
+    }
+    \foreach \y/\t in {1/t_1,2.36/t_2,3.76/t_3}{
+    \draw (-.98,\y) -- ++(.16,0);
+    \node[left] at (-.98,\y) {$\t$};
+    }
+    \draw[very thick,dashed,->] (0,1) -- (2,1) -- (2,2.25);
+    \draw[sea,very thick,->] (0,0) -- (0,1.91);
+    \draw[sea,very thick,->] (0,1.91) -- (0,2.36) -- (2,2.36);
+    \draw[sea,very thick,->] (2,2.36) -- (2,3.76) -- (4,3.76) -- (4,4.66);
+    \foreach \x/\y in {0/1,0/2.36,2/3.76}{
+    \fill (\x,\y) circle (2.5pt);
+    }
+    \node[right] at (.09,1.67) {$+1$};
+    \node[above] at (4,4.66) {$R_t$};
+    \node at (2,-.98) {Site $y$};
+    \node at (9.04,5.48) {\textbf{\strut Tilted scores}};
+    \draw[->] (6.22,0) -- (11.9,0) node[right] {$u$};
+    \draw[->] (6.22,0) -- (6.22,4.84);
+    \foreach \i in {0,1,2}{
+    \draw (6.22+2.5*\i,-.08) -- ++(0,.16);
+    \node[below] at (6.22+2.5*\i,-.08) {$\i$};
+    }
+    \foreach \k in {1,2,3,4,5}{
+    \draw (6.14,.9*\k) -- ++(.16,0);
+    \node[left] at (6.14,.9*\k) {$\k$};
+    }
+    \draw[gray,dashed] (8.72,0) -- (8.72,2.7);
+    \draw[densely dotted,very thick] (6.22,.9) -- (8.72,2.7) -- (11.22,3.6);
+    \draw[sea,very thick] (6.22,1.8) -- (8.72,2.7) -- (11.22,4.5);
+    \fill (8.72,2.7) circle (2.5pt);
+    \node at (7.42,2.8) {$2 + u$};
+    \node at (9.53,4.45) {$1+2u$};
+    \node at (8.97,-.98) {$M_t^u=\max\{2+u,1+2u\}$};
+  \end{tikzpicture}
+  \caption[Two paths to the same edge site]{The forward search of Lemma~\ref{L:greedy-paths}. Let only
+    $0, 0, 1$ ring in that order in the reachable region. The greedy
+    path takes the dashed branch. Staying once earns one more unit at
+    the same endpoint $2$. For $u\ge0$ the solid graph gives the best
+    score and the dotted graph gives the smaller of the two displayed
+    scores. For this word the edge ties site $1$ at $u = 1$.}
+  \label{F:edge-score}
+\end{figure}

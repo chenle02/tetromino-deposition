@@ -1,0 +1,155 @@
+% After the preface, before main matter.
+\chapter*{A guide to the proofs}
+\markboth{A guide to the proofs}{}
+\addcontentsline{toc}{chapter}{A guide to the proofs}
+\begingroup
+\newcommand{\guidehead}[1]{%
+\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip
+}
+\newcommand{\guiderow}[3]{%
+\par\noindent
+\makebox[2em][r]{\ref{#1}}\hfill
+\parbox[t]{.82\linewidth}{\raggedright\strut\textbf{#2}\enspace #3\strut}\hfill
+\makebox[2em][r]{\pageref{#1}}\par\medskip
+}
+\newcommand{\guidecolumns}{%
+\noindent\makebox[2em][r]{\bfseries\color{sea}Ch.}\hfill
+\makebox[.82\linewidth][l]{\bfseries\color{sea}Question or task}\hfill
+\makebox[2em][r]{\bfseries\color{sea}Page}\par\nobreak
+\vspace{2pt}{\color{sea}\hrule height .7pt}\nobreak\medskip
+}
+\noindent The reading times and the map follow the example of
+the guide in~\cite{chen:26:stratonovich}.
+
+\medskip
+\noindent\textbf{Ten minutes.}
+On the line fix a positive sticky fraction. Read
+Theorems~\ref{T:tt-order} and~\ref{T:goe-flat} with
+Corollary~\ref{C:goe-variance}. Vary the fraction in
+Theorem~\ref{T:mix-order}. In Figure~\ref{F:width-orders}(b), why
+does one column keep fluctuating after the width settles?
+For the role of the piece compare
+Theorems~\ref{T:line-variance} and~\ref{T:sh-order}.
+
+\medskip
+\noindent\textbf{One evening.}
+Trace a height back (Figure~\ref{F:backward-search}, Lemma~\ref{L:graphical}).
+Move a start one site farther out (Section~\ref{S:power-competition}).
+Find the extra clock. Read the two-source arguments we adapt from
+the Hexagon preprint~\cite[Section~3]{armstrong:26:fluctuations}
+and the all-sticky draft~\cite[Section~25]{ballistic-kpz:26:draft}.
+Read Theorem~\ref{T:fixed-comparison}, then match the line
+length $\linespan(T)$ to the circumference $L$ in~\eqref{E:rc-match}.
+
+\medskip
+\noindent\textbf{In full.}
+Follow Figure~\ref{F:guide-map}. For \eqref{E:every-jar}
+use the cut in Lemma~\ref{L:jar-cut}. For the exact power
+follow the two lists and the exchange
+(Sections~\ref{S:tt-lists} and~\ref{S:tt-exchange}).
+Try the twelve examples \ref{S:obs-strip}--\ref{S:obs-transpose}
+in \hyperref[S:obstructions]{\emph{Where comparisons fail}}.
+\input{figures/guide-map}
+
+\clearpage
+\section*{From a landing to a variance bound}
+\guidecolumns
+
+\guiderow{S:fluctuations}{What varies?}
+{Compare one column across runs with a single picture.
+See Section~\ref{S:intro-ring-line} for two rings and
+Section~\ref{S:intro-proofs} for proof pages.}
+\guiderow{S:landing}{Where will the next piece stop?}
+{Use the column tops. Trace back only the launches that could
+have affected the chosen column.}
+\guiderow{S:earlier-work}{Which comparisons transfer?}
+{Recover a column from the scores at the anchors.
+Check the square in Table~\ref{Tab:anchor-column}.}
+\guiderow{S:speeds}{How fast does a surface grow?}
+{Distinguish a flat start, a tilted start and a single seed.
+Keep track of the domain.}
+\guiderow{S:upper-bound}{How long until a level is reached?}
+{Follow the adaptation of Sudijono's argument~\cite{sudijono:26:linear}
+from a passage time to a height. Then allow real weights.}
+\guiderow{S:lower-bound}{How much does a launch reveal?}
+{Use the positions at fixed count. Read the line variance
+from one large ring in Theorem~\ref{T:width-limit}.}
+\guiderow{S:saturation}{What settles on a finite ring?}
+{Use two sweeps to compare profiles. Check which jars have
+a limiting expected squared width.}
+
+\guidehead{What the slopes can tell us}
+\guiderow{S:neighbours}{Compare neighbours.}
+{Compare Chatterjee's time average~\cite{chatterjee:21:existence}
+with a specified observation time.}
+\guiderow{S:edge}{Tilt the starting surface.}
+{Trace the furthest site a path can reach and compare the
+score there with scores behind it.}
+\guiderow{S:moments}{Fix the age.}
+{Exchange the starts of two paths. Find where the speed
+assumption enters the exponential bound.}
+\guiderow{S:sublinear}{Remove a launch.}
+{Compare the method of Benjamini, Kalai and Schramm~\cite{benjamini.kalai.ea:03:first}
+with the estimate needed on squared losses.}
+\guiderow{S:discrepancy}{Add a unit step.}
+{Compare the particle argument of Bal\'azs and Sepp\"al\"ainen
+\cite{balazs.seppalainen:07:exact}. Which estimates need a stationary law?}
+
+\guidehead{A check on the units}
+\noindent The \hyperref[S:notation]{list of notation} gives the units
+of the two clocks in~\eqref{E:observed-clocks}. On a ring, $n/L$
+counts launches per column. With common area $\bar a$, the
+mass per column is $\bar a n/L$.
+The readings agree for single cells. For tetrominoes
+the second is four times the first. On the line,
+$t$ is physical time and $s=\alpha t$ in~\eqref{E:intro-units}
+counts sticky arrivals per site in expectation.
+
+\clearpage
+\section*{From a meeting to a fluctuation scale}
+\guidecolumns
+\guiderow{S:power}{What does a meeting give?}
+{Find the cut for each mark. On a ring use the sign of the
+speed difference in Theorem~\ref{T:ring-sign}.}
+\guiderow{S:power-speed}{How large is the exceptional set?}
+{Use Braunstein and Lam's units~\cite{braunstein.lam:05:exact}.
+Measure slopes by velocities in Theorem~\ref{T:power-velocity}.}
+\guiderow{S:fixed-fraction}{What sets the variance scale?}
+{Compare the standard deviation with the scale given by a tilt.
+Check which bounds hold uniformly in the fraction.}
+\guiderow{S:tt-chapter}{Why two thirds?}
+{Follow the exchange. For comparison with a Gaussian walk see
+the draft~\cite{ballistic-kpz:26:draft} and its source~\cite{fpp-fluctuations:26:conditional-mean}.}
+\guiderow{S:rc-chapter}{When does a column feel the ring?}
+{Match length to circumference in~\eqref{E:rc-table}.
+For the speed loss and the stationary width see
+Sections~\ref{S:rc-speed-limit} and~\ref{S:rc-bridge}.}
+\guiderow{S:goe-chapter}{What fixes the flat law?}
+{Compare the two proofs. Find the scale constants in
+Section~\ref{S:goe-small-slopes} and the law of a profile
+in Section~\ref{S:goe-profile-law}.}
+\guiderow{S:mix-chapter}{Which bounds hold at every fraction?}
+{Distinguish the physical and sticky clocks at zero fraction.}
+\guiderow{S:sh-chapter}{What changes for a square or a bar?}
+{How does the reward of a move enter the price of a crossing?}
+
+\clearpage\section*{What to measure}\guidecolumns
+\guiderow{S:prediction}{Predict before saturation.}
+{Use Takeuchi's account of the measurements~\cite{takeuchi:18:appetizer}.
+Reserve the growing surface for the test.}
+\guiderow{S:controls}{Check the record.}
+{Check the height sum and the squared width of the supported
+cell at fixed count.}
+\guiderow{S:growth}{Read a slope.}
+{Separate evidence about the size of the fluctuations from
+evidence about their distribution.}
+\guiderow{S:calibration}{Test the prediction.}
+{Keep the calibration sample apart from the columns used to
+test it.}
+\guiderow{S:shapes}{Change the piece or the contact rule.}
+{Use the exceptional cases as checks on the comparison.}
+\guiderow{S:crossover}{Make sticky launches rare.}
+{Ask how long a transient can resemble a different power.}
+\guiderow{S:questions}{What remains open?}
+{How fast do the limits on the line and the ring take effect?}
+\endgroup

@@ -1,0 +1,45 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \fill[sea!17] (1.4,-2.18) rectangle (2.8,2.18);
+    \foreach \a/\b/\k in {.7/.52/1,1.4/1.04/2,2.8/1.56/4,5.6/2.08/8}{
+    \draw (-\a,-\b) rectangle (\a,\b);
+    \node[anchor=west,inner sep=1pt] at (-\a+.05,\b-.24) {$\sigma_{\k}$};
+    }
+    \draw[dashed] (0,-2.18) -- (0,2.18) node[above] {option};
+    \node at (2.1,2.46) {$[2,4]$};
+    \draw[->] (-5.95,-2.44) -- (6.03,-2.44) node[right] {time};
+    \foreach \a in {-8,-4,-2,-1,0,1,2,4,8}{
+    \draw (.7*\a,-2.36) -- (.7*\a,-2.52) node[below] {$\a$};
+    }
+    \foreach \a/\b in {-8/-4,-4/-2,-2/-1,-1/0,0/1,1/2,2/4,4/8}{
+    \draw[|-|] (.7*\a+.045,-3.14) -- (.7*\b-.045,-3.14);
+    }
+    \begin{scope}[yshift=-5.85cm]
+      \draw[->] (-3.6,0) -- (4.13,0) node[right] {$\log_2 s$};
+      \draw[->] (-3.6,0) -- (-3.6,2.03) node[left] {$\log_2 V_s$};
+      \foreach \i in {0,1,2,3,4}{
+      \draw (1.8*\i-3.6,0) -- +(0,-.08) node[below] {$\i$};
+      }
+      \draw[gray,dashed] (-3.6,.52) -- (0,.52) -- (0,0);
+      \node[left] at (-3.6,.52) {$\log_2 Z$};
+      \draw[sea,very thick] (-3.6,1.76) -- (0,.52) -- (3.6,1.76);
+      \node at (-1.58,1.58) {$-\lambda$};
+      \node at (1.58,1.58) {$\lambda$};
+      \foreach \x/\y in {-3.6/1.76,-1.8/1.14,0/.52,1.8/1.14,3.6/1.76}
+      \fill (\x,\y) circle (1.7pt);
+    \end{scope}
+  \end{tikzpicture}
+  \caption[Nested cylinders, time shells and the bound at each scale]{%
+    The cylinders in~\eqref{E:tt-cylinder} and the time shells below
+    them. On $[2,4]$, $\sigma_4$ and $\sigma_8$ act for the whole
+    duration, each only at sites inside its cylinder. The exchange
+    $\sigma_2$ ends at the left endpoint. The dashed line marks the
+    time of the two optional decisions, an E launch at any one site
+    and then a shift by $-1$ at every site. Heights are schematic.
+    Below, the bound $V_s$ in~\eqref{E:tt-good-radius} has minimum
+    $Z$ at $s=r=4$. On logarithmic axes the slopes are $-\lambda$
+    and $\lambda$. For this $r$, $\sigma_1,\sigma_2,\sigma_4$ preserve
+    $U_I(4)$. No such invariance is required of $\sigma_8$.}
+  \label{F:tt-shells}
+\end{figure}

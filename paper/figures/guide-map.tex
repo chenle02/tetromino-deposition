@@ -1,0 +1,60 @@
+% In front-guide.tex. The links give reading order only.
+\begingroup
+\renewcommand{\thefigure}{G.\arabic{figure}}
+\begin{figure}[!htbp]
+  \centering
+  \hypersetup{linkcolor=black}
+  \begin{tikzpicture}[x=1cm,y=.94cm,>=latex,font=\small,
+    stop/.style={draw=black,minimum width=4.12cm,minimum height=1.16cm,
+    inner sep=2pt,align=center},
+    line/.style={stop,draw=sea,thick,fill=sea!7},
+    shared/.style={draw=black,minimum width=13.26cm,minimum height=.76cm},
+    route/.style={thick,->}]
+    \node[shared] (start) at (0,0)
+    {\textbf{Chapters \ref{S:fluctuations}--\ref{S:speeds}}\qquad
+    The rules, the backward search and the speed};
+    \node[stop] (jar) at (-4.57,-1.48)
+    {\textbf{Every jar}\\Passage and launches\\Chs.~\ref{S:upper-bound}--\ref{S:lower-bound}};
+    \node[line] (cell) at (0,-1.48)
+    {\textbf{One cell on the line}\\Meeting paths\\Ch.~\ref{S:power}};
+    \node[stop] (ring) at (4.57,-1.48)
+    {\textbf{A ring}\\Width and variance\\Chs.~\ref{S:lower-bound}--\ref{S:saturation}};
+    \node[stop] (slopes) at (-4.57,-3.23)
+    {Selected jars\\Slopes and steps\\Chs.~\ref{S:neighbours}--\ref{S:discrepancy}};
+    \node[line] (clock) at (0,-3.23)
+    {Sticky time and tilt\\The inverse scale\\Chs.~\ref{S:power-speed}--\ref{S:fixed-fraction}};
+    \node[stop] (speed) at (4.57,-3.23)
+    {Two ring sizes\\Compare speeds\\\S\ref{S:ring-sign}};
+    \node[stop] (cut) at (-4.57,-4.98)
+    {A cut for each mark\\The lower bound\\\S\ref{S:every-jar}};
+    \node[line] (power) at (0,-4.98)
+    {Variance of order $t^{2/3}$\\at fixed $\alpha > 0$\\Ch.~\ref{S:tt-chapter}};
+    \node[stop] (wide) at (4.57,-4.98)
+    {One cell on a ring\\[2pt]Speed and width\\Ch.~\ref{S:rc-chapter}};
+    \node[stop] (shape) at (-4.57,-6.91)
+    {Square and bar\\Variance of order $t^{2/3}$\\Ch.~\ref{S:sh-chapter}};
+    \node[line] (flat) at (0,-6.91)
+    {Flat law and scales\\Profile law\\Ch.~\ref{S:goe-chapter}};
+    \node[line] (mix) at (4.57,-6.91)
+    {Rare sticking\\All fractions\\Ch.~\ref{S:mix-chapter}};
+    \node[shared] (end) at (0,-8.41)
+    {\textbf{Chapters \ref{S:prediction}--\ref{S:questions}}\qquad
+    Predictions, tests and open questions};
+    \foreach \first/\second/\third/\last in {jar/slopes/cut/shape,cell/clock/power/flat,ring/speed/wide/mix}{
+    \draw[route] (start.south -| \first.north) -- (\first.north);
+    \draw[route] (\first.south) -- (\second.north);
+    \draw[route] (\second.south) -- (\third.north);
+    \draw[route] (\last.south) -- (end.north -| \last.south);
+    }
+    \draw[route] (power.east) -- (wide.west);
+    \draw[route] (cut.south) -- (shape.north);
+    \draw[route] (power.south) -- (flat.north);
+    \draw[route] (power.south) -- (0,-5.94) -| (mix.north);
+  \end{tikzpicture}
+  \caption[Three routes through the book]{Three reading routes.
+    Arrows suggest an order. Shading marks one cell on the line.
+    For links between routes see Table~\ref{Tab:intro-chapters}.
+    Figure~\ref{F:intro-dependencies} shows which estimates the proofs use.}
+  \label{F:guide-map}
+\end{figure}
+\endgroup

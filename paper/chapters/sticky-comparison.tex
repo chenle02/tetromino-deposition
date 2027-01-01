@@ -1,0 +1,199 @@
+\section{Ballistic deposition and a mixture}\label{S:sticky-comparison}
+
+For $\alpha = 1$, compare the proposed law below with
+Theorem~\ref{T:goe-flat} and Corollary~\ref{C:goe-variance}.
+Our two proofs of both results work at each fixed positive
+fraction and specify the scale in terms of the stationary
+profile and the response to a tilt.
+The account of the formalization~\cite{ballistic-kpz:26:lean}
+credits PaperLib for the GOE edge limit, Le Chen for the
+right tail estimate and Scott Armstrong for the random
+field library.
+
+\begin{remark}[The all-sticky case, conditional on the proposed
+  one-point law]\label{R:sticky-outside}
+  At $\alpha = 1$ a ring at $i$ replaces $h(i)$ by
+  \[
+    \max\{h(i)+1,h(i-1),h(i+1)\}.
+  \]
+  The draft~\cite{ballistic-kpz:26:draft} directed by James Stephens
+  uses this rule on $\Z$ with the same flat start and independent
+  rate-one clocks. We use its numbering at revision \texttt{6cb3e62}.
+  Theorem~1.1 of that draft proposes that for the speed $v(0)$
+  and some $a > 0$,
+  \[
+    \frac{H_t(0)-v(0)t}{t^{1/3}}\ \longrightarrow\ a\xi_1
+  \]
+  in law and in every fixed moment, where $\xi_1$ has the GOE
+  Tracy--Widom law. The statement \texttt{FlatDeposition}
+  in the formalization~\cite{ballistic-kpz:26:lean} includes the variance
+  asymptotic. We built revision \texttt{eccd6f8} and replayed
+  the proof in one Lean kernel with the three standard axioms.
+  The kernel check covers only the formal proof. We have read
+  the written argument in part. By its own account, the formalization
+  differs from Sections~26--39 of the draft. It uses the point-to-line
+  argument of Bisi and Zygouras~\cite{bisi.zygouras:19:goe} and a comparison with exponential
+  last-passage percolation.
+
+  Given the proposed law with its first two moments,
+  \[
+    V_1(t)\sim a^2\Var(\xi_1)t^{2/3}.
+  \]
+  Thus, by Theorem~\ref{T:fixed-comparison}, the speed increment
+  $v(u)-v(0)$ would have order $u^2$ at zero.
+  This implication gives bounds on the quotient by $u^2$.
+  It leaves its limit undetermined. Theorems~\ref{T:fixed-comparison}
+  and~\ref{T:tt-order} prove the quadratic order at every fixed
+  positive fraction. The variance bounds of
+  Theorem~\ref{T:single-variance} hold uniformly in $\alpha$.
+  At each fixed $\alpha>0$ the lower bound there has order
+  $\sqrt t$. Theorem~\ref{T:position} raises the lower exponent
+  to $1/2+\eta_\alpha$ for some $\eta_\alpha>0$.
+\end{remark}
+
+To find the limit of $(v(u)-v(0))/u^2$ as $u\to0$, we use
+the response of a Gaussian walk in~\eqref{E:intro-response}.
+Proposition~\ref{P:goe-small-slopes} gives $\Lambda/2$ at
+each fixed $0<\alpha\le1$.
+
+\paragraph*{Two uses of a maximizing path.}
+In Lemma~\ref{L:position-cut}, putting a launch on a winning
+path gives at least one more point. At a cut we condition the
+position of the winner on the past alone and on the future alone.
+For the insertion at full stickiness compare Section~16 of
+the draft~\cite{ballistic-kpz:26:draft}.
+This starts the proof of the strict improvement over the lower
+exponent $1/2$ in Theorem~\ref{T:position}. Its constants may
+depend on the fixed positive fraction.
+Theorem~\ref{T:single-variance} also treats fractions tending
+to zero. At $\alpha = 0$ the variance is $t$.
+
+\paragraph*{A comparison of maxima, conditional on the draft.}
+Our Theorem~\ref{T:fixed-space} and
+Proposition~\ref{P:fixed-stationary} give the size of spatial
+increments. In particular, writing $P$ for the stationary
+profile pinned at zero, we have $\E|P(m)|$ of order $\sqrt m$.
+In the all-sticky model, Sections~26--32 of the draft compare
+the change in a second moment on separating two lists of starts
+with the first meeting of their paths. The proof exchanges parts of
+two independent clock samples. The draft adapts the exchange
+from the planar first-passage argument of the FPP-fluctuations
+project. It cites the archive revisions of 13 December 2026.
+We use the numbering of the project's Hexagon
+preprint~\cite[Theorem~22.1 and Sections~24--31]{armstrong:26:fluctuations}.
+Section~32 of the draft subtracts the comparison for a
+single start in place of the first list to remove a common
+term. It relates this step to the project's
+manuscript \emph{A conditional mean test for the directed
+landscape}~\cite[Section~1]{fpp-fluctuations:26:conditional-mean}. Theorem~32.1 of the draft
+states a Brownian limit for
+the stationary profile in space.
+
+The time average used in Section~6 of the draft gives the
+same gradient law as our $P$ by Proposition~\ref{P:fixed-zero}.
+Proposition~38.1 of the draft gives a comparison with a rate.
+The draft credits the conditional mean manuscript
+\cite[Section~6]{fpp-fluctuations:26:conditional-mean} for the idea of comparing maxima
+with added scores. We use the pressure and spatial scales
+of Sections~17 and~18 of the draft. Write $\psi$ for
+the exponential growth rate
+\[
+  \psi(\lambda)=\lim_{t\to\infty}t^{-1}
+  \log\E\exp\{\lambda(H_t(0)-v(0)t)\}.
+\]
+The draft's height scale $\beta(t)=\max\{1,1/\lambda_t\}$
+uses $\psi(\lambda_t)=1/t$. Our $b(t)$ uses the speed
+in~\eqref{E:fixed-inverse}.
+Write $\compshape(u)$ for the limiting score
+per unit time of a path with velocity $u$. The spatial scale is
+\[
+  \compradius(t)=t\max\{u\in[0,1]:v(0)-\compshape(u)\le \beta(t)/t\}.
+\]
+As in Section~\ref{S:intro-order}, take a two-sided Gaussian
+walk $\gausswalk$ pinned at zero. Here use the variance
+per step in Theorem~32.1 of the draft.
+The proposed estimate for the profile $P$
+at $\alpha = 1$ is
+\[
+  \left|\E\max_{i\in I}\{P(i)+f_i\}
+  -\E\max_{i\in I}\{\gausswalk_i+f_i\}\right|
+  \le C n^{-e}\sqrt{\compradius(n)}
+\]
+for some $d, e > 0$, all large integers $n$, every nonempty set
+of sites $I$ in
+$[-n^d \compradius(n),\allowbreak n^d \compradius(n)]$ and all real $f_i$.
+The freedom to choose the $f_i$ matters. In a second time
+interval, the best rewards from the sites $i$ to the final
+column give just such a list on the reachable sites in the
+window once the new clocks are fixed. A bound on $\E|P(m)|$
+alone gives no such comparison.
+
+\paragraph*{The exponent, conditional on the draft.}
+Section~39 of the draft credits the conditional mean
+manuscript~\cite{fpp-fluctuations:26:conditional-mean} for differentiating
+twice in the slope. Start with the profile $\gausswalk_i+\gaussslope\,i$,
+independently of the clocks. Write $\mathcal{R}_{\mathrm{dr}}(t)$ for the second
+derivative at $\gaussslope=0$ of the expected height at zero.
+The draft obtains the size of $\mathcal{R}_{\mathrm{dr}}(t)$ from the limiting passage
+field. The results in Section~39 of the draft imply estimates of the form
+\[
+  c \beta(t)^3\le \mathcal{R}_{\mathrm{dr}}(t)\le C \beta(t)^3,\qquad
+  |\mathcal{R}_{\mathrm{dr}}(2t)-2\mathcal{R}_{\mathrm{dr}}(t)|\le C t^{-\delta}\beta(t)^3
+\]
+for some $\delta > 0$ and large integer $t$. The comparison of
+maxima is used in the second estimate. Given both, the relative
+errors are summable at $t=2^k$. Thus, $\mathcal{R}_{\mathrm{dr}}(2^k)/2^k$ tends to
+a positive finite limit and $\beta(2^k)$ has order $2^{k/3}$.
+Theorem~39.1 of the draft gives the limiting coefficient.
+Compare the derivative formula and its lower bound in
+Section~5 of the manuscript and the approximate additivity
+on the lattice in Section~7.
+
+In the scale $b(t)$, Proposition~\ref{P:tt-gaussian} and
+Lemmas~\ref{L:tt-curvature} and~\ref{L:tt-double} prove the
+corresponding estimates for maxima, the second derivative
+and its change on doubling at every fixed positive fraction.
+
+\begin{remark}[An identity that fails for a mixture]
+  \label{R:sticky-reversal}
+  Let $(Ch)(j)=\max\{h(j)+1,h(j-1),h(j+1)\}$.
+  For a sticky update $U_i$, Section~6 of the draft uses
+  $C U_i=U_i^{\mathsf{T}}C$, where the transpose is taken in
+  the algebra of maxima and sums. For a nonsticky update $S_0$
+  we have $S_0^{\mathsf{T}}=S_0$. Put $h(0)=2$ and $h(j)=0$
+  elsewhere. Then
+  \[
+    (C S_0 h)(1)=3,\qquad (S_0^{\mathsf{T}}C h)(1)=2 .
+  \]
+  Thus for $0<\alpha<1$ the two orders can give different
+  heights. We read a path backwards by transposing each update.
+  At a nonsticky launch the path can stay and cannot jump.
+  Theorem~\ref{T:tt-order} gives the same variance order for
+  the mixture as for full stickiness.
+\end{remark}
+
+\Needspace{15\baselineskip}
+\readinghead{The height scale and the variance}
+The lower bound of Theorem~\ref{T:uniform-lower} and the
+upper bound of Theorem~\ref{T:power-upper} together prove
+Theorem~\ref{T:single-variance} for one cell from a flat
+start on the line. The constants $c, C, \gamma > 0$ there are
+absolute. The bounds hold for every physical time $t\ge0$
+and $0\le\alpha\le1$. Theorem~\ref{T:mix-order} gives the
+order of $V_\alpha(t)$ throughout this range.
+
+At each fixed $0<\alpha\le1$, Theorem~\ref{T:position} gives
+a lower bound $c_\alpha t^{1/2+\eta_\alpha}$ at large times.
+Its proof gives no numerical value for $\eta_\alpha>0$.
+For fixing the count on a ring, strict positivity suffices.
+
+For a fixed positive fraction, write $\kappa(x)$ for the gain
+in speed from tilt $x$. Theorem~\ref{T:fixed-comparison} puts
+the standard deviation between two positive multiples of the
+solution $b(t)$ of $t\kappa(1/b(t))=b(t)$ at large times.
+Thus, variance of order $t^{2/3}$ is equivalent to $\kappa(x)$
+of order $x^2$ as $x\downarrow0$.
+
+Chapter~\ref{S:tt-chapter} uses the height scale $b(t)$
+and the length scale $\linespan(t)=b(t)^2$. It finds
+their orders by comparing winning paths in two experiments.

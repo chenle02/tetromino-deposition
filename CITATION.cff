@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the book, with the version you used."
+title: "Tetromino deposition, height fluctuations and KPZ scaling"
+type: dataset
+abstract: "The parts have three licences, and the licence field below names only that of the book. The file LICENSE says which licence applies to which part."
+authors:
+  - family-names: Chen
+    given-names: Le
+    affiliation: "Auburn University"
+    orcid: "https://orcid.org/0000-0001-8010-136X"
+repository-code: "https://github.com/chenle02/tetromino-deposition"
+version: 1.0.0
+date-released: 2026-12-31
+license: CC-BY-NC-ND-4.0
+keywords:
+  - ballistic deposition
+  - random deposition
+  - KPZ universality
+  - last-passage percolation
+  - Tracy-Widom distribution
+  - fluctuation bounds
+preferred-citation:
+  type: book
+  title: "Tetromino deposition, height fluctuations and KPZ scaling"
+  version: 1.0.0
+  authors:
+    - family-names: Chen
+      given-names: Le
+      affiliation: "Auburn University"
+  year: 2026
+  url: "https://github.com/chenle02/tetromino-deposition"

@@ -1,0 +1,70 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \a/\b/\c in {-5.4/-2.7/10,-2.7/-1.35/21,1.35/2.7/21,2.7/5.4/10}{
+    \fill[sea!\c] (\a,-2) rectangle (\b,2);
+    }
+    \foreach \x in {-5.4,-1.35,1.35,5.4}
+    \draw[thin,gray] (\x,-2) -- (\x,2);
+    \draw[->] (-6.32,-2.26) -- (-6.32,2.05) node[above] {$x$};
+    \draw[gray,dashed] (-6.32,0) -- (6.26,0);
+    \draw[->] (-6.32,-2.26) -- (6.26,-2.26) node[right] {$u$};
+    \foreach \x/\u in {-5.4/-2,-2.7/-1,-1.35/{-\tfrac12},0/0,
+    1.35/{\tfrac12},2.7/1,5.4/2}{
+    \draw (\x,-2.19) -- +(0,-.14) node[below] {$\u$};
+    }
+    \foreach \x in {-.32,.32}{
+    \draw[densely dashed] (\x,-2) -- (\x,2);
+    \draw[sea,line width=2.2pt] (\x,-.4) -- (\x,.4);
+    \foreach \y in {-.4,.4} \fill (\x,\y) circle (1.35pt);
+    }
+    \node at (-.84,-1.6) {$V_-$};
+    \node at (.85,-1.6) {$V_+$};
+    \draw[->,thin] (-.84,-1.32) -- (-.4,-.5);
+    \draw[->,thin] (.84,-1.32) -- (.4,-.5);
+    \draw[thick] (-6.16,1.26) -- (-5.91,1.49) -- (-5.65,1.32) -- (-5.4,1.47)
+    (-6.16,-.83) -- (-5.94,-.53) -- (-5.66,-.72) -- (-5.4,-.65)
+    (-1.35,.86) -- (-1.07,.59) -- (-.88,.7) -- (-.68,.32) --
+    (-.49,.38) -- (-.32,.2) -- (0,.14)
+    (-1.35,-1.28) -- (-1.08,-.72) -- (-.8,-.59) -- (-.57,-.14) --
+    (-.32,-.18) -- (0,0) -- (.32,.17) -- (.56,.07) --
+    (.83,.44) -- (1.09,.37) -- (1.35,.67)
+    (5.4,-.89) -- (5.72,-.64) -- (5.95,-.79) -- (6.23,-.54);
+    \draw[sea,line width=1.7pt] (-5.4,1.47) -- (-2.7,1) -- (-1.35,.86)
+    (-5.4,-.65) -- (-2.7,-1) -- (-1.35,-1.28)
+    (1.35,.67) -- (2.7,0) -- (5.4,-.89);
+    \foreach \x/\y in {-5.4/1.47,-2.7/1,-1.35/.86,-5.4/-.65,
+    -2.7/-1,-1.35/-1.28,1.35/.67,2.7/0,5.4/-.89}
+    \fill (\x,\y) circle (1.9pt);
+    \foreach \a/\b/\c in {-5.4/-.65/1.47,-1.35/-1.28/.86}{
+    \draw[<->] (\a,\b+.09) -- (\a,\c-.09)
+    node[midway,fill=white,inner sep=1pt] {$\ge\delta$};
+    }
+    \node at (-2.7,1.57) {$s_j=1$};
+    \node at (-2.7,-1.59) {$s_A=-1$};
+    \node at (2.7,-.53) {$0$};
+    \node at (-5.75,1.88) {$\pi_j^k$};
+    \node at (-5.85,-1.14) {$\pi_A^k$};
+    \node at (-.78,1.26) {$\pi_j^l$};
+    \node at (1.02,1.11) {$\pi_A^l$};
+    \node at (5.78,-1.31) {$\pi_A^k$};
+    \foreach \x/\n/\c in {-4.8/1/k,-1.6/2/l,1.6/3/l,4.8/4/k}{
+    \node at (\x,-3.38) {Strip $\n$, per $\c$};
+    }
+    \draw[gray] (-6.23,-3.73) -- (6.23,-3.73);
+    \node at (-4.8,-4.15) {$-p_i^k(-2)$};
+    \node at (-1.6,-4.15) {$p_i^l(-1/2)$};
+    \node at (1.6,-4.15) {$q_A^l(1/2)$};
+    \node at (4.8,-4.15) {$-q_A^k(2)$};
+  \end{tikzpicture}
+  \caption[Prescribed lines and offsets in the four strips]{%
+    The four strips in~\eqref{E:tt-four} for assignment $(k,l)$.
+    The heavy lines join the prescribed endpoints
+    of~\eqref{E:tt-offsets}. In the first two strips use both $i=A,j$.
+    In the last two use only $A$. Strips 1 and 4 each require one
+    change per $k$, strips 2 and 3 one per $l$, giving eight changes
+    in all.
+    The offsets appear below the strips. The witnesses are schematic
+    and the windows of Figure~\ref{F:tt-windows} are enlarged.}
+  \label{F:tt-strips}
+\end{figure}

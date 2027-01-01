@@ -1,0 +1,41 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=.99cm,y=.82cm,thick,>=latex]
+    \foreach \x/\h/\s/\r/\title in {0/0/4/1/Before,7.05/4/5/4/After}{
+    \begin{scope}[xshift=\x*.99cm]
+      \node at (0,6.18) {\textbf{\title\ the launch at $0$}};
+      \foreach \i in {-2,...,2}{
+      \draw[gray!60,thin] (\i,0) -- (\i,5.48);
+      \node[below] at (\i,-.14) {$\i$};
+      }
+      \foreach \j in {0,1,4,5}{
+      \draw[line width=1.28pt] (-2.78,\j) -- ++(.14,0);
+      \node[left] at (-2.78,\j) {$\j$};
+      }
+      \draw[very thick] (-2.45,0) -- (-1.5,0) -- (-1.5,4) -- (-.5,4)
+      -- (-.5,\h) -- (.5,\h) -- (.5,0) -- (2.45,0);
+      \foreach \i/\v in {-2/4,-1/5,0/\s,1/\r,2/1}{
+      \draw[sea,very thick] (\i-.28,\v) -- ++(.56,0);
+      \draw[fill=white] (\i,\v) circle (2.6pt);
+      }
+      \ifnum\h>0
+      \foreach \i/\a/\b in {0/4/5,1/1/4}{
+      \draw[sea,dashed,->] (\i,\a+.06) -- (\i,\b-.17);
+      }
+      \fi
+    \end{scope}
+    }
+    \draw[very thick] (-.91,-1.44) -- ++(.88,0);
+    \node[right] at (.1,-1.44) {Top height};
+    \draw[sea,very thick] (4.58,-1.44) -- ++(.72,0);
+    \draw[fill=white] (4.94,-1.44) circle (2.6pt);
+    \node[right] at (5.4,-1.44) {Active height};
+  \end{tikzpicture}
+  \caption[How one launch changes two active heights]{One launch changes one top and two active heights in this
+    example of Lemma~\ref{L:active-heights}. Start at height $4$ at
+    $-1$ and zero elsewhere. Under one-cell E the new top at $0$
+    is the old $S(0)=4$. The dashed arrows show the simultaneous
+    changes to $S(0)$ and $S(1)$. This is the next-arrival
+    update in Sudijono's preprint~\cite[Proposition~2.1]{sudijono:26:linear}.}
+  \label{F:active-update}
+\end{figure}

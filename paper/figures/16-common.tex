@@ -1,0 +1,39 @@
+% two-thirds-chapter.tex, after the proof of P:tt-common.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x in {0,7.7}
+    \fill[sea!11] (\x,.05) rectangle ++(2.2,-3.11);
+    \draw[->] (-.68,0) -- (10.72,0);
+    \node at (4.95,1.13) {backward time divided by $T$};
+    \foreach \x/\v in {0/0.40,2.2/0.42,5.5/0.45,7.7/0.47,9.9/0.49}{
+    \draw (\x,.12) -- (\x,-.12);
+    \draw[gray,dashed] (\x,-.12) -- (\x,-3.1);
+    \node[above] at (\x,.15) {$\v$};
+    }
+    \node[anchor=east] at (-.77,-1) {contender};
+    \node[anchor=east] at (-.77,-2.56) {$\pi_0$};
+    \draw[dashed,thick] (1.1,-1) -- (8.8,-1);
+    \draw[thin] (-.68,-2.56) -- (10.6,-2.56);
+    \draw[sea,line width=1.7pt] (-.68,-1) -- (1.1,-1) -- (1.1,-2.56)
+    -- (8.8,-2.56) -- (8.8,-1) -- (10.6,-1);
+    \foreach \x in {1.1,8.8}{
+    \fill (\x,-1) circle (2.5pt);
+    \fill (\x,-2.56) circle (2.5pt);
+    \node at (\x,-3.39) {meeting};
+    }
+    \draw[thick,fill=white] (5.5,-2.56) circle (3.4pt);
+    \node[fill=white] at (5.5,-1.78) {$y_*=\pi_0(0.45T)$};
+  \end{tikzpicture}
+  \caption[Passing through one common site]{%
+    The choice of two meeting intervals follows Section~27
+    of the draft~\cite{ballistic-kpz:26:draft}, using the meetings of its Section~23.
+    The rows in Proposition~\ref{P:tt-common} identify paths.
+    A vertical segment changes the path followed at a fixed time.
+    On the event in the proof, choose one meeting with the
+    rightmost winner $\pi_0$ from zero in each shaded interval.
+    Follow the heavy line. The segment of $\pi_0$ between
+    the meetings loses no reward. The original contender
+    need not pass through $y_*$.}
+  \label{F:tt-common}
+\end{figure}

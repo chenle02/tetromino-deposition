@@ -1,0 +1,626 @@
+\section{Comparing variance and speed up to constants}\label{S:fixed-comparison}
+
+Fix $0<\alpha\le1$ and use a flat start on the line and
+physical time. The comparison in Section~\ref{S:intro-speed}
+bounds the ratio of the variance to $b(t)^2$ above and below
+by positive constants. The comparison of exponents in
+Theorem~\ref{T:fixed-scale} allows factors of $t^{o(1)}$,
+such as $\log t$ or $1/\log t$. To see what rules out these
+factors, return to the physical speed gain
+$\kappa(x)=v(x)-v(0)$. Use the height and length scales
+of~\eqref{E:line-scales},
+\[
+  t\kappa(1/b(t))=b(t),\qquad \linespan(t)=b(t)^2 .
+\]
+Write $\meanabs(t)$ and $\cellvar(t)$ for the mean absolute deviation about
+the mean and the variance of $H_t(0)$. Constants and starting
+times in this section may depend on $\alpha$.
+
+\medskip
+\noindent\textit{\proofmark{fixed-comparison}Proof of Theorem~\ref{T:fixed-comparison}.}
+We establish the path and profile estimates first, then combine
+them after Lemma~\ref{L:fixed-shortfall}.
+
+There are two issues in~\eqref{E:fixed-comparison}. First we
+must control fluctuations at all ages up to $t$ without the
+factor $t^\theta$ of~\eqref{E:fixed-age-norm}. Then we must
+show that at age $t$ the flat start has kept enough of the
+spatial variation seen in Proposition~\ref{P:fixed-stationary}.
+
+\subsection{A path bound at the inverse scale}\label{S:fixed-penalty}
+
+Write $Q_{r,s}(x,y)$ for the best ordinary reward from $x$
+at time $r$ to $y$ at time $s$, with value $-\infty$ if there
+is no path. All spatial extrema are over integer sites.
+Write $R_s$ for the largest absolute starting site
+among flat winners to zero at age $s$. As before, the interval
+of launches is open at its earlier end.
+
+The meeting estimate below uses the van den Berg--Kesten
+bound of Lemma~\ref{L:power-disjoint} at each age.
+
+\begin{lemma}[The displacement penalty]\label{L:fixed-penalty}
+  Put $B = b(t)$, $\linespan=B^2$. For large $t$, any deterministic
+  interval $I$ of diameter at most $2\linespan$ and $z\ge1$,
+  \begin{equation}\label{E:fixed-penalty}
+    \mathbb{P}\left\{\sup_{\substack{0\le s\le t,\ y\in I\\x\in\Z}}
+    \left[Q_{t-s,t}(x,y)-sv(0)+\frac{|x-y|}{2B}\right]>zB\right\}
+    \le C e^{-cz}.
+  \end{equation}
+  At each $0 \le s \le t$,
+  \begin{equation}\label{E:fixed-score-tails}
+    \mathbb{P}\{|H_s(0)-sv(0)|>zB\}+\mathbb{P}\{R_s>z\linespan\}\le C e^{-cz}.
+  \end{equation}
+\end{lemma}
+
+We allow an error of the size of the largest $L^2$ norm
+through time $t$. To reduce it to $CB$ we use the stationary
+profile for the mean and the meeting estimate for the fluctuations.
+
+\begin{prooflemma}[Spatial oscillations and the stationary mean]\label{L:fixed-oscillation}
+  Fix $0<\alpha\le1$. Take $f = H_s$ from the flat start at
+  any age $s\ge0$ or $f = P$ from
+  Proposition~\ref{P:fixed-stationary}. Then
+  \begin{equation}\label{E:fixed-oscillation}
+    \left\|\max_{|i|\le m}|f(y+i)-f(y)|\right\|_4\le C\sqrt m
+    \qquad(m\ge1,\ y\in\Z).
+  \end{equation}
+  Starting from $P$ on fresh clocks without repinning, the
+  mean height at zero at time $s$ is $sv(0)$.
+\end{prooflemma}
+
+\begin{proof}
+  Round $m$ up to a power of two. On each side sum the
+  largest absolute dyadic increment at each level.
+  By~\eqref{E:fixed-moments} and~\eqref{E:fixed-rough}
+  the $L^4$ norm of the sum is at most
+  \[
+    C\sum_{j\ge0}2^{j/4}\sqrt{m/2^j}\le C'\sqrt m .
+  \]
+
+  Evolve $P$ on independent clocks without repinning.
+  By Proposition~\ref{P:fixed-stationary} the law of its
+  increments is invariant in time.
+  Thus, the expected gain at zero is additive in time.
+  Its difference from $\E H_s(0)$ is at most $C\sqrt{1+s}$
+  by conditioning on the reachable interval, using~\eqref{E:fixed-oscillation} and the search bound
+  \eqref{E:power-path-exp}. Take integer multiples of $s$
+  and use Lemma~\ref{L:line-speed}. The mean height at zero
+  is therefore $sv(0)$.
+  This proves Lemma~\ref{L:fixed-oscillation}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:fixed-penalty}]
+  Put
+  \[
+    D=B+\sup_{0\le s\le t}\|H_s(0)-sv(0)\|_2 .
+  \]
+  This is finite by Lemma~\ref{L:power-score}.
+
+  \medskip
+  \noindent\textit{Step 1.~}At slope zero apply
+  Lemma~\ref{L:power-path-test} with
+  \[
+    d=\sqrt\alpha,\qquad r=\alpha t,\qquad l=d/B,\qquad H=dMD
+  \]
+  for a large constant $M$. By~\eqref{E:power-score} and~\eqref{E:power-physical-gap} a reward less its speed term
+  is multiplied by $d$ on the sticky clock. The first test
+  in~\eqref{E:power-path-test} follows from the definition
+  of $D$. For the second, \eqref{E:fixed-oscillation} gives
+  before multiplication by $d$
+  \[
+    H/l=MDB,\qquad
+    \left\|\max_{|i|\le MDB}(H_t(i)-tv(0))_+\right\|_2
+    \le D+C\sqrt{MDB}.
+  \]
+  For the third, the sum of the two tilted scores less
+  twice the flat score is nonnegative by convexity.
+  Lemma~\ref{L:power-score} bounds its mean by
+  \[
+    2d\big(t\kappa(1/B)+tv(0)-\E H_t(0)\big)\le 4dD .
+  \]
+  Add twice the positive part of the flat score less its
+  speed term and use Markov's inequality. This fixes $M$
+  since $B \le D$.
+
+  Reflect \eqref{E:power-path-penalty}. For a suffix of
+  physical duration $s$, use
+  $\max_\pm |x-y\pm\xi\alpha s|\ge |x-y|$.
+  The test covers $I$ since $MDB\ge2B^2$. Absorbing
+  fixed factors, we get \eqref{E:fixed-penalty} at
+  threshold $zD$ with penalty $1/(2B)$. By time translation,
+  for each $s \le t$ the flat winning score on $(t-s,t]$ to
+  zero and the largest absolute starting site among its
+  winners have joint law $(H_s(0),R_s)$. Use also the lower
+  tail of Lemma~\ref{L:power-path-test}. Thus,
+  \begin{equation}\label{E:fixed-first-tails}
+    \mathbb{P}\{|H_s(0)-sv(0)|>zD\}+\mathbb{P}\{R_s>zDB\}\le C e^{-cz}.
+  \end{equation}
+
+  \medskip
+  \noindent\jumpmark{step.L-fixed-penalty.2}\textit{Step 2.~}Compare the means.
+  By Lemma~\ref{L:fixed-oscillation} it suffices to
+  bound the expected gain from starting at $P$.
+  For $0 < \epsilon < 1$,
+  \[
+    \E\sup_x\{P(x)-\epsilon|x|/(2B)\}\le C_\epsilon B .
+  \]
+  Use \eqref{E:fixed-oscillation} out to radius $\lceil \linespan\rceil$.
+  On each successive annulus $R<|x|\le2R$ the expected
+  positive excess is at most $CR^2/(\epsilon R/(2B))^3$.
+  Sum over the doubling radii. The gain from starting at
+  $P$ in place of zero is at most this random supremum plus
+  \[
+    \epsilon\left(\max_x\{Q_{0,s}(x,0)+|x|/(2B)\}-H_s(0)\right).
+  \]
+  The expression in parentheses has mean at most $CD$
+  by the path bound at threshold $zD$ and the definition
+  of $D$. Hence,
+  \[
+    0\le sv(0)-\E H_s(0)\le C\epsilon D+C_\epsilon B.
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Control the fluctuations.
+  For $A\ge1$ take $m=\lceil ADB\rceil$. At age $s$ select
+  parents with the same fixed priority at each tie for all
+  paths as in Section~\ref{S:power-paths}. In~\eqref{E:fixed-meet-lower}, $E_m$ is the event that zero
+  and $m$ select the same starting site. This requires
+  displacement at least $m/2$ at one end. Hence,
+  $\mathbb{P}(E_m)\le Ce^{-cA}$ by~\eqref{E:fixed-first-tails}.
+  By Lemma~\ref{L:power-disjoint} the proof of~\eqref{E:fixed-meet-lower} applies at every age.
+  The integral there is at most
+  $CD$ by~\eqref{E:fixed-first-tails}, integrating on
+  the two sides of $sv(0)$. By~\eqref{E:fixed-oscillation},
+  \[
+    \meanabs(s)\le C\sqrt{ADB}+Ce^{-cA}D .
+  \]
+  Combining the two bounds gives
+  \[
+    \frac{\sup_{s\le t}\E|H_s(0)-sv(0)|}{D}
+    \le C\epsilon+C_\epsilon\frac BD+
+    C\sqrt{\frac{AB}{D}}+Ce^{-cA}.
+  \]
+  If $D/B \to \infty$ along a sequence, take the upper
+  limit, then let $\epsilon\downarrow0$ and $A \to \infty$.
+  Write $X_s=H_s(0)-sv(0)$. By~\eqref{E:fixed-first-tails}
+  we have $\sup_{s\le t}\|X_s\|_3\le CD$. Hence, uniformly,
+  \[
+    \|X_s\|_2\le\|X_s\|_1^{1/4}\|X_s\|_3^{3/4}=o(D).
+  \]
+  This contradicts the definition of $D$. Thus, $D\le CB$,
+  giving both assertions.
+  This proves Lemma~\ref{L:fixed-penalty}.
+\end{proof}
+
+\subsection{A start for both outputs}\label{S:fixed-two-outputs}
+
+Take $P$ as in Proposition~\ref{P:fixed-stationary},
+independent of the clocks. Evolve it on the same clocks
+as the flat profile. Write $P_t$ for the resulting height
+with no further pinning.
+
+\begin{lemma}[The two profiles]\label{L:fixed-two-profiles}
+  For all large $t$ and every $i\in\Z$,
+  \begin{equation}\label{E:fixed-profiles}
+    \E|\nabla P_t(i)-\nabla H_t(i)|\le C/b(t).
+  \end{equation}
+\end{lemma}
+
+To compare gradients over a block we find one starting
+site that gives a good path to each end. For this we need
+paths whose mean displacements point in opposite directions.
+
+\begin{prooflemma}[Two directions at a fixed duration]\label{L:fixed-directions}
+  Fix $0<\alpha\le1$. For all sufficiently large $t$ put
+  $B = b(t)$, $\linespan=B^2$. On the physical clock we can
+  choose a path to zero of duration $t$ with backward
+  displacement $Z$ and reward $Q$ such that
+  \begin{equation}\label{E:fixed-two-choices}
+    \E Z\ge c \linespan,\qquad
+    \E\exp\left\{c\left(\frac{|Z|}{\linespan}
+    +\frac{(tv(0)-Q)_+}{B}\right)\right\}\le C .
+  \end{equation}
+  We can also choose one with $\E Z\le-c\linespan$ and the same
+  moment bound. The choices use the clocks on the interval
+  and an independent fair coin and commute with translation
+  of the output and the clocks.
+\end{prooflemma}
+
+\begin{proof}
+  We check the gain used in Lemma~\ref{L:power-two-choices}
+  at one duration. A tilted winner gives a second start.
+  Exchange keeps it close to the first.
+
+  \medskip
+  \noindent\textit{Step 1.~}Force a gain.
+  On the sticky clock take $r=\alpha t$, $D_r=dB$,
+  $h_r = d/B$ and $w_r=\linespan$, where $d=\sqrt\alpha$. Then
+  \[
+    r(g_\alpha(h_r)-g_\alpha(0))=D_r .
+  \]
+  We have the two tails from Lemma~\ref{L:fixed-penalty}.
+  To check \eqref{E:power-horizon-gain}, apply the test
+  of Lemma~\ref{L:power-path-test} with $l=Ah_r$ and
+  $H=2\epsilon A D_r$. Write $\eta_0$ for the probability
+  threshold and $C_*$ for the constant in the speed bound
+  of that lemma. Take $0 < \epsilon < 1/2$ with
+  $2C_*\epsilon<1/4$, then $A > 4$ large and $t$ large.
+  The first two tests follow from~\eqref{E:fixed-score-tails}
+  and~\eqref{E:fixed-oscillation}, since $H/l=2\epsilon \linespan$.
+
+  Write $G(u)=G_r(u,0)$ as in~\eqref{E:power-score}.
+  By~\eqref{E:fixed-score-tails},
+  $\mathbb{P}\{2(G(0)-rg_\alpha(0))>H/2\}\le\eta_0/2$.
+  If $G(l)+G(-l)-2G(0)$ exceeded $H/2$ with probability
+  below $\eta_0/2$, the third test would hold too. By
+  convexity this would give
+  \[
+    A D_r/4\le r(g_\alpha(l/4)-g_\alpha(0))
+    \le C_*H<A D_r/4 .
+  \]
+  Thus, the gain bound holds.
+
+  \medskip
+  \noindent\textit{Step 2.~}Choose the direction.
+  Take a flat winner from $z$ to zero. Use measurable
+  choices that commute with spatial translation throughout.
+  Since the two terms for the two signs sum to the gain,
+  for one fixed $\iota\in\{-1,1\}$ we have
+  \[
+    G(\iota l)-G(0)-\iota l z>\epsilon A D_r/2
+  \]
+  with probability at least $\eta_0/4$. On this event
+  the tilted winner from $Y$ satisfies
+  $\iota(Y-z)\ge\epsilon \linespan/2$. Let $z'$ start a flat
+  winner to $y=\iota\lceil A_0\linespan\rceil$. Fix $A_0$ large
+  enough that
+  \[
+    A_0\linespan/2\le\iota(z'-z)\le2A_0\linespan
+  \]
+  except with probability at most $\eta_0/16$, by~\eqref{E:fixed-score-tails}. Put
+  \[
+    F(i)=G_r(\iota l,i)+\iota li-G_r(0,i).
+  \]
+  By gradient order and translation invariance,
+  \[
+    F(y)-F(0)\ge0,\qquad
+    \E[F(y)-F(0)]=l|y|\le C_{A,A_0}D_r .
+  \]
+  We can therefore require $F(y)-F(0)\le CD_r$ at a further
+  cost in probability of at most $\eta_0/16$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Keep the second start near $z$.
+  If $\iota(Y-z')\le0$, use $Y$ as the second start.
+  Its loss at slope zero is at most $l|Y-z|\le2AA_0D_r$.
+  Otherwise exchange the ends of the paths from $Y$ to
+  zero and from $z'$ to $y$ by Lemma~\ref{L:exchange-starts}.
+  Testing the new path from $Y$ to $y$ at slope $\iota l$
+  gives for the other path, in sticky units,
+  \[
+    Q_r^0(z',0)\ge G(\iota l)+G_r(0,y)-G_r(\iota l,y)-\iota ly
+    =G(0)-[F(y)-F(0)] .
+  \]
+  Use $z'$ in this case. Take $z$ for the first choice
+  and for both if any test fails. Order them from left to right.
+  The two choices are at most $C\linespan$ apart, their mean
+  separation is at least $c\linespan$, and their losses from the
+  best flat reward are at most $C D_r$ in sticky units.
+
+  Return to physical units and use \eqref{E:fixed-score-tails}
+  for the first start and its reward. Since $D_r/d = B$,
+  both choices have the stated exponential moments.
+  Toss a fair coin to decide whether to apply this
+  construction on the reflected clocks, reflect the paths
+  back and reverse their order. Their mean displacements
+  now sum to zero, giving \eqref{E:fixed-two-choices}.
+  This proves Lemma~\ref{L:fixed-directions}.
+\end{proof}
+
+\begin{prooflemma}[One starting site]\label{L:fixed-both}
+  Fix $0<\alpha\le1$. For all sufficiently large $t$ let
+  $B = b(t)$, $\linespan=B^2$, $m=\lfloor c_1\linespan\rfloor$
+  with $c_1 > 0$ sufficiently small. On an event $\mathcal{A}$
+  of probability at least $1-t^{-10}$ we can choose
+  $x\in\Z$ and $D_*\ge0$ with
+  \[
+    \max_{y=0,m}\{H_t(y)-Q_{0,t}(x,y)\}\le D_*,
+    \qquad\E[\mathbf1_{\mathcal{A}}D_*]\le CB.
+  \]
+  Only the clocks on $[0,t]$ and independent coins are used.
+\end{prooflemma}
+
+\begin{proof}
+  Try $j=1,2,4,\ldots$ up to the first such integer
+  above $C_0\log t$. Divide time into $j$ intervals of
+  length $s = t/j$. For large $t$ even the last $s$ is
+  large enough for Lemma~\ref{L:fixed-directions}.
+  Trace backwards from zero by the rightward choice in~\eqref{E:fixed-two-choices} and from $m$ by the leftward
+  choice. With fresh coins the successive displacement
+  and reward pairs along each path are independent by
+  translation. The two paths need not be independent.
+
+  Write $X$ for one rightward displacement divided by
+  $\linespan(s)$. Its mean is bounded below by a positive
+  constant and it has a uniform exponential moment in
+  absolute value. Thus, for small fixed $a > 0$,
+  \[
+    \E e^{-aX}\le 1-a\E X+Ca^2\le 1-ca.
+  \]
+  Since $\kappa(x)/x$ is nondecreasing, $\linespan(t)/t$
+  is nonincreasing and $j\linespan(s)\ge\linespan$.
+  Apply the exponential bound to the sum, and reflect
+  for the other path. Use \eqref{E:fixed-two-choices}
+  also for the shortfalls in units $b(s) \le B$. Except
+  at cost $Ce^{-cj}$ the starts are in reversed order
+  and both rewards are at least $tv(0)-CjB$.
+
+  Use the first success. By Lemma~\ref{L:exchange-starts},
+  one of the starts $x$ then has paths to both ends
+  with losses from their flat maxima at most
+  \[
+    D_*=2CjB+(H_t(0)-tv(0))_++(H_t(m)-tv(0))_+ .
+  \]
+  Indeed, the total reward is unchanged by the exchange
+  and neither individual reward can exceed the flat maximum.
+  Take $\mathcal{A}$ to be success at some trial.
+  Choosing $C_0$ large gives $\mathbb{P}(\mathcal{A}^c)\le t^{-10}$.
+  First success at $j > 1$ needs failure at $j/2$.
+  Thus, by~\eqref{E:fixed-score-tails},
+  \[
+    \E[\mathbf1_{\mathcal{A}}D_*]\le
+    CB\left(1+\sum_{j\ge2}j e^{-cj/2}\right)\le C'B.
+  \]
+  This proves Lemma~\ref{L:fixed-both}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:fixed-two-profiles}]
+  Let $B = b(t)$ and take $m,\mathcal{A},x,D_*$ from
+  Lemma~\ref{L:fixed-both} independently of $P$.
+  Write $U = P_t - H_t$. Apply the exchange argument of
+  Lemma~\ref{L:power-age-variation}, used for
+  Lemma~\ref{L:power-ages}, with slope zero and $f = P$,
+  in physical units. On $\mathcal{A}$, for $Q_x(y)=Q_{0,t}(x,y)$,
+  both $H_t - Q_x$ and $P_t-P(x)-Q_x$ are nonnegative
+  on $[0,m]$ and their variations are bounded by their
+  endpoint sums. Thus,
+  \[
+    \sum_{i=0}^{m-1}|U(i+1)-U(i)|
+    \le U(0)+U(m)-2P(x)+4D_* .
+  \]
+  Independence gives $\E[\mathbf1_{\mathcal{A}} P(x)]=0$.
+  By Lemma~\ref{L:fixed-oscillation} and~\eqref{E:fixed-score-tails},
+  $\E U(i)=tv(0)-\E H_t(0)\le CB$.
+
+  On $0 \le i \le m$ the difference $U(i)$ lies between
+  the extreme initial heights on the search. Since
+  $\linespan(t)/t\le \linespan(1)$, we have $m\le Ct$.
+  Use \eqref{E:fixed-oscillation} and~\eqref{E:power-path-exp}
+  to get $\|U(i)\|_2\le C\sqrt{1+t}$. Removing the restriction
+  to $\mathcal{A}$ on both sides costs at most
+  \[
+    C(m+1)\sqrt{1+t}\,\mathbb{P}(\mathcal{A}^c)^{1/2}
+    \le C(m+1)\sqrt{1+t}\,t^{-5}
+  \]
+  by Cauchy--Schwarz. The increments of $U$ are stationary
+  in space. Divide by $m$ to obtain \eqref{E:fixed-profiles}.
+  This proves Lemma~\ref{L:fixed-two-profiles}.
+\end{proof}
+
+\input{figures/15-scale}
+
+\subsection{How long can the scale stay within a factor of two?}\label{S:fixed-doubling}
+
+Adding up shortfalls on consecutive intervals was suggested
+by Sections~16 and~17 of the Hexagon preprint~\cite{armstrong:26:fluctuations},
+in particular its steps on a longer fixed scale.
+To make the shortfalls occur together we use the Harris
+inequality for decreasing events~\cite[Eq.~(3.1)]{berg.kesten:85:inequalities}.
+For Poisson processes see Last and Penrose
+\cite[Theorem~1.4]{last.penrose:11:poisson}. We give the argument on a mesh.
+
+We first turn a lower bound on $\meanabs(t)$ at one time into a
+shortfall for many outputs. The proof of the theorem will
+supply that lower bound before invoking the lemma.
+
+\begin{lemma}[A shortfall on an interval]\label{L:fixed-shortfall}
+  Fix $0<\alpha\le1$ and $c_*>0$. There are $\delta, \eta > 0$
+  such that for each $A\ge1$ there is $p_A > 0$ with the
+  following property. For each sufficiently large $t$ put
+  $B = b(t)$, $\linespan=B^2$. If $\meanabs(t)\ge c_*B$, then
+  with probability at least $p_A$,
+  \begin{equation}\label{E:fixed-shortfall}
+    Q_{0,t}(x,y)-tv(0)+\eta|x-y|/B\le-\delta B
+    \qquad(|y|\le A\linespan,\ x\in\Z).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Put $X=(tv(0)-H_t(0))_+$. Since $\E H_t(0)\le tv(0)$,
+  \[
+    \E X\ge\meanabs(t)/2\ge c_*B/2,\qquad
+    \|X\|_2\le CB
+  \]
+  by~\eqref{E:fixed-score-tails}. For small fixed $\delta > 0$
+  Cauchy--Schwarz gives $\mathbb{P}(X\ge4\delta B)\ge c_0>0$.
+  By~\eqref{E:fixed-oscillation}, for small fixed $\rho > 0$,
+  \[
+    \mathbb{P}\left\{\max_{|y|\le\rho\linespan}
+    |H_t(y)-H_t(0)|>\delta B\right\}\le c_0/4 .
+  \]
+  Impose \eqref{E:fixed-penalty} there at a large fixed
+  threshold $zB$ with failure probability at most $c_0/4$.
+  On the intersection, for all $x$ and $|y|\le\rho\linespan$,
+  \[
+    Q_{0,t}(x,y)-tv(0)+\theta |x-y|/(2B)
+    \le [-3(1-\theta)\delta+\theta z]B.
+  \]
+  Take $\theta > 0$ small, then $\eta = \theta/2$.
+  This gives \eqref{E:fixed-shortfall} on the shorter
+  interval with probability at least $c_0/2$.
+
+  Cover $[-A\linespan,A\linespan]$ by $N_A$ translates
+  of the short interval, with $N_A$ bounded for fixed $A$.
+  The events in~\eqref{E:fixed-shortfall} are decreasing
+  under insertion of either kind of launch, since a path
+  may stay at an extra launch. Use the association argument
+  of Lemma~\ref{L:power-affine-box} for Lemma~\ref{L:power-affine-paths}.
+  On the mesh of Lemma~\ref{L:power-disjoint} condition on
+  one occupancy bit at a time. Two decreasing functions of
+  one bit have nonnegative covariance. Refine the mesh
+  and increase the box to get $p_A=(c_0/2)^{N_A}$.
+  This proves Lemma~\ref{L:fixed-shortfall}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{T:fixed-comparison}]
+  We compare the scales at one time. If $b(t)$ then stays
+  within a factor two for too long, several consecutive
+  shortfalls force even the best path below its lower bound.
+
+  \medskip
+  \noindent\jumpmark{step.T-fixed-comparison.1}\textit{Step 1.~}Check the comparison at time $t$.
+  Put $B = b(t)$ and $\linespan=B^2$. Integrating \eqref{E:fixed-score-tails}
+  gives $\sqrt{\cellvar(t)}\le CB$. For $m=\lfloor\rho \linespan\rfloor$,
+  Proposition~\ref{P:fixed-stationary} and
+  Lemma~\ref{L:fixed-two-profiles} give
+  \[
+    2\meanabs(t)\ge\E|H_t(m)-H_t(0)|\ge c\sqrt m-Cm/B .
+  \]
+  Choose $\rho > 0$ small and then $t$ large. This gives
+  $\meanabs(t)\ge c_*B$ for some $c_*>0$ and completes
+  \eqref{E:fixed-comparison}. At $x = 1/b(t)$ we have
+  \[
+    \frac{b(t)^2}{t^{2/3}}=
+    \left(\frac{\kappa(x)}{x^2}\right)^{2/3}.
+  \]
+  Every sufficiently small $x > 0$ occurs, proving the
+  equivalence in the theorem.
+
+  \medskip
+  \noindent\textit{Step 2.~}Set the cost of one group of
+  intervals. Apply Lemma~\ref{L:fixed-shortfall} with
+  $c_*$ from \hyperlink{jump.step.T-fixed-comparison.1}{Step~1}. Keep $\delta, \eta$ fixed and choose
+  $A$ below.
+  Suppose $T \ge t$ and $b(T)\le2B$. Put
+  $\epsilon=\min(\eta/4,1/32)$. For $M$ large enough,
+  Lemma~\ref{L:fixed-penalty} at $T$ gives each of
+  these events with probability at least $9/10$,
+  \[
+    H_T(0)-Tv(0)\ge-MB,\qquad
+    Q_{T-s,T}(y,0)-sv(0)\le MB-\frac{|y|}{4B}
+    \quad(0\le s\le T,\ y\in\Z).
+  \]
+  We also need a bound at the other end of the group.
+  For deterministic $u \le T$, with probability at least $9/10$,
+  \[
+    H_u(y)-uv(0)\le MB+\epsilon |y|/B\qquad(y\in\Z).
+  \]
+  Indeed, use \eqref{E:fixed-penalty} at horizon $T$
+  on intervals of width $\linespan$ with linearly increasing
+  thresholds. Translate the suffix of length $u$ to
+  $[0,u]$ in law and increase $M$ once.
+
+  Fix an integer $k$ with $k\delta>4M$. On a time interval
+  of length $t$ require \eqref{E:fixed-shortfall} and also
+  \[
+    Q_{0,t}(x,y)-tv(0)\le M'B+\epsilon |y|/(kB)-|x-y|/(2B)
+    \qquad(x,y\in\Z),
+  \]
+  translating the time origin. The latter bound has probability
+  at least $1/2$ for $M'$ large depending on $k, \epsilon$,
+  by the same sum over intervals using~\eqref{E:fixed-penalty}
+  at $t$. Take $A$ so large that
+  $(1/4-2\epsilon)A>kM'+4M$. Both events are decreasing.
+  For the second one can first restrict to finitely many
+  outputs, then take the limit. Thus, both hold with probability
+  at least $p_A/2$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Search for the first successful
+  group. From $T$ go backwards in disjoint groups of $k$
+  intervals of length $t$. Each group succeeds with probability
+  at least $(p_A/2)^k$. Stop at the earlier end of the first
+  successful group. By independence,
+  \[
+    \mathbb{P}\{\text{no stop}\}
+    \le (1-(p_A/2)^k)^{\lfloor T/(kt)\rfloor}\le 1/10
+  \]
+  for $T/t$ large enough. At each possible stop
+  $u=T-ikt\ge0$, $i\ge1$, the event of stopping there
+  belongs to the sigma-field of launches in $(u,T]$. Thus,
+  \[
+    \mathbb{P}\{\text{stop at }u\text{ and the prefix bound fails}\}
+    \le\tfrac1{10}\mathbb{P}\{\text{stop at }u\}.
+  \]
+  Sum over $u$ and impose the simultaneous suffix bound
+  and the lower bound at $T$ without conditioning on the stop.
+  All requirements then hold together with positive probability.
+
+  \medskip
+  \noindent\textit{Step 4.~}Sum along any path to zero.
+  Write $y_0,\ldots,y_k$ for a path's sites at the cuts of
+  this group, newest first, and put
+  \[
+    Z=|y_0|+\sum_{i=1}^k|y_i-y_{i-1}| .
+  \]
+  Since $|y_i|\le Z$, the full reward less $Tv(0)$ is at most
+  \[
+    \begin{cases}
+      (2M-k\delta)B,& |y_i|\le A\linespan\text{ for }0\le i<k,\\
+      (2M+kM')B-(1/4-2\epsilon)Z/B,&\text{otherwise}.
+    \end{cases}
+  \]
+  In the first case the distance penalties pay for
+  $\epsilon|y_k|/B$ since $\epsilon\le\min(\eta,1/4)$.
+  In the second, $Z>A\linespan$. The $k$ allowances cost
+  at most $\epsilon Z/B$ and the earlier clocks cost
+  at most $MB+\epsilon Z/B$.
+  Both bounds are strictly below $-MB$, contradicting the
+  lower bound at $T$. We conclude that $b(Jt)>2b(t)$ for
+  some fixed $J > 1$ and all large $t$. Iteration and monotonicity
+  give the lower ratio in~\eqref{E:fixed-ratios}. We already
+  saw that $\linespan(t)/t$ is nonincreasing, which gives the upper ratio.
+  This proves Theorem~\ref{T:fixed-comparison}.
+\end{proof}
+
+In Chapter~\ref{S:tt-chapter} we use this comparison to prove
+Theorem~\ref{T:tt-order}. Thus, for every fixed $0<\alpha\le1$,
+both sides of the equivalence hold. The argument for the
+following choice of durations needs only the comparison and
+the upper bound \eqref{E:power-upper}.
+
+\begin{corollary}[A choice of durations]\label{C:fixed-durations}
+  Define $s_j$ by $\linespan(s_j)=2^j$ for positive integers $j$.
+  There are $0 < \xi < 1$, $t_0 > 0$ and a set $\mathcal{J}_{\rm age}$ of
+  positive lower density such that
+  \begin{equation}\label{E:fixed-durations}
+    \linespan(s_j)/\linespan(r)\le2(s_j/r)^{1/(1+\xi)}
+    \qquad(j\in\mathcal{J}_{\rm age},\ t_0\le r\le s_j).
+  \end{equation}
+  Here positive lower density means that at least $cn$ of
+  $1,\ldots,n$ belong to $\mathcal{J}_{\rm age}$ for all large $n$.
+\end{corollary}
+
+\begin{proof}
+  By~\eqref{E:fixed-comparison} and~\eqref{E:power-upper},
+  $\linespan(t)\le C t^{1-\delta'}$ at large $t$ for some
+  $0 < \delta' < 1$. Choose $0 < \xi < 1$ with
+  $1+2\xi<1/(1-\delta')$. Start at an index $j_0$ large
+  enough for $s_{j+1}<Js_j$ for $j \ge j_0$, using the last
+  step of the proof of Theorem~\ref{T:fixed-comparison}.
+  Put $t_0 = s_{j_0}$ and
+  \[
+    a_j=\log_2 s_j-(1+\xi)j .
+  \]
+  Include $j_0$ in $\mathcal{J}_{\rm age}$. Include a later index $j$
+  exactly when $a_j > a_i$ for all $j_0 \le i < j$.
+  The maximum of $a_j$ through $n$ is at least $\xi n-C$
+  and each increase is at most $\log_2 J$.
+  Hence, the set has positive lower density. At such an index
+  $j$ we have $s_j/s_i\ge2^{(1+\xi)(j-i)}$ for $j_0 \le i \le j$.
+  For $s_i\le r<s_{i+1}\le s_j$ use this with $i + 1$ and
+  $\linespan(r)\ge2^i$. The factor two covers the last doubling.
+  For $r = s_j$ the estimate is immediate.
+  This proves Corollary~\ref{C:fixed-durations}.
+\end{proof}

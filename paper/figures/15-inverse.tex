@@ -1,0 +1,28 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\q/\titletext in {0/1/x,4.47/2/{x^2},8.94/4/{x^4}}{
+    \begin{scope}[shift={(\x,0)}]
+      \node at (1.52,3.58) {$g(x)=\titletext$};
+      \draw[->] (-.22,0) -- (3.54,0) node[right] {$x$};
+      \draw[->] (0,-.1) -- (0,3.06);
+      \node[below left] at (0,0) {$0$};
+      \draw[gray,dashed] (0,1.68) -- (2.33,1.68) -- (2.33,0);
+      \node[below] at (2.33,-.08) {$1/b(t)$};
+      \node[above right,inner sep=2pt] at (0,1.69) {$b(t)/t$};
+      \pgfmathsetmacro{\edge}{2.33*pow(1.41,1/\q)}
+      \draw[sea,very thick,domain=0:\edge,samples=65,variable=\s] plot (\s,{1.68*pow(\s/2.33,\q)});
+      \fill (2.33,1.68) circle (2pt);
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Reading the height scale from the speed]{%
+    To illustrate~\eqref{E:fixed-inverse}, replace $\kappa$ by $g$
+    and mark $(1/b(t),b(t)/t)$ on its graph, where $t g(1/b(t))=b(t)$.
+    Each panel has its own scales. For each fixed $0<\alpha\le1$,
+    Theorems~\ref{T:fixed-comparison} and~\ref{T:tt-order} give
+    $\kappa(x)\asymp x^2$ as $x\downarrow0$. Only the middle graph
+    has this order. The other two show how the same construction
+    works for curves that are steeper or flatter near zero.}
+  \label{F:fixed-inverse}
+\end{figure}

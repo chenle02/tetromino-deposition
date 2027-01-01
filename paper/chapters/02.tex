@@ -1,0 +1,560 @@
+\chapter{Landing, max-plus maps and the graphical construction}\label{S:landing}
+
+Two piles have the same height profile $h$ in~\eqref{E:occupied-height}.
+Could a cavity in one of them change the landing of the next
+piece? Take a mark $g=(G,\contactrule)$ from Section~\ref{S:jar-clock}.
+For each face that can
+stop the fall, the column tops give an upper bound on the bottom
+row at contact. With the floor just below row zero, as in
+Section~\ref{S:individual-landing}, the largest bound is attained.
+
+\readinghead{A first reading}
+Follow one column through \eqref{E:landing}. Then read the same
+calculation backwards in~\eqref{E:path-maximum}. Each choice of an
+old column gives one step of a path. On the line we must also
+show that the search ends in finitely many steps.
+Lemma~\ref{L:one-map} shows how one launch respects order
+and vertical shifts. On a ring from an empty start, the column
+processes under Poisson clocks are independent exactly when
+the interacting mass $p$ vanishes (Theorem~\ref{T:independence}).
+Lemma~\ref{L:attractive}
+compares two initial profiles under the same clocks.
+
+\section{The highest contact}\label{S:highest-contact}
+
+Fix the anchor $a$ on $C_L$, with $L \ge 3$ and $L>w=w(G)$.
+In the placement~\eqref{E:piece-placement} a horizontal offset
+$c$ names the column $[c]=(a+c)\bmod L$. The piece occupies
+the offsets in $J$. A contact test may read the larger set $K$,
+\begin{equation}\label{E:piece-offsets}
+  J=\{0,\ldots,w-1\},\qquad K=\{-1,0,\ldots,w\}.
+\end{equation}
+The \emph{footprint} is $[J]=\{[j]:j\in J\}$. In each orientation
+in the catalogue, the cells in column $j \in J$ form one nonempty
+interval of rows. Write its endpoints as
+\begin{equation}\label{E:piece-rows}
+  \piecebottom_j=\min\{r:(j,r)\in G\},\qquad \piecetop_j=\max\{r:(j,r)\in G\}.
+\end{equation}
+We impose no such interval condition on the aggregate.
+Figure~\ref{F:joint-support} shows a piece supported at once
+by the floor and by a cell of the aggregate.
+
+%
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.29\linewidth}
+    \centering
+    \begin{tikzpicture}[x=0.51cm,y=0.51cm]
+      \drawpiece{ink}{1/0}
+      \drawpiece{clay}{0/0,0/1,1/1,2/1}
+      \draw[ink,semithick] (-0.45,-0.06) -- (3.39,-0.06);
+      \foreach \j in {0,1,2}{
+      \node[below,font=\footnotesize] at (\j+0.47,-0.12) {$[\j]$};
+      }
+    \end{tikzpicture}
+  \end{minipage}%
+  \begin{minipage}{0.68\linewidth}
+    \small
+    The piece \texttt{lj.00} has bottom offsets $(0,1,1)$ and
+    top offsets $(1,1,1)$. The drawing places it in orange at
+    bottom row zero above an aggregate with heights $(0,1,0)$
+    on the footprint.
+  \end{minipage}
+  \caption[Simultaneous support by the floor and a deposited cell]
+  {Simultaneous support by the floor and a deposited cell.}
+  \label{F:joint-support}
+\end{figure}
+
+The bottom of column $c$ contributes an offset $-\piecebottom_c$ to the
+support test. A cell at row offset $r$ with an exposed side facing
+column $c$ contributes $-1-r$ to the lateral test. For $c \in K$ put
+\begin{equation}\label{E:contact-offsets}
+  \begin{aligned}
+    b_{\mathrm{S}}(c)&=
+    \begin{cases}
+      -\piecebottom_c & c\in J,\\
+      -\infty & c\notin J,
+    \end{cases}\\
+    b_{\mathrm{E}}(c)&=\max\bigl(\{b_{\mathrm{S}}(c)\}\cup
+    \{-1-r:(j,r)\in G,\ |j-c|=1,\ (c,r)\notin G\}\bigr).
+  \end{aligned}
+\end{equation}
+An empty maximum is $-\infty$, and adding a finite number to
+$-\infty$ gives $-\infty$.
+
+%
+\begin{lemma}[Closure of the top profile]\label{L:landing}
+  Let $\mathcal{O}$ be any aggregate finite in each column, with profile $h$.
+  For either rule $\contactrule$, the bottom row $Y_\contactrule(h)$ of the unique highest
+  valid landing with the required contact and the resulting profile
+  $Fh$ are given by
+  \begin{equation}\label{E:landing}
+    \begin{aligned}
+      Y_\contactrule(h)&=\max_{c\in K}\{h([c])+b_\contactrule(c)\},\\
+      (Fh)(x)&=
+      \begin{cases}
+        Y_\contactrule(h)+1+\piecetop_j & x=[j],\ j\in J,\\
+        h(x) & x\notin[J].
+      \end{cases}
+    \end{aligned}
+  \end{equation}
+  Both exterior offsets enter the maximum even if $[-1]=[w]$.
+
+  At $\launchrow=Y_\contactrule(h)$ the floor supports the piece exactly when $\launchrow=0$.
+  The aggregate supports it in column $[j]$ exactly when
+  $h([j])>0$ and $\launchrow=h([j])-\piecebottom_j$. Both types of support can occur
+  together. The difference $Y_{\mathrm{E}}(h)-Y_{\mathrm{S}}(h)$ is
+  nonnegative. On the empty substrate both landing rows are zero.
+
+  In max-plus notation $(Fh)(x)=\max_{z\in C_L}\{\mathsf{M}_{xz}+h(z)\}$.
+  The row for $x=[j]$ has entries
+  \begin{equation}\label{E:launch-matrix}
+    \mathsf{M}_{[j],z}=1+\piecetop_j+\max_{\substack{c\in K\\ [c]=z}} b_\contactrule(c).
+  \end{equation}
+  Off the footprint the diagonal entry is zero and the other entries
+  are $-\infty$. For a single cell the new height at $a$ is $h(a)+1$
+  under S and $\max\{h(a)+1,h(a-1),h(a+1)\}$ under E.
+\end{lemma}
+
+\begin{proof}
+  We check first where the piece can rest, then whether an
+  exposed side can stop it higher. In each case we must attain
+  the upper bound from the column tops.
+
+  Two offsets in $J$ differ by at most $w - 1 \le L - 2$, so reduction
+  modulo $L$ keeps them distinct and adds no horizontal adjacency.
+  As $L\ge3$, the left and right neighbours are distinct.
+  In $K$ the only possible coincidence is $[-1]=[w]$ when $L = w + 1$. Keep both
+  offsets since the two faces may read different rows.
+
+  \medskip
+  \noindent\jumpmark{step.L-landing.1}\textit{Step 1.~}Set $y_{\mathrm{S}}=\max_{j\in J}
+  \{h([j])-\piecebottom_j\}$. Some $\piecebottom_j$ is zero, so
+  $y_{\mathrm{S}}\ge0$. At every row $\launchrow\ge y_{\mathrm{S}}$,
+  \[
+    \launchrow+\piecebottom_j\ge h([j])\qquad(j\in J).
+  \]
+  Thus, the piece clears all old cells. At $y_{\mathrm{S}}$ there
+  is equality in a maximizing column. If $h([j])>0$, the top
+  cell of that column lies just below the piece. If $h([j])=0$,
+  then $y_{\mathrm{S}}=\piecebottom_j=0$ and the floor supports it.
+
+  Above $y_{\mathrm{S}}$ even the placement one row lower is valid.
+  Hence, no cavity below can affect the highest supported landing.
+  For $\launchrow\ge y_{\mathrm{S}}$ the aggregate supports the piece
+  at $[j]$ exactly when $\launchrow+\piecebottom_j=h([j])>0$.
+  The lowest row of the piece is $\launchrow$, giving the floor test.
+  In the drawing of \texttt{lj.00} on heights $(0,1,0)$ we have
+  $y_{\mathrm{S}}=0$. The left column rests on the floor and the
+  middle column on the aggregate.
+
+  \medskip
+  \noindent\textit{Step 2.~}At a valid placement no cell of the
+  piece belongs to $\mathcal{O}$. A lateral contact thus uses an
+  exposed face from~\eqref{E:contact-offsets}. For its offsets $c, r$,
+  \[
+    \launchrow+r\le h([c])-1
+    \quad\Longrightarrow\quad
+    \launchrow\le h([c])-1-r\le Y_{\mathrm{E}}(h).
+  \]
+  In~\eqref{E:landing} write $e=Y_{\mathrm{E}}(h)\ge y_{\mathrm{S}}$.
+  If $e=y_{\mathrm{S}}$, \hyperlink{jump.step.L-landing.1}{Step~1} gives support. Otherwise a
+  maximizing face has $e+r=h([c])-1\ge0$. It meets the actual
+  top cell, and the placement is valid since $e>y_{\mathrm{S}}$.
+  This proves uniqueness of the highest row even with several
+  contacts. On empty input $y_{\mathrm{S}}=0$ and every lateral
+  candidate is negative.
+
+  For either rule the new height on the footprint satisfies
+  \[
+    (Fh)([j])=1+\launchrow+\piecetop_j
+    \ge 1+\launchrow+\piecebottom_j\ge1+h([j]).
+  \]
+  No other column changes. Grouping the terms of~\eqref{E:landing}
+  by their input column $z$ gives \eqref{E:launch-matrix}. For a
+  single cell $\piecebottom_0=\piecetop_0=0$, and the two exterior offsets have
+  coefficient $-1$ under E. Substitution gives the two updates.
+  This proves Lemma~\ref{L:landing}.
+\end{proof}
+
+%
+\begin{remark}[Recovering all contacts from the tops, refuted]\label{R:contacts}
+  Drop a single cell under S into an empty column. In one aggregate
+  its left neighbour contains only row $1$. In a second aggregate
+  that neighbour contains rows $0$ and $1$. Keep all other columns
+  empty. Both inputs have the same tops and the drop reaches row
+  zero in both. Only the second drop touches its left neighbour.
+  Thus, the height update can discard information needed to record
+  incidental contacts.
+\end{remark}
+
+\section{Comparing profiles and columns}\label{S:profile-comparison}
+
+The name \emph{max-plus} describes the two operations in a row of~\eqref{E:launch-matrix}. Add a prescribed weight to each available
+input, then take the largest of the resulting values. The formula
+extends to real profiles. This lets us compare a pair of profiles by
+translating one of them vertically. Write $\mathbf{1}$ for the profile
+identically equal to one.
+On a ring the order and translation properties below are those
+of a topical operator in the terminology of Merlet's
+preprint~\cite[Introduction]{merlet:05:limit}. We check them for one piece.
+
+%
+\begin{lemma}[Order, shifts and distance]\label{L:one-map}
+  For every launch on an admissible ring, let $F$ act by~\eqref{E:landing} on real profiles. For any two such profiles $h, k$
+  and any $d\in\mathbb{R}$,
+  \begin{align*}
+    h\le k &\ \Longrightarrow\ Fh\le Fk,\\
+    F(h+d\mathbf{1})&=Fh+d\mathbf{1},\\
+    \|Fh-Fk\|_\infty&\le\|h-k\|_\infty .
+  \end{align*}
+  Order is coordinatewise. The conclusions hold for physical profiles
+  whenever the inputs are nonnegative and integer valued, even if a
+  shift changes the type of support.
+\end{lemma}
+
+\begin{proof}
+  Every row is a maximum of input coordinates plus fixed constants,
+  including the rows off the footprint. Increasing an input cannot
+  lower the maximum. Adding $d$ to every input adds $d$ to the
+  maximum. With $\delta=\|h-k\|_\infty$, apply these two facts to
+  $k-\delta\mathbf{1}\le h\le k+\delta\mathbf{1}$ to obtain
+  \[
+    Fk-\delta\mathbf{1}\le Fh\le Fk+\delta\mathbf{1} .
+  \]
+  The distance bound follows. Lemma~\ref{L:landing} identifies the
+  same formula with the physical update on its domain.
+  This proves Lemma~\ref{L:one-map}.
+\end{proof}
+
+A launch can link two columns by covering both or by reading one
+while it changes the other. To detect the first mechanism, it suffices
+to ask which columns are still empty.
+
+%
+\begin{proof}[\proofmark{independence}Proof of Theorem~\ref{T:independence}]
+  With Poisson clocks test two adjacent columns $x, z$. A
+  launch can cover both, or it can read $z$ when it covers $x$.
+  With a fixed count we test all columns together.
+
+  \medskip
+  \noindent\textit{Step 1.~}When $p = 0$, each launch adds one
+  or four at its anchor alone. The column trajectories depend
+  on separate independent marked clocks.
+
+  Suppose some mark of positive probability has width at least two.
+  For a set $B$ of columns, let $r_a(B)$ be the probability that a
+  launch at $a$ covers a member of $B$, and $\rho(B)=\sum_a r_a(B)$.
+  By Lemma~\ref{L:landing}, $B$ is empty at time $t$ exactly when
+  no launch has covered any member. Independence gives
+  \[
+    \mathbb{P}\{B\text{ empty at }t\}
+    =\prod_{a\in C_L}\left(e^{-t}\sum_{k\ge0}
+    \frac{t^k}{k!}(1-r_a(B))^k\right)=e^{-t\rho(B)} .
+  \]
+  Launches covering both $x$ and $z$ have positive rate. Hence,
+  $\rho(\{x,z\})<\rho(\{x\})+\rho(\{z\})$. At $t > 0$ the joint
+  probability of emptiness exceeds the product.
+
+  \medskip
+  \noindent\textit{Step 2.~}Suppose instead that every mark has
+  width one and E has positive probability. Conditioning on
+  $H_{L,t}(z)=0$ silences the clock at $z$. By independence,
+  simply delete its launches. Deletion can only lower heights
+  by Lemmas~\ref{L:landing} and~\ref{L:one-map}.
+
+  Require exactly five launches at $z$, then one at $x$ under E
+  and no others by $t$. This has positive probability for every
+  $t > 0$. Just before the last launch the original height at $z$
+  is at least five. For incoming height $d\in\{1,4\}$,
+  \eqref{E:landing} gives on this event
+  \[
+    H_{L,t}(x)\ge 5-1+d>4,\qquad
+    H_{L,t}(x)\text{ after deletion}=d\le4 .
+  \]
+  Thus,
+  \[
+    \mathbb{P}\{H_{L,t}(x)>4\mid H_{L,t}(z)=0\}
+    <\mathbb{P}\{H_{L,t}(x)>4\}.
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Finally, fix $n \ge 1$. Each column separately
+  has positive probability of remaining empty, since every width
+  is less than $L$ and successive anchors are independent and
+  uniform. Yet the first launch covers a column, so the probability
+  that all remain empty is zero. This rules out mutual independence.
+  This proves Theorem~\ref{T:independence}.
+\end{proof}
+
+\section{Tracing one height backwards on the line}\label{S:backward-paths}
+
+The proposed measurements use a fixed launch count on a ring. For the construction
+on $\Z$ we use the Poisson clocks of Section~\ref{S:jar-clock}. Each
+$a\in\Z$ carries an independent rate-one Poisson clock with independent
+marks of law $\mu$, independent of the clocks. In an interval of
+length $T$ the count at one anchor has law $e^{-T}T^k/k!$ for
+$k \ge 0$. Given the count, the times before sorting are independent
+and uniform on the interval. Inputs in disjoint time intervals are
+independent.
+
+For the single sticky cell we follow the graphical constructions
+of Sepp\"al\"ainen~\cite[Section~3]{seppalainen:00:strong} and
+Penrose~\cite[Sections~2 and~4]{penrose:08:growth}.
+Here one launch can cover several columns.
+
+In the line construction $s$ denotes the initial Poisson time.
+At time $s$ allow any initial profile $h$ of finite nonnegative
+integers. No uniform bound is required. The offsets $J$ and $K$
+in~\eqref{E:piece-offsets} now refer to columns on the line,
+without reduction modulo $L$. At a launch at time $\tau>s$
+and anchor $a$ with mark $(G,\contactrule)$, set simultaneously
+for $j\in J$
+\begin{equation}\label{E:line-update}
+  H_\tau(a+j)=
+  \max_{\substack{c\in K\\ b_\contactrule(c)>-\infty}}
+  \bigl\{H_{\tau-}(a+c)+1+\piecetop_j+b_\contactrule(c)\bigr\}.
+\end{equation}
+All other columns keep their heights. A solution starts at $H_s = h$,
+is right-continuous with left limits at each column, and is constant
+there between covering events. We write $U_{s,t}h$ for its profile
+at time $t$ once existence and uniqueness have been established.
+
+\paragraph*{Paths for the height.}
+Start at $(x,t)$ and seek the latest launch in $(s,t]$ that covers
+$x$. If there is none, descend to time $s$ at that column with zero
+additional weight. Otherwise write $x = a + j$ at the launch and choose
+a predecessor $a + c$ with finite coefficient in~\eqref{E:line-update}.
+Add the weight $1+\piecetop_j+b_\contactrule(c)$ and continue strictly before the launch
+time from $a + c$. A path must use the latest covering launch even if
+it takes $c = j$ and stays in the same column. For a path $\pi$ reaching
+time $s$, let $\pi(s)$ be its column there and $\operatorname{wt}(\pi)$ its total
+weight.
+Figure~\ref{F:backward-search} traces a maximizing path for
+four launches.
+
+Compare the path formula of Penrose~\cite[Section~4]{penrose:08:growth}
+and the envelope of seeds of
+Sepp\"al\"ainen~\cite[Corollary~3.1]{seppalainen:00:strong}.
+
+\paragraph*{Chains for the dependence bound.}
+To bound the depth of this search we allow more choices. Start at
+$x_0 = x$ and select clock points $(a_i,\tau_i)$ in strictly decreasing
+time order in $(s,t]$. At step $i$ require
+\begin{equation}\label{E:chain}
+  \begin{aligned}
+    a_i&=x_{i-1}-j_i, & j_i&\in\{0,1,2,3\},\\
+    x_i&=a_i+c_i, & c_i&\in\{-1,0,1,2,3,4\}.
+  \end{aligned}
+\end{equation}
+A chain may skip points and ignores their marks. Write $D_x(s,t)$
+for the supremum of these chain lengths, including the empty chain.
+Every step of a backward path is allowed in~\eqref{E:chain}.
+We adapt the ordered path count of Penrose~\cite[Section~4]{penrose:08:growth}
+to bound the number of points we have to inspect.
+
+%
+\begin{lemma}[Graphical construction]\label{L:graphical}
+  For fixed $0\le s\le t<\infty$, any $x\in\Z$ and integer $n \ge 1$,
+  \begin{equation}\label{E:chain-bound}
+    \mathbb{P}\{D_x(s,t)\ge n\}\le\frac{(24(t-s))^n}{n!}.
+  \end{equation}
+  On one event of probability one, simultaneously for all finite
+  intervals, columns and initial profiles as above, the equations
+  \eqref{E:line-update} have a unique pathwise solution. Its maps are
+  measurable in the inputs, use no information after $t$, commute
+  with simultaneous spatial translation of the initial profile and
+  the marked clocks, and satisfy
+  \begin{align}
+    (U_{s,t}h)(x)&=\max_{\pi\ \mathrm{ending\ at}\ (x,t)}
+    \{h(\pi(s))+\operatorname{wt}(\pi)\},\label{E:path-maximum}\\
+    U_{r,t}&=U_{s,t}\circ U_{r,s}\qquad (0\le r\le s\le t).
+    \label{E:composition}
+  \end{align}
+  The maximum is over finitely many paths. A step moves at most four
+  columns, has weight in $[-1,4]$ and admits a same-column choice of
+  weight at least one. For the zero profile,
+  \begin{equation}\label{E:flat-depth}
+    0\le (U_{s,t}0)(x)\le 4D_x(s,t).
+  \end{equation}
+
+  On $\{D_x(s,t)<n\}$ the initial values within distance $4n$ of $x$
+  and the marked clocks at anchors within that distance during $(s,t]$
+  determine the entire trajectory at $x$ over $[s,t]$. Starting from
+  any aggregate finite in each column, the occupied cells also evolve
+  uniquely, with this height profile and the same dependence bound
+  for the cells in a given column, using the initial cells in that
+  neighbourhood.
+\end{lemma}
+
+\begin{proof}
+  Count chains before reading any marks. The count gives one
+  clock event on which every search is finite. We then evaluate
+  the search tree and check the evolution of heights and cells.
+
+  \medskip
+  \noindent\textit{Step 1.~}Write $T = t - s$. For $T = 0$ the only
+  chain is empty. For $T > 0$, fix $n$ pairs $(j_i,c_i)$ in~\eqref{E:chain}. They fix the anchors, possibly with repetitions.
+  An anchor appearing $m$ times with $N$ clock points in $(s,t]$
+  admits $(N)_m=N(N-1)\cdots(N-m+1)$ assignments of distinct
+  points, zero for $N < m$. Thus,
+  \[
+    \E (N)_m=e^{-T}\sum_{k=m}^{\infty}
+    \frac{k!}{(k-m)!}\frac{T^k}{k!}=T^m .
+  \]
+  Given the counts, label the times before sorting. For each
+  assignment they are independent and uniform, with probability
+  $1/n!$ of the required strict order. If $m_a$ is the multiplicity
+  of anchor $a$ and $N_a$ its count, independence gives
+  \[
+    \E[\text{number of ordered assignments}]
+    =\frac1{n!}\prod_{a:m_a>0}\E[(N_a)_{m_a}]
+    =\frac{T^n}{n!}.
+  \]
+  Every chain of length at least $n$ has a prefix of length $n$.
+  Sum over the $(4\cdot6)^n$ lists of pairs for that prefix
+  to get \eqref{E:chain-bound}.
+
+  \medskip
+  \noindent\textit{Step 2.~}Choose the clock event. Local
+  finiteness and absence of ties hold almost surely by the count
+  and time laws, taking the countable union of exceptions over
+  anchors, pairs of anchors and integer horizons. Also,
+  \[
+    \mathbb{P}\{D_x(0,m)=\infty\}
+    \le\lim_{n\to\infty}\frac{(24m)^n}{n!}=0
+    \qquad(x\in\Z,\ m=1,2,\ldots).
+  \]
+  Intersect the good events over $x, m$. Every bounded time
+  interval is covered by one such horizon. On this event all
+  depths are finite, whatever the marks and initial data.
+
+  \medskip
+  \noindent\textit{Step 3.~}Now evaluate the height. A chain
+  may skip launches. A path must use the latest cover of $x$
+  in $(s,t]$, found by checking the marks at $x-3,\ldots,x$.
+  With no cover return $h(x)$. Otherwise request the inputs
+  in~\eqref{E:line-update} just before the launch. Repeat for
+  each input, excluding the launch time from the new search.
+
+  Each request has at most six children. Every branch is a
+  chain of depth at most $D_x(s,t)$, so the tree is finite even
+  with repeated requests. Substitution from the leaves adds
+  weights and takes maxima over branches, giving \eqref{E:path-maximum}.
+  Truncation at depth $k$ using $h$ on unresolved requests is
+  measurable in the initial profile and the marked clocks in
+  $(s,t]$. Its value eventually agrees with the height.
+
+  A step moves by $c_i-j_i\in[-4,4]$. At depth $k$ the
+  requested column $z$ and each anchor inspected there satisfy
+  \[
+    |z-x|\le4k,\qquad |z-j-x|\le4k+3\qquad(0\le j\le3),
+  \]
+  even for a search returning no launch. On $\{D_x(s,t)<n\}$
+  we have $k \le n - 1$, so all data lie within distance $4n$.
+  This holds for the whole trajectory since $D_x(s,t')\le D_x(s,t)$
+  for $s \le t' \le t$.
+
+  \medskip
+  \noindent\textit{Step 4.~}Check the evolution. At each
+  column there are finitely many covers in bounded time.
+  The recursion is constant there between covers, includes a
+  cover at its own time and reads the inputs strictly before it.
+  This gives right-continuous paths with left limits satisfying
+  \eqref{E:line-update}. Every solution gives the same values by
+  substitution on these trees. Thus, splitting at $s$ gives
+  \eqref{E:composition}, with a launch at $s$ included in $(r,s]$.
+  Translating the data translates every tree by the same amount.
+
+  %
+  Since $\piecetop_j\le3$ and $b_\contactrule(c)\le0$, the weight is at most four.
+  On the footprint $b_\contactrule(c)\ge-\piecebottom_c\ge-2$. An exterior read
+  under E gives $-1$ minus the adjoining bottom offset by~\eqref{E:contact-offsets}. Only \texttt{lj.02} and \texttt{lj.03}
+  in Section~\ref{S:individual-landing} have an end column starting
+  in row two. Reading past that end gives weight $1+2-3=0$ at
+  both tops. Every other finite coefficient is at least $-2$,
+  giving weight at least $-1$.
+  At $c = j$ we have
+  \[
+    1+\piecetop_j+b_\contactrule(j)\ge1+\piecetop_j-\piecebottom_j\ge1.
+  \]
+  Always choosing the same column gives the lower bound in~\eqref{E:flat-depth}. The upper bound follows from the depth
+  and the weight bound.
+
+  Finally, recover the cells. On the line the proof of
+  Lemma~\ref{L:landing} applies with $[c]=a+c$. The supported row
+  \[
+    \max_{j\in J}\{H_{\tau-}(a+j)-\piecebottom_j\}
+  \]
+  clears all old cells and attains downward support. A larger
+  maximizing lateral term meets an actual top cell. Thus, the
+  rule adds exactly the prescribed cells with tops as in~\eqref{E:line-update}.
+
+  Keep each column's old cells and add the cells deposited there.
+  The old column is always a predecessor. Every face test reads
+  within $a-1,\ldots,a+w$, among the choices of~\eqref{E:chain}.
+  Thus, the same finite recursion with the initial cells determines
+  the cell updates uniquely within the same radius. Each column
+  gains only finitely many cells in bounded time.
+  This proves Lemma~\ref{L:graphical}.
+\end{proof}
+
+\Needspace{28\baselineskip}
+\input{figures/02-graphical}
+
+Figure~\ref{F:cell-order} compares the four launches of
+Figure~\ref{F:backward-search} with the same launches in reverse order.
+\input{figures/02-order}
+
+\section{Attractiveness under common clocks}\label{S:attractiveness}
+
+Two initial surfaces may have different maximizing paths to the same
+observation. With the clocks and marks held fixed, they have exactly
+the same paths to choose from.
+For a single sticky cell see
+Sepp\"al\"ainen~\cite[Lemma~3.2]{seppalainen:00:strong}.
+
+%
+\begin{lemma}[Attractiveness]\label{L:attractive}
+  On the event of Lemma~\ref{L:graphical}, drive any two initial
+  profiles $h, k$ on $\Z$ by the same marked clocks. For every
+  $0\le s\le t<\infty$,
+  \[
+    h\le k\ \Longrightarrow\ U_{s,t}h\le U_{s,t}k .
+  \]
+  For every integer $d$ with $h+d\mathbf{1}\ge 0$,
+  \[
+    U_{s,t}(h+d\mathbf{1})=U_{s,t}h+d\mathbf{1} .
+  \]
+  If $\delta=\sup_{x\in\Z}|h(x)-k(x)|<\infty$, then
+  \[
+    \sup_{x\in\Z}|(U_{s,t}h)(x)-(U_{s,t}k)(x)|\le\delta .
+  \]
+  The order here compares heights. It requires no inclusion between
+  the two sets of occupied cells.
+\end{lemma}
+
+\begin{proof}
+  Fix $(x,t)$. The marked clocks alone determine the paths
+  and weights in~\eqref{E:path-maximum}. On each path the difference
+  between the two candidate values is $h(\pi(s))-k(\pi(s))$.
+  Thus, the two values preserve the initial order, a constant shift
+  adds the same constant to every value, and a uniform difference
+  bound holds on every path. Taking maxima over the same finite
+  family preserves all three comparisons.
+  This proves Lemma~\ref{L:attractive}.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\readinghead{What the column tops determine}
+Two piles with the same tops give the same landing
+(Lemma~\ref{L:landing}). On the line, Lemma~\ref{L:graphical}
+reduces one height to a maximum over finitely many paths.
+Changing the initial profile changes only the values at their
+starting points. This is why the same clocks preserve the order
+of two profiles in Lemma~\ref{L:attractive}.
+
+One launch may set several new tops. If we record a height
+only at the anchor, how do we recover the height of a column?
+Chapter~\ref{S:earlier-work} uses this distinction to compare
+deposition models.

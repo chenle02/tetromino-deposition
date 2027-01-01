@@ -1,0 +1,1311 @@
+%
+\section{A lower bound for every jar}\label{S:every-jar}
+
+How much do two nearby heights tell us about the variance of
+one height? Trace each height back along a maximizing path.
+If the variance is small, the paths from many pairs of columns
+have to reach the same column at time zero. At each separation
+we use the probability that the two paths have a common
+starting column and that a prescribed event of high probability
+occurs. This gives a lower bound on the increase
+in the mean squared height difference when we move the two
+columns one site farther apart. The sum of these increases
+is at most four times the variance.
+
+We prove \eqref{E:every-jar} by this argument on the line.
+For a single cell, each launch writes just one height. Here
+it can write four. To make the paths meet we repeat a launch
+of the right shape. To increase the mean squared difference
+we have to decide where to put an extra clock for each mark.
+Adding an integer price to the score of one of the paths lets
+us do this even when the top row varies across the piece.
+
+Use the jar, clocks and flat start of Theorem~\ref{T:line-variance}.
+Distances are in columns. Write
+\begin{equation}\label{E:jar-log-power}
+  \jarvar(t)=\Var H_t(0),\qquad \logsize(t)=\log(2+t),\qquad
+  \logpower=1+\mathbf1_{\{\mu(\contactrule=\mathrm{E})>0\}} .
+\end{equation}
+In Section~\ref{S:power-paths} we used $d$ for $\sqrt\alpha$.
+Here $\logpower$ again has the meaning in Theorem~\ref{T:line-variance}.
+It is $1$ for S alone and $2$ as soon as E has positive mass.
+We use physical time and physical height throughout.
+The constants $c, C$ may change from line to line and are
+absolute. A subscript $M$ allows dependence on $M$ alone.
+
+\subsection{The choice of a parent}\label{S:jar-parent}
+
+For a mark $g=(G,\contactrule)$ of width $w=w(G_g)$ write
+$J_a=[a,a+w-1]\cap\Z$ for the columns covered at anchor $a$.
+Use the top and bottom row offsets $\piecetop_j,\piecebottom_j$ of the piece
+and write $b_g(c)$ for $b_\contactrule(c)$ in~\eqref{E:contact-offsets}.
+By Lemma~\ref{L:landing} and~\eqref{E:line-update}, the
+launch replaces the height at $a + j \in J_a$ by
+\begin{equation}\label{E:jar-update}
+  1+\piecetop_j+\max_c\{H(a+c)+b_g(c)\}.
+\end{equation}
+Here $H$ is the profile just before the launch. The finite
+offsets are $0,\ldots,w-1$ for S and $-1,\ldots,w$ for E.
+In the latter case the two exterior coefficients are
+$-1-\piecebottom_0$ and $-1-\piecebottom_{w-1}$. Inside the piece
+$b_g(c)\ge-\piecebottom_c$ for either rule.
+
+Call $a + c$ with $b_g(c)$ finite an \emph{input} and the columns
+of $J_a$ the \emph{written columns}. Choose the leftmost
+maximizing input in~\eqref{E:jar-update} as the \emph{parent}
+of each written column. The \emph{parent map} of the launch
+sends each written column to this parent and fixes all other sites.
+Its constant value on $J_a$ lies in $[a-1,a+w]$, so the map is
+nondecreasing. We use this tie rule throughout this section.
+
+Call $y$ the terminal of a path traced back from $(y,t)$.
+The \emph{selected path} follows the parents back to time zero.
+Write $\zeta_y$ for its site there. Lemma~\ref{L:graphical}
+gives the finite search and the path formula. Composing the
+parent maps preserves their order, so $y\mapsto\zeta_y$ is
+nondecreasing.
+
+Each step of a backward path at a covering launch is a
+\emph{decision}. From $a + j$ to $a + c$ the step earns the
+\emph{reward} $1+\piecetop_j+b_g(c)$, its weight in
+Lemma~\ref{L:graphical}.
+
+\begin{lemma}[Rewards across a piece]\label{L:jar-reward}
+  A backward step from a covered column to itself or to an
+  adjacent covered column earns at least one. Under E a step
+  from an end column to its exterior neighbour earns at least
+  zero. At width three,
+  \begin{equation}\label{E:jar-tops}
+    \piecetop_0+\piecetop_2-2\piecetop_1\le1 .
+  \end{equation}
+  At width four the top row is constant.
+\end{lemma}
+
+\begin{proof}
+  For $c = j$ the reward $1+\piecetop_j+b_g(c)$ is at least
+  $1+\piecetop_j-\piecebottom_j\ge1$.
+  Neighbouring columns of the piece share some row $r$.
+  Indeed, an edge path from one side of the boundary to the
+  other must cross it in a single row. Thus, for adjacent
+  $j, c$ in the piece,
+  \[
+    1+\piecetop_j+b_g(c)\ge1+\piecetop_j-\piecebottom_c\ge1+r-r=1.
+  \]
+  At either end $j$ the E step outwards earns
+  $1+\piecetop_j-1-\piecebottom_j\ge0$.
+
+  At width three one column has two cells and each of the
+  others has one. If the double column is the middle one,
+  both ends have top row at most $\piecetop_1$. Otherwise the two
+  single cells are in the same row. The double column shares
+  this row and extends at most one row above it. This proves
+  \eqref{E:jar-tops}. At width four all four columns have one
+  cell, so all share the same row.
+  This proves Lemma~\ref{L:jar-reward}.
+\end{proof}
+
+\subsection{Giving one family of paths more launches}\label{S:jar-more}
+
+Call the clocks and the process of Theorem~\ref{T:line-variance}
+ordinary. Mark the site zero at time zero. At a launch give every written
+column the mark of its parent. Here a marked site records descent
+from zero. The mark $g$ of a launch still specifies a piece and a
+rule. Let $\mathcal{D}_s$ be the marked sites at time $s$, and $N_s=|\mathcal{D}_s|$.
+The order of the parent maps makes $\mathcal{D}_s$ an interval, possibly
+empty. It lies within the sites reachable from zero in the
+forward search of Lemma~\ref{L:score-search}, hence in a finite
+interval over $0 \le s \le t$ almost surely.
+
+Write $\mathcal{D}=\mathcal{D}_t$, $N = N_t$. For every nonnegative field $Y_y$ given
+by the same function of the translated ordinary clocks at each
+$y$, we have
+\begin{equation}\label{E:jar-mass}
+  \E\sum_{y\in \mathcal{D}}Y_y
+  =\sum_{y\in\Z}\E[Y_y\mathbf1_{\{\zeta_y=0\}}]
+  =\sum_{y\in\Z}\E[Y_0\mathbf1_{\{\zeta_0=-y\}}]
+  =\E Y_0 .
+\end{equation}
+In particular, $\E N_s=1$ at each time by taking the field
+constant and ending at $s$. In an interval of $N$ sites,
+$\min(N,\pairdist)$ sites have their translate by $\pairdist$ outside the
+interval. Apply \eqref{E:jar-mass} with
+$Y_y=\mathbf1_{\{\zeta_y\ne \zeta_{y+\pairdist}\}}$ to obtain
+\begin{equation}\label{E:jar-ancestors}
+  p_\pairdist:=\mathbb{P}\{\zeta_0\ne \zeta_\pairdist\}=\E\min(N,\pairdist)\qquad(\pairdist\ge1).
+\end{equation}
+
+\subsubsection*{Changing the rates until a stop}
+
+Split each anchor clock by the mark. A letter $(a,g)$ has
+rate $\mu(g)$, independently of the other letters. Call it
+eligible at time $s$ if, were it used then, its chosen input
+would be marked. Test this on the profile and the marked sites
+just before $s$. For each marked input there are at most six
+possible anchors for each $g$. Thus, the total eligible rate
+on the ordinary history satisfies
+\begin{equation}\label{E:jar-rate}
+  \lambda^{\rm elig}_s=\sum_{a,g}\mu(g)\mathbf1_{\{(a,g)\text{ eligible}\}}
+  \le 6N_{s-},\qquad
+  \E\int_0^t\lambda^{\rm elig}_s\,ds\le6t .
+\end{equation}
+The second bound uses $\E N_{s-}=1$ at each deterministic
+$s > 0$, since almost surely no launch occurs at $s$.
+
+Fix $0<\delta\le1$. In addition to every ordinary clock take an
+independent clock of proposals of rate $\delta\mu(g)$ for its
+letter. Include every ordinary launch. Accept a proposal if
+its letter is eligible in this new process, up to the following
+stop. We call the resulting process accelerated.
+Lemma~\ref{L:jar-law} shows that these rules determine the
+process on the line.
+
+On either history let $I_s$ count the launches that were eligible
+when they occurred. Until the stop put
+\begin{equation}\label{E:jar-density}
+  Q_s=(1+\delta)^{I_s}
+  \exp\left(-\delta\int_0^s\lambda^{\rm elig}_v\,dv\right).
+\end{equation}
+Use the eligibility, counts and rates of the history in question.
+At the first time $\tau$ with $Q_\tau\ge2$ keep the launch
+there, freeze $Q$ and take no further proposals. Write
+$\tau = \infty$ if the level is never reached.
+In computing the second moment we use Mecke's formula
+\cite[Eq.~(2.11)]{last.penrose:11:poisson}. Inserting a point leaves eligibility
+just before that point unchanged.
+
+\begin{lemma}[The stopped change of law]\label{L:jar-law}
+  Let $0<\delta\le1$ and $t > 0$. The accelerated process on
+  the line is well defined by finite searches up to time $t$.
+  For every nonnegative measurable function $Y$ of the launch
+  history through $t$, with accepted proposals counted as launches,
+  \[
+    \E_{\mathrm{acc}}Y=\E[Q_tY],\qquad
+    0\le Q_t\le4,\qquad
+    \E(Q_t-1)^2\le24\delta^2t .
+  \]
+  Here the expectations without a subscript use the ordinary law.
+  In particular, $\mathbb{P}_{\mathrm{acc}}\{\tau\le t\}\le96\delta^2t$.
+\end{lemma}
+
+\begin{proof}
+  First compute the density and its second moment in a finite
+  interval of anchors. A single forward search then bounds
+  the reach of every process, whatever the interval.
+
+  \medskip
+  \noindent\textit{Step 1.~}Compare histories inside the box.
+  First allow proposals only at anchors in $[-m,m]$ and use
+  only these anchors in $I_s$ and $\lambda^{\rm elig}_s$. Keep all the
+  ordinary clocks on the line. Condition on the ordinary clocks
+  outside this box. Between two successive launches in the box,
+  the history so far and the given exterior determine the
+  evolution in the absence of another launch inside. In
+  particular they determine which proposals would be accepted.
+
+  For any given list of letters and times inside the box,
+  compare its densities under the two laws. During a wait
+  $(r,s)$ without a launch in the box, the additional requirement
+  for the accelerated process is that no eligible proposal occur
+  before the stop. This gives the ratio of waiting probabilities
+  \[
+    \exp\left(-\delta\int_r^s
+    \mathbf1_{\{v\le\tau\}}\lambda^{\rm elig}_v\,dv\right).
+  \]
+  For the next letter the ratio of rates is $1 + \delta$ if
+  it is eligible and the process has not already stopped.
+  Otherwise it is one. Multiply these factors, including the
+  last wait up to $t$. The result is exactly the stopped
+  value in~\eqref{E:jar-density}. There are almost surely
+  finitely many letters inside the box. Integrating first
+  their times and marks and then the exterior proves the
+  change of law there.
+
+  \medskip
+  \noindent\textit{Step 2.~}Stop the density at the crossing.
+  Between eligible launches $Q$ cannot increase. At a jump
+  it is multiplied by $1+\delta\le2$. Hence, $Q\le4$ even
+  at the crossing. Under the ordinary law, up to the stop,
+  the continuous derivative almost everywhere and the jump
+  of $Q^2$ at an eligible launch are respectively
+  \[
+    -2\delta\lambda^{\rm elig}_sQ_{s-}^2,\qquad
+    ((1+\delta)^2-1)Q_{s-}^2 .
+  \]
+  For the expected sum of jumps integrate the second expression
+  against the eligible rate. Inserting the point at $s$ leaves
+  the test just before it unchanged. The Poisson formula gives
+  \[
+    \E Q_t^2-1
+    =\E\int_0^{t\wedge\tau}
+    \big((1+\delta)^2-1-2\delta\big)\lambda^{\rm elig}_s Q_{s-}^2\,ds
+    \le 4\delta^2\cdot6t .
+  \]
+  We used $Q_{s-}\le2$ through the crossing and~\eqref{E:jar-rate} for the rate in the box. Since $\E Q_t=1$,
+  the left side is $\E(Q_t-1)^2$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Bound the reach for all choices of proposals.
+  Use the union of the ordinary and proposal clocks. Every
+  descendant of zero for any acceptance rule is reachable
+  in this union. A path can stay at each omitted launch
+  covering its current site.
+
+  The union has rate $1 + \delta$ per anchor. Multiplying
+  times by $1 + \delta$ gives rate-one clocks. As in~\eqref{E:depth-exponential} of Lemma~\ref{L:score-search},
+  from $x$ there are at most 24 choices of $(c,j)$ for
+  a step to $x-c+j$ at anchor $x - c$. A sequence of $k$
+  pairs fixes the anchors. Counting assignments in time
+  order even with repeated anchors gives
+  \[
+    \mathbb{P}\{\text{a chain of length }k\text{ from zero by }t\}
+    \le 24^k\,\frac{((1+\delta)t)^k}{k!}\le\frac{(48t)^k}{k!}.
+  \]
+  Almost surely the lengths are bounded on $[0,t]$. Actual
+  path steps move at most four columns. Thus, all the sites
+  that can be marked at any time in $[0,t]$ lie in one finite
+  random interval. Every potentially eligible anchor is within
+  four sites of it. Ordinary heights used there are defined
+  by finite searches, also after any of the finitely many
+  local proposals are inserted.
+
+  \medskip
+  \noindent\textit{Step 4.~}Pass to the line.
+  Once the box contains these anchors, enlarging it can
+  change neither the proposal decisions nor the stopping test.
+  This constructs the accelerated history on the line and
+  gives eventual equality of the full histories in this
+  coupling. The densities on the ordinary history also
+  stabilize. Bounded convergence proves the second moment
+  estimate and the change of law for bounded tests. Apply
+  the latter to $Y\wedge k$ and let $k$ increase to get the
+  assertion for all nonnegative tests. Finally,
+  \[
+    \mathbb{P}_{\mathrm{acc}}\{\tau\le t\}
+    =\E[Q_t\mathbf1_{\{\tau\le t\}}]
+    \le4\E(Q_t-1)^2\le96\delta^2t ,
+  \]
+  since $Q_t\ge2$ on the stopped event.
+  This proves Lemma~\ref{L:jar-law}.
+\end{proof}
+
+\subsubsection*{Repeating a letter}
+
+At each decision of a backward path, look back to the
+preceding launch covering its chosen input, or to time zero
+if there is none. Assign the open interval between these
+times to the letter used at the decision. These intervals
+are disjoint. A proposal matches a decision if it lies in
+the assigned interval and has the same anchor and mark.
+
+\begin{lemma}[Repeating the same letter]\label{L:jar-repeat}
+  Use the same ordinary clocks in the two processes. At
+  every time the accelerated marked set contains the ordinary
+  one. For $y\in \mathcal{D}$ let $k_i$ count all matching proposals
+  for decision $i$ of the selected path to $y$. Then
+  \[
+    H_t^{\mathrm{acc}}(y)\ge H_t(y)+\sum_i k_i
+    \qquad\text{on }\{\tau>t\}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  We show first that ordinary eligibility suffices, then count
+  the reward even when the original step pays a negative amount.
+
+  \medskip
+  \noindent\textit{Step 1.~}Compare the marked sites.
+  The accelerated heights dominate by~\eqref{E:jar-update}
+  and the gain from staying. We maintain
+  \[
+    \mathcal{D}_s\cup\{x:H^{\mathrm{acc}}_s(x)>H_s(x)\}
+    \subseteq \mathcal{D}^{\mathrm{acc}}_s ,
+  \]
+  where the right side is the accelerated marked set.
+  At a common launch an unchanged competitor cannot defeat
+  the old choice even at equality, by the fixed tie order.
+  Either the input stays the same or the new choice has
+  increased in height. A strict increase of the maximum
+  also requires an increased input. Copying the mark
+  therefore preserves the inclusion.
+
+  An accepted proposal raises and marks every written column.
+  The inclusion holds initially, so the finite searches of
+  Lemma~\ref{L:jar-law} give it throughout. The same reasoning
+  applies to a hypothetical common letter. Ordinary eligibility
+  thus suffices for acceptance before the stop.
+
+  \medskip
+  \noindent\textit{Step 2.~}Repeat the step with its old offsets.
+  On the interval assigned to decision $i$ the ordinary
+  input height and its mark are constant. The input is
+  marked since $y\in \mathcal{D}$. No competing height is larger
+  than at the decision, since a covering launch raises
+  the height. Thus, that letter used in the ordinary process
+  anywhere in the interval would choose the same marked input.
+  On $\{\tau>t\}$ every matching proposal is accepted.
+
+  Construct a path in forward order. In an interval with
+  $k_i\ge1$ take the old step already at the first matching
+  proposal. Write $a_i$ for the reward of the old step.
+  The offsets are the same, so the step earns $a_i$, even
+  if $a_i$ is negative. Stay at its output at the other
+  $k_i - 1$ matches and at the original launch. The reward
+  from these decisions is at least
+  \[
+    a_i+(k_i-1)+1=a_i+k_i
+  \]
+  by Lemma~\ref{L:jar-reward}. With no match take the
+  original step at its original time. At every other
+  launch covering the current position, also stay. This
+  includes ordinary launches covering the output before
+  the old step, which the old path may have missed.
+  Each of these stays earns at least one. The path segments join
+  at the old positions at the ends of the intervals.
+  The path formula \eqref{E:path-maximum} gives the claim.
+  This proves Lemma~\ref{L:jar-repeat}.
+\end{proof}
+
+For the count in the next proof we use the several-point
+Mecke formula~\cite[Eq.~(2.10)]{last.penrose:11:poisson}. Distinct points can
+come from the same clock.
+
+\begin{lemma}[Time assigned to frequent marks]\label{L:jar-time}
+  Call $g$ frequent if $\mu(g)\ge1/8192$. For a backward
+  path $\pi$ let $T_f(\pi)$ be the total length assigned
+  to letters with frequent marks. Sum over all paths of~\eqref{E:path-maximum} from a fixed terminal at time $t$
+  back to time zero. Then
+  \begin{equation}\label{E:jar-time}
+    \E\sum_\pi \exp(-96T_f(\pi))\le2e^{-t/2}.
+  \end{equation}
+  In particular, the probability that any such path has
+  $T_f(\pi)<t/384$ is at most $2e^{-t/4}$.
+\end{lemma}
+
+\begin{proof}
+  We count paths with a prescribed number of decisions.
+  Integrating the waiting times will give one factor per
+  decision and a convergent geometric series.
+
+  \medskip
+  \noindent\textit{Step 1.~}Compute the density including the waits.
+  Include every sequence of choices of finite inputs in~\eqref{E:jar-update}, whether maximizing or not. No covering
+  launch can be skipped. At each site the covering rate is
+  \[
+    R=\sum_g w(G_g)\mu(g)=R_f+R_o,\qquad 1\le R\le4 ,
+  \]
+  where $R_f$ sums the frequent marks. There are at most
+  forty marks, each of width at most four, so
+  $R_o\le160/8192$.
+
+  For a path of $j$ decisions write $s_0$ for the initial
+  backward wait and $s_1,\ldots,s_j$ for the assigned
+  lengths in backward order. The last wait ends at time zero,
+  so $s_0+\cdots+s_j=t$. For a prescribed sequence of
+  letters and input choices, the formula for $j$ distinct
+  points in time order contributes the product of the letter
+  rates. At all other times no launch may cover the current
+  site. The wait intervals have disjoint interiors. The
+  exclusions therefore have probability
+  \[
+    \prod_{i=0}^j e^{-Rs_i}=e^{-Rt}.
+  \]
+  This also covers $j = 0$. All paths with $j$ steps use sites
+  within $4j$ of the terminal. All anchors to be tested lie
+  within $4j+4$. On this finite set condition on the counts
+  and choose the ordered points from independent uniform times.
+  For a clock of rate $r$ used $k$ times, a count $m \ge k$
+  contributes
+  \[
+    e^{-rt}\frac{(rt)^m}{m!}\frac{m!}{(m-k)!}\,t^{-k}
+    =r^k e^{-rt}\frac{(rt)^{m-k}}{(m-k)!}.
+  \]
+  Thus, the remaining count has the original Poisson law,
+  with integration factor $r^k$ for the chosen times.
+
+  \medskip
+  \noindent\textit{Step 2.~}Sum over the decisions.
+  Change variables from the ordered times to $s_1,\ldots,s_j$.
+  The determinant has absolute value one since the times are
+  successive sums from the last wait. Retain $e^{-t/2}$ and
+  bound $e^{-(R-1/2)s_0}$ by one. Enlarge the remaining
+  simplex to the positive orthant. For a frequent decision
+  the integral in its length is
+  \[
+    \int_0^\infty e^{-(R-1/2+96)s}\,ds=(R+96-1/2)^{-1}.
+  \]
+  For any other decision it is $(R-1/2)^{-1}$. Each mark
+  has $w(G_g)$ possible anchors at the current site and at
+  most six choices of input per anchor. Summing over
+  decisions and then over $j$ bounds the left side of~\eqref{E:jar-time} by
+  \[
+    e^{-t/2}\sum_{j\ge0}
+    \left(\frac{6R_f}{R+96-1/2}+\frac{6R_o}{R-1/2}\right)^j .
+  \]
+  Since $R_f\le R\le4$ and $R\ge1$, the ratio is at most
+  \[
+    \frac{24}{99.5}+\frac{12\cdot160}{8192}<0.476<\frac12 .
+  \]
+  A path with $T_f < t/384$ contributes at least $e^{-t/4}$
+  to the sum in~\eqref{E:jar-time}. Markov's inequality
+  gives the stated probability.
+  This proves Lemma~\ref{L:jar-time}.
+\end{proof}
+
+%
+\begin{lemma}[A common ancestor for every jar]\label{L:jar-meeting}
+  Use the leftmost maximizing input at every launch, the same
+  input for all written columns. Let $t\ge2$ and let $\pairdist\ge1$
+  be an integer. If a deterministic interval $I$ of length $B$
+  contains $H_t(0)$ with probability at least $1 - \eta$, then
+  \begin{equation}\label{E:jar-meeting}
+    \mathbb{P}\{\zeta_0\ne \zeta_\pairdist\}\le C\left(\eta+
+    \frac{\pairdist(1+B)^2}{t}\right)
+  \end{equation}
+  with an absolute $C$.
+\end{lemma}
+
+\begin{proof}
+  As in Lemma~\ref{L:power-meeting}, we count terminals with
+  an ancestor in common. Choose
+  \[
+    C_0=8\cdot384\cdot8192,\qquad \delta=C_0(1+B)/t.
+  \]
+  If $\delta > 1$, then $\pairdist(1+B)^2/t\ge1/C_0$ and we can
+  take $C \ge C_0$. Otherwise use Lemma~\ref{L:jar-law}.
+
+  Conditional on the ordinary clocks, fix a terminal in $\mathcal{D}$.
+  Its selected path determines all assigned intervals. Count
+  matching proposals on the frequent ones without stopping.
+  The count is Poisson, since the intervals are disjoint.
+  If $T_f \ge t/384$, its mean is at least
+  \[
+    \frac{\delta T_f}{8192}\ge8(1+B).
+  \]
+  For a Poisson variable $J$ of at least this mean,
+  \[
+    \mathbb{P}(J\le B)\le e^B\E e^{-J}
+    \le \exp\big(B-8(1+B)(1-e^{-1})\big)<1/4 .
+  \]
+
+  Give each terminal in $\mathcal{D}$ a share of $\min(1,\pairdist/N)$ if $N > 0$.
+  The total share is zero when $N = 0$ and in all cases it is
+  $\min(N,\pairdist)$. Its mean is $p_\pairdist$ by~\eqref{E:jar-ancestors}.
+  We bound this mean by five contributions.
+  \begin{enumerate}
+    \item A path with $T_f < t/384$ costs at most $2e^{-t/4}$ in
+      expected share. Indeed, discard the shares, use
+      \eqref{E:jar-mass} for the indicator that such a path
+      exists at a terminal, and apply Lemma~\ref{L:jar-time}.
+    \item On the remaining paths a count of at most $B$ costs
+      at most $p_\pairdist/4$. Use the conditional probability above
+      for each terminal, keeping the ordinary shares.
+    \item A stop by $t$ costs at most $96\pairdist\delta^2t$ by
+      Lemma~\ref{L:jar-law}, since the total share is at most $\pairdist$.
+    \item An ordinary height outside $I$ costs at most $\eta$
+      by~\eqref{E:jar-mass}.
+    \item An accelerated height outside $I$ costs at most $4\eta$.
+      Indeed, enlarge $\mathcal{D}$ to the accelerated marked set, which
+      contains it, and bound each share by one. The change of
+      law applies to the resulting nonnegative sum. Its mean is
+      \[
+        \E\left[Q_t\sum_{y\in \mathcal{D}}\mathbf1_{\{H_t(y)\notin I\}}\right]
+        \le4\mathbb{P}\{H_t(0)\notin I\}\le4\eta
+      \]
+      by~\eqref{E:jar-mass}.
+  \end{enumerate}
+  These cases cover every terminal counted. Indeed, on a good
+  path with more than $B$ matching proposals and no stop,
+  Lemma~\ref{L:jar-repeat} gives a gain strictly larger than $B$.
+  Both heights cannot then be in $I$. Hence,
+  \[
+    \begin{aligned}
+      p_\pairdist&\le 2e^{-t/4}+p_\pairdist/4+96\pairdist\delta^2t+\eta+4\eta,\\
+      \tfrac34 p_\pairdist&\le 2e^{-t/4}+96\pairdist\delta^2t+5\eta .
+    \end{aligned}
+  \]
+  Since $2te^{-t/4}\le8/e<4$ and
+  $\delta^2t=C_0^2(1+B)^2/t$, this gives
+  \eqref{E:jar-meeting}, for example with
+  $C=2(5+96C_0^2)$.
+  This proves Lemma~\ref{L:jar-meeting}.
+\end{proof}
+
+\subsection{Where to put the extra clock}\label{S:jar-clock-place}
+For the sticky cell the extra clock in Section~25 of the
+all-sticky draft~\cite{ballistic-kpz:26:draft} and Lemma~\ref{L:power-competition}
+fits at a single cut between the two colours. See
+Section~\ref{S:intro-open} for the relation of the two accounts.
+A wider piece
+may straddle the cut. We choose the anchor for each mark.
+
+
+For integer $\pairdist\ge1$ and price $\pricephys\in\Z$ put
+\[
+  X_\pairdist=H_t(0)-H_t(\pairdist),\qquad
+  U_\pairdist(\pricephys)=\E(X_\pairdist-\pricephys)_+,\qquad A_\pairdist=\tfrac12\E X_\pairdist^2 .
+\]
+Increasing the separation cannot decrease $U_\pairdist(\pricephys)$. We first
+construct a comparison in which the gain is nonnegative on
+every realization. Then we find an event on which it is at
+least one.
+
+Read the clocks backwards from time $t$. Start a search at
+zero with score zero and one at $\pairdist$ with score $\pricephys$. At each
+site $x$ keep the largest score $P_x$ of a path so far,
+including its initial score. An unreached site has score
+$-\infty$. At letter $(a,g)$ form
+\begin{equation}\label{E:jar-offer}
+  \mathcal{M}(a)=\max_{x\in J_a}(P_x+\piecetop_{x-a}),\qquad
+  \text{offer at }a+c=\mathcal{M}(a)+1+b_g(c)
+\end{equation}
+for each finite offset. Call $\mathcal{M}(a)$ the
+\emph{departure score}. If it is $-\infty$, ignore the
+letter. Otherwise call a site attaining it a \emph{winner}.
+A site \emph{accepts} an offer if it is at least the old
+score. Keep the larger score at each site. This is
+\eqref{E:jar-update} read backwards.
+Inside $J_a$ an old finite score improves strictly by the
+same-column choice, as required since the path must use the
+covering launch. Outside $J_a$ a path can wait. The largest
+score at the end of the search is therefore
+\begin{equation}\label{E:jar-max}
+  M_\pairdist(\pricephys)=\max(H_t(0),H_t(\pairdist)+\pricephys)
+  =H_t(\pairdist)+\pricephys+(X_\pairdist-\pricephys)_+ .
+\end{equation}
+
+Assign a colour to every site, including the unreached sites.
+Initially all sites through zero are left and the others
+are right. A finite score of either colour must have a path
+attaining it from the source of that colour. We will keep a
+single cut $k$, with the left sites precisely $x \le k$.
+All finite scores are integers, since $\pricephys$ and all rewards
+are integers.
+
+\begin{lemma}[One cut for each mark]\label{L:jar-cut}
+  Let the finite scores be integers and let the colours
+  have a single cut $k$, with paths as above. For a mark $g$
+  of width $w$, let $\mathcal{M}_{\mathrm{L}}(a)$ and
+  $\mathcal{M}_{\mathrm{R}}(a)$ be the maxima in~\eqref{E:jar-offer} over the left and right sites of $J_a$
+  respectively. An empty maximum is $-\infty$.
+  Define the \emph{threshold}
+  \[
+    r_g=\min\big(\{a\in[k-w+2,k]\cap\Z:
+    \mathcal{M}_{\mathrm{R}}(a)>\mathcal{M}_{\mathrm{L}}(a)\}
+    \cup\{k+1\}\big).
+  \]
+  Then $k-w+2\le r_g\le k+1$. The threshold depends only on
+  the cut and the scores in $[k-w+2,k+w-1]$. Every finite
+  $\mathcal{M}(a)$ is attained on the left if $a < r_g$ and on
+  the right if $a \ge r_g$. Give this colour to every site
+  accepting the offer, including an exterior tie. The colours
+  again have one cut and every finite score has a path of its
+  assigned colour.
+\end{lemma}
+
+\begin{proof}
+  The footprint meets both colours exactly at anchors
+  $k-w+2\le a\le k$. There is no such anchor when $w = 1$,
+  and then $r_g = k + 1$. These footprints lie in the stated
+  interval, which proves the locality claim.
+
+  Suppose a strict right winner $y$ at $a$ is followed by
+  a strict left winner $x$ at $a' > a$. Since $x \le k < y$,
+  both sites lie in both footprints. Their scores are finite
+  integers. Thus,
+  \[
+    \begin{aligned}
+      P_y+\piecetop_{y-a}&\ge P_x+\piecetop_{x-a}+1,\\
+      P_x+\piecetop_{x-a'}&\ge P_y+\piecetop_{y-a'}+1 .
+    \end{aligned}
+  \]
+  Addition gives
+  \begin{equation}\label{E:jar-reversal}
+    \piecetop_{y-a}-\piecetop_{x-a}+\piecetop_{x-a'}-\piecetop_{y-a'}\ge2 .
+  \end{equation}
+  At widths one and two the overlap cannot contain two
+  sites. At width three it must consist of $x = a + 1$ and
+  $y = a + 2$, with $a' = a + 1$. The left side is then
+  $\piecetop_2+\piecetop_0-2\piecetop_1\le1$ by Lemma~\ref{L:jar-reward}.
+  At width four the left side vanishes. This proves that
+  no such reversal is possible. The definition of $r_g$
+  now gives the asserted winners, including in case of a
+  tie.
+
+  With a finite departure score the entire footprint takes
+  the chosen colour. It contains a site of that old colour.
+  At most the two adjoining sites can also take this colour.
+  Thus, the recoloured interval joins the old region of that
+  colour and leaves no gap in it. This gives a single cut
+  again. At an accepting site append the corresponding step
+  to a path attaining the chosen departure score. Every
+  unchanged finite score can use its old path and wait.
+  This proves Lemma~\ref{L:jar-cut}.
+\end{proof}
+
+\begin{remark}[Choosing left can fail on ties]\label{R:jar-tie}
+  In Figure~\ref{F:catalogue} the piece \texttt{lj.04} has
+  tops $(1,0,0)$. Take cut zero, scores $0, 1$ at $0, 1$ and
+  empty sites elsewhere. Anchor $-1$ strictly prefers right.
+  Anchor zero ties. If we always choose left on ties, both
+  letters would be sent to anchor zero in the construction
+  below. Also, changing the score at site one to $1/2$
+  makes the second preference strictly left. Thus, the
+  integer hypothesis of Lemma~\ref{L:jar-cut}, which gives
+  \eqref{E:jar-reversal}, matters.
+  These are tests of the local rule on the specified scores.
+\end{remark}
+
+\input{figures/13-cut}
+
+We use the extra clock of Section~\ref{S:power-competition}
+with the new cuts.
+
+Keep the ordinary searches from $0,\pairdist$ with starting scores
+$0,\pricephys$. Add an independent rate-one clock with marks of law
+$\mu$. Just before each point in backward time use the
+ordinary scores and colours to compute the thresholds of
+Lemma~\ref{L:jar-cut}. For each $g$ reassign the launches by
+\[
+  (a,g)\longmapsto(a+\mathbf1_{\{a\ge r_g\}},g),
+  \qquad (\text{extra},g)\longmapsto(r_g,g).
+\]
+Call the first image the \emph{copy} of the ordinary launch
+and the second an \emph{extra launch}. On the resulting clocks
+start the enlarged searches from $0,\pairdist+1$ with starting scores
+$0,\pricephys$. Only incoming letters are reassigned. Scores already
+in the enlarged searches stay at their sites. At ordinary
+cut $k$ call $f_k(x)=x+\mathbf1_{\{x>k\}}$ the image of $x$.
+
+\begin{lemma}[An extra clock for the jar]\label{L:jar-gap}
+  The clocks of the enlarged searches have the ordinary law
+  and the ordinary searches are unchanged. At every backward
+  time, with $k$ the ordinary cut,
+  \begin{equation}\label{E:jar-gap}
+    \widetilde{P}_{f_k(x)}\ge P_x\qquad(x\in\Z).
+  \end{equation}
+  Here $\widetilde{P}$ denotes the enlarged scores. Write
+  $\widetilde{M}(\pricephys)$ for their largest final value. Then
+  $\widetilde{M}(\pricephys)-M_\pairdist(\pricephys)\ge0$ and
+  \begin{equation}\label{E:jar-hinge}
+    \E[\widetilde{M}(\pricephys)-M_\pairdist(\pricephys)]=U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The ordinary searches use only the original clocks.
+  We check the law of the new clocks, then follow a winner
+  and its destination through the change of cut.
+
+  \medskip
+  \noindent\textit{Step 1.~}Freeze the assignments on a mesh.
+  As in Lemma~\ref{L:power-competition}, use the ordinary state
+  at the start of each interval in backward time. For each
+  mark the assignment maps the incoming clocks of rate $\mu(g)$
+  bijectively onto the output clocks of that rate. Conditional on the
+  past, the increments in the interval have the same product
+  law for every assignment. Iterate over the mesh.
+
+  To pass to the line, fix finitely many output letters.
+  The only possible sources of $(a',g)$ are
+  \[
+    (a',g),\qquad (a'-1,g),\qquad (\text{extra},g).
+  \]
+  Thus, only finitely many points need to be assigned.
+  A threshold can move while $k$ stays fixed, but only
+  at a change of score or colour. There are almost surely
+  only finitely many such changes by Lemma~\ref{L:score-search}.
+
+  Along a fixed sequence of refining meshes almost surely
+  no two points coincide and none lies on a mesh boundary.
+  Eventually the mesh gives the assignment just before
+  each candidate point. This proves the product law on
+  every finite set of letters, hence on the line.
+
+  \medskip
+  \noindent\textit{Step 2.~}Keep the two offsets.
+  At the start $k = 0$ and~\eqref{E:jar-gap} holds. An extra
+  launch only increases scores. For an ordinary launch
+  $(a,g)$ with finite departure score put
+  $\delta_a=\mathbf1_{\{a\ge r_g\}}$. Its copy is at $a+\delta_a$.
+  By Lemma~\ref{L:jar-cut} there is a winner $x$ of the chosen
+  colour, left if $\delta_a=0$ and right if $\delta_a=1$. For this $x$,
+  \[
+    f_k(x)=x+\delta_a,\qquad f_k(x)-(a+\delta_a)=x-a .
+  \]
+  Hence, by the induction hypothesis the copy has departure
+  score at least $\mathcal{M}(a)$. Every accepting site
+  $y = a + c$ takes the colour of $x$. With the new cut $k'$,
+  \[
+    f_{k'}(y)=y+\delta_a=(a+\delta_a)+c .
+  \]
+  The copy therefore offers at least the new ordinary score
+  at this image. A site which does not accept keeps its
+  image. If $\mathcal{M}(a)=-\infty$ nothing changes in the
+  ordinary search. The enlarged scores cannot fall between
+  ordinary changes or at a change itself, since each site
+  keeps the larger score. This proves \eqref{E:jar-gap}
+  by finite induction.
+
+  \medskip
+  \noindent\textit{Step 3.~}Take the two maxima.
+  The gap inequality gives $\widetilde{M}(\pricephys)\ge M_\pairdist(\pricephys)$.
+  In~\eqref{E:jar-max} the mean of $H_t(\pairdist)+\pricephys$
+  is unchanged on passing to $\pairdist+1$ by the clock law
+  and translation.
+  All expectations are finite by~\eqref{E:flat-depth} and~\eqref{E:chain-bound}. Subtraction gives \eqref{E:jar-hinge}.
+  This proves Lemma~\ref{L:jar-gap}.
+\end{proof}
+
+\subsection{A strict gain at an integer price}\label{S:jar-price}
+The integer price test is that of Lemma~\ref{L:power-tie}.
+For a piece covering several sites we shall use a last change.
+
+
+We work on the ordinary event
+\begin{equation}\label{E:jar-event}
+  X_\pairdist=\pricephys,\qquad \zeta_0=\zeta_\pairdist .
+\end{equation}
+Both selected paths, with their starting scores, attain
+$M_\pairdist(\pricephys)$. At each backward time each path attains the
+score $P_x$ at its current site $x$. Otherwise a better path
+to that site could take the same remaining steps and beat
+$M_\pairdist(\pricephys)$.
+
+\subsubsection*{The last change of colour}
+
+At each backward time give each path the colour of its
+current site. The paths start in different colours and end at
+the same site. Choose the path whose starting colour differs
+from the final colour there. It has a last change of colour.
+Write $(a,g)$ for the letter at that change and $x$ for the
+path site immediately before it, always in backward order.
+Write $k, k'$ for the cuts before and after the change.
+
+\begin{lemma}[A gain at the last change]\label{L:jar-change}
+  On \eqref{E:jar-event} use the following extra launches
+  in the enlarged searches of Lemma~\ref{L:jar-gap}, in
+  backward order.
+  \begin{enumerate}
+    \item If $x \in J_a$, use one extra launch of mark $g$
+      immediately before the change.
+    \item If $x\notin J_a$, use two extra launches immediately
+      after the change, the first of any mark and the second
+      of mark $g$.
+  \end{enumerate}
+  In either case $\widetilde{M}(\pricephys)-M_\pairdist(\pricephys)\ge1$.
+  Here \emph{immediately} allows an interval in which the
+  ordinary cut, the thresholds and the ordinary path site
+  and score stay fixed on the indicated side of the change.
+\end{lemma}
+
+\begin{proof}
+  We need one unit at the new image of the path. First
+  check why it lasts. Then obtain it before a departure
+  or after a wait.
+
+  \medskip
+  \noindent\textit{Step 1.~}Carry the gain to the end.
+  After the last change the colour along the path is constant.
+  At each launch it uses, the offer attains the score at
+  the destination. Even on an exterior tie that site takes
+  the incoming colour. The departure site is therefore a
+  winner of this colour.
+
+  The copy uses the path's shift and both of its offsets
+  as in Lemma~\ref{L:jar-gap}. One extra unit at departure
+  gives at least one extra unit at the destination. During
+  a wait the image stays fixed and its score cannot decrease.
+
+  \medskip
+  \noindent\textit{Step 2.~}Use one extra launch before a departure.
+  Suppose $x \in J_a$. The path must use the launch, and
+  $P_x+\piecetop_{x-a}=\mathcal{M}(a)$ by optimality at its destination.
+  The chosen winner has the other colour. Thus, $J_a$ straddles
+  the cut. Use the threshold for $g$ just before this launch.
+
+  If the chosen winner is left, then $x > k$ and
+  \[
+    a+1\le r_g\le k+1\le x,\qquad x+1\le a+w\le r_g+w-1.
+  \]
+  Thus, $x,x+1\in J_{r_g}$. The old image is $x + 1$
+  and the copy at $a$ has no shift. An extra launch of mark $g$
+  just before the step can send the score from $x + 1$ to $x$.
+  This earns at least one by Lemma~\ref{L:jar-reward}.
+  The copy at $a$ can now use $x$ with that gain.
+
+  If the chosen winner is right, then $x \le k$ and
+  \[
+    k-w+2\le r_g\le a\le x,\qquad x+1\le k+1\le r_g+w-1 .
+  \]
+  Again $x,x+1\in J_{r_g}$. This time the old image is $x$.
+  Send the score to $x + 1$ by the extra launch and use the
+  copy at $a + 1$. In both cases \eqref{E:jar-gap} supplied at
+  least $P_x$ at the old image. If the ordinary destination
+  is $a + c$, the new image there now has score at least
+  \[
+    P_x+1+\piecetop_{x-a}+1+b_g(c)=\mathcal{M}(a)+1+b_g(c)+1 .
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Use two extra launches after a wait.
+  If $x\notin J_a$, an exterior offer under E must tie the
+  old score for the colour to change. A strict improvement
+  would contradict optimality of the waiting path.
+  The footprint and $x$ take the same new colour.
+
+  If $x = a - 1$ were right, then $a \ge k + 1 \ge r_g$ and $x$
+  would stay right. If $x = a + w$ were left, then
+  $a \le k - w < r_g$ and $x$ would stay left. In each case
+  the neighbour farther from the footprint keeps its colour.
+  Thus, the two possibilities are
+  \[
+    \begin{array}{c|c|c}
+      x & \text{change at }x & k'\\ \hline
+      a-1 & \text{left to right} & a-2\\
+      a+w & \text{right to left} & a+w
+    \end{array}
+    \qquad
+    k'+1=f_k(x),\quad |f_{k'}(x)-(k'+1)|=1 .
+  \]
+  The site $k' + 1$ has no preimage for the new cut. It still
+  has score at least $P_x$ in the enlarged searches by~\eqref{E:jar-gap} before the change and monotonicity.
+
+  Now use two extra launches just after the change. For any
+  mark $g'$ of width $w'$, the threshold at cut $k'$ satisfies
+  \[
+    r_{g'}\le k'+1\le r_{g'}+w'-1 .
+  \]
+  The first extra launch, of any mark, raises the score at
+  $k' + 1$ by at least one. The second, of mark $g$, sends it
+  to the neighbouring site $f_{k'}(x)$. This step earns at
+  least zero by Lemma~\ref{L:jar-reward}, even if it goes
+  outside the footprint, since $g$ uses E. The gain at the
+  new image is at least one.
+  This proves Lemma~\ref{L:jar-change}.
+\end{proof}
+
+These arguments require enough time before or after a
+launch chosen using the entire ordinary history. We next
+specify the information that chooses the launch and leaves
+the necessary time random.
+
+\subsubsection*{What the order of the launches determines}
+
+\begin{lemma}[Letters that commute]\label{L:jar-local}
+  At anchor $a$, the forward update with its parent choices
+  and the backward update with its colours each read and
+  write only sites in $[a-8,a+8]$. In either order of time,
+  two ordinary letters at anchors more than $20$ apart
+  commute, including the decisions on paths passing through
+  them.
+\end{lemma}
+
+\begin{proof}
+  Forward, read the heights in $[a-1,a+w]$ and write the
+  heights and parents only on $J_a$. Backward, read the
+  scores and colours on $J_a$. For E compare also with
+  the old exterior scores at $a-1,a+w$. Write scores and
+  colours only in $[a-1,a+w]$.
+
+  The one further decision is which colour to use in~\eqref{E:jar-offer}. The colours at the sites, even at
+  empty ones, specify the cut. If all sites of $J_a$ have
+  one colour, every finite departure score has that colour. If
+  both occur, the colours there give $a\le k\le a+w-2$.
+  The tests of all crossing anchors in Lemma~\ref{L:jar-cut}
+  then read only
+  \[
+    \bigcup_{i=k-w+2}^{k}J_i
+    =[k-w+2,k+w-1]\cap\Z\subseteq[a-2,a+5] .
+  \]
+  This gives the stated bounds on the sites read and
+  written. In particular, no separate record of a moving
+  cut has to be updated outside these sites. A change of
+  the cut from $k$ must recolour $k$ or $k + 1$.
+
+  The two intervals of radius eight are disjoint at the
+  stated separation. Neither operation changes a site read
+  or written by the other. Moreover, a path affected at $a$
+  stays within $[a-1,a+w]$ at that step, out of reach of
+  the other letter. Thus, interchanging the two letters
+  preserves the path decisions as well.
+  This proves Lemma~\ref{L:jar-local}.
+\end{proof}
+
+Partition $[0,t]$ in backward time into $\lceil t\rceil$
+equal intervals of length $h$. For $t\ge2$, $1/2\le h\le1$.
+An anchor is occupied in an interval if it has at least one
+ordinary launch there. Join occupied anchors at distance at
+most $20$. For each connected component record the list of
+anchors and marks in backward time order, omitting the times
+themselves. We call the resulting record for all intervals
+the lists. The rank of a launch is its place in its list.
+In a component with $m$ launches the ordered times cut the
+interval into $m + 1$ spacings, including the two at the ends.
+The start and end of each spacing refer to backward time.
+
+Section~25 of the all-sticky draft~\cite{ballistic-kpz:26:draft} uses the
+order statistics in a block of clocks. Here we use the
+lists above to leave the spacing at the chosen launch random.
+
+\begin{lemma}[The selected spacing]\label{L:jar-spacing}
+  Fix $M > 0$ and $t\ge2$. There are constants $C_M,C'_M$
+  depending only on $M$ and an event $\listevent_t$ determined
+  by the lists, with $\mathbb{P}(\listevent_t)\ge1-C_Mt^{-M}$.
+  The following hold with this same event for all integers
+  $1\le \pairdist\le t$ and $\pricephys\in\Z$.
+  \begin{enumerate}
+    \item The lists determine the event \eqref{E:jar-event}.
+      On it they also determine the interval, component and
+      rank of the last change and which case of
+      Lemma~\ref{L:jar-change} occurs. Select the spacing
+      ending at that launch for a departure and the spacing
+      starting there for a wait. Write $\Delta$ for its
+      length and $m$ for the number of launches on that list.
+      Set $\Delta = 0$ off \eqref{E:jar-event}.
+    \item On \eqref{E:jar-event} the ordinary cut, all thresholds
+      and the ordinary site and score of the chosen path are
+      constant throughout the selected spacing. Anywhere in it
+      the extra launches in the order of Lemma~\ref{L:jar-change}
+      give $\widetilde{M}(\pricephys)-M_\pairdist(\pricephys)\ge1$.
+    \item On \eqref{E:jar-event},
+      \begin{equation}\label{E:jar-spacing}
+        \E[\Delta\mid\text{lists}]=\frac{h}{m+1}.
+      \end{equation}
+    \item On the intersection of~\eqref{E:jar-event} and
+      $\listevent_t$ we have $m\le C'_M\logsize(t)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  We bound the list lengths in the region of the searches.
+  The lists select a spacing and exclude any ordinary
+  change there that could affect the gain. Only then do
+  we average over the times.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bound all relevant lists at once.
+  In one interval a stretch of 20 silent anchors separates
+  the components on its two sides. It has probability
+  $e^{-20h}\ge e^{-20}$. Test disjoint stretches on either
+  side of every integer site. Almost surely all components
+  are finite in all intervals.
+
+  Take $C_{\mathrm{box}}=402$. For the depth in~\eqref{E:chain-bound},
+  \[
+    \E e^{D_x(0,t)}\le\sum_{j\ge0}\frac{(24et)^j}{j!}=e^{24et},
+    \qquad
+    \mathbb{P}\{D_x(0,t)>100t\}\le e^{(24e-100)t}.
+  \]
+  A step moves at most four sites. Thus, except with
+  probability $C_1e^{-c_1t}$ all searches from
+  $0,\ldots,\lfloor t\rfloor$ stay in
+  $[-C_{\mathrm{box}}t,C_{\mathrm{box}}t]$. Include every
+  choice of finite input in~\eqref{E:path-maximum}.
+
+  Fix an interval and anchor. Put $K_M=40e^{20}(M+4)$ and
+  $R_M=K_M\logsize(t)$. If the anchor is occupied and its
+  component extends beyond distance $R_M$, there is no
+  silent stretch in $\lfloor R_M/20\rfloor$ disjoint blocks
+  on one side. Without conditioning, the count $Z$ within
+  distance $R_M$ has Poisson mean at most $2R_M+1$. Thus,
+  \[
+    \begin{aligned}
+      \mathbb{P}\{\text{occupied and extends beyond }R_M\}
+      &\le 2(1-e^{-20})^{\lfloor R_M/20\rfloor},\\
+      \mathbb{P}\{Z>10R_M\}
+      &\le\exp\big((e-1)(2R_M+1)-10R_M\big).
+    \end{aligned}
+  \]
+  Each bound is at most $C_M(2+t)^{-M-4}$.
+  Sum over the at most $C_{\mathrm{count}}t^2$ pairs of
+  interval and anchor in $[-C_{\mathrm{box}}t-8,C_{\mathrm{box}}t+8]$.
+  Require the search bound and at most $10R_M$ letters in
+  every component meeting this enlarged interval. This
+  gives $\listevent_t$ with $C'_M=10K_M$. The selected
+  anchor lies within four sites of a path site.
+
+  \medskip
+  \noindent\textit{Step 2.~}Choose the spacing from the lists.
+  In a given interval, after a letter at $a$ affects
+  a path, the next letter affecting it belongs to the
+  same component. Indeed,
+  \[
+    \text{path site}\in[a-1,a+4]
+    \quad\Longrightarrow\quad
+    \text{next covering or offering anchor}\in[a-5,a+5].
+  \]
+  Use all input choices for the ordinary searches. For
+  forward heights and parents read each list in reverse.
+
+  Each entering site has finitely many possible anchors
+  for its first step. Each component reached is finite.
+  Iterate over the time intervals for all starting sites
+  $0,\ldots,\lfloor t\rfloor$, including $0,\pairdist$.
+  Add the searches for heights and
+  parents along these paths as in Lemma~\ref{L:score-search}.
+  Only finitely many components are needed.
+
+  Two orders of the launches in these components with the
+  same lists differ by finitely many exchanges of adjacent
+  launches in different components. To see this, bring the
+  first launch of the desired order to the front and repeat.
+  Each exchange preserves the heights, parents, scores,
+  colours and path decisions by Lemma~\ref{L:jar-local}.
+
+  Consequently, the lists determine the search bound defining
+  $\listevent_t$, the event \eqref{E:jar-event}, the two
+  selected paths, the colours on them and the last change.
+  For a departure take the spacing before the change.
+  For a wait take the one after it. Neither choice uses
+  the length.
+
+  \medskip
+  \noindent\textit{Step 3.~}Keep the cut and the thresholds fixed.
+  For a departure the cut $k$ lies inside the footprint
+  immediately before the change. Any letter last bringing
+  the cut to $k$ within that spacing would have recoloured
+  $k$ or $k + 1$. Its anchor would be within $20$ of $a$,
+  which is impossible in the spacing. In the waiting case
+  the cut just after the change is $k' = a - 2$ or $a + w$.
+  The first letter to move it in the following spacing
+  would likewise have to recolour $k'$ or $k' + 1$ and
+  belong to the same component.
+
+  In either case the relevant cut, say $i$, is constant
+  and in $[a-2,a+4]$. Computing every threshold
+  $r_{g'}$ requires at most the scores and colours in
+  \[
+    [i-2,i+3]\subseteq[a-4,a+7] .
+  \]
+  These sites, the path site and the site $i + 1$ omitted by
+  $f_i$ are within distance eight of $a$. An ordinary letter
+  changing any of them has its anchor within four sites of the
+  site changed. No such letter lies in the spacing. Thus, the
+  copies used above have the required offsets throughout.
+  Other launches of the enlarged searches cannot lower a score.
+
+  \medskip
+  \noindent\textit{Step 4.~}Average the selected spacing.
+  Given all anchor counts, the unsorted times in each
+  component are independent uniform points, independent
+  of the marks. The sorted times are independent of the
+  order of the point labels. Conditioning on the lists
+  therefore leaves the $m$ uniform order statistics, also
+  at the selected component and rank since the lists
+  choose from countably many possibilities.
+
+  Changing variables to spacings gives constant density on
+  \[
+    \Big\{(d_0,\ldots,d_m): d_j\ge0,\ \sum_{j=0}^m d_j=h\Big\}.
+  \]
+  Thus, all $m + 1$ means are equal, including those of the
+  end spacings. Their sum is $h$, giving \eqref{E:jar-spacing}.
+  This proves Lemma~\ref{L:jar-spacing}.
+\end{proof}
+
+%
+\begin{lemma}[A gain at a common ancestor]\label{L:jar-price}
+  Let $X_\pairdist=H_t(0)-H_t(\pairdist)$, $U_\pairdist(\pricephys)=\E(X_\pairdist-\pricephys)_+$ and
+  $A_\pairdist=\tfrac12\E X_\pairdist^2$. For every $M > 0$ and $t\ge2$ there
+  is an event $\listevent_t$ of probability at least $1-C_Mt^{-M}$
+  such that for all integers $1\le \pairdist\le t$ and $\pricephys\in\Z$,
+  \begin{equation}\label{E:jar-price}
+    \begin{aligned}
+      U_{\pairdist+1}(\pricephys)-U_\pairdist(\pricephys)
+      &\ge c_M p_*\logsize(t)^{-\logpower}
+      \mathbb{P}\{X_\pairdist=\pricephys,\ \zeta_0=\zeta_\pairdist,\ \listevent_t\},\\
+      A_{\pairdist+1}-A_\pairdist
+      &\ge c_M p_*\logsize(t)^{-\logpower}
+      \mathbb{P}\{\zeta_0=\zeta_\pairdist,\ \listevent_t\}.
+    \end{aligned}
+  \end{equation}
+  The constants depend only on $M$.
+\end{lemma}
+
+\begin{proof}
+  Use Lemma~\ref{L:jar-spacing} on the intersection of~\eqref{E:jar-event} and $\listevent_t$. Conditional on the
+  ordinary clocks the spacing is fixed and the extra clock
+  is independent. For a departure require exactly one extra
+  launch in the spacing, of the mark $g$ of the letter at
+  the last change. Its probability is
+  \[
+    e^{-\Delta}\Delta\mu(g)\ge e^{-1}p_*\Delta .
+  \]
+  For a wait require exactly two extra launches there and
+  specify only the second mark, again $g$. The probability is
+  \[
+    e^{-\Delta}\frac{\Delta^2}{2}\mu(g)
+    \ge \tfrac12 e^{-1}p_*\Delta^2 .
+  \]
+  We used $0\le\Delta\le h\le1$. If every mark uses S then
+  only the first case occurs. Otherwise either probability
+  is bounded below by $\tfrac12 e^{-1}p_*\Delta^2$.
+  This explains $\logpower=1+\mathbf1_{\{\mu(\contactrule=\mathrm{E})>0\}}$.
+
+  In either case the prescribed launches give a gain of at
+  least one by Lemma~\ref{L:jar-change}. At all other times
+  the extra clock is unrestricted. The gain is always
+  nonnegative by Lemma~\ref{L:jar-gap}. Given the lists,
+  Jensen's inequality and~\eqref{E:jar-spacing} give
+  \[
+    \E[\Delta^\logpower\mid\text{lists}]
+    \ge\left(\frac{h}{m+1}\right)^\logpower
+    \ge\big(2(C'_M+1)\logsize(t)\big)^{-\logpower} .
+  \]
+  Since $\logpower\le2$ and $\logsize(t)\ge1$ here, we may take
+  $c_M=e^{-1}/(8(C'_M+1)^2)$. Average over the lists
+  and apply \eqref{E:jar-hinge} to get the first inequality.
+
+  To sum in the price, recall the argument of
+  Lemma~\ref{L:power-tie}. For an integer $x$ put
+  \[
+    \psi_\pricephys(x)=(x-\pricephys)_+-(-\pricephys)_+-x\mathbf1_{\{\pricephys<0\}} .
+  \]
+  For $\pricephys\ge0$ this equals $(x-\pricephys)_+$, and for $\pricephys<0$ it
+  equals $(\pricephys-x)_+$. The terms are nonnegative. For $x\ge0$
+  their sum is $1+\cdots+x$, and for $x < 0$ it is
+  $1+\cdots+(-x-1)$, with empty sums zero. Thus,
+  \[
+    \sum_{\pricephys\in\Z} \psi_\pricephys(x)=\frac{x(x+1)}2 .
+  \]
+  Translation gives $\E X_\pairdist=0$. Equations \eqref{E:flat-depth}
+  and~\eqref{E:chain-bound} give a finite second moment.
+  Take expectations and use monotone convergence to obtain
+  \[
+    \sum_{\pricephys\in\Z}\big(U_\pairdist(\pricephys)-(-\pricephys)_+\big)=A_\pairdist .
+  \]
+  Subtract the two convergent sums at $\pairdist+1$ and $\pairdist$.
+  The ordinary paths use the same tie rule at every price
+  and the event $\listevent_t$ is the same throughout.
+  Exactly one integer $\pricephys$ equals $X_\pairdist$. Thus, the sum of
+  the probabilities in the first inequality of~\eqref{E:jar-price} is the probability in the second.
+  This proves Lemma~\ref{L:jar-price}.
+\end{proof}
+
+\subsection{Summing over the separations}\label{S:jar-sum}
+We sum the gains over the separation as in
+Section~\ref{S:power-sum}. Here the gain at one separation
+uses a separate cut for each mark.
+
+
+%
+\begin{lemma}[The lower bound on the line]\label{L:jar-variance}
+  For every jar and every real $t\ge0$ the physical height
+  from a flat start satisfies
+  \[
+    \jarvar(t)\ge c\sqrt{p_*}\,\frac{t}{\sqrt{1+t}\,\logsize(t)^{\logpower/2}}
+  \]
+  with an absolute constant $c > 0$.
+\end{lemma}
+
+\begin{proof}[\proofmark{jar-variance}\proofname]
+  Write $V=\jarvar(t)$ for the physical variance in~\eqref{E:jar-log-power}. First let $t\ge2$. For $K\ge1$ take the
+  interval about $\E H_t(0)$ of length $K\sqrt{1+V}$. Its
+  miss probability is at most
+  $4V/(K^2(1+V))\le4/K^2$ by Chebyshev's inequality.
+  With $C$ from Lemma~\ref{L:jar-meeting} this gives
+  \[
+    \mathbb{P}\{\zeta_0\ne \zeta_\pairdist\}
+    \le C\left(\frac4{K^2}+
+    \frac{\pairdist(1+K)^2(1+V)}t\right).
+  \]
+  Choose $K$ large enough that $4C/K^2\le1/8$, then
+  $0<\epsilon\le1$ small enough that
+  $C(1+K)^2\epsilon\le1/8$. Put
+  \[
+    n_*=\left\lfloor\frac{\epsilon t}{1+V}\right\rfloor\le t.
+  \]
+  Then $\mathbb{P}\{\zeta_0=\zeta_\pairdist\}\ge3/4$ for $1\le \pairdist\le n_*$.
+  Set $M = 2$ in Lemma~\ref{L:jar-price} and fix $t_0\ge2$
+  so that $C_2t_0^{-2}\le1/4$ with the failure constant
+  there. For $t \ge t_0$ and each such $\pairdist$,
+  \[
+    \mathbb{P}\{\zeta_0=\zeta_\pairdist,\ \listevent_t\}\ge1/2 .
+  \]
+
+  Since $X_j$ is a difference of heights of the same mean,
+  the triangle inequality in $L^2$ gives
+  $\|X_j\|_2\le2\sqrt V$. Thus, $0\le A_j\le2V$.
+  If $n_*\ge1$ then $n_*\ge\epsilon t/(2(1+V))$.
+  Sum the second line of~\eqref{E:jar-price} to obtain
+  \[
+    \begin{aligned}
+      2V&\ge A_{n_*+1}-A_1
+      \ge\frac{c_2p_*n_*}{2\logsize(t)^\logpower}
+      \ge\frac{c_2\epsilon p_*t}{4(1+V)\logsize(t)^\logpower},\\
+      V(1+V)&\ge\frac{c_2\epsilon p_*t}{8\logsize(t)^\logpower}.
+    \end{aligned}
+  \]
+  If $n_*=0$, the definition gives $1+V>\epsilon t$.
+
+  To remove the one in $1 + V$ and cover bounded times, take
+  $s=\min(1,t)$ at any $t > 0$. Given the history through
+  $t - s$, the probability of no covering launch at zero
+  over the last $s$ units is $e^{-Rs}$, where
+  $R=\sum_g w(G_g)\mu(g)\in[1,4]$. On that event the height
+  stays fixed. On its complement it rises by at least one.
+  The two conditional means thus differ by at least one.
+  Taking the variance of these two means given the earlier
+  history and then averaging gives
+  \[
+    V\ge e^{-Rs}(1-e^{-Rs})
+    \ge e^{-4}(1-e^{-1})s=:c_0 s .
+  \]
+  The last inequality uses concavity of $1-e^{-s}$ on $[0,1]$.
+
+  For $t\ge1$ we have $1+V\le C_3 V$ with
+  $C_3=1+1/c_0$. For $t \ge t_0$ the two cases therefore give
+  \[
+    \begin{aligned}
+      V^2&\ge\frac{c_2\epsilon p_*t}{8C_3\logsize(t)^\logpower}
+      &&(n_*\ge1),\\
+      V&>\epsilon t/C_3 &&(n_*=0).
+    \end{aligned}
+  \]
+  Both imply the claim since $p_*\le1$, $\logsize(t)\ge1$ and
+  $t/\sqrt{1+t}\le\sqrt t$. For $0\le t\le1$ the factor
+  multiplying $c$ in the claim is at most $t/\log 2$.
+  For $1 \le t \le t_0$ it is at most $\sqrt{t_0}$.
+  Hence, we may take
+  \[
+    c=\min\left\{
+    \sqrt{\frac{c_2\epsilon}{8C_3}},
+    \frac{\epsilon}{C_3},\ c_0\log 2,\ \frac{c_0}{\sqrt{t_0}}
+    \right\}>0 .
+  \]
+  Every choice here was absolute. At time zero both sides
+  vanish. We have obtained \eqref{E:every-jar} of
+  Theorem~\ref{T:line-variance}.
+  This proves Lemma~\ref{L:jar-variance}.
+\end{proof}
+
+\begin{remark}[The lower bound for a fixed jar]\label{R:jar-scope}
+  For a fixed jar and $t\ge2$ the lower bound has order
+  $\sqrt{t/\log(2+t)}$ when every mark uses S and
+  $\sqrt t/\log(2+t)$ when E has positive probability.
+  Indeed, $t/\sqrt{1+t}$ lies between $\sqrt{2t/3}$ and
+  $\sqrt t$. The bound retains a logarithmic loss and gives
+  no power above $1/2$. Its coefficient contains $\sqrt{p_*}$.
+  The choices in Lemmas~\ref{L:jar-meeting} and~\ref{L:jar-spacing}
+  make the absolute constant very small.
+
+  For a jar consisting of the supported square alone we
+  have $p_*=1$ and $\logpower=1$, giving the lower bound
+  $c\sqrt{t/\log(2+t)}$ for $t\ge2$ after decreasing $c$.
+  For this jar Theorem~\ref{T:sh-order} gives variance of order $t^{2/3}$.
+  For a jar of single cells, Theorem~\ref{T:single-variance}
+  gives the stronger lower bound $ct/\sqrt{1+\alpha t}$
+  uniformly in the sticky fraction $\alpha$.
+  Theorem~\ref{T:mix-order} gives the order $t(1+\alpha t)^{-1/3}$.
+
+  If all marks have width one and use S, each column counts
+  only its own launches. Each piece is a vertical column
+  of $|G|$ cells, so its height increment is $|G|$ by~\eqref{E:jar-update}. Let $J$ be the Poisson count of
+  mean $t$ at zero. Given $J$ the increments are independent
+  with the common area law. The variance formula gives
+  \[
+    \jarvar(t)=\E J\,\Var_\mu |G|+\Var J\,(\E_\mu|G|)^2
+    =t\,\E_\mu|G|^2 .
+  \]
+  In particular, for S single cells alone $\jarvar(t)=t$.
+\end{remark}

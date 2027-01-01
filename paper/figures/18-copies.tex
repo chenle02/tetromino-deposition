@@ -1,0 +1,35 @@
+% Chapter 18, admissible pairs in E:goe-coupling-1.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \offset/\j in {0/1,6.95/2}{
+    \begin{scope}[xshift=\offset cm]
+      \filldraw[draw=black,fill=sea!8] (0,0) rectangle (6,.68);
+      \filldraw[draw=black,thick,fill=sea!22] (2,0) rectangle (4,.68);
+      \node at (3,.34) {$I_{\j}$};
+      \draw[<->] (0,1) -- node[above] {$Rr$} (2,1);
+      \draw[<->] (4,1) -- node[above] {$Rr$} (6,1);
+      \node at (3,1.36) {$K^{(\j)}$};
+    \end{scope}
+    }
+    \foreach \x/\s in {2.4/y,10.55/{y'}}{
+    \draw[dashed] (\x,0) -- (\x,-.98);
+    \draw[sea,line width=1.65pt] (\x-1,-.98) -- (\x+1,-.98);
+    \foreach \k in {-1,1}
+    \draw[thick] (\x+\k,-1.10) -- (\x+\k,-.86);
+    \fill (\x,0) circle (1.8pt);
+    \node[below,fill=white] at (\x,-.1) {$\s$};
+    }
+    \fill (1.73,-.98) circle (2pt) node[below=3pt] {$x$};
+    \fill (11.22,-.98) circle (2pt) node[below=3pt] {$x'$};
+    \draw[<->] (2.4,-1.34) -- (3.4,-1.34) node[right] {$\sqrt R\,r$};
+    \draw[<->] (10.55,-1.34) -- (9.55,-1.34) node[left] {$\sqrt R\,r$};
+  \end{tikzpicture}
+  \caption[Independent copies on two enlarged intervals]{%
+    In~\eqref{E:goe-coupling-1} the enlargements are disjoint.
+    The bars give the allowed inputs for the marked outputs
+    $y \in I_1$ and $y' \in I_2$, with $r=h^{2/3}$ and $M = R = 4$.
+    Outside the exceptional event the original kernel agrees
+    with each copy on all the indicated pairs.}
+  \label{F:goe-copies}
+\end{figure}

@@ -1,0 +1,30 @@
+% ring-chapter.tex, after the proof of L:rc-gain.
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \s/\titletext in {0/Duplication,6.88/Splitting}{
+    \begin{scope}[shift={(\s,0)}]
+      \node at (0,2.64) {\textbf{\titletext}};
+      \draw (0,0) circle (2);
+      \foreach \a in {-11.25,168.75}
+      \draw[sea,line width=3pt] (\a:2) arc[start angle=\a,delta angle=22.5,radius=2];
+      \node[anchor=west] at (2.12,0) {$I_0$};
+      \node[anchor=east] at (-2.12,0) {$I_1$};
+      \foreach \a in {45,135,225,315}
+      \fill (\a:2) circle (2.3pt);
+      \draw[gray,dashed] (135:2) -- (315:2);
+      \draw[gray,dashed] (45:2) -- (225:2);
+    \end{scope}
+    }
+    \draw[<->] (-1.86,0) -- node[midway,fill=white] {\strut same clock} (1.86,0);
+    \node[fill=white] at (6.88,0) {\strut separate clocks};
+  \end{tikzpicture}
+  \caption[Splitting two arcs on the doubled ring]{%
+    Lemma~\ref{L:rc-gain} pairs each anchor on $C_{2L}$ with
+    its translate by $L$. The two heavy arcs have centres $0, L$
+    and radius $L/16$ for $L$ divisible by $16$. On the right
+    only the pairs in these arcs are split. The four dots are
+    the marked sites of the proof. Opposite dots still share
+    a clock and its marks in both pictures.}
+  \label{F:rc-split}
+\end{figure}

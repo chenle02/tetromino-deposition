@@ -1,0 +1,34 @@
+% two-thirds-chapter.tex, after the proof of L:tt-bins.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \draw[->] (-.35,0) -- (12.9,0);
+    \node[above] at (6.3,.64) {backward time};
+    \foreach \x/\lab in {0/0,2.94/h,9.66/{t-h},12.6/t}{
+    \draw (\x,.12) -- (\x,-.13);
+    \node[above] at (\x,.1) {$\lab$};
+    \draw[gray,dashed] (\x,-.16) -- (\x,-3.13);
+    }
+    \foreach \x in {0,9.66}
+    \draw[very thick,draw=sea,fill=sea!10] (\x,-.53) rectangle ++(2.94,-1.5);
+    \node[align=center] at (1.47,-1.28) {every start\\to $x_0$};
+    \node[align=center] at (11.13,-1.28) {reach every\\final site};
+    \draw (2.94,-.53) rectangle (9.66,-2.03);
+    \foreach \x in {4.4,5.86,8.2} \draw (\x,-.53) -- (\x,-2.03);
+    \foreach \x in {3.67,5.13,8.93} \node at (\x,-1.28) {$mr'$};
+    \node at (7.03,-1.28) {$\cdots$};
+    \draw[<->] (2.94,-2.45) -- node[midway,fill=white] {$N$ intervals} (9.66,-2.45);
+    \node at (1.47,-2.9) {$h=\theta t$};
+    \node at (6.3,-2.98) {mean displacement $(t-2h)q_0$};
+    \node at (11.13,-2.9) {$h=\theta t$};
+  \end{tikzpicture}
+  \caption[Time reserved for the two ends]{%
+    The division of time in Lemma~\ref{L:tt-bins}
+    adapts Section~19 of the draft~\cite{ballistic-kpz:26:draft}.
+    Let $x_0, y_0$ be sites nearest the two bin centres and put
+    $q_0=(y_0-x_0)/t$. In the middle, concatenate paths with
+    a prescribed mean displacement. The last interval has to
+    cover both the distance still to go and the error in that
+    random displacement. Durations are shown schematically.}
+  \label{F:tt-bins}
+\end{figure}

@@ -1,0 +1,77 @@
+\begingroup
+\titlespacing*{\chapter}{0pt}{-28pt}{12pt}
+\chapter*{Abstract}
+\markboth{Abstract}{}
+\addcontentsline{toc}{chapter}{Abstract}
+
+In this manuscript, we study the variance of the height of a growing
+surface in a one-dimensional ballistic deposition model with single
+cells and tetromino pieces. We first consider the traditional
+$1\times1$ block with sticking probability $\alpha$.
+
+Each site of $\Z$ starts at height zero and has a rate-one Poisson
+clock. At each tick a cell sticks on first edge contact with
+probability $\alpha$ and otherwise lands on its column. All clocks
+and choices are independent. The height $H_t(0)$ at the origin has
+variance of order $t(1+\alpha t)^{-1/3}$ uniformly for $t\ge0$ and
+$0\le\alpha\le1$. At $\alpha=0$ it counts arrivals. For
+$\alpha>0$ let $s=\alpha t$ be the mean number of sticky arrivals
+per site. As $\alpha\downarrow0$ at fixed
+$s>0$, $\Var(\sqrt\alpha\,H_{s/\alpha}(0))$ tends to the height
+variance at time $s$ in a model with Brownian noise. Both variances
+have order $s(1+s)^{-1/3}$ for all $s\ge0$.
+
+Fix $0<\alpha\le1$ and let $v=\lim_{t\to\infty}\E H_t(0)/t$.
+For some $\sigma>0$, as $t\to\infty$,
+\[
+  \frac{H_t(0)-vt}{\sigma t^{1/3}}
+  \ \Longrightarrow\ 4^{-1/3}X_{\mathrm{GOE}},
+  \qquad
+  t^{-2/3}\Var H_t(0)\longrightarrow
+  \sigma^2\,4^{-2/3}\Var X_{\mathrm{GOE}}\in(0,\infty),
+\]
+where $X_{\mathrm{GOE}}$ has the Tracy--Widom law for the Gaussian
+orthogonal ensemble. We find the Kardar--Parisi--Zhang (KPZ) exponent
+$1/3$. A small tilt of the initial line gives a quadratic gain in speed.
+We prove on paper, with Lean proofs in progress, that as
+$L\to\infty$ the growth speeds on rings of $L$ and $2L$ columns
+and the stationary mean squared width on the smaller ring
+determine the factors multiplying $t^{1/3}$ for height and
+$t^{2/3}$ for distance on the line.
+
+For $\alpha=1$ the
+\href{https://github.com/jameshstephens/ballistic-kpz/blob/6cb3e62d6407c4e98dd852c9f33c070bc48aac68/kpz.tex}{GitHub draft of December 2026}
+directed by James Stephens proposes both limits. The Lean project
+\href{https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/verification/StatementCheck.lean}{\texttt{jsmorph/ballistic-kpz-lean}}
+proves both. We replayed that proof.
+The working draft of 15 December 2026 directed by Pablo Groisman,
+Alejandro Ram\'irez, Santiago Saglietti and Sebasti\'an Zaninovich
+also states both limits. We adapt arguments from the GitHub draft
+and the Hexagon preprint on planar first-passage percolation
+contributed by Scott Armstrong.
+
+Start flat on a large ring of $L$ columns with fixed $\alpha>0$.
+Let $\ringage$ be Poisson time $t$ or $n/L$ after $n$ launches.
+For $\ringage\ge t_0(\alpha)$, $\Var H(0)\asymp
+\max\{\ringage^{2/3},\ringage L^{-1/2}\}$ and the expected squared
+width has order $\min\{\ringage^{2/3},L\}$ as in Family--Vicsek
+scaling.
+
+On the flat line, let each site's clock drop pieces drawn independently
+from any mixture $\mu$ of tetrominoes and single cells, each
+supported or edge-first.
+For $t\ge t_0(\mu)$ we obtain $c_\mu\sqrt t/\log t\le\Var H_t(0)\le Ct$,
+with $C$ uniform in~$\mu$. If all pieces need support, the lower bound
+rises to $c_\mu\sqrt t/\sqrt{\log t}$. For supported $2\times2$ blocks
+alone or upright four-cell bars alone with edge-first contact,
+the variance has order $t^{2/3}$ for all large $t$. We propose tests
+of KPZ predictions and report no measurements.
+
+Language models wrote the proofs under the author's direction and
+checked them, not all to the same depth. Some readings covered
+only part of a proof or an earlier version. The author read and edited
+the preface and Chapter~1, which states the main results. No person
+has checked the full set of proofs. Lean proofs of the twenty-five
+main results of Chapter~1 accompany the book.
+\par
+\endgroup

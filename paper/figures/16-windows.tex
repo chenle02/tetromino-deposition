@@ -1,0 +1,46 @@
+% two-thirds-chapter.tex, after the proof of P:tt-match.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \node at (0,3.43) {time intervals for the changes};
+    \foreach \a/\b in {-6/-3,-3/-1.5,1.5/3,3/6}{
+    \draw[|-|,thick] (\a+.055,2.94) -- (\b-.055,2.94);
+    }
+    \foreach \u/\v in {-6/{-2},-3/{-1},-1.5/{-\tfrac12},1.5/{\tfrac12},3/1,6/2}{
+    \node at (\u,2.49) {$\v$};
+    }
+    \fill[sea!12] (-.65,-2) rectangle (.65,2);
+    \draw (-3,-2) rectangle (3,2);
+    \foreach \v in {-1,1} \draw[gray,dashed] (-3,\v) -- (3,\v);
+    \foreach \u in {-.65,.65}{
+    \draw[densely dashed] (\u,-2) -- (\u,2);
+    \draw[sea,line width=2pt] (\u,-.4) -- (\u,.4);
+    \foreach \v in {-.4,.4} \fill (\u,\v) circle (1.45pt);
+    }
+    \node at (-1.27,0) {$V_-$};
+    \node at (1.27,0) {$V_+$};
+    \node at (0,1.53) {$I_r$};
+    \node at (2.46,1.53) {$C_r$};
+    \foreach \y/\s in {2/D,1/{D/2},-1/{-D/2},-2/{-D}}{
+    \node[anchor=east] at (-3.1,\y) {$\s$};
+    }
+    \node at (-4.2,0) {$x$};
+    \node at (4.62,0) {$|x|\le w$};
+    \draw[->] (4.08,.28) -- (3.57,.67) -- (1.11,.67) -- (.73,.4);
+    \foreach \u/\s in {-.65/{-h},.65/h}
+    \node[below] at (\u,-2.02) {$\s$};
+    \draw[->] (-3,-2.73) -- (3,-2.73) node[right] {$u$};
+  \end{tikzpicture}
+  \caption[The two windows and the times of the changes]{%
+    The arrangement follows Section~30 of the draft~\cite{ballistic-kpz:26:draft}
+    and the planar construction it adapts~\cite[Section~30]{armstrong:26:fluctuations}.
+    In~\eqref{E:tt-hole} a filling replaces clocks in the shaded
+    region $I_r$. The four time intervals of~\eqref{E:tt-four}
+    are outside it. The heavy segments are the two windows.
+    When they work, each path in the slack test visits both
+    windows and stays between the horizontal dashed lines
+    in the meantime. The event in Proposition~\ref{P:tt-match}
+    works for all admitted fillings at once. Both $h$ and $w$
+    are enlarged for visibility.}
+  \label{F:tt-windows}
+\end{figure}

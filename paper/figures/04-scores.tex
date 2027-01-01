@@ -1,0 +1,34 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \node at (2.35,5.35) {\textbf{Fix the end at $0$}};
+    \node at (9.1,5.35) {\textbf{Fix the start at $0$}};
+    \foreach \x in {0,6.75}{
+    \begin{scope}[xshift=\x cm]
+      \draw[->] (-.12,0) -- (5.02,0) node[right] {$u$};
+      \draw[->] (-.12,-.15) -- (-.12,4.58);
+      \foreach \i in {-1,0,1}{
+      \draw (2.4+1.5*\i,-.08) -- ++(0,.16);
+      \node[below] at (2.4+1.5*\i,-.09) {$\i$};
+      }
+      \foreach \j in {1,2,3}{
+      \draw (-.2,1.2*\j) -- ++(.16,0);
+      \node[left,fill=white,inner sep=1pt] at (-.24,1.2*\j) {$\j$};
+      }
+      \draw[gray!75,dashed] (3.15,0) -- (3.15,3.88);
+      \node[above] at (3.15,3.88) {$u=\frac12$};
+    \end{scope}
+    }
+    \draw[sea,very thick] (.15,1.8) -- (.9,1.2) -- (3.9,1.2) -- (4.65,1.8);
+    \draw[sea,very thick] (6.9,4.2) -- (10.65,1.2) -- (11.4,1.2);
+    \fill (3.15,1.2) circle (2.5pt);
+    \fill (9.9,1.8) circle (2.5pt);
+    \node at (2.35,-1.08) {$I^u_{0,t}(0)=\max\{-u,1,u\}$};
+    \node at (9.1,-1.08) {$O^u_{0,t}(0)=\max\{1,2-u\}$};
+  \end{tikzpicture}
+  \caption[Incoming and outgoing scores for the same launches]{Two scores on the same word. Launch one-cell E at $0, 1, 1$
+    in that order with $-1$ and $2$ silent. At tilt $1/2$ the incoming
+    maximum is $1$ and the outgoing maximum is $3/2$. Lemma~\ref{L:velocity-formula}
+    identifies the limiting speeds.}
+  \label{F:fixed-ends}
+\end{figure}

@@ -1,0 +1,33 @@
+\begin{mainresult}{exit-up}{The first small exit is upward}
+  Start at zero on $\Z$ with single cells and independent rate-one
+  Poisson clocks. The marks are independent of one another and
+  of the clocks, E with probability $0<\alpha\le1$ and S otherwise. For $V_\alpha(t)=\Var H_t(0)$
+  and $0<\epsilon<1$ put, with $\inf\varnothing=\infty$,
+  \begin{equation}\resultnumber{exit-times}
+    \begin{aligned}
+      t_\times&=\inf\{t>0:|V_\alpha(t)/t-1|\ge\epsilon\},\\
+      t_\downarrow&=\inf\{t>0:V_\alpha(t)/t\le1-\epsilon\}.
+    \end{aligned}
+  \end{equation}
+  For $s>0$ let $R_\alpha(s)=\Sigma_\alpha(s)/s$ for $0\le\alpha\le1$,
+  using the flat Brownian process of Theorem~\ref{T:mix-order}
+  at $\alpha=0$. Set $R_\alpha(0)=1$.
+
+  Put $a=\sqrt3/(4\pi)$ and $s_0=1/400$. On $0<s\le s_0$,
+  $R_0$ is strictly increasing and
+  \begin{equation}\resultnumber{initial-curvature}
+    |R_0(s)-1-as|\le(32/3)s^2.
+  \end{equation}
+  For each fixed $0<\epsilon\le1/4000$ there is a unique
+  $s_\epsilon\in(0,s_0)$ with $R_0(s_\epsilon)=1+\epsilon$.
+  For all sufficiently small $\alpha>0$ the first exit occurs
+  at a finite $t_\times$ with $V_\alpha(t_\times)/t_\times=1+\epsilon$, and
+  \[
+    \alpha t_\times\longrightarrow s_\epsilon\quad(\alpha\downarrow0),
+    \qquad s_\epsilon=\epsilon/a+O(\epsilon^2)
+    \quad(\epsilon\downarrow0).
+  \]
+  For every fixed $0<\epsilon<1$, let $z_\epsilon>0$ solve
+  $(1-e^{-z_\epsilon})/z_\epsilon=1-\epsilon$. Then
+  $\liminf_{\alpha\downarrow0}\alpha t_\downarrow\ge\max(s_0,z_\epsilon)$.
+\end{mainresult}

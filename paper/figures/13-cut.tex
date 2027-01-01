@@ -1,0 +1,48 @@
+% every-jar.tex, after R:jar-tie.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\piece/\tops/\threshold in
+    {0/lj.04/{1,0,0}/-1,6.84/t.02/{0,1,0}/0}{
+    \begin{scope}[xshift=\x cm]
+      \node[anchor=west] at (0,1.28) {\texttt{\piece}};
+      \foreach \top [count=\j from 0] in \tops{
+      \foreach \i in {0,...,\top}
+      \draw[black,fill=sea!10] (1.87+.42*\j,.86+.42*\i) rectangle ++(.42,.42);
+      }
+      \node[anchor=west] at (3.37,1.28) {tops $(\tops)$};
+      \foreach \i/\head in {0.62/a,2/{\mathcal{M}_{\rm L}},3.39/{\mathcal{M}_{\rm R}}}
+      \node at (\i,.33) {$\head$};
+      \node at (5.1,.33) {choice};
+      \draw (0,0) -- (6.08,0);
+      \ifnum\threshold<0
+      \fill[sea!12] (0,-1.71) rectangle (6.08,-.04);
+      \draw[sea,very thick] (.03,-1.71) -- (.03,-.04);
+      \def\choices{-1/0/1/right,0/1/1/right}
+      \else
+      \fill[sea!12] (0,-1.71) rectangle (6.08,-.9);
+      \draw[sea,very thick] (.03,-1.71) -- (.03,-.9);
+      \def\choices{-1/1/1/left,0/0/2/right}
+      \fi
+      \foreach \a/\l/\r/\choice [count=\i from 0] in \choices{
+      \node at (.62,-.45-.85*\i) {$\a$};
+      \node at (2,-.45-.85*\i) {$\l$};
+      \node at (3.39,-.45-.85*\i) {$\r$};
+      \node at (5.1,-.45-.85*\i) {\choice};
+      }
+      \draw (0,-1.75) -- (6.08,-1.75);
+      \node at (3.04,-2.27) {extra anchor $r_g=\threshold$};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[How the mark decides a tie]{%
+    Two marks at the same cut $k = 0$. The only finite scores
+    are $P_0 = 0$ and $P_1 = 1$. For each straddling anchor $a$,
+    compare $P_0+\piecetop_{-a}$ and $P_1+\piecetop_{1-a}$.
+    The heavy bar starts at the first strict right win.
+    The tie goes right below that win in the first table and
+    left above it in the second. See Lemma~\ref{L:jar-cut}
+    and Remark~\ref{R:jar-tie} for the change to the
+    single-cell construction of Section~\ref{S:power-competition}.}
+  \label{F:jar-cut}
+\end{figure}

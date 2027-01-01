@@ -1,0 +1,164 @@
+% The chapter number precedes the dot. Only the selected uses are drawn.
+\begin{figure}[p]
+  \centering
+  \hypersetup{linkcolor=black}
+  \begin{tikzpicture}[x=1cm,y=-.77cm,>=latex,font=\small,
+    result/.style={draw=sea,thick,fill=sea!7,align=center,inner sep=2pt,
+    minimum width=3.00cm,minimum height=1.11cm},
+    input/.style={draw=black,align=center,inner sep=2pt,
+    minimum width=3.00cm,minimum height=.95cm},
+    use/.style={->,thick}]
+    \begin{scope}[font=\footnotesize,
+      given/.style={input,minimum width=2.15cm,minimum height=.62cm},
+      answer/.style={result,minimum width=2.15cm,minimum height=.93cm}]
+      \node[given] (start) at (-.58,-3.82) {L~\ref{L:exit-band}};
+      \node[given] (silent) at (1.74,-3.82) {No E at a pair};
+      \node[given] (empty) at (4.06,-3.82) {Empty sites};
+      \node[given] (spread) at (6.38,-3.82) {L~\ref{L:stationary-width}};
+      \node[given] (words) at (8.70,-3.82) {L~\ref{L:word-projection}};
+      \node[given] (compare) at (11.02,-3.82) {L~\ref{L:count-comparison}};
+      \node[answer] (up) at (-.58,-2.40)
+      {\textbf{\ref{T:exit-up}}\\First exit};
+      \node[answer] (mesh) at (1.74,-2.40)
+      {\textbf{\ref{T:no-spatial-limit}}\\Fine mesh};
+      \node[answer] (columns) at (4.06,-2.40)
+      {\textbf{\ref{T:independence}}\\Independence};
+      \node[answer] (sat) at (6.38,-2.40)
+      {\textbf{\ref{T:width-classification}}\\Saturation};
+      \node[answer] (rate) at (8.70,-2.40)
+      {\textbf{\ref{T:rate-classification}}\\Variance rate};
+      \node[answer] (picture) at (11.02,-2.40)
+      {\textbf{\ref{T:width-limit}}\\One ring};
+      \draw[use] (start) -- (up);
+      \draw[use] (silent) -- (mesh);
+      \draw[use] (empty) -- (columns);
+      \draw[use] (spread) -- (sat);
+      \draw[use] (words) -- (rate);
+      \draw[use] (compare) -- (picture);
+    \end{scope}
+
+    \node[input,minimum width=2.67cm,minimum height=.62cm] (lp) at (-.47,-1.08)
+    {Last--Penrose};
+    \node[input,minimum width=1.95cm,minimum height=.62cm] (bounds) at (-.47,0)
+    {L~\ref{L:variance-constants}};
+    \node[input,minimum width=1.95cm,minimum height=.62cm] (paths) at (1.67,0)
+    {L~\ref{L:jar-variance}};
+
+    \node[input,minimum width=4.20cm,minimum height=.62cm] (cell) at (5.22,0)
+    {L~\ref{L:sticky-window}, \ref{L:exit-band}, \ref{L:power-tie}};
+    \node[input,minimum width=4.20cm,minimum height=.62cm] (speeds) at (9.84,0)
+    {L~\ref{L:ring-speed}, \ref{L:velocity-comparison}, \ref{L:jar-reward}};
+
+    \node[result,minimum width=4.20cm,minimum height=.79cm] (jar) at (.60,1.13)
+    {\textbf{\ref{T:line-variance}}\quad Every jar};
+    \node[input,minimum width=4.20cm,minimum height=.79cm] (low) at (5.22,1.13)
+    {\S\ref{S:power-sum}\quad Spatial gains};
+    \node[result,minimum width=4.20cm,minimum height=.79cm] (sign) at (9.84,1.13)
+    {\textbf{\ref{T:ring-sign}}\quad Compare speeds};
+    \draw[use] (lp) -- (bounds);
+    \draw[use] (bounds) -- (bounds |- jar.north);
+    \draw[use] (paths) -- (paths |- jar.north);
+    \draw[use] (cell) -- (low);
+    \draw[use] (speeds) -- (sign);
+
+    \node[input,minimum height=.59cm] (upperinputs) at (3.48,2.32)
+    {L~\ref{L:power-log}, P~\ref{P:power-chord}};
+    \node[result] (both) at (0,3.68)
+    {\textbf{\ref{T:single-variance}}\\Two bounds};
+    \node[input] (upper) at (3.48,3.68)
+    {\textbf{\ref{T:power-upper}}\\Upper bound};
+    \node[input] (slope) at (6.96,3.68)
+    {L~\ref{L:power-modulus}\\Speed modulus};
+    \node[result] (vel) at (10.44,3.68)
+    {\textbf{\ref{T:power-velocity}}\\Velocities};
+    \draw[use] (upperinputs) -- (upper);
+    \draw[use] (upper) -- (both);
+    \draw[use] (upper) -- (slope);
+    \draw[use] (slope) -- (vel);
+
+    \node[input] (uniform) at (0,5.37)
+    {\textbf{\ref{T:uniform-lower}}\\Uniform lower};
+    \node[input] (strict) at (3.48,5.37)
+    {P~\ref{P:power-strict}\\Strict convexity};
+    \node[input] (secants) at (6.96,5.37)
+    {P~\ref{P:power-secants}\\Secant slopes};
+    \draw[use] (upper) -- (strict);
+    \draw[use] (strict) -- (uniform);
+    \draw[use] (strict.north east) -- (slope.south west);
+    \draw[use] (uniform) -- (both);
+    \draw[use] (slope) -- (secants);
+
+    \node[input] (gain) at (3.48,7.10)
+    {\textbf{\ref{T:fixed-gain}}\\Mean deviation};
+    \node[input] (space) at (6.96,7.10)
+    {\textbf{\ref{T:fixed-space}}\\Spatial moments};
+    \node[input] (stationary) at (10.44,7.10)
+    {P~\ref{P:fixed-stationary}\\Stationary law};
+    \draw[use] (secants.south west) -- (gain.north east);
+    \draw[use] (secants) -- (space);
+    \draw[use] (space) -- (stationary);
+
+    \node[input,minimum width=2.84cm] (powers) at (5.22,8.87)
+    {\textbf{\ref{T:fixed-scale}}\\Inverse scale};
+    \node[input] (gauss) at (10.44,8.87)
+    {P~\ref{P:tt-gaussian}\\Gaussian walk};
+    \draw[use] ([xshift=6mm]gain.south) -- ([xshift=-5mm]powers.north);
+    \draw[use] ([xshift=-6mm]space.south) -- ([xshift=5mm]powers.north);
+    \draw[use] (stationary) -- (gauss);
+
+    \node[input] (more) at (0,10.64)
+    {Theorems\\\ref{T:power-upper}, \ref{T:fixed-space}};
+    \node[input] (position) at (3.48,10.64)
+    {\textbf{\ref{T:position}}\\Path position};
+    \node[result] (comparison) at (6.96,10.64)
+    {\textbf{\ref{T:fixed-comparison}}\\Variance, speed};
+    \node[result] (order) at (10.44,10.64)
+    {\textbf{\ref{T:tt-order}}\\$\Var H_t(0)\asymp t^{2/3}$};
+    \draw[use] (more) -- (position);
+    \draw[use] (gain) -- (position);
+    \draw[use] (space) -- (comparison);
+    \draw[use] ([xshift=5mm]powers.south) -- ([xshift=-6mm]comparison.north);
+    \draw[use] (stationary.south west) -- (8.50,7.98)
+    -- (8.50,9.76) -- ([xshift=11mm]comparison.north);
+    \draw[use] (comparison) -- (position);
+    \draw[use] (comparison) -- (order);
+    \draw[use] (gauss) -- (order);
+
+    \node[input] (rates) at (0,12.44)
+    {P~\ref{P:ring-variance}, L~\ref{L:height-rate}\\Theorem~\ref{T:ring-sign}};
+    \node[input] (scales) at (3.48,12.44)
+    {\textbf{\ref{T:rc-scales}}\\Ring scales};
+    \node[result] (ring) at (6.96,13.68)
+    {\textbf{\ref{T:rc-powers}}\\Ring $T\asymp L^{3/2}$};
+    \draw[use] (rates) -- (scales);
+    \draw[use] (position) -- (scales);
+    \draw[use] (comparison.south west) -- (scales.north east);
+    \draw[use] (comparison) -- (ring);
+    \draw[use] (scales.east) -- (5.22,12.44) -- (5.22,13.68) -- (ring.west);
+    \draw[use] (order.south) |- (ring.east);
+
+    \node[input,minimum width=4.2cm,minimum height=.65cm] (clocks) at (.60,14.98)
+    {Chapters~\ref{S:power-speed}--\ref{S:tt-chapter}};
+    \node[input,minimum width=4.2cm,minimum height=.65cm] (pieces) at (5.22,14.98)
+    {Paths, Chs.~\ref{S:power}--\ref{S:tt-chapter}, \ref{S:sh-chapter}};
+    \node[input,minimum width=4.2cm,minimum height=.65cm] (limits) at (9.84,14.98)
+    {L~\ref{L:goe-lattice}\quad $D$ and $\Lambda$};
+    \node[result,minimum width=4.2cm] (mixed) at (.60,16.38)
+    {\textbf{\ref{T:mix-order}}\\All fractions};
+    \node[result,minimum width=4.2cm] (four) at (5.22,16.38)
+    {\textbf{\ref{T:sh-order}}\\Square and bar};
+    \node[result,minimum width=4.2cm] (flat) at (9.84,16.38)
+    {\textbf{\ref{T:goe-flat}}, C~\ref{C:goe-variance}\\Flat law and variance};
+    \draw[use] (clocks) -- (mixed);
+    \draw[use] (pieces) -- (four);
+    \draw[use] (order.south |- ring.east) -- (order.south |- limits.north);
+    \draw[use] (limits) -- (flat);
+  \end{tikzpicture}
+  \caption[What each result uses]{What each result uses. Shading marks the main results.
+    Each arrow points from a selected input to a use of it.
+    Bold numbers give theorems. L, P and C stand for lemma,
+    proposition and corollary.
+    Last and Penrose~\cite[Theorem~1.5]{last.penrose:11:poisson}
+    supply the covariance identity for Lemma~\ref{L:variance-constants}.}
+  \label{F:intro-dependencies}
+\end{figure}

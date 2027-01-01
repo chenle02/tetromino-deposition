@@ -1,0 +1,30 @@
+% Chapter 19, concatenation in L:mix-n-39.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x in {0,2.45,4.9,6.48,8.93}
+    \draw[gray,dotted] (\x,-.17) -- (\x,1.64);
+    \foreach \x in {0,2.45,6.48}{
+    \draw[<->] (\x+.04,1.69) -- node[above] {$z_{j-1}$} (\x+2.41,1.69);
+    }
+    \draw[sea,line width=1.55pt] (0,.12) -- (.61,.12) -- (.61,.54)
+    -- (1.9,.54) -- (1.9,.96) -- (3.04,.96) -- (3.04,.54)
+    -- (3.82,.54) -- (3.82,.12) -- (4.9,.12);
+    \draw[sea,line width=1.55pt] (6.48,.54) -- (7.08,.54) -- (7.08,.96)
+    -- (7.8,.96) -- (7.8,.54) -- (8.93,.54);
+    \foreach \x/\y in {0/.12,2.45/.96,4.9/.12,6.48/.54,8.93/.54}
+    \fill (\x,\y) circle (2pt);
+    \node at (5.69,.54) {$\cdots$};
+    \draw[|-|,thick] (0,-.45) -- node[below=2pt] {$z_j=mz_{j-1}$} (8.93,-.45);
+    \node at (11,2.07) {slope};
+    \node at (11,1.12) {$p_{j-1}/A_{z_{j-1}}$};
+    \node at (11,.33) {$=$};
+    \node at (11,-.46) {$p_j/A_{z_j}$};
+  \end{tikzpicture}
+  \caption[One slope through several ages]{%
+    Fix $l$ in Lemma~\ref{L:mix-n-39}. Each piece after the first
+    starts where the preceding one ends. All $m$ pieces
+    use the same slope $q/A_{z_0}$ as the test at age $z_j$.
+    The joined path is a competitor at that age.}
+  \label{F:mix-slope}
+\end{figure}

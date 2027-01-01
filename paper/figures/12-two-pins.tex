@@ -1,0 +1,36 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \foreach \i in {0,1}{
+    \draw[gray,dotted] (5.7+1.18*\i,-.85) -- (5.7+1.18*\i,3.47);
+    }
+    \foreach \row/\p/\dir/\a/\b/\inc in {2.42/0/1/-N/N/G_0,0/1/-1/1-N/1+N/-G_0}{
+    \begin{scope}[yshift=\row cm]
+      \draw[thin] (.05,0) -- (12.52,0);
+      \foreach \i in {0,1}{
+      \fill (5.7+1.18*\i,0) circle (2pt);
+      \node[below,fill=white] at (5.7+1.18*\i,-.09) {$\i$};
+      }
+      \draw[sea,->,line width=1.25pt] (5.7+1.18*\p,0) -- ++(1.09*\dir,0);
+      \draw[sea,fill=white] (5.7+1.18*\p,0) circle (3.3pt);
+      \node[above,fill=white] at (6.29,.13) {$\inc$};
+      \foreach \d/\name in {-1/\a,1/\b}{
+      \fill (5.7+1.18*\p+4.72*\d,0) circle (2pt);
+      \node[below] at (5.7+1.18*\p+4.72*\d,-.09) {$\name$};
+      }
+      \node at (5.7+1.18*\p-4.72,.46) {$+1$};
+      \node at (5.7+1.18*\p+4.72,.46) {$+1$};
+      \node[fill=white] at (5.7+1.18*\p,-.92) {Pin $\p$ \quad weight $-2$};
+    \end{scope}
+    }
+    \node at (6.29,-1.87) {$T_N^x=h(x-N)-2h(x)+h(x+N)$};
+  \end{tikzpicture}
+  \caption[One bond viewed from opposite pins]{The same bond read from opposite pins in
+    Proposition~\ref{P:unit-obstruction}. The open point carries
+    weight $-2$ before clipping. Here $N = 4$ illustrates the geometry.
+    A bound on the positive parts uniform in $N, b$ would force
+    $\Var h(m)=o(m)$. This is impossible in $L^1$ for interior-density
+    sign TASEP and in $L^{4/3}$ for one-cell E on a sequence with a
+    zero-tilt limit point satisfying \bookcond{H2}.}
+  \label{F:two-pins}
+\end{figure}

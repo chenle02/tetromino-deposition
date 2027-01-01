@@ -1,0 +1,45 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\a in {0/{-2},1.68/{-1},3.36/0,5.04/1,6.72/2}{
+    \node at (\x,5.57) {$\a$};
+    }
+    \node[left] at (-1.02,5.57) {Site};
+    \foreach \y/\j/\x/\c/\q in {3.72/0/3.36/0/1,.56/1/1.68/{-1}/0}{
+    \begin{scope}[shift={(0,\y)}]
+      \node[left] at (-1.02,1.17) {Ring at $j=\j$};
+      \node[left] at (-1.02,.38) {Update, then shift};
+      \node[left] at (-1.02,-.38) {Shift, then update};
+      \foreach \a in {0,1.68,3.36,5.04,6.72}{
+      \foreach \h in {-.38,.38}{
+      \draw[thin,gray!60] (\a-.8,\h-.34) rectangle ++(1.6,.68);
+      }
+      }
+      \draw[very thick,dashed] (\x-.8,.04) rectangle ++(1.6,.68);
+      \draw[thick,fill=sea!16] (\x-.8,-.72) rectangle ++(1.6,.68);
+      \node at (\x,.38) {$-\infty$};
+      \node at (\x,-.38) {$(A,\q)$};
+      \node at (\x,-1.06) {$c_{\j}=\c,\quad q_{\j}=\q$};
+      \ifnum\j=0
+      \foreach \h in {-.38,.38}{
+      \foreach \a in {0,1.68} \node at (\a,\h) {$(A,1)$};
+      \node at (5.04,\h) {$(B,3/2)$};
+      \node at (6.72,\h) {$-\infty$};
+      }
+      \else
+      \foreach \h in {-.38,.38}{
+      \foreach \a in {3.36,5.04,6.72} \node at (\a,\h) {$(B,5/2)$};
+      \node at (0,\h) {$-\infty$};
+      }
+      \fi
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Two orders of updating and shifting for a square]{%
+    The square rule with $z=0$, $u=0$ and $v=3/2$.
+    Each finite entry gives its label and score. Shifting first moves
+    the left departure to $-1$. In each pair only the dashed vacancy
+    changes. With the suffix of Lemma~\ref{L:sh-x2}, the left ring gives
+    $(1+1-3/2)_+=1/2$, whereas using $\min(u,v)$ gives zero.}
+  \label{F:sh-square-vacancy}
+\end{figure}

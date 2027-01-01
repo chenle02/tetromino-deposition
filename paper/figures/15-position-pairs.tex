@@ -1,0 +1,53 @@
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \begin{scope}[yshift=3mm]
+      \node[anchor=west] at (0,5.35) {\textbf{Two sums close to the maximum}};
+      \draw[thin] (10.45,4.8) -- (10.45,5.15) -- (11.65,5.15) -- (11.65,4.8);
+      \node[above] at (11.05,5.15) {$Z\pm\epsilon B$};
+      \fill[sea!10] (10.45,2.58) rectangle (11.65,4.8);
+      \foreach \y/\i/\p/\s in {4.25/i/5.38/10.73,3.2/{i+h}/7.32/11.29}{
+      \node[left] at (1.72,\y) {$\i$};
+      \draw[draw=sea,fill=sea!15] (1.8,\y-.36) rectangle (\p,\y+.36);
+      \node at ({(1.8+\p)/2},\y) {$\widehat{P}(x_{\i})$};
+      \draw[dashed] (\p,\y-.36) -- (\s,\y-.36)
+      -- (\s,\y+.36) -- (\p,\y+.36);
+      \node at ({(\p+\s)/2},\y) {$q_{\i}$};
+      \fill (\s,\y) circle (2.2pt);
+      }
+      \draw[densely dotted,thick] (11.05,2.58) -- (11.05,4.8);
+    \end{scope}
+    \node at (6.56,2.02)
+    {$\bigl|\widehat{P}(x_{i+h})-\widehat{P}(x_i)-\underbrace{(q_i-q_{i+h})}_{t_i}\bigr|
+    \le 2\epsilon B\le\delta\sqrt\subspan/8$};
+    \node[anchor=west] at (0,.72) {\textbf{How many pairs miss their targets?}};
+    \node at (6.56,-.04)
+    {A miss means $|f(x_{i+h})-f(x_i)-t_i|>\delta\sqrt\subspan/2$.};
+    \foreach \x/\z in {2.35/0,4.8/{\delta K/4},7.25/{\delta K/2},12.15/{\delta K}}{
+    \draw[gray!80,densely dotted] (\x,-.88) -- (\x,-2.69);
+    \draw (\x,-2.61) -- (\x,-2.8) node[below] {$\z$};
+    }
+    \node[left] at (2.18,-1.16) {At most};
+    \draw[draw=sea,fill=sea!15] (2.35,-1.54) rectangle (4.8,-.78);
+    \node at (3.575,-1.16) {Scores};
+    \draw[sea] (4.8,-1.54) rectangle (7.25,-.78);
+    \node at (6.025,-1.16) {Variation};
+    \node[left] at (2.18,-2.16) {At least};
+    \draw[line width=1.6pt] (2.35,-2.16) -- (12.15,-2.16);
+    \fill (12.15,-2.16) circle (2.55pt);
+    \draw[->,thick] (12.15,-2.16) -- (13.04,-2.16);
+    \draw[thin] (2.35,-2.7) -- (12.15,-2.7);
+  \end{tikzpicture}
+  \caption[Two incompatible counts of missed targets]{The last step in the
+    proof of Theorem~\ref{T:position}. If $\log \cellvar(T)/\log T$ tended
+    to $1/2$ along a sequence, Lemma~\ref{L:position-scores} would put
+    both sums in the band for most pairs. The terms of a sum can come
+    from different sites. Set $t_i = 0$ if either later score is missing.
+    Here $f$ is the score from a flat start at ${U_{\rm cut}}-s$. A miss requires
+    a sum outside the band or a change in $\widehat{P}-f$ greater than
+    $\delta\sqrt\subspan/8$ in absolute value. With positive probability
+    there would be at most $\delta K/4$ pairs of each kind, yet
+    Lemmas~\ref{L:position-misses} and~\ref{L:position-list}
+    would force at least $\delta K$ misses.}
+  \label{F:position-pairs}
+\end{figure}

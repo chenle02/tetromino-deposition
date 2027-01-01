@@ -1,0 +1,38 @@
+% ring-sign-section.tex, after the proof of T:ring-sign.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex,
+    box/.style={draw,minimum width=1.15cm,minimum height=.78cm,inner sep=0pt}]
+    \node[anchor=east] at (-.82,.33) {draw $a$};
+    \node[anchor=east] at (-.82,-1.14) {modulo $5$};
+    \node[anchor=east] at (-.82,-2.66) {modulo $6$};
+    \foreach \i in {0,...,5}{
+    \pgfmathtruncatemacro{\site}{\i-5}
+    \pgfmathtruncatemacro{\largepos}{mod(\i+1,6)}
+    \node at (1.57*\i,.33) {$\site$};
+    \ifnum\i<5
+    \draw[->] (1.57*\i,.04) -- (1.57*\i,-.68);
+    \node[box] at (1.57*\i,-1.14) {$\i$};
+    \draw[->] (1.57*\i,-1.53) -- (1.57*\i,-2.19);
+    \node[box] at (1.57*\i,-2.66) {$\largepos$};
+    \else
+    \draw[sea,very thick,->] (1.57*\i,.04) -- (1.57*\i,-2.19);
+    \node[anchor=west] at (1.57*\i+.07,-1.14) {extra};
+    \node[box,very thick,draw=sea,fill=sea!12] at (1.57*\i,-2.66) {$\largepos$};
+    \fi
+    }
+    \draw (-.55,.85) -- (-.55,1.02) -- (6.83,1.02) -- (6.83,.85);
+    \node[above] at (3.14,1.02) {common anchors};
+    \node at (7.85,1.29) {$r = 0$};
+  \end{tikzpicture}
+  \caption[One more anchor on the larger ring]{%
+    The two rings in Theorem~\ref{T:ring-sign}. Start the transposed
+    searches at zero everywhere with $k = 0$. For \texttt{t.02} the
+    highest column is the middle one. At anchor $-1$ it lies on
+    the left, at anchor $0$ on the right. Thus, $r = 0$. Draw one
+    of the six integers uniformly. In five cases use its residue
+    on each ring. In the last case only the larger ring receives
+    a launch. The cut uses the ordering argument of
+    Lemma~\ref{L:jar-cut}.}
+  \label{F:ring-insertion}
+\end{figure}

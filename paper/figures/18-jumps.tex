@@ -1,0 +1,32 @@
+% Chapter 18, the three factors in E:goe-gap-2.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\a/\b in {-4/{-d}/{-p},0/0/{p-q},4/d/q}{
+    \fill[sea!10] (\x-1,-.22) rectangle (\x+1,2.55);
+    \draw[gray,dashed] (\x,-.22) -- (\x,2.55);
+    \node[below] at (\x,-.24) {$\a$};
+    \node at (\x,-1.19) {$\b$};
+    }
+    \foreach \x in {-2,2}{
+    \draw[|-|] (\x-1,2.55) -- (\x+1,2.55);
+    \node[above] at (\x,2.60) {unused};
+    }
+    \draw[->] (-6,0) -- (6,0);
+    \foreach \a/\b/\y/\z in {-5.8/-4/0/0,-4/0/1.64/p,0/4/.88/q,4/5.8/0/0}{
+    \draw[sea,line width=1.65pt] (\a,\y) -- (\b,\y);
+    \node[above=2pt] at ({(\a+\b)/2 + (\y==0)*.42*sign(\a+\b)},\y) {$\z$};
+    }
+    \foreach \x/\a/\b in {-4/0/1.64,0/1.64/.88,4/.88/0}{
+    \draw[thick,fill=white] (\x,\a) circle (2pt);
+    \fill (\x,\b) circle (2pt);
+    }
+  \end{tikzpicture}
+  \caption[Three jumps of the input frequency]{%
+    The step function $k$ is drawn for $p > q > 0$. Each shaded
+    window has radius $d/4$. The row below the positions gives
+    the coefficients of $J(-d),J(0),J(d)$ in the phase.
+    After restriction to the windows, the intervening increments
+    enter only the density. Its factors there have mean one.}
+  \label{F:goe-jumps}
+\end{figure}

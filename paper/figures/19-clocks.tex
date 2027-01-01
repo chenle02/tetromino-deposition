@@ -1,0 +1,31 @@
+% Chapter 19, two comparisons in E:mix-1.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \a/\b/\c/\d in {0/{Corresponding ages}/{s=\alpha t}/{\Sigma_\alpha(s)=\alpha V_\alpha(t)},
+    6.95/{Equal arguments}/t/{b(t)=d A_t}}{
+    \begin{scope}[xshift=\a cm]
+      \node at (3,2.6) {\strut\b};
+      \draw[dashed] (5.1,.02) -- (5.1,1.62);
+      \foreach \y/\clk/\age in {1.62/physical/t,.02/sticky/{\c}}{
+      \draw[->] (.14,\y) -- (5.93,\y);
+      \draw (.42,\y-.09) -- (.42,\y+.09);
+      \node[below] at (.42,\y-.12) {$0$};
+      \node[above] at (1.35,\y+.03) {\strut\clk};
+      \draw[sea,line width=1.55pt] (.42,\y) -- (5.1,\y);
+      \fill (5.1,\y) circle (2pt);
+      \node[below,fill=white] at (5.1,\y-.11) {$\age$};
+      }
+      \node at (3,-1.15) {\strut$\d$};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Corresponding ages and equal arguments]{%
+    For $0<\alpha\le1$ and $d=\sqrt\alpha$, the left panel
+    compares variances for the same launches. The right panel
+    compares inverse scales at the same number $t > 0$. At
+    $\alpha = 0$ the physical height counts arrivals and the sticky
+    clock belongs to the separate Brownian process of
+    Theorem~\ref{T:mix-order}.}
+  \label{F:mix-clocks}
+\end{figure}

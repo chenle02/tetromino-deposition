@@ -1,0 +1,61 @@
+% fixed.tex, after L:fixed-hole, before S:fixed-count.
+\begin{figure}[htbp]
+  \centering
+  \newcommand{\scorebox}[3][]{%
+  \node[score,#1] at (#2) {$#3$};
+  }
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex,
+    score/.style={draw=black,minimum width=.94cm,minimum height=.76cm,
+    inner sep=0pt},
+    hole/.style={dashed,fill=white},
+    extra/.style={thick,draw=sea,fill=sea!12},
+    move/.style={->,thick}]
+    \foreach \y/\price/\result/\cut in {0/2/2/0,-3.4/-1/0/1}{
+    \begin{scope}[yshift=\y cm]
+      \node[anchor=west,inner sep=0pt] at (0,1.44)
+      {$\pricephys=\price$\qquad After the launch the cut is at $\cut$.};
+      \scorebox{.47,0}{0}
+      \scorebox{1.41,0}{\price}
+      \draw[move] (2,.04) -- (2.6,.73) -- (4.89,.73)
+      node[midway,above] {launch} -- (5.35,.73);
+      \draw[move] (2,-.04) -- (2.6,-.73) -- (4.68,-.73)
+      node[midway,above] {insert} -- (4.88,-.73);
+      \scorebox{5.95,.73}{1}
+      \scorebox{6.89,.73}{\result}
+      \scorebox{5.48,-.73}{0}
+      \scorebox[hole]{6.42,-.73}{-\infty}
+      \scorebox{7.36,-.73}{\price}
+      \draw[move] (7.95,.73) -- node[above] {insert} (10.27,.73);
+      \draw[move] (7.95,-.73) -- node[above] {launch} (10.27,-.73);
+      \scorebox{10.87,.73}{1}
+      \scorebox{10.87,-.73}{1}
+      \ifnum\cut=0
+      \scorebox[hole]{11.81,.73}{-\infty}
+      \scorebox{12.75,.73}{2}
+      \scorebox[extra]{11.81,-.73}{0}
+      \scorebox{12.75,-.73}{2}
+      \draw[sea,thick,->] (11.81,.29) -- (11.81,-.28);
+      \else
+      \scorebox{11.81,.73}{0}
+      \scorebox[hole]{12.75,.73}{-\infty}
+      \scorebox{11.81,-.73}{0}
+      \scorebox[extra]{12.75,-.73}{-1}
+      \draw[sea,thick,->] (12.75,.29) -- (12.75,-.28);
+      \fi
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[Launching before or after inserting a vacancy]{%
+    Section~26 of the all-sticky draft~\cite{ballistic-kpz:26:draft} gives
+    the same identity for the entry at the vacancy.
+    See Section~\ref{S:intro-open} for the relation of the two accounts.
+    Start at $0, 1$ with scores $0,\pricephys$ in physical units. Launch E at
+    $0$ in backward time. Each row starts at site zero.
+    The dashed box is the vacancy. The short arrow points to
+    the extra score $q_*=\min(0,\pricephys)$ in the other order.
+    At $\pricephys=-1$ the left source wins site $1$, moving the vacancy
+    to site $2$. Site $-1$ gets zero in both orders.
+    The remaining clocks decide the gain $D_0$ of
+    Lemma~\ref{L:fixed-hole}.}
+  \label{F:fixed-vacancy}
+\end{figure}

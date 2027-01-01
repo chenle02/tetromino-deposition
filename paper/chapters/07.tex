@@ -1,0 +1,964 @@
+\chapter{Saturation and the motion of a finite ring}\label{S:saturation}
+
+Fix the ring and let the number of launches grow. Two runs starting
+from different profiles may eventually have exactly the same shape
+if we give them the same launches. The vertical distance between
+them can persist. This distinction leads to two questions. Does
+the mean squared width approach a finite limit? How much variance
+does one column accumulate per launch?
+
+\readinghead{A first reading}
+In Theorem~\ref{T:width-limit} time stays bounded as the odd
+circumference grows. Here we take the long time limit first.
+By Theorem~\ref{T:width-classification} the expected squared
+width stays bounded exactly when some interacting mark has
+positive probability. For these jars the variance rate per
+launch at fixed count vanishes exactly for the square on three sites
+and the horizontal bar on five, six or seven sites, each
+used alone with either rule or a mixture of the two
+(Theorem~\ref{T:rate-classification}).
+The supported square on three sites in~\ref{S:obs-count}
+of \hyperref[S:obstructions]{\emph{Where comparisons fail}}
+(p.~\pageref{S:obs-count}) shows why these are separate questions.
+
+We keep the clocks of Chapter~\ref{S:fluctuations} and a fixed
+$C_L$, $L\ge3$, with $L > w$ for every mark of positive probability.
+Anchors are independent and uniform in event order. In Poisson
+time each anchor has rate one. Marks are independent with law $\mu$,
+independently of the anchors and waiting times. We start the random
+heights $H_L^{[n]}$ and $H_{L,t}$ at zero. Recall the
+distinction in~\eqref{E:jar-masses}. The mass $p$ counts all
+marks of width at least two or with rule E. The probability
+$p_*$ belongs to a least likely mark of positive mass.
+
+\section{Two sweeps with one mark}\label{S:ring-reset}
+
+For a real profile $f$ write
+\begin{equation}\label{E:pinned-range}
+  Z(f)=f-f(0)\mathbf1,\qquad
+  R(f)=\tfrac12\bigl(\max_x f(x)-\min_x f(x)\bigr).
+\end{equation}
+The relative profile $Z(f)$ pins column zero, whereas
+$\delta_n$ in~\eqref{E:graph-extremes} pins the minimum.
+There $R_n$ is the full range. Here $R(f)$ is half the range.
+Neither shift changes the width. A word \emph{resets} the relative profile
+if all starting profiles give the same value of $Z$ at its end.
+Thus, its product has rank one in the terminology of Merlet's
+preprint~\cite[Section~1]{merlet:05:limit}. Compare
+Braun's return to a specified relative profile
+in~\cite[Section~5]{braun:22:on}.
+
+%
+\begin{lemma}[A reset in two sweeps]\label{L:ring-reset}
+  Fix any interacting mark of width $w < L$. Use it at the $2L$ anchors
+  \begin{equation}\label{E:ring-reset}
+    L-1,L-2,\ldots,1,0,\quad 0,\quad L-1,L-2,\ldots,1 .
+  \end{equation}
+  The resulting map $P$ satisfies $Pf=v+\resetlevel(f)\mathbf1$
+  for every $f\in\mathbb{R}^L$, with $v$ independent of $f$.
+\end{lemma}
+
+\begin{proof}
+  The first sweep bounds the heights outside its last footprint.
+  Repeating the last anchor gives a landing row at least that high.
+  We use the same leftward move on both sweeps.
+  Figure~\ref{F:reset-sweep} follows the word \eqref{E:ring-reset}
+  for one cell under E on six sites.
+
+  \medskip
+  \noindent\jumpmark{step.L-ring-reset.1}\textit{Step 1.~}Pass a height to the left.
+  Let $g$ be the profile after a launch at $a$ on $f$.
+  For $w\ge2$, columns 0 and 1 share a row by edge connectivity,
+  so $\piecetop_0\ge\piecebottom_1$. For $w = 1$ the rule is E
+  and the right face at row zero is exposed. Thus, \eqref{E:landing}
+  gives
+  \[
+    g(a)\ge
+    \begin{cases}
+      f(a+1)-\piecebottom_1+1+\piecetop_0\ge f(a+1)+1,&w\ge2,\\
+      f(a+1)+\piecetop_0\ge f(a+1),&w=1 .
+    \end{cases}
+  \]
+  No column decreases. More precisely, if the preceding launch was
+  at $a + 1$ with landing row $y'$, its height there is $y'+1+\piecetop_0$.
+  This candidate alone bounds the next landing row $y$ by
+  \begin{equation}\label{E:pass-height}
+    y\ge
+    \begin{cases}
+      y'+1+\piecetop_0-\piecebottom_1\ge y'+1,&w\ge2,\\
+      y'+\piecetop_0\ge y',&w=1 .
+    \end{cases}
+  \end{equation}
+  This comparison also holds from anchor 0 to anchor $L - 1$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Bound the heights outside the footprint
+  at 0. Use the offsets $J,K$ of~\eqref{E:piece-offsets}.
+  Write $y_a$ for the first landing row at $a$ and put
+  \[
+    \piecetop_*=\max_j \piecetop_j,\qquad
+    b_*=\max_j(1+\piecetop_j-\piecebottom_j).
+  \]
+  Every site was covered. A site $x\notin J$ was last written
+  at some $a\ge1$. By~\eqref{E:pass-height} its height $h(x)$ satisfies
+  \[
+    \begin{array}{lll}
+      w\ge2:&y_a\le y_0-a,& h(x)\le y_0+\piecetop_*,\\
+      w=1:&y_a\le y_0,& h(x)\le y_0+1+\piecetop_*.
+    \end{array}
+  \]
+
+  The extra launch at 0 finds $h(j)=y_0+1+\piecetop_j$ on $J$,
+  so its landing row $Y$ satisfies
+  \[
+    Y\ge\max_{j\in J}\{h(j)-\piecebottom_j\}=y_0+b_*.
+  \]
+  For $w = 1$, $b_*=1+\piecetop_*$. For $w\ge2$, $b_*\ge\piecetop_*$.
+  Indeed, a tetromino with a horizontal edge spans at most three rows.
+  If $\piecetop_*=2$, a vertical edge gives $b_*\ge2$, and otherwise
+  $b_*\ge1$ suffices. Hence, $h(x)\le Y$ off $J$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Show that the final sweep determines
+  every height up to the common shift $Y$. Flag the sites of $J$,
+  now at heights $Y+1+\piecetop_j$. Flagged sites have heights
+  $Y$ plus constants independent of the input.
+
+  At each remaining anchor $a$ the preceding launch at $a + 1$
+  has landing row $Y$ plus a nonnegative constant. Write $h'$
+  for the current profile. Unflagged heights are still at most $Y$.
+  By~\eqref{E:pass-height} and~\eqref{E:contact-offsets},
+  \[
+    h'(a+c)+b_\contactrule(c)\le Y\le h'(a+1)+b_\contactrule(1)
+    \quad\text{if }c\in K\text{ and }a+c\text{ is unflagged}.
+  \]
+  Thus, the flagged sites determine the maximum,
+  even at ties or when exterior offsets coincide. The landing row
+  is again $Y$ plus a nonnegative constant. Flag the whole footprint.
+  At the end all sites are flagged. Take $\resetlevel(f)=Y$.
+  This proves Lemma~\ref{L:ring-reset}.
+\end{proof}
+
+\input{figures/07-reset}
+
+\section{The width between resets}\label{S:ring-spread}
+
+Waiting for one specified word would give a very large bound on
+the width. For a second moment it suffices to pass the initial
+maximum around the ring. At each step \emph{any} interacting
+mark can carry it. We track the half-range $R$.
+
+%
+\begin{lemma}[Half the range]\label{L:ring-spread}
+  Let $p > 0$ and $B_R=10^6(L/p)^2$. For $H=H_L^{[n]}$ at every
+  $n\ge0$ and $H=H_{L,t}$ at every $t\ge0$,
+  \begin{equation}\label{E:ring-spread}
+    \E W^2(H)\le\E R(H)^2\le B_R .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Bound the growth on a block, then use the chance that
+  the old maximum reaches every site.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bound the growth in one block.
+  Let $U$ be the product for a fresh block of $k$ launches.
+  By Lemmas~\ref{L:landing} and~\ref{L:one-map},
+  \[
+    \max_x(Uf)(x)\le\max_x f(x)+\max_x(U0)(x),\qquad
+    \min_x(Uf)(x)\ge\min_x f(x).
+  \]
+  Write $D_{\max}=\max_xD_x$ for the greatest backward depth in the
+  block. By Lemma~\ref{L:count-depth},
+  \[
+    \max_x(U0)(x)\le4D_{\max},\qquad
+    \E e^{D_{\max}}\le\sum_x\E e^{D_x}\le L e^{24e k/L}.
+  \]
+  Set $b_k=\log L+24e k/L$. Then $\mathbb{P}(D_{\max}>b_k+r)\le e^{-r}$
+  for $r\ge0$. Integrating against $2r\,dr$ gives
+  $\|(D_{\max}-b_k)_+\|_2\le\sqrt2$. For
+  \[
+    m=\left\lceil 2L(L-1)/p\right\rceil,\qquad 0\le k\le m,
+  \]
+  use $m\le2L^2/p$, $\log L+\sqrt2\le L$ and $24e<72$ to get
+  \begin{equation}\label{E:block-range}
+    \bigl\|\tfrac12\max_x(U0)(x)\bigr\|_2
+    \le2\|D_{\max}\|_2\le2(b_k+\sqrt2)\le290L/p .
+  \end{equation}
+
+  \medskip
+  \noindent\textit{Step 2.~}Carry the maximum to the left.
+  Now take a full block of $m$ launches, so $k = m$ in $U$.
+  Start at a maximizer of $f$ with fixed tie rule. From $z$ wait
+  for an interacting mark at $z - 1$ and move there, carrying the
+  maximum by \hyperlink{jump.step.L-ring-reset.1}{Step~1} of the proof of Lemma~\ref{L:ring-reset}. Unused launches
+  are fresh after each move, so the wait is geometric of parameter
+  $p/L$. For $\tau$ the time in launches of $L - 1$ moves and
+  $F=\{\tau>m\}$,
+  \[
+    \E[\tau\mid f]=(L-1)\frac Lp,\qquad
+    \mathbb{P}(F\mid f)\le\frac{L(L-1)}{mp}\le\tfrac12.
+  \]
+  Each visited site keeps at least the old maximum, since
+  heights cannot fall. On success we visit every site, so
+  the new minimum is at least the old maximum. Thus,
+  \[
+    R(Uf)\le\tfrac12\max_x(U0)(x)+R(f)\mathbf1_F .
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Iterate on full blocks.
+  Let $a_n=\|R(H_L^{[n]})\|_2$. For the last $m$ launches
+  condition on their input in the failure term and use
+  \eqref{E:block-range} in the first. This gives
+  \[
+    a_n\le290L/p+2^{-1/2}a_{n-m}\qquad(n\ge m).
+  \]
+  For $n < m$ the bound $290L/p$ holds from zero. Induction gives
+  $a_n\le1000L/p$ since $290+1000/\sqrt2<1000$.
+
+  Using the midpoint of the extremes in place of the spatial
+  mean gives $W(f)\le R(f)$. Square the bound on $a_n$ for the
+  count result and mix over the independent Poisson count of
+  mean $Lt$ for the other.
+  This proves Lemma~\ref{L:ring-spread}.
+\end{proof}
+
+For the coupling with a stationary profile see the result of
+Mairesse reported in Section~1 of Merlet's
+preprint~\cite{merlet:05:limit}. Here the two sweeps also give moment
+bounds.
+
+%
+\begin{lemma}[The stationary relative profile]\label{L:stationary-width}
+  Let $p > 0$. Choose one interacting mark of probability $q > 0$ and set
+  \[
+    \resetlength=2L,\qquad \rho=(q/L)^\resetlength .
+  \]
+  Use $B_R$ from Lemma~\ref{L:ring-spread}.
+  On the real profiles with coordinate 0 equal to zero, the chain
+  of relative profiles has a unique invariant probability law $\pi$.
+  It is also the unique invariant law in Poisson time. Test disjoint
+  consecutive blocks of $\resetlength$ launches for the chosen marked word
+  \eqref{E:ring-reset}. At successful block ends the relative
+  profile regenerates at a deterministic state. The successive
+  spacings in blocks are independent geometric variables of
+  parameter $\rho$ on $\{1,2,\ldots\}$.
+
+  Write $\satwidth=\int W^2\,d\pi$. Then
+  \begin{equation}\label{E:width-equilibrium}
+    \frac{\log(1+L)}{32\,768}\le\satwidth\le\int R^2\,d\pi\le B_R .
+  \end{equation}
+  From zero, for all $n\ge0$ and $t\ge0$,
+  \begin{equation}\label{E:width-convergence}
+    \begin{aligned}
+      \bigl|\E W^2(H_L^{[n]})-\satwidth\bigr|
+      &\le2B_R(1-\rho)^{\lfloor n/\resetlength\rfloor/2},\\
+      \bigl|\E W^2(H_{L,t})-\satwidth\bigr|
+      &\le4B_R e^{-\rho t/4}.
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Use the word in the past to construct the stationary law
+  and in the future to couple starts. Then estimate the width
+  when coupling fails.
+
+  \medskip
+  \noindent\textit{Step 1.~}Test disjoint blocks.
+  By Lemma~\ref{L:one-map}, $Z(Ff)=Z(FZ(f))$ for any launch
+  map $F$. The blocks succeed independently with probability
+  $\rho$. The launches after a success are fresh, by conditioning
+  on its index and prefix. By Lemma~\ref{L:ring-reset},
+  each success restarts the chain at $Z(v)$. The spacings
+  $K$ in blocks are independent with
+  \[
+    \mathbb{P}(K>k)=(1-\rho)^k,\qquad k=0,1,\ldots .
+  \]
+  Throughout a cycle the half-range is at most $R(v)+2\resetlength K$.
+  Each launch raises the maximum by at most four and never lowers
+  the minimum. For the first wait from zero omit $R(v)$.
+
+  \medskip
+  \noindent\textit{Step 2.~}Construct the stationary process.
+  On a doubly infinite sequence of independent launches, test
+  blocks ending at $j,j-\resetlength,\ldots$. The first $k$ all fail
+  with probability $(1-\rho)^k$. Almost surely every integer $j$
+  has a success in its past.
+
+  Once the flat start precedes that success, the relative profile
+  $Z_j$ at $j$ no longer depends on the starting time. It uses
+  only launches through $j$. Starting early enough for both $j$
+  and $j + 1$ gives, with $F_{j+1}$ the next launch map,
+  \[
+    Z_{j+1}=Z(F_{j+1}Z_j).
+  \]
+  Shifting the sequence shifts the construction. Thus, $Z_j$
+  has a common invariant law $\pi$. Fatou's lemma and~\eqref{E:ring-spread} give $\E R(Z_j)^2\le B_R$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Couple any two starts independent
+  of the future. A successful block makes the relative profiles
+  agree. Thus, for every state set the probabilities after $n$
+  steps differ by at most
+  \[
+    \mathbb{P}(\text{no complete block succeeds})
+    =(1-\rho)^{\lfloor n/\resetlength\rfloor}.
+  \]
+  This gives uniqueness. By the proof of Lemma~\ref{L:ring-speed},
+  the count $N_t$ is Poisson of mean $Lt$, independent of the
+  marked anchors. Mixing the transitions over $N_t$ preserves
+  $\pi$. The error tends to zero since $N_t \to \infty$ in probability.
+  This proves uniqueness in Poisson time as well.
+
+  \medskip
+  \noindent\textit{Step 4.~}Control the width on failure.
+  For a common product $U$ and any two inputs,
+  \begin{equation}\label{E:width-contraction}
+    |W(Uf)-W(Ug)|\le W(Uf-Ug)\le R(Uf-Ug)\le R(f-g).
+  \end{equation}
+  The first inequality is the reverse triangle inequality after
+  subtracting the spatial mean. For the last, if $f - g$ lies
+  between two constants, so does $Uf-Ug$, by order and commutation
+  with shifts. Use the extreme values of $f - g$.
+
+  Take $U$ to consist of the next $n$ launches and set $X=W(U0)$,
+  $Y=W(UZ_0)$. Then $\E Y^2=\satwidth$. A successful block gives $X = Y$.
+  The event that all complete blocks fail is independent of $Z_0$.
+  Hence, \eqref{E:width-contraction} gives
+  \[
+    \E[(X-Y)^2]\le B_R(1-\rho)^{\lfloor n/\resetlength\rfloor},
+    \qquad \|X+Y\|_2\le2\sqrt{B_R} .
+  \]
+  Cauchy--Schwarz needs only second moments here. It gives
+  \[
+    |\E X^2-\satwidth|\le\|X-Y\|_2\|X+Y\|_2
+    \le2B_R(1-\rho)^{\lfloor n/\resetlength\rfloor/2}.
+  \]
+  For $n \ge L^2$ the lower bound in~\eqref{E:count-lower} is $\log(1+L)/32\,768$. Passing to the
+  limit gives \eqref{E:width-equilibrium}.
+
+  Finally, the Poisson series gives
+  \begin{align*}
+    \E(1-\rho)^{\lfloor N_t/\resetlength\rfloor/2}
+    &\le(1-\rho)^{-1/2}
+    \exp\{-Lt[1-(1-\rho)^{1/(2\resetlength)}]\}\\
+    &\le2e^{-\rho t/4}.
+  \end{align*}
+  Indeed, $\rho\le3^{-6}$ and concavity gives
+  $1-(1-\rho)^{1/(2\resetlength)}\ge\rho/(2\resetlength)$, where $\resetlength=2L$.
+  Averaging the count estimate proves the second rate.
+  This proves Lemma~\ref{L:stationary-width}.
+\end{proof}
+
+The probability $\rho$ measures the cost of specifying every
+launch in one particular word. For general jars these rates leave
+the time scale of saturation open. For a single cell at fixed
+$0<\alpha\le1$, start flat. Theorem~\ref{T:rc-powers} gives a
+mean squared width of order $L$ at times of order $L^{3/2}$.
+As $L\to\infty$ with $\ringage/L^{3/2}\to\infty$ on either
+clock of~\eqref{E:observation-time}, the rescaled profile
+in~\eqref{E:intro-ring-width} has the same Brownian bridge
+limit as in stationarity, and $\E W^2/L\to D/12$ with $D$
+from~\eqref{E:intro-step-variance} (Proposition~\ref{P:rc-bridge}).
+The sharp mixing time in total variation is a separate question.
+
+%
+\begin{proof}[\proofmark{width-classification}Proof of Theorem~\ref{T:width-classification}]
+  Lemmas~\ref{L:ring-spread} and~\ref{L:stationary-width} settle
+  $p > 0$. At $p = 0$ only the supported cell and upright bar occur.
+  Write $D$ for the height of the piece.
+  For anchor $x$ with unit vector $e_x$, the centred increment is
+  \[
+    X=D(e_x-L^{-1}\mathbf1),\qquad \E X=0,\qquad
+    \|X\|^2=D^2(1-1/L)
+  \]
+  in Euclidean norm. Independence gives $\E W^2=n\E\|X\|^2/L$.
+  Mix over the count of mean $Lt$ for the second formula.
+  Both grow linearly. For $Y=D\mathbf1_{\{x=0\}}$,
+  \[
+    \E Y=\frac{\E D}{L},\qquad \E Y^2=\frac{\E D^2}{L},\qquad
+    \Var H_L^{[n]}(0)=n\Var Y.
+  \]
+  This proves Theorem~\ref{T:width-classification}.
+\end{proof}
+
+\section{The variance of one column}\label{S:height-rate}
+
+For the rest of the chapter assume $p > 0$. Recall the mean area
+$\bar{a}$ and mean width $\bar{w}$ in~\eqref{E:jar-means}.
+By~\eqref{E:ring-lln}, $v_L$ measures height per unit of Poisson
+time or per $L$ launches. We work first per individual launch.
+
+Even at a fixed count, the order of the anchors can change the
+height of a column, as Figure~\ref{F:square-order} illustrates.
+\input{figures/07-order}
+
+%
+\begin{lemma}[Two contributions to the variance rate]\label{L:height-rate}
+  Put $\gamma_L=v_L/L$. Then $\gamma_L\ge \bar{a}/L$ and there exists
+  a finite $\sigma^2(L)\ge0$ such that
+  \begin{equation}\label{E:height-rate}
+    \begin{aligned}
+      \E H_L^{[n]}(0)&=n\gamma_L+O_{L,\mu}(1),\\
+      \lim_{n\to\infty}\frac{\Var H_L^{[n]}(0)}n&=\sigma^2(L).
+    \end{aligned}
+  \end{equation}
+  With $F=H_{L,t}(0)$ and $N_t$ the total count,
+  \begin{equation}\label{E:clock-rates}
+    \begin{aligned}
+      \lim_{t\to\infty}\frac{\E\Var(F\mid N_t)}t&=L\sigma^2(L),\\
+      \lim_{t\to\infty}\frac{\Var(\E[F\mid N_t])}t&=L\gamma_L^2,\\
+      \lim_{t\to\infty}\frac{\Var F}t&=L\bigl(\sigma^2(L)+\gamma_L^2\bigr).
+    \end{aligned}
+  \end{equation}
+  The count contributes at least $\bar{a}^2/L\ge\bar{w}^2/L$ per unit time.
+\end{lemma}
+
+\begin{proof}
+  We pass from stationary increments to a flat start at a cost
+  bounded in $L^2(\mathbb{P})$, then separate the two sources of variance.
+
+  \medskip
+  \noindent\textit{Step 1.~}Find the rate for the stationary increments.
+  Shift the stationary profiles of Lemma~\ref{L:stationary-width}
+  to maximum zero. Then
+  \[
+    X_i=Z_i-(\max_x Z_i(x))\mathbf1,\qquad
+    \|X_i\|_\infty=2R(Z_i)\in L^2(\mathbb{P}).
+  \]
+  For the launch map $F_i$ at step $i$ put
+  \[
+    \Delta_i=\max_x(F_i X_{i-1})(x),\qquad S_n=\sum_{i=1}^n \Delta_i .
+  \]
+  The increments $\Delta_i$ are stationary and lie in $[0,4]$.
+  Starting at $X_0$ and keeping the absolute heights gives
+  $S_n\mathbf1+X_n$ by commutation with shifts.
+
+  Restart from zero after the first launch. For $j\ge1$ the new
+  increment at $1 + j$ is independent of $\Delta_1$ and agrees with $\Delta_{1+j}$
+  if any full block succeeds in the intervening $j - 1$ launches.
+  Subtract this independent increment. With $\resetlength,\rho$
+  from Lemma~\ref{L:stationary-width},
+  \[
+    |\operatorname{Cov}(\Delta_1,\Delta_{1+j})|
+    \le16(1-\rho)^{\lfloor(j-1)/\resetlength\rfloor}.
+  \]
+  Expand the variance of $S_n$ and use absolute summability to get
+  \[
+    \lim_{n\to\infty}\frac{\Var S_n}n
+    =\Var \Delta_1+2\sum_{j\ge1}\operatorname{Cov}(\Delta_1,\Delta_{1+j})
+    =:\sigma^2(L).
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Return to column 0 from a flat start.
+  By Lemma~\ref{L:one-map} with the same launches,
+  \[
+    |H_L^{[n]}(0)-S_n|\le\|X_0\|_\infty+\|X_n\|_\infty .
+  \]
+  By stationarity of $X_i$ the right side is bounded in $L^2(\mathbb{P})$
+  uniformly in $n$. Thus, the means and standard deviations
+  differ by $O_{L,\mu}(1)$.
+  Since $\E S_n=n\E\Delta_1$, \eqref{E:ring-lln} gives
+  $\E\Delta_1=\gamma_L$. Divide the standard deviations by
+  $\sqrt n$ to finish \eqref{E:height-rate}. Each covered column rises
+  by at least $1+\piecetop_j-\piecebottom_j$. These gains sum to at least
+  the number of cells. Spatial translation invariance gives
+  \[
+    \E H_L^{[n]}(0)\ge n\bar{a}/L,\qquad
+    \gamma_L=\lim_{n\to\infty}\frac{\E H_L^{[n]}(0)}n\ge\frac{\bar{a}}L.
+  \]
+
+  \medskip
+  \noindent\textit{Step 3.~}Restore the Poisson clock.
+  Write $m_n=\E H_L^{[n]}(0)$ and $v_n'=\Var H_L^{[n]}(0)$.
+  By the clock calculation in the proof of Lemma~\ref{L:ring-speed},
+  conditional on $N_t$ the launches have the fixed-count law.
+  Hence,
+  \[
+    \Var F=\E v_{N_t}'+\Var m_{N_t}.
+  \]
+  For each $\varepsilon > 0$ there is a finite $C_\varepsilon$ with
+  \[
+    |v_n'-n\sigma^2(L)|\le C_\varepsilon+\varepsilon n
+    \qquad(n\ge0).
+  \]
+  Average at $n = N_t$ and use $\E N_t=Lt$ to obtain the first
+  limit in~\eqref{E:clock-rates}. For the other term use
+  \[
+    \big|\sqrt{\Var m_{N_t}}-\gamma_L\sqrt{Lt}\big|
+    \le\|m_{N_t}-\gamma_L N_t\|_2=O_{L,\mu}(1).
+  \]
+  This gives the second limit. Add the two limits for the third.
+  The count contributes $L\gamma_L^2\ge\bar{a}^2/L\ge\bar{w}^2/L$.
+  This proves Lemma~\ref{L:height-rate}.
+\end{proof}
+
+%
+%
+%
+\paragraph*{\proofmark{merlet-clt}The common Gaussian displacement (imported).}
+At fixed $L$ we use Theorem~2.1 of Merlet's
+preprint~\cite{merlet:05:limit}, in the version arXiv \texttt{math/0503634v2}.
+We give the moment conditions that also identify the variance.
+
+A \emph{topical} map preserves
+order and commutes with adding a constant to all coordinates.
+For a scalar map the same shift is added to its value. Independent
+identically distributed topical maps $F_i$ have the memory loss
+property if a product of some fixed length resets the relative
+profile with positive probability. Let $X_n=F_n\cdots F_1 X_0$
+with independent initial vector, and let $\gamma$ be the common
+speed per step. With memory loss and finite moments of orders
+$6 + \varepsilon$ for $F_1 0$ and $3 + \varepsilon$ for $X_0$, for
+some $\varepsilon > 0$, the theorem gives, for a topical scalar $\phi$,
+\[
+  \frac{X_n-n\gamma\mathbf1}{\sqrt n}\ \Longrightarrow\
+  Y\mathbf1,\qquad
+  Y\sim\mathcal{N}(0,\sigma_{\rm CLT}^2),\qquad
+  \sigma_{\rm CLT}^2=\lim_{n\to\infty}\frac{\E[(\phi(X_n)-n\gamma)^2]}{n}.
+\]
+Here zero variance is allowed. The vector convergence alone needs
+only the respective $4 + \varepsilon$ and $2 + \varepsilon$ moments
+under this alternative of the theorem.
+
+For Merlet's hypotheses, Lemma~\ref{L:one-map} gives topicality and~\eqref{E:ring-reset} gives memory loss. From $X_0 = 0$ we have
+$\|F_1 0\|_\infty\le4$. Take $\phi(f)=f(0)$ and $\gamma=\gamma_L$.
+The bounded bias in~\eqref{E:height-rate} identifies the displayed
+second-moment limit with $\sigma^2(L)$. Thus, all the coordinates
+of $(H_L^{[n]}-n\gamma_L\mathbf1)/\sqrt n$ have the same Gaussian
+displacement in the joint limit. We next decide when it is zero.
+
+\section{When each launch can make the full gain}\label{S:full-gain}
+
+For his rule on a finite connected graph,
+Braun~\cite[Theorem~2]{braun:22:on} gives a central limit theorem
+at fixed count. After centring and scaling, the maximum and
+minimum heights have the same limiting normal law. Its
+variance vanishes exactly on complete graphs. For the cycle
+and its third power we use a fourth moment bound to show
+that $\Var M_n/n$ tends to this variance, where
+$M_n$ is the maximum after $n$ launches.
+We have seen what this means for two rectangles in
+Lemma~\ref{L:graph-variance}. We now ask which jars have
+zero rate.
+
+For one mark
+let $h=1+\max_j \piecetop_j$ be its height and put
+\[
+  T=\{j:\piecetop_j=h-1\},\qquad B=\{j:\piecebottom_j=0\}.
+\]
+These are the columns meeting the top and bottom rows of the
+piece. In this section and the next, differences of sets of columns are taken
+modulo $L$, so $T-B=\{j-k:j\in T,\ k\in B\}$.
+
+%
+\begin{lemma}[The two exceptional families]\label{L:full-gain}
+  Fix a mark of width $w < L$. If $b\notin T-B$, two uses of
+  the mark at $0, b$ increase the maximum by at most $2h-1$
+  on any real input. The set $T - B$
+  fills the ring exactly for the two-by-two square at $L = 3$
+  and the horizontal four-cell bar at $L=5,6,7$.
+  If the entire jar uses the indicated rectangle on such a ring,
+  allowing either contact rule or both, then
+  \begin{equation}\label{E:zero-rate}
+    \gamma_L=h,\qquad \sigma^2(L)=0,\qquad
+    \lim_{n\to\infty}\Var H_L^{[n]}(0)
+    =h^2\frac{1-w/L}{(w/L)^2}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  First test when two launches can each gain $h$. Then classify
+  the pieces for which every displacement passes this test.
+
+  \medskip
+  \noindent\textit{Step 1.~}Let $M$ be the initial maximum and
+  $f_1$ the profile after the first launch. The landing row is
+  at most $M$, with equality possible only through a bottom
+  column. Lateral candidates subtract at least one. Thus,
+  \[
+    \max_x f_1(x)\le M+h,\qquad f_1(x)\le M+h-1\quad(x\notin T).
+  \]
+  If $b\notin T-B$, then $(b+B)\cap T=\varnothing$. All bottom
+  candidates at $b$ are at most $M+h-1$. All others pay at least
+  one, so the second maximum is at most $M+2h-1$, even for real inputs.
+
+  \medskip
+  \noindent\textit{Step 2.~}Count differences. A spanning tree
+  on a tetromino needs at least $h - 1$ vertical and $w - 1$
+  horizontal edges, so $h+w\le5$. Outside the square and
+  horizontal bar the possibilities give
+  \[
+    |T-B|\le
+    \begin{cases}
+      1,&w=1,\\
+      2,&(h,w)=(3,2),\\
+      3,&(h,w)=(2,3).
+    \end{cases}
+  \]
+  Indeed, at height three an extreme row is a singleton.
+  At height two the row sizes are $1, 3$ or $3, 1$ or $2, 2$.
+  In the last case both pairs are consecutive, since connecting
+  two separated ends would require all three cells of the other
+  row. In all three cases in the display, $|T-B|\le w<L$.
+
+  For the square and horizontal bar, $T - B$ is the image of
+  $[-(w-1),w-1]$. This fills the ring exactly when $w<L\le2w-1$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Compute the exceptional rates.
+  In these cases every new footprint meets the preceding one.
+  From zero, after $n$ launches the last footprint has height
+  $nh$ throughout and this is the maximum, by induction for
+  either rule. If $K_n$ counts consecutive misses of column 0
+  at the end, then
+  \[
+    H_L^{[n]}(0)=h(n-K_n),\qquad
+    \mathbb{P}(K_n\ge j)=(1-w/L)^j\quad(1\le j\le n).
+  \]
+  Both moments of orders one and two converge to those of the
+  number of failures before a geometric success of probability
+  $w/L$. Summing the geometric series gives \eqref{E:zero-rate}.
+  This proves Lemma~\ref{L:full-gain}.
+\end{proof}
+
+\begin{remark}[Positive variance rate from a reset, refuted]\label{R:positive-rate}
+  A reset with positive probability does not force a positive
+  variance rate at fixed count. In~\eqref{E:zero-rate} the
+  variance tends to $3$ for the square and to $5/16,3/4,21/16$
+  for the bar in increasing order of $L$. These are precisely the
+  complete graphs of Lemmas~\ref{L:rectangle-envelope}
+  and~\ref{L:graph-variance}. The random count still contributes
+  $Lh^2$ per unit of Poisson time by~\eqref{E:clock-rates}.
+\end{remark}
+
+\section{Two words with the same count}\label{S:two-words}
+
+Braun compares different returns to test positivity
+in~\cite[Section~5]{braun:22:on}.
+
+To find fluctuations that survive conditioning on the count, we
+compare two words with the same length and the same multiset of
+marks. Write $g[a_1,\ldots,a_k]$ for launches of mark $g$ at those
+anchors in order, use juxtaposition for concatenation and powers
+for repetition. Denote the fast and slow words by $\resetword_+$
+and $\resetword_-$ and their outputs on input $f$ by $f^+,f^-$.
+
+We require a set $S$ containing 0 and every site written by the
+slow word, with
+\begin{equation}\label{E:word-order}
+  f^+\ge f^-\ge f,\qquad
+  f^+(x)\ge f^-(x)+1\quad(x\in S)
+  \qquad\text{for every real } f .
+\end{equation}
+We also require an interval $P$ of at most 20 consecutive anchors
+on the ring. All word anchors must belong to $P$. No launch outside
+$P$ may read or write any site read or written by either word.
+Here a launch reads the columns tested at contact and writes its
+footprint. Untouched identity rows do not count. Thus, the words
+commute with all launches outside $P$. We reduce all integer
+intervals modulo $L$, counting each residue just once.
+
+%
+\begin{lemma}[Words on small rings]\label{L:small-words}
+  Let $p > 0$. For $3\le L\le9$ outside the two families of
+  Lemma~\ref{L:full-gain}, the requirements above hold with
+  $S = P = C_L$ and word length at most $146$. Every prescribed
+  mark has probability at least $p_*$.
+\end{lemma}
+
+\begin{proof}
+  At fixed $L$ at most one admissible rectangle has all differences.
+  Thus, some positive mark $g$ has a missing difference $b$.
+  Use its $T, B, h$ from the preceding section and choose $j_B \in B$,
+  $j_T \in T$. Put $\delta = j_T - j_B$, $r=8(L-1)+1$. Let $i$ be
+  any interacting mark of positive probability, possibly $g$.
+  Use the words
+  \[
+    \begin{aligned}
+      \resetword_-&=g[0,b]^r\,i[0]^{2(L-1)},\\
+      \resetword_+&=i[L-2,L-3,\ldots,0]\,
+      g[j\delta-j_B]_{j=0}^{2r-1}\,
+      i[2r\delta-j]_{j=1}^{L-1}.
+    \end{aligned}
+  \]
+  A subscripted list runs over the indicated indices in increasing
+  order. Both lengths are $2r+2(L-1)\le146$ and the mark counts
+  agree.
+
+  Let $M=\max_x f(x)$. Each slow pair loses at least one
+  by Lemma~\ref{L:full-gain}. Each remaining launch adds at most
+  four to the maximum. Thus,
+  \[
+    \max_x f^-(x)\le M+r(2h-1)+8(L-1)=M+2rh-1.
+  \]
+
+  In the fast word, \hyperlink{jump.step.L-ring-reset.1}{Step~1} of the proof of Lemma~\ref{L:ring-reset} passes
+  the maximum to 0. Each site on the way keeps at least the
+  larger of its own height and the incoming bound. In the middle
+  list, anchor $j\delta-j_B$ reads $j\delta$ at the bottom and
+  writes $(j+1)\delta$ at the top. The bound therefore grows as
+  \[
+    M+jh\ \text{ at }j\delta
+    \quad\longrightarrow\quad
+    M+(j+1)h\ \text{ at }(j+1)\delta .
+  \]
+  The last list carries $M+2rh$ leftwards from $2r\delta$ to
+  every other site. Thus, $\min_x f^+(x)\ge\max_x f^-(x)+1$.
+  This gives \eqref{E:word-order} with no outside launches.
+  This proves Lemma~\ref{L:small-words}.
+\end{proof}
+
+%
+\begin{lemma}[Words on large rings]\label{L:large-words}
+  For $L\ge10$ the same requirements hold with length at most
+  $44$, using only one interacting mark of probability at least
+  $p/38$. For a chosen such mark of width $w$ we may take
+  $S=[0,2w]$ and $P=[-6,3w+1]$.
+\end{lemma}
+
+\begin{proof}
+  Two separate stacks compete with one whose gain spreads over $S$.
+  There are $38$ interacting marks, so such a mark $g$ exists.
+  Let $h$ be its height, $\epsilon=\mathbf1_{\{w=1\}}$,
+  $r=4w+6$ and $s = r + 4$. Take
+  \[
+    \begin{aligned}
+      \resetword_-&=g[0]^r\,g[w+1]^r,\\
+      \resetword_+&=g[2w,2w-1,\ldots,0]\,
+      g[-1+\epsilon]\,g[0]^s\,
+      g[\epsilon,1+\epsilon,\ldots,2w-1+\epsilon].
+    \end{aligned}
+  \]
+  The lengths are $2r=4w+2+s\le44$. The slow footprints are
+  $[0,w-1]$ and $[w+1,2w]$. Since $L\ge2w+2$, neither meets
+  the other's read interval, even including exterior columns.
+
+  \medskip
+  \noindent\textit{Step 1.~}Bound the slow word.
+  For this mark of rule $\contactrule$, put
+  \[
+    b=\max_{0\le j<w}(1+\piecetop_j+b_\contactrule(j))\ge1
+  \]
+  using~\eqref{E:contact-offsets}. At a repeated anchor the landing
+  row rises by exactly $b$ on every repetition after the first.
+  The internal candidates have maximum equal to the last landing
+  row plus $b$, and the unchanged exterior candidates were already
+  bounded by the last landing row.
+
+  Let $M$ be the input maximum on $[-1,2w+1]$. The first
+  landing at each anchor is at most $M$. Including the untouched
+  site $w$, we get
+  \[
+    \max_{x\in S} f^-(x)\le M+h+(r-1)b.
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}Gather the maximum at 0 and
+  carry the gain to the right. By \hyperlink{jump.step.L-ring-reset.1}{Step~1} of the proof of Lemma~\ref{L:ring-reset},
+  the decreasing list of anchors brings the maximum on $[0,2w+1]$
+  to 0. For the opposite direction the move is
+  \[
+    x\longrightarrow x+1\qquad\text{at anchor }x+\epsilon .
+  \]
+  Indeed, $\piecetop_1\ge\piecebottom_0$ by the shared row if $w\ge2$.
+  For $w = 1$ use the exposed left face at row zero.
+
+  Thus, anchor $-1+\epsilon$ brings the height at $-1$ to 0,
+  leaving at least $M$ there. The first of the next $s$ launches
+  at 0 adds at least one and the others add $b$ each. The final
+  list passes the bound $M+1+(s-1)b$ to $2w$. Hence,
+  \[
+    \min_{x\in S} f^+(x)-\max_{x\in S} f^-(x)
+    \ge 1+(s-r)b-h\ge1
+  \]
+  since $(s-r)b\ge4\ge h$. Off $S$ the slow word changes
+  nothing, giving \eqref{E:word-order}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Check separation from outside anchors.
+  All word anchors lie in $[-1,2w]$ and all their reads and writes
+  in $[-2,3w]$. A launch at $a$ reads and writes only in $[a-1,a+4]$.
+  An intersection modulo $L$ therefore requires $a\in[-6,3w+1]$
+  modulo $L$. This interval has at most $3w+8\le20$ distinct
+  residues, even if it covers the ring.
+  This proves Lemma~\ref{L:large-words}.
+\end{proof}
+
+\section{A projection that removes the count}\label{S:word-projection}
+
+We use the Poisson clock to place the two alternatives in disjoint
+time intervals. Because their launch counts agree, the comparison
+will see only the first term of~\eqref{E:clock-rates}.
+
+%
+\begin{lemma}[Testing the height against the words]\label{L:word-projection}
+  Take any pair satisfying the requirements of
+  Section~\ref{S:two-words}, of length $m\ge1$ with common multiset
+  of positive marks $g_1,\ldots,g_m$. Put
+  \[
+    \tau=1/1024,\qquad
+    \wordprob=e^{-|P|\tau}\frac{\tau^m}{m!}\prod_{j=1}^m\mu(g_j).
+  \]
+  Then $\sigma^2(L)\ge\wordprob/(312\,\tau L^2)$.
+\end{lemma}
+
+\begin{proof}
+  We remove the count by a signed test. Deleting one interval
+  will tell us where to put the words.
+
+  \medskip
+  \noindent\textit{Step 1.~}Give the two words opposite signs.
+  For an integer $J\ge1$ put $t=J\tau$. Split $(0,t]$ into $J$ intervals
+  $I$ of length $\tau$. For $z \in C_L$ read the entire list of
+  launches in $I$ at anchors in $P_z = z + P$, in order. Put
+  \[
+    U_{I,z}=
+    \begin{cases}
+      +1&\text{for the fast word translated by }z,\\
+      -1&\text{for the slow word translated by }z,\\
+      0&\text{otherwise}.
+    \end{cases}
+  \]
+  The two words differ by~\eqref{E:word-order}. By the proof
+  of Lemma~\ref{L:ring-speed}, the count is Poisson of mean
+  $|P|\tau$ and given this count the anchors are independent
+  and uniform in $P_z$. Thus,
+  \[
+    \mathbb{P}(U_{I,z}=1)=\mathbb{P}(U_{I,z}=-1)
+    =e^{-|P|\tau}\frac{(|P|\tau)^m}{m!}\,
+    \frac{\prod_j\mu(g_j)}{|P|^m}=\wordprob .
+  \]
+  The sign has mean zero given the local count, and the input
+  outside is independent. Hence, for $U=\sum_{I,z}U_{I,z}$,
+  \begin{equation}\label{E:word-test}
+    \E[U\mid N_t]=0,\qquad \E U^2\le78\wordprob JL .
+  \end{equation}
+  Disjoint translates and translates in different intervals
+  are independent and centred. Only overlapping translates in
+  the same interval contribute. Each index has at most
+  $2|P|-1\le39$ such partners
+  including itself. Each ordered pair costs at most $2\wordprob$
+  by Cauchy--Schwarz.
+
+  \medskip
+  \noindent\textit{Step 2.~}Choose the translate before reading
+  the launches in $I$.
+  Let $F=H_{L,t}(0)$ and delete all launches in $I$ to get
+  $F_I^\circ$. By~\eqref{E:launch-matrix},
+  \[
+    F_I^\circ=\max_x(v(x)+a_x),
+  \]
+  with $v$ the input to $I$ and $a_x$ fixed by the suffix.
+  For any list in $I$, replace $v$ by its output in this maximum.
+  Choose a maximizing $z_I$ by a fixed tie rule, independently
+  of the launches in $I$.
+
+  Now retain all launches in $I$ outside $P_z$. Write $F_z^0$,
+  $F_z^+$ and $F_z^-$ for the final heights with the list in
+  $P_z$ empty, fast and slow. By disjointness, retained launches
+  can run first, whatever the letter times. Conditioning on the
+  retained input gives
+  \[
+    \E[F U_{I,z}]=\wordprob\,\E[F_z^+-F_z^-].
+  \]
+  The difference is nonnegative, and in fact
+  \begin{equation}\label{E:word-witness}
+    F_z^+-F_z^-\ge\mathbf1_{\{z_I=z,\ F=F_I^\circ\}}.
+  \end{equation}
+  Indeed, $F_I^\circ\le F_z^0\le F$ by deletion. On the indicated
+  event there is equality throughout. The site $z$ still maximizes
+  for $F_z^0$ since its candidate cannot decrease.
+
+  If $F_z^-=F_z^0$, the same site maximizes for the slow word.
+  It belongs to $z + S$ since $0 \in S$. If $F_z^->F_z^0$, every
+  maximizing site for the slow word is among its writes and hence
+  in $z + S$. In either case the fast word gains at least one at
+  such a site by~\eqref{E:word-order}. This proves \eqref{E:word-witness}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Count intervals that can be deleted.
+  Put $M(t)=\E F$. The height is at most four times the
+  backward depth, whose mean is at most $24et$ by~\eqref{E:depth-exponential}. Thus,
+  \[
+    M(t)\le96et,\qquad
+    M(J\tau)-M((J-1)\tau)\le\tfrac12
+    \quad\text{for arbitrarily large }J .
+  \]
+  Otherwise summing gives $\liminf_J M(J\tau)/(J\tau)\ge512>96e$.
+
+  For these $J$, deleting any $I$ leaves the law at time $t - \tau$
+  by concatenation. Since $F-F_I^\circ$ is a nonnegative integer,
+  \[
+    \mathbb{P}(F\ne F_I^\circ)\le \E(F-F_I^\circ)
+    =M(t)-M(t-\tau)\le\tfrac12.
+  \]
+  Each interval has one $z_I$. Sum \eqref{E:word-witness} over
+  $z$ and $I$ and use \eqref{E:word-test} to get
+  \[
+    \E[(F-\E[F\mid N_t])U]=\E[FU]
+    \ge\wordprob\sum_I\mathbb{P}(F=F_I^\circ)\ge\wordprob J/2 .
+  \]
+  Cauchy--Schwarz now gives
+  \[
+    \E\Var(F\mid N_t)\ge\frac{(\E[FU])^2}{\E U^2}
+    \ge\frac{\wordprob J}{312L}.
+  \]
+  Divide by $J\tau$ and pass along these $J$ to the first limit
+  of~\eqref{E:clock-rates}. The limit is $L\sigma^2(L)$.
+  This proves Lemma~\ref{L:word-projection}.
+\end{proof}
+
+%
+\begin{proof}[\proofmark{rate-classification}Proof of Theorem~\ref{T:rate-classification}]
+  Lemma~\ref{L:height-rate} gives the limit. Use $\tau$ and $c(m,a)$
+  from the statement.
+  Lemma~\ref{L:full-gain} gives the zero rates. Elsewhere, for a
+  word of length $m \le m_0$ whose marks have probabilities at
+  least $a > 0$, the probability in Lemma~\ref{L:word-projection}
+  satisfies
+  \[
+    \wordprob\ge e^{-20\tau}\frac{(\tau a)^{m_0}}{m_0!}
+  \]
+  since $\tau a\le1$. Use Lemma~\ref{L:small-words} with
+  $(m_0,a)=(146,p_*)$ or Lemma~\ref{L:large-words} with
+  $(m_0,a)=(44,p/38)$. The projection bound gives the two
+  strictly positive lower bounds.
+  This proves Theorem~\ref{T:rate-classification}.
+\end{proof}
+
+%
+\paragraph*{Comparison with the fixed-count bound.}
+Divide \eqref{E:count-bounds} by $n$ and let $n$ tend to infinity
+at fixed $L$. By~\eqref{E:height-rate} this gives
+$\sigma^2(L)\le 3\,981\,568/(p_*L)$.
+
+\Needspace{13\baselineskip}
+\readinghead{The order of the two limits}
+At fixed $L$ a single interacting mark of positive probability
+suffices for saturation. The variance rate per launch can still
+vanish. In Poisson time the count alone gives a positive rate
+by~\eqref{E:clock-rates}.
+
+Even a supported single cell of positive probability added to an
+exceptional jar takes it outside the zero-rate families. The lower
+bounds record this change, although the constants can be very
+small. The sharp orders of the stationary width and the variance
+rate as $L$ grows remain open in general. The fixed-time limit
+on admissible odd rings in Theorem~\ref{T:width-limit} gives no
+interchange of these limits.
+
+For one cell at each fixed $\alpha > 0$, Theorem~\ref{T:rc-powers}
+gives stationary expected squared width of order $L$.
+For both the height of one column and the spatial mean the
+limiting variance rate has order $L^{-1/2}$ per unit of Poisson
+time and $L^{-3/2}$ per launch at fixed count.
+
+For a general jar, can we control even two neighbouring
+columns by a bound independent of the circumference?
+Chapter~\ref{S:neighbours} starts from the growth that a
+large difference between them produces.

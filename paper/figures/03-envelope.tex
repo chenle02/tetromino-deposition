@@ -1,0 +1,46 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick]
+    \node at (2,4.88) {\textbf{Three squares}};
+    \foreach \x/\y/\z in {0/0/0,2/0/2,1/2/1}{
+    \fill[sea!10] (\x,\y) rectangle ++(2,2);
+    \draw[thin] (\x+1,\y) -- ++(0,2) (\x,\y+1) -- ++(2,0);
+    \draw[very thick] (\x,\y) rectangle ++(2,2);
+    \node[draw,fill=white,inner sep=3pt] at (\x+1,\y+1) {$z=\z$};
+    }
+    \draw (0,0) -- (4.22,0);
+    \draw[sea,line width=1.6pt] (0,2) -- (1,2) (1,4) -- (3,4) (3,2) -- (4,2);
+    \foreach \i in {0,...,3}{
+    \node[below] at (\i+.5,-.04) {$\i$};
+    }
+    \foreach \j in {0,2,4}{
+    \draw[line width=1.28pt] (-.24,\j) -- (-.1,\j);
+    \node[left] at (-.24,\j) {$\j$};
+    }
+    \node at (2,-.94) {Column $x$};
+    \node at (8.75,4.88) {\textbf{Two possible anchors}};
+    \foreach \i/\a/\b/\h in {0/2/0/2,1/4/2/4,2/2/4/4,3/0/2/2}{
+    \node at (8.4+\i,4) {$\i$};
+    \ifnum\a>\b
+    \draw[fill=sea!12] (8.06+\i,2.67) rectangle ++(.68,.66);
+    \else
+    \draw[fill=sea!12] (8.06+\i,1.67) rectangle ++(.68,.66);
+    \fi
+    \node at (8.4+\i,3) {$\a$};
+    \node at (8.4+\i,2) {$\b$};
+    \node at (8.4+\i,.94) {$\h$};
+    }
+    \node[left] at (7.76,4) {$x$};
+    \node[left] at (7.76,3) {$2\xi_t(x)$};
+    \node[left] at (7.76,2) {$2\xi_t(x-1)$};
+    \node[left] at (7.76,.94) {$H_t(x)$};
+    \draw (5.55,3.53) -- (11.85,3.53) (5.55,1.47) -- (11.85,1.47);
+    \node at (8.75,0) {Boxes mark the maxima.};
+  \end{tikzpicture}
+  \caption[A worked example of the envelope for three squares]{The envelope in Lemma~\ref{L:anchor-envelope}
+    uses Penrose's anchor rule~\cite[Section~2]{penrose:08:growth}. Launch
+    squares under S at anchors $z=0,2,1$ in that order from empty,
+    with no other launches covering these columns. Here $\kernelunit=2$
+    and $\piecetop_0=\piecetop_1=\piecetop_*=1$. The last square supplies both middle tops.}
+  \label{F:square-envelope}
+\end{figure}

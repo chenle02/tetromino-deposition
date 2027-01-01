@@ -1,0 +1,1120 @@
+\chapter{How far is the upper bound from sublinear variance?}\label{S:sublinear}
+
+Delete one arrival and replay all the others. A column that rose
+by a large amount at the missing launch may soon catch up again.
+How much of that rise can still be seen at a specified column at
+time $t$? For a general interacting jar we ask when these losses
+give a variance bound smaller than linear. For a single cell
+at fixed $\alpha > 0$, Theorem~\ref{T:tt-order} gives the order
+$t^{2/3}$ by a different argument.
+Theorem~\ref{T:sh-order} gives this order for the supported
+square alone and the upright bar with edge-first contact alone.
+
+\readinghead{A first reading}
+Follow the maximizing path of Chapter~\ref{S:landing} through
+Lemma~\ref{L:loss-path}. We can sum the expected losses over
+all choices of the missing arrival. The difficulty comes when
+we square each loss before summing. Try~\ref{S:obs-loss} before
+reading the reduction in Lemma~\ref{L:loss-reduction}.
+
+\section{Which deletions matter?}\label{S:deletions}
+
+Throughout this chapter we work on $\Z$ with the flat start
+and the marked Poisson clocks of Theorem~\ref{T:line-variance}.
+Fix $t\ge1$ unless specified otherwise. Write $\omega$ for
+the arrivals up to $t$ and put $F_y=H_t(y)$, $F = F_0$. For a point
+$e=(s,x,g)$ at time $s$, anchor $x$ and mark $g$, let
+\begin{equation}\label{E:point-changes}
+  \begin{aligned}
+    d_e^-F_y&=F_y(\omega)-F_y(\omega-\delta_e)
+    &&(e\in\omega),\\
+    d_e^+F_y&=F_y(\omega+\delta_e)-F_y(\omega)
+    &&(0<s<t).
+  \end{aligned}
+\end{equation}
+Throughout this chapter $g$ ranges over marks with $\mu(g)>0$,
+including in sums, bins, fixed insertions and triples.
+Insertions avoid time ties. Use $p$ and $p_*$ as in
+\eqref{E:jar-masses}, the total interacting mass and the
+smallest positive atom of $\mu$. Constants $c, C$ are positive
+and absolute,
+may change at each occurrence and carry a subscript $\mu$ when
+they can depend on the jar.
+
+\paragraph*{The question about large losses (open).}
+For a fixed jar with $p > 0$, does the following condition hold?
+\begin{equation}\label{E:large-loss-condition}
+  \mathrm{(U)}\qquad
+  \lim_{a\to\infty}\limsup_{t\to\infty}
+  \frac1t\E\sum_{e\in\omega}(d_e^-F)^2
+  \mathbf1_{\{d_e^-F>a\}}=0 .
+\end{equation}
+We will prove in Lemma~\ref{L:loss-reduction} that (U) implies
+$\Var H_t(0)=o(t)$. The argument uses a random choice of observation
+site to make the probability that any one input matters small.
+We adapt the random translation of Benjamini, Kalai and
+Schramm~\cite[Section~3]{benjamini.kalai.ea:03:first}. For a spatial average
+in the synchronous model compare Chatterjee~\cite{chatterjee:23:superconcentration}.
+The last part of the chapter separates the role of the past
+surface from that of the paths still available after the launch.
+
+%
+%
+%
+\paragraph*{A synchronous comparison (imported).}
+Chatterjee \cite[Theorem~2.2(3)]{chatterjee:23:superconcentration}
+proves a bound $C n/\log n$ on the variance at any one site
+for integer $n\ge2$ in a class of synchronous models on $\Z^\spacedimension$.
+From zero, every site updates at each step by the same function
+$\phi(u,z)$ of the old heights $u$ there and at its nearest
+neighbours and an independent standard Gaussian $z$ at that
+site and step. The function is nondecreasing in the heights,
+commutes with their common translation, is uniformly Lipschitz
+in $z$ and satisfies
+$|\phi(u,z)-\max_i u_i|\le K_1+K_2|z|$.
+The constant in the variance bound depends on $\phi,\spacedimension$.
+
+One example takes the maximum of the neighbouring heights and
+$u_0+\Phi(z)$, where $u_0$ is the old height at the site and
+$\Phi$ is the standard Gaussian distribution function. This
+gives uniform increments on $[0,1]$. In Chatterjee's model all
+sites update simultaneously at each step. Chatterjee notes
+in Section~1.1 that this rule does not cover models like ours,
+where independent Poisson clocks trigger the updates.
+
+%
+\begin{lemma}[Loss along a maximizing path]\label{L:loss-path}
+  Choose any maximizing path to $(y,t)$ in the configuration
+  containing $e$. Let $z$ be its site just after $e$, let $H_-$ be
+  the profile just before $e$, and let $T_e$ write the footprint
+  $J_e$. Then
+  \begin{equation}\label{E:loss-path}
+    0\le d_e^-F_y\le
+    \mathbf1_{\{z\in J_e\}}\bigl((T_e H_-)(z)-H_-(z)\bigr).
+  \end{equation}
+  The same bound holds for insertion, choosing the path in the
+  enlarged configuration. All finite launch weights lie in $[-1,4]$.
+\end{lemma}
+
+\begin{proof}
+  Lemma~\ref{L:graphical} gives a finite search for each maximum.
+  The search allowing skips covers every deletion. For a fixed
+  insertion, join the search after its time to the finitely many
+  searches needed before it. A launch raises the columns it writes
+  and preserves order. Reuse the part of the chosen path from $z$
+  to $y$ after deleting $e$. Its available starting height changes
+  from $(T_e H_-)(z)$ to $H_-(z)$, with no change outside $J_e$.
+  This proves \eqref{E:loss-path} for either comparison.
+
+  The weight bounds follow from Lemma~\ref{L:graphical}.
+  This proves Lemma~\ref{L:loss-path}.
+\end{proof}
+
+\begin{remark}[A deterministic cap on the loss, refuted]\label{R:loss-cap}
+  For the one-cell edge-first jar, let column one receive $m$
+  arrivals before the only arrival at zero. This has positive
+  probability for each $m$. The launch at zero transmits a height
+  of at least $m$. Deleting it leaves zero at height zero.
+  The gain in~\eqref{E:loss-path} can include a difference of
+  two old heights as well as the weight of a single step.
+\end{remark}
+
+In Figure~\ref{F:deletion-loss} deleting one launch costs five
+units of height although the path step has weight zero.
+
+\input{figures/11-deletion}
+
+Write $s_e$ for the time of $e$, recall the mean area $\bar{a}$
+in~\eqref{E:jar-means} and set $B=16+3840\exp(1)$.
+For a fixed insertion and
+a fixed output column in the footprint the gain is at most four
+plus the absolute slopes summed over at most five edges. A
+maximizing path can choose its column using the very heights we
+want to bound. We first control the losses summed over arrivals.
+To exchange deletion and insertion we give the calculation
+of the Mecke formula for these clocks. See Last and
+Penrose~\cite[(2.11)]{last.penrose:11:poisson}.
+
+%
+\begin{lemma}[Total loss in a time interval]\label{L:loss-mass}
+  For every jar, deterministic $0 < s < t$ and interval $I\subset(0,t]$,
+  \begin{equation}\label{E:loss-mass}
+    \begin{aligned}
+      \sum_{x,g}\mu(g)\E d^+_{(s,x,g)}F&\le B,\\
+      \bar{a}|I|\le\E\sum_{e\in\omega:\,s_e\in I}d_e^-F&\le B|I|.
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  First insert one letter on a ring. To pass the lower bound to
+  the line we will need the whole sum over deletions.
+
+  \medskip
+  \noindent\jumpmark{step.L-loss-mass.1}\textit{Step 1.~}Let $F^{(L)}=H_{L,t}(0)$,
+  $m_L(t)=\E F^{(L)}$ and let $\nu_n$ be the mean at zero after
+  $n$ launches. Insert a uniform anchor and an independent mark
+  of law $\mu$ at time $s$. Given the original count $N^{(L)}=n$,
+  the times fix the rank independently of the letters. At each
+  rank the new word has $n + 1$ independent letters of the original
+  law. Since $N^{(L)}$ has Poisson mean $Lt$ and $0\le\nu_n\le4n$,
+  we may differentiate the series to get
+  \[
+    \sum_{x,g}\mu(g)\E d^+_{(s,x,g)}F^{(L)}
+    =L\E(\nu_{N^{(L)}+1}-\nu_{N^{(L)}})=m_L'(t).
+  \]
+  Each covered column gains at least its number of cells in the
+  piece. Average over the last anchor for the lower bound. For
+  the upper bound apply \eqref{E:slope-drift} and~\eqref{E:slope-first-upper} on short intervals when $p > 0$.
+  The vertical and interacting contributions give
+  \[
+    \bar{a}\le m_L'(t)\le4(1-p)+16p+3840\exp(1)\sqrt p\le B .
+  \]
+  This also holds directly for $p = 0$.
+
+  Couple the ring to the line by Lemma~\ref{L:clock-coupling}.
+  For a fixed insertion, both searches agree with their line
+  counterparts eventually. Extend the ring sum by zero outside
+  its representatives. Fatou gives the first bound in~\eqref{E:loss-mass}.
+
+  \medskip
+  \noindent\textit{Step 2.~}On either domain, for nonnegative
+  measurable $f$,
+  \begin{equation}\label{E:exchange-point}
+    \E\sum_{e\in\omega} f(e,\omega-\delta_e)
+    =\sum_{x,g}\mu(g)\int_0^t\E f((s,x,g),\omega)\,ds .
+  \end{equation}
+  Fix the anchor and mark, conditioning on all other processes.
+  Given $n$ arrivals there, single out any one of the $n$ uniform
+  times. If $\varpi_n$ is the count probability, then
+  \[
+    n\varpi_n\,\frac{ds}{t}=\mu(g)\varpi_{n-1}\,ds .
+  \]
+  Sum over $n\ge1$, then over anchors and marks. In~\eqref{E:exchange-point} take $f$ to be the insertion gain
+  times $\mathbf1_{\{s\in I\}}$. \hyperlink{jump.step.L-loss-mass.1}{Step~1} gives
+  the upper bound for deletions on the line and the exact value
+  $|I|m_L'(t)$ on the ring.
+
+  \medskip
+  \noindent\textit{Step 3.~}The search \eqref{E:chain} allowing
+  skips contains the queries after any one deletion. Thus, the
+  deletion sums agree eventually under the coupling. By
+  Lemma~\ref{L:loss-path} all positive losses lie on one chosen
+  maximizing path. With $D_*=D_0(0,t)$, \eqref{E:flat-depth} gives
+  \[
+    \sum_{e\in\omega:\,s_e\in I}d_e^-F\le D_*\cdot4D_*
+  \]
+  on the line and likewise on the ring. By~\eqref{E:depth-exponential}
+  these bounds are uniformly integrable at fixed $t$. We may
+  therefore pass the lower bound $\bar{a}|I|$ to the line.
+  This proves Lemma~\ref{L:loss-mass}.
+\end{proof}
+
+\section{Randomizing the observation site}\label{S:random-site}
+
+We implement the random translation of~\cite[Section~3]{benjamini.kalai.ea:03:first}
+by choosing one column with independent bits.
+
+Encode the arrivals by independent fair bits. Divide $(0,t]$
+into $n_{\rm slab}=\lceil t\rceil$ equal time intervals, called slabs, of
+length $\slablength=t/n_{\rm slab}\in[1/2,1]$. A bin $c$ now specifies an anchor,
+a mark $g$ and a slab. Use a uniform variable $U_c$ on $(0,1)$
+and the increasing Poisson quantile of mean
+$\lambda_c=\slablength\mu(g)$ to generate the count $N_c$ in that
+bin.
+
+Take the first $N_c$ variables of an infinite sequence
+$\theta_{c,1},\theta_{c,2},\ldots$ of uniforms on $(0,1)$ as the times
+in units of $\slablength$ from the start of the slab. All uniforms
+are independent. Each uses fresh fair bits for its binary digits,
+ignoring null sets of ties. These are the \emph{clock bits}.
+A change of the count retains the whole sequence of time variables.
+
+For a power of two $k\ge2$, independently take $Z$ uniform on
+$\{0,\ldots,k-1\}$ using $\log_2 k$ further bits, the \emph{site
+bits}. Set $X = F_Z$. For any real function $f$ of the bits write
+$f^{(i)}$ for its value after flipping bit $i$ and put
+$D_i f=(f-f^{(i)})/2$. All probabilities include the choice of $Z$
+unless the site is fixed explicitly.
+
+%
+%
+%
+\paragraph*{The finite variance inequality (imported).}
+For a real function of finitely many independent fair bits,
+Benjamini, Kalai and Schramm \cite[(2)]{benjamini.kalai.ea:03:first}
+give the inequality
+\begin{equation}\label{E:fair-bits}
+  \Var f\le C\sum_i
+  \frac{\|D_i f\|_2^2}
+  {1+\log(\|D_i f\|_2/\|D_i f\|_1)} ,
+\end{equation}
+omitting zero differences. In Talagrand's
+\cite[Theorem~1.5, (1.2)]{talagrand:94:on} take the centred function
+and bias $1/2$. Both values of his difference operator then give
+$D_i f$, the prefactor becomes $K\log 8$ and the factor $e$ inside
+his logarithm gives the one in the denominator.
+We extend this form of Talagrand's inequality to the clock
+bits by conditioning.
+
+%
+\begin{lemma}[Countably many bits]\label{L:fair-extension}
+  The variable $X$ has the law of $F$ and satisfies
+  \eqref{E:fair-bits} with all the clock and site bits. For $p > 0$,
+  \begin{equation}\label{E:site-bits}
+    \sum_{i\ \mathrm{site}}\|D_i X\|_2^2
+    \le C_\mu k\sqrt{(1+t)\log(2+t)} .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Given a bin count, subinterval counts are multinomial with
+  probabilities proportional to length. Mixing over the Poisson
+  count makes them independent Poisson counts. Superposition over
+  the marks gives rate one and mark probabilities $\mu(g)$.
+  Translation invariance and independence of $Z$ give the asserted
+  law. By Lemma~\ref{L:graphical}, $X$ is measurable in the bits
+  and belongs to $L^2$.
+
+  Enumerate all the bits and let $X_n$ be the conditional mean
+  given the first $n$. The span of cylinder indicators is dense
+  in $L^2$, since the events with indicators in its closure form
+  a monotone class containing the cylinder algebra. Hence, the
+  projections $X_n$ tend to $X$ in $L^2$. For $i \le n$, flipping
+  commutes with averaging over the other bits beyond $n$. Thus,
+  \[
+    a_n=\|D_iX_n\|_2\le a=\|D_iX\|_2,\qquad
+    b_n=\|D_iX_n\|_1\le b=\|D_iX\|_1 .
+  \]
+  For $0 < b \le a$ write $f(a,b)=a^2/(1+\log(a/b))$. Both partial
+  derivatives are nonnegative there. Ignore zero differences.
+  If $a_n \ge b$, increase $b_n$ to $b$, then $a_n$ to $a$.
+  If $a_n < b$, use
+  \[
+    f(a_n,b_n)\le a_n^2\le b^2\le f(a,b),
+  \]
+  since $1+\log r\le r^2$ for $r\ge1$. The sum for $X$ therefore
+  bounds every finite sum for $X_n$. Take the limit on the left
+  of~\eqref{E:fair-bits}.
+
+  Flipping a site bit of value $2^j$ moves the observation by
+  distance $2^j$. Four times the squared norm is the second moment
+  of the height difference at that distance. By~\eqref{E:pair-log}
+  it is at most $C_\mu 2^j\sqrt{(1+t)\log(2+t)}$.
+  Summing over $j$ gives \eqref{E:site-bits}.
+  This proves Lemma~\ref{L:fair-extension}.
+\end{proof}
+
+We use the displayed estimate to keep track of the cost of moving
+the site. The sharper second moment in~\eqref{E:slope-moments}
+also permits dropping the logarithm in~\eqref{E:site-bits}.
+The principal cost will come from the clock bits.
+As in Section~3 of~\cite{benjamini.kalai.ea:03:first}, summing over translates
+will bound the influence of one bit.
+
+%
+\begin{lemma}[Probability of changing the height]\label{L:clock-bit}
+  For $0 < s < t$, every $x$, every mark $g$ with $\mu(g)>0$
+  and each clock bit $i$,
+  \begin{equation}\label{E:clock-bit}
+    \mathbb{P}\{d_{(s,x,g)}^+X>0\}\le\frac{B}{k\mu(g)},\qquad
+    \mathbb{P}\{D_iX\ne0\}\le\frac{2\exp(1)B}{k}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The changes are nonnegative integers. For a fixed insertion,
+  translating each possible observation site back to zero gives
+  $k$ distinct anchors. Sum their expected changes by~\eqref{E:loss-mass} and divide by $k$. This gives the first
+  assertion, and integrating it in the first-moment form with~\eqref{E:exchange-point} gives
+  \[
+    \bitinfluence_c=\E\sum_{e\in c}d_e^-X\le B\slablength/k .
+  \]
+
+  When a time bit moves one arrival, deleting that arrival gives
+  a common configuration for the two inputs. If the original
+  output is larger, the original deletion costs at least one.
+  Flip symmetry bounds the probability of a change by $2\bitinfluence_c$.
+  Unused time variables do not affect the output.
+
+  A count bit can remove several points. Fix everything except
+  $U_c$. Write $f_r$ for the output using the first $r$ time
+  variables of this bin, and let $\Delta_r=f_r-f_{r-1}\ge0$ for
+  $r\ge1$. The sequence is independent of $U_c$. With
+  $\varpi_r=\mathbb{P}(N_c=r)$ and $q_r=\mathbb{P}(N_c\ge r)$ we have
+  \begin{equation}\label{E:cell-poisson-tail}
+    \varpi_{r+j}/\varpi_r\le1/j!,\qquad q_r\le\exp(1)\varpi_r ,
+  \end{equation}
+  since $\lambda_c\le1$. If the count drops from $n$ to $m < n$
+  and the output changes, some $m < r \le n$ has $\Delta_r\ge1$.
+  By flip symmetry and independence,
+  \[
+    \mathbb{P}\{D_iX\ne0\}
+    \le2\sum_{r\ge1}q_r\E \Delta_r
+    \le2\exp(1)\sum_{r\ge1}r\varpi_r\E \Delta_r=2\exp(1)\bitinfluence_c .
+  \]
+  In the last step each of the $r$ time labels given count $r$
+  has the same expected deletion loss as the last label.
+  This proves Lemma~\ref{L:clock-bit}.
+\end{proof}
+
+Define the sum of the squared effects of clock bits by
+\[
+  \mathcal{E}(t,k)=\sum_{i\ \mathrm{clock}}\|D_i X\|_2^2 .
+\]
+Conditioning on $Z$ leaves each clock flip unchanged. Translating
+all clock indices by the chosen site permutes the sum and preserves
+the input law. Thus, $\mathcal{E}(t,k)=\mathcal{E}(t,2)$, also equal
+to the sum for the fixed observation site zero.
+We now obtain the logarithmic saving of Benjamini, Kalai
+and Schramm, treating site bits and clock bits separately.
+
+%
+\begin{lemma}[The logarithmic saving]\label{L:bit-reduction}
+  For $p > 0$ and all sufficiently large $t$,
+  \begin{equation}\label{E:bit-reduction}
+    \Var H_t(0)\le C_\mu t^{3/4}\sqrt{\log(2+t)}
+    +\frac{C}{\log t}\mathcal{E}(t,2).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Take $k=2^{\lfloor(\log_2 t)/4\rfloor}$.
+  For a nonzero clock difference, Cauchy--Schwarz and~\eqref{E:clock-bit} give
+  \[
+    \frac{\|D_iX\|_1}{\|D_iX\|_2}
+    \le\mathbb{P}\{D_iX\ne0\}^{1/2}
+    \le (2\exp(1)B/k)^{1/2}.
+  \]
+  Since $k\ge t^{1/4}/2$, the logarithm in~\eqref{E:fair-bits}
+  is at least $(\log t)/16$ for $t\ge(4\exp(1)B)^8$.
+  Use Lemma~\ref{L:fair-extension}, discarding the logarithmic
+  saving on the site bits, and sum the clock terms.
+  This proves Lemma~\ref{L:bit-reduction}.
+\end{proof}
+
+\paragraph*{A sufficient estimate on clock bits (open).}
+The first term in~\eqref{E:bit-reduction} is $o(t)$. The second
+would be $o(t)$ under the condition
+\begin{equation}\label{E:bit-condition}
+  \mathrm{(E)}\qquad \mathcal{E}(t,2)=o(t\log t).
+\end{equation}
+An order bound $O(t\log t)$ would give only a linear upper bound
+by this calculation. We next look for a condition on the arrivals
+themselves that implies (E).
+
+\section{Paying for changes of time and count}\label{S:deletion-energy}
+
+Lemma~\ref{L:bit-reduction} used the form of Talagrand's
+inequality in~\cite[(2)]{benjamini.kalai.ea:03:first}. For the Poisson input
+we still have to pay for changes to both times and counts.
+
+Let $c(e)$ be the bin of $e$. Define $G_e$ as the minimum of
+one and the distances $|s_e-s_{e'}|/\slablength$ to other arrivals
+in the same slab whose anchors are within eight of the anchor
+of $e$, including all marks. Use the following weights for the
+squared deletion losses of~\eqref{E:point-changes},
+\begin{equation}\label{E:weighted-loss}
+  \begin{aligned}
+    \arrivalweight_e&=1+N_{c(e)}\log(2+N_{c(e)})+\log(1/G_e),\\
+    A(t)&=\E\sum_{e\in\omega}(d_e^-F)^2,\qquad
+    A_\arrivalweight(t)=\E\sum_{e\in\omega}\arrivalweight_e(d_e^-F)^2 .
+  \end{aligned}
+\end{equation}
+The subscript on $\arrivalweight_e$ identifies an arrival.
+These weights account for the binary representation.
+
+%
+\begin{lemma}[Summing the digit effects]\label{L:digit-cost}
+  For every jar, $\mathcal{E}(t,2)\le C_\mu A_\arrivalweight(t)$.
+\end{lemma}
+
+\begin{proof}
+  Work at zero. For each flip $i$, by symmetry,
+  \[
+    \E(F-F^{(i)})^2=2\E[(F-F^{(i)})_+^2].
+  \]
+  All flipped inputs have the original law, so the finite
+  searches are available simultaneously for the countably many
+  comparisons. We estimate the two kinds of digits separately.
+
+  \medskip
+  \noindent\textit{Step 1.~}A flip of time digit $j$ of a used
+  arrival $e$ moves it by $2^{-j}$ in slab units. If all crossed
+  anchors are farther than eight away, disjointness of the read
+  and written columns makes the maps commute. Work first in a
+  finite box containing both searches, then increase the box.
+  Hence, a change requires $2^{-j}\ge G_e$, with
+  \[
+    \#\{j\ge1:2^{-j}\ge G_e\}\le \log(1/G_e)/\log 2.
+  \]
+  Deleting $e$ gives a common input as in Lemma~\ref{L:clock-bit},
+  so a drop costs at most $d_e^-F$. The time contribution is at most
+  \[
+    C\E\sum_{e\in\omega}\bigl(1+\log(1/G_e)\bigr)(d_e^-F)^2 .
+  \]
+
+  \medskip
+  \noindent\textit{Step 2.~}For the count use
+  $f_r,\Delta_r,\varpi_r,q_r$ of Lemma~\ref{L:clock-bit} at site
+  zero. Let $N_c^{(j)}$ be the count after flipping digit $j$.
+  For a drop from $n$ to $m < n$, Cauchy--Schwarz gives
+  \[
+    (f_n-f_m)^2\le n\sum_{m<r\le n}\Delta_r^2 .
+  \]
+  The time labels in $c$ and the inputs in all other bins
+  are jointly independent of $U_c$. They determine $\Delta_r$.
+  Write $a_r = 1 - q_r$. For digit $j$ to take $N_c$ below $r$ from
+  at least $r$ we need $0<U_c-a_r\le2^{-j}$. Thus, the coefficient
+  of $\E\Delta_r^2$, up to an absolute factor, is bounded by
+  \begin{align*}
+    \sum_{j\ge1}\E[N_c\mathbf1_{\{N_c^{(j)}<r\le N_c\}}]
+    &\le C\E\left[N_c\mathbf1_{\{U_c>a_r\}}
+    \left(1+\log\frac1{U_c-a_r}\right)\right]\\
+    &\le Crq_r(1+\log(1/q_r)).
+  \end{align*}
+  To see the last inequality, condition on $U_c > a_r$. The count
+  increases with $U_c$ and the logarithmic factor decreases.
+  Compare two independent copies to bound the mean product by
+  the product of the means. These satisfy
+  \[
+    \E[N_c\mid U_c>a_r]\le Cr,\qquad
+    \E\left[1+\log\frac1{U_c-a_r}\,\middle|\, U_c>a_r\right]
+    =2+\log(1/q_r)
+  \]
+  by~\eqref{E:cell-poisson-tail} and integration, respectively.
+
+  \medskip
+  \noindent\textit{Step 3.~}Since $\lambda_c\ge p_*/2$,
+  \[
+    1+\log(1/q_r)\le1+\log(1/\varpi_r)\le C_\mu r\log(2+r).
+  \]
+  Use $q_r\le\exp(1)\varpi_r$. By exchangeability of the time
+  labels, deleting the last has the same mean square cost as
+  deleting any given one. Thus,
+  \[
+    r\E\Delta_r^2
+    =\E\left[\sum_{e\in c}(d_e^-F)^2\,\middle|\,N_c=r\right].
+  \]
+  Sum first over $r$, then over bins. The count contribution
+  is at most
+  \[
+    C_\mu\E\sum_{e\in\omega}
+    N_{c(e)}\log(2+N_{c(e)})(d_e^-F)^2 .
+  \]
+  All terms are nonnegative. Add the time contribution.
+  This proves Lemma~\ref{L:digit-cost}.
+\end{proof}
+
+We again use the Mecke formula~\eqref{E:exchange-point}
+to average over a selected arrival.
+
+%
+\begin{lemma}[Bounds without a tail assumption]\label{L:raw-energy}
+  For every jar and every $t\ge1$,
+  \begin{equation}\label{E:raw-energy}
+    A(t)\le C_\mu t^{3/2}\sqrt{\log(2+t)},\qquad
+    A_\arrivalweight(t)\le C_\mu t^{3/2}(\log(2+t))^{3/2}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We bound the large losses first. Then we estimate a weight
+  in one slab and pass to the random window containing the path.
+
+  \medskip
+  \noindent\textit{Step 1.~}Let $D_*=D_0(0,t)$. All positive
+  losses lie on one chosen maximizing path. There are at most
+  $D_*$ of them, each at most $4D_*$, at anchors within $4D_*+4$
+  of zero. Thus,
+  \[
+    \sum_{e\in\omega}(d_e^-F)^2\le16D_*^3,\qquad
+    \mathbb{P}(D_*>200t+b)\le e^{(24\exp(1)-200)t-b}\quad(b\ge0).
+  \]
+  The second bound follows from~\eqref{E:depth-exponential}.
+  Integrating it gives, for each integer $j\ge1$,
+  \begin{equation}\label{E:loss-depth}
+    \E D_*^j\le C_jt^j,\qquad
+    \E[D_*^j\mathbf1_{\{D_*>200t\}}]\le C_je^{-t}.
+  \end{equation}
+  Put $m(t)=\E F$ and $\rho=K_\mu\sqrt{t\log(2+t)}$.
+  By~\eqref{E:line-upper}, for sufficiently large $K_\mu$,
+  \[
+    \mathbb{P}\{|F-m(t)|>\rho/2\}\le (2+t)^{-12}.
+  \]
+  Indeed, $\log(2+t)\le2t$, so $\rho^2/(1+t+\rho/2)$ exceeds any
+  prescribed multiple of $\log(2+t)$ by increasing $K_\mu$.
+  For losses at most $\rho$, \eqref{E:loss-mass} gives an
+  expected cost at most $\rho Bt$. For the rest discard first
+  $D_*>200t$, at bounded expected cost by~\eqref{E:loss-depth}.
+  With $D_*\le200t$, the event $F>m(t)+\rho/2$ costs at most
+  $Ct^3(2+t)^{-12}$ in expectation.
+
+  On the remaining event a large loss forces
+  \[
+    d_e^-F>\rho\quad\Longrightarrow\quad
+    F(\omega-\delta_e)<m(t)-\rho/2,\qquad |x_e|\le804t ,
+  \]
+  where $x_e$ is the anchor. By~\eqref{E:exchange-point} the
+  expected number of such low deleted heights in this window
+  is at most
+  \[
+    (1608t+1)t\,\mathbb{P}(F<m(t)-\rho/2)
+    \le (1608t+1)t(2+t)^{-12}.
+  \]
+  Each loss costs at most $(800t)^2$ in the sum of squares.
+  This proves the bound for $A(t)$.
+
+  \medskip
+  \noindent\textit{Step 2.~}For an anchor and slab $v$, set
+  $V_v=\max_{e\in v}\arrivalweight_e$, with empty maximum zero.
+  We claim
+  \begin{equation}\label{E:weight-tail}
+    \mathbb{P}\{V_v>b\}\le C e^{-cb}\qquad(b\ge0).
+  \end{equation}
+  Let $n$ be the count at $v$ and $m$ the count in the same slab
+  within eight anchors of its anchor. Both are Poisson with
+  means at most $1$ and $17$, respectively. For the count term,
+  \[
+    \E\exp\{\tfrac14 n\log(2+n)\}
+    \le\sum_{i\ge0}\frac{(2+i)^{i/4}}{i!}<\infty.
+  \]
+  Given $m$, the normalized times are independent uniforms.
+  Thus, the probability that any pair has spacing below $e^{-b}$
+  is at most
+  \[
+    2e^{-b}\E\binom m2\le17^2 e^{-b}.
+  \]
+  The two estimates give \eqref{E:weight-tail}.
+
+  \medskip
+  \noindent\textit{Step 3.~}Let $V$ be the maximum of $V_v$ over
+  all slabs and anchors within $4D_*+4$ of zero. Outside
+  $\{D_*>200t+b\}$ this is a maximum over a subset of a
+  deterministic window of at most $Ct(t+b+1)$ vertices.
+  The depth bound and a union bound give
+  \[
+    \mathbb{P}\{V>b\}\le e^{-b}+Ct(t+b+1)e^{-cb}.
+  \]
+  Integrating the tail, for $b_0=C'\log(2+t)$ with $C'$ an
+  absolute constant large enough, gives
+  \begin{equation}\label{E:weight-exception}
+    \E[V^2\mathbf1_{\{V>b_0\}}]\le C(2+t)^{-10}.
+  \end{equation}
+  Use $b_0$ on $\{V\le b_0\}$ and Cauchy--Schwarz on its
+  complement. Then
+  \[
+    A_\arrivalweight(t)\le b_0 A(t)+16(\E D_*^6)^{1/2}
+    \bigl(\E[V^2\mathbf1_{\{V>b_0\}}]\bigr)^{1/2}.
+  \]
+  Apply \eqref{E:loss-depth} to the last term.
+  This proves Lemma~\ref{L:raw-energy}.
+\end{proof}
+
+\section{Weights along a selected path}\label{S:selected-path}
+
+Using the maximum weight for every deletion costs a logarithm,
+the entire saving in~\eqref{E:bit-reduction}. We can avoid this
+cost for small losses. The path that uses the deleted arrivals
+may depend on all the weights, so we estimate how many large
+weights \emph{any} path of bounded travel can visit.
+This is a greedy lattice path estimate. For the classical
+problem with independent weights see the account in Section~1
+of the preprint of Baslingker, Spivak and
+Vir\'ag~\cite{baslingker.spivak.ea:26:sharp}.
+Here even neighbouring weights can depend on the same clocks.
+
+%
+\begin{lemma}[Weight of a maximizing path]\label{L:path-cost}
+  For every jar and any measurable choice of maximizing backward
+  path $\pi$ from $(0,t)$,
+  \begin{equation}\label{E:path-cost}
+    \E\sum_{e\ \mathrm{used\ by}\ \pi}\arrivalweight_e\le Ct .
+  \end{equation}
+  A point is used if the site of the path just after it lies in
+  its footprint, including a step that stays in the same column.
+\end{lemma}
+
+\begin{proof}
+  Number the slabs backwards from zero. For the vertex $v=(x,i)$
+  of anchor $x$ and slab $i$, let $Y_v=\sum_{e\in v}\arrivalweight_e$.
+  Its value is at most the total count there times $V_v$.
+  Splitting the product at $\sqrt u$ and using~\eqref{E:weight-tail} and the Poisson count tail gives
+  \[
+    \mathbb{P}\{Y_v>u\}\le\sitetail(u)=\min\{1,Ce^{-c\sqrt u}\}.
+  \]
+  Colour each vertex by $x\bmod17$. Within one colour the
+  $Y_v$ are mutually independent. In one slab the neighbourhoods
+  of radius eight are disjoint, and distinct slabs are independent.
+
+  Let $D_*$ be the depth in~\eqref{E:loss-depth}. On $D_*\le200t$,
+  the successive vertices of a backward path have total
+  horizontal and vertical travel from $(0,0)$ at most $\Lambda=\lceil2000t\rceil$.
+  Indeed, the first anchor is within three of zero, consecutive
+  anchors differ by at most seven by~\eqref{E:chain}, and the
+  slab indices are nondecreasing and at most $n_{\rm slab}-1$. Taking any
+  subsequence can only decrease the travel.
+
+  Fix a colour and a level $u$. Let $n_*$ be the largest length
+  of an ordered list of distinct vertices of that colour with
+  $Y_v > u$ and travel at most $\Lambda$ from the origin. For
+  $1 \le j \le \Lambda + 1$,
+  \[
+    \mathbb{P}\{n_*\ge j\}
+    \le4^j\binom{\Lambda+2j}{2j}\sitetail(u)^j
+    \le\left(\frac{C\Lambda\sqrt{\sitetail(u)}}{j}\right)^{2j}.
+  \]
+  Count the $2j$ absolute coordinate increments of sum at most
+  $\Lambda$ and their signs. For each admissible distinct list use
+  independence. The last inequality uses
+  $\binom{n}{r}\le(\exp(1)n/r)^r$. No longer list is possible.
+  Write $b=C\Lambda\sqrt{\sitetail(u)}$. If $b\ge1/2$, sum the trivial
+  bound one through $\lceil2b\rceil$ and a geometric bound
+  thereafter. For $b < 1/2$ sum $b^{2j}$. Both give $\E n_*\le Cb$.
+
+  Count each visited vertex once, since $Y_v$ already pays for
+  all arrivals there. Sum over the $17$ colours and integrate
+  over levels. The expected cost on $D_*\le200t$ is bounded by
+  $C\Lambda\int_0^\infty\sqrt{\sitetail(u)}\,du\le Ct$. On $D_*>200t$
+  the path cost is at most $D_*V$. Apply Cauchy--Schwarz with~\eqref{E:loss-depth} and~\eqref{E:weight-exception}, which give
+  $\E[D_*^2\mathbf1_{\{D_*>200t\}}]\le Ce^{-t}$ and
+  $\E V^2\le C\log^2(2+t)$.
+  This proves Lemma~\ref{L:path-cost}.
+\end{proof}
+
+%
+\begin{lemma}[Reduction to large losses]\label{L:loss-reduction}
+  For every jar and $a\ge1$,
+  \begin{equation}\label{E:loss-reduction}
+    A_\arrivalweight(t)\le Ca^2t+C\log(2+t)
+    \E\sum_{e\in\omega}(d_e^-F)^2\mathbf1_{\{d_e^-F>a\}}+C .
+  \end{equation}
+  For $p > 0$, condition (U) implies (E), which implies
+  $\Var H_t(0)=o(t)$. It also suffices that the normalized tail
+  in~\eqref{E:large-loss-condition} tend to zero at a single
+  growing cutoff $a=a(t)$ with $a^2=o(\log t)$.
+\end{lemma}
+
+\begin{proof}
+  Fix one maximizing path, breaking ties in a fixed order.
+  Every positive loss occurs on that path. For losses at most
+  $a$ apply \eqref{E:path-cost}. For larger losses use $V \le b_0$
+  or the bounded exceptional contribution in the proof of
+  Lemma~\ref{L:raw-energy}. This gives \eqref{E:loss-reduction}.
+
+  Divide by $t\log t$, take the upper limit in $t$ for fixed
+  $a$, then send $a$ to infinity. Under (U) this gives
+  $A_\arrivalweight(t)=o(t\log t)$. Alternatively substitute the stated
+  growing cutoff before dividing. Lemma~\ref{L:digit-cost}
+  gives (E) and~\eqref{E:bit-reduction} gives the conditional
+  conclusion for $p > 0$.
+  This proves Lemma~\ref{L:loss-reduction}.
+\end{proof}
+
+The estimate \eqref{E:raw-energy} falls short of this criterion.
+We know how often a deletion can matter in the first-moment
+sense of~\eqref{E:loss-mass}. To locate the missing power of the
+loss, we next examine the competing paths at the deletion time.
+
+\section{Competition after an insertion}\label{S:loss-interior}
+
+Take $p > 0$ for the remainder of the chapter. Choose $\tau$ uniformly
+in $(0,t)$, independently of the clocks and marks. At this time
+split a path to $(0,t)$ into two parts. Write
+\begin{equation}\label{E:cut-profiles}
+  h(v)=H_\tau(v)-H_\tau(0),\quad
+  Q(z)=\max_{\pi:(z,\tau)\to(0,t)}\operatorname{wt}(\pi),\quad
+  \mathcal{S}=\{z:Q(z)>-\infty\}.
+\end{equation}
+The past enters through the relative profile $h$, the future
+through the maximum path weight $Q(z)=P_{\tau,t}(z,0)$
+used in~\eqref{E:two-scores}.
+The empty maximum is $-\infty$.
+Conditional on $\tau$, $h$ and $Q$
+are independent. Lemma~\ref{L:graphical} gives a finite $\mathcal{S}$
+and $F=\max_z\{H_\tau(z)+Q(z)\}$. All expectations below include the
+random split unless we condition on $\tau$.
+
+For a mark $g$ of width $w$ put $J_g=\{0,\ldots,w-1\}$ and let
+$K_g$ consist of the offsets read with finite weight by each
+written row, those $c$ in~\eqref{E:contact-offsets} with
+$b_\contactrule(c)>-\infty$. Thus, $K_g = J_g$ for supported contact and
+$K_g=\{-1,\ldots,w\}$ for edge-first contact. Call the insertion
+at $x$ \emph{interior} when $x+K_g\subseteq\mathcal{S}$. If no
+written column belongs to $\mathcal{S}$, the insertion has no
+effect. A positive loss outside the interior has a written column
+in $\mathcal{S}$ and at least one input outside it. We call this
+the \emph{boundary} case.
+
+Put
+\begin{equation}\label{E:interior-tail}
+  \Theta_t(r)=\E\sum_{x,g}\mu(g)
+  \mathbf1_{\{x+K_g\subseteq\mathcal{S},\ d^+_{(\tau,x,g)}F\ge r\}}
+  \qquad(r>0).
+\end{equation}
+For a triple $\vartheta=(g,c,j)$ with $\mu(g)>0$,
+$c \in K_g$, $j \in J_g$ and
+$c \ne j$, write $\eta = j - c$, so $1\le |\eta|\le4$. Count the possible
+locations $z$ of the input column by
+\begin{equation}\label{E:winning-shifts}
+  \Psi_\vartheta(r)=\#\left\{z\in\Z:
+  \begin{array}{l}
+    z+K_g-c\subseteq\mathcal{S},\\
+    Q(z+\eta)\ge r+\displaystyle\max_{v\ne \eta}
+    \{h(v)+Q(z+v)\}
+  \end{array}\right\}.
+\end{equation}
+Use the same relative past $h$ at every shift $z$. The maximum
+includes $v = 0$, so the test forces $Q(z+\eta)-Q(z)\ge r$.
+The excluded competitor $v = \eta$ will be tested separately by the
+past drop $-h(\eta)$. Define
+\begin{equation}\label{E:drop-count}
+  \begin{aligned}
+    \beta_\eta(t,r)&=\mathbb{P}\{-h(\eta)\ge r\},\\
+    M_\vartheta(t,r)&=\E[\Psi_\vartheta(r)\mid -h(\eta)\ge r],\\
+    \Xi_\vartheta(t,r)&=\beta_\eta(t,r)M_\vartheta(t,r),\\
+    \Xi_t(r)&=\sum_{\vartheta=(g,c,j)}\mu(g) \Xi_\vartheta(t,r).
+  \end{aligned}
+\end{equation}
+Take $M_\vartheta = 0$ for a null conditioning event. The conditioning
+can bias the time split as well as the rest of the past profile.
+
+\paragraph*{The interior estimate (open).}
+With $r_k=2^k$, the question for each such triple is whether
+\begin{equation}\label{E:interior-condition}
+  \mathrm{(I)}\qquad
+  \lim_{m\to\infty}\limsup_{t\to\infty}
+  \sum_{k\ge m}r_k^2\beta_\eta(t,r_k)M_\vartheta(t,r_k)=0 .
+\end{equation}
+
+We shall use the deletion form of the Mecke formula
+\eqref{E:exchange-point} once more.
+
+%
+%
+\begin{lemma}[Counting winning shifts]\label{L:winning-shifts}
+  For real $r\ge8$,
+  \begin{equation}\label{E:winning-bounds}
+    \Theta_t(r+4)\le \Xi_t(r)\le24\Theta_t(r-1),\qquad
+    \sup_{t\ge1}\sum_{k\ge3}r_k \Xi_t(r_k)\le48B .
+  \end{equation}
+  Condition (I) for every triple with $\mu(g)>0$ is equivalent
+  to the interior part of (U), restricting the deletion sum to
+  arrivals with all inputs in the reachable set for their
+  remaining time interval.
+  Equivalently, the required limit is
+  \begin{equation}\label{E:interior-odd}
+    \lim_{a\to\infty}\limsup_{t\to\infty}
+    \sum_{n>a}n\Theta_t(n)=0
+  \end{equation}
+  for integer indices $n$.
+\end{lemma}
+
+\begin{proof}
+  First compare an inserted entry with all its competitors.
+  We translate the past only when taking expectations. We can
+  then compare the tails at integer and dyadic levels.
+
+  \medskip
+  \noindent\textit{Step 1.~}Fix an interior insertion. For
+  $z = x + c$ write $h_z(v)=H_\tau(z+v)-H_\tau(z)$. By~\eqref{E:line-update} the entry to $z + \eta$ has weight
+  $\chi_{jc}=1+\piecetop_j+b_\contactrule(c)$, with the top
+  offset and contact rule of this mark. Its score is
+  $H_\tau(z)+\chi_{jc}+Q(z+\eta)$. Since
+  \[
+    F-H_\tau(z)=\max\left\{
+    h_z(\eta)+Q(z+\eta),\ \max_{v\ne\eta}\{h_z(v)+Q(z+v)\}
+    \right\},
+  \]
+  its excess over $F$ is
+  \begin{equation}\label{E:score-gaps}
+    \chi_{jc}+\min\left\{-h_z(\eta),\
+    Q(z+\eta)-\max_{v\ne \eta}\{h_z(v)+Q(z+v)\}\right\}.
+  \end{equation}
+  Both gaps are finite. The second comparison includes $v = 0$.
+  Write $D=d^+_{(\tau,x,g)}F$ and $\zeta_{jc}(x)$ for the minimum
+  in~\eqref{E:score-gaps}. The gain is the
+  maximum of zero and the excess scores, since a launch preserves
+  or raises each column.
+  A diagonal entry gains at most four. By the weight bounds in
+  Lemma~\ref{L:loss-path},
+  \[
+    D\ge r+4\ \Longrightarrow\
+    \zeta_{jc}(x)\ge r\text{ for some }c\ne j\
+    \Longrightarrow\ D\ge r-1 .
+  \]
+  There are at most $4\cdot6=24$ entries per launch.
+
+  \medskip
+  \noindent\textit{Step 2.~}At each prescribed $z$, conditional
+  on $\tau$, $(h_z,Q)$ has the law of $(h,Q)$ by translation
+  of the past and independence of the future. For a fixed triple,
+  \[
+    \sum_x\mathbb{P}\{x+K_g\subseteq\mathcal{S},\ \zeta_{jc}(x)\ge r\}
+    =\E[\mathbf1_{\{-h(\eta)\ge r\}}\Psi_\vartheta(r)]
+    =\Xi_\vartheta(t,r).
+  \]
+  This replaces the past inside each expectation. No agreement
+  between the actual pasts at different shifts is required.
+  Summing with weights $\mu(g)$ gives the first two inequalities.
+  For any $D\ge0$,
+  \[
+    \sum_{k\ge3}r_k\mathbf1_{\{D\ge r_k-1\}}\le2D
+  \]
+  by the geometric sum. Apply this to insertion gains and use
+  \eqref{E:loss-mass} for the bound $48B$.
+
+  \medskip
+  \noindent\textit{Step 3.~}Deletion leaves the future of a point
+  unchanged. Thus, \eqref{E:exchange-point} takes the normalized
+  interior deletion sum to an insertion sum at the uniform time
+  $\tau$. For an integer loss $D\ge0$ and integer $a\ge1$,
+  \[
+    \tfrac14D^2\mathbf1_{\{D>2a\}}\le
+    \sum_{a<n\le D}n\le D^2\mathbf1_{\{D>a\}} .
+  \]
+  The lower bound retains just the last half of the indices.
+  This proves the equivalence with~\eqref{E:interior-odd}.
+
+  By monotonicity of $\Theta_t$, for $k\ge3$,
+  \begin{align*}
+    \Theta_t(2r_k)&\le \Xi_t(r_k)\le24 \Theta_t(r_k/2),\\
+    r_k^2\Theta_t(2r_k)&\le\sum_{r_k\le n<2r_k}n\Theta_t(n)
+    \le 2r_k^2\Theta_t(r_k).
+  \end{align*}
+  Shifting the dyadic index by one preserves vanishing in the
+  stated double limit. There are finitely many triples with
+  strictly positive mark masses. Hence, the limit vanishes exactly
+  when (I) holds for each of them.
+  This proves Lemma~\ref{L:winning-shifts}.
+\end{proof}
+
+\section{What slope estimates supply}\label{S:loss-slopes}
+
+The upper bound $48B$ in~\eqref{E:winning-bounds} pays for one
+power of $r_k$. Condition (I) asks for two powers in a tail sum.
+Chapter~\ref{S:neighbours} bounds the steps $Y_t(x,y)$
+defined in~\eqref{E:neighbour-steps}. Since $|h(\eta)|=Y_\tau(0,\eta)$
+in~\eqref{E:cut-profiles}, these bounds control the past
+profile in the count~\eqref{E:drop-count}.
+
+%
+\begin{lemma}[Probability of a past drop]\label{L:past-drop}
+  For the offsets in~\eqref{E:drop-count} and $r\ge1$,
+  \begin{equation}\label{E:past-drop}
+    \begin{aligned}
+      \beta_\eta(t,r)&\le C_\mu/r,\\
+      \beta_\eta(t,r)&\le \frac{C_\mu}{r}
+      \exp\left(-c_\mu\min\{r^2/(1+t),r\}\right)
+      &&(r\ge K_\mu\sqrt{1+t}).
+    \end{aligned}
+  \end{equation}
+  For reflection-invariant jars and $r\ge1$,
+  \begin{equation}\label{E:past-symmetric}
+    \beta_\eta(t,r)\le C_\mu r^{-3/2}\sqrt{\log(2+r)} .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Use \eqref{E:slope-first-upper} and Markov's inequality for
+  the first bound. For the second use \eqref{E:clipped-tails}
+  on the line at level $\sqrt p\,r$, uniformly for $\tau \le t$,
+  then divide by $\sqrt p\,r$. For the last bound, a drop of
+  at least $r$ forces an absolute slope of at least $r/|\eta|$
+  on one of the at most four intervening edges. Sum the
+  probabilities over the edges, bounding each by $|\eta|/r$ times
+  its truncated first moment. Apply \eqref{E:uniform-age-tail}
+  at the uniform time $\tau$ and enlarge the constant for $r < 4$.
+  This proves Lemma~\ref{L:past-drop}.
+\end{proof}
+
+%
+\begin{lemma}[A sufficient count estimate, conditional]\label{L:count-condition}
+  Suppose that for some $\epsilon > 0$, uniformly over $t\ge1$,
+  triples $\vartheta$ and dyadic $r\ge8$, we have
+  \begin{equation}\label{E:count-condition}
+    M_\vartheta(t,r)\le
+    \begin{cases}
+      C_\mu r^{-1/2}(\log r)^{-3/2-\epsilon},
+      &\text{for reflection-invariant jars},\\
+      C_\mu r^{-1}(\log r)^{-1-\epsilon},
+      &\text{for general jars}.
+    \end{cases}
+  \end{equation}
+  Then (I) holds. In either case the hypothesis need only
+  hold for dyadic levels in the range
+  \[
+    8\le r\le K'_\mu\sqrt{(1+t)\log(2+t)}
+  \]
+  with $K'_\mu$ sufficiently large.
+\end{lemma}
+
+\begin{proof}
+  Use \eqref{E:past-symmetric} for the first case and the
+  first line of~\eqref{E:past-drop} for the second. In either
+  case the summand in (I) is at most $C_\mu k^{-1-\epsilon}$,
+  with the constant allowed to depend on $\epsilon$.
+
+  To restrict the range, note that \eqref{E:winning-shifts} counts
+  at most $|\mathcal{S}|$ sites. Given $\tau$, its mean cardinality
+  is at most $1+8\cdot24\exp(1)(t-\tau)$ by the displacement
+  bound and~\eqref{E:depth-exponential}. The set $\mathcal{S}$
+  is independent of the past at fixed $\tau$. Hence,
+  \[
+    r^2\Xi_\vartheta(t,r)\le C(1+t)r^2\beta_\eta(t,r).
+  \]
+  Above the proposed cutoff, \eqref{E:past-drop} bounds this by
+  \[
+    C_\mu(1+t)r\bigl(e^{-c_\mu r^2/(1+t)}+e^{-c_\mu r}\bigr).
+  \]
+  Choose $K'_\mu$ so that half of each exponent supplies a
+  factor $(2+t)^{-4}$. The sum of $r$ times the remaining
+  exponentials over all positive integers is $O_\mu(1+t)$
+  by comparison with the two integrals. Thus, these large scales
+  contribute a quantity tending to zero as $t \to \infty$.
+  This proves Lemma~\ref{L:count-condition}.
+\end{proof}
+
+Both estimates in~\eqref{E:count-condition} are open. A slope
+estimate at the input column alone does not determine how often
+that column wins against the other possible starting points
+of the final path.
+
+\section{Why the whole profile enters}\label{S:loss-local}
+
+%
+\begin{remark}[Competition within a fixed radius, refuted]\label{R:local-competition}
+  Use only the one-cell edge-first mark $g$ and take
+  $\vartheta=(g,-1,0)$, so $\eta = 1$. In~\eqref{E:winning-shifts}
+  keep the interior test and restrict the competing offsets to
+  $|v|\le R$, $v\ne1$. Denote this count by $\Psi_\vartheta^{(R)}(r)$.
+  For integers $R\ge2$, $r\ge8$ and real $t\ge8$,
+  \begin{equation}\label{E:local-competition}
+    \E[\mathbf1_{\{-h(1)\ge r\}}\Psi_\vartheta^{(R)}(r)]
+    \ge \frac{t\,e^{-4R-4}}{64(2R+r)!(2R+r+2)!}.
+  \end{equation}
+  At a fixed dyadic level the full term $\Xi_\vartheta(t,r)$ stays
+  bounded by~\eqref{E:winning-bounds}. The right side of~\eqref{E:local-competition} grows linearly in $t$.
+  Keeping only the past drop and the gap $Q(z+1)-Q(z)$ also
+  fails, since this discards still more competitors.
+
+  \medskip
+  \noindent\textbf{Two lists of arrivals.}\enspace
+  Fix $t/4 \le \tau \le t/2$ and an integer $0 \le z \le t/8$.
+  We force a past drop at zero and a future advantage at $z + 1$
+  by prescribing two ordered lists. In one unit of time the
+  probability of a specified list of $m$ arrivals at $n$ anchors
+  and no others there is
+  \[
+    \frac{e^{-n}n^m}{m!}\,n^{-m}=\frac{e^{-n}}{m!}.
+  \]
+  Outside the specified window the clocks are unrestricted.
+
+  \medskip
+  \noindent\textbf{Step~1. Lower the neighbours relative to zero.}\enspace
+  In the unit interval ending at
+  $\tau$, prescribe in $[-R,R]$ the list
+  \[
+    -R+1,\ldots,-1,\qquad R-1,\ldots,1,\qquad
+    \underbrace{0,\ldots,0}_{r+2}.
+  \]
+  Only the clock of a site writes it. The two inward sweeps
+  carry the heights at the untouched ends and at all intermediate
+  sites to the neighbours of zero as lower bounds. The first
+  central hit dominates those heights. Each repetition adds at
+  least one. Hence,
+  \[
+    h(v)\le-r-1\quad(0<|v|\le R),\qquad
+    \mathbb{P}(\text{past list}\mid\tau)
+    =\frac{e^{-(2R+1)}}{(2R+r)!}.
+  \]
+
+  \medskip
+  \noindent\textbf{Step~2. Give offset one the advantage.}\enspace
+  Grow $Q$ backwards from zero at the
+  origin and $-\infty$ elsewhere. By the transposed one-cell
+  update, a hit at $i$ raises its value by one and sends its
+  old value to both neighbours, each taking the maximum with
+  its own. Waiting successively for $0,\ldots,z-1$ therefore
+  suffices to make $z$ finite. The waiting time has mean $z$,
+  so the probability of failing to do this before the last
+  unit of backward time is at most
+  \[
+    \frac{z}{t-\tau-1}\le\frac12 .
+  \]
+  For $z = 0$ the value is already finite.
+
+  In that last unit prescribe in $[z-R-1,z+R+1]$ the following
+  offsets from $z$ in backward order. Omit the middle sweep
+  for $R = 2$.
+  \[
+    -R,\ldots,1,\qquad R,R-1,\ldots,3,\qquad
+    \underbrace{2,\ldots,2}_{r+2}.
+  \]
+  The two untouched buffer sites prevent interference from outside.
+  The successive values sent in each sweep are nondecreasing.
+  A site keeps one more than it sent, and any return from the
+  next site is at most the last value sent in that sweep.
+
+  Thus, if $z$ was reached, just before the repetitions the value
+  $b$ at offset two is finite and the values within $R$ are at
+  most $b + 1$. After the repetitions
+  \[
+    \begin{aligned}
+      -\infty<Q(z)&\le b+1,\qquad Q(z+1)=b+r+1,\\
+      Q(z+2)&=b+r+2\ge Q(z+v)\qquad(|v|\le R).
+    \end{aligned}
+  \]
+  The three required sites are finite. Offset zero loses by
+  at least $r$. For $0<|v|\le R$, $v\ne1$, the past list gives
+  \[
+    h(v)+Q(z+v)\le-r-1+b+r+2=b+1 .
+  \]
+  The backward list is independent of the preceding backward
+  growth and, given $\tau$, of the past. Its probability is
+  $e^{-(2R+3)}/(2R+r+2)!$.
+
+  \medskip
+  \noindent\textbf{Step~3. Count the shifts.}\enspace
+  The split falls in $[t/4,t/2]$
+  with probability $1/4$. There are at least $t/8$ choices of
+  $z$, each reached with probability at least $1/2$. This gives
+  the lower bound
+  \[
+    \underbrace{\frac14\cdot\frac t8\cdot\frac12}_{t/64}
+    \frac{e^{-(2R+1)}}{(2R+r)!}
+    \frac{e^{-(2R+3)}}{(2R+r+2)!}.
+  \]
+  Summing expectations gives \eqref{E:local-competition}. We need
+  no independence across shifts.
+\end{remark}
+
+\Needspace{20\baselineskip}
+\readinghead{Which losses reach the observation site?}
+The sum of the mean losses grows at most linearly in time by
+Lemma~\ref{L:loss-mass}. To control the sum of their squares
+we must count how often a large drop in the past profile
+can affect the final height. Lemma~\ref{L:past-drop} estimates
+the probability of the drop. The paths available after the
+launch determine whether it matters.
+
+Condition (I) concerns the interior part of (U). At the boundary
+an input read by the launch has no path to the observation site
+in the remaining time. Both tail estimates are open. For general
+jars the upper bound on the line in~\eqref{E:line-variance} is
+linear. For one cell Theorem~\ref{T:power-upper} gives a
+sublinear bound when $\alpha t$ tends to infinity.
+Theorem~\ref{T:mix-order} gives the order
+$t(1+\alpha t)^{-1/3}$ uniformly in $\alpha$. For the
+supported square and the upright bar with edge-first contact,
+each used alone, Theorem~\ref{T:sh-order} gives the order
+$t^{2/3}$.
+
+What if we average over the future before squaring?
+Chapter~\ref{S:discrepancy} asks where two independent
+continuations of the same run both retain the effect of one
+extra piece. Their overlap gives an exact variance formula
+and improves the coefficient in the logarithmic lower bound
+from $1/32\,768$ in Lemma~\ref{L:poisson-lower} to $1/146$
+in~\eqref{E:line-variance}. For the stronger lower bound at
+large times see~\eqref{E:every-jar}.

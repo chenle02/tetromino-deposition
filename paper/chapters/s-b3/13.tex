@@ -1,0 +1,221 @@
+\section{The mass of a piece and the height of a column}\label{S:sim-record}
+
+A single cell can raise the surface by several rows. Drop it at an
+empty column next to a tall stack. Under S it reaches the floor.
+Under E it can stop at the top of the neighbouring stack. The two
+experiments receive the same mass. Their mean heights can be quite
+different. This distinction matters even when the first question is
+simply how fast the width grows.
+
+Each deposition experiment starts on an empty admissible ring. At each
+launch choose a uniform anchor and draw a mark from the jar, independently
+of the past. Apply the rule in Chapter~\ref{S:landing}, reducing column
+indices modulo $L$ even when only part of a piece crosses the seam.
+The area $\bar a$ is constant in each jar here, either one
+or four cells. After $n$ launches the two clocks of
+\eqref{E:mass-clock} and the mean height in~\eqref{E:spatial-width}
+read
+\begin{equation}\label{E:observed-clocks}
+  \counttime=\frac nL,\qquad m=\bar{a}\counttime,\qquad
+  \bar{H}=\frac1L\sum_{x\in C_L}H_L^{[n]}(x).
+\end{equation}
+The difference $L(\bar{H}-m)$ counts the empty cells below the column
+tops. It is obtained by subtracting the occupied area from the area
+under the profile. A stop at a specified $m$ fixes the count. A stop
+at a specified $\bar{H}$ generally depends on the launch history.
+
+The spatial power sums through order four determine the width
+and the first four moments within a profile. Permuting the
+columns preserves these sums but can change $H_L^{[n]}(0)$ and
+the differences between neighbours. We need the height at zero
+for the prediction in Section~\ref{S:sim-prediction} and the
+ordered profile for the check in Section~\ref{S:sim-square}.
+The tops suffice to update the heights, even across the seam
+(Lemma~\ref{L:landing}). Remark~\ref{R:contacts} explains which
+contacts they cannot recover.
+
+\section{A control with an exact finite-size answer}\label{S:sim-rd}
+
+Use a supported single cell. At fixed $n$ the height in a column is
+its launch count. Write $u=1/L$ and let $F$ be the fraction
+of empty columns. For independent uniform launches put
+\begin{equation}\label{E:empty-probabilities}
+  f=(1-u)^n,\qquad g=(1-2u)^n .
+\end{equation}
+The following identities are exact.
+\begin{align*}
+  \E F &= f, &
+  \Var F &= u f(1-f)+(1-u)(g-f^2),\\
+  \E W^2 &= nu(1-u), &
+  \Var(W^2)&=2n(n-1)u^3(1-u).
+\end{align*}
+In~\eqref{E:empty-probabilities}, $f$ is the probability that
+a given column is empty and $g$ the probability that two specified
+columns are both empty. For the second line, let $J$ count unordered
+pairs of launches
+with the same anchor. Then $\sum_x H_L^{[n]}(x)^2=n+2J$.
+Each pair indicator has mean $u$. Distinct indicators are independent
+for disjoint pairs and uncorrelated for pairs sharing a launch, since
+the probability of a triple match is $u^2$. Hence,
+\[
+  W^2=u(n+2J)-n^2u^2,\qquad
+  \Var J=\binom n2 u(1-u).
+\]
+Only $J$ is random in the expression for $W^2$, so
+$\Var(W^2)=(2u)^2\Var J$. The square root of the expected squared
+width grows as $m^{1/2}$.
+
+Check the height sum against $n$ on every profile. Compare the sample
+averages of $F$ and $W^2$ with the exact means, using the displayed
+variances divided by the number of independent repetitions for the
+variances of the averages. This comparison would change under a
+Poisson clock. A fixed total $n>0$ makes different columns dependent,
+as in Theorem~\ref{T:independence}.
+
+\section{Growth with lateral contact and with relaxation}\label{S:sim-benchmarks}
+
+The edge-first single cell gives ballistic deposition. A launch at
+$i$ replaces its height by
+\[
+  \max\{H(i)+1,H(i-1),H(i+1)\}.
+\]
+The Family relaxation control is a separate model. A cell stays at its
+launch column if neither neighbour is lower. Otherwise it moves to
+a lowest neighbour and raises that column by one. Choose fairly
+between two equally low neighbours. For both relaxation and
+the supported cell, $\bar{H}=m$ exactly, so the clocks agree.
+
+For the ballistic rule see
+Sepp\"al\"ainen~\cite[Section~2]{seppalainen:00:strong}. For
+Family's rule see~\cite[Section~5.1]{barabasi.stanley:95:fractal}
+and~\cite[Section~II]{silveira.aarao-reis:12:langevin}.
+
+\paragraph*{Class predictions.}
+In the order growth, roughness and dynamic exponent
+$(\beta,\roughness,z)$, the one-dimensional KPZ and Edwards--Wilkinson
+benchmarks are $(1/3,1/2,3/2)$ and $(1/4,1/2,2)$, respectively
+\cite[Eqs.~(11) and (5) at $\spacedimension=1$]{takeuchi:18:appetizer}.
+Compare ballistic deposition with the first triple and relaxation
+with the second. The roughness exponents agree even though the
+growth powers differ. Applying these predictions to finite
+samples of the lattice models is heuristic.
+
+\paragraph*{Ballistic benchmarks.}
+This control has the law of the single cell under E in
+Chapter~\ref{S:shapes}, also the $\alpha = 1$ endpoint in
+Chapter~\ref{S:crossover}. Theorems~\ref{T:tt-order}
+and~\ref{T:rc-powers} give standard deviation of order $t^{1/3}$
+on the line at large times and root mean square width of order
+$m^{1/3}$ on large rings for sufficiently large $m\le L^{3/2}$.
+These orders do not prescribe a fitted slope in a finite window.
+
+\section{A separate check of the prediction calculation}\label{S:sim-single-step}
+
+An error in the sign or the height scale can survive a test of an
+exponent. For a check with a known normalization, use the flat
+single-step exclusion process on an even ring. Start with alternating
+occupations and heights $h_i=i\bmod 2$, indexing the bonds so a
+permitted crossing raises the height of a local minimum by two.
+At each attempt choose one bond uniformly. Exchange $10$ for $01$
+when possible, as in Figure~\ref{F:single-step}. Count blocked
+attempts too. The time $\tau$ is the
+number of attempts divided by $L$. Compare Meakin and
+coworkers~\cite[Figure~2]{meakin.ramanlal.ea:86:ballistic}.
+They choose an active site. The parity of our alternating
+heights is shifted by one.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.8cm,y=.65cm,>=latex,font=\small]
+    \draw[ink,very thick] (0,1) -- (1,0) -- (2,1);
+    \draw[sea,very thick] (6,1) -- (7,2) -- (8,1);
+    \foreach \x in {0,2,6,8}{
+    \fill[ink] (\x,1) circle (2pt) node[above=3pt] {$1$};
+    }
+    \fill[clay] (1,0) circle (2pt) node[below=3pt] {$0$};
+    \fill[clay] (7,2) circle (2pt) node[above=3pt] {$2$};
+    \draw[clay,thick,->] (2.6,1) -- (5.4,1)
+    node[midway,above] {$h_i\mapsto h_i+2$};
+    \node at (1,-1.06) {Bond $10$};
+    \node at (7,-1.06) {Bond $01$};
+  \end{tikzpicture}
+  \caption[A single-step move]{
+    Schematic, not data. Our labels for a single-step move,
+    after Meakin and coworkers~\cite[Fig.~2]{meakin.ramanlal.ea:86:ballistic}.
+    Only the middle height changes.}
+  \label{F:single-step}
+\end{figure}
+
+\paragraph*{Exact stationary reference.}
+Write $h_i-h_{i-1}=1-2\eta_i$ for occupations $\eta_i$.
+The uniform law on half-filled configurations is invariant.
+Indeed, each configuration has equally many $10$ and $01$ bonds on
+a ring, so its outgoing and incoming move probabilities balance.
+Under this law a specified bond has probability $L/[4(L-1)]$
+of being $10$. Multiplication by two gives the mean height speed
+per unit $\tau$. The increments are exchangeable signs summing to
+zero, hence have variance one and pairwise covariance $-1/(L-1)$.
+It follows that $\E(h_{i+j}-h_i)^2=j(L-j)/(L-1)$. Averaging over
+ordered pairs gives
+\[
+  \E W^2=\frac{1}{2L}\sum_{j=0}^{L-1}\frac{j(L-j)}{L-1}
+  =\frac{L+1}{12}.
+\]
+
+The calibration targets are the fits of the stationary curves
+$(L+1)/12$ for the mean squared width and $L/[2(L-1)]$ for the speed
+in this clock. In particular, the finite-grid linear fit to the speed
+as a function of $1/L$ has its own intercept and slope. Fit the
+observations by the procedure of Chapter~\ref{S:calibration} before
+comparing the coefficients with the corresponding fits of the curves.
+An analysis that inserts the limiting coefficients would miss this check.
+
+\paragraph*{Imported limit on the line.}
+For the continuous-time totally asymmetric simple exclusion process
+on $\Z$, start with the even sites occupied and use rate-one clocks
+on the bonds. Let $X(t)$ be the position of the particle initially at
+zero. Ferrari and Frings \cite[Sec.~3.3, Eq.~(3.27)]{ferrari.frings:11:finite}
+give the alternating-start limit as $t \to \infty$
+\[
+  \frac{t/2-X(t)}{t^{1/3}}\ \Longrightarrow\ X_{\mathrm{GOE}}/2,
+\]
+where $X_{\mathrm{GOE}}$ has the standard Tracy--Widom GOE law. The equation
+number refers to arXiv \texttt{1104.2129v2}.
+
+To translate this particle statement into our height convention,
+let $J_t$ count crossings from zero to one. For $k\geq1$,
+$J_t \geq k$ exactly when the particle starting at $-2(k-1)$
+has moved at least $2k-1$ steps, since particles cannot overtake.
+Translation by two preserves the initial law, so this displacement
+has the law of $X(t)$. Thus, $h_0(t)=2J_t$ has the law of
+$2\lceil X(t)/2\rceil$. Rounding changes the numerator by at most
+one. Consequently,
+\[
+  \frac{t/2-h_0(t)}{(t/2)^{1/3}}\ \Longrightarrow\ 2^{-2/3}X_{\mathrm{GOE}} .
+\]
+
+\paragraph*{Conditional comparison on the ring.}
+Using the moments of this limit as benchmarks assumes that the ring
+at a fixed number of attempts approximates the growing line and
+that the relevant moments converge. The distributional limit alone
+does not establish either assumption.
+
+The speed $L/[2(L-1)]$ increases with $1/L$. Its positive
+slope calls for a minus sign on the centred height in
+\eqref{E:scale-sign}. Reversing that sign leaves the variance
+unchanged and reverses the skewness.
+
+\section{From a control to a study sample}
+
+Which observations count as repetitions? Heights at two ages
+of one run share a history. When two rings use common random
+draws, estimate the error of a difference from the paired
+differences across independent repetitions. Use independent runs to test
+a prediction and to fit its parameters.
+
+Even the divisor matters. As an arithmetic check, divide
+$25,25,25,29$ by four. The squared deviations from the mean
+sum to $3/4$. The sample variance with divisor three is $1/4$,
+whereas the variance with divisor four is $3/16$. Both divisors
+occur in Chapter~\ref{S:growth}, where the variation between
+runs enters the height distribution.

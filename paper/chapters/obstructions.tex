@@ -1,0 +1,589 @@
+% After the chapter on squares and before the part on predictions.
+\chapter*{Where comparisons fail}
+\markboth{Where comparisons fail}{}
+\addcontentsline{toc}{chapter}{Where comparisons fail}
+% A starred chapter must not inherit the number of the preceding section.
+\begingroup
+\makeatletter
+\let\@currentlabel\@empty
+\label{S:obstructions}
+\makeatother
+\endgroup
+
+In the proof of a bound we often change one thing at a time.
+We move a source one site, replace an old launch, or let the
+circumference grow. Which features of the experiment can we
+safely keep fixed? It can take just two launches to see that a
+comparison has changed the height we are measuring.
+For the idea of collecting such obstructions see our
+book on Stratonovich waves~\cite{chen:26:stratonovich}.
+
+Here are twelve places to try the comparison for yourself.
+The refutations concern questions we pose in this book.
+Each entry ends with the part of the argument we can still use. For a first example, compare
+\ref{S:obs-strip} and~\ref{S:obs-count}. In both cases the
+supported square allows an exact calculation.
+
+\newcounter{obstruction}
+\renewcommand{\theobstruction}{O\arabic{obstruction}}
+\begingroup
+\makeatletter
+\newcommand{\obentry}[2]{%
+\par\def\@currentlabelname{#2}%
+\refstepcounter{obstruction}\label{S:obs-#1}%
+\section*{\theobstruction.\enspace #2}%
+\addcontentsline{toc}{section}{\theobstruction. #2}%
+}
+\makeatother
+\newcommand{\obline}[3]{%
+\par\noindent
+\makebox[2.3em][l]{\ref{S:obs-#1}}%
+\parbox[t]{.81\linewidth}{\raggedright\hyperref[S:obs-#1]{\textbf{#2}}%
+\enspace #3}\hfill
+\makebox[2em][r]{\pageref{S:obs-#1}}\par\medskip
+}
+\newcommand{\obkeep}{%
+\par\medskip\noindent\textbf{What survives.}\enspace\ignorespaces
+}
+\medskip
+{\color{sea}\hrule height .7pt}
+\medskip
+\obline{strip}{Which height?}
+{Follow the extra unit at a neighbour.}
+\obline{count}{The clock.}
+{Let every new footprint meet the last one.}
+\obline{clip}{Clipping.}
+{Try a tilted start and a silent clock.}
+\obline{chords}{The speed.}
+{Join two straight lines by a flat interval.}
+\obline{loss}{Deleting a launch.}
+{Build up one column before its neighbour rings.}
+\obline{distance}{A single profile.}
+{Take a spatial second difference.}
+\obline{centre}{Centring a response.}
+{Move the pin before clipping.}
+\obline{inputs}{The inputs.}
+{Change what is redrawn at one step.}
+\obline{bond}{One bond at the pin.}
+{Read the same increment in both directions.}
+\obline{window}{A fixed count of signs.}
+{Find the other sign that has to change.}
+\obline{tie}{Ties between the searches.}
+{Try to copy two adjacent launches.}
+\obline{transpose}{Changing the rule.}
+{Check one nonsticky update in a reversal.}
+
+\clearpage
+\obentry{strip}{Where does the extra unit go?}
+We test the strip update of Atar, Athreya and Kang~\cite{atar.athreya.ea:01:ballistic}
+and its fixed count counterpart~\cite{mansour.rastegar.ea:19:on}.
+The strip rule~\eqref{E:strip-rule} and the edge-first rule
+for one cell in~\eqref{E:cell-landing} look at the same three
+heights and change only the chosen column. Can we use a
+strip height as the height of that cell?
+
+\medskip
+\noindent\textbf{Refuted by two launches.}
+Start flat on a ring of at least three sites. Launch at $0$,
+then at $1$. The first height at zero is one by either rule.
+The second update at site $1$ gives, in the two rules,
+\[
+  1+\max\{1,0,0\}=2,\qquad
+  \max\{1,0+1,0\}=1 .
+\]
+In the strip a winning neighbour earns the extra unit too.
+See Remark~\ref{R:strip-cell}.
+
+\obkeep
+There is a column we can recover from these strip heights.
+Use the supported square~\eqref{E:sh-square-rule} with the same anchors and clocks.
+If $B_i$ is the strip height at anchor $i$, the height at
+column $i$ is $2\max(B_{i-1},B_i)$ by
+Lemma~\ref{L:rectangle-envelope}.
+
+\obentry{count}{Does a reset give a positive variance rate?}
+After the two sweeps in Lemma~\ref{L:ring-reset} the relative
+profile has forgotten its start. Repeating the sweeps gives
+fresh chances to gain height. Must the variance of a column
+grow linearly in the number of launches?
+Compare the limits discussed in Chapter~\ref{S:saturation}
+for Merlet's maps~\cite{merlet:05:limit} and Braun's graph
+process~\cite{braun:22:on}.
+
+\medskip
+\noindent\textbf{Refuted at fixed count.}
+Use the supported square on three sites. Each new footprint
+meets its predecessor. From zero the last footprint therefore
+has height $2n$ after $n$ launches. Let $K_n$ count the final
+consecutive misses of column zero. The last hit, if any, was
+at launch $n - K_n$. Just one of the three anchors misses zero.
+Thus,
+\[
+  H_3^{[n]}(0)=2(n-K_n),\qquad
+  \mathbb{P}(K_n\ge j)=3^{-j}\quad(1\le j\le n).
+\]
+The limiting variance is three by Lemma~\ref{L:full-gain},
+so its rate per launch is zero.
+
+\obkeep
+At Poisson time the number of launches varies. The count
+alone contributes $L\gamma_L^2$ to the variance rate, here
+$3\cdot2^2$ by~\eqref{E:zero-rate} and~\eqref{E:clock-rates}.
+See Remark~\ref{R:positive-rate} for the horizontal bar as well.
+
+\clearpage
+\obentry{clip}{What changes when we clip?}
+After we subtract the initial tilt, the height difference
+between neighbours has mean zero. A path to the edge gives a place from which to
+measure a lag. Can we cut off large values of the difference,
+or prescribe the lag in advance?
+
+\medskip
+\noindent\textbf{Refuted for the mean.}
+For one cell under E at tilt one, let $\chi_1$ clip to $[-1,1]$.
+Compare $\xi_s(1)=H_s^1(1)-H_s^1(0)-1$ with the difference
+of the clock counts at $1$ and $0$. Both have mean zero.
+The clipped count difference still has mean zero by symmetry.
+
+As in Remark~\ref{R:tilt-clip}, three or more launches in
+$[-3,4]$ cost $O(s^3)$. List each pair of launch sites
+in time order. The pair $(2,1)$
+raises the raw value from one to two, leaving the clipped
+value at one. Only $(1,0)$ changes the clipped value, from
+zero to $-1$. Its probability gives
+\[
+  \E\chi_1(\xi_s(1))=-e^{-8s}s^2/2+O(s^3)=-s^2/2+O(s^3).
+\]
+
+\medskip
+\noindent\textbf{Refuted for the lag.}
+In the search from zero in Remark~\ref{R:fixed-lag}, with
+probability $e^{-T}$ the clock there is silent up to $T$.
+The only reachable site is zero. At every integer lag $\edgelag\ge1$
+behind the right edge $R_T$, the score $Q_T(R_T-\edgelag)$ is then
+$-\infty$.
+
+\obkeep
+Keep the remainder in Lemma~\ref{L:tilt-clip}. For a path use
+the smaller of the proposed lag and the length $R_T - L_T$
+of the reachable interval, as in Lemma~\ref{L:clipped-lag}.
+
+\obentry{chords}{Do strict chords give curvature?}
+The two chords in~\eqref{E:initial-chords} give a moment
+bound on steps. Could we get the second differences in~\eqref{E:curve-condition} from the same comparison?
+
+\medskip
+\noindent\textbf{Refuted for convex functions.}
+Take $f(u)=\max(a_0,a_1+\lambda|u|)$ with $a_0 > a_1$ and
+$\lambda > 0$. Both chords from zero can lie in the flat part.
+In~\eqref{E:tilt-scales} the three arguments approach $a$
+from the right. Eventually they all lie in one affine piece,
+even if $a$ is a corner. The second difference vanishes.
+Remark~\ref{R:chord-curvature} makes no assertion that a jar
+has this speed.
+
+\obkeep
+Use the chords for the fractional moments in
+Lemma~\ref{L:uniform-fractional}. The exponential bound
+in Lemma~\ref{L:exponential-step} has a separate hypothesis.
+
+\clearpage
+\obentry{loss}{How much can a single deletion cost?}
+On the line start flat and follow a winning path to column
+zero at time $t$. If we delete one launch, can we charge the
+loss to the weight of that step? A bound on each loss would
+let us pass from their sum to the sum of their squares.
+The question arises in the method of Benjamini, Kalai and
+Schramm~\cite{benjamini.kalai.ea:03:first} as used in Chapter~\ref{S:sublinear}.
+
+\medskip
+\noindent\textbf{Refuted for one cell under E.}
+Let $e$ be the only arrival at zero. Give column one $m$ arrivals
+before $e$, an event of positive probability for each $m$.
+Use $\omega,\delta_e,d_e^-$ as in~\eqref{E:point-changes}
+of Chapter~\ref{S:sublinear}. For $F=H_t(0)$ the launch
+transmits at least $m$, so
+\[
+  F(\omega)\ge m,\qquad F(\omega-\delta_e)=0,\qquad d_e^-F\ge m .
+\]
+The loss includes a difference of old heights.
+See Remark~\ref{R:loss-cap}.
+
+Restricting the competition to a fixed neighbourhood can
+also change the order. In Remark~\ref{R:local-competition},
+fix $R\ge2$ and a dyadic level $r\ge8$. Keeping competitors
+only out to $R$ gives a contribution bounded below by a
+positive multiple of $t$ in~\eqref{E:local-competition}.
+The full term stays bounded by~\eqref{E:winning-bounds}.
+
+\obkeep
+Lemma~\ref{L:loss-mass} controls the sum in mean. For a jar
+with positive interacting mass the large-loss condition
+\eqref{E:large-loss-condition} would give sublinear variance
+by Lemma~\ref{L:loss-reduction}.
+
+\obentry{distance}{Can a variance be a mean distance?}
+In Section~\ref{S:step-motion} a unit step has a position.
+Could the variance at $x$ equal a positive multiple of the
+mean distance to a random position, up to an affine function?
+The model for this question is the current identity of
+Bal\'azs and Sepp\"al\"ainen~\cite[Corollary~2.4]{balazs.seppalainen:07:exact},
+restated by Bal\'azs, Komj\'athy and Sepp\"al\"ainen
+\cite[Section~2.5]{balazs.komjathy.ea:12:microscopic}.
+
+\medskip
+\noindent\textbf{Refuted for one-cell E at short times.}
+Take a spatially stationary invariant gradient law with finite
+second bond moment and pin the initial height at zero.
+For integrable $Q$ and $c > 0$, $a+bx+c\E|Q-x|$ is convex in $x$.
+Yet for $V_t(x)=\Var\pinheight_t(x)$,
+\[
+  V_t(2)-2V_t(1)+V_t(0)=2\operatorname{Cov}(G_1(t),G_0(0))<0
+\]
+at $t = 0$ and for all sufficiently small $t > 0$. The equality
+is Lemma~\ref{L:current-covariance} and the strict sign follows
+from Remark~\ref{R:excess-identity}.
+
+\obkeep
+For two ordered profiles one can count the excess units.
+The distance in~\eqref{E:excess-count} gives the mean absolute
+height difference after multiplication by the difference
+of the two slopes.
+
+\clearpage
+\obentry{centre}{Can we centre the response?}
+Start with the ring of Lemma~\ref{L:past-letter}. Pin the
+height at zero and put $T_N=h(N)+h(-N)$. Reveal the past
+launch sites $Z_j$ one at a time, newest first. Clip before
+taking the conditional expectation,
+\[
+  T=\max(-b,\min(T_N,b)),\qquad M_j=\E[T\mid Z_1,\ldots,Z_j].
+\]
+Redraw just $Z_j$, as indicated by a superscript $(j)$.
+In~\eqref{E:past-response} the response at $i$ is
+\[
+  A(i)=\E\left[\sum_{j\ge1}(M_j-M_j^{(j)})_+
+  (h(i)-h^{(j)}(i))\,\middle|\,h\right].
+\]
+For two sites on the same side, write
+$A_{i_0,i_1}=A(\pm i_1)-A(\pm i_0)$ and $\armlength=i_1-i_0$ with $0 \le i_0 < i_1$.
+In~\eqref{E:past-one-sided} we pay only for the part above
+$C\armlength$. Could we instead bound the mean by $C\armlength$ and
+the variance by $C\armlength^{5/3}$?
+
+\medskip
+\noindent\textbf{Refuted in the presence of diffusive spatial
+variance.}
+Keep the uniformities of Remark~\ref{R:past-chain}. The pair
+of bounds gives $\Var T_n=O(n^{5/6})$ in every local limit.
+The proof there moves the pin to $jn$ and sums with weights
+$(1-|j|/k)_+$. The height terms telescope to $T_{kn}/k$
+before normalization. For a finite clip the left side of~\eqref{E:past-pin} is a covariance.
+
+Suppose $h(n)/n\to u$ in $L^1$. Put $X_k=2^{-k}h(2^kn)$.
+For $r=2^kn$ translate the pin to $r$. Then
+\[
+  X_k-X_{k+1}
+  =2^{-k-1}\bigl(2h(r)-h(2r)-h(0)\bigr)
+  \stackrel{\rm law}= -2^{-k-1}T_r .
+\]
+As $\E T_r=0$, the $L^2$ norms are bounded by
+$C n^{5/12}2^{-7k/12}$. The sum of the differences therefore
+converges in $L^2$. Its $L^1$ limit is $h(n)-nu$, so
+\[
+  \|h(n)-nu\|_2\le C n^{5/12},\qquad \Var h(n)=O(n^{5/6}).
+\]
+This excludes even a positive lower limit of $\Var h(n)/n$.
+For one-cell E at zero tilt Proposition~\ref{P:fixed-zero}
+gives such a lower limit. Thus, the pair of bounds fails there.
+
+\obkeep
+The sum over dyadic intervals at the start of
+Remark~\ref{R:past-chain} uses only the upper excess in~\eqref{E:past-one-sided}. The centred estimate would suffice
+for that step. The converse is not needed.
+
+\clearpage
+\obentry{inputs}{What is redrawn?}
+The response depends on which independent variables we reveal.
+Could we tell whether \eqref{E:past-one-sided} holds just by
+watching the stationary path? Would it help to know the sign
+of every insertion?
+The current bound of Bal\'azs and Sepp\"al\"ainen
+\cite[Corollary~2.3]{balazs.seppalainen:10:order} concerns the law of the process.
+
+\medskip
+\noindent\textbf{Our comparison, stated without proof.}
+At half filling in sign exclusion, reveal the newest $L$
+launches first, from newest to oldest. Remark~\ref{R:past-inputs}
+compares two ways to draw the preceding state. With independent
+uniforms revealed in bond order, put the plus signs at the lowest
+ranks. Redrawing one input at a time gives the bound.
+If the older launch sequence forms a single input in
+place of those uniforms, the bound fails.
+
+The state and the newest $L$ launches have the same joint law
+in both cases. Grouping the older sites even preserves the law
+of the whole path.
+
+\medskip
+\noindent\textbf{Refuted for insertion sign.}
+Here is a separate example on $L\ge6$ sites. At a uniform site
+$i$ set $H_i\gets\max(H_i,H_{i-1}+1)$. An insertion can only
+raise the unpinned output. Use the stationary gradients
+\[
+  G_i=H_{i+1}-H_i=1-L\mathbf1_{\{i=J\}},
+  \qquad J\ \hbox{uniform on }C_L .
+\]
+Indeed, only the launch at $J + 1$ changes the heights. It adds
+$L$ there and moves $J$ one step to the right. The mean gain
+at the chosen site is one. The word $1,\ldots,L-1$ sends every
+$J$ to $L - 1$. The geometric wait for this word and boundedness
+at fixed width justify the exchange of Lemma~\ref{L:past-letter}.
+
+Pin at zero, take $N = b = 1$ and read the bond to the left.
+The height and the clipped variable are
+\[
+  h(-1)=L\mathbf1_{\{J=L-1\}}-1,\qquad
+  T=\mathbf1_{\{J=L-1\}}-\mathbf1_{\{J=0\}} .
+\]
+Write $D=\{J=L-1\}$. Off $D$ the height $h(-1)$ is minimal,
+so $A(-1)\le0$. Thus,
+\[
+  1=\operatorname{Cov}(h(-1),T)=\E A(-1)
+  \le L^{-1}\E[A(-1)\mid D].
+\]
+Apply Jensen's inequality on $D$. For each fixed $C\ge0$,
+\[
+  \E[(A(-1)-C)_+^2]\ge (L-C)_+^2/L\longrightarrow\infty .
+\]
+The arm has length one.
+
+\obkeep
+Specify the independent inputs in the test.
+The last example allows zero jumps and one bond carries the
+entire deficit. It tests the inference from the sign alone.
+
+\clearpage
+\obentry{bond}{Can we at least bound one bond?}
+Use individual launch sites, newest first. Put $i_0 = 0$, $i_1 = 1$
+in~\eqref{E:past-one-sided}. The estimate would give
+$\|(A(\pm1))_+\|_2\le C+\sqrt C$. How much could we
+relax this bound and still encounter a contradiction?
+
+\medskip
+\noindent\textbf{Refuted for stationary sign exclusion.}
+Use a uniform word with a fixed number of plus signs on each
+ring and a limiting plus density $0 < \rho < 1$. A launch at $z$
+sorts the two signs on bonds $z-1,z$ in increasing order.
+By Proposition~\ref{P:unit-obstruction}, even
+\[
+  \E[(A(1))_+]+\E[(A(-1))_+]\le K
+\]
+cannot hold with one constant $K$, eventually in width at
+each fixed $N, b$.
+
+\medskip
+\noindent\textbf{Conditional for one-cell E.}
+Suppose the zero-tilt ring laws have a local limit point on
+the chosen sequence satisfying \bookcond{H2} at zero.
+Hypothesis~\ref{H:past-one-sided} and the unit test
+\hyperref[H:unit-response]{$(U_\testorder)$} of Hypothesis~\ref{H:unit-response} for
+$4/3\le \testorder\le2$ then fail on that sequence. Here $\testorder$ denotes
+the moment exponent in the unit test. Under \bookcond{H2} on the interval $I$, this
+holds on every sequence.
+
+\medskip
+\noindent\emph{Where the contradiction comes from.}
+Read the bond from its two ends. The readings are $G_0$ and
+$-G_0$. For $f(y)=y_+^2/2$ write
+$D(y,y')=f(y')-f(y)-f'(y)(y'-y)$. Since $f(y)+f(-y)=y^2/2$,
+\[
+  D(y,y')+D(-y,-y')=\tfrac12(y'-y)^2.
+\]
+Both terms are nonnegative. In the proof of
+Proposition~\ref{P:unit-obstruction} we first let the width
+grow. We then remove the clip on the height sum and the
+cap on $f'$, in that order.
+
+Write $e_i(z)$ for the mean absolute effect at $i$ of one
+insertion at $z$. At pin $x$ the weight is
+$[2e_x(z)-e_{x+N}(z)-e_{x-N}(z)]_+$.
+Use the smaller of the weights at $x=0,1$ before letting
+$N$ grow. Under the bound being refuted the proof gives
+\[
+  \int_0^\infty\E\sum_z|e_1(z)^2-e_0(z)^2|\,dt<\infty .
+\]
+
+Why does this force sublinear variance? In the variance identity
+on the line, use $(a-b)^2\le|a^2-b^2|$ for $a,b\ge0$,
+telescope and translate. The integrand for $\Var h(m)/m$ satisfies
+\[
+  \frac1m\E\sum_z(e_m(z)-e_0(z))^2
+  \le\E\sum_z|e_1(z)^2-e_0(z)^2|.
+\]
+At fixed $t$ the left side tends to zero by the uniform bound
+on $\sum_z e_i(z)$. Dominated convergence gives
+$\Var h(m)=o(m)$. For independent signs the variance is
+$4m\rho(1-\rho)$. For one-cell E under the stated assumption
+it is $m\chi_0+O(1)$ with $\chi_0>0$.
+
+\obkeep
+Proposition~\ref{P:unit-increments} is still an implication.
+The argument above gives no unconditional failure for
+one-cell E and does not treat $1<\testorder<4/3$ for that rule.
+
+\clearpage
+\obentry{window}{Where must the extra sign go?}
+On the line start with independent signs of mean $u$, $-1 < u < 1$,
+as in Lemma~\ref{L:exclusion-check}. In \bookcond{H2} of
+Section~\ref{S:two-thirds}, weight the law by the negative or
+positive part of $G(0)-u$ and normalize. This forces a minus
+or a plus at zero. Keep all other signs identical. The total
+discrepancy is two, all of it at zero. Could we bound the same
+cost uniformly on a ring with a fixed number of plus signs?
+The pair on the line is that of Ferrari and Fontes
+\cite{ferrari.fontes:94:current}, as described in Chapter~\ref{S:discrepancy}.
+
+\medskip
+\noindent\textbf{Refuted for the whole ring.}
+Place $k$ plus signs uniformly on $L$ sites, with $L\ge6$
+and $0 < k < L$. Centre at $2k/L-1$. The two biases again
+condition on the sign at zero. Couple the resulting configurations
+$G^-,G^+$ and write $D_i=|G^+(i)-G^-(i)|$. On the window
+$\sitewindow=[-r,r]$ of integer sites, $1 \le r < L/2$, put
+\[
+  \Delta=\sum_{i\in \sitewindow}D_i,\qquad B=\sum_{i\in \sitewindow}|i|D_i .
+\]
+The minimum over couplings of these two laws is
+\[
+  \min \E(\Delta^3+B)
+  =8+\frac{112r}{L-1}+\frac{2r(r+1)}{L-1}.
+\]
+
+\noindent\emph{Proof.}
+Away from zero the two probabilities of a plus are $k/(L-1)$
+and $(k-1)/(L-1)$. At each such site any coupling must therefore
+disagree with probability at least $1/(L-1)$.
+Let $Z$ count disagreements in $\sitewindow$ away from zero. Then
+\[
+  \Delta^3=8(1+Z)^3\ge8+56Z,\qquad
+  \E Z\ge\frac{2r}{L-1},\qquad
+  \E B\ge\frac{4}{L-1}\sum_{i=1}^r i .
+\]
+Start with the minus law. Swap the sign at zero with a uniformly
+chosen plus. By symmetry the result has the plus law and the
+partner is uniform over the other $L - 1$ sites. Now $Z$ is zero
+or one, and the swap attains all three bounds.\hfill\(\square\)
+
+\obkeep
+At fixed $r$ the minimum tends to eight as $L$ grows.
+For odd $L=2r+1$ the distance term alone costs at least $r + 1$.
+A fixed window can miss the compensating change. The example
+concerns the sign laws only.
+
+\clearpage
+\obentry{tie}{Which way should a tie go?}
+With one cell, a tie between the two sources can be given
+to the left. This keeps the left sites together and the
+right sites together in the search of
+Lemma~\ref{L:power-competition}. To insert an extra clock,
+copy a left launch at its old anchor and a right launch one
+place to the right. Can we use the same tie rule for a piece
+that covers several columns?
+For the extra clock at full stickiness see Section~25 of
+the draft~\cite{ballistic-kpz:26:draft} and Section~\ref{S:intro-open}.
+
+\medskip
+\noindent\textbf{Refuted by two anchors.}
+Use the scores in Remark~\ref{R:jar-tie}. The cut is zero.
+Site $0$ has score $0$ and site $1$ has score $1$.
+All other sites have score $-\infty$. Take the piece
+\texttt{lj.04} in Figure~\ref{F:catalogue}, with tops
+$(\piecetop_0,\piecetop_1,\piecetop_2)=(1,0,0)$.
+
+\medskip
+\noindent\emph{Proof.}
+At anchor $a$, a site $y$ in the footprint offers the
+departure score $P_y+\piecetop_{y-a}$ in~\eqref{E:jar-offer}.
+Both sites with finite scores belong to both footprints below.
+The cut places site $0$ on the left and site $1$ on the right.
+Read the rows as two possible choices of the next letter.
+\par\medskip
+\begingroup
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ccccc@{}}
+  Anchor & Left & Right & With left priority & Copy at\\
+  \hline
+  $-1$ & $0 + 0$ & $1 + 0$ & right & $0$\\
+  $0$ & $0 + 1$ & $1 + 0$ & left & $0$\\
+\end{tabular}\par
+\endgroup
+\medskip
+\noindent Anchor $-1$ has to move to $0$. Left priority keeps
+anchor $0$ where it is. Both letters would go to the same
+anchor, so this cannot be the desired reassignment.\hfill\(\square\)
+
+\obkeep
+Use the threshold of Lemma~\ref{L:jar-cut} for this
+mark. The first strict right win is at $-1$, so $r_g = -1$.
+Assign the tie at zero to the right as well. The copies now go
+to $0, 1$, leaving $-1$ for the extra letter. This is the rule
+used in Lemma~\ref{L:jar-gap}.
+
+The integer scores matter. Change just the score at site $1$
+to $1/2$. In the same order, left then right, the offers are
+\[
+  0<1/2\quad\text{at }-1,\qquad 1>1/2\quad\text{at }0 .
+\]
+There is no tie to settle. These examples test the local
+copying rule on the stated scores.
+
+\clearpage
+\obentry{transpose}{What happens at a nonsticky launch?}
+For one cell put
+\[
+  (Ch)(j)=\max\{h(j)+1,h(j-1),h(j+1)\}.
+\]
+For a sticky launch at $i$, write $U_i$ for the update.
+The identity $CU_i=U_i^{\mathsf{T}}C$ of Section~6 of the
+all-sticky draft~\cite{ballistic-kpz:26:draft} allows us to move
+$C$ through a succession of sticky updates
+(Remark~\ref{R:sticky-reversal}). The transpose is
+taken in the algebra of maxima and sums. When a launch is
+nonsticky its update is diagonal. Does the same identity hold
+for this update?
+
+\medskip
+\noindent\textbf{Refuted for a mixture.}
+At a nonsticky launch at zero the map $S_0$ adds one at zero
+and leaves the rest alone. It is its own transpose.
+Take $h(0)=2$ and $h(j)=0$ elsewhere as in
+Remark~\ref{R:sticky-reversal}. Look at site one.
+\[
+  \begin{aligned}
+    (CS_0h)(1)&=\max\{1,3,0\}=3,\\
+    (S_0^{\mathsf{T}}Ch)(1)&=\max\{1,2,0\}=2 .
+  \end{aligned}
+\]
+In the first order the extra unit at zero reaches site one.
+In the second it stays at zero. Thus the two orders of
+composition can give different heights at a nonsticky launch.
+
+\obkeep
+One can still transpose the individual updates in reverse
+order. In the backwards search a nonsticky launch at the
+current site gives the path one point and no choice of
+where to go. At a sticky launch the path can also move
+one step to either side, earning zero for the move.
+
+\bigskip
+\noindent\textbf{Return to the variance.}
+Theorem~\ref{T:tt-order} gives the same variance order
+for every fixed $0<\alpha\le1$ from a flat start on the line.
+This includes both the mixture and the all-sticky model.
+Theorem~\ref{T:goe-flat} gives the limiting law at one
+column for each fixed positive fraction. Can measurements on
+a ring predict the scale of this law on the line? This is the
+question of Chapter~\ref{S:prediction}.
+\endgroup

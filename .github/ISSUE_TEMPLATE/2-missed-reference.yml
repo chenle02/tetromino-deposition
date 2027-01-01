@@ -1,0 +1,19 @@
+name: A missed reference, or credit
+description: We overlooked a work, or described it inaccurately or less generously than it deserves.
+title: "[credit] "
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: Which work?
+      description: Authors, title, and a link or DOI. Your own work is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: What should the book say, and where?
+      description: The result or section it belongs to, and what is missing or wrong in our account.
+  - type: markdown
+    attributes:
+      value: Thank you. We will gladly correct the account in the next version.

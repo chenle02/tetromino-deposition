@@ -1,0 +1,54 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,thick,>=latex]
+    \node at (2,5.69) {\textbf{From a single seed}};
+    \node at (9.25,5.69) {\textbf{First passage}};
+    \foreach \x/\i in {0/-1,1.3/0,2.6/1,3.9/2}{
+    \draw[gray!65,thin] (\x,0) -- (\x,4.8);
+    \node[below] at (\x,-.41) {$\i$};
+    }
+    \foreach \k/\t in {0/0,1/t_1,2/t_2,3/t_3,4/t_4}{
+    \node[left] at (-.44,1.2*\k) {$\t$};
+    }
+    \draw[sea,very thick,->] (1.3,.28) -- (1.3,.91);
+    \draw[sea,very thick,->] (1.52,1.4) -- (2.38,2.2);
+    \draw[sea,very thick,->] (2.6,2.68) -- (2.6,3.31);
+    \foreach \x/\y/\v in {1/0/0,1/1/1,2/2/1,2/3/5}{
+    \node[draw,circle,fill=sea!12,minimum size=.55cm,inner sep=1pt] at (1.3*\x,1.2*\y) {$\v$};
+    }
+    \foreach \x/\y/\v in {0/1/0,2/1/0,0/2/1,1/2/2,0/3/1,1/3/2,0/4/1,1/4/5,2/4/6,3/4/5}{
+    \node[fill=white] at (1.3*\x,1.2*\y) {$\v$};
+    }
+    \node at (1.95,-1.28) {Site};
+    \draw[->] (6.38,0) -- (12.1,0) node[right] {$s$};
+    \draw[->] (6.38,0) -- (6.38,5.11) node[left] {$M_s$};
+    \foreach \k in {1,...,6}{
+    \draw (6.3,.76*\k) -- ++(.16,0);
+    \node[left] at (6.3,.76*\k) {$\k$};
+    }
+    \foreach \k in {1,...,4}{
+    \draw (6.38+1.2*\k,-.08) -- ++(0,.16);
+    \node[below] at (6.38+1.2*\k,-.12) {$t_\k$};
+    }
+    \foreach \k in {3,4,5}{
+    \draw[gray,densely dashed] (6.48,.76*\k) -- (9.98,.76*\k);
+    }
+    \draw[gray,densely dashed] (9.98,0) -- (9.98,3.8);
+    \foreach \k/\v in {0/0,1/1,2/2,3/5,4/6}{
+    \draw[sea,very thick] (6.38+1.2*\k,.76*\v) -- ++(1.2,0);
+    \fill (6.38+1.2*\k,.76*\v) circle (2pt);
+    }
+    \foreach \k/\v in {1/0,2/1,3/2,4/5}{
+    \draw[fill=white] (6.38+1.2*\k,.76*\v) circle (2pt);
+    }
+    \node at (9.25,-1.28) {$T_3=T_4=T_5=t_3$};
+  \end{tikzpicture}
+  \caption[Three levels reached at the same launch]{Overshoot in Lemma~\ref{L:passage-spacings}. On six sites
+    apply the transposed updates at $0, 0, 1, 1$. Use one-cell E except
+    at $t_3$, when an upright bar under S adds four. The left panel
+    gives the finite entries of $\eta$ and a path attaining $5$.
+    The right panel gives their maximum. Filled dots include the
+    launch and open dots give the left limits. We illustrate
+    the adaptation of Sudijono's spacing argument~\cite[Lemma~5.1]{sudijono:26:linear}.}
+  \label{F:passage-overshoot}
+\end{figure}

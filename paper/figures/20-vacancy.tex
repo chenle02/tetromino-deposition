@@ -1,0 +1,37 @@
+% Chapter 20, the first lines of E:sh-vacancy-2 and E:sh-bar-price-I7a.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \offset/\piece/\q/\winner/\value/\hole/\price in
+    {0/Square/1/A/1/5/{7/8},6.95/Bar/{3/4}/B/{7/8}/3/{3/4}}{
+    \begin{scope}[xshift=\offset cm]
+      \node at (3,2.85) {\strut\piece, move $\q$};
+      \foreach \x/\site in {1/{z-1},3/z,5/{z+1}}{
+      \node at (\x,2.12) {$\site$};
+      \draw[gray,densely dotted] (\x,1.72) -- (\x,-.5);
+      }
+      \foreach \x/\lab/\val in {3/A/1,5/\winner/{\value}}{
+      \draw[fill=white] (\x-.88,.94) rectangle (\x+.88,1.72);
+      \node at (\x,1.33) {$(\lab,\val)$};
+      }
+      \draw[->,thick] (3,.94) -- (1,-.48);
+      \draw[->,thick] (5,.94) -- (8-\hole,-.48);
+      \draw[fill=white] (.12,-1.28) rectangle (1.88,-.5);
+      \node at (1,-.89) {$(A,1)$};
+      \draw[fill=white] (8-\hole-.88,-1.28) rectangle (8-\hole+.88,-.5);
+      \node at (8-\hole,-.89) {$(\winner,\value)$};
+      \draw[fill=sea!10,dashed,thick] (\hole-.88,-1.28) rectangle (\hole+.88,-.5);
+      \node at (\hole,-.89) {$-\infty$};
+      \node[below] at (\hole,-1.36) {$q_z=\price$};
+    \end{scope}
+    }
+  \end{tikzpicture}
+  \caption[How the move reward changes the vacancy]{%
+    Insert at $j = z$ with left offer $0$ and right offer $7/8$.
+    The top row gives the winning list and score at $z$ and
+    $z + 1$ after the update.
+    Move the entries labelled $A$ one site left. The dashed box
+    shows the vacancy and $q_z$ the offer to restore there.
+    Compare \eqref{E:sh-vacancy-2} with~\eqref{E:sh-bar-price-I7a}.}
+  \label{F:sh-vacancy}
+\end{figure}

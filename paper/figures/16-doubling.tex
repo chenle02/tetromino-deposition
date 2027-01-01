@@ -1,0 +1,37 @@
+% two-thirds-chapter.tex, after the proof of T:tt-order.
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \hypersetup{linkcolor=black}
+    \node[align=center] at (6.28,1.64)
+    {Gaussian input of slope $\gaussslope$\\[3pt]
+    $\displaystyle\mathcal{R}(t)
+    =\left.\frac{d^2}{d\gaussslope^2}
+    \E(\mathcal{H}_{0,t}(\gausswalk+\gaussslope\,\cdot))_0\right|_{\gaussslope=0}$};
+    \node[align=center] at (2.8,-.16) {Doubling, Lemma~\ref{L:tt-double}\\[4pt]
+    $\big|\mathcal{R}(2t)-2\mathcal{R}(t)\big|\le Ct^{-\delta}b(t)^3$};
+    \node[align=center] at (9.75,-.16) {Slope, Lemma~\ref{L:tt-curvature}\\[4pt]
+    $c b(t)^3\le\mathcal{R}(t)\le C b(t)^3$};
+    \node[draw,align=center,inner sep=6pt] (relative) at (6.28,-1.96)
+    {$\displaystyle
+    \left|\frac{\mathcal{R}(2t)}{2\mathcal{R}(t)}-1\right|\le Ct^{-\delta}$};
+    \draw[->] (2.8,-.92) -- (2.8,-1.96) -- (relative.west);
+    \draw[->] (9.75,-.92) -- (9.75,-1.96) -- (relative.east);
+    \draw[->,thick] (6.28,-2.74) -- node[midway,right] {sum at $t=2^j$} (6.28,-3.9);
+    \node at (6.28,-4.29)
+    {$\mathcal{R}(2^j)/2^j$ has a finite positive limit};
+    \draw[->] (6.28,-4.71) -- (6.28,-5.32) -- (2,-5.32) -- (2,-6.28);
+    \node at (2,-6.73) {$b(2^j)^3\asymp 2^j$};
+    \draw[->] (3.26,-6.73) -- node[midway,above] {\eqref{E:fixed-ratios}} (5.2,-6.73);
+    \node at (6.28,-6.73) {$b(t)^3\asymp t$};
+    \draw[->] (7.36,-6.73) -- node[midway,above] {Thm.~\ref{T:fixed-comparison}} (9.26,-6.73);
+    \node[very thick,draw=sea,fill=sea!9,inner sep=5pt] at (10.85,-6.73)
+    {$\cellvar(t)\asymp t^{2/3}$};
+  \end{tikzpicture}
+  \caption[\hspace{.5em}From doubling to the variance exponent]{%
+    Our diagram of the last step of Theorem~\ref{T:tt-order}.
+    For the dyadic sum of log ratios we follow Section~39 of
+    the draft~\cite{ballistic-kpz:26:draft}. The last row gives the variance order
+    from the flat start at all large real times.}
+  \label{F:tt-doubling}
+\end{figure}

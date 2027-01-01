@@ -1,0 +1,38 @@
+% Chapter 20, the two contact rules in T:sh-order.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.51cm,y=.51cm,>=latex]
+    \foreach \x/\name/\q in {0/{Supported square}/1,13/{Upright bar}/{3/4}}{
+    \begin{scope}[xshift=\x*.51cm]
+      \node at (0,8.08) {\strut\name};
+      \draw[thick] (-3.75,0) -- (3.75,0);
+      \node[below] at (0,-.16) {$y$};
+      \node at (0,-2.05) {\strut stay $1$,\qquad move $\q$};
+    \end{scope}
+    }
+    \draw[fill=gray!15] (-1.5,0) rectangle (.5,2);
+    \draw (-.5,0) -- (-.5,2) (-1.5,1) -- (.5,1);
+    \draw[very thick,fill=sea!17] (-.5,2) rectangle (1.5,4);
+    \draw (.5,2) -- (.5,4) (-.5,3) -- (1.5,3);
+    \draw[sea,line width=1.95pt] (-.5,2) -- (.5,2);
+    \draw[densely dotted] (.5,2) -- (2.75,2) (1.5,4) -- (2.75,4);
+    \draw[<->] (2.6,2) -- node[right] {$2$ cells} (2.6,4);
+    \draw[fill=gray!15] (11.5,0) rectangle (12.5,4);
+    \draw[very thick,fill=sea!17] (12.5,3) rectangle (13.5,7);
+    \foreach \i in {1,2,3}{
+    \draw (11.5,\i) -- (12.5,\i);
+    \draw (12.5,\i+3) -- (13.5,\i+3);
+    }
+    \draw[sea,line width=1.95pt] (12.5,3) -- (12.5,4);
+    \draw[densely dotted] (12.5,4) -- (15.75,4) (13.5,7) -- (15.75,7);
+    \draw[<->] (15.6,4) -- node[right] {$3$ cells} (15.6,7);
+  \end{tikzpicture}
+  \caption[What a move earns for the two pieces]{%
+    The heavy edge marks contact with the piece on the left.
+    A square at $y$ gains two cells over the supporting square.
+    With anchor heights $F_t$ in units of two cells,
+    $H_t(y)=2\max(F_t(y-1),F_t(y))$. For the bar at $y$ the
+    gain over its neighbour is three cells, worth $3/4$ in
+    units of four cells.}
+  \label{F:sh-rewards}
+\end{figure}

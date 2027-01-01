@@ -1,0 +1,54 @@
+% power.tex, after the proof of L:power-competition.
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex,
+    path/.style={draw=sea,line width=1.6pt},
+    stay/.style={circle,draw=black,fill=white,inner sep=2.3pt},
+    jump/.style={circle,draw=black,fill=black,inner sep=2.3pt}]
+    \node at (2.5,1.48) {\textbf{Sources one site apart}};
+    \node at (9.45,1.48) {\textbf{Sources two sites apart}};
+    \foreach \x/\i in {1.3/0,3.7/1,7.1/0,9.45/1,11.8/2}{
+    \node at (\x,.75) {site $\i$};
+    \draw[gray,dashed] (\x,.39) -- (\x,-5.53);
+    }
+    \draw[->] (-.08,0) -- (-.08,-5.45)
+    node[midway,above,rotate=90] {backward time $r$};
+    \foreach \x in {1.3,7.1} \node[fill=white] at (\x,0) {$0$};
+    \foreach \x in {3.7,11.8} \node[fill=white] at (\x,0) {$1/2$};
+    \node[fill=white] at (9.45,0) {$-\infty$};
+    \draw[thick,dashed] (3.7,-.25) -- (3.7,-.82);
+    \draw[path,->] (1.3,-.25) -- (1.3,-.82) -- (3.63,-.82);
+    \draw[path] (3.7,-.82) -- (3.7,-5.38);
+    \node[jump] at (1.3,-.82) {};
+    \node[anchor=west] at (3.78,-.82) {meet};
+    \draw[path,->] (7.1,-.25) -- (7.1,-.82) -- (9.38,-.82);
+    \node[jump] at (7.1,-.82) {};
+    \draw[path,->] (9.45,-.82) -- (9.45,-3.64) -- (11.73,-3.64);
+    \draw[path] (11.8,-3.64) -- (11.8,-5.38);
+    \foreach \y in {-1.4,-1.96,-2.52,-3.08}
+    \node[stay] at (9.45,\y) {};
+    \node[jump] at (9.45,-3.64) {};
+    \draw[thin] (9.03,-1.28) -- (8.85,-1.28) -- (8.85,-3.76) -- (9.03,-3.76);
+    \node[anchor=east,align=right,fill=white] at (8.74,-2.52)
+    {extra clock\\four stays\\one step};
+    \foreach \y in {-4.27,-4.91}{
+    \draw[gray,dashed] (3.7,\y) -- (11.8,\y);
+    \foreach \x in {3.7,11.8} \node[stay] at (\x,\y) {};
+    }
+    \node[fill=white] at (7.75,-4.59) {copied launches};
+    \node[anchor=north] at (2.5,-5.55) {best score $2+1/2$};
+    \node[anchor=north] at (9.45,-5.55) {displayed path earns $6$};
+  \end{tikzpicture}
+  \caption[A meeting and five ticks of the extra clock]{%
+    Section~25 of the all-sticky draft~\cite{ballistic-kpz:26:draft} gives
+    the extra clock of Lemma~\ref{L:power-competition} at $\alpha = 1$.
+    See Section~\ref{S:intro-open} for the relation of the two accounts.
+    Take $\alpha = 1$ and price $1/2$. Read downwards in backward time.
+    A filled dot marks a step, an open dot a stay for one.
+    On the left the launches are at $0, 1, 1$. The paths from the
+    two sources meet at site $1$. On the right the path from zero
+    visits the vacancy, earns four there and steps to site $2$
+    in time for the two copied launches. There are no other
+    launches in reach.}
+  \label{F:power-meeting}
+\end{figure}

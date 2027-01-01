@@ -1,0 +1,799 @@
+%
+\chapter*{Checks by statement}
+\markboth{Checks by statement}{}
+\addcontentsline{toc}{chapter}{Checks by statement}
+\begingroup
+\newcommand{\checklink}[1]{\hyperlink{record-#1}{#1}}
+\newcommand{\checkcell}[2]{\makebox[#1\linewidth][c]{#2}}
+\newcommand{\checktwo}[2]{\raisebox{-.46\baselineskip}{\shortstack[c]{#1\\#2}}}
+\newcommand{\checkline}[8]{%
+\par\noindent\makebox[.110\linewidth][l]{#1}%
+\makebox[.280\linewidth][l]{#2}%
+\checkcell{.122}{#3}\checkcell{.122}{#4}\checkcell{.093}{#5}%
+\checkcell{.093}{#6}\checkcell{.093}{#7}\checkcell{.086}{#8}\par}
+\newcommand{\checkrow}[7]{%
+\checkline{\ref{#1}}{\footnotesize\texttt{#1}}{#2}{#3}{#4}{#5}{#6}{#7}}
+\newcommand{\checkhead}[1]{%
+\par\noindent{\large\bfseries\color{ink}#1}\par\smallskip
+\begingroup\bfseries
+\checkline{No.}{Label}{Claim}{Proof}{Indep.}{Reply}{Text}{Human}
+\endgroup
+\hrule\smallskip}
+\newcommand{\recordpair}[3]{%
+\makebox[.183\linewidth]{\hypertarget{record-#1}{#2}\hfil\texttt{#3}}}
+\small
+\setlength{\parindent}{0pt}
+The first column gives the numbers in this book of the statements
+and obstructions at revision \texttt{f0a6f1f}. The other links
+lead to the key below for the reports by language models.
+
+\smallskip
+\textbf{Claim} records a check of the statement or its source version.
+\textbf{Proof} records the reviewer's reading of the argument.
+\textbf{Indep.} records a derivation before the reviewer saw the proof.
+A star\textsuperscript{*} in either of these last two columns marks
+a reading or derivation of a specified part.
+\textbf{Reply} records a response or a checked revision.
+\textbf{Text} records a comparison of versions by the reviewer
+(\textsuperscript{r}) or by a helper (unmarked).
+\textbf{Human} requires a record of a human reading the item.
+This column is empty throughout.
+
+\smallskip
+A check applies to the cited text and may record an objection.
+The statement here may have changed since then. A blank
+makes no claim. A lettered lemma needs its own mention in the report.
+
+\medskip
+{\large\bfseries\color{ink}Review records}\par\smallskip
+Each pair gives a report and its last revision as of \texttt{f0a6f1f}.
+Numbers refer to the R series. A superscript on 131 gives the
+first addendum cited. B marks a chapter reading. B04s covers
+Section~4.7 at \texttt{f0a6f1f} and BD the chapter on discrepancies.\par\medskip
+\setlength{\parskip}{0pt}
+\recordpair{001}{R-001}{c7e1b42}\hfill\recordpair{028}{R-028}{5438e65}\hfill\recordpair{102}{R-102}{830a90d}\hfill\recordpair{163}{R-163}{c538658}\hfill\recordpair{253}{R-253}{0a34ba5}\par
+\recordpair{002}{R-002}{2ac4be9}\hfill\recordpair{030}{R-030}{6a44208}\hfill\recordpair{103}{R-103}{4a3d8da}\hfill\recordpair{164}{R-164}{5b1a01e}\hfill\recordpair{256}{R-256}{b44eecc}\par
+\recordpair{003}{R-003}{c73301c}\hfill\recordpair{031}{R-031}{6a44208}\hfill\recordpair{104}{R-104}{211c462}\hfill\recordpair{166}{R-166}{0714623}\hfill\recordpair{260}{R-260}{54125f2}\par
+\recordpair{004}{R-004}{f8f2d9a}\hfill\recordpair{032}{R-032}{ccd2eca}\hfill\recordpair{105}{R-105}{e03e611}\hfill\recordpair{167}{R-167}{dc883e8}\hfill\recordpair{262}{R-262}{af92a51}\par
+\recordpair{005}{R-005}{a9879c5}\hfill\recordpair{034}{R-034}{2552421}\hfill\recordpair{106}{R-106}{435ddcf}\hfill\recordpair{169}{R-169}{60455bc}\hfill\recordpair{264}{R-264}{c1dba05}\par
+\recordpair{006}{R-006}{40fc821}\hfill\recordpair{035}{R-035}{f7c9d9b}\hfill\recordpair{108}{R-108}{4bc1c02}\hfill\recordpair{170}{R-170}{303ef90}\hfill\recordpair{287}{R-287}{b9fc4dd}\par
+\recordpair{007}{R-007}{ca298e0}\hfill\recordpair{036}{R-036}{09fd2fc}\hfill\recordpair{113}{R-113}{c5926db}\hfill\recordpair{172}{R-172}{2e89468}\hfill\recordpair{290}{R-290}{5a7000f}\par
+\recordpair{008}{R-008}{3586ce2}\hfill\recordpair{037}{R-037}{f7c9d9b}\hfill\recordpair{115}{R-115}{b6c8b77}\hfill\recordpair{173}{R-173}{2d9a833}\hfill\recordpair{313}{R-313}{6e260f7}\par
+\recordpair{009}{R-009}{1ac37cc}\hfill\recordpair{038}{R-038}{3ab3857}\hfill\recordpair{118}{R-118}{0ca5ad5}\hfill\recordpair{174}{R-174}{ac87f32}\hfill\recordpair{314}{R-314}{6642f54}\par
+\recordpair{010}{R-010}{2e9f1f1}\hfill\recordpair{040}{R-040}{09fd2fc}\hfill\recordpair{119}{R-119}{2543ed4}\hfill\recordpair{176}{R-176}{2994549}\hfill\recordpair{315}{R-315}{8a47121}\par
+\recordpair{011}{R-011}{5bace22}\hfill\recordpair{041}{R-041}{7e18371}\hfill\recordpair{120}{R-120}{36ece94}\hfill\recordpair{191}{R-191}{a072dd3}\hfill\recordpair{316}{R-316}{cda8e1f}\par
+\recordpair{012}{R-012}{2e9f1f1}\hfill\recordpair{042}{R-042}{09fd2fc}\hfill\recordpair{124}{R-124}{c7f812e}\hfill\recordpair{199}{R-199}{2c2e09a}\hfill\recordpair{319}{R-319}{2e5099a}\par
+\recordpair{013}{R-013}{6604e2e}\hfill\recordpair{043}{R-043}{d5d5edf}\hfill\recordpair{127}{R-127}{75b1d9e}\hfill\recordpair{204}{R-204}{2de59ad}\hfill\recordpair{321}{R-321}{f0a6f1f}\par
+\recordpair{015}{R-015}{392ef59}\hfill\recordpair{045}{R-045}{d5d5edf}\hfill\recordpair{129}{R-129}{79196bf}\hfill\recordpair{207}{R-207}{2aa57ad}\hfill\recordpair{B02}{B02}{6be2c15}\par
+\recordpair{016}{R-016}{3ec52cc}\hfill\recordpair{046}{R-046}{e7cadf0}\hfill\recordpair{130}{R-130}{75b50f1}\hfill\recordpair{210}{R-210}{637827c}\hfill\recordpair{B03}{B03}{dc2f850}\par
+\recordpair{017}{R-017}{f097116}\hfill\recordpair{047}{R-047}{bed149f}\hfill\recordpair{131}{R-131}{1c4d5a9}\hfill\recordpair{213}{R-213}{2078b5f}\hfill\recordpair{B04}{B04}{a4926f9}\par
+\recordpair{018}{R-018}{8369e09}\hfill\recordpair{048}{R-048}{d4567e2}\hfill\recordpair{132}{R-132}{9caf2e2}\hfill\recordpair{227}{R-227}{c76ff91}\hfill\recordpair{B04s}{B04s}{6ea8117}\par
+\recordpair{020}{R-020}{4defc25}\hfill\recordpair{049}{R-049}{be81aeb}\hfill\recordpair{138}{R-138}{b8694af}\hfill\recordpair{232}{R-232}{be4d96b}\hfill\recordpair{B05}{B05}{a58d411}\par
+\recordpair{021}{R-021}{1f6f885}\hfill\recordpair{050}{R-050}{ea57e88}\hfill\recordpair{140}{R-140}{bac0244}\hfill\recordpair{233}{R-233}{245e683}\hfill\recordpair{B07}{B07}{4523acd}\par
+\recordpair{022}{R-022}{5cc1974}\hfill\recordpair{052}{R-052}{1c1c98b}\hfill\recordpair{143}{R-143}{8e521d8}\hfill\recordpair{236}{R-236}{ac81e58}\hfill\recordpair{B08}{B08}{6ea8117}\par
+\recordpair{023}{R-023}{d4567e2}\hfill\recordpair{053}{R-053}{732b026}\hfill\recordpair{145}{R-145}{ce60e90}\hfill\recordpair{242}{R-242}{15c3a07}\hfill\recordpair{B09}{B09}{1737ebf}\par
+\recordpair{024}{R-024}{b27600b}\hfill\recordpair{088}{R-088}{ac628a4}\hfill\recordpair{147}{R-147}{442ec24}\hfill\recordpair{245}{R-245}{b51a7af}\hfill\recordpair{B10}{B10}{1737ebf}\par
+\recordpair{025}{R-025}{4ab3156}\hfill\recordpair{090}{R-090}{692b91a}\hfill\recordpair{149}{R-149}{6b2241f}\hfill\recordpair{249}{R-249}{a9f74cc}\hfill\recordpair{B11}{B11}{6ea8117}\par
+\recordpair{026}{R-026}{e069739}\hfill\recordpair{094}{R-094}{bd98173}\hfill\recordpair{152}{R-152}{da3ebf5}\hfill\recordpair{251}{R-251}{233314f}\hfill\recordpair{B12}{B12}{7c71495}\par
+\recordpair{027}{R-027}{dd87d90}\hfill\recordpair{100}{R-100}{92b5c89}\hfill\recordpair{154}{R-154}{dae0cec}\hfill\recordpair{252}{R-252}{10a5d32}\hfill\recordpair{BD}{BD}{692b91a}\par
+\clearpage
+\checkhead{Chapter 1}
+\checkrow{T:tt-order}{\checklink{173},\,\checklink{191}}{\checktwo{\checklink{172},\,\checklink{173}\textsuperscript{*}}{\checklink{236}}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{T:rc-powers}{\checklink{170},\,\checklink{174}}{\checklink{170},\,\checklink{174}}{}{\checklink{210}}{}{}
+\checkrow{T:exit-up}{\checklink{053}}{\checklink{249}}{\checklink{053}}{}{\checklink{249}}{}
+\checkrow{T:no-spatial-limit}{\checklink{052}}{}{\checklink{052}}{}{}{}
+\checkrow{T:single-variance}{\checklink{131}\textsuperscript{255}}{\checklink{321}\textsuperscript{*}}{}{}{}{}
+\checkrow{T:fixed-comparison}{\checklink{131}\textsuperscript{262},\,\checklink{191}}{\checklink{131}\textsuperscript{262}}{}{\checklink{199},\,\checklink{210}}{\checklink{233}}{}
+\checkrow{T:power-velocity}{\checklink{131}\textsuperscript{240},\,\checklink{210}}{\checklink{131}\textsuperscript{240}}{}{\checklink{210}}{}{}
+\checkrow{P:ring-variance}{\checklink{009},\,\checklink{011}}{}{\checklink{009},\,\checklink{011}}{\checklink{199},\,\checklink{210}}{}{}
+\checkrow{T:independence}{\checklink{001}}{\checklink{262}}{\checklink{001}}{}{\checklink{262}}{}
+\checkrow{T:width-classification}{\checklink{012}}{}{\checklink{012}}{}{\checklink{256}}{}
+\checkrow{T:rate-classification}{\checklink{018},\,\checklink{021}}{\checklink{B07}}{\checklink{018},\,\checklink{021}}{\checklink{B07}}{}{}
+\checkrow{T:width-limit}{\checklink{041},\,\checklink{045}}{\checklink{256}}{\checklink{041}}{}{\checklink{256}}{}
+\checkrow{T:line-variance}{\checklink{011},\,\checklink{163}}{\checklink{132}\textsuperscript{*}}{\checklink{130}\textsuperscript{*}}{}{}{}
+\checkrow{R:variance-constants}{\checklink{132}}{\checklink{132}}{\checklink{130}\textsuperscript{*}}{}{}{}
+\checkrow{T:ring-sign}{\checklink{169},\,\checklink{191}}{\checklink{164},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{T:power-upper}{\checklink{131}\textsuperscript{235},\,\checklink{191}}{\checklink{131}\textsuperscript{235}}{}{\checklink{210}}{\checklink{227}}{}
+\checkrow{T:uniform-lower}{\checklink{131}\textsuperscript{254},\,\checklink{191}}{\checklink{131}\textsuperscript{254}}{}{\checklink{210}}{}{}
+\checkrow{T:fixed-gain}{\checklink{131}\textsuperscript{225},\,\checklink{191}}{\checklink{131}\textsuperscript{225}}{}{}{}{}
+\checkrow{T:position}{\checklink{131}\textsuperscript{267},\,\checklink{191}}{\checklink{131}\textsuperscript{267}}{}{}{\checklink{233}}{}
+\checkrow{T:fixed-space}{\checklink{131}\textsuperscript{229},\,\checklink{191}}{\checklink{131}\textsuperscript{229}}{}{\checklink{210}}{\checklink{233}}{}
+\checkrow{T:fixed-scale}{\checklink{131}\textsuperscript{229},\,\checklink{191}}{\checklink{131}\textsuperscript{229}}{}{\checklink{210}}{\checklink{233}}{}
+\checkrow{T:rc-scales}{\checklink{170},\,\checklink{174}}{\checklink{170},\,\checklink{242}}{}{\checklink{210}}{\checklink{242}}{}
+
+\readinghead{Scope of the table}
+The reports belong to the working record of this book. The
+README of its
+\ifx\BookRepository\empty
+repository
+\else
+\href{\BookRepository}{repository}
+\fi
+says whether this version contains them.
+The checks in this table run through 21 December 2026. Each
+claim keeps the report numbers attached to its label. For a
+theorem with several parts, the cited report says which part
+was checked. In particular, a check of a bound in a theorem
+need not cover every estimate used in the proof.
+In Remark~\ref{R:unit-drop}, B05 covers both a reading of
+the proof and an independent computation of the drop. The
+latter carries no claim of a derivation before reading.
+
+\smallskip
+The table excludes the following results and their proofs.
+\begin{itemize}
+  \item The flat law in Theorem~\ref{T:goe-flat} and the
+    variance limit in Corollary~\ref{C:goe-variance},
+    Chapter~\ref{S:goe-chapter}.
+  \item The bounds uniform in the fraction in
+    Theorem~\ref{T:mix-order}, Chapter~\ref{S:mix-chapter}.
+  \item The variance bounds for the square and the
+    upright bar in Theorem~\ref{T:sh-order},
+    Chapter~\ref{S:sh-chapter}.
+\end{itemize}
+These three chapters are outside the count of 446 statements
+and 12 obstructions in the appendix \emph{Writing and checking
+the book}. For the two four-cell rules see the
+\hyperlink{checks-pieces}{separate account of the checks}
+at the end of this appendix.
+
+\clearpage
+\checkhead{Chapters 2 to 4}
+\checkrow{L:landing}{\checklink{001}}{\checklink{262}}{\checklink{001}}{}{\checklink{262}}{}
+\checkrow{R:contacts}{}{\checklink{B02}}{}{}{}{}
+\checkrow{L:one-map}{\checklink{001}}{}{\checklink{001}}{}{}{}
+\checkrow{L:graphical}{\checklink{002}}{\checklink{262}}{\checklink{002}}{}{\checklink{262}}{}
+\checkrow{L:attractive}{\checklink{002}}{}{\checklink{002}}{}{}{}
+\medskip
+\checkrow{L:anchor-envelope}{\checklink{016}}{}{\checklink{016}}{}{\checklink{262}}{}
+\checkrow{R:strip-cell}{\checklink{031}}{\checklink{B03}}{\checklink{031}}{}{}{}
+\checkrow{L:rectangle-envelope}{\checklink{031},\,\checklink{037}}{}{\checklink{037}}{}{}{}
+\checkrow{L:graph-reset}{\checklink{038}}{\checklink{262}}{\checklink{038}}{}{\checklink{262}}{}
+\checkrow{L:graph-range}{\checklink{035}}{\checklink{262}}{\checklink{035}}{}{\checklink{262}}{}
+\checkrow{L:graph-variance}{\checklink{035},\,\checklink{037}}{\checklink{262}}{\checklink{035},\,\checklink{037}}{}{\checklink{262}}{}
+\smallskip
+\checkrow{L:graph-returns}{\checklink{262}}{\checklink{262}}{}{\checklink{316}}{\checklink{262}}{}
+\checkrow{L:graph-count}{\checklink{037}}{}{\checklink{037}}{}{}{}
+\checkrow{L:graph-tail}{\checklink{043}}{\checklink{262}}{\checklink{043}}{}{\checklink{262}}{}
+\medskip
+\checkrow{L:score-search}{\checklink{013}}{}{\checklink{013}}{}{}{}
+\checkrow{L:speed-lower}{\checklink{003},\,\checklink{013}}{}{\checklink{003},\,\checklink{013}}{}{}{}
+\checkrow{L:ring-speed}{\checklink{003}}{}{\checklink{003}}{}{}{}
+\checkrow{L:speed-window}{\checklink{004},\,\checklink{013}}{}{\checklink{004},\,\checklink{013}}{}{}{}
+\checkrow{L:line-speed}{\checklink{004},\,\checklink{013}}{\checklink{260}}{\checklink{004},\,\checklink{013}}{}{\checklink{260}}{}
+\checkrow{L:velocity-formula}{\checklink{013}}{}{\checklink{013}}{}{}{}
+\smallskip
+\checkrow{L:tilt-dependence}{\checklink{013}}{}{\checklink{013}}{}{}{}
+\checkrow{L:seed-speed}{\checklink{030},\,\checklink{031}}{\checklink{B04}}{\checklink{030},\,\checklink{031}}{}{}{}
+\checkrow{L:sticky-paths}{\checklink{050}}{\checklink{260}}{\checklink{050}}{}{\checklink{260}}{}
+\checkrow{L:sticky-noise}{\checklink{050}}{\checklink{B04s},\,\checklink{260}}{\checklink{050}}{}{\checklink{260}}{}
+\smallskip
+\checkrow{L:sticky-window}{\checklink{050}}{\checklink{260}}{\checklink{050}}{}{\checklink{260}}{}
+\checkrow{L:sticky-error}{\checklink{050}}{}{\checklink{050}}{}{}{}
+\checkrow{L:sticky-speed}{\checklink{050}}{\checklink{B04s},\,\checklink{260}\textsuperscript{*}}{\checklink{050}\textsuperscript{*}}{}{\checklink{260}}{}
+\clearpage
+\checkhead{Chapters 5 to 7}
+\checkrow{L:transpose}{\checklink{005}}{}{\checklink{005}}{}{}{}
+\checkrow{L:passage-variance}{\checklink{005}}{\checklink{260}}{\checklink{005}}{\checklink{316}}{\checklink{260}}{}
+\checkrow{R:unit-drop}{}{\checklink{B05}}{}{}{}{}
+\checkrow{L:passage-spacings}{\checklink{006}}{\checklink{260}}{\checklink{006}}{}{\checklink{260}}{}
+\checkrow{L:passage-counts}{\checklink{260}}{\checklink{260}}{}{}{\checklink{260}}{}
+\checkrow{L:passage-tails}{\checklink{006}}{\checklink{260}}{\checklink{006}}{}{\checklink{260}}{}
+\smallskip
+\checkrow{L:inversion}{\checklink{006}}{}{\checklink{006}}{}{}{}
+\checkrow{L:ring-upper}{\checklink{006}}{}{\checklink{006}}{}{}{}
+\checkrow{L:clock-coupling}{\checklink{008}}{\checklink{260}}{\checklink{008}}{}{\checklink{260}}{}
+\checkrow{L:clock-moments}{\checklink{008}}{}{\checklink{008}}{}{}{}
+\checkrow{L:line-upper}{\checklink{008}}{}{\checklink{008}}{\checklink{210}}{}{}
+\smallskip
+\checkrow{L:real-passage}{\checklink{028}}{\checklink{253}}{\checklink{028}}{}{\checklink{253}}{}
+\checkrow{L:velocity-comparison}{\checklink{048}}{\checklink{260}}{\checklink{048}}{}{\checklink{260}}{}
+\checkrow{L:lifted-agreement}{\checklink{260}}{\checklink{260}}{}{\checklink{316}}{\checklink{260}}{}
+\medskip
+\checkrow{L:anchor-projections}{\checklink{009}}{}{\checklink{009}}{}{}{}
+\checkrow{L:count-depth}{\checklink{007}}{\checklink{256}}{\checklink{007}}{}{\checklink{256}}{}
+\checkrow{L:insertion-size}{\checklink{007}}{}{\checklink{007}}{}{}{}
+\checkrow{L:localization}{\checklink{007}}{}{\checklink{007}}{}{}{}
+\checkrow{L:local-sum}{\checklink{009}}{}{\checklink{009}}{}{}{}
+\checkrow{L:count-lower}{\checklink{009}}{}{\checklink{009}}{}{}{}
+\smallskip
+\checkrow{L:count-comparison}{\checklink{010}}{}{\checklink{010}}{}{}{}
+\checkrow{L:count-upper}{\checklink{010}}{}{\checklink{010}}{}{}{}
+\checkrow{L:poisson-log}{\checklink{011}}{}{\checklink{011}}{}{}{}
+\checkrow{L:count-variance}{\checklink{011}}{}{\checklink{011}}{}{}{}
+\checkrow{L:poisson-lower}{\checklink{011}}{}{\checklink{011}}{}{}{}
+\medskip
+\checkrow{L:ring-reset}{\checklink{012}}{\checklink{256}}{\checklink{012}}{}{\checklink{256}}{}
+\checkrow{L:ring-spread}{\checklink{012}}{\checklink{256}}{\checklink{012}}{\checklink{316}}{\checklink{256}}{}
+\checkrow{L:stationary-width}{\checklink{012}}{\checklink{256}}{\checklink{012}}{}{\checklink{256}}{}
+\checkrow{L:height-rate}{\checklink{018}}{\checklink{256}}{\checklink{018}}{}{\checklink{256}}{}
+\checkrow{L:full-gain}{\checklink{018}}{\checklink{256}}{\checklink{018}}{}{\checklink{256}}{}
+\smallskip
+\checkrow{R:positive-rate}{\checklink{018},\,\checklink{021}}{\checklink{B07}}{\checklink{018}}{}{}{}
+\checkrow{L:small-words}{\checklink{021}}{\checklink{256}}{\checklink{021}}{}{\checklink{256}}{}
+\checkrow{L:large-words}{\checklink{021}}{\checklink{256}}{\checklink{021}}{}{\checklink{256}}{}
+\checkrow{L:word-projection}{\checklink{021}}{\checklink{256}}{\checklink{021}}{}{\checklink{256}}{}
+\clearpage
+\checkhead{Chapters 8 and 9}
+\checkrow{L:slope-ages}{\checklink{015}}{}{\checklink{015}}{}{\checklink{253}}{}
+\checkrow{L:slope-drift}{\checklink{015}}{}{\checklink{015}}{}{}{}
+\checkrow{L:slope-size}{\checklink{015}}{\checklink{253}}{\checklink{015}}{}{\checklink{253}}{}
+\checkrow{L:slope-tail}{\checklink{015}}{\checklink{253}}{\checklink{015}}{}{\checklink{253}}{}
+\checkrow{L:scaled-range}{\checklink{022}}{\checklink{253}}{\checklink{022}}{}{\checklink{253}}{}
+\checkrow{L:scaled-transmission}{\checklink{253}}{\checklink{253}}{}{}{\checklink{253}}{}
+\smallskip
+\checkrow{L:clipped-drift}{\checklink{022},\,\checklink{026}}{}{\checklink{026}}{}{}{}
+\checkrow{L:clipped-ages}{\checklink{026}}{}{\checklink{026}}{}{}{}
+\checkrow{L:clipped-centres}{\checklink{022}}{}{\checklink{022}}{}{}{}
+\checkrow{L:slope-moments}{\checklink{022},\,\checklink{026}}{}{\checklink{026}}{}{}{}
+\checkrow{L:flat-deficit}{\checklink{023}}{}{\checklink{023}}{}{}{}
+\checkrow{L:capped-growth}{\checklink{023}}{\checklink{253}}{\checklink{023}}{}{\checklink{253}}{}
+\smallskip
+\checkrow{R:clipped-mean}{}{\checklink{B08},\,\checklink{253}}{}{}{\checklink{253}}{}
+\checkrow{L:uniform-age}{\checklink{023}}{}{\checklink{023}}{}{}{}
+\checkrow{L:gradient-limits}{\checklink{027}}{}{\checklink{027}}{}{}{}
+\checkrow{L:active-heights}{\checklink{040}}{}{\checklink{040}}{}{}{}
+\checkrow{L:square-drift}{\checklink{046}}{}{\checklink{046}}{}{}{}
+\checkrow{L:square-four}{\checklink{047}}{}{\checklink{047}}{}{}{}
+\medskip
+\checkrow{L:tilt-clip}{\checklink{028}}{}{\checklink{028}}{}{\checklink{253}}{}
+\checkrow{R:tilt-clip}{\checklink{028}}{}{\checklink{028}}{}{}{}
+\checkrow{L:second-path}{\checklink{028}}{}{\checklink{028}}{}{\checklink{253}}{}
+\checkrow{L:chord-tail}{\checklink{028}}{}{\checklink{028}}{}{}{}
+\checkrow{L:ordered-loss}{\checklink{028}}{}{\checklink{028}}{}{\checklink{253}}{}
+\smallskip
+\checkrow{L:tilt-retention}{\checklink{028}}{}{\checklink{028}}{}{}{}
+\checkrow{L:edge-derivative}{\checklink{030}}{}{\checklink{030}}{}{}{}
+\checkrow{L:greedy-paths}{\checklink{032}}{\checklink{253}}{\checklink{032}}{}{\checklink{253}}{}
+\checkrow{L:cell-depth}{\checklink{253}}{\checklink{253}}{}{}{\checklink{253}}{}
+\checkrow{L:moving-edge}{\checklink{032}}{\checklink{253}}{\checklink{032}}{\checklink{316}}{\checklink{253}}{}
+\checkrow{L:upper-bond}{\checklink{032},\,\checklink{036}}{}{\checklink{032},\,\checklink{036}}{}{}{}
+\smallskip
+\checkrow{L:critical-tilt}{\checklink{032},\,\checklink{034}}{\checklink{B09},\,\checklink{253}}{\checklink{032},\,\checklink{034}}{\checklink{316}}{\checklink{253}}{}
+\checkrow{R:fixed-lag}{\checklink{036}}{}{\checklink{036}}{}{}{}
+\checkrow{L:clipped-lag}{\checklink{036}}{}{\checklink{036}}{}{\checklink{253}}{}
+\checkrow{L:lag-drift}{\checklink{036}}{\checklink{253}}{\checklink{036}}{}{\checklink{253}}{}
+\checkrow{L:lag-cancellation}{\checklink{042}}{}{\checklink{042}}{}{}{}
+\clearpage
+\checkhead{Chapters 10 and 11}
+\checkrow{L:initial-age}{\checklink{048},\,\checklink{049}}{}{\checklink{048},\,\checklink{049}}{}{}{}
+\checkrow{L:terminal-growth}{\checklink{048}}{}{\checklink{048}}{}{}{}
+\checkrow{L:specified-age}{\checklink{048},\,\checklink{049}}{\checklink{B10}}{\checklink{048},\,\checklink{049}}{}{}{}
+\checkrow{L:exchange-starts}{\checklink{048}}{\checklink{251}}{\checklink{048}}{}{\checklink{251}}{}
+\checkrow{L:record-transfer}{\checklink{048}}{\checklink{251}}{\checklink{048}}{}{\checklink{251}}{}
+\checkrow{L:supported-step}{\checklink{049}}{}{\checklink{049}}{}{}{}
+\smallskip
+\checkrow{L:common-tilt}{\checklink{048}}{\checklink{B10},\,\checklink{251}}{\checklink{048}}{}{\checklink{251}}{}
+\checkrow{L:uniform-fractional}{\checklink{048}}{\checklink{B10}}{\checklink{048}}{}{}{}
+\checkrow{L:path-separation}{\checklink{048}}{}{\checklink{048}}{}{}{}
+\checkrow{L:curve-condition}{\checklink{048}}{}{\checklink{048}}{}{}{}
+\checkrow{L:iteration-scores}{\checklink{048}}{}{\checklink{048}}{}{}{}
+\checkrow{L:exponential-step}{\checklink{048}}{\checklink{B10}}{\checklink{048}}{}{}{}
+\smallskip
+\checkrow{R:chord-curvature}{}{\checklink{B10}}{}{}{}{}
+\medskip
+\checkrow{L:loss-path}{\checklink{017}}{}{\checklink{017}}{}{}{}
+\checkrow{R:loss-cap}{\checklink{017}}{}{\checklink{017}}{}{}{}
+\checkrow{L:loss-mass}{\checklink{017}}{\checklink{251}}{\checklink{017}}{}{\checklink{251}}{}
+\checkrow{L:fair-extension}{\checklink{017},\,\checklink{024}}{}{\checklink{017}}{}{}{}
+\checkrow{L:clock-bit}{\checklink{017}}{}{\checklink{017}}{}{}{}
+\checkrow{L:bit-reduction}{\checklink{017},\,\checklink{024}}{}{\checklink{017}}{}{}{}
+\smallskip
+\checkrow{L:digit-cost}{\checklink{017}}{\checklink{251}}{\checklink{017}}{}{\checklink{251}}{}
+\checkrow{L:raw-energy}{\checklink{017}}{\checklink{251}}{\checklink{017}}{}{\checklink{251}}{}
+\checkrow{L:path-cost}{\checklink{020}}{}{\checklink{020}}{}{}{}
+\checkrow{L:loss-reduction}{\checklink{017},\,\checklink{020}}{\checklink{B11}}{\checklink{017},\,\checklink{020}}{}{}{}
+\checkrow{L:winning-shifts}{\checklink{025}}{\checklink{251}}{\checklink{025}}{}{\checklink{251}}{}
+\checkrow{L:past-drop}{\checklink{025},\,\checklink{026}}{\checklink{B11}}{\checklink{025},\,\checklink{026}}{}{}{}
+\smallskip
+\checkrow{L:count-condition}{\checklink{025},\,\checklink{026}}{\checklink{B11}}{\checklink{025}}{}{}{}
+\checkrow{R:local-competition}{\checklink{025}}{\checklink{251}}{\checklink{025}}{}{\checklink{251}}{}
+\clearpage
+\checkhead{Chapter 12}
+\checkrow{L:step-motion}{\checklink{052}}{}{\checklink{052}}{}{}{}
+\checkrow{R:step-real}{\checklink{052}}{\checklink{052}}{}{\checklink{052}}{}{}
+\checkrow{L:step-speed}{\checklink{052}}{}{\checklink{052}}{}{}{}
+\checkrow{L:overlap}{\checklink{052}}{\checklink{052},\,\checklink{249}}{}{\checklink{052},\,\checklink{315}}{\checklink{249}}{}
+\checkrow{L:overlap-lower}{\checklink{052}}{\checklink{249}}{\checklink{052}}{}{\checklink{249}}{}
+\smallskip
+\checkrow{L:variance-constants}{\checklink{132}}{\checktwo{\checklink{130},\,\checklink{132}}{\checklink{249}}}{}{}{\checklink{249}}{}
+\smallskip
+\smallskip
+\checkrow{L:reverse-insertion}{\checklink{249}}{\checklink{249}}{}{\checklink{315}}{\checklink{249}}{}
+\checkrow{L:current-covariance}{\checklink{052}}{\checklink{249}}{\checklink{052}}{\checklink{315}}{\checklink{249}}{}
+\checkrow{L:iid-step}{\checklink{052}}{}{\checklink{052}}{}{}{}
+\checkrow{R:step-correction}{}{\checklink{BD}}{}{}{}{}
+\checkrow{L:ordered-bias}{\checklink{052}}{\checklink{249}}{\checklink{052}}{}{\checklink{249}}{}
+\checkrow{L:slope-invariance}{\checklink{052}}{\checklink{052},\,\checklink{249}}{}{\checklink{052}}{\checklink{249}}{}
+\smallskip
+\checkrow{L:steep-runs}{\checklink{052}}{\checklink{249}}{\checklink{052}}{}{\checklink{249}}{}
+\checkrow{L:single-deficit}{\checklink{052}}{}{\checklink{052}}{}{}{}
+\checkrow{L:spatial-test}{\checklink{052}}{}{\checklink{052}}{}{}{}
+\checkrow{R:markov-signs}{\checklink{127},\,\checklink{129}}{\checklink{124}}{\checklink{124}}{\checklink{127}}{}{}
+\checkrow{L:conditional-upper}{\checklink{052}}{\checklink{052},\,\checklink{249}}{}{\checklink{052}}{\checklink{249}}{}
+\checkrow{L:discrepancy-signed}{}{\checklink{249}}{}{}{\checklink{249}}{}
+\smallskip
+\checkrow{L:conditional-lower}{\checklink{052}}{\checklink{052}}{}{\checklink{052}}{\checklink{249}}{}
+\checkrow{H:third-increment}{\checklink{090}}{}{}{}{}{}
+\checkrow{L:strip-paths}{\checklink{090}}{}{\checklink{088}}{}{\checklink{090}\textsuperscript{r},\,\checklink{249}}{}
+\checkrow{L:strip-location}{\checklink{090}}{\checklink{088}}{}{}{\checklink{249}}{}
+\checkrow{L:strip-comparison}{\checklink{090}}{\checklink{088}}{}{}{\checklink{249}}{}
+\checkrow{L:strip-bootstrap}{\checklink{090}}{\checklink{321}}{}{}{\checklink{090}\textsuperscript{r},\,\checklink{249}}{}
+\smallskip
+\checkrow{L:strip-upper}{\checklink{090}}{\checklink{088}}{}{}{\checklink{249}}{}
+\checkrow{R:strip-tilts}{\checklink{094}}{\checklink{094}}{}{\checklink{315}}{\checklink{249}}{}
+\checkrow{L:spatial-clip}{\checklink{102}}{\checklink{102}}{}{}{\checklink{249}}{}
+\clearpage
+\checkhead{Chapter 12, continued}
+\checkrow{L:ordered-tilts}{\checklink{108}}{\checklink{108}}{}{}{\checklink{249}}{}
+\checkrow{L:strict-tilts}{\checklink{108}}{\checklink{108}}{}{}{\checklink{249}}{}
+\checkrow{R:spatial-F}{\checklink{102}}{\checklink{100}}{}{}{\checklink{249}}{}
+\checkrow{L:excess-count}{\checklink{108}}{\checklink{103}}{}{\checklink{108}}{\checklink{249}}{}
+\checkrow{R:excess-identity}{\checklink{108}}{\checklink{108}}{}{\checklink{108}}{}{}
+\checkrow{L:initial-covariance}{\checklink{108}}{\checklink{104}}{}{}{\checklink{249}}{}
+\smallskip
+\checkrow{H:initial-max}{\checklink{108}}{}{}{}{}{}
+\checkrow{L:initial-scores}{\checklink{108}}{\checklink{104}}{\checklink{104}}{\checklink{315}}{\checklink{249}}{}
+\checkrow{L:initial-upper}{\checklink{108}}{\checklink{108}}{\checklink{104}}{}{\checklink{249}}{}
+\checkrow{L:past-letter}{\checklink{108}}{\checklink{105}}{}{}{\checklink{249}}{}
+\checkrow{L:past-limit}{\checklink{108}}{\checklink{105}}{}{\checklink{108}}{\checklink{249}}{}
+\checkrow{R:past-speed}{\checklink{108}}{\checklink{108}}{}{}{\checklink{249}}{}
+\smallskip
+\checkrow{L:past-arms}{\checklink{108}}{\checklink{106}}{}{\checklink{108}}{\checklink{249}}{}
+\checkrow{R:past-chain}{\checklink{108}}{\checklink{108}}{}{\checklink{108}}{\checklink{249}}{}
+\checkrow{H:past-one-sided}{\checklink{113}}{}{}{\checklink{113}}{}{}
+\checkrow{H:unit-response}{\checklink{118}}{}{}{}{}{}
+\checkrow{P:unit-increments}{\checklink{118}}{\checklink{118}}{}{}{\checklink{249}}{}
+\checkrow{R:unit-spatial}{\checklink{118}}{\checklink{115}}{}{}{}{}
+\smallskip
+\smallskip
+\checkrow{P:unit-obstruction}{\checklink{120}}{\checktwo{\checklink{119},\,\checklink{213}\textsuperscript{*}}{\checklink{249}}}{}{\checklink{119},\,\checklink{120}}{\checklink{249}}{}
+\smallskip
+\checkrow{L:insertion-variance}{}{\checklink{249}}{}{}{\checklink{249}}{}
+\checkrow{R:past-inputs}{\checklink{113},\,\checklink{120}}{}{}{\checklink{113},\,\checklink{315}}{\checklink{249}}{}
+\checkrow{R:past-examples}{\checklink{108}}{\checklink{108}}{}{}{\checklink{249}}{}
+\checkrow{R:strip-scope}{\checklink{090}}{}{}{}{\checklink{249}}{}
+\checkrow{R:strip-checks}{\checklink{090}}{\checklink{088}}{}{}{\checklink{090}\textsuperscript{r},\,\checklink{249}}{}
+\smallskip
+\checkrow{L:exclusion-check}{\checklink{052},\,\checklink{127}}{\checklink{052},\,\checklink{249}}{}{\checklink{052}}{\checklink{249}}{}
+\checkrow{L:exit-band}{\checklink{053}}{}{\checklink{053}}{}{}{}
+\checkrow{L:exit-drop}{\checklink{053}}{}{\checklink{053}}{}{}{}
+\clearpage
+\checkhead{Chapter 13}
+\checkrow{L:power-meeting}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225},\,\checklink{245}}{}{\checklink{131}\textsuperscript{228}}{\checklink{245}}{}
+\checkrow{L:power-waits}{}{\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:power-competition}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225},\,\checklink{245}}{}{\checklink{207},\,\checklink{210}}{\checklink{245}}{}
+\checkrow{L:power-early}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:power-counts}{}{\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:power-boxes}{}{\checklink{245}}{}{}{\checklink{245}}{}
+\smallskip
+\checkrow{L:power-keep}{\checklink{245}}{\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:power-tie}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:jar-reward}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\checkrow{L:jar-law}{\checklink{163}}{\checklink{163},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:jar-repeat}{\checklink{163}}{\checklink{163},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:jar-time}{\checklink{163}}{\checklink{163},\,\checklink{245}}{}{}{\checklink{245}}{}
+\smallskip
+\checkrow{L:jar-meeting}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\checkrow{L:jar-cut}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\checkrow{R:jar-tie}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\checkrow{L:jar-gap}{\checklink{163}}{\checklink{163},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:jar-change}{\checklink{163}}{\checklink{163},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:jar-local}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\smallskip
+\checkrow{L:jar-spacing}{\checklink{163}}{\checklink{163},\,\checklink{245}}{}{}{\checklink{245}}{}
+\checkrow{L:jar-price}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\checkrow{L:jar-variance}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\checkrow{R:jar-scope}{\checklink{163}}{\checklink{163}}{}{}{}{}
+\checkrow{P:small-ring-speeds}{\checklink{169}}{\checklink{164},\,\checklink{245}}{}{}{\checklink{245}}{}
+\clearpage
+\checkhead{Chapter 14}
+\checkrow{L:power-score}{\checklink{131}\textsuperscript{231}}{\checklink{131}\textsuperscript{231}}{}{}{\checklink{227}}{}
+\checkrow{L:power-ring-score}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{252}}{}
+\checkrow{L:power-count}{\checklink{131}\textsuperscript{231}}{\checklink{131}\textsuperscript{231}}{}{}{}{}
+\checkrow{L:power-noise}{\checklink{131}\textsuperscript{231}}{\checklink{131}\textsuperscript{231}}{}{}{\checklink{227}}{}
+\checkrow{L:power-log}{\checklink{131}\textsuperscript{231}}{\checklink{131}\textsuperscript{231}}{}{}{\checklink{227},\,\checklink{232}}{}
+\smallskip
+\checkrow{L:power-price}{\checklink{227}}{\checklink{321}}{}{}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\smallskip
+\smallskip
+\checkrow{L:power-price-cost}{\checklink{252}}{\checklink{321}}{}{\checklink{232},\,\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\checkrow{L:power-price-clocks}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{252}}{}
+\checkrow{C:power-log}{\checklink{131}\textsuperscript{231}}{\checklink{131}\textsuperscript{231}}{}{}{}{}
+\checkrow{P:power-chord}{\checklink{131}\textsuperscript{231}}{\checklink{321}}{}{}{\checklink{131}\textsuperscript{231r},\,\checklink{227}}{}
+\checkrow{L:power-centre}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\checkrow{L:power-join-deficit}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{252}}{}
+\smallskip
+\checkrow{L:power-prescribed}{}{\checklink{321}}{}{\checklink{252}}{\checklink{131}\textsuperscript{231r},\,\checklink{227}}{}
+\checkrow{L:power-follow}{\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checklink{252}}{}
+\checkrow{L:power-many}{}{\checklink{321}}{}{}{\checklink{131}\textsuperscript{231r}}{}
+\checkrow{L:power-ranges}{}{\checklink{321}}{}{}{\checklink{131}\textsuperscript{231r},\,\checklink{227}}{}
+\smallskip
+\checkrow{L:power-range-tests}{\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\checkrow{L:power-resample}{}{\checklink{321}}{}{}{\checklink{131}\textsuperscript{231r},\,\checklink{227}}{}
+\smallskip
+\checkrow{L:power-translate}{}{\checklink{321}}{}{}{\checklink{131}\textsuperscript{231r},\,\checklink{227}}{}
+\checkrow{L:power-median}{}{\checklink{227}\textsuperscript{*}}{}{}{\checklink{131}\textsuperscript{231r},\,\checklink{227}}{}
+\checkrow{L:power-ramp}{\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checklink{227},\,\checklink{252}}{}
+\smallskip
+\checkrow{L:power-ramp-change}{\checklink{227},\,\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\smallskip
+\checkrow{L:power-averaged-child}{\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\smallskip
+\checkrow{L:power-strip-visit}{\checklink{252}}{\checklink{227}\textsuperscript{*}}{}{\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\clearpage
+\checkhead{Chapter 14, continued}
+\checkrow{L:power-edge-pair}{\checklink{131}\textsuperscript{235}}{\checklink{131}\textsuperscript{235}}{}{}{\checklink{227}}{}
+\checkrow{L:power-edge-travel}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{252}}{}
+\checkrow{L:power-edge-box}{\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checklink{227},\,\checklink{252}}{}
+\checkrow{L:power-edge-choices}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\smallskip
+\checkrow{L:power-edge-two}{\checklink{131}\textsuperscript{235}}{\checktwo{\checklink{131}\textsuperscript{235},\,\checklink{232}\textsuperscript{*}}{\checklink{252}\textsuperscript{*}}}{}{\checklink{252}}{\checklink{227}}{}
+\smallskip
+\checkrow{L:power-edge-age}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\smallskip
+\smallskip
+\checkrow{L:power-edge-mart}{\checklink{232},\,\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\checkrow{L:power-invariant}{\checklink{131}\textsuperscript{236}}{\checklink{131}\textsuperscript{236}}{}{}{\checklink{227}}{}
+\checkrow{L:power-contraction}{}{\checklink{321}}{}{}{\checklink{227}}{}
+\checkrow{L:power-average}{\checklink{227}}{\checklink{321}}{}{}{\checklink{227},\,\checklink{232}}{}
+\checkrow{L:power-affine-paths}{\checklink{131}\textsuperscript{236}}{\checklink{131}\textsuperscript{236}}{}{}{\checklink{227},\,\checklink{232}}{}
+\smallskip
+\smallskip
+\checkrow{L:power-affine-box}{\checklink{227},\,\checklink{252}}{\checklink{252}}{}{\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\smallskip
+\checkrow{L:power-affine-stops}{\checklink{227},\,\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\smallskip
+\checkrow{L:power-affine-prefix}{\checklink{227}}{\checklink{321}}{}{}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\checkrow{P:power-strict}{\checklink{131}\textsuperscript{236}}{\checklink{131}\textsuperscript{236}}{}{}{\checklink{227}}{}
+\checkrow{L:power-affine-ends}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\checkrow{L:power-affine-cost}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\smallskip
+\checkrow{L:power-ages}{\checklink{131}\textsuperscript{237}}{\checklink{131}\textsuperscript{237},\,\checklink{227}\textsuperscript{*}}{}{}{\checklink{227},\,\checklink{232}}{}
+\smallskip
+\checkrow{L:power-age-variation}{}{\checklink{321}}{}{}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\smallskip
+\checkrow{L:power-age-slope}{\checklink{227}}{\checklink{321}}{}{}{\checktwo{\checklink{227},\,\checklink{232}}{\checklink{252}}}{}
+\smallskip
+\checkrow{L:power-spatial}{\checklink{131}\textsuperscript{237}}{\checklink{131}\textsuperscript{237}}{}{}{}{}
+\checkrow{L:power-hit-count}{\checklink{131}\textsuperscript{237}}{\checklink{131}\textsuperscript{237}}{}{}{\checklink{227}}{}
+\checkrow{L:power-hit-cov}{\checklink{252}}{\checklink{321}}{}{\checklink{252}}{\checklink{252}}{}
+\smallskip
+\checkrow{L:power-hit-partial}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\clearpage
+\checkhead{Chapter 14, continued}
+\checkrow{P:power-levels}{\checklink{131}\textsuperscript{237}}{\checklink{131}\textsuperscript{237}}{}{}{}{}
+\checkrow{L:power-modulus}{\checklink{131}\textsuperscript{238}}{\checklink{131}\textsuperscript{238}}{}{}{}{}
+\checkrow{C:power-modulus}{\checklink{131}\textsuperscript{238}}{\checklink{131}\textsuperscript{238}}{}{}{}{}
+\checkrow{L:power-extra}{\checklink{131}\textsuperscript{238}}{\checklink{131}\textsuperscript{238},\,\checklink{227}\textsuperscript{*}}{}{}{\checklink{227},\,\checklink{232}}{}
+\checkrow{P:power-fraction}{\checklink{131}\textsuperscript{238}}{\checklink{131}\textsuperscript{238}}{}{}{\checklink{227}}{}
+\checkrow{L:power-isolated}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\smallskip
+\checkrow{L:power-insertion-gain}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{252}}{}
+\checkrow{P:power-horizon}{\checklink{131}\textsuperscript{240}}{\checklink{131}\textsuperscript{240},\,\checklink{227}\textsuperscript{*}}{}{}{\checklink{227},\,\checklink{232}}{}
+\checkrow{L:power-later-profile}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\checkrow{L:power-common-start}{\checklink{252}}{\checklink{227}\textsuperscript{*}}{}{\checklink{252}}{\checklink{227},\,\checklink{252}}{}
+\checkrow{L:power-path-test}{\checklink{131}\textsuperscript{240}}{\checklink{131}\textsuperscript{240}}{}{}{\checklink{232}}{}
+\checkrow{L:power-score-drift}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{232}}{}
+\smallskip
+\checkrow{L:power-two-choices}{\checklink{131}\textsuperscript{240}}{\checklink{131}\textsuperscript{240}}{}{}{}{}
+\checkrow{L:power-steer}{\checklink{131}\textsuperscript{240}}{\checklink{131}\textsuperscript{240}}{}{}{}{}
+\checkrow{L:power-multiplier}{\checklink{131}\textsuperscript{240}}{\checklink{131}\textsuperscript{240}}{}{}{\checklink{227}}{}
+\checkrow{L:power-last-interval}{\checklink{319}}{\checklink{319}}{}{}{}{}
+\checkrow{L:power-box-small}{\checklink{319}}{\checklink{319}}{}{}{}{}
+\smallskip
+\checkrow{L:power-gap-lower}{\checklink{131}\textsuperscript{242}}{\checklink{131}\textsuperscript{218}}{}{}{\checklink{131}\textsuperscript{242r},\,\checklink{227}}{}
+\checkrow{L:power-record-slope}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{252}}{}
+\checkrow{L:power-record-gain}{}{\checklink{321}}{}{}{\checklink{227},\,\checklink{252}}{}
+\checkrow{L:power-record-loss}{}{\checklink{321}}{}{}{\checklink{252}}{}
+\checkrow{L:power-ratios}{\checklink{131}\textsuperscript{242}}{\checklink{131}\textsuperscript{242}}{}{}{\checklink{131}\textsuperscript{242r}}{}
+\checkrow{L:power-stationary}{\checklink{131}\textsuperscript{242}}{\checklink{131}\textsuperscript{218*}}{}{}{\checklink{131}\textsuperscript{242r}}{}
+\smallskip
+\checkrow{P:power-secants}{\checklink{131}\textsuperscript{242}}{\checklink{131}\textsuperscript{242}}{}{}{}{}
+\clearpage
+\checkhead{Chapter 15}
+\checkrow{L:power-local-cover}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{}{}
+\checkrow{L:fixed-age-order}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\checkrow{L:power-spatial-tail}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{}{}
+\checkrow{L:power-segment}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{\checklink{233}}{}
+\checkrow{L:power-rate}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{}{}
+\checkrow{L:fixed-thin}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{L:power-disjoint}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{L:power-return}{\checklink{131}\textsuperscript{225}}{\checktwo{\checklink{131}\textsuperscript{225},\,\checklink{233}\textsuperscript{*}}{\checklink{287}\textsuperscript{*}}}{}{\checklink{287}}{\checklink{233},\,\checklink{287}}{}
+\smallskip
+\checkrow{L:fixed-return-list}{\checklink{233}}{\checklink{321}}{}{\checklink{287}}{\checklink{233},\,\checklink{287}}{}
+\checkrow{L:power-connection}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{}{}
+\checkrow{P:fixed-contact}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{}{}
+\smallskip
+\checkrow{L:fixed-last}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-prices}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225},\,\checklink{287}\textsuperscript{*}}{}{\checklink{287}}{\checklink{287}}{}
+\checkrow{L:fixed-redraw}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-replay}{\checklink{287}}{\checklink{321}}{}{\checklink{287},\,\checklink{313}}{\checklink{233},\,\checklink{287}}{}
+\checkrow{L:fixed-slab}{\checklink{131}\textsuperscript{225}}{\checklink{131}\textsuperscript{225}}{}{}{}{}
+\checkrow{L:fixed-good-list}{\checklink{233}}{\checklink{321}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{L:fixed-hole}{\checklink{131}\textsuperscript{229}}{\checklink{131}\textsuperscript{229}}{}{\checklink{207},\,\checklink{210}}{}{}
+\checkrow{L:fixed-count}{\checklink{131}\textsuperscript{229}}{\checklink{131}\textsuperscript{229}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-ends}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-before}{\checklink{233}}{\checklink{321}}{}{\checklink{287}}{\checklink{233},\,\checklink{287}}{}
+\checkrow{L:fixed-count-success}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{L:fixed-count-failure}{}{\checklink{321}}{}{\checklink{287},\,\checklink{313}}{\checklink{233},\,\checklink{287}}{}
+\checkrow{L:fixed-pair}{\checklink{131}\textsuperscript{229}}{\checklink{131}\textsuperscript{229}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-priced}{\checklink{287}}{\checklink{321}}{}{\checklink{313}}{\checklink{287}}{}
+\checkrow{P:fixed-stationary}{\checklink{131}\textsuperscript{229}}{\checklink{131}\textsuperscript{229}}{}{}{}{}
+\checkrow{L:fixed-same-start}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{R:fixed-exponent}{\checklink{131}\textsuperscript{229}}{\checklink{131}\textsuperscript{229}}{}{}{}{}
+\checkrow{C:fixed-ancestors}{\checklink{131}\textsuperscript{229}}{\checklink{131}\textsuperscript{229}}{}{}{}{}
+\checkrow{P:fixed-laws}{\checklink{131}\textsuperscript{253}}{\checklink{131}\textsuperscript{253}}{}{}{}{}
+\checkrow{P:fixed-zero}{\checklink{131}\textsuperscript{253}}{\checklink{131}\textsuperscript{253}}{}{}{}{}
+\checkrow{P:fixed-speed-tests}{\checklink{131}\textsuperscript{253}}{\checklink{131}\textsuperscript{253}}{}{}{}{}
+\clearpage
+\checkhead{Chapter 15, continued}
+\checkrow{L:uniform-local}{\checklink{131}\textsuperscript{254}}{\checklink{131}\textsuperscript{254}}{}{}{\checklink{233}}{}
+\checkrow{L:uniform-return}{\checklink{131}\textsuperscript{254}}{\checklink{131}\textsuperscript{254}}{}{}{}{}
+\checkrow{L:uniform-rate}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\checkrow{L:uniform-list}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\checkrow{P:uniform-contact}{\checklink{131}\textsuperscript{254}}{\checklink{131}\textsuperscript{254}}{}{}{\checklink{233},\,\checklink{287}}{}
+\smallskip
+\checkrow{L:uniform-redraw}{\checklink{233},\,\checklink{287}}{\checklink{321}}{}{\checklink{287}}{\checklink{233},\,\checklink{287}}{}
+\checkrow{L:uniform-slab}{\checklink{233},\,\checklink{287}}{\checklink{321}}{}{\checklink{287}}{\checklink{233},\,\checklink{287}}{}
+\checkrow{L:uniform-gain}{}{\checklink{321}}{}{}{\checklink{233},\,\checklink{287}}{}
+\smallskip
+\checkrow{L:uniform-prices}{\checklink{131}\textsuperscript{254}}{\checktwo{\checklink{131}\textsuperscript{254},\,\checklink{233}\textsuperscript{*}}{\checklink{287}\textsuperscript{*}}}{}{\checklink{287}}{\checklink{233},\,\checklink{287}}{}
+\smallskip
+\checkrow{L:uniform-wait}{}{\checklink{321}}{}{}{\checklink{233},\,\checklink{287}}{}
+\smallskip
+\checkrow{L:fixed-penalty}{\checklink{131}\textsuperscript{262}}{\checklink{131}\textsuperscript{262}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-oscillation}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-two-profiles}{\checklink{131}\textsuperscript{262}}{\checklink{131}\textsuperscript{262}}{}{}{}{}
+\checkrow{L:fixed-directions}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\checkrow{L:fixed-both}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{L:fixed-shortfall}{}{\checklink{321}}{}{}{\checklink{233},\,\checklink{287}}{}
+\checkrow{C:fixed-durations}{\checklink{131}\textsuperscript{262}}{\checklink{131}\textsuperscript{262}}{}{}{\checklink{233}}{}
+\checkrow{L:position-cut}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{\checklink{131}\textsuperscript{269}}{\checklink{233}}{}
+\checkrow{L:position-steer}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{}{\checklink{233}}{}
+\checkrow{L:position-units}{\checklink{319}}{\checklink{319}}{}{}{}{}
+\checkrow{L:position-range}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{}{}{}
+\smallskip
+\checkrow{L:position-duration}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{}{\checklink{233}}{}
+\checkrow{L:position-list}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{\checklink{131}\textsuperscript{269}}{}{}
+\checkrow{L:position-grid}{}{\checklink{321}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{L:position-variation}{\checklink{131}\textsuperscript{267}}{\checktwo{\checklink{131}\textsuperscript{267},\,\checklink{233}\textsuperscript{*}}{\checklink{287}\textsuperscript{*}}}{}{\checklink{287}}{\checklink{233},\,\checklink{287}}{}
+\smallskip
+\checkrow{L:position-entropy}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{}{\checklink{233}}{}
+\checkrow{L:position-scores}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{}{\checklink{233}}{}
+\smallskip
+\checkrow{L:position-cancel}{}{\checklink{321}}{}{}{\checklink{233},\,\checklink{287}}{}
+\checkrow{L:position-misses}{\checklink{131}\textsuperscript{267}}{\checklink{131}\textsuperscript{267}}{}{}{\checklink{233}}{}
+\checkrow{R:sticky-outside}{\checklink{138}}{}{}{\checklink{199},\,\checklink{210}}{}{}
+\checkrow{R:sticky-reversal}{\checklink{138}}{\checklink{138}}{}{}{}{}
+\clearpage
+\checkhead{Chapter 16}
+\checkrow{L:tt-directions}{\checklink{172}}{\checklink{172}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-association}{\checklink{172}}{\checklink{172}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-shortfall}{\checklink{172}}{\checklink{172}}{}{}{}{}
+\checkrow{L:tt-rectangle}{\checklink{172}}{\checklink{140},\,\checklink{236}}{}{\checklink{204},\,\checklink{210}}{\checklink{236}}{}
+\checkrow{L:tt-integrals}{\checklink{172}}{\checklink{140},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-cut-price}{}{\checklink{236},\,\checklink{314}}{}{\checklink{314}}{\checklink{236}}{}
+\smallskip
+\smallskip
+\checkrow{L:tt-late}{\checklink{172}}{\checktwo{\checklink{140},\,\checklink{236}}{\checklink{314}\textsuperscript{*}}}{}{\checklink{314}}{\checklink{236}}{}
+\smallskip
+\smallskip
+\checkrow{P:tt-subtract}{\checklink{172}}{\checktwo{\checklink{140},\,\checklink{172}}{\checklink{236}}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-modulus}{\checklink{172}}{\checklink{143}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-ratios}{\checklink{172}}{\checklink{143},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-no-excess}{}{\checklink{236}\textsuperscript{*}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-thin-strip}{\checklink{314}}{\checklink{236},\,\checklink{314}}{}{\checklink{314},\,\checklink{316}}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-join}{\checklink{172}}{\checklink{145},\,\checklink{236}\textsuperscript{*}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-follow}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-long-join}{\checklink{172}}{\checklink{145}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-tilted}{\checklink{172}}{\checklink{145},\,\checklink{236}\textsuperscript{*}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-grid-cost}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-uniform-tilt}{\checklink{172}}{\checklink{145}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-bins}{\checklink{172}}{\checklink{145}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-cost}{\checklink{172}}{\checklink{145},\,\checklink{236}\textsuperscript{*}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-ordinary}{\checklink{172}}{\checklink{166}}{}{\checklink{166}}{\checklink{236}}{}
+\checkrow{L:tt-two-velocities}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-certs}{\checklink{172}}{\checklink{147}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-repeat}{\checklink{172}}{\checklink{147},\,\checklink{236}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-return}{\checklink{172}}{\checklink{147},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-force}{\checklink{172}}{\checklink{147},\,\checklink{236}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{P:tt-shells}{\checklink{172}}{\checktwo{\checklink{172},\,\checklink{236}\textsuperscript{*}}{\checklink{290}}}{}{\checktwo{\checklink{173},\,\checklink{290}}{\checklink{313}}}{\checklink{236},\,\checklink{290}}{}
+\smallskip
+\checkrow{L:tt-shell-tests}{\checklink{290}}{\checklink{290}\textsuperscript{*}}{}{\checklink{290}}{\checklink{236},\,\checklink{290}}{}
+\checkrow{L:tt-shell-costs}{\checklink{236},\,\checklink{290}}{\checklink{290}}{}{\checklink{290},\,\checklink{313}}{\checklink{236},\,\checklink{290}}{}
+\checkrow{L:tt-shell-nest}{\checklink{236},\,\checklink{290}}{\checklink{290}}{}{\checklink{313},\,\checklink{290}}{\checklink{236},\,\checklink{290}}{}
+\smallskip
+\checkrow{P:tt-diameter}{\checklink{172}}{\checklink{149},\,\checklink{236}\textsuperscript{*}}{}{\checklink{149}}{\checklink{236}}{}
+\checkrow{L:tt-panels}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-loss}{\checklink{172}}{\checklink{149}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-expose}{\checklink{172}}{\checklink{149},\,\checklink{236}\textsuperscript{*}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-extreme}{\checklink{172}}{\checklink{149}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-common}{\checklink{172}}{\checklink{149}}{}{}{\checklink{236}}{}
+\clearpage
+\checkhead{Chapter 16, continued}
+\checkrow{L:tt-cover}{\checklink{172}}{\checklink{149},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-band-weights}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-close}{\checklink{172}}{\checklink{149},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-inside}{\checklink{172}}{\checklink{149},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-free-times}{\checklink{172}}{\checklink{152},\,\checklink{236}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-common-launch}{\checklink{172}}{\checktwo{\checklink{152},\,\checklink{172}}{\checklink{236}}}{}{}{\checklink{236}}{}
+\smallskip
+\smallskip
+\checkrow{L:tt-add}{\checklink{314}}{\checklink{236},\,\checklink{314}}{}{\checklink{314}}{\checklink{236}}{}
+\checkrow{P:tt-count}{\checklink{172}}{\checklink{152},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-cuts}{\checklink{172}}{\checklink{152},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-gradients}{\checklink{172}}{\checklink{152}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-witness}{\checklink{172}}{\checklink{152},\,\checklink{172}\textsuperscript{*}}{}{}{\checklink{236}}{}
+\checkrow{P:tt-time}{\checklink{172}}{\checklink{152}\textsuperscript{*}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-windows}{\checklink{172}}{\checklink{152},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-options}{\checklink{172}}{\checklink{172},\,\checklink{236}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-regular}{\checklink{172}}{\checktwo{\checklink{154},\,\checklink{172}}{\checklink{236}}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{P:tt-many}{\checklink{172}}{\checklink{172},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-refill}{\checklink{314}}{\checklink{236},\,\checklink{314}}{}{\checklink{314}}{\checklink{236}}{}
+\checkrow{P:tt-lines}{\checklink{172}}{\checklink{172},\,\checklink{236}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-boxes}{}{\checklink{236},\,\checklink{314}}{}{\checklink{314}}{\checklink{236}}{}
+\checkrow{L:tt-tube-cost}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{P:tt-match}{\checklink{172}}{\checktwo{\checklink{172},\,\checklink{213}\textsuperscript{*}}{\checklink{236},\,\checklink{314}}}{}{\checklink{314}}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-eight}{\checklink{314}}{\checklink{236},\,\checklink{314}}{}{\checklink{314}}{\checklink{236}}{}
+\checkrow{L:tt-rebuild}{\checklink{314}}{\checklink{236},\,\checklink{314}}{}{\checklink{314}}{\checklink{236}}{}
+\checkrow{P:tt-weights}{\checklink{173}}{\checklink{173},\,\checklink{236}}{}{\checklink{173}}{\checklink{236}}{}
+\smallskip
+\smallskip
+\checkrow{P:tt-exchange}{\checklink{173}}{\checktwo{\checklink{172},\,\checklink{173}}{\checklink{236}}}{}{\checklink{173}}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-first-stop}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-create}{}{\checklink{236}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{P:tt-mixed}{\checklink{173}}{\checktwo{\checklink{172},\,\checklink{173}\textsuperscript{*}}{\checklink{236}}}{}{}{\checklink{236}}{}
+\smallskip
+\smallskip
+\checkrow{P:tt-gaussian}{\checklink{173}}{\checktwo{\checklink{172},\,\checklink{173}\textsuperscript{*}}{\checklink{236}}}{}{}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-squares}{}{\checklink{236},\,\checklink{314}}{}{\checklink{314}}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-local}{\checklink{172}}{\checklink{172},\,\checklink{236}}{}{}{\checklink{236}}{}
+\checkrow{L:tt-curvature}{\checklink{172}}{\checklink{172},\,\checklink{236}}{}{\checklink{204},\,\checklink{210}}{\checklink{236}}{}
+\smallskip
+\checkrow{L:tt-double}{\checklink{173}}{\checktwo{\checklink{172},\,\checklink{173}\textsuperscript{*}}{\checklink{236}}}{}{}{\checklink{236}}{}
+\clearpage
+\checkhead{Chapters \ref{S:rc-chapter} and~\ref{S:prediction} and the obstructions}
+\checkrow{L:rc-split}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{C:rc-lift}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{L:rc-box}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{L:rc-exit}{}{\checklink{170}}{}{}{}{}
+\smallskip
+\checkrow{L:rc-join}{}{\checklink{170}}{}{}{}{}
+\checkrow{L:rc-local}{}{\checklink{170}}{}{}{}{}
+\checkrow{L:rc-low}{}{\checklink{170}}{}{}{}{}
+\checkrow{L:rc-return}{}{\checklink{167}}{}{}{}{}
+\checkrow{L:rc-array}{}{\checklink{167},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{L:rc-range}{}{\checklink{167}}{}{}{}{}
+\smallskip
+\checkrow{L:rc-four}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{L:rc-gain}{}{\checklink{170},\,\checklink{242}}{}{\checklink{170}}{\checklink{242}}{}
+\checkrow{P:rc-speed}{\checklink{170},\,\checklink{174}}{\checklink{170},\,\checklink{242}}{}{\checklink{170}}{\checklink{242}}{}
+\checkrow{L:rc-early}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{L:rc-late}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{L:rc-apart}{}{\checklink{170}}{}{}{}{}
+\smallskip
+\checkrow{P:rc-poisson}{\checklink{170},\,\checklink{174}}{\checklink{170}}{}{}{}{}
+\checkrow{L:rc-word}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{L:rc-count-range}{}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\checkrow{P:rc-short}{\checklink{170}}{\checklink{170},\,\checklink{242}}{}{}{\checklink{242}}{}
+\medskip
+\checkrow{L:curvature-sign}{\checklink{013}}{\checklink{B12}}{}{}{\checklink{264}}{}
+\medskip
+\checkrow{S:obs-strip}{\checklink{176}}{\checklink{176}}{}{}{}{}
+\checkrow{S:obs-count}{\checklink{176}}{\checklink{176}}{}{}{}{}
+\checkrow{S:obs-clip}{\checklink{176}}{\checklink{176},\,\checklink{264}\textsuperscript{*}}{}{}{\checklink{264}}{}
+\checkrow{S:obs-chords}{\checklink{176}}{\checklink{176}}{}{}{}{}
+\checkrow{S:obs-loss}{\checklink{176}}{\checklink{176},\,\checklink{264}\textsuperscript{*}}{}{}{\checklink{264}}{}
+\checkrow{S:obs-distance}{\checklink{176}}{\checklink{176},\,\checklink{264}\textsuperscript{*}}{}{}{\checklink{264}}{}
+\smallskip
+\checkrow{S:obs-centre}{\checklink{176}}{\checklink{176},\,\checklink{264}\textsuperscript{*}}{}{}{\checklink{264}}{}
+\checkrow{S:obs-inputs}{\checklink{176},\,\checklink{264}}{\checklink{176}\textsuperscript{*}}{}{}{\checklink{264}}{}
+\checkrow{S:obs-bond}{\checklink{176}}{\checklink{176},\,\checklink{264}\textsuperscript{*}}{}{\checklink{316}}{\checklink{264}}{}
+\checkrow{S:obs-window}{\checklink{176}}{\checklink{176}}{}{}{}{}
+\checkrow{S:obs-tie}{\checklink{176}}{\checklink{176},\,\checklink{264}\textsuperscript{*}}{}{}{\checklink{264}}{}
+\checkrow{S:obs-transpose}{\checklink{176}}{\checklink{176}}{}{}{}{}
+\endgroup
+
+\clearpage
+\hypertarget{checks-pieces}{}
+\readinghead{Checks of the two four-cell arguments}
+\begingroup
+\small
+These checks are separate from the record through 21 December.
+The reviews of the final deductions were conditional on the
+inputs in this table. Chapter~\ref{S:sh-chapter} gives the
+arguments for those inputs. For the bar use the versions with
+its own rewards, slopes and scales. In this account $W_t$
+denotes the length $b(t)^2$ for the chosen rule.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}@{\hspace{0.035\linewidth}}p{0.70\linewidth}@{}}
+  \hline
+  Use & Required results and scope\\
+  \hline
+  Square tilts and contacts &
+  Lemma~\ref{L:jar-variance} and \shrange{U}{1}{3} give
+  \eqref{E:sh-equilibrium-U0}. Use \shrange{E}{1}{3} with the stopping
+  argument of \shpart{E2}, \shrange{S}{1}{3}, \shpart{C1} and \shpart{C2}, then \shrange{V}{1}{3}.
+  \shpart{C1} needs \shrange{E}{1}{3}, \shpart{S3} and~\eqref{E:sh-equilibrium-U0}.\\[0.5em]
+  Paths and prices for both pieces &
+  The path argument covers \shpart{II}--\shpart{V}, including the ordinary
+  interval estimate \shpart{A1} after \shpart{III.3} for \shpart{V.2} and \shpart{V.4}. The price
+  argument integrates \shpart{X1} for real offers. We call these two
+  arguments items 1 and 2. The readers in R-611, R-617 and R-636
+  were blind to the underlying notes and did not assess either item.
+  A separate cold check of 22 December 2026 found item~1 correct
+  with one minor finding and three nits, and item~2 correct with
+  two nits. All six points were answered,
+  and the changes were checked.\\[0.5em]
+  Square counts and exchange &
+  \shpart{A1} uses \shpart{E1}, \shrange{V}{2}{3}, \shpart{II} and \shpart{III.3}. \shpart{A2} adds \shpart{III.1} and the \shpart{V2}
+  tails. \shpart{A3} uses the confined gain in \shpart{IV.1} and \shpart{A4} uses \shpart{A3}.
+  Use \shpart{X1}, \shrange{X}{3}{4}, \shpart{V1} and the preceding inputs for \shrange{B}{1}{5},
+  \shrange{R}{1}{4} and \shrange{D}{1}{3}, then \shrange{W}{1}{3} and \shrange{J}{1}{3}.
+  The mixed moment \eqref{E:sh-mixed-M} needs \shpart{J3}, \shpart{B1} and \shpart{B4},
+  \shpart{E3}, \shrange{V}{1}{3} and~\eqref{E:sh-paths-R}. The last comparison
+  uses both choices of \shpart{V2} and the Gaussian and response
+  arguments.\\[0.5em]
+  Upright bar &
+  \shpart{I1} uses Lemma~\ref{L:velocity-comparison} and the marking and
+  ordered-list arguments in the proof of Proposition~\ref{P:sh-bar}.
+  \shrange{I}{2}{3} use the moving strips, the stopping argument, Lemma~\ref{L:jar-variance}
+  and \shrange{U}{1}{3}. Use \shrange{I}{4}{9} with price integration in \shpart{I7} and both choices in \shpart{I9}.
+  \shrange{I}{10}{14} require the paths and bar prices. \shpart{I15} and \shpart{I16} use those inputs, subtraction and the Gaussian and response arguments.\\
+  \hline
+\end{tabular}
+\end{center}
+
+\noindent
+R-611 addressed a third item, the square contact bound \shpart{C1} for real offers. In the two-stage blind review R-726, the reviewer judged items~1 and~2 \textsc{correct}. The verdict on item~1 covers the square alone and assumes three inputs from \shpart{E1} and \shrange{V}{1}{3}, namely the speed and inverse scale, the scale and moment comparisons, and the first two probability bounds in \shpart{V2}.
+R-639 checked the path argument for the bar, \shpart{I10}, as a conditional transfer. The verdict on item~2 is unconditional for both move rewards, $1$ and $3/4$. The two clarifications specify the error power $p_0$ and distinguish the starting radius $A W_t$ from the larger confinement radius $D'W_t$.
+The present text of items 1 and 2 includes both clarifications.
+
+\smallskip
+The check of Proposition~\ref{P:sh-order} assumed the square
+inputs, including both arguments in the second row,
+\eqref{E:sh-mixed-M} for real offers, both choices in \shpart{V2}
+and the Gaussian and response arguments. The check of \shpart{I15}
+and \shpart{I16} in Proposition~\ref{P:sh-bar-order} assumed \shrange{I}{1}{14},
+including \shpart{I7}, both choices in \shpart{I9} and the path argument in
+\shpart{I10}, as well as subtraction and the Gaussian and response
+arguments for the bar.
+\endgroup

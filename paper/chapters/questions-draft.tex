@@ -1,0 +1,198 @@
+% Body for the last chapter, after the heading S:questions.
+Two changes to a jar can look quite different at the first
+launch. Change the probability of edge contact for a single
+cell and the first landing stays the same. Turn the upright
+bar on its side and the first launch already affects four
+columns. Which changes can we still see in the variance after
+a long time?
+
+\readinghead{A first reading}
+On the line the flat law is known at each fixed positive
+fraction. How fast does it take effect? To compare a rare
+contact with no contact, keep track of the clock. To relate
+the line to a ring, keep track of the order of the limits.
+
+Start flat. On the line use rate-one Poisson clocks and
+write $\jarvar(t)=\Var H_t(0)$. On the ring use the observation
+time $\ringage$ of~\eqref{E:observation-time}. The two speeds
+are $v(0)$ on the line and $v_L$ on the ring as
+in~\eqref{E:intro-speeds}. The first three questions concern a
+single cell.
+
+\medskip
+\noindent\textbf{One cell on the line.}
+At every fixed $0<\alpha\le1$, Theorem~\ref{T:goe-flat}
+gives the limiting law at the origin. Corollary~\ref{C:goe-variance}
+gives the positive finite limit of $t^{-2/3}\cellvar(t)$.
+At what rates do the law and the normalized variance converge?
+For $\alpha = 1$ compare the proposed flat law in the
+draft~\cite{ballistic-kpz:26:draft} and the separate formalization discussed
+in Remark~\ref{R:sticky-outside}.
+
+\medskip
+\noindent\textbf{A rare contact.}
+Theorem~\ref{T:mix-order} gives common bounds in sticky time,
+including the Brownian process at zero fraction. How far in
+sticky time does the Brownian approximation remain accurate as
+the fraction decreases?
+
+\medskip
+\noindent\textbf{A large ring.}
+For the same cell at a fixed positive fraction,
+the speed loss and the stationary expected squared width
+give the scale of the flat law in the limit
+(Propositions~\ref{P:rc-speed-limit} and~\ref{P:rc-bridge}).
+How fast do their coefficients approach their limits?
+
+\medskip
+\noindent\textbf{A wider piece.}
+For the supported square alone, Theorem~\ref{T:sh-order} gives
+variance of order $t^{2/3}$ on the line. Beyond the two
+mixtures described after Theorem~\ref{T:sh-order}, how far does
+the comparison extend to other mixtures of shapes?
+
+\medskip
+\noindent\textbf{A small tilt.}
+For a reflection-invariant interacting jar on the line, start
+instead at slope $u$. Is $v(u)>v(0)$ for every sufficiently
+small $u\ne0$? This is open in general (Section~\ref{S:tilted-speed}).
+Theorem~\ref{T:mix-order} answers it for one cell at $\alpha > 0$.
+For the supported square see \shpart{E3} of Proposition~\ref{P:sh-equilibrium}.
+For the upright bar under E see \shpart{I3} of Lemma~\ref{L:sh-i3}.
+
+\clearpage
+\section{What does the tilt scale tell us?}\label{S:questions-line}
+
+Keep the single cell and fix $\alpha > 0$. We can measure a
+height fluctuation by tilting the starting surface. Recall
+the height and length scales of~\eqref{E:line-scales},
+\[
+  \kappa(h)=v(h)-v(0),\qquad
+  t\kappa(1/b(t))=b(t),\qquad \linespan(t)=b(t)^2 .
+\]
+At $\alpha=1$, Theorem~39.1 of the draft directed by
+Stephens~\cite{ballistic-kpz:26:draft} gives limits for
+the draft's scales. Its change of slope and doubling use the
+conditional mean argument of~\cite[Sections~5
+and~7]{fpp-fluctuations:26:conditional-mean}.
+
+For each fixed $0<\alpha\le1$, \eqref{E:goe-small-slopes}
+gives the first limit below. For the second, divide the
+variance limit in Corollary~\ref{C:goe-variance} by
+$(\Lambda/2)^{2/3}$, the limit of $b(t)^2/t^{2/3}$
+by~\eqref{E:goe-matching-limits}. Thus,
+\[
+  \lim_{h\to0}\frac{\kappa(h)}{h^2}=\frac{\Lambda}{2},\qquad
+  \lim_{t\to\infty}\frac{\cellvar(t)}{\linespan(t)}
+  =\left(\frac D2\right)^{4/3}\Var X_{\mathrm{GOE}} .
+\]
+Here $D$ and $\Lambda$ are given by~\eqref{E:intro-step-variance}
+and~\eqref{E:intro-response}.
+
+For fixed $\alpha > 0$ the lower bound in
+Theorem~\ref{T:single-variance} gives power $1/4$ for the
+standard deviation at large times. The comparison of ages in~\eqref{E:tt-first-ratios} uses a lower power $0<a\le1/4$ for
+$b(t)/b(r)$ in terms of $t/r$. Can one get a lower power
+$a_*>1/4$ in~\eqref{E:tt-R} before the exchange of clocks?
+
+For one cell with $\alpha = 1$, can one bound the third moments of
+centred spatial increments as in \bookcond{R3}, uniformly
+on an interval of slopes about zero? Is the derivative of the
+speed Lipschitz there? Lemma~\ref{L:strip-upper} uses both
+estimates to bound the variance along stationary characteristics.
+
+\section{How long is the small-fraction approximation valid?}\label{S:questions-rare}
+
+The small-fraction scalings of Braunstein and Lam~\cite{braunstein.lam:05:exact}
+and Silveira and Aar\~ao Reis~\cite{silveira.aarao-reis:12:langevin} suggest asking
+about intervals that grow as $\alpha$ decreases.
+
+Put $s=\alpha t$ as in~\eqref{E:intro-units}. For the rescaled
+heights in~\eqref{E:sticky-scale}, Lemma~\ref{L:sticky-window}
+gives
+\[
+  \alpha\Var H^{(\alpha)}_{s/\alpha}(0)
+  \longrightarrow \Var\mathcal{X}^0_s(0)
+\]
+uniformly on each bounded interval of $s$ as
+$\alpha\downarrow0$. In the limiting process the noise
+between sticky arrivals is Brownian. Setting $\alpha = 0$
+in the original experiment instead gives independent
+Poisson columns.
+
+How fast can the interval grow as $\alpha\downarrow0$ if the
+relative error at its upper end is to vanish? The bounds in~\eqref{E:mix-conclusion-U} give, with common constants,
+\[
+  \begin{aligned}
+    \alpha\Var H^{(\alpha)}_{s/\alpha}(0)
+    &\asymp s(1+s)^{-1/3} &&(s\ge0,\ 0<\alpha\le1),\\
+    \Var\mathcal{X}^0_s(0)
+    &\asymp s(1+s)^{-1/3} &&(s\ge0).
+  \end{aligned}
+\]
+At fraction zero the physical variance is exactly $t$.
+The common order in sticky time leaves the relative error
+undetermined.
+Section~\ref{S:sim-transient} asks how a long initial period
+of growth would affect a measurement of the exponent.
+
+\clearpage
+\section{What can we read from a stationary ring?}\label{S:questions-ring}
+
+For the periodic KPZ equation, Krug, Meakin and Halpin-Healy
+\cite[Eqs.~(13)--(15)]{krug.meakin.ea:92:amplitude} relate
+width and speed to the spatial amplitude and the curvature.
+For continuous periodic random walks, Foltin and coauthors
+\cite[abstract]{foltin.oerding.ea:94:width} give the law of
+the squared width divided by its mean.
+
+For one cell fix $0<\alpha\le1$. Let time go to infinity
+first, then $L$. By~\eqref{E:rc-speed-limit} at $p=0$ and
+\eqref{E:rc-width-moments}, the limiting coefficients
+in~\eqref{E:velocity-fit} and~\eqref{E:width-fit} are
+$\speedfit=-\Lambda D/2$ and $A=D$. Takeuchi's prescription
+\cite[Eqs.~(54)--(56)]{takeuchi:18:appetizer} with the positive
+scale of Takeuchi and Sano~\cite[Eq.~(12)]{takeuchi.sano:12:evidence}
+thus gives $\Gamma=A|\speedfit|=\sigma^3$ and the positive sign
+in~\eqref{E:signed-flat-height}. How fast do the coefficients
+converge? Does $\E W_{\rm sat}^2(L)-LD/12$ tend to a constant?
+
+Now let time and circumference grow together on the
+Family--Vicsek scale~\cite{family.vicsek:85:scaling}.
+For $\ringage/L^{3/2}\to s$ with $0 < s < \infty$, do the fluctuations
+of a column and of the spatial mean have limiting laws on the
+scale $\sqrt L$? If so, what are these laws? Comparing fixed
+count with Poisson time at matched ages is a separate question.
+Equation~\eqref{E:rc-powers} gives the orders under both clocks.
+
+\section{What changes at width two?}\label{S:questions-wide}
+
+If every piece has width one and uses the supported rule,
+$\jarvar(t)=t\,\E_\mu|G|^2$ by Remark~\ref{R:jar-scope}.
+Turn a bar, mix two orientations or allow edge contact.
+On admissible rings $v_L<v(0)$ for every interacting jar
+by Theorem~\ref{T:ring-sign}. For one cell at fixed $\alpha > 0$
+the loss has order $1/L$ by Theorem~\ref{T:rc-powers}. Which
+other jars have this order of loss?
+
+For the supported square on a ring the anchors follow
+Braun's rule~\eqref{E:graph-rule}. Lemma~\ref{L:rectangle-envelope}
+expresses the column height through two anchor heights,
+\[
+  H(i)/2=\max\{B_{i-1},B_i\}.
+\]
+On the line, Lemma~\ref{L:anchor-envelope} gives
+\eqref{E:square-column}. Proposition~\ref{P:sh-order} passes the
+variance order from anchors to columns. For the upright bar
+with edge-first contact, Proposition~\ref{P:sh-bar-order} uses the
+move reward $3/4$ in units of four cells from~\eqref{E:sh-bar-I}. Neither
+line estimate gives the order of speed loss on a ring.
+
+\readinghead{A test with a fair coin}
+Choose the rule for each single cell by a fair coin.
+The ring limits in Section~\ref{S:questions-ring} recover
+$D$ and $\Lambda$ of~\eqref{E:intro-step-variance}
+and~\eqref{E:intro-response}, hence the variance coefficient
+in Corollary~\ref{C:goe-variance}. When we estimate $\sigma$
+from finite rings, how close does the normalized variance
+come to the value in Table~\ref{Tab:flat-reference}?

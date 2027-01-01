@@ -1,0 +1,24 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,>=latex]
+    \foreach \x/\a/\b/\c/\d in {0/1/2/3/4,4.9/3/4/2/1}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[thick] (-.12,0) -- (3.12,0);
+      \foreach \i in {0,1,2} \node[below] at (\i+.5,0) {$\i$};
+      \foreach \i/\j/\k in {0/0/\a,0/1/\b,1/0/\c,2/0/\d}{
+      \pgfmathsetmacro{\h}{\j+(\i>0 && \x==0 ? 1 : 0)}
+      \draw[thick,fill=sea!12] (\i,\h) rectangle ++(1,1);
+      \node at (\i+.5,\h+.5) {$\k$};
+      }
+    \end{scope}
+    }
+    \node at (1.5,2.48) {$0,0,1,2$};
+    \node at (6.4,2.48) {$2,1,0,0$};
+  \end{tikzpicture}
+  \caption[Reversing four sticky arrivals]{%
+    The same four sticky cells in opposite orders, starting from an empty
+    line. Above each picture are the launch columns. The numbers inside the
+    cells give the order of arrival. The heights in columns $0,1,2$ are
+    $(2,2,2)$ on the left and $(2,1,1)$ on the right.}
+  \label{F:cell-order}
+\end{figure}

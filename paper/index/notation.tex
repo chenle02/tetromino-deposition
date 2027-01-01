@@ -1,0 +1,665 @@
+% After the bibliography.
+\chapter*{List of notation}
+\markboth{List of notation}{}
+\addcontentsline{toc}{chapter}{List of notation}
+\begingroup
+\makeatletter
+\let\@currentlabel\@empty
+\label{S:notation}
+\makeatother
+\newcommand{\symbolblock}[1]{%
+\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip
+\noindent\makebox[.22\linewidth][l]{Symbol}\hfill
+\makebox[.64\linewidth][l]{Meaning}\hfill\makebox[2em][r]{Page}\par\nobreak
+\vspace{2pt}{\color{sea}\hrule height .7pt}\nobreak\medskip
+}
+\newcommand{\symbolrow}[3]{%
+\symbolrowlink{#1}{#2}{\pageref{#3}}%
+}
+\newcommand{\symbolrowlink}[3]{%
+\par\noindent
+\parbox[t]{.22\linewidth}{\raggedright$#1$}\hfill
+\parbox[t]{.64\linewidth}{\raggedright#2}\hfill
+\makebox[2em][r]{#3}\par\smallskip
+}
+\newcommand{\symbolpage}[2]{%
+\clearpage\phantomsection\section*{#2}\label{S:notation-#1}%
+}
+As in~\cite{chen:26:stratonovich}, we group the symbols
+by topic. The page numbers lead to the definitions or to the
+results whose proofs use the symbols.
+Equation numbers give the chapter, the section and the position
+within the section. For example,~\eqref{E:line-scales} defines
+the height scale $b(t)$ and the length $\linespan(t)$.
+Before the first numbered section of a chapter, the middle
+number drops out, as in~\eqref{E:neighbour-steps}.
+Check the clock and the units first. In particular, $W^2$ measures a surface,
+$\scaledvar_\alpha(s)$ is a variance and $\linespan(t)$ is a length.
+The logarithmic exponent of~\eqref{E:jar-log-power} is $\logpower=1+\mathbf1_{\{\mu(\contactrule=\mathrm{E})>0\}}$
+in Theorem~\ref{T:line-variance}. The anchor displacement is $\anchoroff$ in~\eqref{E:penrose-next} and the rectangle height is $\rectheight$ in~\eqref{E:rectangle-envelope}. We use $d=\sqrt\alpha$ in~\eqref{E:intro-units}.
+For a positive sticky fraction $\alpha$, the length and its ratio
+to age are $\linespan(t),u_t$ in physical units and
+$\stickyspan_s,\stickyratio_s$ on the sticky clock. See~\eqref{E:mix-1} for the change of units.
+
+\medskip
+\noindent
+\begingroup
+\small
+\makebox[.35\linewidth][l]{\hyperref[S:notation-clocks]{Clocks, p.~\pageref*{S:notation-clocks}}}%
+\makebox[.33\linewidth][l]{\hyperref[S:notation-gradients]{Gradients, p.~\pageref*{S:notation-gradients}}}%
+\hyperref[S:notation-cell]{One cell, p.~\pageref*{S:notation-cell}}\\
+\makebox[.35\linewidth][l]{\notationlink{velocities}{Velocities}}%
+\makebox[.33\linewidth][l]{\notationlink{insertions}{Insertions}}%
+\hyperref[S:notation-scales]{Scales, p.~\pageref*{S:notation-scales}}\\
+\makebox[.35\linewidth][l]{\notationlink{ring}{Rings}}%
+\makebox[.33\linewidth][l]{\hyperref[S:notation-flat]{Flat law, p.~\pageref*{S:notation-flat}}}%
+\notationlink{common}{Uniform estimates}\\
+\makebox[.35\linewidth][l]{\notationlink{limits}{Limits}}%
+\makebox[.33\linewidth][l]{\notationlink{pieces}{Square and bar}}%
+\hyperref[S:notation-fits]{Measurements, p.~\pageref*{S:notation-fits}}
+\par
+\endgroup
+
+\symbolblock{The jar and a single launch}
+\symbolrow{G,\ |G|,\ w(G)}
+{Cells of an oriented piece, its area and its width.}{E:piece-placement}
+\symbolrow{g=(G,\contactrule),\ \mu}
+{Mark and its law. The rule $\contactrule$ is supported (S) or edge-first (E).}{S:jar-clock}
+\symbolrow{p}
+{Total probability of width at least two or rule E.}{E:jar-masses}
+\symbolrow{p_*}
+{Smallest positive probability of an individual mark.}{E:jar-masses}
+\symbolrow{\bar a,\ \bar w}
+{Mean area and mean width under $\mu$.}{E:jar-means}
+\symbolrow{a,\ [c],\ C_L}
+{Anchor, column $a + c$ modulo $L$, and ring of $L$ columns.}{E:piece-offsets}
+\symbolrow{J,\ K}
+{Piece offsets $0,\ldots,w-1$ and possible input offsets
+$-1,\ldots,w$, respectively.}{E:piece-offsets}
+\symbolrow{\piecebottom_j,\ \piecetop_j}
+{Bottom and top row offsets in column $j$ of the piece.}{E:piece-rows}
+\symbolrow{b_\contactrule(c)}
+{Offset added to the old height at $[c]$ in the test for contact.}{E:contact-offsets}
+\symbolrow{Y_\contactrule(h),\ Fh}
+{Bottom row at landing and new profile from old profile $h$.}{E:landing}
+\symbolrow{\mathsf{M}_{xz}}
+{Weight from input $z$ to output $x$ in the max-plus matrix
+of the launch. An unavailable input has weight $-\infty$.}{E:launch-matrix}
+
+\symbolpage{clocks}{Clocks, heights and speeds}
+\symbolblock{One column and a whole surface}
+\symbolrow{n,\ \counttime=n/L}
+{Number of uniform launches on the ring and launches per column.}{E:observation-time}
+\symbolrow{t,\ N_t}
+{Poisson time at rate one per anchor, and total count on the
+ring by that time.}{E:ring-profiles}
+\symbolrow{H_L^{[n]}(x)}
+{Height at column $x$ after exactly $n$ launches.}{E:ring-profiles}
+\symbolrow{H_{L,t}(x),\ H_t(x)}
+{Heights at time $t$ on the ring and on the line. When the domain
+is fixed the $L$ may be suppressed.}{E:ring-profiles}
+\symbolrow{\bar H,\ W^2(H)}
+{Spatial mean and spatial mean squared deviation from $\bar{H}$
+in one run, as in Family--Vicsek scaling.}{E:spatial-width}
+\symbolrow{H_\circ}
+{Height at zero minus $\bar H$.}{E:within-run}
+\symbolrow{g_i(x)}
+{Mean insertion effect when the $i$th anchor is $x$.}{E:anchor-effect}
+\symbolrow{Z(f),\ R(f)}
+{Profile $f$ pinned by subtracting $f(0)$, and half the range
+of $f$.}{E:pinned-range}
+
+\symbolblock{From anchors and paths to heights}
+\symbolrow{\kernelunit=K_{\mathrm{ker}}(0)}
+{Normalization of the anchor kernel.}{E:anchor-kernel}
+\symbolrow{\xi_t,\ \eta^{\mathrm{P}}_t}
+{Last-arrival and next-arrival heights in Penrose's model.}{E:penrose-next}
+\symbolrow{B_i,\ \mathcal{G}_w}
+{Height at anchor $i$ under Braun's rule on the graph
+of overlapping rectangles of width $w$.}{L:rectangle-envelope}
+\symbolrow{\gamma}
+{Graph speed per unit of Poisson time in Braun's law.}{E:braun-law}
+\symbolrow{\beta_L,\ \sigma_B^2}
+{Graph speed and variance rate per launch for the two
+rectangles.}{L:graph-variance}
+\symbolrow{P_{s,t}(x,y)}
+{Largest path weight from $(x,s)$ to $(y,t)$, in forward time.}{E:two-scores}
+\symbolrow{I^u_{s,t},\ O^u_{s,t}}
+{Scores with fixed output and fixed input, respectively.
+Tilt adds $u(x-y)$ to the weight.}{E:two-scores}
+\symbolrow{v_L,\ v(0)}
+{Flat ring and line speeds in Poisson time. For one
+cell at $\alpha>0$ see Proposition~\ref{P:rc-speed-limit}.}{E:flat-speeds}
+\symbolrow{H_t^z}
+{Line height from the initial profile $x\mapsto zx$. Chapter~\ref{S:speeds} writes $u$ for $z$.}{E:intro-speeds}
+\symbolrow{v(z)}
+{Speed at physical tilt $z$.}{E:intro-speeds}
+\symbolrow{\eta_t,\ M_t}
+{Profile from a single seed and its maximum in the adaptation
+of Sudijono's argument.}{E:transpose-seed}
+\symbolrow{T_m}
+{First time the maximum reaches level $m$ or higher.}{E:passage-level}
+
+\symbolpage{gradients}{Neighbours and stationary gradients}
+\symbolblock{Changes in a height}
+\symbolrow{\logsize(z)}
+{The logarithm $\log(2+z)$ in the age bounds.}{E:step-excess}
+\symbolrow{Y_t(x,y),\ Y_t}
+{Step $|H_t(x)-H_t(y)|$ and its value $Y_t(0,1)$.}{E:neighbour-steps}
+\symbolrow{\sigma_Y(t)}
+{Mean of the step $Y_t$ between zero and one.}{E:neighbour-steps}
+\symbolrow{\nu}
+{Growth rate from marks of width one under S.}{E:vertical-rate}
+\symbolrow{\lambda_{\rm edge}}
+{Mean speed of the furthest reachable site.}{E:edge-rate}
+\symbolrow{\seedshape}
+{Sepp\"al\"ainen's seed shape for one cell under E.}{E:seed-shape}
+\symbolrow{\phi_{\rm edge}(u)}
+{For one cell under E, $v(u)-u$ at $u\ge0$.}{E:edge-threshold}
+\symbolrow{\edgetilt}
+{Critical tilt $-\seedshape'_-(1)$ for one cell under E.}{E:edge-threshold}
+\symbolrow{Q_D(t,r)}
+{Mean of $(Y_t-r)_+$ on domain $D$, the ring or the line.}{E:step-excess}
+\symbolrow{d_e^-F_y,\ d_e^+F_y}
+{Loss or gain at $y$ on deleting or adding point $e$.}{E:point-changes}
+\symbolrow{G^h_t(i)}
+{Gradient $H_t^h(i+1)-H_t^h(i)$ from initial profile $h$.}{E:discrepancy-bonds}
+\symbolrow{Z_t^h(y),\ Q_t^h(i)}
+{Rightmost winning start and location of the step
+from $i$, the analogue of a second class particle.}{E:step-motion}
+\symbolrow{\mathcal{O}_t(s)}
+{Mean overlap for two futures in the Last--Penrose
+formula, with the same insertion at $s$.}{E:future-overlap}
+
+\symbolblock{The hypotheses in Chapter~\ref{S:discrepancy}}
+\symbolrow{\pi_u,\ \pinheight^u_t}
+{Stationary law of gradients of mean $u$ and height from
+its pinned profile on independent future clocks.}{E:pinned-start}
+\symbolrow{b_u,\ \pi_u^\pm}
+{Normalizing mass and laws biased by the positive or negative
+part of $G(0)-u$ in \bookcond{H2}.}{E:pinned-start}
+\symbolrow{x_u(t),\ r_t}
+{Nearest integer to $-tv'(u)$ and strip scale
+$(t/(U-|u|))^{2/3}$ under \bookcond{R3} and \bookcond{H3}.}{E:strip-distance}
+\symbolrow{\curvaturebound(u)}
+{Local bound on speed curvature including the boundary term.
+Here $r_t$ becomes $(t \curvaturebound(u))^{2/3}$.}{R:strip-tilts}
+\symbolrow{T_N,\ A(i)}
+{Sum $h(N)+h(-N)$ in Lemma~\ref{L:initial-covariance}
+and response at $i$ from replacing past launch sites, with
+that sum clipped.}{E:past-response}
+\symbolrow{\sigma_n}
+{Standard deviation of $T_n$ in the test of~\eqref{E:past-centred}.}{E:past-centred}
+\symbolrow{A_{i_0,i_1},\ \hyperref[H:unit-response]{(U_\testorder)}}
+{Response increment on one arm in~\eqref{E:past-one-sided}.
+In the unit test the subscript $\testorder$ denotes a moment order.}{H:unit-response}
+
+\symbolpage{cell}{One cell on the line}
+\symbolblock{Changing units}
+\symbolrow{\mu_\alpha,\ V_\alpha(t)}
+{One-cell law with sticky fraction $\alpha$,
+and column variance at physical time $t$ from zero.}{E:cell-law-time}
+\symbolrow{\mathcal{X}^\alpha_s}
+{Centred and scaled height in~\eqref{E:sticky-scale}.
+At $\alpha = 0$ this denotes the Brownian process.}{E:sticky-scale}
+\symbolrow{\gamma_0}
+{Brownian speed and coefficient of $\sqrt\alpha$ in the
+excess flat speed.}{L:sticky-speed}
+\symbolrow{s=\alpha t,\ d=\sqrt\alpha}
+{Sticky time and height per stay for $\alpha > 0$,
+in Braunstein--Lam units.}{E:intro-units}
+\symbolrow{\lambda}
+{Rate $(1-\alpha)/\alpha$ of S in sticky time for $\alpha>0$.
+The E rate is one. Chapter~\ref{S:mix-chapter}
+writes $\lambda_S$ for the S rate.}{E:intro-units}
+\symbolrow{F_s(y)}
+{Height $dH_t(y)$ in sticky units.}{E:power-units}
+\symbolrow{G_s(u,y)}
+{Score after subtracting $uy+d\lambda s$ from the scaled
+tilted height for $\alpha>0$.}{E:intro-tilted-score}
+\symbolrow{m_s(u)}
+{Mean score at zero.}{E:intro-score-moments}
+\symbolrow{g_\alpha(u)}
+{Speed in sticky units after subtracting the mean S reward.
+For $\alpha > 0$ physical slope $u/d$ corresponds to $u$ here.}{E:power-units}
+\symbolrow{\scaledvar_\alpha(s,u)}
+{Variance of $G_s(u,0)$. For $u = 0$ we write $\scaledvar_\alpha(s)$,
+equal to $\alpha V_\alpha(t)$ for $\alpha > 0$.}{E:intro-score-moments}
+\symbolrow{\stickydev_s(u)}
+{Mean absolute deviation of the score.}{E:intro-score-moments}
+\symbolrow{J_s(u,\pairdist)}
+{Mean absolute score difference over $\pairdist$ sites.}{E:intro-two-scores}
+
+\symbolrow{w_T^u(i)}
+{Gradient $u+G_T(u,i+1)-G_T(u,i)$ at age $T$.}{E:gradient-score}
+\symbolrow{\envelopeheight(T),\ \envelopetilt(T),\allowbreak\ \envelopereach(T)}
+{Envelope of the earlier deviations, tilt range and
+length $\envelopeheight(T)/\envelopetilt(T)$ in sticky units.}{E:power-horizon}
+
+\clearpage
+\notationstop{velocities}%
+\section*{Velocities and spatial moments}
+\symbolblock{Velocities on the sticky clock}
+\symbolrow{\speedinterval,\ \velradius}
+{Interval $[-\velradius,\velradius]$ of slopes common to all
+fractions, and its half-width.}{S:intro-limits}
+\symbolrow{\speedmeasure}
+{Length of the set of velocities $\stickyvelocity'(u)$
+corresponding to a set of slopes.}{E:intro-velocity-measure}
+\symbolrow{\firstage,\ \velthreshold}
+{First observation time and threshold for
+$1+\stickydev_s(u)$.}{T:power-velocity}
+\symbolrow{\slopebound,\ \gamma}
+{Tilt range and improvement over the exponent $1/2$
+in the $L^4$ bound for the centred score.}{E:power-saving}
+\symbolrow{\omega}
+{Gap from one in the bound for
+$\stickyvelocity(1)-\stickyvelocity(0)$.}{E:power-strict}
+\symbolblock{Two sources at distance \texorpdfstring{$\pairdist$}{n(d)}}
+\symbolrow{X_\pairdist,\ U_\pairdist(\pricephys)}
+{$H_t(0)-H_t(\pairdist)$ and $\E(X_\pairdist-\pricephys)_+$. In
+Section~\ref{S:uniform-contact} the difference $\scaledjump(\pairdist)$
+and the price are both in units scaled by $d$.}{E:intro-price}
+\symbolrow{A_\pairdist,\ D_s(\pairdist)}
+{Half the second moment of $X_\pairdist$ in~\eqref{E:intro-price}
+and the second moment $2\alpha A_\pairdist$ of the scaled
+difference.}{E:power-difference}
+\symbolrow{w_\priceorder,\ \pricemoment}
+{Weight $(1+|\pricephys|)^\priceorder$ on prices and the
+factor formed from the moment of order $\priceorder+2$
+of $1+|X_\pairdist|$.}{E:intro-weight}
+\symbolrow{f\doteq g}
+{Equality up to factors $t^{o(1)}$ as $t \to \infty$,
+with the fraction and moment order fixed.}{T:fixed-scale}
+\symbolrow{q_{\kappa,-},\ q_{\kappa,+}}
+{Lower and upper limits of $\log\kappa(x)/\log x$ as
+$x\downarrow0$.}{T:fixed-scale}
+\symbolrow{A_i(r),\ B_i(r)}
+{Unpriced scores from $0,\pairdist$ at $i$ after backwards time $r$.
+We adapt~\cite[Section~3]{armstrong:26:fluctuations}, based
+on~\cite[Section~2]{fpp-fluctuations:26:two-sources}.}{E:two-colour-score}
+\symbolrow{\Psi_i(r),\ k}
+{Better score after adding the price to the second source,
+and last site of the left colour.}{E:two-colour-score}
+\symbolrow{f_k(i)}
+{Image of $i$ when a vacancy is inserted at $k + 1$.
+For wider pieces see Lemma~\ref{L:jar-cut}.}{L:power-competition}
+
+\clearpage
+\notationstop{insertions}%
+\section*{Insertions, costs and displacements}
+\symbolblock{Changing the clocks}
+\symbolrow{\tau}
+{Time of insertion, uniform on $(0,t)$ and independent
+of clocks and marks.}{S:loss-interior}
+\symbolrow{\vartheta}
+{Triple $(g,c,j)$ of mark, input offset and output offset
+in the test for a winning shift.}{S:loss-interior}
+\symbolrow{\tau_Q}
+{First time the likelihood ratio reaches two or more,
+with the end of the test as cutoff.}{E:power-stop}
+\symbolrow{\delta_a}
+{Shift of the anchor $a$ when we insert a vacancy.
+It is one for $a \ge r_g$ and zero otherwise.}{L:jar-gap}
+\symbolrow{s_R}
+{Sticky age $\alpha R$ at physical age $R$.}{L:position-units}
+\symbolrow{R_v}
+{Sum $R + v$ in the displacement test for a box of
+duration $v$ before a cut.}{E:mix-30}
+
+\symbolblock{Tilts and paths}
+\symbolrow{\iota}
+{Sign $+1$ or $-1$ in the tests of two tilts or directions.
+See Lemma~\ref{L:tt-directions}. In Lemma~\ref{L:tt-rebuild}
+it numbers the four strips.}{L:step-speed}
+\symbolrow{\sigma_H}
+{Power $\gamma_{\mathrm{H}}/(2+2\gamma_{\mathrm{H}})$ from the
+H\"older bound for the speed derivative.}{C:power-modulus}
+\symbolrow{\sigma_I}
+{Exponent in the upper bound $C b^{1+\sigma_I}$ for the
+cost of a fast path. See also Lemma~\ref{L:uniform-return}
+and~\eqref{E:mix-24} in sticky units. For the square see
+\emph{Fast paths}, p.~\proofpage{sh-fast}. For the bar see
+\hyperref[L:sh-i5]{I5}, \emph{Rate and return}, p.~\proofpage{sh-rate}, and the
+exponent on p.~\proofpage{sh-rate-use}.}{E:power-cost}
+\symbolrow{\sigma_K}
+{Exponent in the bound $C(h/H)^{1+\sigma_K}$ for
+$\kappa(h)/\kappa(H)$ at small $0 < h \le H$.
+For the sticky clock see Lemma~\ref{L:mix-dual}.}{E:tt-dual}
+\symbolrow{\sigma_Z}
+{Exponential rate in the tail of the random bound $Z$
+for displacements and rewards.}{E:mix-41}
+\symbolrow{\sigma_{\rm tol}}
+{Allowed loss in units of $b(t)$ for paths in a cylinder.
+In Lemma~\ref{L:mix-a59} the unit is $A_t$.}{P:tt-inside}
+\symbolrow{\sigma_{\rm rad}}
+{Allowed fraction of exceptional scales among the
+radii tested at a cut.}{E:tt-grid}
+
+\symbolpage{scales}{The fluctuation scales and the ring}
+\symbolblock{Physical time at a fixed positive sticky fraction}
+\symbolrow{v(0),\ \kappa(x)}
+{Flat speed and the change under tilt,
+$\kappa(x)=v(x)-v(0)$.}{E:line-scales}
+\symbolrow{\meanabs(t),\ \cellvar(t)}
+{Mean absolute deviation about the mean and variance
+of the height at zero.}{E:line-deviation}
+\symbolrow{b(t)}
+{Height scale determined by $t\kappa(1/b(t))=b(t)$.}{E:line-scales}
+\symbolrow{a_0}
+{Lower power in the bound for $b(t)/b(r)$ when
+$t \ge r \ge t_0$.}{E:fixed-ratios}
+\symbolrow{a_*,\ b_*}
+{Lower and upper powers bounding $b(t)/b(r)$ for $t \ge r \ge t_0$
+in~\eqref{E:tt-R}, with $0<a_*<b_*<1/2$.}{E:tt-R}
+\symbolrow{\linespan(t),\ u_t}
+{Length $b(t)^2$ from~\eqref{E:line-scales} and its ratio $\linespan(t)/t$.
+The convention for short times concerns only error bounds.}{E:tt-scales}
+\symbolrow{\backreward_{a,b}(i,y)}
+{Largest reward from $i$ to $y$ in backward time from
+$a$ to $b$ in Chapter~\ref{S:tt-chapter}.}{E:backward-free-end}
+\symbolrow{\pairdist}
+{Distance parameter. The list $A$ lies in
+$[-\pairdist,0]$ in the price comparison.}{S:tt-price}
+\symbolrow{\exchangeindex}
+{Size parameter for the exchange of clocks, written $n$ in
+\hyperref[L:mix-nesting]{A48}. It sets the range of radii and bounds on the lists.}{E:tt-lists}
+\symbolrow{M_A,\ M_j,\ \Delta_j(A)}
+{Best score including offers from list $A$, score from
+the extra site $j$, and difference $M_A - M_j$.}{E:list-scores}
+\symbolrow{x_j(A),\ y_j(A)}
+{Integrated weights for gain and meeting in the exchange
+adapted from~\cite[Sections~26--32]{ballistic-kpz:26:draft}.
+In \hyperref[P:mix-c4]{C4} of Chapter~\ref{S:mix-chapter} the list is $I$.}{L:tt-integrals}
+\symbolrow{P,\ \gausswalk}
+{Profile pinned at zero with stationary gradients from
+Proposition~\ref{P:fixed-stationary}, and Gaussian walk
+used to compare maxima as in~\cite[Section~6]{fpp-fluctuations:26:conditional-mean}.}{P:tt-gaussian}
+\symbolrow{Q_{a,b}(i,y)}
+{Best reward from $i$ at $a$ to $y$ at $b$ in forward time.
+Read the path backwards from $y$ using the clocks in $(a,b]$.}{E:tt-evolve}
+\symbolrow{\mathcal{H}_{a,b} X,\ \Gamma_s(y;X)}
+{Height from $X$ less the speed term, and gain over $X$ in
+forward time. Compare~\cite[Sections~38--39]{ballistic-kpz:26:draft}
+and~\cite[Sections~5 and~7]{fpp-fluctuations:26:conditional-mean}.}{E:tt-evolve}
+\symbolrow{\mathcal{R}(t)}
+{Second derivative at zero of the expected centred height
+at zero as a function of the slope added to $\gausswalk$.}{E:response-difference}
+
+\clearpage
+\notationstop{ring}%
+\section*{The crossover on a ring}
+\symbolblock{Paths and passages}
+\symbolrow{R(\pi)}
+{Reward of a path of duration $s$ less $v(0)s$.
+This is the negative of the cost.}{E:ring-centred-reward}
+\symbolrow{Q_s(x,y)}
+{Best reward over duration $s$ from $x$ backwards to $y$.
+For a return take $y = x$.}{E:ring-passage}
+\symbolrow{M_s}
+{Largest positive excess of a passage over $v(0)s$ plus
+the largest positive shortfall of a return.}{E:rc-M}
+
+\symbolblock{At circumference \texorpdfstring{$L$}{L}}
+\symbolrow{\widthmean,\ \sitevariance,\ \meanvariance}
+{Expected squared width, column variance and variance of
+the spatial mean. A superscript $[n]$ fixes the count.}{E:intro-ring-variances}
+\symbolrow{\ringage}
+{Observation time $t$ on the Poisson clock or $n/L$ at
+fixed count.}{E:observation-time}
+\symbolrow{T(L),\ A_L}
+{Time solving $\linespan(T)=L$ and height scale $b(T)=\sqrt L$.}{E:rc-match}
+\symbolrow{Z_L,\ W_L^2}
+{Pinned profile in units of $\sqrt L$ and squared width in
+the original units, both with tilt removed.
+See~\eqref{E:rc-width-limit}.}{P:rc-bridge}
+\symbolrow{\gamma_L,\ \sigma^2(L)}
+{Mean growth rate $v_L/L$ and limiting column variance rate
+per launch, at fixed $L$.}{E:height-rate}
+\symbolrow{L(\sigma^2(L)+\gamma_L^2)}
+{Column variance rate in Poisson time, including the
+variance from the random count.}{E:clock-rates}
+
+\symbolrow{\Delta_j}
+{Loss $H(x)-H_j(x)$ on restricting paths to a box.}{E:rc-restrict}
+\symbolrow{N_{\rm occ}}
+{Size of the occupied component at $x$ in the short-time
+estimate.}{E:rc-component}
+
+\symbolblock{Clocks in the proposed measurements}
+\symbolrow{x}
+{Label reached on the mass or mean height clock.
+The attained value can exceed the label.}{S:sim-growth}
+\symbolrow{\tau}
+{Number of attempts per bond in the single-step control,
+including blocked attempts.}{S:sim-single-step}
+\symbolrow{m_{\rm end}}
+{Mass per site at the end of an observation interval.
+The expected number of sticky launches per site
+is $\alpha m_{\rm end}$ for single cells.}{S:sim-sweep}
+
+\symbolpage{flat}{The flat law and the crossover}
+\symbolblock{One column at a fixed positive fraction}
+\symbolrow{D}
+{Increment variance of the Gaussian walk.}{E:intro-step-variance}
+\symbolrow{\mathcal{R}(m)}
+{Second derivative of the expected maximum with respect to the
+tilt at zero.}{E:intro-response}
+\symbolrow{\Lambda}
+{Positive limit of $2^{-j}\mathcal{R}(2^j)$ for that walk,
+equal to $v''(0)$ by Proposition~\ref{P:goe-small-slopes}.}{E:intro-response}
+\symbolrow{\sigma,\ X_{\mathrm{GOE}}}
+{Positive height coefficient $(\Lambda D^2/2)^{1/3}$ and
+standard GOE Tracy--Widom variable.
+The limit of $(H_t(0)-vt)/(\sigma t^{1/3})$ in law is $4^{-1/3}X_{\mathrm{GOE}}$.}{T:goe-flat}
+\symbolrow{K^{\rm lat}_{s,t},\ F_n}
+{Lattice reward and rescaled passage field. For $F_n$ subtract
+$vn(t-s)$ from the reward on $(ns,nt]$ and divide by $n^{1/3}$.}{E:lattice-kernel}
+\symbolrow{G_n,\ G}
+{The field $F_n$ in the units of~\eqref{E:goe-new-units}
+and any limit along a subsequence.}{E:goe-profile-kernel}
+\symbolrow{\mathcal{L},\ \mathcal{A}_2}
+{Directed landscape and the Airy$_2$ process in the formula
+for the flat output at the origin, in the second proof.}{S:goe-conclusion}
+
+\symbolblock{Uniform bounds on the line}
+\symbolrow{V_\alpha(t)}
+{Variance of the physical height at zero from a flat start.
+At zero fraction $V_0(t)=t$.}{E:mix-physical}
+\symbolrow{\Sigma_\alpha(s)}
+{Variance of the height at zero on the sticky clock.
+For $\alpha > 0$ this is $\alpha V_\alpha(s/\alpha)$.
+At zero fraction use the Brownian process.}{E:mix-quantities}
+\symbolrow{K_\alpha(u)}
+{Gain $g_\alpha(u)-g_\alpha(0)$ in limiting speed on the
+sticky clock, also written $K(u)$ at fixed fraction.}{E:mix-quantities}
+\symbolrow{A_s}
+{Height scale given by $sK_\alpha(1/A_s)=A_s$ for $\alpha > 0$.
+At equal numerical ages $b(t)=dA_t$. At sticky age $s$ the
+physical age is $s/\alpha$.}{E:common-scales}
+\symbolrow{\stickyspan_s,\ \stickyratio_s}
+{Length $A_s^2$ and ratio $\stickyspan_s/s$ on the sticky clock.
+Compare $\linespan(t)=b(t)^2$ and $u_t=b(t)^2/t$ in~\eqref{E:tt-scales}.}{E:common-scales}
+\symbolrow{s_*,\ h_*}
+{Common starting age for the large-time estimates and common
+slope bound for the quadratic estimate.}{T:mix-order}
+
+\clearpage
+\notationstop{common}%
+\section*{Uniform estimates on the sticky clock}
+\symbolblock{A profile and two scales}
+\symbolrow{\lambda_S}
+{Rate $(1-\alpha)/\alpha$ of S launches for $\alpha>0$,
+written $\lambda$ in~\eqref{E:intro-units}.}{E:common-units}
+\symbolrow{\Pi}
+{Stationary profile pinned at zero in sticky units,
+$\Pi=dP$.}{L:mix-profile}
+\symbolrow{O_q,\ O_4}
+{Coefficient in the order $q$ moment bound on oscillation
+and its value at $q = 4$.}{E:mix-9}
+\symbolrow{c_*,\ D_*,\ s_c}
+{Lower and upper coefficients for the size of fluctuations
+and the age from which both apply.}{E:mix-13}
+\symbolrow{a_*}
+{Lower power for $A_s/A_r$ when $s \ge r \ge s_c$.}{E:mix-14}
+\symbolrow{a,\ b,\ t_0}
+{Lower and upper powers for the ratio and starting age
+in the stricter estimate with $b < 1/2$.}{E:mix-43}
+\symbolrow{a_\square}
+{Lower power used in the common estimate on a rectangle
+of endpoints.}{L:mix-n-33}
+
+\symbolblock{Costs and errors}
+\symbolrow{\mathcal{P}(q,b',\rho)}
+{Constant defined at the end of \hyperref[L:mix-a12]{A12} for
+bounding a power times a decreasing exponential.}{L:mix-a12}
+\symbolrow{\phi(q)}
+{Supremum of $\lambda q-K(\lambda)$ over slopes $\lambda$ on the
+sticky clock. In physical time use $\kappa$ in place of $K$
+as in Section~\ref{S:tt-endpoints} and~\eqref{E:lattice-speed-dual}.}{L:mix-dual}
+\symbolrow{q_*,\ \lambda_*}
+{Velocity cutoff and a supporting slope for $\phi$ there.
+The continuation $\phi_*$ is linear on each outer ray.}{E:mix-53}
+\symbolrow{\Phi(h,x)}
+{Cost $h\phi_*(x/h)$ for $h > 0$, with value
+$\lambda_*|x|$ at $h = 0$.}{L:mix-ordinary}
+\symbolrow{n,\ n_0}
+{Size used in \hyperref[L:mix-nesting]{A48} to choose
+the radii of the exchange and threshold for the estimates
+in \hyperref[L:mix-nesting]{A48}--\hyperref[L:mix-shells]{50}.}{E:mix-60}
+\clearpage
+\notationstop{limits}%
+\section*{Limits in law and estimates on the line}
+\symbolblock{Gaussian and flat limits}
+\symbolrowlink{\sigma_{\rm CLT}}
+{Standard deviation, possibly zero, of the common Gaussian
+limit in Merlet's theorem used for the ring rates.}
+{\proofpage{merlet-clt}}
+\symbolrow{\ell_{\rm GOE}}
+{Factor $2\sigma^2/D$ on the two space coordinates when
+we divide heights by $\sigma$ in~\eqref{E:goe-new-units}.
+See Section~\ref{S:goe-profile-law} for the profile.}{L:goe-drift}
+\symbolrow{z_0}
+{Real argument in the test of the right derivative
+of $(z_0-z)_+$ at $z = 0$.}{E:goe-stationary-4}
+\symbolrow{\delta_j}
+{Independent translation uniform on $[0,1/j]$ in the test
+of the output at several sites.}{L:goe-step}
+
+\symbolblock{At positive sticky fraction}
+\symbolrow{I_{\rm phys}(x)}
+{Rate in~\eqref{E:power-rate} for a fast path at excess $x$
+in physical units. It equals $\alpha I(x/d)$ for the sticky
+rate $I$ of Lemma~\ref{L:mix-rate}.}{E:mix-26}
+\symbolrow{\stickydev_s(0)}
+{Mean absolute deviation of the flat score $G_s(0,0)$
+about its mean. Compare \eqref{E:power-log-scale}.}{L:mix-profile}
+\symbolrow{O_{\epsilon,*}}
+{Coefficient formed from $O_4$ in Lemma~\ref{L:mix-a7}
+to bound the oscillation. See $D_*$ just above \eqref{E:mix-10}.}{E:mix-10}
+
+\clearpage
+\notationstop{pieces}%
+\section*{The supported square and the upright bar}
+\symbolblock{Height, length and time}
+\symbolrow{H_t(i)}
+{Column height in cells. For the supported square use a
+height unit of two cells in the path calculation. For the
+upright bar with edge-first contact use four.}{S:sh-statement}
+\symbolrow{q_{\rm m}}
+{For the bar, a move at a ring earns $3/4$ and staying at
+the ringing site earns one. A wait elsewhere and an imposed
+translation each earn zero.}{E:sh-bar-I}
+\symbolrow{b(t),\ \linespan(t)}
+{Inverse scale $t\kappa(1/b(t))=b(t)$ for the given reward
+and length $\linespan(t)=b(t)^2$. For the bar see
+\eqref{E:bar-inverse}.}{E:square-inverse}
+\symbolrow{\envelopereach(T)}
+{Length $B(T)/h(T)$ for a preliminary estimate with
+horizon $T$. Here $B(T)$ is the preliminary height scale.
+The inverse scale is $b(T)$.}{E:square-envelope}
+\symbolrowlink{D_r,\ h_r,\ w_r}
+{Height, tilt cutoff and length $D_r/h_r$ at duration
+$r$ with common horizon $T$.}
+{\proofpage{sh-cutoff}}
+\symbolrowlink{{w^{[i]}}}
+{Length $2^{-i}w_r$ after $i$ halvings.}
+{\proofpage{sh-halving}}
+\symbolrow{\timepiece,\ \testspan_T}
+{Time interval in the partition and the length
+defined on p.~\proofpage{power-testspan} for visits to strips.}{L:power-ranges}
+\symbolrowlink{\segduration}
+{Duration of a path segment. At that duration the
+length is $\linespan(\segduration)$.}
+{\proofpage{sh-duration}}
+
+\symbolblock{Comparisons and errors}
+\symbolrowlink{\Delta_{SF}}
+{Difference $S - F$ of the tilted outputs with and without
+the perturbation from earlier times.}
+{\proofpage{sh-variation}}
+\symbolrowlink{\mathcal{Y},\ \mathcal{Y}'}
+{Contact integrand before the redraw and at the enlarged
+tolerance after the redraw.}
+{\proofpage{sh-redraw}}
+\symbolrowlink{z_{\rm ins}}
+{Site $z$ or $z + 1$ of the ring inserted at a cut.}
+{\proofpage{sh-insertion}}
+\symbolrow{\sigma_{\rm edge}}
+{Allowed shortfall from unit speed in the displacement
+test $x-y\ge(1-\sigma_{\rm edge})r$.}{E:sh-chord-9}
+\symbolrow{\sigma_h}
+{Power in the preliminary estimate $h(t)\le Ct^{-\sigma_h}$
+for the slope cutoff.}{E:sh-scales-4}
+\symbolrow{\sigma_x}
+{Power in the bound $C n^{-\sigma_x}$ for the difference
+of two gains integrated over price.}{E:sh-mixed-1}
+
+\symbolpage{fits}{Predictions and measurements}
+\noindent See also \notationlink{ring}{Clocks in the proposed measurements}.\par
+\symbolblock{Mass and the proposed height scale}
+\symbolrow{m,\ \bar{a}}
+{Mass per column and common piece area when it is constant.
+For constant area use $m=\bar{a}n/L$.}{E:mass-clock}
+\symbolrow{v_L^{(m)}}
+{Ring speed per unit mass per column, $v_L/\bar{a}$ at constant area.}{E:mass-speed}
+\symbolrow{A,\ \speedfit}
+{Spatial amplitude and coefficient of $1/L$ in ring speed
+minus line speed in mass units. For one cell at fixed $\alpha>0$
+these are $D$ and $-\Lambda D/2$ by Propositions~\ref{P:rc-bridge}
+and~\ref{P:rc-speed-limit}.}{E:velocity-fit}
+\symbolrow{\lambda_{\rm KPZ}}
+{Coefficient $-2\speedfit/A$ under the hypotheses of~\eqref{E:scale-sign}.}{E:scale-sign}
+\symbolrow{\Gamma,\ \sigma_{\rm fit}}
+{Scale parameter $A|\speedfit|$ and sign $-\operatorname{sgn}(\speedfit)$
+in Takeuchi's prescription with the sign convention
+of Takeuchi and Sano.}{E:scale-sign}
+\symbolrow{D_m,\ \xi(m)}
+{Proposed height scale $(\Gamma m)^{1/3}$ and length
+$2D_m^2/A$.}{E:growth-window}
+\symbolrow{\chi_1}
+{Flat reference variable in the units of Takeuchi and Sano,
+$2^{-2/3}$ times the standard GOE Tracy--Widom variable.}{E:goe-scale}
+
+\symbolblock{Reading a simulated profile}
+\symbolrow{L(\bar H-m)}
+{Number of unoccupied cells below the column tops.}{E:observed-clocks}
+\symbolrow{\runwidth_L(x),\ e_L(x)}
+{Root mean square width across runs and its logarithmic
+slope from $x$ to $2x$.}{E:sim-octaves}
+\symbolrow{q_L,\ \Delta q_L}
+{Stationary mean of $W^2$ at zero tilt in
+Section~\ref{S:intro-ring-line}, see~\eqref{E:intro-ring-width}.
+In the calibration, its late sample average and
+the difference $q_{2L}-q_L$.}{E:paired-widths}
+\symbolrow{\roughness,\ z}
+{Roughness and dynamic exponents in the saturation fits.}{S:sim-exponents}
+\symbolrow{Z_r}
+{Signed and scaled column height of growth run $r$ using
+the independent calibration.}{E:sim-fixed-site}
+\symbolrow{Y_L}
+{Spatial mean absolute neighbour difference for the square.}{E:observed-step}
+\symbolrow{N_{\rm E}(n),\ \alpha m}
+{Number of E draws in $n$ one-cell launches and expected
+number per column. Each draw has probability $\alpha$ of E.}{E:exposure}
+\endgroup

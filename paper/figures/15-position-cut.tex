@@ -1,0 +1,66 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.34cm,y=.93cm,thick,>=latex]
+    \fill[sea!6] (-.5,3.41) rectangle (7.5,7);
+    \foreach \i in {0,...,7}{
+    \draw[gray!65,thin,densely dotted] (\i,0) -- (\i,7);
+    }
+    \draw[->] (-.85,0) -- (-.85,7.38) node[above] {Time};
+    \draw[line width=1.6pt] (-.85,7/3) -- (-.85,14/3);
+    \foreach \y/\t in {0/0,2.3333/{T/3},3.41/{U_{\rm cut}},4.6667/{2T/3},7/T}{
+    \draw (-.92,\y) -- (-.78,\y);
+    \node[left] at (-.92,\y) {$\t$};
+    }
+    \draw (-.5,0) -- (7.5,0);
+    \draw[dashed] (-.78,3.41) -- (7.5,3.41);
+    \node[align=center,fill=sea!6] at (5.95,5.25)
+    {\textbf{Later clocks}\\$({U_{\rm cut}},T]$};
+    \node[align=center,fill=white] at (5.95,1.75)
+    {\textbf{Earlier clocks}\\$(0,{U_{\rm cut}}]$};
+    \draw[sea,line width=1.5pt] (0,7) -- (0,6.49) -- (1,6.49)
+    -- (1,5.99) -- (2,5.99) -- (2,3.98) -- (3,3.98)
+    -- (3,1.64) -- (4,1.64) -- (4,0);
+    \foreach \x/\y in {0/6.49,1/5.99,2/3.98,3/1.64}{
+    \draw[sea,line width=1.5pt,->] (\x,\y) -- ++(.78,0);
+    }
+    \foreach \x/\y in {4/.48,4/1.06,3/1.64,3/2.21,4/2.59,4/3.01,
+    2/3.98,2/4.46,2/4.94,3/5.24,2/5.53,1/5.99,0/6.49}{
+    \fill (\x,\y) circle (2.45pt);
+    }
+    \draw[fill=white] (0,7) circle (2.45pt) (4,0) circle (2.45pt);
+    \node[right,inner sep=2pt] at (.11,7) {$(0,T)$};
+    \draw[sea,fill=white,line width=1.4pt] (3,3.41) circle (4pt);
+    \node at (3.5,3.8) {$Y = 3$};
+
+    \fill[sea!11] (1.5,-.09) rectangle (3.5,-2.73);
+    \foreach \i in {0,...,7}{
+    \node at (\i,-.39) {$\i$};
+    }
+    \foreach \y/\name in {-.39/y,-1.05/\widehat P(y),-1.69/\Phi(y),-2.37/\widehat P(y)+\Phi(y)}{
+    \node[left] at (-.55,\y) {$\name$};
+    }
+    \foreach \x/\a/\b/\s in {0/0/1/1,1/0/3/3,2/0/{\underline{4}}/4,
+    3/3/3/{\mathbf{6}},4/{\underline{4}}/0/4,
+    5/0/{-\infty}/{-\infty},6/0/{-\infty}/{-\infty},7/0/{-\infty}/{-\infty}}{
+    \node at (\x,-1.05) {$\a$};
+    \node at (\x,-1.69) {$\b$};
+    \node at (\x,-2.37) {$\s$};
+    }
+    \draw[thin] (-.5,-.72) -- (7.5,-.72) (-.5,-2.03) -- (7.5,-2.03);
+    \draw[sea] (2.68,-2.1) rectangle (3.32,-2.66);
+    \foreach \j in {0,1,2,3}{
+    \draw (2*\j-.43,-2.78) -- ++(0,-.17) -- ++(1.86,0) -- ++(0,.17);
+    \node at (2*\j+.5,-3.28) {$I(\j)$};
+    }
+  \end{tikzpicture}
+  \caption[The winning path at a random cut]{Read the path backwards from
+    $(0,T)$. The dots show all launches on $I=\{0,\ldots,7\}$, all E.
+    Site $-1$ is silent. Each stay at a launch earns one point and
+    each move earns zero. The cut ${U_{\rm cut}}$ is uniform in the middle third.
+    On $I$ the scores peak at sites $4$ and $2$ (underlined).
+    The largest sum, $Z = 6$, occurs at $Y = 3$. With $m = 8$ and $K = 4$
+    the winning subblock has index $\iota_*=1$.
+    Lemma~\ref{L:position-entropy} conditions on $I$ and one side
+    of the cut at a time.}
+  \label{F:position-cut}
+\end{figure}

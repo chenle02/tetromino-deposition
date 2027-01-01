@@ -1,0 +1,30 @@
+\begin{mainresult}{rc-scales}{Ring estimates in terms of the line scales}
+  For all sufficiently large $L$,
+  \begin{equation}\resultnumber{rc-loss}
+    c\kappa(1/\sqrt L)\le v_{2L}-v_L\le v(0)-v_L
+    \le C\kappa(1/\sqrt L).
+  \end{equation}
+  For both clocks the table gives the orders of the three
+  quantities defined above, uniformly in the indicated ranges.
+  \begin{equation}\resultnumber{rc-table}
+    \begin{array}{c|ccc}
+      &\widthmean&\sitevariance&\meanvariance\\ \hline
+      t_0\le \ringage\le T & \linespan(\ringage) & \linespan(\ringage) & \linespan(\ringage)^2/L\\
+      \ringage\ge T        & L   & L\ringage/T & L\ringage/T
+    \end{array}
+  \end{equation}
+  Under the stationary law of the relative profile,
+  $\E W^2(H)\asymp L$. For both the column and the spatial
+  mean the limiting variance rates of Lemma~\ref{L:height-rate}
+  satisfy
+  \begin{equation}\resultnumber{rc-rates}
+    \begin{aligned}
+      L\bigl(\sigma^2(L)+\gamma_L^2\bigr)&\asymp L/T
+      &&\text{per unit of Poisson time},\\
+      \sigma^2(L)&\asymp 1/T
+      &&\text{per launch at fixed count}.
+    \end{aligned}
+  \end{equation}
+  Here $\gamma_L=v_L/L$. The limits defining the rates are
+  taken at fixed $L$.
+\end{mainresult}
