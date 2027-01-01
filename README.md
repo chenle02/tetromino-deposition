@@ -29,6 +29,8 @@ The case α = 1 is also treated in the works credited [below](#credits).
 
 Start with Chapter 1, which states all the main results. Before it, "A guide to the proofs" says what to read in ten minutes, in one evening, or to check a proof.
 
+The release `v1.0.0` of the Lean proofs is archived at Zenodo, [doi:10.5281/zenodo.25856901](https://doi.org/10.5281/zenodo.25856901).
+
 ### Building the book
 
 In the folder `paper/`, run `latexmk`. It needs `pdflatex`, `bibtex` and `makeindex`, reads the bibliography from `All.bib` and `extra.bib` in the main folder, and writes over `paper/main.pdf`. We used TeX Live 2026 (pdfTeX 1.40.29), and the book has 1,322 pages. Where the pages break depends on the TeX installation, so page numbers and the number of pages can differ in your build. The page numbers and the links inside each PDF fit that PDF. The build takes a minute or two. [paper/README.md](paper/README.md) says more.

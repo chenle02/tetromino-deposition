@@ -8,5 +8,5 @@
   "license": "cc-by-nc-nd-4.0",
   "access_right": "open",
   "keywords": ["ballistic deposition", "random deposition", "KPZ universality", "last-passage percolation", "Tracy-Widom distribution"],
-  "related_identifiers": [{"identifier": "10.5281/zenodo.23272098", "relation": "references", "scheme": "doi"}]
+  "related_identifiers": [{"identifier": "10.5281/zenodo.23272098", "relation": "references", "scheme": "doi"}, {"identifier": "10.5281/zenodo.25856901", "relation": "references", "scheme": "doi"}]
 }
