@@ -9,7 +9,7 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--clay); outline-
 .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:8px; background:var(--bg); padding:8px; z-index:2; }
 .wide { max-width:68rem; margin:auto; padding:0 1.4rem; }
 header .wide { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.6rem; padding-top:.9rem; padding-bottom:.9rem; }
-.home { color:var(--ink); font-weight:700; text-decoration:none; min-height:46px; display:flex; align-items:center; margin-right:auto; } .home img { width:46px; height:46px; display:block; }
+.home { color:var(--ink); font-weight:700; text-decoration:none; min-height:46px; display:flex; align-items:center; margin-right:auto; } .home img { width:auto; height:46px; display:block; margin-right:.7rem; } .mark { display:block; width:min(378px,100%); height:auto; }
 header nav { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; font-size:1rem; }
 header nav a { color:var(--ink); text-decoration:none; padding:.2rem 0; border-bottom:3px solid transparent; }
 header nav a:hover, header nav a[aria-current] { border-color:var(--clay); }

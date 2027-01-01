@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="t d">
+<title id="t">K, built from tetrominoes</title>
+<desc id="d">The letter K, built from eight whole tetrominoes on a floor, sticky and nonsticky pieces mixed, in two colours. The end of its upper arm is a sticky piece that hangs by its side with nothing below it.</desc>
+<rect x="0" y="0" width="320" height="320" rx="60" fill="#F6F2E9"/>
+<rect x="50" y="257" width="29" height="29" fill="#116763"/>
+<rect x="50" y="226" width="29" height="30" fill="#116763"/>
+<rect x="80" y="257" width="30" height="29" fill="#116763"/>
+<rect x="80" y="226" width="30" height="30" fill="#116763"/>
+<rect x="178" y="258" width="29" height="28" fill="#B95127"/>
+<rect x="208" y="257" width="31" height="29" fill="#B95127"/>
+<rect x="210" y="226" width="28" height="30" fill="#B95127"/>
+<rect x="240" y="258" width="30" height="28" fill="#B95127"/>
+<rect x="146" y="193" width="29" height="29" fill="#116763"/>
+<rect x="146" y="162" width="28" height="30" fill="#116763"/>
+<rect x="178" y="225" width="28" height="29" fill="#116763"/>
+<rect x="176" y="194" width="30" height="30" fill="#116763"/>
+<rect x="50" y="193" width="28" height="29" fill="#116763"/>
+<rect x="50" y="161" width="28" height="31" fill="#116763"/>
+<rect x="50" y="129" width="28" height="31" fill="#116763"/>
+<rect x="50" y="98" width="28" height="30" fill="#116763"/>
+<rect x="82" y="193" width="28" height="29" fill="#B95127"/>
+<rect x="82" y="161" width="29" height="31" fill="#B95127"/>
+<rect x="82" y="130" width="28" height="30" fill="#B95127"/>
+<rect x="112" y="162" width="30" height="28" fill="#B95127"/>
+<rect x="82" y="98" width="29" height="28" fill="#B95127"/>
+<rect x="112" y="98" width="31" height="28" fill="#B95127"/>
+<rect x="144" y="97" width="30" height="29" fill="#B95127"/>
+<rect x="146" y="66" width="28" height="30" fill="#B95127"/>
+<rect x="50" y="65" width="29" height="29" fill="#B95127"/>
+<rect x="50" y="34" width="29" height="30" fill="#B95127"/>
+<rect x="80" y="65" width="30" height="29" fill="#B95127"/>
+<rect x="80" y="34" width="30" height="30" fill="#B95127"/>
+<rect x="178" y="65" width="28" height="29" fill="#116763"/>
+<rect x="178" y="34" width="29" height="30" fill="#116763"/>
+<rect x="208" y="34" width="31" height="28" fill="#116763"/>
+<rect x="240" y="34" width="30" height="28" fill="#116763"/>
+<rect x="32" y="290" width="256" height="6" fill="#142F43"/>
+</svg>
