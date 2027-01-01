@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tetromino deposition, height fluctuations and KPZ scaling, a book by Le Chen (Auburn University) and its TeX source.">
+<title>Main results: Tetromino deposition, height fluctuations and KPZ scaling</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="canonical" href="https://chenle02.github.io/tetromino-deposition/results.html">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wide"><a class="home" href="./" aria-label="Tetromino deposition, height fluctuations and KPZ scaling">Home</a><nav aria-label="Site"><a href="results.html" aria-current=page>Main results</a><a href="credits.html">Credits</a><a href="abstract.html">Abstract</a><a href="book.html">About the book</a><a href="https://github.com/chenle02/tetromino-deposition">Repository</a><a href="https://github.com/chenle02/tetromino-deposition-lean">Lean proofs</a></nav></div></header>
+<main id="content">
+<section><div class="wide"><h1>The main results and what has been checked</h1>
+<p>The book has 25 main results, all stated in Chapter 1. For each one the table gives the number of the review of the Lean statement, the number of the review of the Lean proof, and the name of the Lean theorem. All Lean names begin with <code>TetrominoDeposition.</code>.</p>
+<ul>
+<li><strong>Statement review:</strong> a language model compared the Lean statement with the statement in the book.</li>
+<li><strong>Proof review:</strong> a language model read the Lean proof and what it rests on. By our rule it was not the author of the proof; some records name no author. Lean's kernel checked the proof. A number that stands in both columns belongs to one report on both.</li>
+<li><strong>Read by a person:</strong> nobody has reported a complete check yet. This column is for you; see <a href="https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
+</ul>
+<p>For the written proofs, the appendix "Checks by statement" of the book lists the readings up to 21 December 2026, result by result. They vary in scope: some cover a part of a proof or an earlier version, and a blank makes no claim. The written proofs of 1.3, 1.4, 1.5 and 1.19 are outside that list. The numbers R-… name reports of the working record, which is not in this version; <a href="https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/REDACTIONS.md">REDACTIONS.md</a> says why.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Label</th>
+<th>Statement review</th>
+<th>Proof review</th>
+<th>Lean theorem</th>
+<th>Read by a person</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.1</td>
+<td><code>T:tt-order</code></td>
+<td>R-1309</td>
+<td>R-1317</td>
+<td><code>Endgame.lineOrder</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td><code>T:rc-powers</code></td>
+<td>R-1310</td>
+<td>R-1324</td>
+<td><code>Ring.rcPowers</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.3</td>
+<td><code>T:goe-flat</code></td>
+<td>R-1301, R-1878</td>
+<td>R-1937, R-1967</td>
+<td><code>Goe.flatLaw</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.4</td>
+<td><code>C:goe-variance</code></td>
+<td>R-1878, R-1964</td>
+<td>R-1937, R-1967</td>
+<td><code>Goe.flatLawAndVariance</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.5</td>
+<td><code>T:mix-order</code></td>
+<td>R-1058</td>
+<td>R-1274</td>
+<td><code>Mix.mixOrder</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.6</td>
+<td><code>T:exit-up</code></td>
+<td>R-1904</td>
+<td>R-1928</td>
+<td><code>Later.Crossover.exitUp</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.7</td>
+<td><code>T:no-spatial-limit</code></td>
+<td>R-1908</td>
+<td>R-1918</td>
+<td><code>Mix.noSpatialLimit</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.8</td>
+<td><code>T:single-variance</code></td>
+<td>R-1865</td>
+<td>R-1189</td>
+<td><code>Mix.singleVariance</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.9</td>
+<td><code>T:fixed-comparison</code></td>
+<td>R-1280</td>
+<td>R-1288</td>
+<td><code>Cell.fixedComparison</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.10</td>
+<td><code>T:power-velocity</code></td>
+<td>R-1299</td>
+<td>R-1302</td>
+<td><code>Mix.powerVelocity</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.11</td>
+<td><code>P:ring-variance</code></td>
+<td>R-1281</td>
+<td>R-1290</td>
+<td><code>Ring.ringVariance</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.12</td>
+<td><code>T:independence</code></td>
+<td>R-1874</td>
+<td>R-1901</td>
+<td><code>Later.Basic.ringIndependence</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.13</td>
+<td><code>T:width-classification</code></td>
+<td>R-1929, R-1888</td>
+<td>R-1929, R-1906</td>
+<td><code>FiniteRing.anchorWidth</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.14</td>
+<td><code>T:rate-classification</code></td>
+<td>R-1890</td>
+<td>R-1934</td>
+<td><code>FiniteRing.rateClassification</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.15</td>
+<td><code>T:width-limit</code></td>
+<td>R-1939</td>
+<td>R-1942</td>
+<td><code>FiniteRing.widthLimit</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.16</td>
+<td><code>T:line-variance</code></td>
+<td>R-1393</td>
+<td>R-1547</td>
+<td><code>LineVariance.heightVarianceOnLine</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.18</td>
+<td><code>T:ring-sign</code></td>
+<td>R-1307</td>
+<td>R-1339</td>
+<td><code>Ring.ringSign</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.19</td>
+<td><code>T:sh-order</code></td>
+<td>R-721</td>
+<td>R-1858</td>
+<td><code>TwoPieces.shOrder</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.20</td>
+<td><code>T:power-upper</code></td>
+<td>R-1285</td>
+<td>R-1292</td>
+<td><code>Mix.powerUpperAll</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.21</td>
+<td><code>T:uniform-lower</code></td>
+<td>R-1286</td>
+<td>R-1294</td>
+<td><code>Mix.uniformLower</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.22</td>
+<td><code>T:fixed-gain</code></td>
+<td>R-1282</td>
+<td>R-1284</td>
+<td><code>FixedLine.fixedGain</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.23</td>
+<td><code>T:position</code></td>
+<td>R-1282</td>
+<td>R-1284</td>
+<td><code>FixedLine.positionPower</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.24</td>
+<td><code>T:fixed-space</code></td>
+<td>R-1289</td>
+<td>R-1295</td>
+<td><code>Cell.fixedSpace</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.25</td>
+<td><code>T:fixed-scale</code></td>
+<td>R-1293</td>
+<td>R-1297</td>
+<td><code>Cell.fixedScale</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.26</td>
+<td><code>T:rc-scales</code></td>
+<td>R-1279</td>
+<td>R-1287, R-1968</td>
+<td><code>Ring.rcScales</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Number 1.17 is a remark.</p>
+<p>The names of the Lean theorems are those in the public repository <a href="https://github.com/chenle02/tetromino-deposition-lean">tetromino-deposition-lean</a>, read at the commit <code>fca71db47bc2831186f4d647433292526400623b</code>. A script compared all 25 with the <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/claims.yaml">list of claims</a> there and with the <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/.lean-receipts/fca71db47bc2-comparator.json">receipt of the comparator</a>, which describes this commit and was added in a later one. The <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/comparator.json">settings of the comparator</a> name the 25 theorems. For the comparator, a program copied the definitions and statements from the library into two files that need only Mathlib, <code>ChallengeDefs.lean</code> and <code>Challenge.lean</code>, and a separate check compares the copies with the originals. The comparator then checked that our proofs prove the 25 copied statements. It does not compare them with the book. The table belongs to the release <code>v1.0.0</code> of that repository.</p>
+<p>The reviews are older than that repository. They read the proofs in our private repository.</p>
+</div></section>
+
+</main>
+<footer><div class="wide"><p>Le Chen, Auburn University</p><a href="https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/LICENSE">Licences</a> <a href="https://github.com/chenle02/tetromino-deposition/issues">Report an error</a> <a href="llms.txt">llms.txt</a></div></footer>
+</body>
+</html>
