@@ -10,4 +10,4 @@
 - https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/VERIFICATION.md
 - https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/AI-USE-STATEMENT.md
 - https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/CITATION.cff
-- https://doi.org/10.5281/zenodo.25857127
+- https://doi.org/10.5281/zenodo.25908788
