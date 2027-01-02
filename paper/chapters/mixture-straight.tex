@@ -1,0 +1,311 @@
+\section{Why the speed curve must bend}\label{S:mixture-bend}
+
+For a moment suppose that all tilts in an interval select
+the same velocity. Take any two of them. A good path of
+either tilt must stay close to the same moving line. The
+two ends of the interval will give an upper bound for the
+payment of \emph{every} such path. We can test this upper
+bound on many disjoint translates of a thin strip. This
+forces a good path to pay for every departure from the
+line, and leaves too few ways of cutting it into pieces.
+
+Lemma~\ref{L:mixture-no-segment} states that only the two
+extreme rays of the speed curve can be straight. We use it
+first in Section~\ref{S:mixture-secants}.
+
+Suppose that there is another straight segment. Let $D$ be the
+bound for the mean fluctuation up to time $T$
+in~\eqref{E:mixture-bend-record}.
+By~\eqref{E:mixture-at-least} it tends to infinity. On the
+segment a change of slope brings no gain in the mean.
+Lemma~\ref{L:mixture-stops} then keeps a good path within a
+multiple of $D$ of a line of velocity $d$.
+
+Next we start from two stationary profiles, one for each end
+of the segment. Their heights have mean zero after centring.
+Each of many disjoint strips offers a path that loses very
+little, and the strips use independent arrivals. Therefore,
+the heights are rarely below zero by any fixed multiple of
+$D$, however small. Since their mean is zero, they are rarely
+above it by such an amount. This bounds the gain of every path
+by $o(D)$.
+
+Finally, we choose $T$ so that the central maximum really
+fluctuates by order $D$. Its mean is then at most $-cD$. In
+$k$ successive intervals a path should lose order $kD$, but
+the fluctuation at time $kT$ is only of order $k^{3/4}D$.
+There are too few lists of positions to make up for this. We
+fix $k$ first and then take $T$ large.
+
+We give the argument because the two ends of the interval
+need not be opposite tilts. It follows
+Lemmas~\ref{L:power-affine-box}--\ref{L:power-affine-cost},
+with a separate calculation for the two end profiles.
+For the dual statement, that the shape from a seed has no
+corner inside the cone, and for the use of disjoint strips
+see the draft directed by Stephens~\cite[Section~5]{ballistic-kpz:26:draft}.
+The draft adapts its argument from the planar one of
+OpenAI~\cite[Part~I, Sections~2--7]{openai:26:strict}.
+See Lemma~4.3 there for the choice of scales and Section~6
+for the count of separate tests passed along one path.
+For equilibrium gradients at zero slope see
+Section~6 of the deposition draft.
+
+\paragraph*{What the four extra sites give.}
+Use~\eqref{E:mixture-two-columns} also at positive mesh
+on the interaction clock. There let $\pi_*$ denote the
+least positive \emph{physical} probability. In both sets
+of units at every slope, for each $\epsilon>0$,
+\begin{equation}\label{E:mixture-pay-four}
+  \begin{gathered}
+    J_n(1+J_n)\ge c_\epsilon\pi_*^6 t^{-\epsilon} n,\qquad
+    t\ge C_\epsilon\pi_*^{-2},\\
+    8\le n\le c_\epsilon\pi_*^2 t/(1+L_t)^2 .
+  \end{gathered}
+\end{equation}
+In physical units and at zero mesh this follows from
+Lemmas~\ref{L:mixture-four-physical}
+and~\ref{L:mixture-four-brownian}. At positive mesh $h$
+use physical slope $q/h$ at time $t/h^2$ in
+Lemma~\ref{L:mixture-four-physical}. The physical quantities
+are $J_n/h,L_t/h$. The range of $n$ suffices since
+$h+L_t\le1+L_t$. Multiply by $h^2$, use $h^2\ge\pi_*$
+and $t/h^2\le t^{3/2}$, and absorb the logarithm in
+$t^\epsilon$.
+
+At a fixed law, for all large $t$,
+\begin{equation}\label{E:mixture-at-least}
+  L_t\ge c_\epsilon t^{1/4-\epsilon}.
+\end{equation}
+Indeed take the largest allowed $n$ and use $J_n\le2L_t$.
+If the range is empty, $1+L_t$ is already at least a
+fixed multiple of $\sqrt t$.
+
+\begin{lemma}\label{L:mixture-no-segment}
+  For each interacting law, or at zero mesh on the
+  interaction clock, a supporting line touching $g$ in
+  more than one point touches it on a ray with slope
+  $\lambda$ or $-\lambda$.
+\end{lemma}
+
+\begin{proof}
+  Suppose there is a finite maximal interval $[q_-,q_+]$
+  of contact. Write $d$ for its slope and take $q,l$
+  with $0<l\le1$ and $[q-l,q+l]$ in the interior.
+  Use~\eqref{E:mixture-test-slopes} with this $d$.
+  Throughout this proof constants can depend on these
+  choices. Write
+  \begin{equation}\label{E:mixture-bend-record}
+    A(s)=1+\sup_{r\le s}\E|X_r^0(0)|,\qquad
+    D(T)=\sup_{s\ge T}(T/s)^{3/4}A(s),\qquad D=D(T).
+  \end{equation}
+  By~\eqref{E:mixture-at-least} and
+  Lemma~\ref{L:mixture-uniform-scores},
+  $D\to\infty$ and $D\le C\sqrt{T\log(2+T)}$.
+  We have $D(kT)\le k^{3/4}D$ for $k\ge1$. At arbitrarily
+  large $T$,
+  \begin{equation}\label{E:mixture-touch}
+    D=1+\E|X_T^0(0)|.
+  \end{equation}
+  In fact the expectation is continuous by finite searches,
+  the absence of a jump at any fixed time and the moment
+  bounds. Maximize $s^{-3/4}A(s)$ on successive tails.
+  At a maximizing $s$ take the age of the inner maximum
+  as $T$. The running maximum is constant from $T$ to $s$.
+  Beyond $s$ use the outer maximization. The inner ages
+  diverge by~\eqref{E:mixture-at-least}.
+
+  \paragraph*{Confinement for a fixed final time.}
+  On the segment $g(q\pm l)=g(q)\pm ld$. Hence for $s\le2T$
+  superadditivity gives
+  \[
+    \E X_s^\pm(0)=m_s(q\pm l)-s g(q\pm l)\le0 .
+  \]
+  The sum of the two variables dominates
+  $2X_s^0(0)$, so each mean is at least $-CD$ and the
+  sum has first norm at most $CD$. Test the sum against
+  the indicator that one summand exceeds its own mean.
+  By the association proved in Lemma~\ref{L:mixture-stops}
+  the covariance from the other summand is nonnegative.
+  Hence
+  \[
+    \E(X_s^\pm(0)-\E X_s^\pm(0))_+\le C D,\qquad
+    \E|X_s^\pm(0)|\le C D .
+  \]
+
+  We can now use the stopping test of
+  Lemma~\ref{L:mixture-stops} with $\Delta=0$, $H=D$
+  and bin length $L=MD/l$. To check it at a fixed age
+  $s\le T$, choose the best output in the bin. Append a
+  fresh interval of length $C_0L$ to join that site to
+  the middle of the bin, at cost at most $CL$ with
+  conditional probability at least $3/4$. For this join
+  we can use successive unit steps in the desired direction
+  as in Lemma~\ref{L:mixture-short}, with zero prescribed
+  velocity for the join. The tilt and speed charges are
+  bounded by $CL$. The extended age is at most $2T$ for
+  fixed $M$ and large $T$. By the first moment estimate
+  the chance of exceeding $C_1 L$ on the bin is $O(1/M)$.
+  On first crossing $(C_1+2)L$ in backward age use the
+  same tilt on the fresh remaining time up to $T$.
+  The loss is at most $L$ except at cost $C/M$.
+  Thus the stopping test holds for large fixed $M$.
+
+  For $\theta=0,l/4,-l/4$ put $R^\theta=R+\theta Z$.
+  For a prescribed output interval $I$ of length $D$,
+  $z\ge1$ and $s\le T$, we obtain
+  \begin{equation}\label{E:mixture-affine-tail}
+    \begin{aligned}
+      \mathbb P\left\{\sup_{\substack{r\le T,\,y\in I\\i,\pi}}
+      (R^\theta+\tfrac l4 |Z|)>zD\right\}&\le Ce^{-cz},\\
+      \mathbb P\{\max_{i,\pi}R^\theta(i,0;s)<-zD\}
+      &\le Ce^{-cz}.
+    \end{aligned}
+  \end{equation}
+  For the first line retain a quarter of the penalty.
+  For the second use the central lower tail and test the
+  central winner. Its displacement error has the same
+  tail by the central upper test. Both conclusions apply
+  at every large horizon, including $2T$ with $D(2T)\le2D$.
+
+  \paragraph*{The whole path.}
+  We claim that for each of the three choices of $\theta$,
+  with probability at least $1/2$, a path to zero at $T$
+  satisfies
+  \begin{equation}\label{E:mixture-affine-strip}
+    R^\theta\ge-CD,\qquad
+    |x(s)-d(T-s)|\le CD\quad(0\le s\le T).
+  \end{equation}
+  We have to look in the forward direction as well.
+  At time $s$ test prefixes ending within $D$ of
+  $d(T-s)+jD$ for each integer $j$. First use a deterministic
+  finite grid of times. For fixed $j$ stop at the first
+  prefix with $R^\theta>AD+(l/8)|j|D$.
+
+  On the fresh record take a winner of age $T-s$ backwards
+  from the integer nearest $jD$ at the later time $T+C_2D$.
+  By~\eqref{E:mixture-affine-tail} its input at $s+C_2D$ is
+  within $CD$ of the prefix end and its loss is at most
+  $CD$, together with conditional probability at least
+  $3/4$. The interval between them is still unused.
+  Choose $C_2$ to join by unit steps there. The chance of
+  joining and extending at total cost at most $C_3D$ is
+  at least $1/2$. The upper test at age $T+C_2D$ now bounds
+  the stopping probability by $Ce^{-c(A+|j|)}$ for large
+  $A$. Sum in $j$, increase to dense grids and use both
+  ordinary cuts at each arrival. For the containing bin
+  we can use distance $D/2$ before approximation. Both
+  sides of a jump are therefore tested.
+
+  Add the suffix to zero. Its penalty is at least
+  $(l/4)(|j|-1)_+D$ by~\eqref{E:mixture-affine-tail}, with
+  one common exceptional probability $Ce^{-cA}$ for the
+  whole test. On the lower event for the full winner its
+  score is at least $-AD$. Thus $|j|\le C(A+1)$ along
+  the winner. Taking $A$ large proves~\eqref{E:mixture-affine-strip}.
+
+  \paragraph*{Two endpoint laws and many independent strips.}
+  For $e=q_-,q_+$ take the invariant input of
+  Lemma~\ref{L:mixture-average}, written $ei+f_e(i)$ and
+  independent of the future. Use the same future for both
+  inputs. For the unpinned output $\xi_T^e$ put
+  \[
+    Y_e=\frac{\xi_T^e(0)-Tg(e)-f_e(\lfloor dT\rfloor)}D .
+  \]
+  Both variables have mean zero. For fixed $B$ and
+  $|i-dT|,|y|\le BD$, test a path from $i$ to $y$.
+  At the input subtract $f_e(\lfloor dT\rfloor)$ and at
+  the output subtract the centred spatial increment to $y$.
+  By~\eqref{E:mixture-average} and invariance this gives
+  \[
+    D Y_e\ge R+(e-q)Z-E_B,\qquad
+    \E|E_B|=o(D)
+  \]
+  with the same allowance for every path in these windows.
+  To pass from small probabilities to small means we need
+  uniform integrability of the negative parts of $Y_e$.
+  Test the central winner to zero. Its score and
+  displacement error have exponential tails in units $D$.
+  The error of its independent input, divided by $D$,
+  tends to zero in first norm. Inside $BD$ this follows
+  from~\eqref{E:mixture-average}. Outside, use the first
+  absolute gradient moment times the distance, then let
+  $B$ increase.
+
+  Let $Y^\theta$ be the convex combination of the $Y_e$
+  at slope $q+\theta$, $\theta=\pm l/4$. Its lower test is
+  $R^\theta/D$ with the same vanishing error.
+  Given $\epsilon>0$ choose a fixed integer $k$ so large
+  that $Ck^{3/4}\le\epsilon k$. Apply
+  \eqref{E:mixture-affine-strip} to time $kT$.
+  One piece of length $T$ then has score at least
+  $-\epsilon D$ in a moving strip of radius $(Ck^{3/4}+2)D$,
+  allowing integer translation. By a union bound and
+  translation, a given strip of that radius for time $T$
+  contains such a path with probability at least $1/(2k)$.
+
+  Try $m$ disjoint translates separated by the rounded full
+  width plus ten sites. The test in a strip uses only the
+  clocks in its four-site enlargement and the additive
+  noises on its sites. The $m$ trials are independent.
+  For fixed $k,m$ all their ends are in the two windows
+  with one fixed $B$. Consequently
+  \[
+    \limsup_{T\to\infty}\mathbb P\{Y^\theta<-2\epsilon\}
+    \le(1-1/(2k))^m .
+  \]
+  Let $m$ tend to infinity. Uniform integrability gives
+  $\E(Y^\theta)_-\to0$ and the zero mean gives
+  $\E(Y^\theta)_+\to0$. The two signs together yield
+  \begin{equation}\label{E:mixture-affine-upper}
+    \E\sup_{\substack{|i-dT|,|y|\le BD\\\pi}}
+    (R+\tfrac l4|Z|)_+=o(D)\qquad(B\text{ fixed}).
+  \end{equation}
+
+  \paragraph*{Too few ways to cross the strip.}
+  At $y=0$ the tail~\eqref{E:mixture-affine-tail} removes
+  the input restriction in the positive part of the
+  central score. Let $B$ increase last. Thus on the
+  sequence~\eqref{E:mixture-touch} the mean of $X_T^0(0)$
+  is at most $-cD$. On any specified interval of radius
+  $\delta D$ the maximum of $X_T^0$ still has mean at most
+  $-cD/2$ for sufficiently small fixed $\delta$. Sum the
+  first absolute gradient bound of Lemma~\ref{L:mixture-average}
+  over that interval.
+
+  Now take a large fixed $k$ and a good central path
+  at age $kT$ as in~\eqref{E:mixture-affine-strip}.
+  At each cut its position differs from the centre of
+  the moving strip by at most $Ck^{3/4}D$. Apply
+  \eqref{E:mixture-affine-upper} to all $k$ pieces in the
+  translated windows. Except for an additional $o(1)$
+  probability the sum of the absolute displacement errors
+  is at most $C' k^{3/4}D$, by the full score lower bound.
+
+  In the moving coordinate record a multiple of $\delta D$
+  at each cut. Keep the old multiple until the path leaves
+  distance $\delta D$ from it, then use the nearest multiple.
+  Each change costs at least half a mesh of travel since
+  the previous one. The total index variation is therefore
+  $O_\delta(k^{3/4})$. Listing signed unit steps and their
+  cut indices gives at most
+  \[
+    \exp\{C_\delta k^{3/4}\log(2+k)\}
+  \]
+  records, starting at zero. For a fixed record the sum
+  of $k$ independent interval maxima has to reach
+  $-C k^{3/4}D$. In units $D$ each has mean at most $-c/2$
+  and uniform exponential tails on both sides by
+  \eqref{E:mixture-affine-tail}, using a single site for
+  the negative tail. At a small fixed positive argument
+  its exponential moment is strictly below one uniformly.
+  Thus the probability at this record is at most $e^{-c'k}$
+  for large $k$. Choose $k$ first, then $T$ large on
+  \eqref{E:mixture-touch}. The total probability is below
+  the $1/2$ in~\eqref{E:mixture-affine-strip}, a contradiction.
+
+  Finally the bounds~\eqref{E:mixture-reach-speed} force
+  any affine ray to have extreme slope. The physical bounds
+  follow also by~\eqref{E:mixture-back-clock}. This proves
+  Lemma~\ref{L:mixture-no-segment}.
+\end{proof}

@@ -1,0 +1,126 @@
+\subsection{A Brownian input}\label{S:mixture-travel-brownian}
+
+We now identify two properties of the field which require no
+symmetry of the pieces. For the first use the test of maxima
+in the conditional mean
+manuscript~\cite[Proposition~3.2, Lemma~4.2 and Proposition~6.2]{fpp-fluctuations:26:conditional-mean}
+and in the draft directed by
+Stephens~\cite[Theorem~32.1]{ballistic-kpz:26:draft}.
+For the second we follow the replacement by independent
+copies in the same draft~\cite[proof of Lemma~33.2]{ballistic-kpz:26:draft}.
+The moving origin matters to the second test even if we
+are interested only in the height at one site.
+
+\begin{lemma}\label{L:mixture-travel-brownian}
+  Let $B$ be two-sided Brownian motion of variance rate
+  $D_\infty$, pinned at zero and independent of $K$. The
+  evolution of Lemma~\ref{L:mixture-travel-start} from
+  $B$, pinned again at zero at any fixed time, has law $B$.
+  The initial profile for this assertion is the limit of
+  \[
+    P_N(i/N^{2/3})=N^{-1/3}(P^q(i)-qi)
+  \]
+  with the moment hypothesis of that lemma.
+\end{lemma}
+
+\begin{proof}
+  On an interval of length $a$, the oscillation of the
+  interpolated $P_N$ has $p$th norm at most $C_p\sqrt a$.
+  Indeed for $p>2$ use~\eqref{E:mixture-space-upper}
+  on each dyadic subdivision. The largest increment on
+  level $k$ has norm at most
+  $C_p \sqrt a\,2^{-k(1/2-1/p)}$. For lengths below one
+  mesh use linearity on at most two pieces. Sum in $k$.
+  The same estimate from a given level onward gives
+  tightness on compact intervals. On dyadic annuli about
+  zero divide the oscillation from zero by the smaller
+  radius. This gives all the required growth moments.
+
+  At finitely many sites $x_j$ prescribe real offers
+  $-a_j$, and at the origin offer $z$. Keep the larger
+  offer in a tie of sites. Use~\eqref{E:mixture-walk} at
+  $t=\lfloor N\rfloor$ with these offers multiplied by
+  $N^{1/3}$ and the sites rounded to the mesh. Its window
+  eventually contains the list and $B_t/N^{1/3}$ stays
+  bounded. The Gaussian walk in that comparison can be
+  sampled directly from a Brownian motion of variance
+  rate $D^{(N)}$, where the superscript denotes the
+  parameters in use. Thus every limit $P_\infty$ satisfies
+  \[
+    \E\max\{z,\max_j(P_\infty(x_j)-a_j)\}
+    =\E\max\{z,\max_j(B(x_j)-a_j)\}.
+  \]
+  The right derivatives at $z=0$ give the two joint
+  distribution functions, including their boundary points.
+  Now apply Lemma~\ref{L:mixture-travel-start}. At any
+  fixed time pin the actual profile at the site nearest
+  the moving origin. Spatial stationarity of the increments
+  and their invariance give the original increment law.
+  The mesh error tends to zero. This proves
+  Lemma~\ref{L:mixture-travel-brownian}.
+\end{proof}
+
+\subsection{Keeping the clocks of just one interval}\label{S:mixture-travel-agree}
+
+\begin{lemma}\label{L:mixture-travel-agree}
+  For $0<h\le1$ let $r=h^{2/3}$. Take at most three
+  closed intervals $I_j$ of lengths at most $Mr$, possibly
+  single points, with disjoint enlargements by $Rr$ at
+  each end, $M,R\ge1$. There is a coupling of $K$ with
+  mutually independent copies $K^{(j)}$, independent
+  together of the Brownian input, with
+  \begin{equation}\label{E:mixture-travel-agree}
+    K(0,x;h,y)=K^{(j)}(0,x;h,y)
+    \quad\text{if }x\in I_j\text{ or }y\in I_j,
+    \quad |x-y|\le\sqrt R\,r ,
+  \end{equation}
+  simultaneously except with probability $C(M+1)e^{-cR^c}$.
+  In either alternative we require the distance bound.
+  The constants $C,c$ are independent of $h,M,R$ and
+  of the intervals.
+\end{lemma}
+
+\begin{proof}
+  At original time $Na$ in copy $j$ keep the record at
+  anchor $i$ precisely when $(i+dNa)/N^{2/3}$ belongs to
+  the enlargement of $I_j$. Replace the exterior by a
+  fresh independent record for each copy. The retained
+  regions are deterministic and disjoint at every time.
+  They include the additive stream at each retained site.
+
+  Use at most $M+2$ centres in $I_j$ to cover it by
+  intervals of length $r$. For one centre consider all
+  pairs with both ends within $(\sqrt R+2)r$ of it.
+  Put $T=Nh$. Work first at large fixed $R$, then large
+  $N$. On the original and the copy apply
+  Proposition~\ref{P:mixture-prices} with this centre and
+  budget $R^\delta$ for a small fixed $\delta>0$. The
+  cost across the whole slab is at most $C R T^{1/3}$.
+  A visit at distance $Rr/2$ or more from the centre
+  would give two parts, each with displacement at least
+  $R T^{2/3}/4$ in sites. By the dual bound preceding
+  \eqref{E:mixture-scaled-price} the penalty on each
+  part is at least $cR^2 T^{1/3}$ for $T\ge R^3$.
+  On a part of length $l$ one end is close to the centre,
+  so the error is at most
+  \[
+    C(1\vee l)^{1/3}
+    \big(R^\delta+\log(2+R)+\log(2+T/(1\vee l))\big)^k
+    \le C' T^{1/3}R .
+  \]
+  Cut on either ordinary layer, charging the arrival once.
+  This rules out the visit. Every anchor that can affect
+  a path in this smaller region lies within four further
+  sites at the same time, including anchors that make an
+  update compulsory. Thus the whole path and its payment
+  are available in the other record, in both directions
+  of comparison.
+
+  Take joint limits. The copies keep their product law.
+  On any finite list in~\eqref{E:mixture-travel-agree}
+  the rounded pairs were covered by the larger windows.
+  Use the closed set bound and increase the lists to a
+  dense set, including points of singleton intervals.
+  Enlarge the failure constant for bounded $R$. This
+  proves Lemma~\ref{L:mixture-travel-agree}.
+\end{proof}

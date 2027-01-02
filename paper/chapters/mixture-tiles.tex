@@ -1,0 +1,482 @@
+\section{What two paths pay for one visit}\label{S:mixture-tiles}
+
+Suppose we erase a rectangle of the observed record and draw
+it again. The best path can always look for a way round
+the change. If the little rectangle lies in an unusually
+difficult part of the pile, the path may have to go a long
+way to do so. The cost of the detour and the very fact that
+the path came this way depend on the same arrivals.
+
+We follow the comparison of variance with visits in
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Sections~5--6}. The comparison uses a sequence of possible
+sizes for the detour. For the estimates on nested intervals
+see also Armstrong~\cite[Section~25]{armstrong:26:fluctuations}.
+We include the first and last rows of rectangles. A very
+high offer may fix even the two ends of a path.
+
+The result is Proposition~\ref{P:mixture-blocks}. We divide
+space and time into rectangles of duration $n$ and width
+$W_n$, and let $Z_n$ be the expected number of them visited by
+both paths. We compare $Z_n$ with the covariance $C_F(\rho)$
+of the scores in two records with the same common arrivals,
+and with the expected time $O$ during which the paths agree.
+Here we prove
+\[
+  Z_n\ge c(T/n)^{1/3},\qquad C_F(\rho)\le C B_n^2 Z_n .
+\]
+The last inequality, $nZ_n\le CO$ when $pB_n\le c_0$, is
+proved in Section~\ref{S:mixture-gaps}, where we also use all
+three.
+
+For the second inequality we draw the common arrivals in one
+rectangle again. A loss is possible only if the path visits
+it, and we expect a loss of order $B_n$. However, the detour
+can be much longer. We look for the first length $G^jn$ at
+which both the path and a detour have ordinary size. By
+Lemma~\ref{L:mixture-replace} this needs an event of
+probability at most $C_DG^{-Dj}$. The proof uses the curvature
+of the speed. A large displacement at one length forces
+another one, or a large error, at a neighbouring length.
+
+We may not multiply this small probability by the probability
+of a visit, since both depend on the same arrivals. In
+Lemma~\ref{L:mixture-outside-test} we first ask what the
+arrivals outside a larger rectangle allow. If they allow a
+visit in both records, then fresh arrivals inside bring both
+paths there with probability bounded below. Now we can sum
+over $j$. We choose $D$ first, then $G$ and $H$.
+
+\subsection{Measuring the visits}\label{S:mixture-charges}
+
+Use both experiments of Section~\ref{S:mixture-both-paths}
+with~\eqref{E:mixture-offers}, including the cutoff. Use
+$X=i+d(s-T)$ and $B_l=(1\vee l)^{1/3}$, $W_l=B_l^2$.
+In the notation of Section~\ref{S:mixture-refresh} take
+$p=1-\rho$. Write $U,V$ for two records with the common
+arrivals $\mathcal C$ and independent private parts. Set
+$O=O_0(\rho)$, the expected time of exact agreement of
+the selected paths. Empty paths make no contribution.
+
+We have, also for $F^\circ$ without the cutoff,
+\begin{equation}\label{E:mixture-insertion}
+  \begin{aligned}
+    C_F(\rho)&=\sum_{j\ge1} c_j\rho^j,\qquad c_j\ge0,\\
+    I_F(\rho)&=\int\E[D_eF(U)D_eF(V)]\,d\tau_0(e),\\
+    O&\le (h^2+(1-h^2)m_2)O\le I_F(\rho)\le I_F(1)\le C T .
+  \end{aligned}
+\end{equation}
+In physical time read the parenthesis as one. Indeed apply
+Lemma~\ref{L:mixture-derivatives} at full disclosure of
+the retained marks, using the intensity of each stream,
+and~\eqref{E:mixture-removal} at $r=2$. When both paths use
+a site at the same time we can insert an arrival at that
+site. Each gains at least $h$ on a counted arrival and
+$hA$ on an additive one. In the second case the square of
+the small gain cancels the factor $h^{-2}$ in the intensity.
+
+\paragraph*{Rectangles of one size.}
+Divide time into $M=T/n$ equal intervals, $M$ an integer.
+Divide the $X$ axis into bins $[jW_n,(j+1)W_n)$. For each
+rectangle $Q$ denote its centre by $(s,x_*)$. Assign arrivals
+by their anchors, using the time intervals open on the left.
+Say that a path visits $Q$ if at some time in its closed
+interval an ordinary site on the path is within $3W_n$ of
+$x_*$. This includes every use of an arrival in $Q$ when
+$n$ is large. For a family of variables $D_Q$ write
+\[
+  [D]_Q=\E[D_Q\mid\mathcal C],\qquad
+  \|[D]\|^2=\sum_Q\E[D]_Q^2,\qquad
+  Z_n=\|[\text{visit}]\|^2 .
+\]
+Write an event for its indicator. Thus $Z_n$ counts in
+expectation the rectangles visited by both paths, possibly
+at different times. The sums for visits are finite by
+Lemma~\ref{L:mixture-offer-range}.
+
+\begin{proposition}\label{P:mixture-blocks}
+  For all sufficiently large $n,M$, uniformly on the
+  sets of Section~\ref{S:mixture-both-paths},
+  \begin{equation}\label{E:mixture-blocks}
+    Z_n\ge c M^{1/3},\qquad C_F(\rho)\le C B_n^2 Z_n,\qquad
+    n Z_n\le C O\quad\text{if }pB_n\le c_0
+  \end{equation}
+  for some fixed $c_0>0$.
+\end{proposition}
+
+For the first inequality use the middle time of each row.
+By~\eqref{E:mixture-offer-range} with a large fixed parameter,
+a path is present within $C W_T$ of zero with probability at
+least $1/2$. This proves also the assertion on $J_s$ in
+Lemma~\ref{L:mixture-windows}, at any fixed time. The
+number of possible bins in this interval is at most
+$C M^{2/3}$. The sum of squares is at least $cM^{-2/3}$
+by Jensen and Cauchy--Schwarz. Sum over the $M$ rows.
+
+A useful converse to this count concerns larger rectangles.
+Call a visit within time $Ln$ of $s$ and distance $LW_n$ of
+$x_*$ an enlarged visit. For $L\ge1$,
+\begin{equation}\label{E:mixture-enlarge}
+  \|[\text{enlarged visit}]\|^2\le C(1+L)^4 Z_n .
+\end{equation}
+Cover each larger rectangle by at most $C(1+L)^2$ original
+rectangles. Cauchy--Schwarz costs this factor once, and
+the number of uses of each original rectangle costs it again.
+
+\subsection{Where can the path come back?}\label{S:mixture-replace}
+
+Change only the common part in $Q$, using an independent
+copy there. Call the changed record $U^*$. Each marginal
+has its original law. The pair on disjoint regions has
+independent restrictions. For a large fixed integer $G$ put
+\begin{equation}\label{E:mixture-enlargements}
+  m_k=G^k n,\quad I_k=[s-m_k,s+m_k]\cap[0,T],\quad
+  J=\max\{k:m_k\le T/4\}.
+\end{equation}
+Take $M\ge4$. Along the selected original path visiting
+$Q$, look for the first $k\in\{0,\ldots,J\}$ such that
+both of the following tests pass for a constant $H\ge10$.
+\begin{enumerate}
+  \item On $I_k$ the path stays within $H W_{m_k}$ of
+    $x_*$ and scores $S\le H B_{m_k}$.
+  \item On $I_k$ in $U^*$ there is a path between the
+    same ends with $S\ge-H B_{m_k}$.
+\end{enumerate}
+Call such an index good. Substitution bounds the loss by
+$2H B_{m_k}$ there. All cuts of the intervals are at fixed
+times, almost surely free of arrivals.
+
+\begin{lemma}\label{L:mixture-replace}
+  Given $D>0$ one can choose $G,H$ and $C_*,P_*$ such
+  that for all large $n$ a visit with first good index $j$
+  requires an event $E_{Qj}$ on the two records on anchors
+  in the rectangle
+  \[
+    \mathcal D_{Qj}=I_j\times
+    [x_*-C_*(1+j)^{P_*}W_{m_j},x_*+C_*(1+j)^{P_*}W_{m_j}]
+  \]
+  in moving coordinates. We have
+  \begin{equation}\label{E:mixture-replace}
+    \begin{aligned}
+      \mathbb P(E_{Qj})&\le C_D G^{-Dj},\\
+      \mathbb P\{\text{visit with no good index}\}
+      &\le C_D G^{-DJ}.
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Test for an original path on $I_j$ satisfying the first
+  condition there, visiting $Q$ and optimal for its own
+  ends among paths confined to $\mathcal D_{Qj}$ with an
+  inner margin of eight sites. Require that at every
+  $k<j$ the two tests fail to hold together, considering
+  only replacements inside the same margin. This gives
+  $E_{Qj}$. All anchors needed are in the rectangle. The
+  first good index implies this event by restriction of
+  an optimum to a portion with fixed ends. No exterior
+  prices enter the event.
+
+  Extend the pair outside the rectangle with fresh identical
+  arrivals. The extended pair has the prescribed law. In
+  $I_j$ apply Lemmas~\ref{L:mixture-moving-cost}
+  and~\ref{L:mixture-almost} at centre $x_*$ with
+  $Y=C_D'(1+j)$. For large $j$ they confine all unrestricted
+  optima for the indicated ends with room to spare, for
+  $C_*,P_*$ large. Thus the tested path is optimal without
+  the confinement. We can use~\eqref{E:mixture-almost} down
+  to length $m_{\lfloor j/5\rfloor}$, since this length
+  grows exponentially in $j$. For the second assertion
+  take $j=J$ and use the original winner on $[0,T]$
+  with Lemma~\ref{L:mixture-offer-range} first. Now
+  $4m_J\le T<4Gm_J$ and the same minimum length suffices.
+  All these tests together cost probability at most
+  $C_D G^{-Dj}$. We may suppose $j$ large by changing
+  $C_D$.
+
+  \paragraph*{Avoiding a change of time boundary.}
+  Each end of $I_k$ stops moving when it hits the boundary
+  of the slab. We look for a long range of $k$ in which
+  neither end changes from moving to fixed.
+
+  Choose integers $a,b$ in $[j/4,3j/4]$ with $b-a\ge c j$
+  so that each distance from $s$ to an end of $[0,T]$ is
+  either below $m_a$ or above $m_b$. For each positive
+  distance $u$ remove the point $\log_G(u/n)$ and use
+  the middle half of a longest remaining interval. At least
+  one side is long. A short side is entirely in $I_a$.
+
+  On each long side put $r_k=s\pm m_k$ and
+  \[
+    x_k=X(r_k)-x_*,\qquad U_k=x_k/W_{m_k},\qquad a\le k\le b
+  \]
+  along the original path. Apply~\eqref{E:mixture-almost}
+  between the visit and each cut. The time difference is
+  between $m_k-n/2$ and $m_k+n/2$. All $|U_k|$ are bounded
+  by a polynomial in $1+j$. On $I_a$ the range about $x_*$
+  and absolute score have such bounds in units $W_{m_a}$
+  and $B_{m_a}$. In $U^*$ use~\eqref{E:mixture-moving-costs}
+  on $I_a$ with the same $Y$ for all such ends. Velocities
+  are exponentially small in $j$. We get a replacement with
+  the same polynomial bounds, splitting at visits to control
+  the range. The same exceptional probability suffices.
+
+  On each long side use~\eqref{E:mixture-moving-costs}
+  on the intervals between $r_{k-1},r_k$ for $a<k\le b$,
+  and between $r_{k-1},r_{k+1}$ for $a<k<b$. Take the
+  first integer parameter $Y_k\ge1$ giving success on
+  both sides that occur, on both records and for both
+  lengths that occur, always about $x_*$. Its tail is
+  at most $Ce^{-cy}$. Within each parity these variables
+  are independent since the time intervals have disjoint
+  interiors. By the exponential moment bound on each parity
+  we may impose, with the same exceptional probability,
+  \begin{equation}\label{E:mixture-partition-tests}
+    \sum_{a<k\le b} Y_k\le C_D' j .
+  \end{equation}
+  Each test concerns all ends at once. We have made no
+  choice of a path before testing the record.
+
+  \paragraph*{What a large displacement would cost.}
+  For $a<k<b$ compare the successive pieces with lengths
+  $l=m_k-m_{k-1}$ and $l'=m_{k+1}-m_k$ with the best path
+  over their union. By the polynomial bounds the velocities
+  lie in the interval of uniform curvature. The difference
+  between the sum of the two penalties and the penalty on
+  their union is therefore at least
+  \begin{equation}\label{E:mixture-partition-bend}
+    \frac c{m_k}
+    \left(x_k-\frac{G x_{k-1}+x_{k+1}}{G+1}\right)^2 .
+  \end{equation}
+  Indeed multiply the squared velocity difference by
+  $c ll'/(l+l')$. The two signs reverse together on changing
+  sides. The sum of the penalties is at most
+  $C_G B_{m_k}\sum_{i=k-1}^{k+1}U_i^2$.
+
+  Use the lower cost estimates on the two pieces and the
+  upper one on the union. The path is optimal between
+  the outer ends. Given $\eta>0$, choose the relative
+  tolerance sufficiently small after $G$, so those errors
+  divided by $B_{m_k}$ are at most $\eta\sum U_i^2$.
+  The additive errors in the same units are bounded by
+  \[
+    C\left(Y_k+Y_{k+1}+\log(2+\textstyle\sum |U_i|)\right)^C
+    \le C_\eta(Y_k+Y_{k+1})^{C_\eta}+\eta\sum U_i^2 .
+  \]
+  All minimum lengths hold by~\eqref{E:mixture-partition-tests}
+  and $k\ge j/4$. Now $W_{m_k}^2/m_k=B_{m_k}$. In these
+  units the coefficients of the two neighbouring offsets in
+  \eqref{E:mixture-partition-bend} before squaring are
+  $G^{1/3}/(G+1)$ and $G^{2/3}/(G+1)$. Fix $G$ large, then
+  $\eta$ small. Taking roots and absorbing the term in
+  $|U_k|$ gives
+  \[
+    |U_k|\le\tfrac14(|U_{k-1}|+|U_{k+1}|)
+    +C(Y_k+Y_{k+1})^C .
+  \]
+  The constants here do not depend on $H$.
+
+  On the interior indices the matrix with $1/4$ on each
+  neighbouring diagonal has row sums at most $1/2$, and
+  its $l$th power vanishes at distances greater than $l$.
+  Iteration gives
+  \begin{equation}\label{E:mixture-partition-offset}
+    |U_k|\le C\sum_{i=a+1}^b2^{-|i-k|}Y_i^C
+    +C(2^{a-k}|U_a|+2^{k-b}|U_b|).
+  \end{equation}
+
+  \paragraph*{Rejoining the pieces.}
+  On each piece from $r_{k-1}$ to $r_k$ use the original
+  path and, in $U^*$, an optimum for its ends. On each
+  path the absolute score in units $B_{m_k}$ and the
+  greatest distance from $x_*$ in units $W_{m_k}$ are
+  at most
+  \begin{equation}\label{E:mixture-partition-piece}
+    C(1+|U_{k-1}|+|U_k|+Y_k)^C .
+  \end{equation}
+  Use~\eqref{E:mixture-moving-costs} in both directions.
+  For displacement split at any visit, paying for each
+  part at its given end. The time logarithm times the
+  smaller height scale costs a bounded factor in the
+  units of the larger one. A displacement greater than
+  $W_{m_k}$ costs at least a constant times the displacement
+  in these units, before errors, by~\eqref{E:mixture-moving-cost}.
+  The constants in~\eqref{E:mixture-partition-piece} are
+  independent of $H$.
+
+  Join to the replacement on $I_a$. We have a replacement
+  on every $I_k$, $a\le k\le b$, through the original
+  sites at the cuts. In the local test these all fit the
+  margin. Indeed the largest distance is at most a
+  polynomial in $j$ times $W_{m_b}$, with $b\le3j/4$.
+  On $I_k$ let $R_k$ be the sum over both paths of absolute
+  scores in units $B_{m_k}$ and greatest distances from
+  $x_*$ in units $W_{m_k}$. On the middle third $D_0$
+  of $[a,b]$ we claim that for fixed $\delta>0$ small,
+  \begin{equation}\label{E:mixture-partition-total}
+    \sum_{k\in D_0} R_k^\delta\le C j+C\sum_{a<i\le b}Y_i
+  \end{equation}
+  with $C$ independent of $H$.
+
+  Indeed sum~\eqref{E:mixture-partition-piece} over pieces
+  $a<i\le k$ with factor at most $G^{-(k-i)/3}$. Include
+  the term from $I_a$ with factor $G^{-(k-a)/3}$. Use
+  \eqref{E:mixture-partition-offset} and take $\delta$ so
+  small that its product with the two fixed powers in the
+  bounds is at most one. For $r>0$, $0<\theta<1$ we use
+  \[
+    \left(\sum_i\theta^{|k-i|}v_i\right)^r
+    \le C_{r,\theta}\sum_i\theta^{\min(1,r)|k-i|}v_i^r
+    \qquad(v_i\ge0),
+  \]
+  by subadditivity or weighted Jensen. Both series are
+  summable in $k$. On the middle third, the end terms and
+  the one from $I_a$ cost at most a polynomial times
+  $e^{-cj}$ after summation, hence at most one for $j$
+  large after $H$. This proves~\eqref{E:mixture-partition-total}.
+
+  Choose $H$ so large that~\eqref{E:mixture-partition-tests}
+  and~\eqref{E:mixture-partition-total} force $R_k\le H$
+  somewhere in this third. This gives a good index before
+  $j$ in either test, a contradiction. Choose the margin
+  constants last and enlarge $C_D$ for bounded $j$. This
+  proves Lemma~\ref{L:mixture-replace}.
+\end{proof}
+
+\subsection{The cost of a change, given a visit}\label{S:mixture-conditional-cost}
+
+If two optimal paths visit a small rectangle, may we use
+the probability just proved there? The answer depends on
+how we condition. We first look only at the exterior and
+ask what has to be true there for a visit to be possible.
+
+\begin{lemma}\label{L:mixture-outside-test}
+  Fix $Q,j$ and use $I_j$ in~\eqref{E:mixture-enlargements}.
+  Say a path qualifies if it is an actual optimizer, its
+  two ends on $I_j$ are within $H W_{m_j}$ of $x_*$ and its
+  score on $I_j$ is at most $H B_{m_j}$. Use the same
+  rectangle of anchors of radius $L W_{m_j}$ about $x_*$
+  in this interval in both records $U,V$, $L$ large after
+  $H$. A touch means an ordinary visit in this interval
+  within distance $(L+10)W_{m_j}$. For any test $E$ of
+  conditional probability at most $\delta$ given the
+  exterior of the rectangle we have
+  \begin{equation}\label{E:mixture-outside-test}
+    \begin{aligned}
+      &\mathbb P\{\text{some optimizer qualifies in each record},\ E\}\\
+      &\qquad\le C_H\delta\,
+      \mathbb P\{\text{both selected paths touch}\}.
+    \end{aligned}
+  \end{equation}
+  Auxiliary arrivals are allowed if the exterior data
+  leave the joint law of the two original fillings unchanged.
+\end{lemma}
+
+\begin{proof}
+  In each exterior compute the best value avoiding a touch,
+  including the cutoff. This reads no anchor in the rectangle.
+  Ask whether, for some allowed pair of ends on $I_j$, there
+  are compatible exterior paths whose scores, together with
+  the offer and $H B_{m_j}$, reach that value. This question
+  reads only the two time intervals outside $I_j$ and the
+  avoiding value. Qualification implies a positive answer.
+
+  If both answers are positive, fill the rectangle afresh
+  in the two records with the specified common and private
+  streams. By Proposition~\ref{P:mixture-force}, since
+  $m_j\le|I_j|\le2m_j$, with probability bounded below in
+  each record we can join all the allowed pairs at score
+  strictly greater than $H B_{m_j}$. The supporting anchors
+  fit for large $L$. Both events increase with the arrivals,
+  by stays, also for the additive streams. Thus they occur
+  together with probability at least the product. One can
+  split by mark, use independent occupancy bits for the
+  common and private streams on a time mesh, then pass to
+  the ordered arrivals. On success all optimizers in each
+  record beat the avoiding value. The probability of two
+  positive answers is therefore at most $C_H$ times the
+  probability of both touches. Now impose $E$ conditional
+  on the exterior alone. This proves
+  Lemma~\ref{L:mixture-outside-test}.
+\end{proof}
+
+\paragraph*{Adding the costs.}
+Take $D=30$ in Lemma~\ref{L:mixture-replace}. Let $A_j$
+mean a visit with first good index $j$, and $A_\infty$
+a visit with none. For each $Q$ add the independent common
+replacement on $Q$ to the data in the brackets. This leaves
+the conditional probabilities of original visits unchanged.
+To square a bracket, take independent private completions
+given both common records. Within each completion keep
+its own private part unchanged for the replacement.
+
+Use Lemma~\ref{L:mixture-outside-test} on the two original
+records. The event $A_j$ in both implies qualification in
+both and requires $E_{Qj}$ for the first and its alteration.
+The latter has the same probability given the exterior,
+using $L=C_*(1+j)^{P_*}$ with $C_*$ sufficiently large. By
+\eqref{E:mixture-enlarge},
+\begin{equation}\label{E:mixture-cost-visit}
+  \|[A_j]\|^2
+  \le C G^{-Dj}\sum_Q\mathbb P\{\text{both touch}\}
+  \le C G^{-Dj}(1+j)^{4P_*}G^{4j} Z_n .
+\end{equation}
+Indeed the time and space enlargements are each at most
+$C(1+j)^{P_*}G^j$ in the original units.
+
+For the remaining case put $Y_Q=|F(U)-F(U^*)|$. By
+Lemma~\ref{L:mixture-offer-range} we have $\|Y_Q\|_4\le C B_T$.
+Take the geometric mean of the exceptional probability in
+\eqref{E:mixture-replace} and the sixteenth power bound
+for the spatial range. Thus
+\[
+  \mathbb P(A_\infty)\le
+  C G^{-DJ/2}(1+|x_*|/W_T)^{-8}.
+\]
+By Jensen and Cauchy--Schwarz,
+\begin{equation}\label{E:mixture-no-visit-cost}
+  \|[A_\infty]\|^2+
+  B_T^{-2}\|[\mathbf1_{A_\infty}Y_Q]\|^2
+  \le C M^{5/3}G^{-DJ/4}.
+\end{equation}
+Summing the fourth power decay costs $C M^{2/3}$ per
+row. As $4G^J\le M<4G^{J+1}$, the right side is
+$o(M^{-2/3} Z_n)$ as $M\to\infty$.
+
+Write $f=\E[F\mid\mathcal C]$ and $f^{*Q}$ for the
+conditional mean after the change. Reveal the independent
+common rectangles in a fixed order. Each martingale
+increment is the projection on the revealed coordinates
+of $f$ minus its average in the current coordinate alone.
+Its second moment is at most half the mean squared change
+in $f$. By symmetry and convergence in second norm,
+\[
+  C_F(\rho)\le\sum_Q\E(f-f^{*Q})_+^2 .
+\]
+The positive part is at most the conditional mean of
+$(F(U)-F(U^*))_+$. A loss requires the original selected
+path to visit, since otherwise that path remains available.
+Substitute at the first good index. By the triangle inequality,
+\begin{equation}\label{E:mixture-cost-sum}
+  \sqrt{C_F(\rho)}
+  \le\sum_{j=0}^J 2H B_{m_j}\|[A_j]\|
+  +\|[\mathbf1_{A_\infty}Y_Q]\|
+  \le C B_n\sqrt{Z_n} .
+\end{equation}
+Here $B_{m_j}/B_n=G^{j/3}$ and we used
+\eqref{E:mixture-cost-visit} and~\eqref{E:mixture-no-visit-cost}.
+This proves the middle inequality of~\eqref{E:mixture-blocks}.
+
+\paragraph*{A finite list for the opposite inequality.}
+Let $D_j$ mean an original selected visit with the first
+of the two tests on $I_j$ satisfied. It involves no change
+of record. For some fixed $J_0$, and $M$ large after $J_0$,
+\begin{equation}\label{E:mixture-finite-test}
+  \sum_{j=0}^{J_0}\|[D_j]\|\ge\tfrac34\sqrt{Z_n}.
+\end{equation}
+Indeed every visit belongs to one such event, or to
+some $A_j$ with $j>J_0$, or to $A_\infty$. The two error
+bounds just used make the sum of the latter norms at most
+$\sqrt{Z_n}/4$. We may remove the auxiliary conditioning
+from $D_j$. We are left with a finite list of intervals
+on which to find actual agreement of the paths.

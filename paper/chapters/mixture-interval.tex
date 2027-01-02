@@ -1,0 +1,243 @@
+\section{Moving the ends of a passage}\label{S:mixture-interval}
+
+Two paths seen a short time apart need not have the same
+starting and ending sites. We must compare all such choices
+on the same record. Rounding time can be more expensive than
+rounding space. We shall cut away a short piece at either end,
+join again and keep the entire middle of the path.
+
+\subsection{Price and displacement}\label{S:mixture-moving-cost}
+
+Use either experiment of Section~\ref{S:mixture-both-paths}.
+Write $B_l=(1\vee l)^{1/3}$, $W_l=B_l^2$. In moving
+coordinates a site $i$ at time $a$ has position $X=i+da$.
+Use the appropriate centring in each experiment, including
+that of the additive stream. We can subtract the same
+constant from all positions. On an interval of duration $l$
+write
+\[
+  z=i-j-dl,\qquad
+  S=\text{payment}+u(i-j)-vl
+\]
+for a path from $i$ to $j$. Thus $z$ is earlier minus later
+in moving coordinates. Both $z$ and $S$ add under concatenation.
+Write $P$ for the largest $S$ at the given ends.
+
+Use $\kappa(b)=g(u+b)-v-db$. Restrict prices $b$ to a
+small closed interval about zero. Take its image under
+$\kappa'$ to be $[-q_*,q_*]$. Use
+\begin{equation}\label{E:mixture-moving-cost}
+  \Phi(l,z)=\sup_b\{bz-l\kappa(b)\}
+  =l\phi_*(z/l)\quad(l>0).
+\end{equation}
+The supremum defines $\Phi(0,z)$ too. The interval of
+prices may be asymmetric. By uniform bounds above and
+below on $g''$ after slightly enlarging the compact set,
+\[
+  c\le\phi_*''\le C\quad\text{on }(-q_*,q_*),\qquad
+  \Phi(l,z)\asymp\min(z^2/l,|z|)\quad(l>0).
+\]
+Indeed $\phi_*(0)=\phi_*'(0)=0$, the second derivative
+inside is the reciprocal of $\kappa''$ at the maximizing
+price, and continuation outside is by the two tangents.
+
+\begin{lemma}\label{L:mixture-moving-cost}
+  On an interval of length $T\ge1$ take a centre $X_*$,
+  $Y\ge1$ and $0<\epsilon<1/4$. For every subinterval of
+  length $l>0$ and every pair of end positions $X_1,X_2$ put
+  \[
+    U=Y+\log(2+T/(1\vee l))
+    +\log(2+\min(|X_1-X_*|,|X_2-X_*|)/W_T).
+  \]
+  For a sufficiently small $q_*>0$, except on an event of
+  probability at most $C_\epsilon e^{-Y}$, simultaneously
+  for all such choices of subinterval and ends,
+  \begin{equation}\label{E:mixture-moving-costs}
+    \begin{aligned}
+      -P&\ge(1-\epsilon)\Phi(l,z)-C_\epsilon B_l U^k,\\
+      -P&\le(1+\epsilon)\Phi(l,z)+C_\epsilon B_l U^k
+      &&\text{if }|z|\le q_*l,\quad l\ge C_\epsilon U^k .
+    \end{aligned}
+  \end{equation}
+  Both ordinary layers at an arrival are allowed.
+\end{lemma}
+
+\begin{proof}
+  Use~\eqref{E:mixture-frame-scale} and
+  Proposition~\ref{P:mixture-prices} with $q=u$ on the
+  clock in use. By the two bounds on the second derivative
+  we have $K_u(p)\asymp p^2$ near zero. Thus the implicit
+  scales are comparable with the explicit $B_l,W_l$ used
+  here. Inside the logarithm this change costs at most an
+  additive constant. The two price cutoffs in
+  \eqref{E:mixture-affine} are exactly those in
+  \eqref{E:mixture-moving-cost}. This proves
+  Lemma~\ref{L:mixture-moving-cost}.
+\end{proof}
+
+\subsection{Following a piece of a nearly optimal path}\label{S:mixture-almost}
+
+The upper bound in~\eqref{E:mixture-moving-costs} applies to a
+short piece only when we know its velocity is small. Yet we
+are trying to \emph{prove} that it is small. Apply the bound
+to its parent. Convexity charges the child for a change in
+velocity. This is the argument of Lemma~\ref{L:tt-ordinary}
+with a moving origin and a possible loss in score.
+
+\begin{lemma}\label{L:mixture-almost}
+  On~\eqref{E:mixture-moving-costs} with sufficiently small
+  fixed tolerance, let $D_0\ge1$, $1\le s\le T$ and
+  $A=Y+D_0+\log(2+T/s)$. Consider any path across the
+  interval with both ends within $D_0 W_T$ of $X_*$,
+  scoring at least $P-B_s$ for its own ends. If
+  $s\ge C A^C$, for every portion of length $l\ge s$,
+  \begin{equation}\label{E:mixture-almost}
+    |S|\le C A^C B_l,\qquad
+    \operatorname{range}(X)\le C A^C W_l .
+  \end{equation}
+  Both positions at each jump count for the range.
+\end{lemma}
+
+\begin{proof}
+  In the proof of Lemma~\ref{L:mixture-ordinary} take the whole
+  duration $T$, shortest length $s$, $D=1+D_0$ and
+  $K=C(1+D_0)$, comparing the two scale conventions as in
+  Lemma~\ref{L:mixture-moving-cost}. The velocity comparison
+  uses only the price bounds on the given event. Both the
+  displacement restriction and the loss in optimality fit
+  these choices and the allowance there is at most a constant
+  times $A$. This proves Lemma~\ref{L:mixture-almost}.
+\end{proof}
+
+\subsection{Two nearby choices of the ends}\label{S:mixture-near-ends}
+
+\begin{proof}[Proof of~\eqref{E:mixture-mesh}]
+  Enlarge the bounded box a little, still away from the time
+  diagonal. Use a single interval of length comparable to $N$
+  containing all its times. In the moving coordinates of
+  \eqref{E:mixture-field} the two positions are
+  $\ell W_N x$ and $\ell W_N y$. Apply
+  Lemma~\ref{L:mixture-moving-cost} with centre zero.
+  On its event we have the same inequalities on every
+  crossing in the box with $Y$ increased by a constant.
+  In fact every crossing has length comparable to $N$.
+  The time logarithm changes by a bounded amount and the
+  spatial logarithm can only increase on reducing the
+  denominator. The proof of~\eqref{E:mixture-almost} is
+  deterministic on this event.
+
+  On the full crossing the velocity is $O(N^{-1/3})$.
+  Both cost bounds apply and the penalty is $O(B_N)$.
+  Hence all entries exist with absolute value at most
+  $C(1+Y)^C$ after scaling. For the comparison let
+  $N^{-1/2}\le\delta\le c_0$, where $8c_0$ is below the
+  minimum scaled duration. Put $A=1+Y+\log(1/\delta)$.
+  Choose $\epsilon'>0$ so small that for
+  $Y\le cN^{\epsilon'}$ all the required fixed powers
+  of $A$ are small compared with $\delta N$.
+
+  Remove the first and last $2\delta N$ units from an
+  optimum. By~\eqref{E:mixture-almost} each removed part
+  has absolute score at most $C A^C B_{\delta N}$ and
+  range at most $C A^C W_{\delta N}$. Moving each argument
+  by at most $\delta$ displaces each end by at most
+  $C\delta W_N\le C W_{\delta N}$. Connect each changed
+  end to the cut beside it. The two new pieces have
+  durations between $\delta N$ and $3\delta N$ and
+  velocities of size at most $C A^C(\delta N)^{-1/3}$.
+  Thus the penalty is at most
+  \[
+    C A^C W_{\delta N}^2/(\delta N)=C A^C B_{\delta N}.
+  \]
+  The logarithm in the cost error can use the new end.
+  Each join is possible and loses at most $C A^C B_{\delta N}$
+  by~\eqref{E:mixture-moving-costs}. Keep the middle portion
+  unchanged. At an arrival assign the decision just once.
+  Exchange the two passages and divide by $\sigma B_N$
+  to prove~\eqref{E:mixture-mesh}. For a change of
+  record see Section~\ref{S:mixture-private}. This proves
+  the first assertion of Lemma~\ref{L:mixture-mesh}.
+\end{proof}
+
+\subsection{Which offers can win?}\label{S:mixture-trap-offers}
+
+The first assertion of Lemma~\ref{L:mixture-windows}
+asks only where \emph{one} path can be. Its two ends,
+however, may be chosen after seeing all the arrivals.
+The farther end in~\eqref{E:mixture-offers} is allowed
+an advantage growing linearly with distance.
+
+\begin{lemma}\label{L:mixture-offer-range}
+  Use either clock as in Section~\ref{S:mixture-both-paths}.
+  The constants may depend on $K,b_0$.
+  In~\eqref{E:mixture-offers} put $X=i+d(s-T)$ for the
+  position at time $s$ of a visit to $i$. For $Y\ge1$,
+  $T\ge C(1+Y)^C$, except with probability at most $Ce^{-Y}$,
+  the cutoff loses strictly and every winning path satisfies
+  \begin{equation}\label{E:mixture-offer-range}
+    |F|\le C(1+Y)^C B_T,\qquad
+    \sup_{0\le s\le T}|X|\le C(1+Y)^C W_T .
+  \end{equation}
+  For $T\ge1$ the corresponding normalized quantities have
+  bounded moments of every fixed positive order, assigning
+  zero range to an absent path.
+\end{lemma}
+
+\begin{proof}
+  Use~\eqref{E:mixture-moving-costs} at centre zero.
+  One pair with both ends within $K W_T$ of zero has offer
+  at least $-K B_T$. The displacement for that pair is
+  at most $2K W_T$. Its penalty is $O_K(B_T)$ and this
+  gives a lower bound $-C(1+Y)^C B_T$ for $F$, strictly
+  above the cutoff on increasing the length threshold.
+
+  For any other competitive pair put $l=|x-y-dT|/W_T$.
+  Since $|y|\le K W_T$, the offer in units of $B_T$ is at
+  most $C_K(1+l)$ and the cost error may be computed at
+  the output alone. Consequently
+  \[
+    -C(1+Y)^C\le F/B_T
+    \le C_K(1+l)+C(1+Y)^C-c\min(l^2,l B_T)
+  \]
+  at the optimum. Increasing the time threshold makes
+  $cB_T>2C_K$. Hence $l\le C(1+Y)^C$, and the asserted
+  upper bound follows as well. Split at an arbitrary visit
+  and use the two known ends in the errors, as in the first
+  step of Lemma~\ref{L:mixture-almost}. This confines every
+  visit.
+
+  Take the least successful integer $Y$ up to $T^\epsilon$
+  for a sufficiently small fixed $\epsilon>0$. Its upper
+  tail up to that point is bounded by $Ce^{-Y}$, since
+  failure through $Y$ entails failure at $Y$. On the
+  remaining event use Lemma~\ref{L:mixture-short} over the
+  polynomial number of possible outputs. The absolute
+  score, depth and largest distance on any path to these
+  outputs have norms of order at most $T$. The cutoff
+  bounds the loss when there is no passage. On the upper
+  side, the growth bound on the offers only adds
+  $C B_T(1+(T+N_*)/W_T)$ with $N_*$ the largest depth.
+  Cauchy--Schwarz gives the moment assertion, using the
+  same bounds for
+  bounded $T$. This proves Lemma~\ref{L:mixture-offer-range}.
+\end{proof}
+
+In particular fix $Y$ large enough that $Ce^{-Y}<1/2$.
+The interval of radius $C(1+Y)^C W_T$ centred at $d(T-s)$
+works simultaneously for all the paths at time $s$.
+This proves the first assertion of Lemma~\ref{L:mixture-windows}.
+For the observation from a line with a perturbation, subtract
+the deterministic offset as in Section~\ref{S:mixture-offers}
+before applying the moment estimate.
+
+For the flat experiment of Section~\ref{S:mixture-both-paths}
+on the interaction clock, all the estimates hold also
+before the cutoff. A stay gives the required lower bound
+on the exceptional event by Lemma~\ref{L:mixture-short}.
+Consequently for every fixed $j\ge1$,
+\begin{equation}\label{E:mixture-unclip}
+  \mathbb P\{F^\circ\ne F\}+\|F^\circ-F\|_2\le C_j T^{-j}.
+\end{equation}
+The comparison of two heights will require slightly more
+than this. Their covariance must still vanish at zero
+retention.

@@ -1,0 +1,95 @@
+\chapter{One pile gives every equilibrium}\label{S:mixture-equilibria}
+
+Build a pile now and choose a slope later. Can you tell
+when ten neighbouring height differences will have nearly
+the law obtained by growing for ever from that slope?
+What if you want a fair coin to choose between two slopes
+and have no coin?
+
+\input{figures/mixture-equilibria}
+
+We prove Theorem~\ref{T:mixture-equilibria} and the other
+results of this chapter on paper.
+
+\section{Choosing when to look}\label{S:mixture-look}
+
+Run the independent rate-one clocks on $\Z$ with fresh marks
+of any fixed law in~\eqref{E:mixture-jar} with $\lambda>0$
+as in~\eqref{E:mixture-reach}. Here $w$ is the width of
+the piece and $e$ is one under the edge rule and zero
+otherwise.
+Let $U_t h$ be the surface from $h$ with no added floor.
+On bond $i$ read the difference
+$\nabla h(i)=h(i+1)-h(i)$. An equilibrium is a law of
+these readings on the whole line preserved by growth
+for every $t>0$.
+
+In Theorem~\ref{T:mixture-equilibria} we seek one deterministic
+pile $h$ of nonnegative integer heights satisfying
+\eqref{E:mixture-sparse}. The set of subsequential limits
+of the laws of $\nabla U_t h$ as $t\to\infty$, in total
+variation on each fixed finite set of bonds, must be exactly
+the set of equilibria.
+
+Choose the pile before anyone names an equilibrium. Suppose
+two people now ask for different laws, each an equilibrium.
+Give each person a sequence of deterministic observation
+times. Both start with the \emph{same} pile. Each can use
+the assigned sequence for ten bonds, a hundred bonds and
+every other fixed window.
+
+For example, on two adjacent bonds ask whether the first
+difference is positive and the second zero. At each assigned
+time consider the probability of this event over fresh runs.
+Along the sequence the probability must tend to the one in
+the requested law. Total variation asks for the error to
+tend to zero uniformly over all events on those two bonds.
+The theorem says nothing about the visits of a single run.
+
+How many columns can we raise? Among the columns within
+distance $1000$ of the origin we can raise at most one under
+\eqref{E:mixture-sparse}, since $\log\log(1010)<2$.
+Figure~\ref{F:mixture-equilibria} compresses the distances.
+At $t_1$ we want a winner from group one. At $t_2$ we
+want group two to win even though all of group one is
+still there. If later groups could often win at $t_1$,
+we would spoil the first appointment.
+
+There is also a second construction. It gives a signed
+integer pile with $|h(i)|\le C(1+|i|)$ and drops the
+sparsity requirement. In either construction the clocks
+toss the coin. If we ask for two laws with equal chances,
+we want \emph{one} toss for the whole window. We shall
+see how the heights of distant columns set the chances.
+
+\paragraph*{What an equilibrium can remember.}
+For the fully sticky cell Chatterjee~\cite[Theorem~1.1 and
+Conjecture~1.4]{chatterjee:21:existence} constructs a stationary
+surface pinned at the origin and asks about multiplicity.
+Yanxi Chen~\cite[Theorem~1.1]{chen:26:nonuniqueness} states
+that in every positive dimension the time averages from zero
+and from $x_1$ have disjoint nonempty sets of subsequential
+limits, all stationary. On the line the draft directed by James
+Stephens~\cite[Section~6]{ballistic-kpz:26:draft} constructs an
+equilibrium at slope zero. Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Theorem~A and Section~3]{groisman.ramirez.ea:26:kpz}
+give an ordered construction using past arrivals and prove
+uniqueness for flux minimizers under conditions including a
+first moment bound. We have not checked Chen's proof or the
+two drafts in full.
+
+Adding a constant to every initial height adds that
+constant to every later height under the same arrivals.
+Pinning the height at zero or recording all gradients
+therefore gives equivalent descriptions. Can there be a law
+invariant in time that remembers one particular bond?
+
+For asymmetric simple exclusion on $\Z$, Liggett's classification
+includes blocking laws which remember a location, as well as
+Bernoulli product measures. He also exhibited starting states
+with two different extremal limits along subsequences. We cite
+these results through Dunlap and Sorensen~\cite[Introduction and
+discussion after Theorem~1.6]{dunlap.sorensen:24:viscous}.
+For deposition we shall see that invariance under even one
+fixed positive time forces invariance under all spatial shifts.
+We shall not assume that the slope has a mean.

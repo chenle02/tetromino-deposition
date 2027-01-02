@@ -1,0 +1,388 @@
+\section{The fastest possible path}\label{S:mixture-edge-test}
+
+Tilt a line until the winning path, read backwards, travels
+as fast as the clocks allow. Could the speed curve have a
+corner at this tilt? At a corner there would be two useful
+paths, one fast and one slow. That freedom would make the
+height unusually predictable. We show that the randomness
+along the fast path alone prevents this.
+
+Lemma~\ref{L:mixture-no-corner} states that the speed is
+differentiable at every point where one of the two extreme
+slopes supports it. We use it first in
+Section~\ref{S:mixture-angle-proof}.
+
+Suppose that there is a corner. At such a point the square
+case has the bound~\eqref{E:sh-chord-2},
+\[
+  \|f_s(0)-sv\|_{80}\le C s^{1/16}\qquad(s\ge1).
+\]
+We carry its proof over to the present payments. We need the
+positive part of the error, and its maximum over all outputs
+within distance $s$. The older proof passes through this
+stronger bound. We list what has to be checked: the two
+choices of velocity, the exchange of two paths, the last
+connection and the independence of distant columns.
+
+Lemma~\ref{L:mixture-fast} gives the opposite bound. Over
+$\sqrt t$ outputs the eighth norm of the positive error is at
+least a multiple of $t^{1/4}$. We first find a fast path with
+positive probability, by counting lists of positions over many
+intervals. We then raise the rate of the arrivals, or the
+drift of the Brownian motions, in a strip that we fix in
+advance. The path gains order $t^{1/4}$, while the law changes
+by a bounded factor in second moment. The two bounds
+contradict each other for large $t$.
+
+In the second subsection time is $s=\lambda t$, and $h$ is a
+change of slope and not a mesh.
+
+We work with the physical law of
+Theorem~\ref{T:mixture-equilibria} and also with the following
+law for use in Section~\ref{S:mixture-weak}. At every arrival
+write the largest height read on all the written sites, paying
+nothing. Add independent standard Brownian increments at the
+sites between arrivals, independently of the clocks and marks.
+This is the process of~\eqref{E:mixture-interaction} at $h=0$
+after division by $\sqrt{m_2}$ and the corresponding change of
+initial heights, when the arrival law is $\nu$.
+
+In both cases let $\lambda>0$ be the mean outward reach per
+unit time. For a path from $x$ to $y$ of duration $t$ let $Q$
+be its payment, including any Brownian increments along that
+path. Set
+\begin{equation}\label{E:mixture-edge-scores}
+  F_t^u(y)=\max\{Q+u(x-y):\text{paths to }y\},\qquad
+  g(u)=\lim_{t\to\infty}\frac{\E F_t^u(0)}t .
+\end{equation}
+A given path spends exactly $t$ units of time on sites, even
+if it visits a site more than once.
+
+\paragraph*{Four reaches.}
+The two backward reaches of Lemma~\ref{L:mixture-meet} depend
+only on which sites are read and written. In the forward
+direction the left end, read at offset $j$ of the mark, gains
+$j_+$ sites to the left. It may keep its old site or use the
+leftmost site written. An input further right cannot do better
+without offering the same choice to the old end. For each mark
+\[
+  \sum_{j=-e}^{w-1+e}j_+=\sum_{i=0}^{w-1}(w-1-i+e).
+\]
+The new end is nondecreasing in the old one. Reflection gives
+the other direction. Thus all four outward displacements have
+mean $\lambda t$, with bounded jumps. For any one of them $R$
+and $t\ge1$,
+\begin{equation}\label{E:mixture-four-reaches}
+  \left\|\sup_{0\le s\le t}|R_s-\lambda s|\right\|_p
+  \le C_p\sqrt t\qquad(1\le p<\infty).
+\end{equation}
+Indeed the exponential martingale has compensator exponent
+bounded by $C\theta^2s$ for $|\theta|\le1$ after centring.
+Using both signs gives the tail $2\exp(-c\min(z^2/t,z))$
+at distance $z$, then integration gives the estimate.
+
+The count in Lemma~\ref{L:mixture-meet} gives exponential tails
+for the largest absolute payment from one output beyond $Ct$
+for $t\ge1$. In the Brownian case condition on the marked
+arrivals. Each available trajectory has a centred normal payment
+of variance $t$. Sum the tail bound over these trajectories,
+whose expected number is at most $e^{24t}$. This also proves the
+bound with a fixed tilt, with a constant depending on the tilt,
+by the depth bound on displacement. All moments are bounded on
+bounded time intervals.
+
+Concatenate winners on independent intervals, starting at the
+output. Their priced payments are independent by translation.
+The mean is superadditive, with nonnegative remainder mean by
+staying. Thus the limit in~\eqref{E:mixture-edge-scores} exists
+and equals the supremum of the mean rates. Concatenating at
+one fixed duration and applying the law of large numbers gives
+the matching lower bound in probability as the number of pieces
+grows and then the duration is chosen with mean rate approaching
+the supremum. The negative part of $F_t^u(0)/t-g(u)$ tends to
+zero in first mean by uniform integrability, and then so does
+the positive part by convergence of the means. In particular
+\begin{equation}\label{E:mixture-edge-rate}
+  t^{-1}F_t^u(0)\longrightarrow g(u)\quad\text{in first mean}.
+\end{equation}
+The speed is convex, as a limit of maxima of affine functions
+in expectation. The reach bound makes it $\lambda$-Lipschitz.
+
+\subsection{How much can a fast path gain?}\label{S:mixture-fast}
+
+\begin{lemma}\label{L:mixture-fast}
+  In either experiment of~\eqref{E:mixture-edge-scores}, let
+  $t\ge1$ and $u\in\mathbb R$. If for one choice of sign
+  \begin{equation}\label{E:mixture-fast-test}
+    g(u\pm t^{-1/4})-g(u)\ge\lambda t^{-1/4}-t^{-3/4},
+  \end{equation}
+  then, with an absolute $c>0$,
+  \begin{equation}\label{E:mixture-fast-gain}
+    \left\|\max_{0\le y<\lceil\sqrt t\rceil}
+    (F_t^u(y)-tg(u))_+\right\|_8\ge c\,t^{1/4}.
+  \end{equation}
+\end{lemma}
+
+The width $\sqrt t$ is the uncertainty in the last available
+site. To give a path a gain of $t^{1/4}$ we shall pay in a
+strip of area of order $t^{3/2}$. A change in rate of order
+$t^{-3/4}$ there costs a bounded factor in second moment.
+
+\begin{proof}
+  Reflect the entire law if necessary to use the plus sign.
+  The interval of outputs can be translated by stationarity
+  after subtraction of the line. Assume that the norm on the
+  left of~\eqref{E:mixture-fast-gain} is at most $t^{1/4}$,
+  since otherwise the assertion follows.
+
+  \paragraph*{Counting lists of boxes.}
+  Follow a path back from zero through $k$ intervals each of
+  duration $t$. Let $x_0=0$, let $x_i$ be the site reached
+  after $i$ intervals and let $Q_i$ be the payment on the
+  $i$th interval. Write
+  \begin{equation}\label{E:mixture-fast-list}
+    \begin{aligned}
+      B_i&=\frac{Q_i+u(x_i-x_{i-1})-tg(u)}{t^{1/4}},&
+      D_i&=\frac{x_i-x_{i-1}-\lambda t}{\sqrt t},\\
+      n_i&=\left\lfloor
+      \frac{x_{i-1}-(i-1)\lambda t}{\lceil\sqrt t\rceil}
+      \right\rfloor,& V&=\sum_{i<k}|n_{i+1}-n_i|.
+    \end{aligned}
+  \end{equation}
+  In interval $i$ let $Y_{i,n}$ be the largest $(B_i)_+$
+  plus the largest $(D_i)_+$ over paths from any output
+  in box $n$. Its eighth norm is bounded by an absolute
+  constant. For the second maximum use the right reach
+  from the rightmost site, adding one box width. The arrays
+  for different intervals are independent.
+
+  With probability at least $7/8$, every list starting at
+  box zero satisfies
+  \begin{equation}\label{E:mixture-fast-total}
+    \sum_{i=1}^kY_{i,n_i}\le Ck(1+V/k)^{1/4}.
+  \end{equation}
+  In the list estimate of Lemma~\ref{L:power-edge-travel} keep
+  the travel as a parameter. For $m=2^jk$, $j\ge0$, consider
+  $V\le m$. A record of $l$ ordered times and box indices
+  has at most
+  \[
+    \binom{k}{l}2^l\binom{m+l}{l}\le(Ckm/l^2)^l
+  \]
+  possibilities, by recording the signs and absolute changes
+  of the indices. By independence and the eighth moment bound
+  the chance that the $l$th largest entry of some such list
+  exceeds $A(km/l^2)^{1/8}(m/k)^{1/8}$ is at most
+  $(CA^{-8}k/m)^l$. Sum over $j$ and $l\ge1$ and take $A$
+  large. Sum the thresholds over $l\le k$ and use the first
+  eligible $m$ to obtain~\eqref{E:mixture-fast-total}.
+
+  By~\eqref{E:mixture-fast-test} and~\eqref{E:mixture-edge-rate}
+  at $u+t^{-1/4}$, with probability tending to one as $k$ grows
+  some path satisfies
+  \[
+    \sum_{i=1}^k(B_i+D_i)\ge-2k.
+  \]
+  Here $t$ is fixed. On the event of~\eqref{E:mixture-fast-total}
+  such a path satisfies
+  \[
+    \begin{aligned}
+      \sum_i(|B_i|+|D_i|)&\le 2k+2Ck(1+V/k)^{1/4},\\
+      V&\le k+\sum_i|D_i|.
+    \end{aligned}
+  \]
+  Thus $V\le C_0 k$ and the first sum is at most $C_1 k$.
+  In at least half the intervals there is a path from the
+  indicated box with $B_i,D_i\ge-C_2$ for $C_2=2C_1$.
+
+  Let $p$ be the probability of such a success from one
+  specified box, the same for all boxes by translation.
+  There are at most $\exp(C_3 k)$ lists of travel at most
+  $C_0k$, by the count with $l=k$. The chance that one has
+  at least half its boxes successful is at most
+  $\exp(C_3k)2^k p^{k/2}$. It is at least $1/2$ for large
+  $k$. Hence $p\ge p_0>0$ with $p_0$ absolute.
+
+  \paragraph*{Where to put extra arrivals.}
+  To control the cost we want to add arrivals in a strip
+  fixed in advance, of area at most $Ct^{3/2}$. We first
+  show that a successful path stays in such a strip.
+
+  Use the first box in one interval. With probability at
+  least $p_0/2$ there is a successful path lying throughout in
+  \begin{equation}\label{E:mixture-fast-strip}
+    |i-\lambda s|\le C_4\sqrt t\qquad(0\le s\le t)
+  \end{equation}
+  at backward age $s$. Indeed take as upper barrier the
+  backward right reach from the last output in the box.
+  Take as lower barrier the forward left reach from
+  $\lfloor\lambda t-C_2\sqrt t\rfloor$ run for time $t-s$.
+  Every successful input is at least that initial site, so
+  order bounds the path also at both sides of every jump.
+  Use~\eqref{E:mixture-four-reaches} twice and take $C_4$ large.
+
+  Set $\rho=A t^{-3/4}$ with $A$ fixed and large. In the
+  physical pile add independent arrivals of rate $\rho$ at
+  the anchors in~\eqref{E:mixture-fast-strip} with the given
+  mark law. Keep a measurable old successful path in the strip,
+  staying at new decisions. Each stay pays at least one.
+  Conditional on the old record, the added arrivals anchored
+  at the current site of the path have Poisson count with
+  mean $\rho t=A t^{1/4}$. With conditional probability at
+  least $1/2$ the gain is at least $(C_2+1)t^{1/4}$. For the
+  Brownian experiment add drift $\rho$ at the sites in the
+  strip. The gain is then exactly $\rho t$.
+
+  Write $a_t$ for the sum over sites of the time in the
+  strip. In the first case the likelihood relative to the
+  original record is
+  $(1+\rho)^N\exp(-\rho a_t)$ for the count $N$ in the strip.
+  In the second case the change is a normal mean shift on
+  each of finitely many site intervals, with the conditional
+  Brownian bridges unchanged. In either case the second moment
+  of the likelihood is
+  \[
+    \exp(\rho^2 a_t)\le\exp(C_5 A^2).
+  \]
+  The chance of excess at least $t^{1/4}$ somewhere in the
+  box is at least $p_0/4$ for the changed record, hence at
+  least $(p_0/4)^2\exp(-C_5 A^2)$ for the original record by
+  Cauchy--Schwarz. This proves Lemma~\ref{L:mixture-fast}.
+\end{proof}
+
+\subsection{What a second slope would cost}\label{S:mixture-no-corner}
+
+\begin{lemma}\label{L:mixture-no-corner}
+  In either experiment of~\eqref{E:mixture-edge-scores}, if
+  $\lambda$ or $-\lambda$ supports $g$ at $u$, the derivative
+  exists there.
+\end{lemma}
+
+\begin{proof}
+  By reflection it suffices to use $\lambda$. Suppose also
+  that $\lambda\nu$ supports $g$ at $u$, for some $\nu<1$.
+  Use time $s=\lambda t$, payment $Q+u(x-y)$ and
+  \[
+    f_s(y)=F_{s/\lambda}^u(y),\qquad
+    v=g(u)/\lambda,\qquad \widehat g(h)=g(u+h)/\lambda .
+  \]
+  Then $\widehat g$ has supporting slopes $1$ and $\nu$
+  at zero, with $\widehat g(h)=v+h$ for $h\ge0$.
+  We claim that
+  \begin{equation}\label{E:mixture-corner-box}
+    \left\|\max_{|y|\le s}(f_s(y)-sv)_+\right\|_{80}
+    \le C s^{1/16}\qquad(s\ge1).
+  \end{equation}
+
+  We need the box estimate in the proof of
+  \shpart{U2} of Proposition~\ref{P:sh-chord}, before the
+  restriction there to a single output. We give the transfer
+  of that argument. In~\eqref{E:sh-chord-7} take the present
+  $f_r$ on durations $1\le r\le T$ and put $M_r=K(T)r^{1/16}$
+  as there. For each bounded range the moments are finite by
+  the path count. The mean deficit belongs to $[0,M_r]$ by
+  superadditivity and the bound on the negative part. Constants
+  in this transfer can depend on the law and $u$.
+
+  \paragraph*{Finding the two choices.}
+  On $k$ intervals the total travel of a path is at most
+  four times its depth. The list tests
+  \eqref{E:sh-chord-8} thus apply. Their two inputs at box
+  width $r$ are the bound $M_r$ on the positive excess and
+  a bound $o(r)$ in every fixed norm on the largest excess
+  of either reach over $r$. The latter follows from
+  \eqref{E:mixture-four-reaches} with a union over the
+  outputs, using a higher moment. Use~\eqref{E:mixture-edge-rate}
+  at the two additional tilts $\pm P M_r/r$ for fixed $r,T,P$
+  as $k\to\infty$. Their speed bounds are $v+P M_r/r$ and
+  $v-\nu P M_r/r$, the second a lower bound. These are exactly
+  the tests giving~\eqref{E:sh-chord-9} and the slower choice
+  after~\eqref{E:sh-chord-10}. Independence between intervals
+  and truncation in those tests are unchanged.
+
+  To select from the specified output use
+  \eqref{E:sh-chord-11}. The two paths either meet at a site
+  or reverse order on one arrival. In the second case both use
+  the block. A waiting exterior site can be reached but cannot
+  be jumped over. Exchange at the block preserves total payment
+  because it is a sum of a term at entry and a term at exit.
+  The tilt terms telescope and the Brownian payments on the
+  two paths are merely reassigned. This verifies the exchange
+  of Lemma~\ref{L:exchange-starts}. Consequently the two
+  choices have mean displacements separated by at least
+  $cr$, second moments at most $Cr^2$ and expected positive
+  shortfalls at most $CM_r$.
+
+  \paragraph*{Joining the pieces.}
+  Apply the construction of~\eqref{E:sh-chord-12} using these
+  choices in fresh intervals. For its last connection the
+  remaining duration $l$ tends to infinity and is
+  $O_J(\log^2(2+r))$ at fixed subdivision parameter $J$.
+  The prescribed velocity is in a compact subinterval of
+  $(-1,1)$ in the present time units. The two reaches and
+  availability of all intervening sites give the connection
+  with probability tending to one. Its absolute payment,
+  including the tilt, is at most $Cl=o(M_r)$ except on an
+  event of probability tending to zero by the path count.
+  Thus signed payments cause no change in the conclusion.
+
+  The minimization of the sum of the normalized shortfall and
+  the distance short of the reach now gives~\eqref{E:sh-chord-13}.
+  Indeed both costs have nonnegative expectation, and the
+  competitors use only the fast test on an independent first
+  piece and the connection just verified. The excess cost over
+  a free winner is controlled there by the sum of the two
+  reaches divided by $r$. We obtain a choice of displacement
+  $X$ and priced payment $Q'$ such that
+  \[
+    rv-\E Q'=o(M_r),\qquad
+    \|Q'-f_r(0)\|_2=o(M_r),\qquad
+    \|X/r-1\|_2=o(1).
+  \]
+
+  \paragraph*{Why the fluctuations would be small.}
+  The averaging in~\eqref{E:sh-chord-14} uses spatial
+  stationarity after subtraction of the line. Writing
+  $m(s)=\E f_s(0)$, the average gain at uniform age in
+  $[b,b+H]$, for fixed $r,b$, is
+  \[
+    H^{-1}\left(\int_{b+H}^{b+H+r}m(s)\,ds
+    -\int_b^{b+r}m(s)\,ds\right)\longrightarrow rv .
+  \]
+  This verifies the mean used both in that estimate and in
+  telescoping. In the two martingales leading to
+  \eqref{E:sh-chord-15}, sites separated by at least $10r$
+  have independent searches stopped at distance $3r$, for
+  large $r$. Include four extra sites for the anchors.
+  Brownian increments in the two boxes are independent too.
+  By the exponential reach tail and the payment bounds the
+  error from stopping is exponentially small in second norm.
+  The fourth moments used there are bounded by
+  \eqref{E:sh-chord-7} and the comparison with a free winner.
+  Thus if $\Var f_r(0)\ge cM_r^2$, the first absolute moment
+  of the normalized difference after $n$ intervals has lower
+  bound $c'\sqrt n$ at fixed $n$ as $r$ grows. Telescoping
+  bounds its upper limit independently of $n$, since the
+  separation divided by $r$ tends to $20$ in second norm
+  and $n(rv-\E Q')/M_r\to0$. This gives
+  \eqref{E:sh-chord-15} for the present process.
+
+  Finally the passage from~\eqref{E:sh-chord-15} to the full
+  moment uses the same connection, with the same sign of the
+  moving centre, and independent intervals. The exceptional
+  reach event costs $o(1)$ in normalized moments by the
+  exponential reach tail and the absolute payment bound,
+  also after maximizing over $O(r)$ outputs. Concatenation
+  of free winners controls the negative part. The bounds
+  for the two eightieth moments divided by $M_r^{80}$ after
+  subdivision into $m$ pieces are therefore $Cm^{-3}+o(1)$
+  and $m^{-4}+o(1)$ as in that proof. This bounds $K(T)$
+  independently of $T$, giving~\eqref{E:mixture-corner-box}.
+
+  Yet $\widehat g(h)=v+h$ for $h\ge0$ gives
+  \eqref{E:mixture-fast-test} for every $t$. For all sufficiently
+  large $s$, the box of length $\lceil\sqrt{s/\lambda}\rceil$
+  lies inside $[-s,s]$. Its eighth norm in
+  \eqref{E:mixture-fast-gain} grows at least as $c(s/\lambda)^{1/4}$,
+  contrary to~\eqref{E:mixture-corner-box}. This proves
+  Lemma~\ref{L:mixture-no-corner}.
+\end{proof}

@@ -1,0 +1,569 @@
+\section{The time of a change of slope}\label{S:mixture-implicit}
+
+We have a spatial ruler. The stationary height difference
+across $B^2$ sites is of order $B$. Which time makes a
+change of slope by $1/B$ visible on that ruler?
+
+At each central slope $q$ keep the notation of
+\eqref{E:mixture-frame-cost}--\eqref{E:mixture-frame-scale}.
+By Lemmas~\ref{L:mixture-no-segment}
+and~\ref{L:mixture-derivative}, $K_q$ increases strictly from
+zero on the positive axis and is convex. The function
+$B/K_q(1/B)$ increases continuously from zero to infinity.
+Its ratio to $B^2$ is nondecreasing. Inverting it gives,
+for $T\ge t$,
+\begin{equation}\label{E:mixture-inverse-rise}
+  B_T/B_t\le\sqrt{T/t},\qquad
+  W_t/t=B_tK_q(1/B_t)\longrightarrow0.
+\end{equation}
+Both $B_t\to\infty$ and the last limit are uniform on our
+compact sets by strict increase, continuity and the derivative
+estimate. Use either physical units or positive mesh for
+now. For these estimates we follow the argument for preliminary
+scales in Proposition~\ref{P:sh-scales}.
+
+We prove Lemma~\ref{L:mixture-free} here. For an even speed
+and slope zero it gives Lemmas~\ref{L:mixture-units}
+and~\ref{L:mixture-approach}, which we left open in
+Section~\ref{S:mixture-method}. The scale $B_t$ is defined by
+the speed alone. We have to show that the heights fluctuate on
+this very scale, neither more nor less.
+
+First we compare $B_t$ with the largest fluctuation up to time
+$t$. If the fluctuation were much larger, two distant columns
+would use separate arrivals with high probability, and their
+heights would differ by an amount of its order. The spatial
+bound allows only a much smaller difference. Next we find two
+good paths from one output whose mean displacements differ by
+order $W_t$. We take such paths from two nearby outputs until
+their order is reversed, and exchange their ends where they
+meet. Then the two outputs can use the same input. This
+compares the stationary profile with the line and gives the
+lower bound on the fluctuation.
+
+In the third step we find intervals on which every path earns
+too little. Enough of them in a row force $B_{Jt}>2B_t$ for a
+fixed $J$. This is Lemma~\ref{L:mixture-longer}, and we use it
+again in Section~\ref{S:mixture-force}. In the last step we
+start from $K_q$, the larger of the costs of tilting to the
+two sides. By changing the central slope we show that the two
+costs are comparable. We can then direct a path to either
+side. Zero mesh comes at the very end.
+
+In the first proof $D$ is a height, not the variance per step.
+In the third step we choose $J$ after all the other constants.
+
+For the bounds on height and distance, follow the upper
+estimate in Section~\ref{S:mixture-implicit-upper} and
+the comparison with the stationary profile in
+Section~\ref{S:mixture-one-separation}. For a choice of
+\emph{which} side to approach from we need the shortfalls
+of Section~\ref{S:mixture-shortfall} and the two tangents
+of Section~\ref{S:mixture-sides-tangent}. The shortfalls
+also give the lower bound on the growth of $B_t$
+in~\eqref{E:mixture-comparability}. The last proof of
+Section~\ref{S:mixture-sides-tangent} puts these estimates
+together at slope zero for Lemmas~\ref{L:mixture-units}
+and~\ref{L:mixture-approach}.
+
+\subsection{How large can the fluctuations be?}\label{S:mixture-implicit-upper}
+
+\begin{lemma}\label{L:mixture-implicit-upper}
+  The two bounds~\eqref{E:mixture-frame-free} hold.
+  For a free maximizing path over duration $s\le t$ from
+  a prescribed output,
+  \begin{equation}\label{E:mixture-straight-end}
+    \mathbb P\{|Z|>Y W_t\}\le Ce^{-cY}\qquad(Y\ge1).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Write $B=B_t$, $v=g(q)$,
+  \[
+    D=B+\sup_{s\le t}\|F_s^q(0)-sv\|_2 .
+  \]
+  We begin with $D$ and will show $D\le CB$. Apply
+  Lemma~\ref{L:mixture-stops} at $T=t$, $l=1/B$ and
+  $H=MD$ with $M$ large. The second test in
+  \eqref{E:mixture-three-prices} costs at most
+  $D+C\sqrt{M D B}$ in second norm by
+  Lemma~\ref{L:mixture-space-upper}. The excess
+  \[
+    G(l)=X_t^+(0)+X_t^-(0)-2X_t^0(0)
+  \]
+  is nonnegative by using the same central winner twice.
+  By the upper mean bounds at the two tilted prices,
+  $\E G(l)\le 2tK_q(l)+2(tv-\E F_t^q(0))\le4D$.
+  Markov on this excess and on the positive central
+  maximum gives the third test. We have thus obtained
+  exponential bounds on the two tails with height unit
+  $D$, displacement unit $DB$ and penalty $|Z|/(2B)$.
+  For a winner the displacement follows by using the
+  lower test with the penalized upper one.
+
+  \paragraph*{The mean deficit.}
+  Take an independent $P^q$ and write $U(i)=P^q(i)-qi$.
+  Let $k$ be the nearest integer to $ds$ for fixed
+  $s\le t$. For $0<\epsilon<1/2$,
+  \[
+    \E\sup_i\{U(i)-U(k)-\epsilon |i-ds|/(2B)\}
+    \le C_\epsilon B .
+  \]
+  Indeed the inner interval of radius $B^2$ costs $CB$.
+  The fourth moment of the oscillation over radius $2L$
+  gives at most $CL^2/(\epsilon L/B)^3$ on the annulus
+  at distance $L\ge B^2$. Sum by doubling.
+  The expected maximum of $U(i)-U(k)+R$ over the paths
+  to zero is zero by the stationary gain in
+  Lemma~\ref{L:mixture-lines}. Write $R=(1-\epsilon)R+
+  \epsilon R$ and apply the penalized upper bound to
+  the second term, pairing its penalty with this supremum.
+  We obtain
+  \begin{equation}\label{E:mixture-defect}
+    0\le sv-\E F_s^q(0)\le C_\epsilon B+C\epsilon D .
+  \end{equation}
+
+  \paragraph*{Two distant columns.}
+  Take outputs $0,\lceil ADB\rceil$, $A\ge1$.
+  At a common used letter the rightmost winners have
+  the same remaining optimization and therefore the same
+  terminal input. This also holds for an additive letter.
+  The displacement bound gives a probability at most
+  $Ce^{-cA}$ of any such sharing, since the shift $ds$
+  is common. Otherwise the two upper tests for the heights
+  have disjoint certificates. Apply van den Berg and
+  Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}
+  as in Lemma~\ref{L:mixture-exclude}. Every additive
+  payment is included and the fixed centring is the
+  same under insertion.
+
+  At level $z$ let $p_z$ be the marginal exceedance
+  probability for the detrended heights. The probability
+  that exactly one exceeds $z$ is at least
+  \[
+    2p_z(1-p_z)-2\min\{Ce^{-cA},p_z(1-p_z)\}.
+  \]
+  Integrating the first term gives the mean absolute
+  difference for independent copies, at least $L_s$
+  by Jensen. Integrating the minimum costs $Ce^{-c'A}D$,
+  using the geometric mean of its two arguments and
+  the exponential tails about $sv$. The actual difference
+  has first norm at most $C\sqrt{ADB}$ by
+  Lemma~\ref{L:mixture-space-upper}. Therefore
+  \[
+    L_s\le C\sqrt{ADB}+Ce^{-c'A}D .
+  \]
+  If $D/B$ diverged on a sequence, divide the last
+  inequality and~\eqref{E:mixture-defect} by $D$.
+  Let $A$ increase and $\epsilon$ decrease after the
+  limit. The first absolute moments about $sv$ would be
+  $o(D)$ uniformly for $s\le t$. The third norms are
+  $O(D)$ by the tails, so interpolation contradicts the
+  definition of $D$. This proves
+  Lemma~\ref{L:mixture-implicit-upper}.
+\end{proof}
+
+\subsection{One separation before two directions}\label{S:mixture-one-separation}
+
+We need two paths with different mean displacements. For
+this step it does not matter whether either mean is positive.
+This lets us work without reflecting the law. Constants and
+thresholds in this section are uniform on the compact sets
+of Lemma~\ref{L:mixture-free}. We work in physical time or
+at positive mesh until the paragraph on zero mesh.
+
+\begin{lemma}\label{L:mixture-two-choices}
+  For $t$ sufficiently large, from one given output
+  there are two choices on this interval with
+  \begin{equation}\label{E:mixture-separated-choices}
+    \E(Z_2-Z_1)\ge c W_t,\qquad
+    \E e^{c(|Z_i|/W_t+(R_i)_-/B_t)}\le C\quad(i=1,2).
+  \end{equation}
+  If $P_t^q$ is the evolution of the stationary input
+  and $H_t^q$ that of the line on the same fresh record,
+  \begin{equation}\label{E:mixture-close}
+    \begin{aligned}
+      \E|\nabla P_t^q(0)-\nabla H_t^q(0)|&\le C/B_t,\\
+      L_t\asymp\sqrt{\Var F_t^q(0)}&\asymp B_t .
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Write $B=B_t$, $W=B^2$. In
+  Lemma~\ref{L:mixture-stops} take $l=A/B$ and
+  $H=2\epsilon AB$. The first two tests hold by
+  Lemmas~\ref{L:mixture-implicit-upper}
+  and~\ref{L:mixture-space-upper}, choosing $\epsilon$
+  small then $A\ge4$ large. If the third also held,
+  convexity would give
+  \[
+    AB/4\le tK_q(A/(4B))\le2C_*\epsilon AB ,
+  \]
+  where $C_*$ is the constant in the last line
+  of~\eqref{E:mixture-stops}. This is impossible for
+  $2C_*\epsilon<1/4$.
+  Excluding a central excess above $\epsilon AB/2$,
+  we see that $G(l)>\epsilon AB$ with probability
+  bounded below.
+
+  \paragraph*{Turning a gain into a displacement.}
+  Take the rightmost central winner from zero with input
+  $x$. The gains of the two tilted maxima over testing
+  this same path at their prices are nonnegative and sum
+  to $G(l)$. Fix a sign $\delta$ for which gain at least
+  $\epsilon AB/2$ occurs with probability bounded below.
+  Then its winning input $Y$ satisfies
+  $\delta(Y-x)\ge\epsilon W/2$. Take also the central
+  winner from $y=\delta\lceil A_0 W\rceil$, with input
+  $x'$. For $A_0$ large we can require
+  \[
+    A_0W/2\le\delta(x'-x)\le2A_0 W
+  \]
+  by~\eqref{E:mixture-straight-end}, retaining a fixed
+  positive probability. The increase from zero to $y$
+  of the difference of tilted and central heights before
+  detrending is nonnegative by Section~\ref{S:mixture-trap},
+  with mean $l|y|$. Require this increase to be at most
+  $C B$ as well by Markov.
+
+  Why must the tilt move the input so far? At the central
+  price the path from $Y$ does no better than the one
+  from $x$. Its gain at the new price is therefore at
+  most $\delta l(Y-x)$. To gain $\epsilon AB/2$ at
+  $l=A/B$ it must move by at least $\epsilon B^2/2$
+  in the chosen direction. We need to keep this much
+  displacement without having to pay for an arbitrarily
+  distant input.
+
+  If $Y$ lies between $x,x'$, take its path as a second
+  choice at zero. The loss at the central price is at
+  most $l|Y-x|$. If $Y$ is beyond $x'$, exchange at the
+  crossing of its path with the central one from $y$.
+  Test the exchanged path from $y$ at the tilted price.
+  Since the sum of payments is preserved, the central
+  loss at zero on using $x'$ is at most the increase
+  just bounded. On failure take $x$ twice. Ordering the
+  two choices proves~\eqref{E:mixture-separated-choices}
+  by Lemma~\ref{L:mixture-implicit-upper}.
+
+  To see the accounting in this exchange, write $S$ and
+  $\widetilde S$ for the two heights before detrending,
+  at slopes $q$ and $q+\delta l$. In forward order the
+  two paths go from $Y$ to zero and from $x'$ to $y$.
+  After the exchange $Y$ supplies $y$ and $x'$ supplies
+  zero. Keep each input at its original price. Of the sum
+  $\widetilde S(0)+S(y)$ the path to $y$ can take at most
+  $\widetilde S(y)$. The loss from $S(0)$ at zero is at most
+  \[
+    \big(\widetilde S(y)-S(y)\big)
+    -\big(\widetilde S(0)-S(0)\big).
+  \]
+  The choice $x'$ retains a displacement of at least
+  $A_0W/2$ from $x$ on the required side.
+
+  \paragraph*{Applying a variation bound over a whole window.}
+  Take $m=\lfloor c_1 W\rfloor$ with $c_1$ small.
+  For each dyadic $j$ up to the first above $C_0\log t$
+  use $j$ successive intervals of duration $s=t/j$.
+  From zero take the larger choices and from $m$ the
+  smaller ones. For each path the successive pairs
+  of displacement and payment are independent by fresh
+  increments and translation. Their mean displacements
+  differ in total by at least $cjW_s\ge cW\ge2m$ by
+  \eqref{E:mixture-inverse-rise}. Thus except at cost
+  $Ce^{-c'j}$ the inputs reverse order and both centred
+  payments are at least $-CjB$. Indeed apply exponential
+  Markov on each path, in units $W_s,B_s$ on each piece,
+  using~\eqref{E:mixture-separated-choices}.
+
+  This time both paths use the central price. Read them
+  backwards. They start $m$ apart, and the expected
+  excess of the first displacement over the second is
+  at least $2m$. The common drift cancels. Once the
+  inputs are in reverse order, the paths have met, so
+  we can switch the parts leading to those inputs.
+
+  At the first success exchange paths at their meeting.
+  One common input reaches the two outputs at total
+  loss at most
+  \[
+    2CjB+(F_t^q(0)-tv)_++(F_t^q(m)-tv)_+ .
+  \]
+  Indeed exchange preserves the sum of the losses. The
+  four routes, two before and two after exchange, thus
+  have twice the original total loss. Group them by input.
+  At one input the two losses add to at most the original
+  total. The displayed bound has expectation $O(B)$
+  on success, by the dyadic failure probabilities.
+  Intermediate outputs are reachable from the same
+  input as in~\eqref{E:mixture-two-wings}.
+
+  Apply~\eqref{E:mixture-two-wings} with perturbation
+  $P^q(i)-qi$ pinned again at the integer nearest $dt$.
+  The subtracted value at the chosen common input has
+  zero mean on success since the choice uses only the
+  fresh record. At either output the perturbed maximum
+  differs from the central one in first norm by at most
+  $CB$. For the upper side use the penalized supremum
+  in the proof of~\eqref{E:mixture-defect}, with an
+  additional shift of at most $m$ in the centre. For
+  the other side test the central winner, independent
+  of the original profile, using
+  \eqref{E:mixture-space-upper} and
+  \eqref{E:mixture-straight-end}.
+
+  Total failure implies failure at the last dyadic $j$,
+  so has probability at most $Ct^{-cC_0}$. On that event
+  use the second norm $C\sqrt{1+t}$
+  of the difference at each intervening site, by
+  \eqref{E:mixture-space-upper} on the independent reach.
+  Take $C_0$ large so even the sum over all bonds costs
+  $O(B)$ by Cauchy--Schwarz. By joint translation
+  invariance of the gradients,
+  \[
+    m\E|\nabla P_t^q(0)-\nabla H_t^q(0)|\le CB .
+  \]
+  Sum the resulting estimate on $n=\lfloor\rho W\rfloor$
+  bonds. By invariance and Lemma~\ref{L:mixture-space-lower},
+  $2L_t\ge c\sqrt n-Cn/B$. Choose $\rho>0$ small and
+  use the upper tails for the reverse bounds. This
+  proves Lemma~\ref{L:mixture-two-choices}.
+\end{proof}
+
+\subsection{A shortfall at every slope}\label{S:mixture-shortfall}
+
+The interval at which we shall change the slope must itself
+be found without changing the slope. For this we use
+Armstrong's argument with consecutive shortfalls
+\cite[Sections~16--17]{armstrong:26:fluctuations}.
+Keep $q$ fixed, including when $q$ is away from zero.
+
+\begin{lemma}[A shortfall and a longer interval]\label{L:mixture-longer}
+  Uniformly on our compact sets, write $B=B_t$, $W=B^2$.
+  \begin{enumerate}
+    \item There are $\delta,\eta>0$ such that for every
+      $A\ge1$ there is a $p_A>0$ with the following property.
+      For all sufficiently large $t$, on a slab of duration
+      $t$, for each given centre $y_*$ we have with probability
+      at least $p_A$
+      \begin{equation}\label{E:mixture-shortfall}
+        R\le-\delta B-\eta |Z|/B
+        \qquad(|j-y_*|\le AW,\ \text{all paths to }j).
+      \end{equation}
+    \item There is a fixed $J>1$ such that $B_{Jt}>2B_t$
+      for all sufficiently large $t$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  We first prove~\eqref{E:mixture-shortfall}. We use the
+  two tails of~\eqref{E:mixture-frame-free}, already proved
+  in Lemma~\ref{L:mixture-implicit-upper}. At one output $j$
+  the negative part of $F_t^q(j)-tv$ has mean at least
+  $L_t/2$ by the sign of the mean deficit.
+  By~\eqref{E:mixture-close} and the second moment bound,
+  it exceeds $4\delta B$ with probability bounded away from
+  zero for small $\delta$. With half that probability we
+  can require also that the oscillation on an interval of
+  length $\rho W$ there be at most $\delta B$ and that the
+  first test in~\eqref{E:mixture-frame-free} hold there at
+  a fixed high threshold. Take $\rho$ small using
+  \eqref{E:mixture-space-upper}. On this interval, a convex
+  combination of the two score bounds gives the claimed
+  shortfall. Only now use association. The resulting
+  upper bounds on paths are decreasing under insertion
+  of arrivals, since every path can stay through an inserted
+  arrival. Take a finite cover and apply Last and
+  Penrose~\cite[Theorem~1.4]{last.penrose:11:poisson}.
+  This proves the first assertion.
+
+  For the second, fix an integer $k\ge1$ and $\epsilon>0$.
+  Require as well
+  \begin{equation}\label{E:mixture-outside-shortfall}
+    R\le M'B+\epsilon |j-y_*|/(kB)-|Z|/(2B)
+    \qquad(j\in\Z).
+  \end{equation}
+  Summing~\eqref{E:mixture-frame-free} in successive intervals
+  of length $W$ gives this event probability at least $1/2$
+  for $M'$ sufficiently large \emph{before} we choose $A$.
+  Association gives probability at least $p_A/2$ for both tests.
+
+  \paragraph*{Using the first successful group.}
+  We look for $k$ consecutive slabs that cost every path
+  too much. Such a run can be very unlikely. We are free to
+  choose the total number $J$ of slabs last.
+  Suppose $B_T\le2B$ for $T=Jt$. Follow paths backwards
+  from zero for time $T$. At age $s$ measure position
+  relative to $ds$. The offset changes by $Z$ along each
+  piece. By~\eqref{E:mixture-frame-free} we have the following
+  tests, each with failure probability at most $1/10$.
+  \begin{itemize}
+    \item The best full score $R$ is at least $-MB$.
+    \item Every prefix from zero, of any duration up to $T$,
+      has $R\le MB-|Z|/(4B)$.
+    \item At any one fixed cut of age $s$, all continuations
+      from all sites $j$ have $R\le MB+\epsilon|j-ds|/B$.
+  \end{itemize}
+  For the last test sum over intervals of length $W$ again.
+  Choose the constants in order,
+  \[
+    \epsilon<\min(\eta/4,1/32),\quad M\text{ large},\quad
+    k\delta>4M,\quad M'\text{ large},\quad
+    (1/4-2\epsilon)A>kM'+4M .
+  \]
+  Try independent groups of $k$ consecutive slabs each,
+  moving backwards. Use $y_*=ds$ at the starting age of
+  each slab. For $J$ a sufficiently large multiple of $k$,
+  the probability of finding a group passing both tests
+  on all its slabs is at least $9/10$. Stop at the end of
+  the first such group. Its continuation uses fresh arrivals,
+  so we may use the third test at this cut. All four events
+  have a common realization.
+
+  For a maximizing path let $V$ be the absolute offset at
+  entry into the group plus the sum of $|Z|$ in its slabs.
+  Every offset at a group cut is bounded by $V$. If every slab
+  starts in range, summing~\eqref{E:mixture-shortfall} with the
+  two end estimates gives $R\le(2M-k\delta)B$. Otherwise
+  $V>AW$ and~\eqref{E:mixture-outside-shortfall} gives
+  \[
+    R\le (2M+kM')B-(1/4-2\epsilon)V/B .
+  \]
+  Both conflict with the full lower test. This proves
+  Lemma~\ref{L:mixture-longer}.
+\end{proof}
+
+\subsection{The two sides of the tangent}\label{S:mixture-sides-tangent}
+
+At $q$ we know the larger of the two costs of tilting. At
+the midpoint between $q$ and one of the tilted prices,
+we can bound both costs in terms of just one. We use the
+argument of Armstrong~\cite[Theorem~18.1 and
+Corollary~18.3]{armstrong:26:fluctuations}. For fixed lateral
+payments see also~\cite[Section~17]{ballistic-landscape:26:draft}.
+
+There are two different bounds to prove when $r$ doubles.
+We first put an upper bound on $K_q(2r)/K_q(r)$.
+This uses only the growth of $B_t$ over a fixed factor
+of time. With that bound we can move the centre and
+compare the two errors $\kappa_q(r)$ and $\kappa_q(-r)$
+from the tangent. Only then do we use the measure
+$\gamma_q$ of increments of $g'$ to show that the ratio
+stays a fixed amount above two.
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-free}]
+  The gap from the extreme velocities follows by compactness
+  from the secant test. For regularity use
+  Lemmas~\ref{L:mixture-derivative} and~\ref{L:mixture-no-segment}.
+  Iterating Lemma~\ref{L:mixture-longer} gives the lower
+  power. With $r=1/B_t$ and $B_{t'}=B_t/2$ this gives
+  \[
+    \frac{2K_q(2r)}{K_q(r)}=\frac{t}{t'}\le C .
+  \]
+  Take $w=q-r/2$. Then
+  \[
+    K_w(r/2)\le g(q)+g(q-r)-2g(w)\le\kappa_q(-r).
+  \]
+  At $q+r$ the tangent at $w$ is below the tangent at $q$.
+  Hence
+  \[
+    \kappa_q(r)\le K_w(2r)\le C K_w(r/2)\le C\kappa_q(-r).
+  \]
+  Use $w=q+r/2$ for the converse. All centre changes fit in
+  the enlargement allowed at the start.
+
+  In the first display $t/t'$ is bounded because
+  $B_t/B_{t'}=2$ and the lower power is positive. The
+  estimate therefore holds also at $w$. Doubling twice
+  there takes $r/2$ to $2r$. This explains why we can
+  compare a cost on one side of $q$ with a cost on the
+  other without yet knowing how much $g'$ changes.
+
+  \paragraph*{A strict gain over linear growth.}
+  Write $I_r=[q-r,q+r]$. Integrating the derivative yields
+  \[
+    K_q(r)\le r\gamma_q(I_r)\le2K_q(2r).
+  \]
+  Thus $\gamma_q(I_{2r})\le C\gamma_q(I_r)$. Three enlargements
+  about $q+3r/4$ show that $[q+r/2,q+r]$ carries at least a
+  fixed fraction of $\gamma_q(I_r)$, and likewise on the left.
+  If the right side wins, $K_q(r)/r$ is the integral of
+  $(1-s/r)_+$ against $\gamma_q(q+ds)$ on $s>0$. Doubling $r$
+  increases the integrand by at least $1/4$ on $[r/2,r]$.
+  The left side gives the same conclusion when it wins.
+  This proves~\eqref{E:mixture-frame-doubling}. Iteration
+  gives, for $A\ge1$ and $Ar$ small,
+  \begin{equation}\label{E:mixture-superlinear}
+    c A^{1+\eta} K_q(r)\le\kappa_q(\pm Ar)
+    \le C A^{D_0}K_q(r)
+  \end{equation}
+  with $\eta>0$, $D_0<\infty$. Invert the lower bound to
+  obtain the upper power $1/(2+\eta)$ in
+  \eqref{E:mixture-frame-powers}. The other upper bound
+  is~\eqref{E:mixture-inverse-rise}.
+
+  The extra factor over two is what we need for a choice
+  of direction. It lets the gain in height at a new
+  slope grow faster than the change of price per site.
+
+  \paragraph*{Directing the path.}
+  For either sign choose a maximizer at $w=q\pm A/B$, with
+  $B=B_t(q)$. Put $N=tK_q(A/B)/B$, $B'=B_t(w)$. Then
+  \[
+    |g'(w)-d|\le C NB^2/(At),\qquad B'\le C(1+\sqrt{N/A})B .
+  \]
+  For the first bound use $\gamma_q(I_{A/B})$. For the second,
+  when $B'>B$, use
+  $(B')^2\le t\gamma_q(I_{2A/B})$ and doubling. At the new
+  winner, measured in the old frame,
+  \[
+    \E(R\pm AZ/B)\ge t\kappa_q(\pm A/B)-CB'
+    \ge cNB-C(1+\sqrt{N/A})B .
+  \]
+  Here we used Lemma~\ref{L:mixture-implicit-upper} at $w$.
+  By~\eqref{E:mixture-superlinear} and $t K_q(1/B)=B$,
+  $N\ge c A^{1+\eta}$. We can therefore make $N/A$ large
+  by fixing $A$ large. Since $\E R\le0$, we get
+  $\pm\E Z\ge c B^2$.
+  For this fixed $A$, $N$ is bounded. The change of centre
+  is $O(B^2)$, and the score in the new frame is
+  $R\pm AZ/B-t\kappa_q(\pm A/B)$. Hence the same lemma at
+  $w$ gives~\eqref{E:mixture-frame-excursion}. We can choose
+  the rightmost winner, ignoring the auxiliary variable.
+
+  \paragraph*{Zero mesh.}
+  The speed and its derivative are continuous in the parameters
+  here, so $B_t$ at fixed large $t$ is continuous as well.
+  The deterministic bounds pass to $h=0$. For the two tails
+  in~\eqref{E:mixture-frame-free} first use finitely many
+  durations and outputs. In the coupling of
+  Lemma~\ref{L:mixture-time} insert all these cuts in the time
+  lists. The finite search from their union is common and
+  all its payments converge in probability. Enlarge an output
+  interval by splitting it in two if needed. Pass strict
+  exceedances to the limit and then take a countable dense
+  set of ages. The Brownian parts are continuous and we
+  obtain both sides of each spread by limits. The argument
+  directing the path now applies at $h=0$ itself. This proves
+  Lemma~\ref{L:mixture-free}.
+\end{proof}
+
+\begin{proof}[Proof of Lemmas~\ref{L:mixture-units}
+  and~\ref{L:mixture-approach}]
+  By the reflection hypotheses $g$ is even. Zero lies
+  in the interior range since a supporting slope
+  $\lambda$ or $-\lambda$ there would give both and
+  contradict Lemma~\ref{L:mixture-no-corner}. Apply
+  Lemma~\ref{L:mixture-free} in this neighbourhood.
+  At zero the inverse~\eqref{E:mixture-inverse} is the
+  one used here and $d=0$. The stationary profile with
+  the stated mean gain was constructed in the proof of
+  Lemma~\ref{L:mixture-lines}. The gradient, fluctuation
+  and spatial bounds are~\eqref{E:mixture-close},
+  \eqref{E:mixture-space-upper} and~\eqref{E:mixture-space-lower}.
+  Equations~\eqref{E:mixture-frame-free}
+  and~\eqref{E:mixture-frame-excursion} give the two
+  conclusions for a prescribed output. This proves
+  Lemmas~\ref{L:mixture-units} and~\ref{L:mixture-approach}.
+\end{proof}

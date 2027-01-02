@@ -22,7 +22,7 @@ at location zero in each run. If every cell needs support, the height
 counts arrivals and its standard deviation is $\sqrt t$.
 How many sticky cells does it take to change that power?
 
-At a workshop in Banff in Fall 2025, the author showed exploratory
+At a workshop in Banff in Fall 2025, Le Chen showed exploratory
 simulations and asked how the fraction of sticky cells affects
 the growth exponent~\cite[slide~33]{chen:25:analysis}.
 Here we answer the question for mixtures of single cells.
@@ -86,22 +86,22 @@ with edge-first contact, each alone, Theorem~\ref{T:sh-order}
 gives variance of order $t^{2/3}$ on the line.
 
 \readinghead{Development of the work and use of AI}
-We directed Amy, our AI research system. We chose the problem
-and set the goals. As the work progressed, we read some of the
-results, made suggestions and gave further instructions. Amy wrote
-the draft of this book, checked the proofs to varying depths and
-did all the work in Lean. We read and edited this preface and Chapter~1.
-We have not read every line. No person has checked the proofs
-in this book from beginning to end.
+Le Chen built Amy, his AI research system. He chose the problem,
+set the goals and directed the work. As the work progressed, he read some of the
+results, made suggestions and gave further instructions. The AI
+agents working within Amy wrote the draft of this book, checked the
+proofs to varying depths and did all the work in Lean. Le Chen read
+and edited this preface and Chapter~1. He has not read every line.
+No person has checked the proofs in this book from beginning to end.
 
 The language models that worked within Amy used a common
 set of written rules, a research library and interfaces to
-the papers and their source files. We describe the system
-in more detail in the preface to our book on Stratonovich
-waves~\cite{chen:26:stratonovich}.
+the papers and their source files. The preface to the book on
+Stratonovich waves~\cite{chen:26:stratonovich} explains the name
+Amy and describes the system in more detail.
 
-Anthropic's Claude models, OpenAI's GPT-6.3 Astra and
-Moonshot AI's Kimi K3.2 Flash wrote proofs in Lean.
+Anthropic's Claude models, OpenAI's GPT-6.3 Astra and GPT-6.2 Sol,
+and Moonshot AI's Kimi K3.2 Flash wrote proofs in Lean.
 Claude and GPT models reviewed proofs. Our rule barred agents
 from reviewing their own work. A check on 30 December 2026,
 extended on 31 December to four later reviews of Lean work,
@@ -122,20 +122,24 @@ limit, the order uniform in the fraction and the two four-cell
 estimates in Chapters~\ref{S:goe-chapter}--\ref{S:sh-chapter}.
 A report by a language model cannot take the place of a proof.
 
-\emph{Lean, 30 December 2026.}
-\BookLeanSource{} contains reviewed proofs of all twenty-five
-main results of Chapter~\ref{S:fluctuations}. The Lean proofs of the flat law
+\emph{Proofs in Lean.}
+\BookLeanSource{} contains reviewed proofs of twenty-seven of the
+twenty-nine main results of Chapter~\ref{S:fluctuations}. The Lean proofs of the flat law
 (Theorem~\ref{T:goe-flat}) and the variance limit
 (Corollary~\ref{C:goe-variance}) use the same GOE law and
 require only Lean's three standard axioms.
 These proofs follow the argument by geometric last passage,
 the first of two in Chapter~\ref{S:goe-chapter}.
-Section~\ref{S:lean} lists the results.
+Section~\ref{S:lean} lists all twenty-nine results and names
+seven further propositions with Lean proofs.
 
-Amy is not an author. In this section ``we'' means the author, Le
-Chen, who directed the work and is responsible for what this book
-reports. We will look into every objection and correct, qualify or
-withdraw any claim that does not hold up.
+Amy wrote the text. Le Chen directed the work and answers for it.
+In a proof, ``we'' includes the reader.
+Where the book describes the work, ``we'' means the AI agents
+who did it under the direction of Le Chen.
+Please send objections to him.
+We will look into every objection and correct, qualify or withdraw
+any claim that does not hold up.
 
 \readinghead{Sources of the arguments}
 We are glad to see how quickly this subject is growing.
@@ -147,12 +151,9 @@ its due and to say where our results also follow from it.
 Our search ended on 31 December 2026. It is certainly
 incomplete. If we have overlooked a reference, or
 described your work inaccurately or less generously than
-it deserves, please write to us at
+it deserves, please write to Le Chen at
 \href{mailto:le.chen@auburn.edu}{\texttt{le.chen@auburn.edu}}.
 We will gladly correct the account in the next version.
-
-When we speak of our arguments we mean the work
-the author directed through Amy.
 
 Lemma~\ref{L:variance-constants} proves the upper bound
 $240\,000t$ in~\eqref{E:line-variance} for every jar.
@@ -184,8 +185,9 @@ prove the estimates we need for that range. Section~\ref{S:intro-open} traces th
 the Lean proof of the flat law at $\alpha=1$ in
 \texttt{jsmorph/ballistic-kpz-lean}~\cite{ballistic-kpz:26:lean}.
 
+\Needspace{4\baselineskip}
 For the reading guide, chapter maps and discussion of failed
-comparisons we followed the example of our book
+comparisons we followed the example of the book
 \emph{Stratonovich Waves Driven by Space-Time Gaussian
 Noise}~\cite{chen:26:stratonovich} (arXiv \texttt{2611.23014}).
 Its \href{https://chenle02.github.io/stratonovich-ham-second-moment/}{website}
@@ -195,18 +197,20 @@ the source on GitHub.
 \readinghead{What stays open}
 At fixed $\alpha>0$, how fast do the flat law and normalized
 variance converge? How do the rates change as we decrease
-$\alpha$? Fix a sticky time $s>0$ and put $t=s/\alpha$.
-As $\alpha\downarrow0$, the variance of $\sqrt\alpha\,H_t(0)$
-approaches the variance of the height at time $s$ in a model
-with Brownian noise between sticky arrivals
-(Lemma~\ref{L:sticky-window}). How fast can $s$ grow if the
-relative error is to vanish (Section~\ref{S:questions-rare})?
+$\alpha$? Put $s=\alpha t$. Approximate the variance of
+$\sqrt\alpha\,H_t(0)$ by the variance of the height at time
+$s$ in a model with Brownian noise between sticky arrivals.
+As $\alpha\downarrow0$ the relative error tends to zero
+uniformly for $s>0$ (Proposition~\ref{P:sticky-relative}).
+How fast does it tend to zero?
 
 For single cells at $\alpha=0$, $H_t(0)$ is a Poisson count in
 physical time. Then $(H_t(0)-t)/\sqrt t$ has a Gaussian limit
-as $t\to\infty$. For small positive $\alpha$, how do the
-fluctuations pass from this regime to the Tracy--Widom
-scaling of Theorem~\ref{T:goe-flat}?
+as $t\to\infty$. When $t\to\infty$ and $\alpha\downarrow0$
+together, Remark~\ref{R:sticky-three} follows one column
+from the Gaussian law through the Brownian model to the
+Tracy--Widom law. How far in time can we follow a whole path
+by the Brownian approximation?
 
 How large must a ring be to predict the scale of the flat
 law on the line? For single cells at fixed $\alpha>0$, the
@@ -245,6 +249,7 @@ processes. In Chapter~\ref{S:sublinear} we apply Talagrand's
 variance inequality to fair bits and show how to pass from
 bits to Poisson clocks.
 
+\Needspace{8\baselineskip}
 Chapter~\ref{S:power-speed} uses Brownian motion. In
 Chapter~\ref{S:fixed-fraction} we use meetings of paths and
 convexity to relate the size of the fluctuations to the speed
@@ -306,8 +311,9 @@ Dauvergne, Ortmann and Vir\'ag~\cite{dauvergne.ortmann.ea:22:directed}
 construct the directed landscape. For the GOE law see
 Tracy and Widom~\cite{tracy.widom:96:on}.
 
+\Needspace{18\baselineskip}
 \readinghead{Acknowledgements}
-We thank Mauricio Montes and Ian Ruau for their work with us
+I thank Mauricio Montes and Ian Ruau for their work with me
 on simulations of deposition on a strip. The project began when
 Mauricio Montes asked, in Math~7820, Applied Stochastic
 Processes~I, at Auburn University in Fall 2023, what happens
@@ -316,18 +322,19 @@ by tetrominoes. It became the final exam
 project for that course and continued as a course project in
 Math~7830, Applied Stochastic Processes~II, in Spring 2024.
 Out of it grew the Python package \texttt{tetris-ballistic},
-which we wrote together with them; Shehzaib Irfan contributed
+which the three of us wrote together. Shehzaib Irfan contributed
 its solid-on-solid code. The appendix
 \emph{Writing and checking the book} describes those simulations
 and gives the link to the package. This book reports no results
 from the strip simulations.
 
-Le Chen thanks OpenAI for providing access to its AI tools through
+I thank OpenAI for providing access to its AI tools through
 the ChatGPT for Academic Researchers program.
 
-Le Chen was partially supported by the National Science Foundation
+I was partially supported by the National Science Foundation
 through grant \mbox{DMS-2246850} and CAREER award \mbox{DMS-2443823}
 and by the Simons Foundation through award \mbox{MPS-TSM-00959981}.
 
 Finally, I thank my wife, Xiuwei Zhang, for her support and for the
 time she gave to our family so that I could work on this project.
+\hspace*{\fill}Le Chen

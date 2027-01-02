@@ -1,0 +1,296 @@
+\section{Paying for one more site}\label{S:mixture-vacancy}
+
+Opening one site between the two starts changes the maximum
+by very little on average. We prove this by counting contacts,
+keeping the charge at its actual sign until we estimate its
+size. Moving by four sites will then give a lower bound. The
+two estimates serve different purposes.
+
+The upper bound is Lemma~\ref{L:mixture-space-upper}. Over a
+distance $n$ both the heights from a line and the stationary
+profile change by at most order $\sqrt n$ after we subtract
+the slope. This holds for every moment and, from a line, at
+every age. We use it first in
+Section~\ref{S:mixture-look-earlier}.
+
+We write $X_n$ for the difference of the heights at $0$ and
+$n$ after subtracting the slope. When we move from $n$ to
+$n+1$, the change in the mean of $(X_n-b)_+$ is a sum over the
+arrivals. This is Lemma~\ref{L:mixture-signed-charge}. An
+arrival contributes only when two opposite labels near it both
+lie on almost best paths, by
+Lemma~\ref{L:mixture-charge-site}. We can therefore use the
+count of contacts in Lemma~\ref{L:mixture-price-count}. We
+integrate over $b$ with a power as weight and obtain a bound
+for the growth of $\E X_n^{2l}$ from $n$ to $n+1$. Summing
+over $n$ gives order $n^l$.
+
+The contribution of an arrival can be negative. This happens
+when the winning labels at two neighbouring anchors stand in
+the reverse order. For an upper bound we may take absolute
+values. For a lower bound we may not, and the next section
+opens four sites instead.
+
+In this section $H_z$ and $B_z$ are best totals around an
+anchor $z$, and $\ell_i$ is the label of the site $i$.
+
+In this section use physical time, or the interaction clock
+with $h>0$. All constants here and in the next section
+are uniform on the compact sets of Section~\ref{S:mixture-frame},
+including arbitrarily small positive meshes. Write $h_0=1$
+in the first case and $h_0=h$ in the second. The observation
+below generalizes the gap
+calculation of Lemma~\ref{L:mixture-gap}. For the separate
+sources and the comparison with a meeting see the draft
+directed by Stephens~\cite[Sections~25--26]{ballistic-kpz:26:draft}
+and the two-source manuscript~\cite[Section~2]{fpp-fluctuations:26:two-sources}.
+
+\subsection{The signed charge}\label{S:mixture-one-price}
+
+Use the lists, age $r$ and price $p$ of
+Section~\ref{S:mixture-contact-price}. Write
+$\ell_i=\mathbf1_{\{i>k\}}$ and open a gap by putting
+\begin{equation}\label{E:mixture-lift}
+  \widehat f_{i+\ell_i}=f_i-q\ell_i,\qquad
+  \widehat f_{k+1}=-\infty .
+\end{equation}
+The subtraction will be returned by the terminal offer.
+For one type of spread, write $T_z$ for its ordinary
+operation at anchor $z$. Use $a_i,c_j$ from
+\eqref{E:mixture-best-block}, multiplied by $h_0$.
+Denote by $A_z^\alpha$ the best departure in the footprint
+of colour $\alpha$, by $d_z$ the winning colour and by
+$p_j$ the offer at $j$ of the winner as in that equation.
+For an empty footprint put $d_z=\ell_z$. Let
+$K_j=\phi_r(j)$, $G(d)=\max_j(d_j+K_j)$ and put
+\begin{equation}\label{E:mixture-lift-fields}
+  \begin{aligned}
+    G_0&=G(\widehat f),\qquad
+    H_z=G(T_z\widehat f),\qquad B_z=G(\widehat{T_z f}),\\
+    H_z&=G_0\vee\left((A_z^0\vee(A_{z-1}^1-q))
+    +\max_{j\in J_z}(c_{j-z}+K_j)\right),\\
+    B_z&=\max_j\big\{\max(f_j,p_j)-q\ell'_j+K_{j+\ell'_j}\big\}.
+  \end{aligned}
+\end{equation}
+Here $p_j=-\infty$ outside $J_z$. The prime means the
+colour \emph{after} the ordinary operation. At an exterior
+wait this can differ from $d_z$.
+
+\begin{lemma}\label{L:mixture-signed-charge}
+  For each spreading type $m$ use the charge
+  \begin{equation}\label{E:mixture-local-charge}
+    g_{z,m}(p)=H_{z+d_z}-B_z+(d_z-d_{z-1})(H_z-G_0).
+  \end{equation}
+  Both differences before their coefficients are nonnegative.
+  Let $\Delta=M_A-M_B$. Move the right list one site to
+  the right and subtract $q$ from all its offers, writing
+  $\widetilde\Delta$ for the new difference. At the spreading
+  rates $\rho_m$ per anchor,
+  \begin{equation}\label{E:mixture-difference}
+    \int_0^t\sum_{z,m}\rho_m\E g_{z,m}(p)\,dr
+    =\E[(\widetilde\Delta-p)_+-(\Delta-p)_+] .
+  \end{equation}
+  In particular the right side for sites $0,n$ with
+  $p=b-qn$ is $U_{n+1}(b)-U_n(b)$ from
+  \eqref{E:mixture-two-columns}.
+\end{lemma}
+
+\begin{proof}
+  A departure of colour $d_z$ can be copied at $z+d_z$
+  with identical offsets at both ends. Old values that
+  keep their colours can stay at their old images.
+  This proves $H_{z+d_z}\ge B_z$, including a change of
+  colour at equality. Also $H_z\ge G_0$. The multiplicity
+  in~\eqref{E:mixture-signed} gives
+  $\sum_z g_{z,m}=\sum_z(H_z-B_z)$ by subtracting $G_0$
+  before changing the index. Additive letters are copied
+  exactly at occupied sites. An arrival at the vacancy
+  changes nothing. Their net contribution vanishes.
+
+  At each fixed positive mesh apply the finite Poisson
+  series argument of Lemma~\ref{L:mixture-gap} in the raw
+  heights. The deterministic subtraction is identical on
+  the two full intervals and at every split, so cancels.
+  In the domination there use the depth bound for spreads
+  with displacement four, and the moments of all additive
+  counts on the enlarged finite boxes. These moments are
+  polynomial in box size for fixed parameters. They are
+  integrable on the independent spread reach by its factorial
+  tail. One inserted decision needs only an additional
+  collar of four and a further search from these sites.
+  The linear terminal offer is bounded by the absolute slope
+  times the reach plus the original radius.
+  Pass to the line before changing the index. At $r=0$
+  the right list is moved, and at $r=t$ the subtraction
+  cancels exactly. The mean of the right maximum is
+  unchanged by its translation with this price. This proves
+  Lemma~\ref{L:mixture-signed-charge}.
+\end{proof}
+
+\paragraph*{Where a nonzero charge can occur.}
+Let $i_*$ attain $M$, put $N_z=[z-6,z+6]\cap\Z$ and write
+\begin{equation}\label{E:mixture-charge-radius}
+  P_z=12+4U+\operatorname{osc}_{N_z}K,\qquad
+  D_*=|q|+|K_{i_*+1}-K_{i_*}|.
+\end{equation}
+Bound $|q|$ by $U$ as before. The oscillation is the maximum
+minus the minimum. We shall need information about both the
+site of insertion and the best site, wherever it is.
+
+\begin{lemma}\label{L:mixture-charge-site}
+  If either term of~\eqref{E:mixture-local-charge} is
+  nonzero, its absolute value is at most $P_z$. There are
+  two finite inputs $i,j$ of opposite colours with
+  \begin{equation}\label{E:mixture-charge-site}
+    \begin{gathered}
+      |i-j|,\ |i-z|,\ |j-z|\le4,\qquad |f_i-f_j|\le P_z,\\
+      \min(f_i+K_i,f_j+K_j)\ge M-D_*-P_z .
+    \end{gathered}
+  \end{equation}
+  For a fixed record and anchor the total length of prices
+  supporting a nonzero term is at most $C P_z$.
+\end{lemma}
+
+\begin{proof}
+  Write $V>B$ for the larger and smaller values in the
+  difference before its sign. The smaller is $B_z$ or
+  $G_0$. In the former case each finite ordinary value is
+  retained or improved at its ordinary site, then moved
+  according to the resulting colour. Thus in both cases
+  for any two inputs in the indicated range
+  \[
+    B\ge\max(f_i,f_j)-U+\min_{N_z}K,\qquad B\ge M-D_* .
+  \]
+  We shall find two such opposite inputs with
+  \[
+    V\le\min(f_i,f_j)+7+U+\max_{N_z}K .
+  \]
+
+  \begin{enumerate}
+    \item Suppose $H_{z+d_z}=G_0>B_z$. An attaining old
+      value at $j$ changed colour. Its replacement has
+      $p_j\ge f_j$ from an opposite winner $i\in I_z$,
+      and $p_j\le f_i+4$. This also covers an exterior
+      wait that loses its label.
+    \item Suppose the best new sender at $z+d_z$ is the
+      image of a site $j$ of colour $1-d_z$. Then
+      $j\in I_z$. Indeed when $d_z=0$ the only additional
+      possibility is $z-1$, to the left of the left winner,
+      or at most $k$ for an empty footprint. For $d_z=1$
+      the additional possibility $z+w$ is on the right.
+      Compare $j$ with the winner $i$ in $I_z$. The top
+      offsets differ by at most three and the payment
+      is at most four.
+    \item If the new sender has colour $d_z$, we may take
+      the image of an ordinary winner $i$ of that colour.
+      For strict excess the ordinary destination $j$
+      must have kept the opposite colour. It is an exterior
+      wait with $f_j\ge p_j$, and $p_j\le f_i+4$.
+    \item In the correction term with $d_z-d_{z-1}=1$
+      the departure in~\eqref{E:mixture-lift-fields} has
+      an opposite winner in its own footprint. For sign
+      $-1$ both winners are finite. Indeed if $I_{z-1}$
+      is empty a left winner in $I_z$ can only be at
+      $z+w-1$, forcing $d_{z-1}=0$. If $I_z$ is empty
+      a right winner at $z-1$ forces $d_z=1$. Two empty
+      footprints cannot reverse the order. In a reversal
+      both finite winners belong to the overlap by order
+      of the colours. For a left candidate at $z$ compare
+      with the right winner at $z-1$, and for a right
+      candidate there compare with the left winner at $z$.
+      In either case the candidate is also in the other
+      footprint by order, so the change of top costs at
+      most three.
+  \end{enumerate}
+  These cases prove the upper bound for $V$. In the first
+  and third, one site is in $I_z$ and the other in $J_z$.
+  In the other cases the sites are in a common footprint.
+  This gives the distance bounds. Combining the estimates
+  for $V,B$ proves the first two assertions. Finally for
+  a given pair of labels the difference $f_i-f_j$ is the
+  difference of two unpriced prefix scores plus or minus
+  $p$. Its restriction to $[-P_z,P_z]$ costs at most
+  $2P_z$ in price length. There are boundedly many pairs.
+  This proves Lemma~\ref{L:mixture-charge-site}.
+\end{proof}
+
+\subsection{The upper spatial moments}\label{S:mixture-spatial-upper}
+
+\begin{lemma}\label{L:mixture-space-upper}
+  For $1\le p<\infty$, $n\ge1$, uniformly over $t\ge0$,
+  \begin{equation}\label{E:mixture-space-upper}
+    \left\|\max_{0\le j\le n}|F_t^q(j)-F_t^q(0)|\right\|_p
+    +\left\|\max_{0\le j\le n}|P^q(j)-qj|\right\|_p
+    \le C_p\sqrt n .
+  \end{equation}
+  Here $P^q$ is the pinned stationary profile obtained
+  from the line in the proof of Lemma~\ref{L:mixture-lines}.
+\end{lemma}
+
+\begin{proof}
+  The identity~\eqref{E:mixture-difference} keeps the sign
+  of the charge. For an upper bound we can take absolute
+  values. A lower bound must account for the negative
+  term when $d_{z-1}=1$ and $d_z=0$. This is why we shall
+  open four sites in the next section.
+
+  In the singleton case of Lemma~\ref{L:mixture-signed-charge}
+  let $V_n(b)$ be the left side of~\eqref{E:mixture-difference}
+  with the sum of the absolute values of the two terms of
+  $g_{z,m}$ in place of that charge. We claim
+  \begin{equation}\label{E:mixture-integral-upper}
+    \int_{\mathbb R}(1+|b|)^j V_n(b)\,db\le C_j T_j
+    \qquad(j=0,1,\ldots).
+  \end{equation}
+  At each observation put
+  \[
+    Y=12+4U+\max\{|K_{i+1}-K_i|: i=i_*
+    \ \text{or}\ |i-k|\le16\}.
+  \]
+  By~\eqref{E:mixture-charge-site} the absolute sum with
+  rates is at most $CY$ and requires a contact at allowance
+  $CY$. Indeed only boundedly many anchors near $k$ enter,
+  and the total spread rate is at most one. This is where
+  cancellation of the additive rates matters.
+
+  For bounded $Y$ apply Lemma~\ref{L:mixture-price-count}.
+  On $y<Y\le2y$ for large dyadic $y$, first sum over all
+  choices of the maximizing site. For each choice there
+  is a specified bond there or near $k$ with a failure
+  in the proof of Lemma~\ref{L:mixture-line-space} at
+  some scale $Q\ge cy$. The bond is now prescribed given
+  the prefix and the index in this sum. At the largest
+  failed size apply Lemma~\ref{L:mixture-failed-box},
+  retaining the old failure and the new contact and
+  counted site at allowance $C Q$. By
+  \eqref{E:mixture-count-bound} the cost at $y$ after
+  division by $T_j$ is at most
+  \[
+    C_j y\sum_{Q\ge cy}
+    \exp\{-c_j Q^{1-\omega}+C_j Q^{1-\rho_j}\}.
+  \]
+  Choose $\omega<\rho_j$ and sum. This proves
+  \eqref{E:mixture-integral-upper}.
+
+  For $l\ge1$ integral write $x^{2l}$ as the integral
+  of $2l(2l-1)b^{2l-2}$ against the hinge $(x-b)_+$
+  on $b\ge0$ and $(b-x)_+$ on $b<0$. The expected
+  differences for the two choices of hinge agree, since
+  $\E X_n=0$. All moments are finite at each fixed time.
+  By~\eqref{E:mixture-difference} and
+  \eqref{E:mixture-integral-upper} at $j=2l-2$,
+  \[
+    D_n=1+\E X_n^{2l},\qquad
+    D_{n+1}\le D_n+C_lD_n^{1-1/l}.
+  \]
+  By concavity $D_{n+1}^{1/l}\le D_n^{1/l}+C_l$.
+  Start with one bond by Lemma~\ref{L:mixture-line-space}.
+  This proves the point estimates, including for $P^q$
+  by passage to the limit at fixed $n$.
+
+  For the maximum take $2l>\max(p,2)$ and enlarge $n$
+  to the next power of two. At subdivision level $j$
+  the largest of the $2^j$ increments has $2l$-norm
+  at most $C_l 2^{j/(2l)}\sqrt{2^{-j}n}$. Sum over
+  levels. This proves Lemma~\ref{L:mixture-space-upper}.
+\end{proof}

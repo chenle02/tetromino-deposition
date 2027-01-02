@@ -1,0 +1,297 @@
+\chapter{Less material, faster growth}\label{S:mixture-growth}
+
+Three upright bars stand one above another. We have one more
+piece to drop in the empty column beside them. Would a fourth
+bar leave that column taller than a single cell?
+Figure~\ref{F:mixture-fourth} shows how a cell can win by eight
+rows. On flat ground it would lose by three. Can we make use
+of this advantage if we must choose the pieces before we see
+the pile?
+
+\input{figures/mixture-growth}
+
+Yes. In a pile made mostly of bars, choosing an edge-first
+cell with probability $1/20$ suffices. We call this cell sticky because it can
+catch on the side of a bar. Each time it does, a neighbouring
+column can pass on its height. The question for the proof
+is how much height we gain on average.
+
+We first prove Theorem~\ref{T:mixture-speed}, then the
+orders and limits of Theorem~\ref{T:mixture-pair} and the
+evolution in Proposition~\ref{P:mixture-profile}. All three
+have Lean proofs in this version. We prove the two
+extensions by reflection in Propositions~\ref{P:mixture-reflect}
+and~\ref{P:mixture-turn} on paper.
+
+\section{One chance in twenty}\label{S:mixture-speed}
+
+Recall Theorem~\ref{T:mixture-speed}. Start empty on the
+line or on a ring of at least three columns with independent
+rate-one Poisson clocks. At each ring choose a single
+edge-first cell with probability $a\in[0,1]$ and a supported
+upright bar otherwise, independently of the clocks and of
+all other choices. We must prove existence of
+$v(a)=\lim_{t\to\infty}\E H_t(0)/t$, the speed comparison
+\eqref{E:mixture-speed} and the bound on the fraction of
+empty space at $a=1/20$.
+
+Replacing five per cent of the bars by sticky cells reduces the
+mean input from $4$ to $3.85$ cells per column per unit time.
+Yet the surface grows more than five per cent faster than with
+either piece alone. The extra height has to come from holes
+like the eleven in Figure~\ref{F:mixture-fourth}.
+
+Horowitz and Albano~\cite{horowitz.albano:01:dynamic} studied
+random and ballistic deposition of single cells together in
+simulations. Braunstein and Lam~\cite[Sections~I and~II]{braunstein.lam:05:exact}
+describe that study and explain the scaling at small ballistic
+fractions by the spread in heights between ballistic arrivals.
+Here we can count the bars in three columns over a fixed time.
+The gain comes from choosing the largest of the three counts.
+
+\paragraph*{How large a gain do we need?}
+Suppose we want to account for the height of one column.
+Reading its history backwards, we can collect four rows for
+each bar. A sticky cell gives us a choice. We can count one
+row and continue in the same column, or give up that row
+and follow either neighbour. Which column should we take?
+
+At $a=1/20$ the wait back to a sticky cell is random, with
+mean twenty. Only when we reach it do we look back a further
+twenty units, this time a fixed interval. We count the bars
+in each of the three columns during that interval. In the
+example below, read from right to left, we give up one row
+at the sticky cell to collect four more bars.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.57cm,>=latex,ink,font=\small]
+  \draw[->,ink!65] (10.75,2.58) -- (.2,2.58)
+  node[midway,above]{Read backwards};
+  \node at (2.7,1.78) {Inspect exactly $20$ units};
+  \node at (8.2,1.78) {Wait an average of $20$ units};
+  \foreach \yy/\i/\n in {1/{i-1}/22,0/i/18,-1/{i+1}/19}{
+  \node[anchor=east] at (.67,\yy) {$\i$};
+  \node[anchor=west] at (.72,\yy) {$\n$ bars};
+  \draw[ink!35] (2.23,\yy) -- (5.4,\yy);
+  }
+  \draw[densely dashed,clay] (5.4,1.32) -- (5.4,-1.32);
+  \draw[sea,very thick,->] (10.42,0) -- (5.4,0) -- (5.4,1) -- (2.23,1);
+  \fill[clay] (5.4,0) circle (2.45pt);
+  \fill[sea] (10.42,0) circle (1.9pt);
+  \node[below] at (10.42,-.16) {Start};
+  \node[clay,below] at (5.4,-1.28) {Sticky cell at $i$};
+\end{tikzpicture}
+\end{center}
+Each of the three counts has mean $19$. Write $\Delta$ for
+the amount by which the mean of their maximum exceeds $19$.
+
+The two intervals together last forty units on average.
+Staying in one column would give us $40\cdot3.85$ rows.
+To beat speed $4.2$ we need $40(4.2-3.85)=14$ more. The
+extra bars give us $4\Delta$ rows. All three columns are
+equally likely to win if we break ties uniformly. Two times
+out of three, then, we change columns and lose one row.
+Our target is therefore
+\[
+  4\Delta-\tfrac23>14,\qquad\text{or}\qquad \Delta>\tfrac{11}3 .
+\]
+We shall get $\Delta>3.7$ from just the first $32$ terms
+in the sum for the expected maximum.
+
+\begin{proof}[\proofmark{mixture-speed}Proof of Theorem~\ref{T:mixture-speed}]
+  We first express height as a maximum over paths. An upper
+  bound on the maximum will suffice for the pure sticky pile.
+  For the mixture it will be enough to exhibit one path and
+  count the rows it collects.
+
+  By Lemma~\ref{L:landing} an arrival at $i$ changes only
+  column $i$. The update is as follows, with all heights on
+  the right evaluated before the arrival.
+  \begin{equation}\label{E:mixture-speed-update}
+    H(i)\gets
+    \begin{cases}
+      H(i)+4 & \text{for a bar},\\
+      \max\{H(i-1),H(i)+1,H(i+1)\} & \text{for a cell}.
+    \end{cases}
+  \end{equation}
+  Each term in this maximum tells us where we may go next
+  when we trace the height backwards. At a bar we stay and
+  earn four. At a sticky cell we can stay for one or move to
+  either neighbour for zero. Arrivals elsewhere have no effect
+  on the path. The floor pays zero, so Lemma~\ref{L:score-search}
+  identifies the height with the largest total payment in
+  this finite search.
+
+  Penrose~\cite[Lemma~4.1, (4.1)]{penrose:08:growth} represents
+  a lattice height by a maximum over paths.
+  Sepp\"al\"ainen~\cite[Corollary~3.1, (3.9)]{seppalainen:00:strong}
+  gives the envelope over starting sites. Even on the line we
+  can bound the length of the search. For a fixed starting site,
+  the expected number of lists of $k$ arrivals a path can follow
+  is at most $(3t)^k/k!$, since the ordered times have volume
+  $t^k/k!$ and there are at most three choices at each arrival.
+  A height of at least $4k$ requires a list of length at least
+  $k$. If $J$ is the largest number of arrivals on a path
+  traced back from the given site,
+  then for $c>0$,
+  \[
+    \E e^{c H_t(0)}\le\sum_{k\ge0} e^{4ck}\mathbb P(J=k)
+    \le\sum_{k\ge0} e^{4ck}(3t)^k/k! .
+  \]
+  This is finite and locally bounded in time.
+
+  \paragraph*{Existence of the speed and the two pure piles.}
+  For the sticky cell alone, Cyrus White~\cite[Theorems~1
+  and~2 and the table in Section~4, rule~B]{white:26:certified}
+  reports bounds $1.973$ and $2.301$ for the flat speed on
+  $\Z$ and the speed of the maximum on rings of at least twelve
+  sites. We have not checked the certificates. A simple version
+  of the exponential estimate in White's Theorem~2 will suffice
+  here, including for three sites.
+
+  For any mixture let $m(t)=\E H_t(0)$ and $U(t)=\E\exp H_t(0)$.
+  At a sticky cell, the exponential of the largest candidate
+  is bounded by the sum of the three exponentials
+  \[
+    e^{H(i-1)}+e\,e^{H(i)}+e^{H(i+1)}.
+  \]
+  A bar multiplies the old exponential by $e^4$. By translation
+  invariance the old exponential has mean $U$ at each of the
+  three sites, so the expected increase at a cell is at most
+  $(e+2)U-U=(e+1)U$. Integrating at rate one gives
+  \[
+    U(t)\le 1+\int_0^t \big[(1-a)(e^4-1)+a(e+1)\big]U(s)\,ds .
+  \]
+  Gronwall's inequality followed by Jensen's inequality gives
+  $m(t)\le\log U(t)\le[(1-a)(e^4-1)+a(e+1)]t$.
+
+  To see that the speed exists, follow a best path back for
+  $t$ units, breaking ties in a fixed order. The earlier clocks
+  are independent of this choice. From whichever site the path
+  has reached, the best continuation over $s$ more units has
+  conditional mean $m(s)$. Joining the paths gives
+  $m(t+s)\ge m(t)+m(s)$. In particular, for every $s>0$,
+  \[
+    \frac{m(t)}t\ge\frac{\lfloor t/s\rfloor}{t}\,m(s),
+  \]
+  since the remaining time gives a nonnegative payment.
+  The lower limit is at least $m(s)/s$ for every $s$, and
+  the upper limit is at most the supremum of these ratios.
+  Thus $v(a)=\sup_{s>0}m(s)/s$ is finite. The exponential
+  bound gives $v(1)\le e+1$. For bars alone $m(t)=4t$.
+
+  \paragraph*{The choice at a sticky cell.}
+  Take $a=1/20$. At every site we have independent Poisson
+  processes of bars and cells, of rates $19/20$ and $1/20$.
+  In Step~1 of the proof of Lemma~\ref{L:sticky-speed} we
+  compared two columns in a Brownian limit. Here we use all
+  three columns at the first opportunity, even on the smallest
+  ring. We repeat the following cycle backwards in time.
+
+  \begin{enumerate}
+    \item At the current site wait for the first sticky cell,
+      collecting four for each bar on the way.
+    \item Look twenty units further back. Count the bars in
+      this interval at the current site and its two neighbours.
+      At the sticky cell take the step to a site with the largest
+      count, choosing uniformly among ties.
+    \item Stay there for the whole interval. Take four for each
+      bar and one for each sticky cell.
+  \end{enumerate}
+
+  A path chosen after we see the clocks still gives a lower
+  bound on the maximum. What we must check is that its choice
+  in one cycle leaves the next cycle undisturbed. The wait
+  ends at a stopping time for the backward reading. Our
+  inspection uses exactly twenty more units. Beyond that
+  interval the processes are fresh, and translation invariance
+  makes the law of the next cycle the same at every site.
+  Thus the pairs of cycle length and payment are independent
+  and identically distributed.
+
+  During the wait we collect $19$ bars on average. At the
+  sticky cell the payment is one with probability $1/3$.
+  In the inspected interval the three bar counts are
+  independent Poisson variables of mean $19$, since even
+  on the smallest ring the three sites are distinct.
+  Write $M$ for their maximum. The selected column still
+  gives us one sticky cell on average in that interval,
+  since we used only bar counts and an independent draw
+  to break ties. Thus
+  \begin{align*}
+    \E[\text{length}]&=20+20=40,\\
+    \E[\text{payment}]&=4\cdot19+\tfrac13+4\E M+1\\
+    &=40\cdot3.85+4(\E M-19)-\tfrac23 .
+  \end{align*}
+  The term $2/3$ is the mean cost of changing columns.
+
+  For $\eta>0$ take $n=\lfloor t/(40+\eta)\rfloor$ cycles.
+  By the law of large numbers, with probability tending to one
+  they fit in time $t$ and their average payment exceeds its
+  mean minus $\eta$. On this event we can stay put for the
+  remaining time. On its complement we use the lower bound
+  zero. The $n$ cycles together earn at least
+  $n(\E[\text{payment}]-\eta)$ on the first event. Taking
+  expectations and using $n/t\to1/(40+\eta)$ gives
+  \[
+    \liminf_{t\to\infty}\frac{m(t)}{t}
+    \ge\frac{\E[\text{payment}]-\eta}{40+\eta}.
+  \]
+  Letting $\eta\downarrow0$ gives
+  \begin{equation}\label{E:mixture-cycle}
+    v(1/20)\ge\frac{76+4/3+4\E M}{40}.
+  \end{equation}
+
+  \paragraph*{Counting the extra bars.}
+  For the speed in~\eqref{E:mixture-speed} we need only
+  $\E M>19+11/3=22\frac23$. A lower bound will do, so
+  we can stop counting at $32$. What is the chance that
+  we collect at least $k+1$ bars? We fall short precisely when
+  all three counts are at most $k$. Write $F_k$ for the chance
+  that one count is at most $k$. Independence gives
+  \[
+    \E M\ge \E\min(M,32)=\sum_{k=0}^{31}(1-F_k^3).
+  \]
+  Grouping the terms in blocks of eight, we obtain the four
+  lower bounds $7.999$, $7.985$, $5.877$ and $0.845$.
+  They add to $22.706$. Since $M$ can exceed $32$, we have
+  $\E M>22.706$. Thus $\Delta=\E M-19>3.7$ and
+  \eqref{E:mixture-cycle} gives
+  $v(1/20)>1261/300>4.2$.
+
+  \paragraph*{Checking the four bounds.}
+  The sum for the truncated maximum stops after $32$ terms.
+  The $40$ below serves only to bound $e^{19}$ from below.
+  This gives us the upper bounds we need on $F_k$. To check
+  the rounding in integers, multiply the numerator and the
+  denominator of the Poisson formula by $40!$. With
+  \[
+    A_j=19^j\frac{40!}{j!},\qquad P_k=\sum_{j=0}^k A_j,
+    \qquad F_k=\frac{P_k}{40!\,e^{19}},
+  \]
+  start at $A_0=P_0=40!$ and repeat $A_j=19A_{j-1}/j$,
+  $P_j=P_{j-1}+A_j$ up to $j=40$. This gives
+  $\lfloor P_{40}/40!\rfloor=178480856$. We round down
+  once more and use $D=178480000\cdot40!<P_{40}<40!\,e^{19}$.
+  Hence $1-F_k^3>(D^3-P_k^3)/D^3$. Adding the numerators
+  before dividing gives the promised bounds in thousandths.
+  \[
+    S_r=\sum_{k=r}^{r+7}(D^3-P_k^3),\qquad
+    \begin{array}{c|rrrr}
+      r&0&8&16&24\\ \hline
+      \lfloor 1000 S_r/D^3\rfloor &7999&7985&5877&845
+    \end{array}
+  \]
+
+  \paragraph*{How much of the height is empty?}
+  Every cell remains in the column of its clock and no two
+  cells occupy the same place. Column zero therefore contains
+  $(4-3a)t$ occupied cells on average. Subtracting this from
+  $m(t)$ counts the empty cells in expectation. At $a=1/20$
+  the ratio in the statement tends to
+  \[
+    1-\frac{3.85}{v(1/20)}>1-\frac{3.85}{4.2}=\frac1{12}.
+  \]
+  This proves Theorem~\ref{T:mixture-speed}.
+\end{proof}
+
+We can choose the mixture in advance. The landing rule finds the tall column.

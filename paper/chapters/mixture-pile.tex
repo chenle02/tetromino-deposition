@@ -1,0 +1,397 @@
+\section{Let the clocks toss the coin}\label{S:mixture-pile}
+
+To obtain probabilities $p$ and $1-p$ for two directions
+we could look for a quantile of the difference of two
+scores. There may be atoms. With three directions there is
+a further question. Raising one starting column can take
+winning probability from either of the other two. How can we
+adjust all three probabilities at once?
+
+We shall give each column two amounts. If a path from
+direction $d$ can bring about $tf(d)$, we start its
+column at height $-tf(d)$. The larger the payment,
+the less we give the column. The second amount is
+smaller in order than $t$ and sets the chances. To
+find it we shall minimize a single function of all
+the heights.
+
+\subsection{The height needed at a chosen column}\label{S:mixture-height}
+
+If the chosen column is near $td$, how much of the
+final score can we expect from the path alone? Give the
+starting line a slope of $q$. The column already contributes
+about $tdq$ and the best score from the line is about
+$tg(q)$. Subtraction gives an upper bound on the
+payment, for \emph{every} $q$.
+
+For $d\in K$ put
+\begin{equation}\label{E:mixture-ancestor-height}
+  f(d)=\inf_{q\in\mathbb R}\{g(q)-dq\}.
+\end{equation}
+By~\eqref{E:mixture-speed-below} and the test $q=0$ we have
+$-16\le f(d)\le g(0)$. The function is concave, hence locally
+Lipschitz in the interior. For $|d|<\lambda$ the infimum is
+attained at $q(d)$, since $g'(q(d))=d$. A winner for
+that slope starts near $td$. We need a payment from
+\emph{one prescribed integer}, even if no winner for the
+line starts there.
+
+\begin{lemma}\label{L:mixture-chosen}
+  For fixed $|d|<\lambda$, counting failure of access as
+  an error,
+  \[
+    t^{-1}Q_t(\lfloor td\rfloor,0)
+    \longrightarrow f(d)\quad\text{in probability}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Put $q=q(d)$ and $j=\lfloor td\rfloor$. Test against
+  the line of slope $q(d)$ for the upper bound. By
+  Lemma~\ref{L:velocity-comparison},
+  \[
+    qj+Q_t(j,0)\le H_t^q(0)=tg(q)+o_{\mathbb P}(t).
+  \]
+  Subtract $qj=tdq+O(1)$.
+
+  For the lower bound leave a little time at the
+  \emph{start} to join up. The three times and sites are
+  \[
+    \begin{array}{c@{\qquad}c@{\qquad}c}
+      -t&-(1-\epsilon)t&0\\
+      j&x&0 .
+    \end{array}
+  \]
+  Fix $0<\epsilon<1$ and start the line at time
+  $-(1-\epsilon)t$. Follow a winner back from zero
+  through these most recent $(1-\epsilon)t$ units.
+  By~\eqref{E:mixture-line-direction} it reaches
+  $x=d(1-\epsilon)t+o_{\mathbb P}(t)$. Its payment
+  excludes the line value $qx$, so the payment is
+  \[
+    (1-\epsilon)tg(q)-qx+o_{\mathbb P}(t)
+    =(1-\epsilon)tf(d)+o_{\mathbb P}(t).
+  \]
+  Conditional on this record, the clocks in the preceding
+  interval of length $\epsilon t$ are fresh. The two
+  outward reaches from $x$
+  divided by $\epsilon t$ tend in probability to $\lambda$.
+  How far do we have to go? For fixed $\epsilon$,
+  \[
+    \frac{j-x}{\epsilon t}=d+o_{\mathbb P}(1).
+  \]
+  Thus $\lfloor td\rfloor$ is available with probability
+  tending to one since $|d|<\lambda$ and the available
+  sites form an interval. By depth the loss in joining
+  to it is at most $C\epsilon t$ with probability tending
+  to one. On success concatenate at $x$. After division
+  by $t$ the error from leaving out a fraction $\epsilon$
+  of the line payment and making the join is at most
+  $\epsilon(|f(d)|+C)+o_{\mathbb P}(1)$. Take $t\to\infty$
+  and then
+  $\epsilon\downarrow0$. This proves Lemma~\ref{L:mixture-chosen}.
+\end{proof}
+
+\input{chapters/mixture-seed}
+
+\subsection{Choosing the probabilities}\label{S:mixture-choose}
+
+Return to the columns in the starting pile. The shape
+just computed for a seed at the edge will not be needed.
+We use Lemma~\ref{L:mixture-chosen} at a finite list
+of interior directions.
+
+Fix distinct nonzero $d_1,\ldots,d_m$ in the interior of $K$.
+Let $p_i>0$ with $\sum_i p_i=1$. At a large integer time $t$
+the columns $x_i=\lfloor td_i\rfloor$ are distinct. Put
+\[
+  A_i=Q_t(x_i,0)-tf(d_i),
+\]
+using $A_i=0$ when access fails. By Lemma~\ref{L:mixture-chosen}
+and the second moment bound from depth,
+$D_t^*=\E\max_i|A_i|=o(t)$. Indeed the maximum divided
+by $t$ tends to zero in probability and has bounded
+second moment. The zero for a missing payment is used
+only for this finite list of random variables in the
+minimization. No path is created by this convention.
+We shall
+use the resulting heights when all the chosen sites can
+reach zero, an event of probability tending to one.
+
+For now give column $x_i$ height $-tf(d_i)$. Its score
+on access is $A_i$. How much do we still have to add?
+
+\begin{lemma}\label{L:mixture-chances}
+  There are deterministic $u_i=u_i(t)$ with
+  $\max_i|u_i|=o(t)$ such that the chance of $i$ winning
+  among the numbers $A_j+u_j$ tends to $p_i$, under any
+  tie rule. Errors of at most one in each of these numbers
+  are allowed.
+\end{lemma}
+
+Here is the idea for two columns. Raise the first height
+$u$ a little. On a strict win the maximum rises by
+the same amount. On a tie it rises too, but then
+lowering $u$ leaves the maximum unchanged.
+
+The left slope of the expected maximum is the chance
+that the first column wins alone. The right slope also
+counts ties. We look for a value of $u$ at which the
+left slope is at most $3/4$ and the right slope is
+at least $3/4$.
+
+Subtract $3u/4$ from the expected maximum. The two new
+slopes should then lie on either side of zero, allowing
+equality. This is the test for a minimum of a convex
+function. For example, keep the second score at zero
+and take the first to be $A+u$. In this example $A$
+takes the values zero and two with equal probability.
+The function to minimize is
+\[
+  \frac12\max(u,0)+\frac12\max(u+2,0)-\frac34u .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.75cm,font=\small,ink]
+  \draw[->] (-3.55,0)--(2.62,0) node[right] {$u$};
+  \draw[dotted] (-2,0)--(-2,1.5) (0,0)--(0,1);
+  \draw (-2,.05)--(-2,-.05) node[below] {$-2$};
+  \draw (0,.05)--(0,-.05) node[below] {$0$};
+  \draw[dashed] (-1.15,1)--(1.15,1);
+  \draw[very thick,sea] (-3.36,2.52)--(-2,1.5)--(0,1);
+  \draw[very thick,clay] (0,1)--(2.4,1.6);
+  \fill (-2,1.5) circle (1.65pt);
+  \fill (0,1) circle (2pt);
+  \node[right] at (-2.94,2.42) {Slope $-3/4$};
+  \node[above] at (-1.21,1.52) {Slope $-1/4$};
+  \node[above] at (1.5,1.54) {Slope $1/4$};
+  \node at (0,2.18) {Minimum at $u=0$};
+  \draw[->] (0,1.98)--(0,1.13);
+\end{tikzpicture}
+\end{center}
+The dashed horizontal line touches the graph from below.
+At zero the first column wins alone half the time and
+ties the rest of the time. Moving $u$ down from zero
+changes the maximum only on a strict win. Moving it up
+also counts the tie. This gives the two slopes
+$1/2-3/4=-1/4$ and $1-3/4=1/4$ at the minimum. The target
+$3/4$ is between the two winning probabilities. The
+example has a tie with probability $1/2$. For our columns
+we shall need Section~\ref{S:mixture-separation} to make
+that probability small.
+
+\begin{proof}
+  Minimize
+  \begin{equation}\label{E:mixture-adjust}
+    \Phi(u)=\E\max_i(A_i+u_i)-\sum_i p_i u_i .
+  \end{equation}
+  For each fixed vector of heights take the expectation
+  over the clocks and marks. Adding a constant to all coordinates adds it to both
+  terms, since $\sum_i p_i=1$. We can therefore normalize
+  by $\max_i u_i=0$. A column with $u_i=0$ gives the
+  first term a lower bound of $-D_t^*$. A column with
+  the most negative $u_i$ gives a contribution of at
+  least $(\min_i p_i)\max_i|u_i|$ after subtraction, and
+  all the other contributions from $-\sum_i p_i u_i$
+  are nonnegative. Thus we have
+  \[
+    \Phi(u)\ge-D_t^*+(\min_i p_i)\max_i|u_i|,
+    \qquad \Phi(0)\le D_t^* .
+  \]
+  For $\Phi(u)\le\Phi(0)$ we must have
+  $\max_i|u_i|\le2D_t^*/\min_i p_i=o(t)$. Minimize on
+  this compact set with $\max_i u_i=0$. Continuity gives
+  a minimizer. Since every vector can be normalized, it
+  is also an unrestricted minimizer. We are free to vary
+  one coordinate at a time.
+
+  Increasing just $u_i$ a little raises the maximum
+  whenever $i$ is among the winners, also on a tie.
+  Decreasing it a little lowers the maximum only on a
+  strict win. Taking the two
+  one-sided derivatives in~\eqref{E:mixture-adjust}, with
+  difference quotients bounded in absolute value by two,
+  gives the left and right derivatives
+  \[
+    \mathbb P\{i\text{ wins alone}\}-p_i,\qquad
+    \mathbb P\{i\text{ is among the winners}\}-p_i .
+  \]
+  The left derivative is at most zero and the right one
+  at least zero. Thus
+  \[
+    \mathbb P\{i\text{ wins alone}\}\le p_i
+    \le\mathbb P\{i\text{ is among the winners}\}.
+  \]
+  To bring the two probabilities together, take disjoint
+  closed interval neighbourhoods of the $d_i$ in $K$.
+  For this comparison only, set the starting heights
+  at $x_i$ to $-tf(d_i)+u_i$
+  and at all other sites to $-t^2$. For large $t$ each
+  chosen site lies in its own group since $x_i/t\to d_i$.
+  With probability tending to one, all the chosen sites
+  have access and the greatest absolute payment among
+  available paths to zero is at most $Ct$, by
+  Lemma~\ref{L:mixture-chosen} and depth. No site
+  starting at $-t^2$ can then compete with any chosen
+  site. So the neighbourhood maxima are $A_i+u_i$.
+
+  Use~\eqref{E:mixture-separation} on each pair with
+  $z=0$ and tolerance two. There are only finitely
+  many pairs. The probability that any two scores
+  differ by at most two tends to zero. Outside this
+  event we may lower
+  one score by one and raise another by one without
+  reversing their order or producing a tie. This
+  proves Lemma~\ref{L:mixture-chances}.
+\end{proof}
+
+The new columns must beat everything the old pile can
+offer at zero. Suppose that the best score at zero from
+the existing pile is at most $tL+o_{\mathbb P}(t)$ for
+a fixed $L$. For $\epsilon>0$ lift all our proposed
+heights by the same amount $t(L+\epsilon)$. This
+leaves the competition among them unchanged. Rounding
+up, we raise the heights at the chosen columns to at
+least
+\begin{equation}\label{E:mixture-spikes}
+  \left\lceil t\big(L+\epsilon-f(d_i)\big)+u_i\right\rceil
+  \qquad\text{at }x_i,
+\end{equation}
+taking the maximum with each old height. To see which
+term wins this comparison, first use just the displayed
+height. On access the score from $x_i$ is
+\[
+  t(L+\epsilon)+A_i+u_i+\rho_i,\qquad 0\le\rho_i<1 .
+\]
+With probability tending to one every one of these scores
+exceeds the old maximum, since $A_i+u_i=o_{\mathbb P}(t)$.
+On that event each new height exceeds the old height
+at its own site too. The common shift $t(L+\epsilon)$
+does not affect the competition, and the rounding costs
+at most one.
+Thus the direction law tends weakly to $\sum_i p_i\delta_{d_i}$.
+By Proposition~\ref{P:mixture-local} the output law tends
+in total variation on each fixed window to $\sum_i p_i\nu_{d_i}$.
+
+\subsection{Keeping every appointment}\label{S:mixture-schedule}
+
+The pile has to keep all the appointments of
+Figure~\ref{F:mixture-equilibria}. At each appointment
+we want the specified accuracy on a specified window
+at a time we have chosen. When arranging the next one
+we can raise the columns as high as necessary.
+What keeps those heights from changing the first result
+is distance alone.
+
+\begin{proof}[\proofmark{mixture-equilibria}Proof of Theorem~\ref{T:mixture-equilibria}]
+  List finite mixtures as above so that every probability
+  measure on $K$ is a subsequential weak limit of the
+  direction measures. For instance repeat each member of a
+  countable dense set infinitely often. One can use
+  rational weights and directions from a countable
+  dense subset of $(-\lambda,\lambda)$ omitting zero.
+  We can approximate zero and the endpoints by nonzero
+  interior velocities. To approach any desired law,
+  for each successive accuracy choose a sufficiently
+  close member of the list occurring after the previous
+  choice.
+
+  Start with the zero pile. At step $k$ only finitely many
+  columns have been raised. They add at most a fixed
+  amount to any score, which is $o(t)$ as $t$ grows
+  at this step. So the best value is still
+  $tg(0)+o_{\mathbb P}(t)$ by
+  Lemma~\ref{L:velocity-comparison}. Use $L=g(0)$.
+  Take $\epsilon=1$ in~\eqref{E:mixture-spikes} for list $k$.
+  Fix $C>\lambda+2$ and put $t_0=0$. Take an integer
+  $t_k>t_{k-1}+1$ large enough to meet these three conditions.
+  \begin{enumerate}
+    \item The nearest new column is at distance $R$ greater
+      than $Ct_{k-1}$ and greater than the distances of all
+      the old columns. The total number of columns raised
+      through this step is at most $\log\log(10+R)$.
+    \item At time $t_k$, on bonds in $[-k,k]$ the error in
+      total variation from the prescribed mixture is less
+      than $1/k$.
+    \item At that time the chance that any site adjacent to
+      these bonds can read an input outside $[-Ct_k,Ct_k]$
+      is less than $1/k$.
+  \end{enumerate}
+  All three hold for sufficiently large times. The list
+  at this step is fixed and its directions are nonzero.
+  Thus even the nearest new column recedes to infinity
+  while the number we are adding is fixed. This gives
+  the first condition. We have just established the
+  approximation for the second. For the third there
+  are only finitely many outputs and both reaches obey
+  Lemma~\ref{L:mixture-meet}.
+
+  Keep every column ever raised. Check sparseness at
+  an arbitrary radius $r$. If a raised column lies
+  within that radius, take the last group represented
+  there. The nearest column in that group is at distance
+  $R\le r$.
+  Even counting the \emph{whole} group and all earlier
+  ones we have at most
+  \[
+    \log\log(10+R)\le\log\log(10+r)
+  \]
+  raised columns. This proves~\eqref{E:mixture-sparse}
+  also when the radius cuts through a group.
+
+  Now run the pile at stage $k$ and the final pile with
+  the same clocks until time $t_k$. Every later group
+  lies outside $[-Ct_k,Ct_k]$. On the event in which
+  no output under consideration can read that far,
+  the two windows agree. We have paid at most $1/k$
+  for all the future groups together. Adding the
+  approximation error at stage $k$, the final pile meets
+  appointment $k$ with error at most $2/k$ in total
+  variation.
+  Each fixed window is eventually contained in $[-k,k]$.
+  Continuity in Proposition~\ref{P:mixture-local} gives every
+  mixture along a subsequence. Conversely take any sequence of
+  times tending to infinity. Its direction laws have a weakly
+  convergent subsequence, and~\eqref{E:mixture-local-law}
+  forces the corresponding local limit to be a mixture.
+  Proposition~\ref{P:mixture-all} identifies exactly these
+  mixtures as the equilibria.
+
+  \paragraph*{If we require at most linear growth.}
+  Make a second pile, now allowing signed heights.
+  Start instead with $\lfloor q(0)x\rfloor$ at $x$ and take
+  $L=g(q(0))=f(0)$. Rounding the line costs at most
+  one. A finite collection of changes adds a bounded
+  amount at any fixed stage. Why use this background?
+  The requested directions may approach zero. A column
+  at distance about $t_k|d|$ then has little room for
+  an increase of order $t_k$ if we want one linear
+  bound for the whole pile. With this background the
+  extra cost per unit time tends to zero at least as
+  fast as $|d|$. Indeed we have
+  \[
+    0\le f(0)-q(0)d-f(d)\le C'|d|\qquad(d\in K).
+  \]
+  Test with $q(0)$ for the first inequality. For the second
+  use local Lipschitz continuity at zero. Outside a fixed
+  neighbourhood of zero, $f(0)-q(0)d-f(d)$ is bounded and
+  $|d|$ is bounded below. Take $\epsilon=\min_i|d_i|$
+  at this step and increase $t_k$ until
+  $\max_i|u_i|\le t_k\epsilon$. Subtract the old line
+  at $x_i$ from~\eqref{E:mixture-spikes}. The two
+  roundings of heights cost at most two, and replacing
+  $t_kd_i$ by $x_i$ in the line costs at most $|q(0)|$.
+  Since $t_k\epsilon+|u_i|\le2t_k|d_i|$, the extra
+  height at $x_i$ is then at most
+  \[
+    (C'+2)t_k|d_i|+2+|q(0)|\le C''(1+|x_i|)
+  \]
+  with one constant for the whole construction, since
+  $t_k|d_i|\le |x_i|+1$. Use the same three requirements
+  to choose the observation times anew with this
+  background. The argument protecting the earlier
+  windows used only the distances.
+  This proves Theorem~\ref{T:mixture-equilibria}.
+\end{proof}
+
+The pile does not change when we change the requested law.
+Only our choice of a subsequence changes.

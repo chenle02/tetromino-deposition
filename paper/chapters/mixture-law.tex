@@ -1,0 +1,943 @@
+\section{The limit seen from the line}\label{S:mixture-law}
+
+Take a pile grown from the empty floor. We know the order
+of the fluctuation at zero. Why, after a change of units,
+should we see the same distribution for every jar in our
+two classes?
+
+Two choices of time stand in the way. The response
+$R_t=M_t''(0)$ measures the second derivative of the mean
+height in the tilt of the walk. We want $R_t/t$ to give
+the curvature of the speed, but so far we know its limit
+only at powers of two. For payments from site to site we
+shall first have convergence only along a subsequence.
+Use both choices at once. In units of $N$ the smallest power
+of two greater than or equal to $N$ lies between one and
+two. Watch the pile at that moving time to find the
+curvature on every subsequence. Then compare the evolution
+from one profile with the geometric reference.
+
+We use~\eqref{E:mixture-jar} on the line with the hypotheses
+of either Proposition~\ref{P:mixture-reflect} or
+Proposition~\ref{P:mixture-turn}. Both mixtures
+of~\eqref{E:mixture-pair} are included. We give the checks
+for the common comparison in Chapter~\ref{S:goe-chapter}.
+The speed is even in both cases. For the second family
+we do not assume reflection symmetry of the random field.
+
+\subsection{From a lattice to a continuous field}\label{S:mixture-kernel}
+
+The time, distance and height units will first be
+$N,N^{2/3},N^{1/3}$. To see which passages can compete,
+write $\phi$ for the convex dual of $\kappa=g-g(0)$,
+\[
+  \phi(q)=\sup_u\{qu-\kappa(u)\}.
+\]
+Thus $\phi$ too is even. The quadratic bounds on $\kappa$ near zero
+give $c q^2\le\phi(q)\le C q^2$ there. Indeed, outside a
+neighbourhood of zero convexity gives a positive linear
+lower bound on $\kappa$. Thus for small $|q|$ we can take
+the supremum inside that neighbourhood, where maximizing
+against either quadratic gives the stated order.
+
+In physical units, define the \emph{cost} as $v$ times the
+duration minus the payment. For a displacement of order
+$N^{2/3}$ over time $N$, the quantity $N\phi(N^{2/3}/N)$
+is of order $N^{1/3}$. In a time interval of length $T$
+choose a spatial centre $z_0$. For a trip of duration $s$
+the first estimate below will rule out distant inputs.
+For a portion of length $l$ of a winning trip the second
+controls the price of changing an endpoint. We prove the
+lemma in
+Section~\ref{S:mixture-ordinary}.
+
+\begin{lemma}[Costs on one interval of clocks]\label{L:mixture-cost}
+  Take an interval of length $T\ge1$, centre $z_0\in\mathbb R$,
+  $0<\epsilon<1/4$ and $u\ge1$. For a subinterval of length
+  $s>0$ with ends $i,j$ write
+  \[
+    L=u+\log(2+T/(1\vee s))
+    +\log(2+\min(|i-z_0|,|j-z_0|)/W_T).
+  \]
+  There are $q_*>0$ and an even convex continuation $\phi_*$
+  of $\phi$ from $[-q_*,q_*]$, linear on the two outside rays,
+  such that, except with probability $C_\epsilon e^{-u}$,
+  simultaneously at all cuts and endpoints, the least cost
+  with these ends satisfies
+  \begin{equation}\label{E:mixture-cost}
+    \begin{aligned}
+      C_s(i,j)&\ge(1-\epsilon)s\phi_*((i-j)/s)
+      -C_\epsilon(1\vee s)^{1/3} L^k,\\
+      C_s(i,j)&\le(1+\epsilon)s\phi_*((i-j)/s)
+      +C_\epsilon(1\vee s)^{1/3} L^k
+    \end{aligned}
+  \end{equation}
+  where the second bound requires $|i-j|\le q_*s$ and
+  $s\ge C_\epsilon L^k$. A missing passage has infinite cost.
+
+  Fix also $A\ge1$. Put $L_0=u+\log(2+T/l)+\log(2+D_0)$
+  for $D_0\ge1$ and $1\le l\le s$. On an event with the same
+  probability bound, take any maximizing path with one
+  prescribed output within $D_0 W_T$ of $z_0$ and prescribed
+  input at distance at most $A W_s$ from that output.
+  If $l\ge C L_0^k$, every portion of length $l$ has
+  \begin{equation}\label{E:mixture-piece}
+    |\text{cost}|\le C l^{1/3}L_0^k,\qquad
+    \text{range}\le C l^{2/3}L_0^k.
+  \end{equation}
+  These bounds include either ordinary layer at an arrival.
+\end{lemma}
+
+The upper cost bound needs both the restriction on
+$|i-j|/s$ and time to make the trip. The lower bound
+holds even if the passage is missing. At an arrival the
+two ordinary layers are the sites just before and just
+after the update.
+
+For the weak convergence arguments we use
+Billingsley~\cite[Theorems~2.1, 2.7, 2.8, 3.1, 3.2, 3.5
+and~5.1]{billingsley:99:convergence}. At first omit the two
+constants $\sigma,\ell$. Extend the clocks to all times.
+For $x=i/N^{2/3}$, $y=j/N^{2/3}$ and $s<t$, put
+\begin{equation}\label{E:mixture-kernel}
+  K_N(s,x;t,y)=N^{-1/3}\{Q_{Ns,Nt}(i,j)-vN(t-s)\}.
+\end{equation}
+We use two conventions, for two different operations.
+In taking a maximum a missing payment is $-\infty$.
+To interpolate, we need finite numbers at the corners of a
+box. Only for this operation on integer physical times and
+sites do we put zero for a missing or unordered raw payment
+before centring, as in Section~\ref{S:goe-compact}.
+
+For composition we use the actual payments. An arrival at
+a cut belongs to the earlier interval. Thus at every real
+cut $s<r<t$ we have
+\begin{equation}\label{E:mixture-composition}
+  K_N(s,x;t,y)=\max_z\{K_N(s,x;r,z)+K_N(r,z;t,y)\}
+\end{equation}
+on the site mesh. For the depth bound $(24T)^j/j!$ we
+count strings of $j$ decisions in time $T$, allowing a
+search to skip intervening arrivals. This count includes
+searches on every subinterval. Take a countable union of
+the exceptional null sets over integer outer times and sites.
+The cost estimate reads a path from its output. On each
+outer interval this reverses the order of the arrivals,
+which leaves the law of the marked clocks unchanged.
+
+\begin{lemma}\label{L:mixture-compact}
+  On every sequence $N\to\infty$ there is a subsequence along
+  which the interpolated $K_N$ converge in law locally uniformly
+  on $s<t$ to a continuous field $K$. The error at actual
+  sites and cuts tends to zero in probability on compact
+  subsets. The limit is invariant under space and time
+  translations. Intervals with disjoint interiors give
+  independent steps. For every deterministic $s<r<t$,
+  \eqref{E:mixture-composition} holds for $K$ almost surely
+  at all spatial ends, with an attained maximum on $\mathbb R$.
+
+  Along this subsequence $N^{2/3}\phi(N^{-1/3}z)$ tends locally
+  uniformly to an even convex $\Phi$ with $c z^2\le\Phi(z)\le C z^2$.
+  For fixed $s\in\mathbb R$, $h>0$, an interval $J$ of length
+  $h^{2/3}$, $0<\epsilon<1/4$ and $u\ge1$, except with probability
+  $C_\epsilon e^{-u}$, whenever $x\in J$ or $y\in J$,
+  \begin{equation}\label{E:mixture-strip}
+    \left|K(s,x;s+h,y)+h\Phi\left(\frac{x-y}{h}\right)\right|
+    \le\epsilon h\Phi\left(\frac{x-y}{h}\right)
+    + C_\epsilon h^{1/3}u^k .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  First restrict the useful paths by charging for travel.
+  We can then move an endpoint a little without changing
+  the whole path. This will give continuity in the limit.
+
+  \paragraph*{The cost of travel.}
+  In a fixed scaled time interval of length $T$ take $|x|\le M$
+  or $|y|\le M$. Write $h=t-s$, $h_N=h\vee N^{-1}$ and
+  $E_N(h)=C h_N^{1/3}(u+C_{T,M}+\log(2+T/h_N))^k$. Since
+  $\phi_*(z)\ge c\min(z^2,|z|)$, Lemma~\ref{L:mixture-cost}
+  gives, simultaneously except on an event of probability
+  at most $Ce^{-u}$,
+  \begin{equation}\label{E:mixture-travel}
+    \begin{aligned}
+      K_N(s,x;t,y)&\le E_N(h)-c\min\{|x-y|^2/h,N^{1/3}|x-y|\},\\
+      K_N(s,y;t,y)&\ge-E_N(h)\qquad (|y|\le M).
+    \end{aligned}
+  \end{equation}
+  Indeed the physical duration is $Nh$ and the displacement
+  is $N^{2/3}|x-y|$. Dividing the cost by $N^{1/3}$ changes
+  its main term to
+  \[
+    N^{2/3}h\,\phi_*\left(N^{-1/3}\frac{x-y}{h}\right).
+  \]
+  The quadratic and linear parts give the two penalties in
+  \eqref{E:mixture-travel}. The nearer end keeps the spatial
+  logarithm bounded. For the vertical trip below the duration
+  threshold we can stay at $y$. Its centred payment is then
+  at least $-N^{-1/3}vNh$, which fits the error after increasing
+  $k$.
+
+  \paragraph*{Moving both ends.}
+  Keep both positions bounded and $h\ge h_0>0$.
+  For fixed $u$ and large $N$ the upper bound in
+  \eqref{E:mixture-cost} applies throughout this box. Thus
+  all these connections exist and their scaled scores are
+  bounded on the cost event. For two pairs
+  with time coordinates within $\delta<h_0/12$ and spatial
+  coordinates within $\delta^{2/3}$, cut a maximizing path
+  of the first pair at distance $2N\delta$ from both ends.
+  This is the end replacement in the proof of Lemma~19.5
+  of the Stephens draft~\cite{ballistic-kpz:26:draft}.
+  Keep the middle of this path. At the left cut, for
+  instance, the old start was $2\delta$ units of scaled
+  time away, so the new one is between $\delta$ and
+  $3\delta$ away. The same holds at the other cut.
+  \begin{center}
+  \begin{tikzpicture}[x=.89cm,y=.85cm,ink,font=\small]
+    \draw[->] (-.5,-.5)--(11.5,-.5) node[right] {Time};
+    \foreach \x in {3,8}{
+    \draw[densely dotted] (\x,-.5)--(\x,2.55);
+    \node[above] at (\x,2.55) {Cut};
+    }
+    \draw[thick,dashed] (0,1.6)--(.95,1.6)--(.95,1.95)--(2,1.95)
+    --(2,1.35)--(3,1.35) (8,1.65)--(9,1.65)--(9,1.1)--(11,1.1);
+    \draw[clay,thick] (.7,.3)--(1.45,.3)--(1.45,.75)--(2.5,.75)
+    --(2.5,1.35)--(3,1.35) (8,1.65)--(8.7,1.65)--(8.7,2.2)--(10.4,2.2);
+    \draw[sea,very thick] (3,1.35)--(4,1.35)--(4,.82)--(5.6,.82)
+    --(5.6,1.3)--(6.4,1.3)--(6.4,1.65)--(8,1.65);
+    \fill (3,1.35) circle (2pt) (8,1.65) circle (2pt);
+    \node[left] at (0,1.6) {$(s,x)$};
+    \node[left] at (.7,.3) {$(s',x')$};
+    \node[right] at (11,1.1) {$(t,y)$};
+    \node[right] at (10.4,2.2) {$(t',y')$};
+    \node at (5.5,.15) {Same path};
+  \end{tikzpicture}
+  \end{center}
+  The dashed ends are the ones we discard. Put
+  $L'=u+C_{T,M,h_0}+\log(2+1/\delta)$. By~\eqref{E:mixture-piece}
+  each discarded portion has absolute cost at most
+  $C(N\delta)^{1/3}(L')^k$ and range at most
+  $C(N\delta)^{2/3}(L')^k$. The spatial change of the endpoint
+  adds at most $(N\delta)^{2/3}$ sites to this last bound.
+  Thus for fixed $\delta,u$ and large $N$ each new connection
+  has velocity in the quadratic region. Its squared displacement
+  divided by its duration is at most
+  $C(N\delta)^{1/3}(L')^{2k}$. Equation~\eqref{E:mixture-cost}
+  therefore bounds its cost from above by
+  $C(N\delta)^{1/3}(L')^{k'}$.
+
+  The new path gives a lower bound on the new maximum. Cancel
+  the common middle and interchange the two pairs for the
+  opposite inequality. After division by $N^{1/3}$ the modulus
+  is $C\delta^{1/3}(L')^{k'}$. First take $N\to\infty$ and
+  then $\delta\downarrow0$. This proves tightness and the
+  assertion about actual cuts, since interpolation takes convex
+  combinations of values on a slightly larger box.
+
+  \paragraph*{Taking a limit.}
+  Convexity and the quadratic bounds on larger compact intervals
+  give local equicontinuity of the rescaled dual. Pass to a
+  subsequence on which the field converges in law, the
+  rescaled dual converges locally uniformly and
+  $2^{\lceil\log_2 N\rceil}/N$ has a limit in $[1,2]$.
+  Use stationarity at actual cuts for time shifts and
+  round a common spatial shift to the mesh. Intervals with
+  disjoint interiors use disjoint arrivals, even when
+  they share a cut. Product convergence gives independence
+  for finite lists, and evaluations on a countable dense
+  set suffice.
+
+  To obtain~\eqref{E:mixture-strip} apply~\eqref{E:mixture-cost} on
+  the interval of length $Nh$, centred at the midpoint of
+  $N^{2/3}J$. For any finite list the logarithmic terms are
+  bounded uniformly, with all velocities eventually in the
+  cone. Pass the closed inequalities to the limit, then use
+  a countable dense set and continuity.
+
+  \paragraph*{Keeping the intermediate site.}
+  Fix $s<r<t$ and bounded sets of ends $x,y$. One possible
+  choice in~\eqref{E:mixture-composition} is $z=x$. The two
+  terms for this choice give a tight lower bound by compact
+  convergence. As $|z|$ increases both terms lose by
+  \eqref{E:mixture-travel}. The same is true in the limit
+  by~\eqref{E:mixture-strip}, covering each set of ends with
+  finitely many intervals. Thus with probability as close to
+  one as we please we may take the maximum on a fixed compact
+  interval of intermediate sites. There the mesh becomes dense
+  and the maximum commutes with uniform limits. Enlarging the
+  interval gives the identity and attainment. The same interval
+  works throughout the box of ends, so equality extends by
+  continuity from rational to all ends. Take countably many
+  boxes for the fixed three times.
+  This proves Lemma~\ref{L:mixture-compact}.
+\end{proof}
+
+\subsection{Keeping the first layer}\label{S:mixture-slice}
+
+What happens as the two times come together? The kernel
+is defined only for positive durations. The height profile
+itself should go all the way back to the given input.
+
+For now retain the units of~\eqref{E:mixture-kernel}. In
+this subsection $F_N$ denotes the scaled \emph{initial}
+profile. Write $A_N$ for its linear growth bound and $Y_N$
+for the scaled output. A fixed positive change of the units
+on either axis preserves the hypotheses of
+Proposition~\ref{P:mixture-profile}. At the sites we have
+\[
+  Y_N(0,y)=F_N(y),\qquad
+  Y_N(h,y)=\max_x\{F_N(x)+K_N(0,x;h,y)\}\quad(h>0).
+\]
+
+\begin{lemma}\label{L:mixture-slice}
+  On the subsequence of Lemma~\ref{L:mixture-compact}, under
+  the input hypotheses of Proposition~\ref{P:mixture-profile},
+  the interpolated $Y_N$ converge in law locally uniformly,
+  including at time zero. The limit applies $K$ to the
+  independent limiting input. The interpolation error at actual
+  cuts and sites tends to zero in probability on compact boxes.
+  Under the moment hypothesis of that proposition the absolute
+  suprema on compact boxes are bounded in every fixed moment.
+
+  The same conclusions hold for the stationary input $P$. Its
+  scaled limit is two-sided Brownian motion $B$ pinned at zero
+  with variance rate $D$. From $B$ the output at every fixed
+  age has mean zero at zero and, when pinned again, has law
+  $\operatorname{law}(B)$.
+\end{lemma}
+
+\begin{proof}
+  A winner far from the output might have been promised a
+  large initial height. The cost of travel must outweigh
+  that promise. We check this first with a fixed bound on
+  the initial growth and then let the bound be random.
+
+  \paragraph*{Which input can win?}
+  Take $|y|\le M$, $0<h\le T$ and $A_N\le A$. Any winner $x$
+  has to beat or tie the choice $x=y$. With $d=|x-y|$ the
+  advantage in initial height is at most
+  $A(1+|x|)+A(1+|y|)\le A(2+2M+d)$. By~\eqref{E:mixture-travel}
+  we get
+  \begin{equation}\label{E:mixture-input}
+    c d\min(d/h,N^{1/3})\le 2E_N(h)+A(2+2M+d).
+  \end{equation}
+  For fixed $u$ the errors $E_N$ are bounded and
+  $\lim_{\delta\downarrow0}\limsup_N\sup_{h\le\delta} E_N(h)=0$.
+  Use~\eqref{E:mixture-input} twice. First, distant inputs
+  cannot win. After division by $d\ge1$ the right side is bounded,
+  whereas $c\min(d/T,N^{1/3})$ can be made larger by taking
+  both $d$ and $N$ large. Second, near time zero even
+  a fixed distance $\rho>0$ is too far. For $h\le\delta$
+  repeat the argument on $d\ge\rho$. Now the left side
+  after division is at least $c\min(\rho/\delta,N^{1/3})$.
+  Taking $\delta$ small and then $N$ large forces $d<\rho$.
+  If $\rho<1$ and $\omega_N$ is the modulus of continuity
+  of the input on $[-M-1,M+1]$, then
+  \[
+    -E_N(h)\le Y_N(h,y)-F_N(y)\le E_N(h)+\omega_N(\rho).
+  \]
+  The lower bound uses just the vertical trip. For the upper
+  bound we pay for the initial oscillation only over distance
+  $\rho$. Tightness of $A_N$ and the input profiles lets us
+  remove the restrictions on $u,A$ and send $\rho$ to zero.
+
+  Away from time zero, independence gives joint convergence
+  with the input. Apply the maximum on a fixed compact interval,
+  then enlarge it by~\eqref{E:mixture-input}. The input bound
+  passes by closed sets. The upper and vertical bounds in
+  \eqref{E:mixture-travel} pass on finite lists and then on
+  their countable dense union, with the quadratic penalty
+  alone. Thus the same restriction and initial estimate hold
+  in the limit. The comparisons include all corners defining
+  the interpolants. This proves the convergence assertions.
+  It also shows that two inputs on the same future with tight
+  linear bounds and an $o_{\mathbb P}(1)$ difference on each
+  compact interval give an $o_{\mathbb P}(1)$ difference on
+  each compact output box. Subtracting the two maxima costs
+  at most the largest input difference on the common interval.
+
+  \paragraph*{Exceptionally large slopes.}
+  To obtain moments when $A_N$ is large, take the first
+  integer $u\ge1$ for which the travel bounds hold on this
+  same record. If $u>m$ the bound at $m$ failed, an event
+  of probability at most $Ce^{-m}$.
+
+  When $A_N\le cN^{1/3}/2$ we have
+  \[
+    A_Nd-cd\min(d/h,N^{1/3})\le T A_N^2/(4c).
+  \]
+  On the quadratic part complete the square. On the linear
+  part the left side is nonpositive. For larger $A_N$ the
+  linear penalty alone may allow arbitrarily distant inputs.
+  Use the clocks themselves. Let $J_N$ be the greatest depth of a path
+  ending at any observed site by time $NT$. Counting with
+  skips throughout the interval gives
+  \[
+    \mathbb P\{J_N\ge l\}\le C_M(1+N^{2/3})\frac{(24NT)^l}{l!},
+    \qquad d\le 4J_N/N^{2/3}.
+  \]
+  Here $N^{1/3}<2A_N/c$, so the bound on $d$ gives
+  $A_Nd\le 8 A_N^2 J_N/(cN)$. Combining both cases with
+  the vertical lower bound yields
+  \begin{equation}\label{E:mixture-supremum}
+    \sup_{h\le T,\,|y|\le M}|Y_N(h,y)|
+    \le C_{T,M}\big\{(1+u)^k+(1+A_N^2)(1+J_N/N)\big\}.
+  \end{equation}
+  The factorial estimate beyond $C_TN$ bounds $J_N/N$ in all
+  moments for $N\ge1$. Use H\"older's inequality and take a
+  slightly larger box for the interpolants.
+
+  \paragraph*{A test at the origin.}
+  For $F_N$ obtained from $P$ we have
+  $\|F_N(x)-F_N(y)\|_q\le C_q\sqrt{|x-y|}$ by
+  \eqref{E:mixture-space}. On part of a mesh interval use the
+  fraction of the increment and split at the first and last
+  mesh points. On an interval of length $l$ the largest
+  neighbouring difference on the $b$th dyadic subdivision has
+  $L^q$ norm at most $C_q\sqrt l\,2^{-b(1/2-1/q)}$. Summing
+  for $q>2$ gives tightness on compact sets and an oscillation
+  bound $C_q\sqrt l$. On $2^{j-1}\le|x|\le2^j$, $j\ge1$,
+  divide the oscillation over $[-2^j,2^j]$ by $2^{j-1}$.
+  The resulting norms are summable in $j$. Together with
+  $[-1,1]$ and $F_N(0)=0$ this bounds all moments of $A_N$.
+
+  Vary the offer at zero as in the Stephens
+  draft~\cite[Proposition~20.2 and Theorem~32.1]{ballistic-kpz:26:draft}
+  and the conditional mean manuscript~\cite[Proposition~3.2,
+  Lemma~4.2 and Proposition~6.2]{fpp-fluctuations:26:conditional-mean}.
+  The extra offer at the pinned site turns the mean
+  maximum into a function whose derivative reads a joint
+  probability. Take $t=\lfloor N\rfloor$ in~\eqref{E:mixture-walk}.
+  Give zero the offer $zN^{1/3}$ and the sites nearest to
+  $x_iN^{2/3}$ the offers $-a_iN^{1/3}$ for a finite list
+  $(x_i,a_i)$. At a repeated site keep the largest offer. All sites
+  fit since $W_t\asymp t^{2/3}$. After division by $N^{1/3}$
+  the error tends to zero. On this mesh the Gaussian walk
+  divided by $N^{1/3}$ has exactly the law of a Brownian
+  motion $B$ of variance rate $D$ sampled at the mesh points.
+  By the moment bounds, every limit $F$ of the scaled
+  stationary inputs therefore satisfies
+  \[
+    \E\max\{z,\max_i(F(x_i)-a_i)\}
+    =\E\max\{z,\max_i(B(x_i)-a_i)\}.
+  \]
+  For any real $a$, the right derivative of $\max(z,a)$
+  at zero is one when $a\le0$ and zero otherwise.
+  The difference quotients lie in $[0,1]$, so we may take
+  the derivative inside each expectation. On the left we
+  get $\mathbb P\{F(x_i)\le a_i\text{ for all }i\}$,
+  including ties, and on the right the corresponding Brownian
+  probability. This determines the input law. Invariance
+  after repinning and the exact mean gain in
+  Lemma~\ref{L:mixture-units} pass by~\eqref{E:mixture-supremum}.
+  This proves Lemma~\ref{L:mixture-slice}.
+\end{proof}
+
+\subsection{Separate pieces of the same interval of time}\label{S:mixture-copies}
+
+Imagine watching two distant stretches of the pile during
+the same short interval of time. Can we give each stretch
+its own independent clocks and still see exactly the same
+payments nearby? We need this agreement whether the site
+in the stretch is the input or the output. The comparison
+will use as many as three stretches at once.
+
+\begin{lemma}\label{L:mixture-copies}
+  Put $r=h^{2/3}$ for $0<h\le1$. Take at most three closed
+  intervals $I_j$ of lengths at most $Mr$, including singletons,
+  whose enlargements by $Rr$ on each side are disjoint,
+  $M,R\ge1$. Couple $K$ to mutually independent copies $K^{(j)}$.
+  One can do this so that except with probability
+  $C(M+1)e^{-cR^c}$,
+  \begin{equation}\label{E:mixture-copies}
+    K(0,x;h,y)=K^{(j)}(0,x;h,y)
+    \quad\text{if }\ |x-y|\le\sqrt R\,r,\quad
+    x\in I_j\text{ or } y\in I_j,
+  \end{equation}
+  simultaneously for all these pairs and all $j$.
+\end{lemma}
+
+\begin{proof}
+  We follow the independent replacement in the proof of
+  Lemma~33.2 of the Stephens draft~\cite{ballistic-kpz:26:draft}
+  and Lemma~\ref{L:goe-local}. Each copy has the law of the
+  field. The copies are independent of each other, though
+  each shares clocks with the original. In units of $r$
+  allow $\sqrt R$ between the ends, $R/2$ for confinement
+  about a centre and $R$ for the enlargement, in that
+  order for large $R$.
+
+  Cover each $I_j$ by at most $M+2$ intervals of length $r$
+  centred in it. In lattice units let $T=Nh$. Each pair
+  in~\eqref{E:mixture-copies} has one end near a centre and
+  the other at most $\sqrt R\,T^{2/3}$ sites farther away.
+  Allowing for rounding, test both ends within
+  $(\sqrt R+2)T^{2/3}$ of that centre. Take $R$ large and then
+  $N$ large for fixed $h,M,R$. The velocity is
+  $O(\sqrt R\,T^{-1/3})$, within the quadratic region.
+  Thus Lemma~\ref{L:mixture-cost} with $u=R^{1/k}$ gives
+  a cost of at most $CT^{1/3}R$ for the full path.
+
+  Now suppose a winning path leaves the interval of radius
+  $RT^{2/3}/2$ about the centre. Cut it at an ordinary site
+  that far out, counting a decision at the cut just once.
+  Since $R/2-(\sqrt R+2)\ge R/4$ for large $R$, both portions
+  travel at least $RT^{2/3}/4$. Before subtracting the
+  error, the cost of a portion of duration $s$ is at least
+  \[
+    c\min(R^2 T^{4/3}/s,RT^{2/3})\ge c'R^2 T^{1/3}.
+  \]
+  Here $s\le T$ and $T^{1/3}\ge R$ for large $N$. Each
+  portion retains an original endpoint, so its spatial
+  logarithm is controlled even if the cut is very far out.
+  The error is at most
+  \[
+    C(1\vee s)^{1/3}
+    \big(u+\log(2+R)+\log(2+T/(1\vee s))\big)^k
+    \le C'T^{1/3}R .
+  \]
+  Indeed $(1+\log a)^k/a^{1/3}$ is bounded on $a\ge1$.
+  Thus leaving costs order $R^2 T^{1/3}$ against a budget of
+  order $R T^{1/3}$. This excludes departure in both directions.
+
+  In copy $j$ retain the marked clocks anchored in the enlarged
+  interval and supply fresh independent clocks elsewhere.
+  The retained sets of anchors are disjoint, so the copies
+  are mutually independent. All the anchors read
+  inside the smaller radius, including clocks deciding whether
+  a path must make a choice, are within four further sites.
+  For large $T$ they are retained. Apply confinement in both
+  the original and the assigned copy. The confined choices
+  and payments agree. Sum the exceptional probabilities and
+  increase the constant for bounded $R$. On a joint subsequence
+  independence of the copies passes to the limit. Pass the
+  closed equalities on finite lists of rounded pairs, including
+  isolated endpoints, then on a countable dense set. Continuity
+  proves Lemma~\ref{L:mixture-copies}.
+\end{proof}
+
+\subsection{Finding the two units}\label{S:mixture-drift}
+
+For a T that always points right we cannot appeal to
+left--right reflection of the field. How then can we
+rule out a linear term in the mean gain from a tilt?
+We can always start at the site where we want to finish.
+This gives the same lower bound at every slope. Over a
+long interval the bound will force the linear term to vanish.
+
+\begin{lemma}\label{L:mixture-current}
+  In the units of~\eqref{E:mixture-kernel}, from $B(x)+px$,
+  $p\in\mathbb R$, the output after pinning has the same law
+  as the input and
+  \begin{equation}\label{E:mixture-current}
+    \E\max_x\{B(x)+px+K(0,x;h,0)\}=h\Lambda p^2/2
+    \qquad(h>0).
+  \end{equation}
+  Here $\Lambda$ is the positive limit of $2^{-j}R_{2^j}$.
+  We have~\eqref{E:mixture-response-limit} with all the
+  derivative assertions following it. Moreover,
+  $\phi(q)=q^2/(2\Lambda)+o(q^2)$ and $g''(0)=\Lambda$.
+\end{lemma}
+
+\begin{proof}
+  We follow the tilt and convex dual arguments of the Stephens
+  draft~\cite[Lemmas~33.2--33.4 and Theorem~39.1]{ballistic-kpz:26:draft}
+  and the comparison in the conditional mean
+  manuscript~\cite[Propositions~5.1 and~6.2]{fpp-fluctuations:26:conditional-mean}.
+  We check the three hypotheses before Lemma~\ref{L:goe-current}.
+  The field is continuous and translation invariant by
+  Lemma~\ref{L:mixture-compact}, and Lemma~\ref{L:mixture-slice}
+  gives the pinned Brownian law. Equation~\eqref{E:mixture-strip}
+  gives both quadratic bounds since $\Phi(z)\asymp z^2$.
+  Use Lemma~\ref{L:mixture-copies} for the third hypothesis,
+  drawing $B$ independently of all copies. Independent steps
+  compose for every duration. Thus Lemma~\ref{L:goe-tilt}
+  gives the pinned output law at slope $p$ and writes the
+  left side of~\eqref{E:mixture-current} as $hj(p)$, with
+  $j(0)=0$. The current is the random gain at one site.
+  We find its mean per unit time $j(p)$ by varying $h$.
+
+  \paragraph*{Short times determine the degree.}
+  Take $l=\sqrt h$. This leaves room for travel on the
+  scale $h^{2/3}$ and makes the error from the expansion
+  below $o(h)$. Restrict the maximum to $[-l,l]$.
+  Since $l/h^{2/3}=h^{-1/6}$, the error in mean
+  is $O(h^b)$ for every $b>0$ on bounded slope intervals by
+  Lemma~\ref{L:goe-current}. Write $U$ for the restricted
+  maximum at zero slope. We have $\|U\|_2\le Ch^{1/3}$.
+  Changing the drift on the interval gives
+  \[
+    hj(p)=\E[U\exp(\omega Z_*-\omega^2/2)]+O(h^b),
+    \quad Z_*=\frac{B(l)-B(-l)}{\sqrt{2Dl}},\quad
+    \omega=p\sqrt{2l/D}.
+  \]
+  Here $Z_*$ is standard normal. Keep the first three terms
+  $1+\omega Z_*+\omega^2(Z_*^2-1)/2$ of the exponential.
+  They give a polynomial in $p$ of degree at most two after
+  multiplication by $U$ and averaging. On a bounded slope
+  interval the discarded part has $L^2$ norm $O(l^{3/2})$
+  by Gaussian exponential moments. Its contribution to the
+  mean is therefore at most $Ch^{1/3}l^{3/2}=Ch^{13/12}$
+  by Cauchy--Schwarz. Divide by $h$ and choose $b>1$.
+  The resulting polynomials converge locally uniformly to
+  $j$, which must itself have degree at most two.
+
+  \paragraph*{Long times remove the linear term.}
+  Choose $x=0$ in the maximum. We lose the term $px$
+  altogether, and $B(0)=0$. By~\eqref{E:mixture-strip},
+  \[
+    j(p)\ge h^{-1}\E K(0,0;h,0)\ge-Ch^{-2/3}.
+  \]
+  Send $h$ to infinity. The polynomial is nonnegative on
+  the whole line and vanishes at zero. Thus $j'(0)=0$.
+
+  \paragraph*{One moving time determines the coefficient.}
+  Suppose, for example, that $N=3\cdot2^k$. The age $N$
+  is between two powers of two, but at scaled time $4/3$
+  we reach $2^{k+2}$. At that age we already know the limit
+  of the response divided by the age.
+
+  On our chosen subsequence take first
+  $b_N=2^{\lceil\log_2 N\rceil}/N\to b$, then $b_N=b=1$.
+  The first choice will identify $j''(0)$, the second will
+  give convergence at the original ages. In both cases put
+  \[
+    V_N(p)=\max_{x\in N^{-2/3}\Z}
+    \{B(x)+px+K_N(0,x;b_N,0)\},\qquad
+    \Psi_N(p)=\E V_N(p).
+  \]
+  Use the subscript $L$ for restriction to $[-L,L]$, $L\ge1$.
+  Uniformly for $|p|\le A$, for all large $N$ and in the
+  limit,
+  \begin{equation}\label{E:mixture-cutoff}
+    \|V_N(p)\|_4+\|V_{N,L}(p)\|_4\le C_A,\qquad
+    \|V_N(p)-V_{N,L}(p)\|_2\le C_A e^{-c_A L^c}.
+  \end{equation}
+  Indeed on $2^i\le|x|\le2^{i+1}$, $i\ge0$, the Brownian
+  maximum in absolute value is at most
+  $C2^{i/2}\sqrt{u+i+1}$ except on events of total probability
+  at most $Ce^{-u}$.
+  This is at most $2|x|+C'(1+u)$. On $[-1,1]$ use
+  $C\sqrt{1+u}$. For $|x|$ and $N$ large depending only on
+  $A$, the penalty in~\eqref{E:mixture-travel} exceeds
+  $(A+3)|x|$. Thus after paying for the walk and for $px$,
+  we still lose at least $|x|$ apart from the error.
+  Comparing with the origin bounds both absolute maxima
+  and the farthest maximizing distance by $C_A(1+u)^k$.
+  Integrating gives the fourth moments. A restriction can
+  change the maximum only when a winner lies beyond $L$,
+  so H\"older's inequality gives the second bound
+  in~\eqref{E:mixture-cutoff}. For the limit
+  use~\eqref{E:mixture-strip}.
+
+  \paragraph*{Can we pass two derivatives to the limit?}
+  A small error in a mean need not have small derivatives.
+  Two truncations let us differentiate a small difference
+  on a finite interval. For $\Psi_{N,2L}-\Psi_{N,L}$ use
+  the \emph{same} change of Brownian drift in both terms.
+  For $p\mapsto p+q$ on $[-2L,2L]$ the density is
+  \[
+    \exp\{q(B(2L)-B(-2L))/D-2Lq^2/D\}.
+  \]
+  The smaller maximum reads only the middle interval,
+  so this also changes its drift correctly. The $i$th
+  derivative of the density at zero has $L^2$ norm
+  $C_{i,D}L^{i/2}$. The density formula follows first on
+  partitions containing the two ends, then on dense partitions.
+  Gaussian exponential moments justify differentiation at
+  fixed $L$. We can now multiply each density derivative by
+  the \emph{difference} of the maxima. By Cauchy--Schwarz
+  and~\eqref{E:mixture-cutoff} the cost is at most
+  $C_{i,A}L^{i/2}e^{-c_A L^c}$, summable over doublings of $L$.
+
+  On a fixed interval, compact convergence jointly with the
+  Brownian path gives convergence of the differentiated
+  expectations by uniform integrability. The next derivative
+  gives local uniformity. Summing the errors just bounded
+  proves $\Psi_N\to b j$ with every
+  fixed number of derivatives.
+
+  On the mesh $x=iN^{-2/3}$, $B(x)$ has the law of
+  $N^{-1/3}Z_i$. The outside factor $N^{-1/3}$ converts
+  heights. Since $px=N^{-1/3}(pN^{-1/3})i$, each
+  differentiation in $p$ gives another $N^{-1/3}$. Thus
+  \begin{equation}\label{E:mixture-bridge}
+    \Psi_N(p)=N^{-1/3}\{M_{Nb_N}(pN^{-1/3})-vNb_N\},
+    \qquad \Psi_N''(0)=R_{Nb_N}/N .
+  \end{equation}
+  At the moving time,
+  \[
+    \frac{R_{Nb_N}}{N}=b_N\,\frac{R_{Nb_N}}{Nb_N}
+    \longrightarrow b\Lambda .
+  \]
+  The same left-hand side converges to $b j''(0)$,
+  so $j''(0)=\Lambda$.
+  Since $j(0)=j'(0)=0$, this determines $j$ completely.
+  Now take $b_N=1$. Every initial sequence of positive real
+  $N$ tending to infinity has a subsequence giving the same
+  limit with derivatives. This proves~\eqref{E:mixture-response-limit}
+  through real times. For a positive integer $t$, take $s=2^i t$
+  in~\eqref{E:mixture-double}. Dividing by $2s$ and using
+  $B_s^3\asymp s$ gives
+  \[
+    \left|\frac{R_{2s}}{2s}-\frac{R_s}{s}\right|
+    \le C(2^i t)^{-\xi}
+  \]
+  for large $t$. Summing over $i\ge0$ gives the stated
+  error $O(t^{-\xi})$.
+
+  \paragraph*{Returning to a straight line.}
+  We know the response of a walk with drift. We still
+  need the speed $g$ of a deterministic line. Recall that
+  $\phi$ is the dual of $g-g(0)$, $\phi_*$ its continuation
+  from near zero and $\Phi$ a limit of rescaled copies of
+  $\phi$. We read $\Phi$ from $j$ by taking long times. As in
+  Proposition~\ref{P:goe-small-slopes} put
+  \[
+    Z_h=\sup_x\big(|K(0,x;h,0)+h\Phi(x/h)|
+    -\epsilon h\Phi(x/h)\big)_+,\qquad
+    J_h=\sup_x\big(|B(x)|-\eta x^2/h\big).
+  \]
+  We have $\E Z_h\le C_\epsilon h^{1/3}$ and
+  $\E J_h=C_D(h/\eta)^{1/3}$ by~\eqref{E:mixture-strip} and
+  Brownian scaling. The Gaussian maximum bound on
+  $k\le|x|\le k+1$ at threshold $k^2+z$ is summable in
+  $k\ge0$ and integrable in $z\ge0$ after summation.
+  To bound $j(p)$ below, try the deterministic site $hz$.
+  Its Brownian height has mean zero. For the upper bound
+  the winning site depends on the walk, so use
+  $B(x)\le\eta x^2/h+J_h$ at all sites. Dividing by $h$ gives
+  \[
+    \begin{aligned}
+      j(p)&\ge\sup_z\{pz-(1+\epsilon)\Phi(z)\}-\E Z_h/h,\\
+      j(p)&\le\sup_z\{pz-(1-\epsilon)\Phi(z)+\eta z^2\}
+      +\E(Z_h+J_h)/h.
+    \end{aligned}
+  \]
+  For $\eta<c/4$ the quadratic bound on $\Phi$ keeps the
+  optimizers bounded uniformly. Send $h$ to infinity and
+  then both tolerances to zero. Thus $\Phi^*(p)=\Lambda p^2/2$,
+  so $\Phi(q)=q^2/(2\Lambda)$ along every subsequence.
+  In $N^{2/3}\phi(N^{-1/3}z)$ take $N=|q|^{-3}$ and
+  $z=\operatorname{sgn}q$. The expression becomes
+  $\phi(q)/q^2$, so it tends to $1/(2\Lambda)$ as $q\to0$.
+
+  Finally take a subgradient $w$ of $\kappa$ at $z$.
+  The chord slopes to $0$ and $2z$ bound $w$ between them,
+  giving $|w|=O(|z|)$. Equality in the duality formula and
+  completion of the square give
+  \[
+    \kappa(z)=zw-\phi(w)
+    =\frac{\Lambda z^2}{2}-\frac{(w-\Lambda z)^2}{2\Lambda}
+    +o(z^2).
+  \]
+  Testing the dual at $\Lambda z$ bounds $\kappa(z)$ below
+  by $\Lambda z^2/2+o(z^2)$. Hence $w=\Lambda z+o(|z|)$.
+  Since $g$ is $C^1$ near zero, this gives its ordinary
+  second derivative and proves Lemma~\ref{L:mixture-current}.
+\end{proof}
+
+\subsection{One experiment at several times}\label{S:mixture-process}
+
+Consider two experiments. In the first we start with one
+pile and read several columns at several times. In the
+second we start with two piles and drop the same pieces
+on both. We identify the limit for the first experiment
+only. We must replace about $1/h$ steps of length $h$ by
+reference steps. Thus we want the error per step to be
+$o(h)$.
+
+\begin{proof}[\proofmark{mixture-profile}Conclusion of
+  Theorem~\ref{T:mixture-pair} and
+  Propositions~\ref{P:mixture-profile}, \ref{P:mixture-reflect}
+  and~\ref{P:mixture-turn}]
+  Use~\eqref{E:mixture-units} and $\ell=2\sigma^2/D$.
+  Put
+  $\widehat K(s,x;t,y)=K(s,\ell x;t,\ell y)/\sigma$.
+  The spatial change multiplies the Brownian variance by
+  $\ell$ and dividing heights by $\sigma$ divides that
+  variance by $\sigma^2$. A slope $p$ in the new units
+  corresponds to $\sigma p/\ell$ in the old. Thus the two
+  normalizations are
+  \[
+    D\ell/\sigma^2=2,\qquad
+    \sigma^{-1}j(\sigma p/\ell)
+    =\Lambda\sigma p^2/(2\ell^2)=p^2/4.
+  \]
+  In~\eqref{E:mixture-strip} a bounded number of old
+  intervals covers one new interval. In~\eqref{E:mixture-copies}
+  use $\max(1,\ell M)$ and $\ell R$ for large $R$. Since
+  $\ell R^{1/4}\le(\ell R)^{1/2}$ eventually, agreement holds
+  up to $R^{1/4}h^{2/3}$, adjusting the constant for bounded $R$.
+
+  \paragraph*{Which step goes backwards?}
+  Use the geometric reference of Section~\ref{S:geo-proof}.
+  Lemmas~\ref{L:geo-limit}, \ref{L:geo-compose}
+  and~\ref{L:geo-agree} give the continuous reference steps,
+  composition and agreement in both directions.
+  Lemma~\ref{L:geo-brownian} gives the pair of Brownian
+  profiles with their relative level and mean current $hp^2/4$.
+  We use this pair when the \emph{reference} runs backwards.
+  For the mixture we need only the forward Brownian law and
+  mean current, which we just obtained. The reason for this
+  division of work will appear in~\eqref{E:mixture-telescope}.
+  We can move the reference step to the other side of an
+  inner product and leave the mixture running forwards.
+
+  On an input $H$, $P_hF(H)$ is the expected value of the
+  test $F$ after the mixture acts for time $h$, and $Q_hF(H)$
+  is the corresponding expectation for the reference. Use
+  the space and measure in~\eqref{E:profile-space}, namely
+  \[
+    \mathcal X=\{F\in C(\mathbb R): F(x)/(1+x^2)\to0
+    \text{ as } |x|\to\infty\},\qquad
+    \mu=\int_{\mathbb R}\operatorname{law}(B_2+c)\,dc,
+  \]
+  with the weighted supremum norm and $B_2$ pinned Brownian
+  motion of variance rate two. Integrating over all constants
+  $c$ restores the level discarded by pinning. Both forward
+  actions take
+  $\mathcal X$ to itself. The strip bounds on successive unit
+  intervals with a logarithmic allowance confine the maxima
+  on every compact output interval. Countable suprema give
+  measurability. The proof of the first two assertions of
+  Lemma~\ref{L:goe-adjoint} works here too. It uses the three
+  hypotheses before Lemma~\ref{L:goe-current}, composition
+  and the Brownian laws just verified. In particular we have
+  dyadic composition up to duration one, strong continuity
+  and contraction on $L^2(\mu)$, and continuity in the input
+  for bounded continuous cylinder tests.
+
+  For slopes of absolute value at most one, the two forward
+  currents have $L^2$ norms $O(h^{1/3})$ by
+  Lemma~\ref{L:goe-current}, also after restricting to windows
+  containing the interval of radius $h^{2/3}$ at the output.
+  On at most three separated intervals use the maximizing
+  distance bound there and the independent copies above.
+  Cover with $O(M+1)$ intervals of length $h^{2/3}$. Except
+  with probability $C(M+1)e^{-cR^c}$, all maximizing sites
+  for the original and assigned copy are within
+  $R^{1/4}h^{2/3}$. Hence the outputs agree as functions
+  with those read in the enlarged windows on independent
+  copies of the clocks, all independent of $B_2$. The same
+  argument applies to the reverse reference action. Thus
+  Lemma~\ref{L:goe-gap} compares the joint law of the
+  Brownian input on the left of a gap of length $h^{3/5}$
+  and the output on its right, including the level at the
+  right edge relative to the input at the left edge.
+
+  \paragraph*{One maximum keeps all the thresholds.}
+  We follow the Stephens draft~\cite[Lemmas~34.1, 35.1, 35.3,
+  Propositions~35.2, 36.1 and Theorem~40.1]{ballistic-kpz:26:draft}
+  in the form of Lemma~\ref{L:goe-step} and
+  Proposition~\ref{P:goe-profile-law}. For dyadic $0<b\le1$
+  fix a nonempty finite list $(y_i,a_i)$. Take a Lipschitz
+  $\psi$ of compact support and put
+  \[
+    F(H)=\psi\left(\max_i\{H(y_i)-a_i\}\right).
+  \]
+  The largest excess is at most zero exactly when all the
+  thresholds hold. Also, adding a constant to $H$ adds it
+  to the largest excess. Integration in this common constant
+  gives $\|F\|_{L^2(\mu)}=\|\psi\|_{L^2(\mathbb R)}$.
+  Take a compactly supported Lipschitz test on finitely many
+  rational evaluations and let $\bar g$ denote its average
+  under a common spatial shift uniform on $[0,1/j]$.
+  Read the time intervals from left to right. Only the
+  middle step differs in the two experiments.
+  \begin{center}
+  \begin{tikzpicture}[x=.97cm,y=.74cm,font=\small,ink]
+    \fill[sea!12] (0,0) rectangle (4.7,1);
+    \fill[clay!15] (4.7,0) rectangle (7.6,1);
+    \draw (0,0) rectangle (12,1);
+    \draw (4.7,0)--(4.7,1) (7.6,0)--(7.6,1);
+    \node at (2.35,.5) {Reference $Q_s$};
+    \node at (6.15,.5) {$P_h$ or $Q_h$};
+    \node at (9.8,.5) {Mixture $P_t$};
+    \draw[->] (12,.5)--(12.7,.5) node[right] {$F$};
+    \foreach \x/\l in {0/0,4.7/s,7.6/{s+h},12/b}{
+    \node[below] at (\x,0) {$\l$};
+    }
+  \end{tikzpicture}
+  \end{center}
+  For $s+h+t=b$ and $s,t\ge\epsilon>0$ the proof
+  of~\eqref{E:goe-profile-step} gives
+  \begin{equation}\label{E:mixture-telescope}
+    \big|\langle\bar g,Q_s(P_h-Q_h)P_t F\rangle_\mu\big|
+    \le C h^{11/10}(1+|\log h|)^C .
+  \end{equation}
+  Why does the argument for one output work for a list?
+  Given the last interval, all the sites in the list use
+  one kernel. Thus for any profile $H$ at its start,
+  \[
+    \max_i\{\max_x(H(x)+\widehat K(0,x;t,y_i))-a_i\}
+    =\max_x\{H(x)+U(x)\},
+  \]
+  where $U(x)=\max_i\{\widehat K(0,x;t,y_i)-a_i\}$.
+  The interval removal and Brownian translation estimates
+  still involve just one maximizer of $H+U$. Moving $Q_s$
+  across the inner product puts $Q_s^*$ on the first test
+  $\bar g$. Only this reference step acts backwards.
+  The clocks and paths keep their original order.
+
+  For fixed dyadic $0<\epsilon<b/2$ let $h=(b-2\epsilon)/2^k$,
+  $s=\epsilon+ih$ and $t=b-s-h$ for $0\le i<2^k$.
+  Replacing an interval of length $h$ at a time, sum
+  \[
+    Q_sP_{b-s}-Q_{s+h}P_t=Q_s(P_h-Q_h)P_t.
+  \]
+  Only $Q_\epsilon P_{b-\epsilon}-Q_{b-\epsilon}P_\epsilon$
+  remains on the left. There are fewer than $1/h$ terms,
+  so the bound from~\eqref{E:mixture-telescope} is
+  $O(h^{1/10}(1+|\log h|)^C)$, which tends to zero.
+  Send $\epsilon$ to zero and $j$ to infinity by
+  strong continuity and the translation argument of
+  Proposition~\ref{P:goe-compare}. The difference $(P_b-Q_b)F$
+  integrates to zero against every such test.
+
+  \paragraph*{From tests to an arbitrary input.}
+  So far the equality is tested against $\mu$. We want it
+  even at a single prescribed profile in $\mathcal X$.
+  Take a Lipschitz cutoff of the weighted distance to that
+  profile, supported in a ball and positive on the smaller
+  concentric ball of half the radius. Compute the distance
+  first on finitely many rational sites including zero.
+  These are allowed tests, and the bound at zero confines
+  the vertical level to a bounded interval. Thus we can let
+  the finite sets of sites increase to a dense set by dominated convergence.
+  Every ball has positive $\mu$-measure by the Brownian support
+  argument of Proposition~\ref{P:goe-profile-law}. Divide by
+  the cutoff mass and shrink the ball. Continuity gives equality
+  at the prescribed input. Varying $\psi$ determines the
+  distribution of the largest excess. Its distribution function
+  at zero reads all thresholds at once.
+
+  \paragraph*{The observation times.}
+  At a deterministic observation time retain the entire
+  profile, including its height at zero. By composition
+  the next profile is obtained by an independent step.
+  Indeed the composition identity holds for all endpoints
+  together and the two suprema can be interchanged. Condition
+  on the retained profile and apply the equality for
+  deterministic inputs. Iterating gives~\eqref{E:mixture-step}
+  on every finite dyadic grid, subdividing gaps longer than
+  one. A countable dense set of sites and times determines
+  the law on continuous functions. Thus all subsequences give
+  the same limit for one initial profile at a time.
+  Lemma~\ref{L:mixture-slice} gives the convergence
+  including time zero, and~\eqref{E:mixture-supremum} gives
+  the moment assertions by uniform integrability.
+
+  Finally, from a flat initial profile the height at the
+  origin at time one has law
+  $4^{-1/3}X_{\rm GOE}$ by Proposition~\ref{P:geo-flat-law}.
+  This step uses Borodin, Ferrari and Pr\"ahofer~\cite[Theorem~2.2,
+  Theorem~2.5 in the arXiv version]{borodin.ferrari.ea:07:fluctuations}
+  and Ferrari and Spohn~\cite[Proposition~1, (16)]{ferrari.spohn:05:determinantal}.
+  Take $N=t$ from the flat start and use
+  $\sigma^2 4^{-2/3}=(\Lambda D^2/8)^{2/3}$.
+  This completes Theorem~\ref{T:mixture-pair} and
+  Propositions~\ref{P:mixture-profile}, \ref{P:mixture-reflect}
+  and~\ref{P:mixture-turn}.
+\end{proof}

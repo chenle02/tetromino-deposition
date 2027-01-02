@@ -1,0 +1,319 @@
+\section{The response at a moving column}\label{S:mixture-current}
+
+The exchange gave one number for all real offers on a
+list of sites. We now compare two ages. To use the same
+number in both comparisons, we must keep the same variance
+for the Gaussian walk. There is a second difficulty. A
+path ending at zero may spend most of its time very far
+from zero, and a path that stays at zero may even miss the
+range we have kept. We shall centre a tube on the moving
+column and specify what to do if the tube contains no path.
+
+For the comparison of maxima and the calculation with a
+drift we follow the conditional mean
+manuscript~\cite[Sections~5--7]{fpp-fluctuations:26:conditional-mean}
+and the Stephens draft~\cite[Theorem~39.1 and Sections~31--33]{ballistic-kpz:26:draft}.
+Use the compact sets of Section~\ref{S:mixture-frame}.
+Write $P(i)=P^q(i)-qi$ for the pinned stationary input
+with its slope removed. For a two-sided centred Gaussian
+walk $Z$, pinned at zero, of increment variance $D$ and
+independent of the arrivals put
+\begin{equation}\label{E:mixture-shift-current}
+  M_t(p)=\E\max_i\{Z_i+Q_{0,t}(i,0)+(q+p)i\},
+  \qquad R_t=M_t''(0).
+\end{equation}
+In this section $Q$ includes the centring of the additive
+stream when required. The notation agrees with
+\eqref{E:mixture-response-limit} at $q=0$ in physical
+time.
+
+At slope zero and for an even speed
+Lemma~\ref{L:mixture-response} says that, for large $t$,
+\[
+  R_t\asymp B_t^3,\qquad
+  |R_{2t}-2R_t|\le C t^{-\xi} B_t^3 .
+\]
+We now prove these bounds at every slope of our compact sets,
+in physical time and at positive mesh on the interaction
+clock. They give $B_t^3\asymp t$. We use the result first in
+Section~\ref{S:mixture-finite}.
+
+We keep the order of the older proof. The exchange gives the
+variance $D$ per step of the stationary profile, and we
+replace this profile by a Gaussian walk. For the walk the
+response is, up to the factor $D^2$, a covariance of the gain
+at one column with the square of an increment. We compare the
+ages $t$ and $2t$ by three tubes of paths with separate
+clocks. What changes is the centre of each tube, and we use
+integer coordinates that move with it.
+
+Here $R_t$ is a second derivative and not the centred score of
+a path. We write $G$ for a gain.
+
+\begin{proposition}\label{P:mixture-shift-current}
+  For physical time and for positive mesh on the interaction
+  clock there are $D,\Lambda_*$ bounded above and away from
+  zero, and $\eta>0$ uniform on the given compact sets,
+  such that for integers $m\ge1$ and large $t$,
+  \begin{equation}\label{E:mixture-shift-rate}
+    \begin{gathered}
+      |m^{-1}\E P(m)^2-D|\le C m^{-\eta},\\
+      B_t^3\asymp t,\qquad
+      \kappa_q(p)\asymp p^2\quad (|p|\le p_0),\\
+      |R_t/t-\Lambda_*|\le C t^{-\eta}
+      \qquad(t=2^j,\ j\ \text{integral}).
+    \end{gathered}
+  \end{equation}
+  Use this $D$ in~\eqref{E:mixture-shift-current}.
+  The comparison~\eqref{E:mixture-walk} holds for the
+  present $P,Z,B_t,W_t$ with uniform positive exponents.
+\end{proposition}
+
+\begin{proof}
+  First subtract two tests at the same right site.
+  Use Lemma~\ref{L:mixture-exchange} in the form just
+  proved. At $m$ take $s=\sqrt m/K_q(1/\sqrt m)$ so
+  $W_s=m$. Use $n,N,j_0$ from the proof of
+  Lemma~\ref{L:mixture-mixed}. With $F=F_N^q$ and
+  $M_A=\max_{i\in A}(F(i)+f_i)$,
+  \[
+    x_j(\{0\})-x_j(A)=\E[(M_A-F(0))(F(j+1)-F(j))].
+  \]
+  Indeed all terms refer to the same detrended field and
+  the pure squares cancel. Lemma~\ref{L:mixture-space-upper}
+  gives the oscillation bound in every fixed norm, and
+  \eqref{E:mixture-close} gives the first norm error
+  $Cm/B_N$ for repinning on $[-m,m]$. Thus exactly the
+  summation and interpolation after~\eqref{E:mixture-subtract}
+  give~\eqref{E:mixture-mixed} with $\alpha_0$ in place
+  of $\beta$ in that proof. The almost additive calculation
+  with $V(i)=\E P(i)^2$ at the start of the proof of
+  Lemma~\ref{L:mixture-walk} gives the first assertion,
+  using~\eqref{E:mixture-space-lower} for its lower bound.
+
+  \paragraph*{Exact coordinates on two consecutive intervals.}
+  Use backward ages and $k(a)=\lfloor da+\omega\rfloor$
+  with a fixed phase. With $i'=i+k(b)$ and $y'=y+k(a)$
+  at ages $b>a$, write
+  \begin{equation}\label{E:mixture-slab-operator}
+    \begin{aligned}
+      (\mathcal T_{a,b}X)_y
+      &=\max_i\{ X_i+Q_{a,b}(i',y')+q(i'-y')\}-(b-a)v,\\
+      G_{a,b}(y;X)&=(\mathcal T_{a,b}X)_y-X_y .
+    \end{aligned}
+  \end{equation}
+  Here the time arguments of $Q$ denote the slab between
+  these ages. Both shifts are inside the tilt. At a common
+  boundary the same index occurs in the two factors, giving
+  $\mathcal T_{a,b}\mathcal T_{b,c}=\mathcal T_{a,c}$.
+  Applying the operator to $P$ preserves its increment law,
+  with mean gain zero. Indeed shifting the input origin
+  drops a common level of mean zero and the two deterministic
+  slope terms cancel the physical levels at the ends.
+  With input $Z_i+p i$ the mean at output zero is
+  \[
+    M_{b-a}(p)-(b-a)v+p(k(a)-k(b)).
+  \]
+  Thus the second derivative is the same for every phase.
+
+  \paragraph*{Averages of squares.}
+  We check~\eqref{E:mixture-squares} for the same
+  $l,m,s$ as in Lemma~\ref{L:mixture-walk}. Here $s$
+  is an integer with $W_s\asymp l m^{1/4}$. On any
+  prescribed $m$ consecutive intervals of $l$ bonds use
+  the stationary output and the output from the line on
+  the same clocks. By~\eqref{E:mixture-close} the
+  normalized increments differ in first norm by at most
+  $C\sqrt l/B_s$. The eighth norms are bounded by
+  Lemma~\ref{L:mixture-space-upper}. Interpolation gives
+  the same $C m^{-1/56}$ bound in second norm on the
+  difference of squares.
+
+  Confine the line searches to moving tubes of radius
+  $r=\lfloor l\sqrt m/8\rfloor$. Use the actual centred
+  maximum if a path exists and zero otherwise. An exit
+  of a winner has overshoot at most six sites. Extend its
+  incoming piece by a physical stay to the next integer
+  forward time, using an extra independent interval if
+  necessary. At each such time there are only $C(1+|d|)$
+  possible boundary sites. The cost of this extension has
+  exponential tails by Lemma~\ref{L:mixture-short} on one
+  unit. Thus a departure forces one of the following to
+  be at least $c r/B_s$: the negative part of the centred
+  height, an extended line height above its mean speed
+  line, the cost of the extension, or the positive part
+  of $R+|Z'|/(2B_s)$ on the outgoing piece, where $Z'$
+  denotes its centred displacement. Indeed its displacement
+  has magnitude at least $r-2$, and the two scores add
+  after subtraction of the extension. By
+  \eqref{E:mixture-frame-free} the resulting probability
+  is at most
+  \[
+    C(1+s)\exp(-c r/W_s)\le C(1+s)e^{-c' m^{1/4}} .
+  \]
+  All scores have polynomial moments by
+  Lemma~\ref{L:mixture-short}. The moving tubes include a
+  collar of four sites for their clocks. The dependency
+  range of their squared increments is at most
+  $2+\sqrt m/4$ increments, so the variance of the average
+  after confinement is $O(m^{-1/2})$. This proves
+  \eqref{E:mixture-squares} for this profile. The remaining
+  calculation in Lemma~\ref{L:mixture-walk} uses only
+  this bound,~\eqref{E:mixture-mixed}, spatial upper moments
+  and the lower power for $B_t$. Hence it proves the
+  asserted comparison of maxima.
+
+  \paragraph*{Localization of gains.}
+  Use $X=P,Z$ and $b-a\le2t+1$, $B=B_t,W=W_t$.
+  For the input restriction~\eqref{E:mixture-local}
+  the rings of sites now have centre $y$ in integer
+  moving coordinates. The error in $i-y$ as displacement
+  is at most two. Use~\eqref{E:mixture-frame-free} for the
+  line height and the penalty on each such ring, and
+  Lemma~\ref{L:mixture-space-upper} or the Gaussian
+  increment bound for the input. The annulus sum in
+  Lemma~\ref{L:mixture-response} gives all the same bounds.
+  If $m\ge c_0 t^\epsilon$, a departure from a moving tube
+  of radius $mW$ gives, by the integer extension above,
+  \[
+    G_{a,b}(y;X)
+    \le X_x-X_y+G_{a',b}(x;X)+K+C B K'-cmB .
+  \]
+  Here $a'$ corresponds to the extended endpoint, $x$
+  lies at distance $mW+O(1+|d|)$ from $y$, and $K,K'$
+  have uniform exponential tails at fixed possible endpoints.
+  Use duration at most $2t$ before extension. The first
+  term has norm $C_p\sqrt m B$ at each order $p\ge1$
+  and the second norm at most $C_p B$ at that order.
+  The union over $O(1+t)$ possibilities gives an error
+  smaller than every inverse power of $t$. A nonempty
+  confined search uses its centred gain, an empty one
+  zero. At the polynomial radii used below the moment
+  loss on the exceptional set is negligible at each
+  fixed order.
+
+  \paragraph*{How much the mean bends.}
+  Fix $b-a=t$. For the successive differences of
+  restricted maxima start the radii at
+  $1+|k(b)-k(a)|$. The vertical path from the physical
+  column is then present. For this fixed $t$, reaching
+  distance $l$ in physical coordinates requires depth
+  $\lceil l/4\rceil$ in the spreads. The factorial bound
+  of Lemma~\ref{L:mixture-short} and the polynomial fourth
+  norms of the maxima therefore give exactly the summability
+  through two derivatives used for~\eqref{E:mixture-covariance}.
+  Write $\Gamma=G_{a,b}(0;Z)$, $\Delta_r Z=Z_r-Z_{-r}$.
+  The term linear in $p$ drops out, leaving
+  \[
+    D^2 R_t=\lim_{r\to\infty}
+    \operatorname{Cov}\big(\Gamma,(\Delta_r Z)^2\big).
+  \]
+  To estimate the error at \emph{any} integer $r\ge W$,
+  use the restricted gain with a floor $-Br/W$, also on
+  an empty search. The second norm of the loss is
+  $O_J(B(r/W)^{-J})$ for all $J$ by the input estimate.
+  This variable is independent of the exterior walk increments.
+  The sum over doublings in~\eqref{E:mixture-cov-error}
+  gives the same error there, and in particular $R_t\le CB^3$.
+
+  In the other direction take the two paths
+  of~\eqref{E:mixture-frame-excursion} from $k(a)$ on
+  the same arrivals. With probability at least $c$,
+  in relative integer coordinates at age $b$ they satisfy
+  \[
+    i_2-i_1\ge c W,\qquad
+    |i_j|\le C W,\qquad
+    Q_{a,b}(i'_j,k(a))+q(i'_j-k(a))\ge tv-C B.
+  \]
+  Indeed the mean separation is at least $c_1W$ and its
+  second norm at most $C_1 W$. Use Cauchy--Schwarz above
+  half the former bound and then the exponential estimates,
+  allowing a rounding error of two sites. In the proof of
+  Lemma~\ref{L:mixture-response} use these priced scores
+  in $a_i$ and use $Z$ in relative coordinates. The normal
+  variable $U$ is still independent of the residuals given
+  the arrivals and the choices, with variance $D/s$ for
+  $s=(i_2-i_1)/W$. The same increase of the mean winning
+  position gives $BR_t/W^2\ge c$. Hence $R_t\asymp B^3$.
+
+  \paragraph*{Three tubes.}
+  Put $Y=\mathcal T_{t,2t}Z$ and $Y^\circ=Y-Y_0$.
+  The comparison~\eqref{E:mixture-walk} holds also
+  between $Y^\circ$ and a fresh walk on
+  $[-t^{\nu_0}W,t^{\nu_0}W]$, $0<\nu_0<\nu$. Indeed
+  restrict inputs to twice this interval and compare the
+  maximum of the outputs, and separately the output at zero,
+  for inputs $Z,P$. Given the slab these are again maxima
+  with real offers. Repinning the output from $P$ gives
+  its original law. Apply the comparison again to that law.
+
+  Here and in the next comparison insert among the input
+  offers one at zero which gives a centred output of
+  $-10(1+|v|)t$ for a pinned input. Do this for each
+  requested output before adding its own offer. This rule
+  works even when an input list is empty. To see the cost,
+  the unrestricted centred gains have norms $O_p(B)$
+  at every order, also for a second step from $Y^\circ$
+  at zero, since that gain is a difference of two such
+  gains. The input levels $P_i$ and $Z_i$ in the smaller
+  interval have norms $O_p(t^{\nu_0/2}B)$. Take $\nu_0$
+  small. A change of the maximum at any specified output
+  requires either a gain below the floor after adding
+  its input level, or exit from the enlarged interval.
+  Both probabilities are smaller than every power of $1/t$.
+  The error in a maximum with arbitrary offers is bounded
+  by the largest error before their addition. The polynomial
+  count of sites and the gain bounds still give a negligible
+  error.
+
+  Take $0<\epsilon<\nu_0$ with $5\epsilon<\eta$ for
+  the exponent of~\eqref{E:mixture-walk},
+  $r=\lceil t^\epsilon W\rceil$. Now
+  \[
+    G=G_{0,2t}(0;Z)-G_{t,2t}(0;Z),\qquad
+    J=G_{t,2t}(r;Z)-G_{t,2t}(-r;Z),\qquad
+    \Delta_rY=\Delta_rZ+J.
+  \]
+  Confine to the tubes of radius $\lfloor r/8\rfloor$
+  about the three moving sites. The intervals supporting
+  their clocks are disjoint at every common age. With $U_0$
+  the increment between $\pm\lfloor r/2\rfloor$ and
+  $V_0=\Delta_rZ-U_0$, the confined $G$ is independent
+  of $(V_0,J)$, and $(G,U_0)$ of $J$. Translation gives
+  $\E J=0$ even after confinement. Thus the replacement
+  of $(\Delta_r Z)^2$ by $(\Delta_r Y)^2$ in the covariance
+  with $G$ costs only the errors of restoring the paths.
+
+  Composition makes $G$ exactly the second gain from
+  $Y^\circ$. For a fresh walk $Z'$ independent of the
+  second slab let $G'=G_{0,t}(0;Z')$. For the two gains
+  restrict the middle input to $[-r,r]$ with the floor
+  above. A loss on the first search requires the floor
+  or an exit of a winner over $2t$. Use the test $M_X$
+  at the end of the proof of Lemma~\ref{L:mixture-response},
+  with the priced scores in~\eqref{E:mixture-slab-operator}
+  on the second slab and the same floor offer at zero.
+  The three coordinates are again the restricted gain
+  and the two pinned levels at $\pm r$, divided by $B$.
+  Their moments have exactly the bounds used there.
+  The derivative test and cutoff therefore give
+  \[
+    \left|\operatorname{Cov}(G,(\Delta_rY)^2)
+    -\operatorname{Cov}(G',(\Delta_rZ')^2)\right|
+    \le C B^3 t^{5\epsilon-\eta}.
+  \]
+  The covariance estimate at the three phases uses the
+  same $D$ and the same response for a given duration.
+  Since $W\le W_{2t}\le2W$, it follows that
+  \[
+    |R_{2t}-2R_t|\le C B_t^3 t^{5\epsilon-\eta}.
+  \]
+  On the powers of two the increments of $\log(R_t/t)$
+  are absolutely summable with a uniform power remainder.
+  The bounds $R_t\asymp B_t^3$ at one fixed large age
+  give both bounds on $\Lambda_*$. Monotonicity now
+  gives $B_t^3\asymp t$ at every large real age. Set
+  $p=1/B_t$ in $t K_q(p)=B_t$ and
+  use~\eqref{E:mixture-frame-doubling} on both sides
+  of zero. This proves Proposition~\ref{P:mixture-shift-current}.
+\end{proof}

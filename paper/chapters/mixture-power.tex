@@ -1,0 +1,273 @@
+\section{Finding room on both sides}\label{S:mixture-power}
+
+The two reaches tell us where a path can go. The strict
+secant test gives room to spare on both sides of the
+velocity selected by a price. We spend that room twice.
+It permits a change of the clocks in a strip. Later it
+permits a prescribed connection after we have used most
+of a time interval to approach its target.
+
+Lemma~\ref{L:mixture-saving} says that the height differs from
+$s\,g(q)$ by less than $\sqrt s$, by a power of $s$, in fourth
+norm. We use it first in Section~\ref{S:mixture-secants}. Its
+model is~\eqref{E:sh-chord-1} in Proposition~\ref{P:sh-chord}.
+There a strict chord of the speed on both sides of zero gives
+\[
+  \sup_{|u|\le U}\|F_s(u,0)-s g(u)\|_4\le C s^{1/2-\gamma}
+  \qquad(s\ge1).
+\]
+We replace slope zero by any slope of our compact sets and
+choose the constants uniformly. The payments can now be
+negative, and at zero mesh there are Brownian motions between
+the arrivals. We therefore go through the five steps of the
+older proof and say what has to change in each of them.
+
+Lemma~\ref{L:mixture-average} gives an invariant law for the
+gradients, with the prescribed mean slope. We need it first in
+Section~\ref{S:mixture-bend}. We take a limit of time averages
+from a line. Some of the mean slope could be lost in this
+limit. Two tests, one for each extreme velocity, show that
+nothing is lost when the slope is outside the interiors of the
+affine intervals.
+
+In the first proof time is $s=\lambda t$, so that both reaches
+have speed one.
+
+\begin{lemma}\label{L:mixture-saving}
+  In the two ranges of Section~\ref{S:mixture-frame},
+  including zero mesh, there is $\gamma>0$ such that
+  \begin{equation}\label{E:mixture-saving}
+    \|F_s^q(0)-s g(q)\|_4\le C s^{1/2-\gamma}
+    \qquad (s\ge1).
+  \end{equation}
+\end{lemma}
+
+The averaging over translations follows Benjamini, Kalai and
+Schramm~\cite[Section~3]{benjamini.kalai.ea:03:first}.
+For the use of strips see Armstrong and
+Bou-Rabee~\cite[Section~6]{armstrong.bou-rabee:26:fluctuation}
+and the draft directed by Stephens~\cite[Section~17.4]{ballistic-kpz:26:draft}.
+
+\begin{proof}
+  We apply the proof of~\eqref{E:sh-chord-1} in
+  Proposition~\ref{P:sh-chord}. We give the changes in its
+  five steps, keeping the notation and exponents of
+  Proposition~\ref{P:power-chord}. In particular the estimates
+  below precede any use of differentiability. In normalized
+  time $s=\lambda t$ use the speed $g(q+x)/\lambda$ as a
+  function of extra slope $x$, charging the displacement
+  already at $q$. The two reach speeds are now one. On our
+  compact sets $\lambda$ is bounded above and away from
+  zero. The normalized speed is 1-Lipschitz, bounded at
+  zero and bounded below by $|x|-C$ by
+  \eqref{E:mixture-reach-speed}, or by extreme paths in
+  physical time. The estimates of~\eqref{E:sh-chord-6}
+  follow from~\eqref{E:mixture-uniform-scores} and
+  Lemma~\ref{L:mixture-short} at bounded times.
+
+  \paragraph*{Slopes.}
+  Choose the same chord length $z$ and strict margin
+  $\omega$ on a small closed neighbourhood by continuity.
+  A finite cover suffices. Construct the two endpoints
+  separately as in the proof of~\eqref{E:sh-chord-1}.
+  We use only one-sided derivatives of a convex function.
+  On each side at $\omega z/16$ the outward right
+  derivative is at most $1-3\omega/4$, whereas at a
+  sufficiently distant bounded point the outward left
+  derivative is at least $1-\omega/8$. The half-open
+  interval selection there therefore gives the same
+  margins and the same lower bounds $c r^2$ on exterior
+  derivative increments for $0<r\le1$. The constants in the
+  deterministic interval argument use only these bounds.
+
+  \paragraph*{Prescribed sites.}
+  Lemma~\ref{L:power-prescribed} needs a final connection of
+  duration $l$ comparable to $T^{0.42}$ strictly inside the
+  two reaches. For a starting site fixed given the old
+  intervals, freshness and Lemma~\ref{L:mixture-short} give
+  a connection of score at least $-Cl$ except with
+  probability $Ce^{-cl}$. This estimate is uniform at every
+  tilt used in the argument, by the displacement bound.
+  The preceding tests in Lemma~\ref{L:power-follow} and the
+  extension grid of Lemma~\ref{L:power-many} use only the
+  two reach tails, the bound~\eqref{E:sh-chord-6} in the
+  present notation and composition on fresh time intervals.
+
+  \paragraph*{Changing a time.}
+  In Lemma~\ref{L:power-range-tests} extend either end to
+  the next outer time mesh by staying. A spread during a
+  stay cannot lower its payment. The additive noise on a
+  partial unit interval can, at either end. Use
+  Lemma~\ref{L:mixture-short} on unit intervals to pay
+  $C_A\log(2+T)$ simultaneously at polynomially many sites
+  and mesh times, except with probability $CT^{-A}$. For
+  Brownian noise this uses the two-sided maximum over a
+  time interval. The logarithm fits in the error of those
+  mesh tests. Count both sites at a jump. Thus
+  Lemmas~\ref{L:power-ranges}, \ref{L:power-resample}
+  and~\ref{L:power-translate} retain their conclusions. Their
+  comparisons use the tilt times displacement, the
+  total range and replacement or translation of the entire
+  record in a time interval.
+
+  \paragraph*{Strips.}
+  Give each spread to the strip of its anchor, and each
+  additive increment to the strip of its site at its time.
+  Brownian increments on disjoint deterministic time sets
+  at a site are independent. In a moving strip this is just
+  restriction to time intervals. Thus the orthogonal
+  differences of Lemma~\ref{L:power-strip-visit} use
+  independent records. Enlarge the visit test by four
+  sites on either side as for~\eqref{E:sh-chord-1}.
+  A path avoiding this enlargement is still available
+  with the same score after any replacement in the strip.
+  Its restriction to the exterior is tested on the site
+  positions throughout the time interval. Conversely such
+  an exterior path is available before replacement. The
+  estimate for successive visited indices therefore loses
+  at most $2+8/w_b$ per pair in units of strip width $w_b$,
+  as there. No count of individual additive jumps enters
+  the argument. This gives all the same powers in
+  Lemma~\ref{L:power-median}.
+
+  \paragraph*{Returning from the median.}
+  In Lemma~\ref{L:power-join-deficit} the spreads on the
+  \emph{last} piece fix the possible junctions. Their expected
+  number is $2T+1$ in normalized time for length $T$. Each
+  junction specifies a terminal for the fresh extension.
+  A stay there through the initial piece and its extension
+  has negative part bounded by the absolute additive noise
+  there. Its second moment given the last piece is $O(T)$.
+  Sum these second moments before selecting a junction.
+  This gives the required second norm $O(T)$. For the
+  score of the initial piece itself use the exponential
+  tail in Lemma~\ref{L:mixture-short} at each possible
+  junction and sum the tails before integrating. This
+  restores the negative-part estimate when passing from the
+  median to the speed. The mean-deficit iteration and final
+  integration in Proposition~\ref{P:power-chord} now use
+  identical inequalities. Taking the least gain on the
+  finite cover proves Lemma~\ref{L:mixture-saving}.
+\end{proof}
+
+\subsection{What can be lost in a time average?}\label{S:mixture-average}
+
+A weak limit of gradients with prescribed mean need not have
+that mean. Test the two extremes of the reachable interval
+before taking the limit. They detect any mean lost in one
+direction or the other.
+
+For averaging gradient laws we follow
+Chatterjee~\cite[proof of Theorem~1.1]{chatterjee:21:existence}.
+For the dual question about corners of the shape from a
+seed and for equilibrium at zero slope see the draft
+directed by Stephens~\cite[Sections~5 and~6]{ballistic-kpz:26:draft}.
+We write $H$ for an input pinned at zero when evaluating it
+before an arrival, with gradient $\nabla H(i)=H(i+1)-H(i)$.
+
+\begin{lemma}\label{L:mixture-average}
+  Work at any fixed interacting law and price $q$, allowing
+  the Brownian experiment. The gradients from a line have
+  bounded first absolute moments uniformly in time, locally
+  uniformly in the parameters. There is a time-average limit
+  in law along a subsequence, invariant under evolution and
+  translation. Its gradients are integrable. If $q$ is
+  outside the interiors of the affine intervals of $g$,
+  a pinned profile $P^q$ with this law satisfies
+  \begin{equation}\label{E:mixture-average}
+    \begin{aligned}
+      \E\max_{|i|\le n}|P^q(i)-qi|&=o(n),\\
+      \E\max_i\{P^q(i)+Q_s(i,0)\}&=s g(q).
+    \end{aligned}
+  \end{equation}
+  Use an independent record in the second line, with
+  $Q_s$ the maximum payment between the stated ends.
+\end{lemma}
+
+\begin{proof}
+  Write $c(H)$ for the instantaneous mean gain at zero,
+  restoring the spatial tilt. On the interaction clock
+  this is the sum of the spread gains over all covering
+  anchors, weighted by type rates. The additive part is
+  centred. In physical units include the additive mean.
+  Use $\rho_m$ for the rate of each spreading type $m$ at
+  an anchor and set
+  \[
+    z_\pm(H)=\sum_m\rho_m
+    \sum_{b=1-w_m}^0 H(j_\pm(b,m)),\quad
+    j_+=b+w_m-1+e_m,\qquad j_-=b-e_m .
+  \]
+  These are the two extreme inputs at each covering update.
+  The single payment bound in Lemma~\ref{L:mixture-time}
+  gives $c(H)-z_\pm(H)+4\ge0$.
+
+  The bond calculation of Lemma~\ref{L:mixture-uniform-scores}
+  extends to the line and to zero mesh. On the physical clock
+  use $c(H)\ge a H(\pm1)_+$ for spread probability $a>0$.
+  In particular for jointly stationary gradients on common
+  clocks their expected absolute difference at a bond is
+  nonincreasing. Indeed after translating each contributing
+  anchor to zero, the sum of expected changes at one bond
+  equals the expected change in total variation on all
+  affected bonds there, summed with the type rates. The
+  additive noises cancel. Compensation is justified over
+  compact ages by the integrable sum of absolute initial
+  gradients over the independent reachable interval and
+  the moment bounds of Lemma~\ref{L:mixture-short}.
+  This proves the contraction and the first moment bound
+  by averaging the split as before.
+
+  Average the laws from the line over $[0,T]$. The first
+  moment bound gives tightness by assigning summable tail
+  allowances to the countably many bonds. A limit is
+  invariant. Indeed a bounded continuous test on a finite
+  window after a fixed time uses a finite search almost
+  surely, with a continuous maximum on that search. Its
+  expectation is continuous in the input by bounded
+  convergence. Shifting the time average changes it only
+  through two end intervals. Integrability passes by
+  truncation.
+
+  \paragraph*{The random slope.}
+  Call the pinned limit $P$ and the conditional expectation
+  of one gradient on the shift-invariant sigma field $A$.
+  Then
+  \[
+    \E\max_{|i|\le n}|P(i)-Ai|=o(n).
+  \]
+  For bounded gradients the block average converges in
+  second norm to the invariant projection. Test first a
+  function minus its shift by telescoping, then use the
+  closed span of these differences, the orthogonal
+  complement of invariant functions. Truncation gives
+  first norm convergence for integrable gradients. For the
+  maximum split into blocks of length $k$ on each side.
+  Pay the sum of absolute block errors and twice the
+  largest within-block variation after centring. For fixed
+  $k$ the latter is $o(n)$ in first norm by truncating
+  each integrable variation at $\epsilon n$ and using
+  stationarity. Divide by $n$, then increase $k$.
+
+  On an independent interval of duration $s$, replacing
+  $P$ by the random line $Ai$ costs $o(s)$ in first norm
+  by the same estimate on the independent reach, using
+  $\epsilon n+C_\epsilon$ in place of $o(n)$. The expected
+  gain from $P$ is $s\E c(P)$ by invariance and compensation.
+  As $0\le m_s(A)/s\le g(0)+\lambda |A|$, this gives
+  $\E c(P)=\E g(A)$.
+
+  \paragraph*{Two tests before taking the limit.}
+  In the time average, $c$ has mean $m_T(q)/T$ and $z_\pm$
+  have means $\pm\lambda q$. In the limit the latter means
+  are $\pm\lambda\E A$. Lower semicontinuity applied to
+  $c-z_\pm+4$ gives
+  \begin{equation}\label{E:mixture-no-loss}
+    g(q)\ge\E g(A)+\lambda|q-\E A|
+    \ge g(\E A)+\lambda|q-\E A|\ge g(q).
+  \end{equation}
+  If $\E A\ne q$, equality in the last bound gives an
+  extreme affine ray with $q$ in its interior. With
+  $\E A=q$ a nonconstant $A$ would place $q$ inside an
+  affine interval by equality in Jensen's inequality.
+  This proves Lemma~\ref{L:mixture-average}.
+\end{proof}

@@ -1,0 +1,922 @@
+\paragraph*{Seeing the places and hiding the colours.}
+Benjamini, Kalai and Schramm~\cite[Other sensitivity
+conjectures]{benjamini.kalai.ea:99:noise} asked about a
+square divided into Voronoi cells. Suppose we see the cells
+but each cell's colour is hidden. How well can we predict
+an open crossing? For uniform points and independent fair
+colours, Ahlberg, Griffiths, Morris and Tassion
+(\href{https://arxiv.org/abs/1501.04075v1}{Theorem~1.1})
+prove that the conditional probability of crossing tends
+in probability to one half.
+
+In geometric last passage Ahlberg, Hillairet and Toropova
+(\href{https://arxiv.org/abs/2601.05361v1}{Problem~7.5})
+hide one bit at every site, the one that tells whether the
+weight vanishes. Their Proposition~1.6 transfers decorrelation
+under resampling of bits at times $0<t_n\le 1/(C\log n)$
+to decorrelation under resampling of whole sites at times
+$Ct_n\log n$ for a fixed geometric parameter. In deposition
+we shall keep the arrival visible even when its entire mark
+is hidden.
+
+\section{Which information matters?}\label{S:mixture-information}
+
+Suppose there are forty marks and we report thirty-eight
+of them exactly, lumping the other two together. Is it
+more damaging to hide the difference between a bar and a
+square, or between two rules for the same piece? For
+the same two masses, the forecast bounds agree up to
+constants. We can see what enters them at a single
+arrival, without growing a pile.
+
+\subsection{One report}\label{S:mixture-one-report}
+
+Use the clocks on the line and~\eqref{E:mixture-jar}.
+The marks are independent, have a common law $\mu$ and
+are independent of the clocks. At $z=(i,s)$ draw a report
+from a prescribed probability kernel conditional on the
+mark. The kernel
+is jointly measurable in the place and the mark, with values
+in a standard Borel space of reports. Make these draws
+independently at different arrivals. The record $\mathcal R$
+includes the times, the integer anchors and the reports of
+\emph{all} arrivals during $(0,T]$.
+
+Given a single report at $z$, write $\nu_z(m)$ for the
+conditional probability that the mark was $m$. Draw twice
+from this distribution, independently given the report.
+The chance that both draws give $m$ is $\nu_z(m)^2$.
+Sum over the marks and subtract from one. We have the
+chance of disagreement for this particular report. Its
+average over the report at $z$ is
+\begin{equation}\label{E:mixture-disagreement}
+  w_z=1-\E\sum_m \nu_z(m)^2 .
+\end{equation}
+Return to the two marks we lumped together. Call them
+$A,B$ and give them masses $a,b>0$. All the other marks
+are reported exactly, so they contribute nothing to
+$w_z$. With probability $a+b$ we see the joint report.
+Given that report put $\pi=a/(a+b)$. Each draw gives $A$
+with probability $\pi$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.84cm,font=\small,ink]
+  \node at (0,3.7) {Report};
+  \node at (3.6,3.7) {First draw};
+  \node at (7.3,3.7) {Both draws};
+  \node at (10.8,3.7) {Probability};
+  \node (R) at (0,1.5) {$\{A,B\}$};
+  \node (A) at (3.6,2.5) {$A$};
+  \node (B) at (3.6,.5) {$B$};
+  \draw[->] (R)--node[above,sloped] {$\pi$} (A);
+  \draw[->] (R)--node[below,sloped] {$1-\pi$} (B);
+  \node (aa) at (7.3,3) {$(A,A)$};
+  \node[draw=clay,thick,rounded corners] (ab) at (7.3,2) {$(A,B)$};
+  \node[draw=clay,thick,rounded corners] (ba) at (7.3,1) {$(B,A)$};
+  \node (bb) at (7.3,0) {$(B,B)$};
+  \foreach \p/\q in {A/aa,A/ab,B/ba,B/bb}{
+  \draw[->] (\p)--(\q);
+  }
+  \node at (10.8,3) {$\pi^2$};
+  \node at (10.8,2) {$\pi(1-\pi)$};
+  \node at (10.8,1) {$(1-\pi)\pi$};
+  \node at (10.8,0) {$(1-\pi)^2$};
+\end{tikzpicture}
+\end{center}
+Only the boxed pairs disagree. They have total conditional
+probability $2\pi(1-\pi)$. We still have to multiply by the
+chance of getting this report. Thus
+\[
+  w_z=(a+b)\frac{2ab}{(a+b)^2}=\frac{2ab}{a+b}.
+\]
+In Section~\ref{S:mixture-knowing}, once we hid the counts,
+the clocks alone gave $w_z=2\vartheta(1-\vartheta)$.
+Revealing the piece gives zero. For any jar, erasing the mark
+with probability $p$ independently of its value and
+reporting it exactly otherwise gives $p(1-\sum_m\mu(m)^2)$.
+
+Among the marks of an interacting jar we may even lump
+together a supported upright bar and a supported cell.
+Neither moves information between columns, but a later
+interacting piece can carry their height difference.
+With these two marks alone the sideways speed $\lambda$
+in~\eqref{E:mixture-reach} would be zero.
+
+The report may vary with the place. Fix an integer $L\ge1$.
+Take the infimum $\omega_-$ and supremum $\omega_+$ of
+the averages of $w_z$ over all rectangles of $2L+1$ consecutive
+anchors and duration $L$ in the time interval. Write $dz$
+for the product of counting measure on the anchors and
+Lebesgue measure on time. Divide each integral by $(2L+1)L$.
+If the reporting rule identifies the piece throughout even
+one such rectangle, then $\omega_-=0$. This can make an
+upper bound on prediction useless. Seeing one rectangle
+need not reveal the height. Put
+\begin{equation}\label{E:mixture-report-scales}
+  B_T=T^{1/3},\qquad W_T=T^{2/3},\qquad q_\pm=\omega_\pm B_T .
+\end{equation}
+We use these exact powers as units throughout this chapter.
+When $w_z$ is constant write $\omega,q$ for the common values
+of $\omega_\pm,q_\pm$.
+
+\subsection{Where to watch a path}\label{S:mixture-offers}
+
+How can we study one stretch of a longer winning path?
+The rest of the path puts a price on each end.
+
+What came before pays for the start. What comes after
+pays for the finish. Both prices add to the score of a
+candidate path. We even allow a price for a pair of ends.
+Where should we put the offers?
+
+Start with the price $ux$ at site $x$. Raising $u$ by $z$
+adds $zx$ to the score of a path from $x$. Thus the
+response of the winning score to a change of tilt tells
+us where to look for its start. Write $g=g_\mu$ for the
+speed from the line of slope $u$. When $d=g'(u)$ exists,
+we look back from column zero at time $T$ to sites near
+$dT$. The backward search spreads sideways at rate
+$\lambda$ in~\eqref{E:mixture-reach}. We want to stay
+strictly inside its reach.
+
+We can test this with secants before we know that $g$ is
+differentiable. Throughout the comparison take $(\mu,u)$
+in a fixed compact subset of
+\begin{equation}\label{E:mixture-interior}
+  \mathcal O=\left\{(\mu,u):\lambda>0,\quad
+  \max_{\pm} g(u\pm z)<g(u)+\lambda z
+  \text{ for some }z>0\right\}.
+\end{equation}
+The two inequalities say that the left and right secant
+slopes over distance $z$ satisfy
+\[
+  -\lambda<\frac{g(u)-g(u-z)}{z}
+  \le\frac{g(u+z)-g(u)}{z}<\lambda .
+\]
+By convexity the interval between the secants contains
+every supporting slope at $u$. Conversely, as $z$ decreases
+to zero the secant slopes tend to the two one-sided
+derivatives. If both derivatives are strictly between
+$-\lambda$ and $\lambda$, the same holds for the secants
+for small enough $z$.
+
+Of the six quantities in the next lemma we need just
+$v$ and $d$ now. The first centres the height and the
+second locates the inputs. Uniformity lets us treat
+the whole interval of mixing probabilities at once,
+even when the rarer piece becomes scarcer with time.
+The lemma also gives a limit from a single initial
+profile. We return to the distinction between one profile
+and several in Section~\ref{S:mixture-field}.
+
+\begin{lemma}[A moving observation point]\label{L:mixture-interior}
+  For~\eqref{E:mixture-interior} put
+  \begin{equation}\label{E:mixture-moving-units}
+    \begin{aligned}
+      v&=g(u),& d&=g'(u),& \Lambda&=g''(u),\\
+      D&=\lim_{n\to\infty}n^{-1}\E(P^u(n)-un)^2,
+      &\sigma^3&=\Lambda D^2/2,&\ell&=2\sigma^2/D .
+    \end{aligned}
+  \end{equation}
+  Here $P^u$ is the pinned stationary profile of mean slope
+  $u$ obtained from the line in the distant past. These
+  quantities exist, $|d|<\lambda$, $D,\Lambda>0$ and the
+  six functions are locally H\"older continuous on
+  $\mathcal O$ for the sum of the $\ell^1$ distance on laws
+  and the usual distance on slopes.
+
+  For the two reflection hypotheses of
+  Propositions~\ref{P:mixture-reflect} and~\ref{P:mixture-turn},
+  $(\mu,0)$ belongs to $\mathcal O$. In particular this holds
+  over the closed simplex of laws on the two supported
+  rectangles and the edge-first upright bar. It also holds
+  for a single cell with a positive chance of sticking.
+
+  Along any sequence in the prescribed compact set with
+  $N\to\infty$, the conclusions of
+  Proposition~\ref{P:mixture-profile} on a single evolution
+  hold in the following coordinates,
+  using the constants of the actual law and slope at each $N$,
+  \begin{equation}\label{E:mixture-moving}
+    y=\frac{j+dNr}{\ell N^{2/3}},\qquad
+    U_N(r,y)=\frac{H_{Nr}(j)-uj-vNr}{\sigma N^{1/3}}.
+  \end{equation}
+  Use the same hypotheses on the initial data, now subtracting
+  $uj$ at the initial time. Interpolate first in space at each
+  integer physical time, then in time at fixed $y$. This
+  includes the line and $P^u$. The flat one-point conclusion
+  \eqref{E:mixture-flat} holds from the line at column zero
+  with the current constants, the variance conclusion meaning
+  that the difference of its two sides tends to zero.
+\end{lemma}
+
+We use the arguments for directions and displacement prices
+in \emph{Ballistic deposition and the directed
+landscape}~\cite[Theorem~1.1(1)--(2) and Sections~4
+and~11]{ballistic-landscape:26:draft}. For the fully sticky
+cell see the draft directed by James
+Stephens~\cite[Theorems~1.1, 39.1 and~40.1]{ballistic-kpz:26:draft}
+and Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Theorems~C and~D]{groisman.ramirez.ea:26:kpz}.
+Here the law of the mark can vary along the sequence.
+Even the number of marks of positive mass may change.
+Section~\ref{S:mixture-one} completes the proof of
+Lemma~\ref{L:mixture-interior}. To see why the one-point
+assertion at column zero follows from a limit in a moving
+window, take the column nearest to $-dN$ at time $N$.
+It lies in a bounded window in~\eqref{E:mixture-moving}.
+Translate the input and output by the same integer to
+bring this column to zero. From a line, the law of the
+height after subtraction of that line is unchanged by the
+translation.
+
+\paragraph*{Two ways to prescribe the observation.}
+Fix $K\ge1$ and $b_0>0$. Use physical units for time and
+height, with no additional floor. The cutoff $-b_0T$ below
+competes only at the end. For $F$ choose either of the
+following.
+\begin{enumerate}
+  \item The height $H_T(0)$ from $ui+f(i)$ with $f$
+    deterministic and $\operatorname{Lip} f\le K/B_T$.
+  \item A maximum with deterministic offers
+    $a(x,y)\in\mathbb R\cup\{-\infty\}$ at integer pairs,
+    \begin{equation}\label{E:mixture-offers}
+      F=\max\left\{-b_0T,\ \max_{x,y}
+      [a(x,y)+Q_{0,T}(x,y)+u(x-y)-vT]\right\}.
+    \end{equation}
+    A finite offer requires $|y|\le K W_T$ and
+    $a(x,y)\le K B_T(1+|x-dT|/W_T)$. At least one offer
+    of size $\ge-K B_T$ must have $|x-dT|\le K W_T$.
+\end{enumerate}
+Here $y$ is an output site. In~\eqref{E:mixture-moving}
+it was a scaled coordinate. An input at zero leads us to
+look near $-dN$ at time $N$. From an output at zero we
+look back to sites near $dT$ at time zero.
+For a path from $x$ to $y$, the initial line contributes
+$ux$ and at the output we subtract $uy$. This accounts for
+the sign in~\eqref{E:mixture-offers}. The centre $y=0$ at
+time $T$ corresponds to the same moving coordinate as
+$x=dT$ at time zero, by~\eqref{E:mixture-moving}.
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.78cm,font=\small,ink]
+  \node[left] at (-.4,2.6) {Time $T$};
+  \node[left] at (-.4,0) {Time $0$};
+  \draw[->] (0,2.6)--(11.2,2.6) node[right] {$y$};
+  \draw[->] (0,0)--(11.2,0) node[right] {$x$};
+  \draw[sea,very thick] (1,2.6)--(5,2.6);
+  \draw[clay,very thick] (6,0)--(10,0);
+  \draw[densely dashed] (3,2.6)--(8,0) node[midway,above,sloped] {Same coordinate};
+  \draw (3,2.45)--(3,2.75) node[above] {$0$};
+  \draw (8,.15)--(8,-.15) node[below] {$dT$};
+  \foreach \x/\y in {1/2.6,5/2.6,6/0,10/0}{
+  \draw[thick] (\x,\y-.17)--(\x,\y+.17);
+  }
+  \draw[<->] (1,2.05)--(3,2.05) node[midway,below] {$K W_T$};
+  \draw[<->] (8,.55)--(10,.55) node[midway,above] {$K W_T$};
+\end{tikzpicture}
+\end{center}
+The drawing shows the case $d>0$. Every finite offer must end in
+the upper interval. At least one offer of size
+$\ge-K B_T$ must start in the lower one. Other offers may start outside it.
+
+A single prescribed pair is allowed. It may have no path
+between its ends, for instance when $x\ne y$ and no arrival
+touches $y$. The cutoff then gives the value $-b_0T$.
+
+To recover the first experiment, offer only at $y=0$ and put
+$a(x,0)=f(x)-f(\lfloor dT\rfloor)$. The Lipschitz bound and
+$W_T/B_T=B_T$ give the required upper bound after increasing
+$K$ by a fixed factor. At $x=\lfloor dT\rfloor$ the offer
+is zero. What if we start at zero instead? Since
+\[
+  |f(0)-f(\lfloor dT\rfloor)|\le K|\lfloor dT\rfloor|/B_T
+  =O(T^{2/3}),
+\]
+a path that stays at zero scores at least $-vT-O(T^{2/3})$.
+Thus for $b_0>\sup|v|+2$ the cutoff loses strictly for
+large $T$. The two values then differ by a deterministic
+constant.
+
+\paragraph*{The path in a tie.}
+Take two independent completions of the record. Each gives
+a maximum $F$ or $F'$ and a path $\Gamma$ or $\Gamma'$.
+Take the empty path only when the cutoff wins alone.
+In each record choose the lexicographically least sequence
+of sites, reading the sites in a fixed enumeration of the
+rational times in $(0,T)$. Use the same enumeration, chosen
+before seeing either record.
+There are only finitely many paths into the offered output
+window, almost surely, by the depth estimate preceding
+Lemma~\ref{L:mixture-compact}. Two distinct site trajectories
+differ on an interval between arrivals. The list thus chooses
+one trajectory even if there is more than one description
+inside an arriving piece.
+
+Write $O_R$ for the mean time within distance $R$,
+\begin{equation}\label{E:mixture-proximity}
+  O_R=\E\int_0^T
+  \mathbf1_{\{|\Gamma(s)-\Gamma'(s)|\le R\}}\,ds .
+\end{equation}
+This and every distance test require both paths to be present.
+For $0\le b<1$, let $A_s(b)$ be the sites at time $s$ of
+\emph{all} actual paths of value at least $F-b$, counting
+the initial values or offers and the centring in the experiment.
+Here $b$ measures how far a path may fall short of the best
+score. The constant $b_0$ sets the cutoff. Use a prime for
+the other completion.
+
+The two tests answer different questions. If three winning
+paths pass through two sites at time $s$, the choice rule
+picks one site. The set $A_s(0)$ keeps both sites, each
+just once. It may keep many more sites when $b>0$.
+
+\subsection{Height and place}\label{S:mixture-place}
+
+The largest local average $\omega_+$ enters through $q_+$
+in the lower bounds on prediction and time together. The
+smallest, $\omega_-$, enters through $q_-$ in the upper
+bounds. For the fraction of the variance
+that remains unexplained, their roles are interchanged.
+
+\begin{proposition}\label{P:mixture-reports}
+  In either experiment above let $r=\Var\E[F\mid\mathcal R]/\Var F$.
+  For $T\ge T_0$ we have
+  \begin{equation}\label{E:mixture-reports}
+    \begin{aligned}
+      \frac{c}{1+q_+}&\le r\le\frac{C}{1+q_-},\\
+      c\min(1,q_-)&\le1-r\le C\min(1,q_+),\\
+      \frac{c}{(1+q_+)^2}&\le\frac{O_0}{T}\le\frac{C}{(1+q_-)^2}.
+    \end{aligned}
+  \end{equation}
+  In the last line we may take \emph{any} measurable choice
+  of a winner using only its own completed arrivals, with the
+  same rule in both runs. For all $R\ge0$,
+  \begin{equation}\label{E:mixture-crowd}
+    \frac1T\E\int_0^T\sum_{i\in A_s(b),\,j\in A'_s(b)}
+    \mathbf1_{\{|i-j|\le R\}}\,ds
+    \le\frac{C(2R+1)}{(1-b)^2(1+q_-)^2}.
+  \end{equation}
+  The constants and $T_0\ge L$ depend only on the compact
+  set in~\eqref{E:mixture-interior} and on $K,b_0,L$.
+\end{proposition}
+
+\begin{proof}[\proofmark{mixture-forecast}Deduction of Theorem~\ref{T:mixture-forecast} and
+  Proposition~\ref{P:mixture-same}]
+  Take $u=0$, $f=0$, $L=1$ and use a constant report at
+  each arrival. The two pieces in the jar have masses
+  $\vartheta$ and $1-\vartheta$. By~\eqref{E:mixture-disagreement},
+  \[
+    \omega_-=\omega_+
+    =1-\vartheta^2-(1-\vartheta)^2=2\vartheta(1-\vartheta).
+  \]
+  Thus both $q_-$ and $q_+$ equal the $q$ of~\eqref{E:mixture-explained}.
+  Lemma~\ref{L:mixture-interior} permits the entire closed
+  interval of mixing probabilities at once. The three
+  inequalities in~\eqref{E:mixture-reports} give
+  Theorem~\ref{T:mixture-forecast} and
+  Proposition~\ref{P:mixture-same}, including the endpoints.
+\end{proof}
+
+\paragraph*{Guessing where the winner was.}
+An observer gets the record and one independent uniform time
+in $(0,T)$. What is the chance of guessing a site within
+distance $R$ of a path whose score is within $b$ of the
+maximum?
+Let $p_i(s)=\mathbb P\{i\in A_s(b)\mid\mathcal R\}$. Given
+the time and the record, a guess covers at most $2R+1$
+integers. By a union bound and Cauchy--Schwarz the chance
+of success is at most
+$\sqrt{2R+1}(\sum_i p_i(s)^2)^{1/2}$.
+
+Why a square? Given the record, the two completions are
+independent. Thus $p_i(s)^2$ is the chance that \emph{both}
+sets contain $i$. If $S$ is the independent uniform time,
+\[
+  \E\sum_i p_i(S)^2
+  =\frac1T\E\int_0^T |A_s(b)\cap A'_s(b)|\,ds .
+\]
+We have already paid for the radius $R$ in the first
+Cauchy--Schwarz bound. The intersection counts pairs at
+distance zero. Apply~\eqref{E:mixture-crowd} with $R=0$
+and use Cauchy--Schwarz once more to take the expectation
+of the square root. The chance of success is at most
+\[
+  \frac{C\sqrt{2R+1}}{(1-b)(1+q_-)} .
+\]
+Thus even the freedom to choose among all tied paths cannot
+rescue a guess within any fixed distance when $q_-\to\infty$.
+
+\section{Erasing a drop or hiding its kind}\label{S:mixture-erase}
+
+In Section~\ref{S:mixture-offers} we had two choices of score
+$F$, a height or a maximum with offers. Pick one. Two observers
+now try to predict the \emph{same} score. One sees every arrival
+but sometimes has to guess the piece. The other sees only some
+arrivals and knows the piece at each one of them. Which observer
+has the better forecast? We shall find two fractions of arrivals
+to show the second observer. At one fraction the second observer
+does at least as well as the first, and at the other at most as well.
+
+\subsection{The experiment with one knob}\label{S:mixture-refresh}
+
+Keep each whole marked arrival independently with probability
+$\rho$ and call the observed arrivals $\mathcal C$. A kept
+arrival gives its time, anchor and mark. An erased arrival
+leaves no trace in the record. By Poisson thinning the
+unseen arrivals still form independent clocks of rate
+$1-\rho$. Fill the gaps twice with independent copies of
+these clocks and fresh marks of law $\mu$. Put
+\[
+  C_F(\rho)=\operatorname{Cov}(F,F')=\Var\E[F\mid\mathcal C],
+  \qquad I_F(\rho)=C'_F(\rho).
+\]
+At an endpoint use the derivative from inside. Write
+$O_R(\rho)$ for~\eqref{E:mixture-proximity} in this experiment.
+Recall the mean time together in~\eqref{E:mixture-same}.
+There we divided $T$ by $(1+q)^2$. We shall see the same
+square for whole arrivals in~\eqref{E:mixture-refresh}.
+
+\paragraph*{Why a square in the denominator?}
+For planar first passage see Mark Gladden's contribution
+\emph{Planar first-passage times under independent edge
+redraws} (\href{https://hexagonmath.org/2612.10070v1}{Theorem~1}).
+Its Section~2 assumes estimates from Scott Armstrong's
+contribution~\cite[Theorem~A, Sections~18--21 and
+(23.16)--(23.17)]{armstrong:26:fluctuations}. Take independent edge
+times with a common atomless law on $[a,b]$ of essential
+infimum $a>0$. Take a compact interval of slopes in $(-1,1)$
+on which the derivative of the time constant has absolute
+value less than $a$. At large horizontal distance $n$, after
+redrawing each edge independently with probability $p$, the
+orders there for time correlation and mean edge overlap are
+\[
+  \frac{1-p}{1+pn^{1/3}},\qquad
+  \frac{n}{(1+pn^{1/3})^2}.
+\]
+Section~10 treats prediction from the revealed edges.
+For the prediction from accidental intersections see
+da Silveira and Bouchaud~\cite[arXiv version, p.~4 after
+(12)]{silveira.bouchaud:04:temperature}. For directed last
+passage Ahlberg, Deijfen and Sfragara
+(\href{https://arxiv.org/abs/2302.11379v2}{Theorem~1.1})
+compare the resampling probability with the variance divided
+by the length. Their overlap estimate uses a conditional
+variance assumption.
+
+We follow Gladden's comparison of block variance with overlap
+and of a crossing with a translate of that crossing
+(Sections~4--9), building on Armstrong's comparison of
+crossings. We have not checked either work in full or the
+Lean formalization reported for Armstrong's contribution.
+In the pile we can destroy a connection by erasing one
+arrival. Even when both connections survive, the paths can
+meet inside a piece without occupying a common column.
+
+\begin{lemma}[Redrawing whole arrivals]\label{L:mixture-refresh}
+  For the two observations of Section~\ref{S:mixture-offers},
+  take $T\ge T_0$, $0\le\rho\le1$, $q=(1-\rho)B_T$. Then
+  \begin{equation}\label{E:mixture-refresh}
+    \begin{aligned}
+      \Var F&\asymp B_T^2,&
+      \frac{C_F(\rho)}{\Var F}&\asymp\frac{\rho}{1+q},\\
+      1-\frac{C_F(\rho)}{\Var F}&\asymp\min(1,q),&
+      \frac{cT}{(1+q)^2}&\le O_0(\rho)\le I_F(\rho)
+      \le\frac{CT}{(1+q)^2}.
+    \end{aligned}
+  \end{equation}
+  Use the stated lexicographic choice for $O_0$. Constants
+  depend only on the compact set, $K$ and $b_0$.
+\end{lemma}
+
+Section~\ref{S:mixture-sharp} completes the proof. Here is
+one way to read the second power. The derivative $I_F$
+counts the effect of one extra shared arrival. What can
+that arrival add to the score in \emph{both} piles?
+A visit to its anchor by both paths gives a contribution,
+as we shall see in~\eqref{E:mixture-insert}. This helps us
+read the size of $I_F$ without differentiating bounds on
+$C_F$.
+
+At $\rho=1$ the paths agree for all of $[0,T]$ whenever
+a path is present. At $\rho=0$ the covariance is zero, yet
+the paths still spend time of order $T^{1/3}$ together on
+average. Indeed $T/(1+B_T)^2\asymp T^{1/3}$.
+
+\subsection{The two derivatives}\label{S:mixture-derivatives}
+
+Use one coin for the arrivals and another for the marks.
+At each arrival, independently, reveal the place and time
+with probability $\rho$. At each revealed arrival toss a
+second coin, with success probability $\tau$. On success
+give the exact mark. Otherwise give the prescribed report.
+Include the flags of the second tosses in the record
+$\mathcal P$. Write $V$ for the variance explained by this
+record. Thus
+\[
+  V(\rho,\tau)=\Var\E[F\mid\mathcal P],\qquad
+  V(\rho,1)=C_F(\rho),\qquad V(1,0)=r\Var F .
+\]
+At $(1,0)$ every arrival comes with a report. At $(\rho,1)$
+the retained arrivals come with their exact marks. At
+$(1,1)$ we see the whole pile grow and $V(1,1)=\Var F$.
+As we show more exact marks, how many whole arrivals can
+we hide without losing any explained variance?
+
+Draw two independent completions given $\mathcal P$. At
+a shared arrival $z$, if we have only the report, each
+completion draws from $\nu_z$. If we have the exact mark
+we use it twice. Averaging over the record, we find that
+the common points have rate $\rho$ and that each carries
+a pair of marks with joint law
+\begin{equation}\label{E:mixture-posterior}
+  K_z^\tau(m,n)=(1-\tau)K_z(m,n)+\tau\mu(m)\mathbf1_{\{m=n\}},
+  \qquad K_z(m,n)=\E[\nu_z(m)\nu_z(n)] .
+\end{equation}
+The two private sets of arrivals are independent of these
+points and one another and have rate $1-\rho$ each.
+
+Now insert one \emph{extra} arrival as a test. We prescribe
+its mark $m$. The two coins above apply only to the arrivals
+already in the pile. For a completed configuration $\xi$ put
+\[
+  D_{z,m}F=F(\xi+\delta_{(z,m)})-F(\xi),\qquad
+  h_z(m)=\E[D_{z,m}F\mid\mathcal P] .
+\]
+The record $\mathcal P$ stays fixed while we average over
+completions. We average the gain before squaring it.
+
+For the covariance calculation we follow Chatterjee on
+Gaussian maxima (\href{https://arxiv.org/abs/0810.4221v2}{Lemma~3.1
+and Theorem~3.2}) and Ahlberg, Deijfen and Sfragara on
+independent passage weights
+(\href{https://arxiv.org/abs/2302.11367v2}{Propositions~6 and~10}).
+We use the Poisson isometry of Last and
+Penrose~\cite[Theorem~1.1 and Section~2]{last.penrose:11:poisson}.
+
+\begin{lemma}\label{L:mixture-derivatives}
+  Let $F$ be any square integrable function of the marked
+  arrivals with
+  \begin{equation}\label{E:mixture-derivative-integral}
+    \int\sum_m\mu(m)\E|D_{z,m}F|^2\,dz<\infty .
+  \end{equation}
+  Then $V$ has a power series in $\rho,\tau$ with nonnegative
+  coefficients. On the closed unit square, with one-sided
+  derivatives at its edges,
+  \begin{equation}\label{E:mixture-derivatives}
+    \begin{aligned}
+      V_\rho&=\int\E\sum_{m,n} K_z^\tau(m,n)h_z(m)h_z(n)\,dz,\\
+      V_\tau&=\frac{\rho}{2}\int\E\sum_{m,n} K_z(m,n)
+      (h_z(m)-h_z(n))^2\,dz .
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  \emph{The two marks at one arrival.}
+  Discard marks of zero probability. Hold $z$ fixed.
+  Each marginal of $K_z$ is $\mu$, since
+  $\sum_n K_z(m,n)=\E\nu_z(m)=\mu(m)$. Thus the entries
+  $K_z(m,n)/\mu(m)$ give the conditional law of the second
+  mark given the first. Call this operator $Q$. Symmetry
+  of $K_z$ makes it self-adjoint for the weights $\mu$.
+  For a real function $f$ of the mark,
+  \[
+    \langle f,Qf\rangle_\mu
+    =\E\left(\sum_m\nu_z(m)f(m)\right)^2
+    \le \E\sum_m\nu_z(m)f(m)^2=\|f\|_\mu^2 .
+  \]
+  Integrate in $z$. On $L^2(dz\,d\mu)$ both $Q$ and $I-Q$
+  are positive contractions. Positivity here is in the sense
+  of quadratic forms. The operator $I-Q$ need not preserve
+  nonnegative functions.
+  A chance $\tau$ of seeing the exact mark replaces $Q$
+  by $Q_\tau=Q+\tau(I-Q)$.
+
+  \paragraph*{One factor per shared arrival.}
+  Write $T_kF$ for the expected difference obtained by
+  applying $k$ insertion operators to $F$ at specified
+  arguments. For example, write $x=(z,m)$ and let $y$ be
+  another marked point. Then
+  \[
+    T_2 F(x,y)=\E\big[F(\xi+\delta_x+\delta_y)
+    -F(\xi+\delta_x)-F(\xi+\delta_y)+F(\xi)\big].
+  \]
+  We claim that
+  \begin{equation}\label{E:mixture-poisson}
+    V(\rho,\tau)=\sum_{k\ge1}\frac{\rho^k}{k!}
+    \langle T_kF,Q_\tau^{\otimes k}T_kF\rangle .
+  \end{equation}
+  First take the exponential tests
+  \[
+    E_a(\xi)=\exp\left(-\int a\,dz\,d\mu\right)
+    \prod_{x\in\xi}(1+a(x))
+  \]
+  for simple $a>-1$ supported on a set of finite measure.
+  Inserting $x$ multiplies $E_a$ by $1+a(x)$.
+  Since $\E E_a=1$, we have $T_k E_a=a^{\otimes k}$.
+  Now evaluate $E_a$ on one completion and $E_b$ on
+  the other. At a common point the two factors multiply
+  to $1+a+b+ab$, with $a,b$ evaluated at the respective
+  marks. In the Poisson formula the linear terms from
+  shared and private points cancel the two normalizing
+  exponents. Only the shared points supply $ab$. Thus
+  \[
+    \E[E_a(\xi) E_b(\xi')]
+    =\exp\left(\rho\int\sum_{m,n}K_z^\tau(m,n)
+    a(z,m)b(z,n)\,dz\right)
+    =\exp(\rho\langle a,Q_\tau b\rangle).
+  \]
+  Subtract one for the covariance and expand. The term
+  of degree $k$ is the one in~\eqref{E:mixture-poisson}
+  with $T_k E_a$ on the left and $T_k E_b$ on the right.
+  This proves the formula on the span of the tests.
+
+  To see that the span is dense, let $G$ be orthogonal to
+  all the tests. Take $a$ equal to $a_i$ on disjoint sets
+  of finite measure, with counts $N_1,\ldots,N_r$, and zero
+  elsewhere. Cancel the normalizing factor in $\E[G E_a]=0$.
+  The generating function $\E[G\prod_i(1+a_i)^{N_i}]$ vanishes
+  for all positive values of the variables $1+a_i$. Its
+  coefficient at powers $n_1,\ldots,n_r$ is
+  $\E[G\mathbf1_{\{N_1=n_1,\ldots,N_r=n_r\}}]$. The series
+  converges absolutely by Cauchy--Schwarz and the Poisson
+  exponential moments. Thus each coefficient vanishes.
+  Such counts generate the full configuration, so $G=0$
+  almost surely.
+
+  The isometry for two identical copies bounds the sum of
+  the squared norms of $T_kF$ with weights $1/k!$ by $\E F^2$.
+  Since $Q_\tau$ is a contraction, the identity therefore
+  extends by continuity. In expanding $Q_\tau^{\otimes k}$
+  choose either $Q$ or $\tau(I-Q)$ in each coordinate.
+  Each tensor product again has nonnegative quadratic form.
+  This gives nonnegative coefficients in both variables.
+
+  \paragraph*{Keep one coordinate out.}
+  A derivative in $\rho$ costs a factor $k$, and a
+  derivative in $\tau$ costs at most $k$, since at most
+  $k$ factors can carry $\tau$. At $(1,1)$ the required
+  sum is finite by~\eqref{E:mixture-derivative-integral}.
+  In fact
+  \[
+    \sum_{k\ge1}\frac{k}{k!}\|T_k F\|^2
+    =\int\sum_m\mu(m)\E|D_{z,m}F|^2\,dz .
+  \]
+  Apply the isometry to each insertion on the right,
+  retaining the constant term. Its $j$th kernel is
+  $T_{j+1}F$ with one argument fixed and $1/j!=k/k!$
+  for $k=j+1$. This proves the equality and justifies
+  both differentiations up to the edges.
+
+  By symmetry we may put the differentiated coordinate
+  first and multiply by $k$. Fix its location $z$ and its
+  two marks $m,n$. On the two completions take respectively
+  \[
+    G=D_{z,m}F,\qquad H=D_{z,n}F .
+  \]
+  The other $j=k-1$ coordinates give the kernels $T_jG$
+  and $T_jH$ with weight $\rho^j/j!$. Now $j$ starts at
+  zero. Its first term is $\E G\,\E H$, and the terms with
+  $j\ge1$ give the covariance by the two-function form
+  of~\eqref{E:mixture-poisson}. Thus we get the expectation
+  of the product. Given $\mathcal P$ the completions are
+  independent, so the conditional mean of that product is
+  $h_z(m)h_z(n)$. The first coordinate uses $Q_\tau$ for
+  the derivative in $\rho$ and $\rho(I-Q)$ for the derivative
+  in $\tau$. For the latter use the equal marginals once
+  more to write
+  \[
+    \langle f,(I-Q)f\rangle_\mu
+    =\tfrac12\sum_{m,n}K_z(m,n)(f(m)-f(n))^2 .
+  \]
+  Taking $f=h_z$ gives~\eqref{E:mixture-derivatives} and
+  proves Lemma~\ref{L:mixture-derivatives}.
+\end{proof}
+
+\subsection{One arrival can distinguish two marks}\label{S:mixture-plant}
+
+The two derivatives measure different effects. The first
+can be large even if all the insertion gains are identical.
+To use the second, we must find a way of making two particular
+marks disagree where the choice matters. A mark might have
+probability as small as we please. Asking to see another
+copy of that mark near the test would cost too much.
+
+We follow the strategy of Aizenman and
+Grimmett~\cite{aizenman.grimmett:91:strict} for enhancements
+in percolation. A local change compares two derivatives,
+then one follows curves in the two parameters. For this
+account see Grimmett~\cite[Section~3.2, Lemma~(3.5) and
+the proof of Theorem~(3.7), and Section~3.3]{grimmett:99:percolation}
+and Balister, Bollob\'as and Riordan
+(\href{https://arxiv.org/abs/1402.0834v1}{Section~2}).
+For the change inside a box visited by an optimal path we
+follow van den Berg and Kesten~\cite[Section~5, after
+(5.20)]{berg.kesten:93:inequalities}. Here a single arrival
+can have arbitrarily large gain. After our change we must
+still have a winning path through the box.
+
+For $z=(i,s)$ let $p_z=\mathbb P\{i\in A_s(0)\mid\mathcal P\}$
+and $b_z=\mathbb P\{\Gamma(s)=i\mid\mathcal P\}$ with any of
+the allowed choices. Write
+\[
+  J=\int\E p_z^2\,dz,\qquad J_*=\int\E b_z^2\,dz .
+\]
+At a fixed time $s$ the $p_z$ need not sum to one over
+the sites. The $b_z$ give the conditional distribution of
+the chosen site, with any missing mass equal to the chance
+of an absent path. Thus $J_*$ is the mean time together
+of the two chosen paths in independent completions of the
+record.
+
+Suppose we see the full record and the winning paths at
+time $s$ occupy exactly two sites. The two probabilities
+$p_z$ there are both one. Of the two values of $b_z$,
+one is one and the other zero. Thus at this cut the sums
+of squares are two and one respectively.
+
+Why does $J$ enter a derivative? An insertion cannot
+lower the maximum, since a path can always stay in its
+column across the new arrival. If a path through $i$
+falls short by at most $b$, insert any piece at anchor $i$.
+The path can stay there. Indeed, taking $j=l=0$ and
+output offset zero in~\eqref{E:mixture-jar} pays
+$1+T_0-B_0\ge1$ for every mark. Thus the new maximum beats
+the old one by at least $1-b$.
+This holds almost everywhere, even with the cutoff. Hence
+\begin{equation}\label{E:mixture-insert}
+  h_z(m)\ge(1-b)\mathbb P\{i\in A_s(b)\mid\mathcal P\}
+  \qquad(0\le b<1).
+\end{equation}
+At $b=0$ each conditional gain is at least $p_z$. As
+$K_z^\tau$ has mass one, the first formula
+in~\eqref{E:mixture-derivatives} gives $J\le V_\rho$.
+A chosen visit is one of the possible visits, so $J_*\le J$.
+To go back from the gains to visits and compare different
+marks we use the next estimate, proved in
+Sections~\ref{S:mixture-visit}--\ref{S:mixture-word}.
+
+\begin{lemma}[A test near a visit]\label{L:mixture-plant}
+  Under the hypotheses of Proposition~\ref{P:mixture-reports}
+  the integral in~\eqref{E:mixture-derivative-integral} is
+  at most $CT$. For all sufficiently large $T$ we have
+  \begin{equation}\label{E:mixture-plant}
+    \begin{aligned}
+      V_\rho&\le C J_*,\qquad V_\tau\le C\rho\omega_+ J_*
+      &&(0\le\rho,\tau\le1),\\
+      V_\tau&\ge c\rho\omega_- J &&(1/2\le\rho,\tau\le1).
+    \end{aligned}
+  \end{equation}
+  The constants have the dependencies of
+  Proposition~\ref{P:mixture-reports}.
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{P:mixture-reports}]
+  \emph{Two ways to show the whole mark.}
+  We know $V$ on the top edge $\tau=1$ of the square.
+  We want $V$ at its lower right corner $(1,0)$.
+  From~\eqref{E:mixture-plant} and $J_*\le J\le V_\rho$
+  we get
+  \[
+    \begin{aligned}
+      V_\tau&\le C\omega_+\rho V_\rho
+      &&\text{throughout the square},\\
+      V_\tau&\ge c\omega_-\rho V_\rho
+      &&\text{for }\rho,\tau\ge1/2.
+    \end{aligned}
+  \]
+  In the second line we used $V_\rho\le C J_*\le C J$.
+  We need to reach the top edge twice, once with no gain
+  in explained variance and once with no loss. The shading
+  shows where we can use the second line.
+  \begin{center}
+  \begin{tikzpicture}[x=6.6cm,y=4cm,font=\small,ink]
+    \fill[sea!10] (.5,.5) rectangle (1,1);
+    \begin{scope}
+      \clip (.5,.5) rectangle (1,1);
+      \foreach \u in {0,.05,...,1}{
+      \draw[ink!26,thin] (\u,.5)--({\u+.5},1);
+      }
+    \end{scope}
+    \draw (.5,1)--(.5,.5)--(1,.5);
+    \draw (0,0) rectangle (1,1);
+    \draw[->] (0,0)--(1.1,0) node[right] {$\rho$};
+    \draw[->] (0,0)--(0,1.13) node[above] {$\tau$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (.5,0) {$1/2$};
+    \node[below] at (1,0) {$1$};
+    \node[left] at (0,.5) {$1/2$};
+    \node[left] at (0,1) {$1$};
+    \draw[ink!50,densely dotted] (0,.5)--(.5,.5)--(.5,0);
+    \draw[sea,very thick,->,domain=0:1,samples=60,variable=\t]
+    plot ({exp(-1.38*\t)},\t);
+    \draw[white,very thick] (1,0)--(1,.5);
+    \draw[clay,very thick,dashed,->] (1,0)--(1,.5);
+    \draw[clay,very thick,dashed,->,domain=.5:1,samples=35,variable=\t]
+    plot ({exp(-.57*(\t-.5))},\t);
+    \fill (1,0) circle (1.6pt);
+    \node[above right] at (1.02,.01) {Reports};
+    \node[above] at (.252,1) {$e^{-C\omega_+}$};
+    \node[above] at (.752,1) {$e^{-c\omega_-/2}$};
+    \node[align=center] at (.19,.30) {Lower\\bound};
+    \node[align=center] at (.855,.33) {Upper\\bound};
+    \node[right,align=left] at (1.03,.5) {Reveal each mark\\with probability $1/2$};
+    \node[right,align=left] at (1.03,1) {Whole arrivals};
+  \end{tikzpicture}
+  \end{center}
+  On the solid curve take $\rho=\exp(-C\omega_+\tau)$.
+  Revealing more marks gains at most $C\omega_+\rho V_\rho$
+  per unit increase of $\tau$. Erasing arrivals costs at
+  least as much. Indeed
+  \[
+    \frac{d}{d\tau}V(\rho(\tau),\tau)
+    =V_\tau-C\omega_+\rho V_\rho\le0 .
+  \]
+  The dashed curve begins by raising $\tau$ to $1/2$ at
+  $\rho=1$. This can only increase $V$. Now follow
+  $\rho=\exp(-c\omega_-(\tau-1/2))$, taking $c$ small
+  enough to stay in the shaded square. The same chain rule
+  gives $V_\tau-c\omega_-\rho V_\rho\ge0$. The drawing is
+  schematic. The two endpoints depend on the reports.
+  Reading $V(\rho,1)=C_F(\rho)$ there gives
+  \begin{equation}\label{E:mixture-curves}
+    C_F(e^{-C\omega_+})\le V(1,0)\le C_F(e^{-c\omega_-/2}).
+  \end{equation}
+  For fixed $a>0$ and $0\le w\le1$, we have
+  $e^{-aw}\ge e^{-a}$ and $1-e^{-aw}\asymp w$.
+  Thus the $q$ of Lemma~\ref{L:mixture-refresh} is comparable
+  to $q_+$ at the first endpoint and $q_-$ at the second.
+  Divide by $\Var F$ for the bounds on $r$. Subtraction
+  from one reverses the bounds. Using also the estimate
+  for the unexplained fraction in that lemma gives the
+  first two lines of~\eqref{E:mixture-reports}.
+
+  \paragraph*{A derivative at the corner.}
+  By conditional independence, at $(1,0)$ the mean time
+  together $O_0$ equals $J_*$. Thus we need $V_\rho(1,0)$.
+  The lower estimate on $V_\tau$ in~\eqref{E:mixture-plant}
+  does not reach that corner. It starts halfway up the
+  right edge. The power series lets us get there, since
+  both derivatives are nondecreasing in each variable.
+
+  For $q_-\le1$ use $V_\rho(1,0)\le V_\rho(1,1)\le CT$.
+  For $q_-\ge1$ we can divide by $\omega_-$. At the midpoint
+  use the secant to $3/4$. Convexity gives
+  \[
+    V_\tau(1,1/2)\le
+    \frac{V(1,3/4)-V(1,1/2)}{3/4-1/2}\le4V(1,3/4).
+  \]
+  This gives
+  \[
+    V_\rho(1,0)\le V_\rho(1,1/2)
+    \le C V_\tau(1,1/2)/\omega_-
+    \le 4C V(1,3/4)/\omega_-.
+  \]
+  Count the flag and what it reveals at $(1,3/4)$ as a
+  new report. With probability $3/4$ the exact mark gives
+  no disagreement. With probability $1/4$ we have the old
+  report. Thus the new disagreement is $w_z/4$ and the upper
+  comparison in~\eqref{E:mixture-curves} applies again.
+  Using $B_T^3=T$ and $q_-=\omega_-B_T\ge1$, we obtain
+  \[
+    V_\rho(1,0)\le \frac{C B_T^2}{\omega_-(1+q_-/4)}
+    =\frac{CT}{q_-(1+q_-/4)}\le\frac{C'T}{(1+q_-)^2}.
+  \]
+
+  For the reverse bound we want to hide enough arrivals
+  to cut the explained variance at least in half. Hide a
+  fraction $\eta=\min(1,A(1+q_+)/B_T)$. With $A$ large and
+  $\eta<1$,
+  \[
+    V(1-\eta,0)\le C_F(1-\eta)
+    \le\frac{CB_T^2}{1+\eta B_T}\le\tfrac12 V(1,0).
+  \]
+  First raise $\tau$ to one. For the last step use
+  $\eta B_T=A(1+q_+)$ and $V(1,0)\ge cB_T^2/(1+q_+)$.
+  For $\eta=1$ the left side vanishes. Since
+  $\eta\le A(1+q_+)/B_T$, the secant from the left gives
+  \[
+    V_\rho(1,0)\ge\frac{V(1,0)-V(1-\eta,0)}{\eta}
+    \ge\frac{cT}{(1+q_+)^2}.
+  \]
+  Apply $J_*\le V_\rho\le C J_*$ at $(1,0)$ to get the
+  bounds on $O_0$.
+
+  Finally, square~\eqref{E:mixture-insert} inside the first
+  formula of~\eqref{E:mixture-derivatives}. We get
+  \[
+    (1-b)^2\int\E\,\mathbb P\{i\in A_s(b)\mid\mathcal R\}^2\,dz
+    \le V_\rho(1,0).
+  \]
+  Write $p_i(s)$ for this conditional probability.
+  For each integer $|k|\le R$ the expected number of pairs
+  at offset $k$, integrated in time, is
+  \[
+    \int_0^T\sum_i\E[p_i(s)p_{i+k}(s)]\,ds
+    \le\int_0^T\sum_i\E p_i(s)^2\,ds .
+  \]
+  Conditional independence gives the product. Apply
+  Cauchy--Schwarz. A shift of the index preserves the norm
+  even for varying reports. Sum over at most $2R+1$ offsets.
+  This proves
+  \eqref{E:mixture-crowd} and Proposition~\ref{P:mixture-reports}.
+\end{proof}

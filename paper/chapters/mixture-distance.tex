@@ -1,0 +1,347 @@
+\section{Can we follow the same path?}\label{S:mixture-distance}
+
+Allow a miss of $R$ columns. In~\eqref{E:mixture-crowd}
+we counted all $2R+1$ offsets separately for integer $R$.
+What do we gain by sliding one window along the row
+and counting how often it catches both winners?
+
+Use the two observations in Section~\ref{S:mixture-offers}
+with its fixed lexicographic rule. Allow the law, the slope,
+the offers and the reports to change with $T$ within the
+bounds there. Keep the compact set, $K,b_0,L$ fixed. In the
+experiment with whole arrivals put $q_-=q_+=(1-\rho)B_T$
+and take the retained arrivals for the record. In the
+experiment with reports keep~\eqref{E:mixture-report-scales}.
+
+\begin{proposition}\label{P:mixture-distance}
+  For $T\ge T_0$ and $R\ge0$,
+  \begin{equation}\label{E:mixture-distance}
+    \begin{aligned}
+      \frac{O_R}{T}
+      &\ge c\min\left(1,\frac R{W_T}+\frac1{(1+q_+)^2}\right),\\
+      \frac{O_R}{T}
+      &\le C\min\left(1,\frac R{W_T}+\frac1{(1+q_-)^2}\right).
+    \end{aligned}
+  \end{equation}
+  If $q_+\to0$ then $O_0/T\to1$. In the experiment with reports,
+  for each $\eta>0$ there are
+  $\epsilon,\delta>0$ and $T_\eta$ such that $q_-\ge\eta$,
+  $T\ge T_\eta$ imply
+  \begin{equation}\label{E:mixture-separated}
+    \frac1T\E\int_0^T
+    \mathbf1_{\{|\Gamma(s)-\Gamma'(s)|>\epsilon W_T\}}\,ds
+    \ge\delta .
+  \end{equation}
+  All constants can be chosen independently of the reports,
+  offers, enumeration and $R$. In particular, for constant
+  $w_z$ or a common retained fraction,
+  \begin{equation}\label{E:mixture-transition}
+    \begin{aligned}
+      O_0/T\to1&\quad\Longleftrightarrow\quad q\to0
+      \quad\Longleftrightarrow\quad r\to1,\\
+      O_0/T\to0&\quad\Longleftrightarrow\quad q\to\infty
+      \quad\Longleftrightarrow\quad r\to0 .
+    \end{aligned}
+  \end{equation}
+\end{proposition}
+
+The upper bound in~\eqref{E:mixture-distance} alone cannot
+give~\eqref{E:mixture-separated}. For small fixed $q_->0$
+the bound can exceed one even at $R=0$. For constant $w_z$
+and $q$ between two positive constants, look at a uniform
+time. Exact agreement and separation by
+at least $\epsilon W_T$ each have probability bounded away
+from zero. A mean squared height difference alone would
+not tell us this.
+
+\paragraph*{Counting windows.}
+Put one winner at site $2$ (the dot) and one at site $4$
+(the square). Of the four windows of width four containing
+the dot, which catch both?
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.64cm,font=\small,ink]
+  \node at (-2.6,4) {Left end};
+  \foreach \x in {-1,0,...,5}{
+  \node at (\x,4) {$\x$};
+  }
+  \foreach \s in {-1,0,1,2}{
+  \node at (-2.6,{2-\s}) {$\s$};
+  \draw[sea,fill=sea!10,rounded corners=2pt]
+  ({\s-.43},{2-\s-.41}) rectangle ({\s+3.43},{2-\s+.41});
+  \foreach \x in {-1,0,...,5}{
+  \fill[ink!45] (\x,{2-\s}) circle (.9pt);
+  }
+  \fill (2,{2-\s}) circle (2.6pt);
+  \draw[clay,thick,fill=white] (3.91,{2-\s-.14})
+  rectangle (4.09,{2-\s+.14});
+  }
+  \node[right] at (5.75,3) {First only};
+  \node[right] at (5.75,2) {First only};
+  \node[right] at (5.75,1) {Both};
+  \node[right] at (5.75,0) {Both};
+\end{tikzpicture}
+\end{center}
+Only the windows starting at $1$ and $2$ catch the second
+path. More generally let $w$ be a positive integer. The
+window $[y,y+w)$ of $w$ consecutive sites contains both
+$i\le j$ exactly when $j-w+1\le y\le i$. There are
+$(w-(j-i))_+$ choices of $y$.
+
+At a cut $s$ write $b_y$ for the conditional probability,
+given the record, that the selected path is present and
+in $[y,y+w)$. Take $s$ uniformly and independently in
+$(0,T)$. We use two conventions if either path is absent.
+In counting windows we set the distance $D$ between the
+selected sites to infinity, since no window catches both.
+In testing for separation we count an absence as zero
+difference, since we want to see two present paths far
+apart. Given the cut and the record, the chance of two
+visits to this window is $b_y^2$. Thus
+\[
+  \frac1T\int_0^T\sum_y\E b_y^2\,ds=\E(w-D)_+ .
+\]
+Divide by $w$. This gives a test of weight one at zero
+and zero at distance $w$ or more. To see how to compare
+widths, imagine a path spread evenly over $W_T$ columns,
+with $w\le W_T$. There are about $W_T$ windows, each of
+mass about $w/W_T$ away from the edges. The sum of squares
+is then of order $w^2/W_T$. After division by $w$ we
+therefore take out the factor $w/W_T$, writing
+\begin{equation}\label{E:mixture-windows}
+  \begin{aligned}
+    A_w^2&=\frac{W_T}{T w^2}
+    \int_0^T\sum_{y\in\Z}\E b_y^2\,ds,\\
+    \E(1-D/w)_+&=w A_w^2/W_T,\qquad A_w^2\le W_T/w .
+  \end{aligned}
+\end{equation}
+When $w=1$ we test exact equality. What do we lose by
+starting at a coarser width? A window of width $2w$ has
+conditional mass $b_y+b_{y+w}$. Expand
+\[
+  (b_y+b_{y+w})^2
+  =2b_y^2+2b_{y+w}^2-(b_y-b_{y+w})^2 .
+\]
+Summing over $y$ gives equal contributions from $b_y^2$
+and $b_{y+w}^2$.
+Also $(b_y+b_{y+w})^2\ge b_y^2+b_{y+w}^2$. Thus
+\begin{equation}\label{E:mixture-window-square}
+  A_w^2-A_{2w}^2
+  =\frac{W_T}{4T w^2}\int_0^T\sum_y\E(b_y-b_{y+w})^2\,ds,
+  \qquad A_w^2\le2A_{2w}^2 .
+\end{equation}
+
+\begin{lemma}[Translation of the window]\label{L:mixture-windows}
+  For $T$ sufficiently large and each cut $s$ there is a
+  deterministic interval $J_s$ of length $C W_T$ such that
+  \[
+    \mathbb P\{\Gamma\text{ is present and }\Gamma(s)\in J_s\}
+    \ge\tfrac12 .
+  \]
+  Put
+  $\pi=q_-/B_T$ and $s_0=w^{3/2}$. There exist
+  $C,H_0,C_0$, depending only on the compact set and on
+  $K,b_0,L$, such that
+  \begin{equation}\label{E:mixture-window-translate}
+    A_w^2-A_{2w}^2\le C H^{-1/4} A_w^2
+    \quad\text{if }\ H\ge H_0,\quad
+    \min(\pi\sqrt w,T/s_0)\ge H^{C_0}.
+  \end{equation}
+\end{lemma}
+
+Here the comparison in
+\href{https://hexagonmath.org/2612.10070v1}{Gladden, Sections~7--8}
+is useful. Keep the exterior fixed. For each allowed pair of
+ends $x,y$ it gives a single price $c_{xy}$, the best sum of
+the original offer and the two exterior scores. In the extended
+time band compare the passage from $x$ to $y$ with the passage
+from $x+w$ to $y+w$, keeping the same price for the pair.
+Given the exterior alone the two lists of passage scores
+have the same law. Given the reports inside as well, they
+need no longer have the same law. The reporting rule can
+change from one site to the next.
+
+At duration $s_0=w^{3/2}$ the spatial scale is $w$. The two
+tests are that the resampling parameter on this scale,
+$\pi B_{s_0}=\pi\sqrt w$, is large and that many such durations
+fit in $T$. Here $\pi$ is the lower rectangle average
+$\omega_-$ for reports and $1-\rho$ for whole arrivals.
+The duration $s_0$ sets the scale for choosing the band.
+The band itself is longer.
+
+Section~\ref{S:mixture-interval} gives the interval $J_s$.
+Section~\ref{S:mixture-translate} bounds the cost of doubling
+a window and completes Lemma~\ref{L:mixture-windows}.
+
+\paragraph*{When a small change matters.}
+For Brownian last passage with Ornstein--Uhlenbeck
+updates, Ganguly and Hammond
+(\href{https://arxiv.org/abs/2010.05837v2}{Theorem~1.3})
+prove a change of overlap on scale $n^{-1/3}$ with a
+subpolynomial correction in the stability estimate.
+Bhatia (\href{https://arxiv.org/abs/2609.35124v1}{Theorem~2})
+gets overlap as close to full as desired with high probability
+when the multiplier of $n^{-1/3}$ is sufficiently small
+and $n$ large. We follow the inspection of time intervals
+between meetings in his Sections~3--7 and in
+\href{https://hexagonmath.org/2612.10070v1}{Gladden, Section~4}.
+There is a difficulty specific to a report. If it lumps a
+rare piece with a common one, then given that the first pile
+used the rare piece, the second is very likely to use a
+different one. The chance in~\eqref{E:mixture-disagreement}
+is small only after averaging.
+
+\begin{lemma}[Two tests for agreement]\label{L:mixture-agreement}
+  With the choices in Proposition~\ref{P:mixture-distance},
+  the following hold.
+  \begin{enumerate}
+    \item If $q_+\to0$, the total duration on which one
+      path is absent or the two paths occupy different
+      sites is $o_{\mathbb P}(T)$.
+    \item For the experiment with reports, if $(\Gamma(S)-\Gamma'(S))/W_T\to0$ in probability
+      for an independent uniform time $S$, then $q_-\to0$.
+      In this test an absent path counts as zero difference.
+  \end{enumerate}
+\end{lemma}
+
+The second test uses the convention for separation. For
+part~1 see
+Lemma~\ref{L:mixture-mixing-power} for whole arrivals and
+Section~\ref{S:mixture-stable} for reports. We prove
+part~2 in Section~\ref{S:mixture-separate}.
+
+\begin{proof}[Proof of Proposition~\ref{P:mixture-distance}]
+  \emph{A lower bound at every width up to $W_T$.}
+  For $w\le W_T$ let $I_s$ be the integers within distance
+  $w$ of $J_s$ in Lemma~\ref{L:mixture-windows}.
+  Each site of $J_s$ is in $w$ windows starting in $I_s$.
+  Thus $\sum_{y\in I_s}\E b_y\ge w/2$, so
+  \[
+    \sum_y\E b_y^2
+    \ge \frac{(\sum_{y\in I_s}\E b_y)^2}{\# I_s}
+    \ge c w^2/W_T .
+  \]
+  Here we used Cauchy--Schwarz and $\# I_s\le C W_T$.
+  Integrate and use~\eqref{E:mixture-windows} to get
+  $A_w^2\ge c$.
+
+  \paragraph*{Counting the losses from both ends.}
+  Assume $q_->1$ and recall that $\pi=q_-/B_T$, so
+  $\pi^{-2}<W_T$. We show that $A_w^2\le C$ for every
+  $w\ge\pi^{-2}$. At $w\ge W_T$ this follows at once
+  from~\eqref{E:mixture-windows}. For $\pi^{-2}\le w<W_T$
+  make a list by doubling up to the first width at least
+  $W_T$. Thus
+  \[
+    w_j=2^j w\quad(0\le j\le m),\qquad w_{m-1}<W_T\le w_m .
+  \]
+  To carry the bound back from $w_m$ to $w$, at each width
+  $w'=w_j$ with $j<m$ choose
+  \[
+    H=\min(\pi\sqrt{w'}, T/(w')^{3/2})^{1/C_0}.
+  \]
+  One entry in the minimum grows as the window widens,
+  the other as it narrows. With $\alpha=1/(4C_0)$ and
+  $T=W_T^{3/2}$ this gives
+  \[
+    H^{-1/4}\le(\pi\sqrt{w'})^{-\alpha}
+    +(w'/W_T)^{3\alpha/2}
+    \le 2^{-j\alpha/2}+2^{-(m-1-j)3\alpha/2}.
+  \]
+  Here $\pi\sqrt w\ge1$ at the narrow end, and
+  $w_{m-1}<W_T$ at the wide end. Summing each term from
+  its own end of the list gives a bound independent of $m$.
+  Increase $H_0$ so that
+  $x=C H^{-1/4}\le1/2$ for $H\ge H_0$. At such a width,
+  rearrange~\eqref{E:mixture-window-translate} to get
+  \[
+    A_{w'}^2\le(1-x)^{-1}A_{2w'}^2\le e^{2x} A_{2w'}^2 .
+  \]
+  The product of these factors is bounded since their
+  exponents have bounded sum. If $H<H_0$ the right side
+  of the preceding geometric bound exceeds $H_0^{-1/4}$.
+  This leaves only a bounded number of widths near the
+  two ends. For each use the factor two
+  in~\eqref{E:mixture-window-square}.
+
+  \paragraph*{From a window to a distance.}
+  We have $O_R/T=\mathbb P\{D\le R\}$. For $q_->1$ take
+  $w=\lceil\max(\pi^{-2},2R)\rceil$. A pair at distance
+  at most $R$ gets weight at least $1/2$.
+  By~\eqref{E:mixture-windows},
+  \[
+    O_R/T\le2\E(1-D/w)_+=2w A_w^2/W_T
+    \le C(q_-^{-2}+R/W_T),
+  \]
+  since $\pi^{-2}/W_T=q_-^{-2}$ and $\pi\le1$.
+  Also $O_R\le T$, which suffices for $q_-\le1$.
+
+  For the lower bound at $R\ge1$ choose
+  $w=\min(\lfloor R\rfloor,\lfloor W_T\rfloor)$. Now
+  $(1-D/w)_+\le\mathbf1_{\{D\le R\}}$, and $A_w^2\ge c$
+  gives $O_R/T\ge c\min(1,R/W_T)$. Average this with
+  the same-site lower bound from~\eqref{E:mixture-reports}
+  or~\eqref{E:mixture-refresh}. For $R<1$ use that bound
+  alone, since $q_+\le B_T$ and $R/W_T\le4/(1+q_+)^2$.
+
+  \paragraph*{Can agreement become certain?}
+  In either experiment, if $q_+\to0$, part~1 of
+  Lemma~\ref{L:mixture-agreement} gives $O_0/T\to1$.
+  Indeed the fraction of time lost tends to zero in
+  probability and lies in $[0,1]$, so its mean tends to
+  zero as well.
+
+  For reports, suppose~\eqref{E:mixture-separated} fails
+  for some $\eta>0$. Choose a sequence with $T\ge j$ and
+  $q_-\ge\eta$ for which the probability at a uniform cut
+  of two present paths more than $W_T/j$ apart is less
+  than $1/j$. Counting absence as zero difference, we have
+  convergence to zero in probability after division by
+  $W_T$. This contradicts part~2. In particular $O_0/T\to1$
+  forces $q_-\to0$.
+
+  \paragraph*{A shorter argument for whole arrivals.}
+  For these arrivals we can change the retained fraction
+  without changing the law of either completed pile.
+  Apply the isometry in~\eqref{E:mixture-poisson} at
+  $\tau=1$ to the indicator that the chosen path visits
+  $i$ at time $s$. We need the mean product again, just
+  as for the two insertions in Lemma~\ref{L:mixture-derivatives}.
+  Keep the constant term, here the square of the mean of
+  the indicator. Sum in $i$ and average in $s$. We get
+  $O_0(\rho)/T=\sum_{k\ge0} b_k\rho^k$ with $b_k\ge0$,
+  where $\sum b_k=O_0(1)/T\le1$. The sum can fall short
+  of one because a path can be absent. Thus
+  \[
+    1-O_0(\rho^j)/T
+    =\left(1-\sum_k b_k\right)+\sum_k b_k(1-\rho^{jk}).
+  \]
+  The first term is nonnegative and
+  $1-\rho^{jk}\le j(1-\rho^k)$, so
+  \[
+    1-O_0(\rho^j)/T\le j(1-O_0(\rho)/T)\qquad(j\ge1
+    \text{ an integer}).
+  \]
+  If $O_0(\rho)/T\to1$ then the same holds at $\rho^j$
+  for each fixed $j$. But on any subsequence for which
+  $q\ge\eta>0$, we have
+  \[
+    (1-\rho^j)B_T\ge
+    \big(1-(1-\eta/B_T)^j\big)B_T\longrightarrow j\eta .
+  \]
+  Fix $j$ first, so large that $C/(1+j\eta)^2<1/2$ with
+  the constant in~\eqref{E:mixture-refresh}. Now let $T$
+  grow. At $\rho^j$ the upper bound keeps the fraction
+  of time together below $1/2$ for large $T$.
+  This contradiction proves necessity.
+
+  Finally, for one common $q$, put $R=0$
+  in~\eqref{E:mixture-distance}. The fraction of time
+  together tends to zero exactly when $q\to\infty$.
+  The bounds for $1-r$ in~\eqref{E:mixture-reports}
+  and~\eqref{E:mixture-refresh} show that $r\to1$ exactly
+  when $q\to0$. The bounds for $r$ give $r\to0$ when
+  $q\to\infty$. On any subsequence with bounded $q$ they
+  keep $r$ away from zero, since for whole arrivals
+  $\rho=1-q/B_T\to1$ there. This proves
+  Proposition~\ref{P:mixture-distance}.
+\end{proof}

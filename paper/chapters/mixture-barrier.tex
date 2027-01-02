@@ -1,0 +1,277 @@
+\section{Forcing a passage}\label{S:mixture-force}
+
+How can a very unlikely event help? We shall need a clock
+record on which \emph{every} pair of sites in two windows
+can be joined very cheaply. The size of its probability,
+once we know it is positive on the scale in question, will
+only affect how often we must try. The hard part is to get
+a positive lower bound as the windows grow.
+
+In the draft directed by Stephens, a crossing is tested
+on disjoint layers, and repeating a connection gives a
+gain on a longer interval~\cite[Sections~17--18]{ballistic-kpz:26:draft}.
+We use the repeated certificates of Lemma~\ref{L:tt-repeat},
+the moving endpoints of Lemma~\ref{L:mix-repeat} in the
+compensated estimates, and the return argument of
+Lemma~\ref{L:tt-return}. The pieces need not have the law
+of their reflections. A return will therefore have to pay
+for the whole displacement of an earlier path.
+
+The result is Proposition~\ref{P:mixture-force}. Take a window
+of width of order $W_t$ and a duration $t$. With probability
+bounded below all pairs of ends in the window are joined at
+cost at most $-HB_t$. With probability bounded below every
+path from the window costs more than $HB_t$. We use both first
+in Section~\ref{S:mixture-narrow}. Here we count costs, so
+that a gain is a negative cost.
+
+The loss follows from~\eqref{E:mixture-shortfall}. For the
+gain we need Lemma~\ref{L:mixture-central}, which joins two
+prescribed sites at such a cost with probability bounded
+below. We suppose that it fails. If a path saved $\eta B_s$
+between two sites at a shorter duration $s$, with probability
+bounded below, we could repeat it many times and come back
+slowly for less than the total saving. Thus, such savings are
+unlikely. A free winner over many panels of duration $s$ then
+has a small barrier on most of them, and two narrow bins are
+joined at small cost with a probability $p_\delta>0$. By
+Lemma~\ref{L:mixture-repeat} we can bring this probability as
+close to one as we like if we multiply the cost by a constant
+$C_k$. A free path would then cost too little
+for~\eqref{E:mixture-shortfall}.
+
+The constant $C_k$ does not depend on $\eta$. We can therefore
+choose the number $k$ of repetitions first and $\eta$ after
+it.
+
+\subsection{What an arrival decides}\label{S:mixture-letters}
+
+Use the two sets of units in Section~\ref{S:mixture-frame},
+with $h>0$ on the interaction clock. In formulas for payments
+only, set $h=1$ in physical time. Write $b=0$ in physical time,
+$b=(1-h^2)m_1/h$ on the interaction clock. We now read from
+the output backwards, using age $r$. Then $C$ is $(v+b)$
+times duration less the sum of the following payments.
+
+\begin{itemize}
+  \item At a spread, a site of offset $0\le i<w$ from
+    the anchor must enter the common vertex. It may leave
+    at any $-e\le j<w+e$. The two payments are
+    \begin{equation}\label{E:mixture-entry-exit}
+      h(1+T_i)-qi,\qquad
+      qj-h\min_{\substack{0\le l<w\\|l-j|\le e}}(B_l+|l-j|).
+    \end{equation}
+    Here $B_l$ is the bottom of a piece, as
+    in~\eqref{E:mixture-jar}. At an additive arrival the
+    only site affected stays and collects $hA$.
+  \item All other sites wait at payment zero. A site just
+    outside a footprint can therefore either be the end
+    of a move or continue its own path.
+\end{itemize}
+
+Every forced decision counts as a use, including a stay and
+a move of nonpositive payment. Two users of a letter meet at
+its vertex. A strict reversal of order also gives a meeting,
+since an unaffected site can only be an extreme exit.
+In exchanging the continuations the entries remain with the
+prefixes and the exits with the suffixes. Thus total payment
+is preserved. A cut at the vertex is for this purpose only.
+On a path define its \emph{barrier} by
+\begin{equation}\label{E:mixture-barrier}
+  b(\pi)=\max_{\pi'\subset\pi} C(\pi')
+\end{equation}
+using ordinary layers and including the empty portion.
+We distinguish the function $b(\pi)$ from the constant $b$
+in the centring. The barrier is nonnegative and subadditive
+under concatenation. Adding letters can only reduce the
+least barrier, since staying at an inserted letter earns
+a nonnegative payment.
+
+\paragraph*{Moving boxes on the lattice.}
+For all exact decisions in a box use index
+$i-\lfloor dr+\omega\rfloor$ at age $r$, with the same
+deterministic phase $\omega$ in each record to be exchanged.
+Use the same indices for the anchors. A change in the integer
+shift is a simultaneous translation of all sites. It has
+no payment and uses no letter. Subdivide the time interval
+at those shifts, keeping both layers. Almost surely no random
+letter lies on a subdivision. For calculations with $Z$,
+use $i-dr$, with an arbitrary common change of origin. A
+difference of two indices agrees with the corresponding
+continuous difference up to two sites. We allow those two
+sites in every margin. A confined test needs at most four
+additional sites on either side to include its supporting
+anchors. A deterministic permutation of sites on each time
+slice preserves the independent streams if it carries each
+type to the same type. This follows by partition at the
+changes of the permutation for the maps we use.
+
+\paragraph*{A separation rule.}
+We use van den Berg and Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}
+as in Lemma~\ref{L:tt-certs}. In a finite box split time at
+all fixed cuts and translations. On each mesh interval of
+length $\Delta$ use independent bits, one for each anchor
+and type of rate $\rho$, of probability $1-e^{-\rho\Delta}$.
+Order all potential operations separately with the identity
+at an absent letter. A list of required bits is a certificate
+if fixing them suffices for the desired event.
+
+In one family of tuples use presences throughout, or absences
+throughout. If the members of each tuple require disjoint
+bits, we can bound the probability of satisfying some tuple
+by giving each position in the tuple an independent record.
+Indeed fix all bits but one. A surviving tuple either ignores
+that bit or asks for its prescribed value in just one position.
+In the former case success is certain. In the latter case
+any one surviving request has the full old probability even
+with separate copies. Repeat over the bits. For a decreasing
+event one can drop the ones in a certificate. To certify
+a lower bound on payment along a path retain all its used
+letters. In particular two users of a wide piece cannot
+count as two disjoint witnesses.
+
+For each fixed rate and time horizon the finite record
+eventually has the same ordered word on every sufficiently
+fine mesh. A change of two cut times costs at most
+$2|v+b|\Delta$ in the continuous charge. Pass to the limit
+at fixed $h$, allowing slack before removing a threshold
+error. The spatial exhaustion is justified by the depth bound
+of Lemma~\ref{L:mixture-short}. Only the resulting inequalities
+are used uniformly in $h$.
+
+\subsection{The price of a failed crossing}\label{S:mixture-failed-crossing}
+
+Fix a duration $s$. In an interval of moving indices of radius
+$D W_s$, $D$ fixed, prescribe two nonempty sets $S_0,S_1$
+on the two end layers. Write $\mathcal Z$ for the least
+barrier from $S_0$ to $S_1$ and $\mathcal Z_D$ for the least
+barrier with the additional restriction to this interval,
+including both sides of each jump. Empty minima are infinite.
+
+\begin{lemma}\label{L:mixture-repeat}
+  For every integer $k\ge1$ and every fixed $\eta>0$, put
+  $H=\eta B_s$. Then uniformly in the choices of end sets,
+  \begin{equation}\label{E:mixture-repeat}
+    \mathbb P\{\mathcal Z>C_k H\}
+    \le \mathbb P\{\mathcal Z_D>H\}^{k}+o(1)
+    \qquad(s\to\infty),
+  \end{equation}
+  where $C_k$ is independent of $\eta$.
+\end{lemma}
+
+\begin{proof}
+  A path that fails by a large amount must have crossed
+  many levels of a cost. At each level we shall locate a
+  separate certificate of failure. To handle a piece that
+  changes several columns, those levels must be further
+  apart than the variation across an entire footprint.
+
+  In an auxiliary interval of radius $C_0s$ define
+  \[
+    J_t(x)=\min_{a,\pi:a\to x}
+    \{b(\pi)+\beta\operatorname{dist}(a,S_0)\},
+    \qquad 0\le t\le s ,
+  \]
+  using all starting sites at age zero and only confined
+  paths to the ordinary layer $(t,x)$. In
+  Proposition~\ref{P:mixture-prices} use tolerance
+  $\epsilon=1/(1000k)$ and choose the cutoff $q_*$ inside
+  the gap to both reach velocities. Take $0<q_1<q_*/2$,
+  then $\beta>0$ small and $A$ large so that
+  \[
+    \begin{gathered}
+      \phi_*(w)\ge4\beta(1+|w|)\quad (|w|\ge q_1),\\
+      4\beta A>6,\qquad q_1+5/(\beta A)<q_* .
+    \end{gathered}
+  \]
+  The first inequality uses both rays of~\eqref{E:mixture-affine}.
+  Set $L=A k H$.
+
+  At parameter $C'\log(2+s)$ in the cost estimates, the
+  additive errors on all durations up to $L$ in the auxiliary
+  interval are $o(H)$, by~\eqref{E:mixture-frame-powers}.
+  Thus all subcosts there are at least $-o(H)$. We work on
+  this event and that of~\eqref{E:mixture-short-price}, of
+  joint probability tending to one. At charge at most $5kH$
+  the start is within $s$ of the centre for large $s$. The
+  movement bound from these sites, followed by the same
+  bound for connections from the enlarged interval, keeps
+  all replacements below inside the auxiliary interval for
+  $C_0$ large. Here one first uses the bound for the smaller
+  prescribed sets and then takes $C_0$.
+
+  \paragraph*{One footprint costs less than half a level.}
+  At any tested site with $J_t(x)\le5kH$, and for
+  $|x'-x|\le4$, we claim
+  \begin{equation}\label{E:mixture-half-band}
+    J_t(x')\le J_t(x)+H/2 .
+  \end{equation}
+  Consider the last $l=\min(t,L)$ of a minimizing path.
+  If $l=L$, its relative displacement is at most $q_1 l$
+  in absolute value. Otherwise its cost would exceed $5kH$.
+  For $l\ge\delta H$ and displacement at most $q_1l$,
+  retain the earlier prefix and reconnect to $x'$.
+  The two values of $\Phi$ differ by at most a constant.
+  The old one is at most $(5kH+o(H))/(1-\epsilon)$.
+  Hence the total cost of the last piece increases by
+  at most $H/8$ by~\eqref{E:mixture-prices}. A subpath
+  ending inside that piece can be extended to its end and,
+  if wholly inside, to its beginning. These extensions cost
+  at least $-o(H)$. The barrier rises by at most $H/8+o(H)$.
+
+  In the remaining cases $t=l$. Write $a$ for the old
+  start and $z=x-a-dt$ in physical indices. For $t\ge\delta H$
+  and $|z|>q_1t$, start at the nearest integer to $x'-dt$.
+  The starting charge increases by at most $\beta(|z|+5)$.
+  The old cost pays this by the lower estimate, and a new
+  connection has barrier $o(H)$ by the two cost estimates.
+  For $t<\delta H$ stay at $x'$ throughout. The increase in
+  starting charge is at most $\beta(|z|+|d|\delta H+4)$,
+  and the stay has barrier at most $C\delta H+o(H)$ by
+  Lemma~\ref{L:mixture-short}. When $|z|>q_1t$ the old cost
+  again pays $\beta|z|$ up to $o(H)$, and otherwise
+  $|z|\le q_1\delta H$. A choice of small fixed $\delta$
+  proves~\eqref{E:mixture-half-band}.
+
+  If a terminal value on $S_1$ is at most $5kH$, replace
+  the first $L$ of the path, starting instead at the nearest
+  member of $S_0$. The required absolute relative velocity
+  is at most $q_1+5/(\beta A)$. The cost estimates give a
+  connection of barrier at most $C L$. Thus on
+  $\{\mathcal Z>(CA+5)kH\}$ all terminal values exceed $5kH$.
+
+  \paragraph*{A letter belongs to at most one record.}
+  Pass to the finite mesh described above. For sufficiently
+  fine mesh the terminal values exceed $4kH$ and from
+  charge at most $4kH$ every potential successor has charge
+  at most $H$ more. Indeed use~\eqref{E:mixture-half-band}
+  at the successor site just before the operation, then stay.
+  This applies also at an absent bit. Insert empty layers at
+  time subdivisions so that changes between letters cost
+  at most $|v+b|\Delta$. At $b_j=(4j-2)H$, $1\le j\le k$,
+  record each bit with some affected departure in the
+  testing interval of charge in
+  \[
+    (b_j-H,b_j+2H].
+  \]
+  A bit in two records would have two departures within
+  four sites of one another whose charges differ by more
+  than $H$. But~\eqref{E:mixture-half-band} at the lower
+  charge gives at most $H/2$ before rounding.
+
+  Keep one record fixed. On any confined crossing after
+  varying all other bits, read the \emph{old} charges.
+  Stop at the first above $b_j+2H$ and go back to the last
+  at or below $b_j$. It exists because the initial value
+  is zero on $S_0$. Its charge exceeds $b_j-H$ by the
+  successor bound. All intervening departures also lie in
+  the band. Thus the segment is available on the old record
+  with exactly its payments. Every step either reads a fixed
+  bit or waits unaffected in both records. Append it to an
+  old minimizing prefix. By subadditivity its barrier exceeds
+  $2H$. Hence each record certifies confined failure at
+  threshold $2H$. Keep only the zeros. Separate the $k$
+  disjoint certificates by the preceding rule, use the slack
+  from $2H$ to $H$ in passing from the mesh, and let $s$
+  increase. This proves Lemma~\ref{L:mixture-repeat}.
+\end{proof}

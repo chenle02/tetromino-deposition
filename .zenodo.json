@@ -1,12 +1,35 @@
 {
   "title": "Tetromino deposition, height fluctuations and KPZ scaling",
   "upload_type": "dataset",
-  "version": "1.0.0",
-  "publication_date": "2026-12-31",
-  "description": "<p>A book on the height fluctuations of random deposition models, with its TeX source. The Lean proofs of the main results are in the repository https://github.com/chenle02/tetromino-deposition-lean.</p><p>Unit cells fall on the columns of a surface that starts flat. Each site of the integer line has an independent Poisson clock of rate one, and each time the clock rings one cell falls there. With probability α the cell sticks as soon as its side touches a higher neighbouring column; otherwise it lands on top of its own column. These choices are independent of each other and of the clocks. The variance of the height at one column at time t lies between constant multiples of t(1+αt)^(-1/3), with the same constants for all t ≥ 0 and all 0 ≤ α ≤ 1. For each fixed α > 0 the height, centred at the flat speed times t and divided by t^(1/3), converges in law to a positive multiple of the GOE Tracy–Widom variable, and the variance divided by t^(2/3) has a positive limit. The case α = 1 is also treated in the works that the README credits.</p><p>Language models wrote the proofs under the author's direction and checked them, not all to the same depth. Some readings covered only part of a proof or an earlier version. The author read and edited the preface and Chapter 1, which states the main results. No person has checked the full set of proofs. Lean has checked proofs of the 25 main results of Chapter 1, as they are stated in Lean.</p><p>The parts have three licences, and the licence field names only that of the book: the book and its TeX source are under CC BY-NC-ND 4.0, the other texts under CC BY 4.0, the scripts under Apache-2.0. The file LICENSE gives the details.</p>",
-  "creators": [{"name": "Chen, Le", "affiliation": "Auburn University", "orcid": "0000-0001-8010-136X"}],
+  "version": "1.1.0",
+  "publication_date": "2027-01-02",
+  "description": "<p>A book on the height fluctuations of random deposition models, with its TeX source. Lean has checked proofs of 27 of the 29 main results of Chapter 1, from the definition of the model and with no unproved hypothesis. The other two, Theorems 1.22 and 1.23, are proved on paper. See https://github.com/chenle02/tetromino-deposition-lean.</p><p>Unit cells fall on the columns of a surface that starts flat. Each site of the integer line has an independent Poisson clock of rate one, and each time the clock rings one cell falls there. With probability α the cell sticks as soon as its side touches a higher neighbouring column; otherwise it lands on top of its own column. These choices are independent of each other and of the clocks. The variance of the height at one column at time t lies between constant multiples of t(1+αt)^(-1/3), with the same constants for all t ≥ 0 and all 0 ≤ α ≤ 1. For each fixed α > 0 the height, centred at the flat speed times t and divided by t^(1/3), converges in law to a positive multiple of the GOE Tracy–Widom variable, and the variance divided by t^(2/3) has a positive limit. The case α = 1 is also treated in the works that the README credits.</p><p>When the edge-first upright bar is mixed with the supported square, or with the supported horizontal bar, and the piece is drawn afresh at each drop with a fixed probability strictly between 0 and 1, the height at one column of the line from a flat start, after subtracting the speed times t and dividing by t^(1/3), converges in law to a positive multiple of the GOE Tracy–Widom variable.</p><p>The parts have three licences, and the licence field names only that of the book: the book and its TeX source are under CC BY-NC-ND 4.0, the other texts under CC BY 4.0, the scripts under Apache-2.0. The file LICENSE gives the details.</p><p>Use of AI. Le Chen built Amy, an AI research system, and used it to produce this work. He chose the problem, set the goals and directed the work. As it progressed, he read some of the results, made suggestions and gave further instructions. The language models working within Amy (Anthropic's Claude models, OpenAI's GPT-6.3 Astra and GPT-6.2 Sol, and Moonshot AI's Kimi K3.2 Flash and Kimi K3.1 Pro) wrote the draft of the book, checked the proofs to varying depths and did all the work in Lean. Le Chen read and edited the preface and Chapter 1. He has not read every line, and no person has checked the proofs in the book from beginning to end. Le Chen directed the work and answers for it.</p>",
+  "creators": [
+    {
+      "name": "Chen, Le",
+      "affiliation": "Auburn University",
+      "orcid": "0000-0001-8010-136X"
+    }
+  ],
   "license": "cc-by-nc-nd-4.0",
   "access_right": "open",
-  "keywords": ["ballistic deposition", "random deposition", "KPZ universality", "last-passage percolation", "Tracy-Widom distribution"],
-  "related_identifiers": [{"identifier": "10.5281/zenodo.23272098", "relation": "references", "scheme": "doi"}, {"identifier": "10.5281/zenodo.25856901", "relation": "references", "scheme": "doi"}]
+  "keywords": [
+    "ballistic deposition",
+    "random deposition",
+    "KPZ universality",
+    "last-passage percolation",
+    "Tracy-Widom distribution"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23272098",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25856900",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
 }

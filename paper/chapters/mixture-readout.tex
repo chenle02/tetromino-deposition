@@ -1,0 +1,108 @@
+\subsection{Reading a price without knowing the heights}\label{S:mixture-read}
+
+We shall know the two arrays of prefix scores only up to
+separate additive constants, and the suffix array up to a
+third constant. Moreover we shall lose the low entries in
+all three arrays. The next statement specifies the information
+that suffices in spite of both losses.
+
+At $(t,z)$ use no insertion, or insert any spreading type
+at one of $z-1,z,z+1$. Then translate by zero or one site
+to the right. The translation has its own layer and pays
+zero. There is no condition on the class of a path using
+either translation.
+
+\begin{lemma}\label{L:mixture-read}
+  For each option, each class and each pair of prescribed
+  input and exit sites at the operation, keep the largest
+  complete score less its own ordinary class maximum if
+  the difference is at least $-5L$. Include waits. For
+  $L\ge10(1+U)$, $|q|\le U$, these data determine $X_o^L$
+  and $Y_o$ exactly.
+
+  In particular, compare two records by translation about
+  their cuts. Suppose in both records all option paths
+  passing this score test visit the same two windows on
+  layers bracketing their cut and stay between them in
+  a common region. All marked anchors affecting this region
+  agree. Suppose ordinary prefix values at the first
+  window agree up to one constant per class, and ordinary
+  suffix values at the second up to one constant, including
+  agreement of missing sites. Then the two observations
+  agree.
+\end{lemma}
+
+\begin{proof}
+  We extend the two-window test of Lemma~\ref{L:sh-b5}.
+  For a priced total subtract $M_A$ and write
+  $\xi=p-\Delta$. The right class now adds $\xi$ to its
+  reported differences, the left adds nothing, and the
+  priced maximum becomes $\max(0,\xi)$. Use $|\xi|\le L$
+  and ignore the finite set of cross-class ties. Write
+  $M$ for the priced maximum in the original units.
+  Any candidate at level $M-L-4(1+U)$ or above is
+  visible, since its own priced class maximum is at most
+  $M$. When comparing prefixes give them the same exit,
+  translation and continuation. Every stronger rival to
+  a visible candidate is then also visible.
+
+  \paragraph*{Wait or use the letter.}
+  In~\eqref{E:mixture-lift-fields} try both translations
+  at every old site, with no insertion. For each translation
+  compare the two classes and retain only a translation equal
+  to its winning label. This gives $G_0$ above the floor.
+  For $B_z$ do the same at each destination of the ordinary
+  operation. Compare every permitted sender and the old wait
+  if permitted, using the \emph{same} translation for all
+  these competitors. This compares a move with an exterior
+  wait even when in $G_0$ their senders would have been
+  shifted differently.
+
+  \paragraph*{Where to put the inserted piece.}
+  For $H_{z+d_z}$ start with $G_0$. Try $e=0,1$ for $d_z$.
+  A candidate supplied by an input of colour $d$ with
+  relative exit $l$ uses the ordinary operation at
+  $z+e-d$ followed by translation $d$. This ends at
+  $z+e+l$. First test the input colour. If $d=e$, the
+  ordinary departure comparison at $z$ determines $d_z$
+  whenever the candidate clears the floor. If $d\ne e$,
+  we need consider only inputs in $I_z$ by case~2 in
+  the proof of Lemma~\ref{L:mixture-charge-site}.
+  For the \emph{same}
+  input try the operation at $z$ with relative exit $l$
+  followed by translation $e$. Its continuation begins
+  at exactly $z+e+l$. Only the top payment changes, by
+  at most $3(1+U)$. This makes the comparison deciding
+  $d_z$ visible also in this case. Retain a candidate
+  only for the computed value of $e$.
+
+  \paragraph*{The sign of the correction.}
+  For $(d_z-d_{z-1})(H_z-G_0)$ we need try only senders
+  in $I_{z-1}\cap I_z$. Indeed for sign $+1$ a left
+  sender in $I_z$ is to the left of its right winner,
+  and a right sender in $I_{z-1}$ to the right of its
+  left winner. For sign $-1$ use case~4 in the same proof.
+  An empty footprint has no such sender in it.
+  For each overlapping candidate above the floor compare
+  the two anchors $z-1,z$ with translations $1,0$ and
+  identical relative exit. The change in top again costs
+  at most $3(1+U)$. Thus both label tests are visible.
+  If none clears the floor the correction is zero.
+  We have recovered both floored differences with their
+  signs. Cap them separately and integrate in $\xi$.
+
+  The unshifted inserted optima dominate the ordinary
+  ones by stays. Hence the data also determine the
+  rightmost departures and exits for $Y_o$, since a
+  rightmost optimizer attains both. Average with the
+  given rates.
+
+  Finally, ordinary optima themselves pass through the
+  two windows. Thus the constants relating the arrays
+  add up to the corresponding shifts of the ordinary
+  maxima. A reported total can be copied through the
+  windows with just this shift. Any larger competitor
+  on the other side would also pass the score test and
+  could be copied back. This proves equality of the
+  data and hence Lemma~\ref{L:mixture-read}.
+\end{proof}

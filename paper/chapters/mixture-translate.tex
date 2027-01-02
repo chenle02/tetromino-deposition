@@ -1,0 +1,325 @@
+\section{Moving the window through its own width}\label{S:mixture-translate}
+
+Suppose a path enters a time interval at $x$, passes
+through $z$ in the middle and leaves at $y$. Move both
+ends $w$ steps to the right. Which site in the middle
+should we expect to see? To compare laws we want $z+w$.
+To compare paths in the \emph{same} arrivals we want $z$.
+The two comparisons together will give the second bound
+of~\eqref{E:mixture-two-aims}.
+
+We follow the two calculations of
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Sections~8.1--8.3}. We give labels to the sites in the
+moving experiment. The site with label $z$ after a shift
+$a$ is the physical site $z+a$.
+
+With the second bound we finish the proof of
+Lemma~\ref{L:mixture-windows}. In
+Section~\ref{S:mixture-sharp} we use this lemma to prove
+Lemma~\ref{L:mixture-refresh} and to complete
+Lemma~\ref{L:mixture-weak-long}.
+
+We want to show that a window and its translate by $w$ have
+nearly the same conditional probability, on average. The
+exterior is given and does not move with the window, so we
+cannot simply translate the pile. We keep the exterior fixed
+and move only the passage in the middle. Each pair of ends
+keeps its price. Given the exterior, the labels in the middle
+then have the same law before and after the move. In the same
+arrivals the two best paths meet on both sides of the middle
+time. There they use one physical site, whose labels differ by
+$w$. The observations inside could still tell the two cases
+apart. We therefore replace the best label by an average over
+nearly best ones, which these observations hardly change.
+
+The order of the powers of $H$ matters. After the small
+exponents we choose $B_0$. It sets the slack
+$\Delta=H^{-B_0}B_U$ that the meetings allow. We choose $B$
+next, and with it the duration $U=w^{3/2}H^B$, so that a shift
+by $w$ costs much less than $\Delta$. The precision $H^{-B_1}$
+of the average and the grid come after this, and $C_0$ comes
+last.
+
+\subsection{What stays fixed}\label{S:mixture-move-prices}
+
+For the smaller rectangle $J$ of~\eqref{E:mixture-patches}
+fix the actual exterior $o$. Keep the inside and extend the
+band $[t-U,t+U]$ with independent fresh arrivals off $J$.
+A touch means a visit within eight sites of $P_j$ during
+the band. Let $Z$ be the best full value avoiding a touch,
+including the cutoff. A path avoiding a touch reads no
+anchor of $J$, even at the edge of a piece. Thus $Z$ is
+finite and known from $o$.
+
+Use the end sites $x,y$ of the band, at moving positions
+$X_-=x+d(t-U-T)$ and $X_+=y+d(t+U-T)$. Ask that
+\[
+  X_-,X_+\in P_j,\quad
+  \operatorname{dist}(\{X_-,X_+\},\partial P_j)\ge3H^{1/2}W_U,
+  \quad |X_--X_+|\le H^\beta W_U .
+\]
+Price a pair by the largest sum $c_{xy}$ of the original
+offer and the centred scores of paths up to $x$ and from
+$y$ with compatible global ends. Omit impossible pairs.
+The face sites and the allowed final sites are finite
+in number and backward searches are finite almost surely.
+The exterior can assign a price to the \emph{pair} that
+cannot be split into two prices.
+
+With $P$ the optimum in the extended band, put
+\begin{equation}\label{E:mixture-move-prices}
+  M_a=\max_{x,y}\{c_{xy}+P(x+a,y+a)\},
+  \qquad a=0,w .
+\end{equation}
+If there are no priced pairs, take both maxima to be
+$-\infty$ and the two measures constructed below to be zero.
+
+\paragraph*{Tests before selection.}
+Given $o$, we allow total failure probability $H^{-30}$
+in the extended band. Use powers greater than $40$ in
+the preceding lemmas, increased to allow for any polynomial
+lists. Group the first ends in $O(H)$ bins of width $W_U$.
+For each bin, use~\eqref{E:mixture-polynomial} at $D=3H^\beta$
+for the two shifts. Every permitted pair connects and
+all its optimizers stay inside $J$ with room for every
+supporting anchor, since their range is at most
+$H^{1/4}W_U$ and $w\le W_U$. In particular
+\begin{equation}\label{E:mixture-feasible-shift}
+  M_0\le F .
+\end{equation}
+At shift zero every winning crossing with its exterior is
+available in the actual pile.
+
+Consider the case where the actual selected site $Y$ at
+$t$ lies in $P_j$ in moving coordinates, farther than
+$10 H^{1/2}W_U$ from either edge, and the two path bounds of
+Lemma~\ref{L:mixture-window-gate} hold. Call this the
+interior case. The selected crossing supplies an allowed
+pair and stays inside $J$ with the required margin.
+Therefore $M_0=F$, and this crossing attains $M_0$. At
+the other extreme, if the selected path never touches,
+or is absent, then $F=Z$.
+
+\subsection{Where the two paths meet}\label{S:mixture-two-meetings}
+
+Choose $B_0$ large and put $\Delta=H^{-B_0} B_U$. Apply
+the last two tests of Lemma~\ref{L:mixture-price-tests}
+at shift zero with target $Z$ and slack $20\Delta$.
+The whole face interval has width $H W_U$, so we can
+take $B_0$ before $B$ in~\eqref{E:mixture-two-lengths}.
+When the price list is nonempty the tests give
+\[
+  |M_0-Z|>10\Delta .
+\]
+All contenders within $3\Delta$ of $M_0$ meet pairwise
+in each of the two intervals of the lemma. In the
+interior case $M_0=F\ge Z$, so $M_0>Z+10\Delta$.
+
+Choose $B$ large after $B_0$. To change just the ends
+of an optimizer use~\eqref{E:mixture-shift-both} with
+$w/W_U=H^{-2B/3}$ and $D\le3H$. We can retain the two
+meeting intervals and everything between them at cost
+\begin{equation}\label{E:mixture-change-ends}
+  C(H+\log H)^C H^{-2B/9} B_U\le\Delta/100 .
+\end{equation}
+This follows from the trimming construction in that
+estimate, whose polynomial exponent is independent of
+$B$. It works in both directions, so $|M_w-M_0|\le\Delta/100$
+for a nonempty list.
+
+\paragraph*{An exact conclusion from a small error.}
+The approximate path tells us that the two exact paths
+meet on both sides. We can then forget it.
+
+In the interior case take any winning pair at shift $w$.
+For its path use the fixed rational tie order restricted
+to the band. Undo the shift at the ends as above. The
+resulting contender has slack less than $3\Delta$ and
+therefore meets the actual crossing on both sides of
+$t$. The shifted optimizer itself has both meetings.
+
+At an ordinary common site the paths can exchange their
+intermediate portions. At a common piece vertex they
+can do so as well, because the entering and leaving
+payments belong to the respective half edges. The
+ordinary positions need not agree at such a vertex.
+Both intermediate portions are available in both piles.
+They have the same score, since otherwise replacing
+the worse one improves an exact optimum. If the two
+ordinary trajectories differed, replacing the later
+one in the rational order would improve the choice in
+a tie. The rest of the path, including its two ends
+and price, stays fixed in this comparison. We used
+the original two exact optima between the meetings.
+No choice in a tie was required of the path used to
+find those meetings.
+
+Consequently the chosen shifted optimizer visits
+physical site $Y$ at $t$. Its middle label is $Y-w$.
+At shift zero the actual optimizer itself has label $Y$.
+
+\subsection{A finite calculation with these labels}\label{S:mixture-labels}
+
+We need a test to which~\eqref{E:mixture-list-mixing}
+applies. At each shift ask first that the diameter in
+the first test of Lemma~\ref{L:mixture-price-tests}
+at $t$ be at most $w/H^2$. This is a power precision,
+since $W_U/w=H^{2B/3}$. Choose $B_1$ large after $B$
+so that $4\eta B_U$, with $\eta=H^{-B_1}$, is within
+the resulting slack and below $\Delta/100$.
+
+Use the same grids of integer labels for both shifts on
+the two faces and in the middle. Cover the patch and,
+on the middle grid, an extra $W_L$ on either side.
+Take meshes at most $H^{-B_2} W_U$ with $B_2$ large
+after $B_1$. For each pair of face grid cells containing
+allowed pairs take their highest price $\bar c$ and use
+the two representatives $\bar x,\bar y$. Keep this
+price exactly, including the tilt at the pair realizing
+it. For each middle label $\bar z$ compute
+\begin{equation}\label{E:mixture-labels}
+  \begin{aligned}
+    v_a(\bar x,\bar y,\bar z)
+    &=\frac{\bar c+P_-(\bar x+a,\bar z+a)+
+    P_+(\bar z+a,\bar y+a)}{B_U},\\
+    m_a&=\max_{\bar x,\bar y,\bar z}v_a(\bar x,\bar y,\bar z).
+  \end{aligned}
+\end{equation}
+Here $P_-,P_+$ are the two half scores, with the finite
+cutoff of Lemma~\ref{L:mixture-list-mixing}. Corresponding
+scores have identical displacements, so use the same
+cutoffs. All sites tested lie within $C H W_U$ of the centre.
+The number of triples is polynomial in $H$, uniformly in $U$.
+
+Request feasibility and inactive cutoffs on these lists.
+On rounding and unrounding a triple the two scores change
+by at most $\eta B_U/10$ each by~\eqref{E:mixture-shift-both}.
+Round an optimizer, taking advantage of the largest price
+in its pair of cells. In reverse take the true pair realizing
+the grid price and keep the grid middle. This gives
+\[
+  |B_U m_a-M_a|\le\eta B_U .
+\]
+Every triple with $v_a>m_a-\eta$ therefore gives, at the
+same physical middle site, a path with slack less than
+$4\eta B_U$. In the interior case its middle label is
+within $w/H^2$ of $Y-a$ by the diameter test and the
+two meetings.
+
+Put masses on the middle labels as follows.
+\begin{enumerate}
+  \item Give a triple weight $(1-(m_a-v_a)/\eta)_+$ and
+    divide by the sum over triples.
+  \item Multiply by a factor zero for $B_U m_a\le Z+2\Delta$,
+    one for $B_U m_a\ge Z+4\Delta$ and linear in between.
+\end{enumerate}
+Write $\sigma_a$ for the measure so obtained. Its mass
+on any set is Lipschitz in each normalized half score
+with constant $C(K/\eta+B_U/\Delta)$ for $K$ triples.
+Indeed the normalizing sum is at least one. This works
+however far apart the prices may be. On success both
+measures have mass one in the interior case. If there
+is no touch, $M_0\le Z$ by~\eqref{E:mixture-feasible-shift},
+so both measures vanish by~\eqref{E:mixture-change-ends}
+and the rounding bound.
+
+\paragraph*{What can be translated.}
+Given $o$ alone the two calculations have identical laws.
+The extended band has the original translation invariant
+law. We have shifted all the arguments of the scores by
+one and the same integer, leaving $Z$, prices and labels
+fixed. Thus for $I_y=[y,y+w)$,
+\[
+  \E[\sigma_0(I_y)-\sigma_w(I_y)\mid o]=0 .
+\]
+With the inside observations $x_i$ also given, equality
+may fail. A report can be accurate at one site and useless
+at the next. Apply~\eqref{E:mixture-list-mixing} to each
+calculation with the actual kernels at the actual sites
+and use~\eqref{E:mixture-gate-product}. For any single
+prescribed $y=y(j,t)$ we obtain
+\begin{equation}\label{E:mixture-label-error}
+  \big\|\big([\mathbf1_{G_j}(\sigma_0(I_y)
+  -\sigma_w(I_y))]\big)_j\big\|
+  \le 2 H^{-D_4}\|[G]\|
+\end{equation}
+for any fixed $D_4$, increasing $C_0$ last. List the window
+starts in $P_j$ in increasing order and pad by zeros to
+$\lceil W_L\rceil+1$. Sum the norms over the list and
+divide by $w$. The cost is at most
+$C\lambda_0 H^{-D_4}\|[G]\|\le C H^{-2}\mathcal B$ for
+$D_4>5+2B/3$.
+
+\paragraph*{Returning to the selected path.}
+For $a=0,w$ use $\chi_{a,y}=\mathbf1_{\{Y-a\in I_y\}}$,
+zero for an absent path. Each point lies in exactly
+$w$ windows and each measure has mass at most one. Hence
+\[
+  \frac1w\sum_{y\in P_j}|\chi_{a,y}
+  -\mathbf1_{G_j}\sigma_a(I_y)|\le2 .
+\]
+Use this on $D_j^-$ and close to an edge as in
+\eqref{E:mixture-edges-window}. Outside these two events
+there are three cases.
+\begin{enumerate}
+  \item If $G_j$ fails, relevance fails and the indicators
+    all vanish.
+  \item If $G_j$ holds without a touch, any site counted
+    would lie in $P_j$ or within $2w$ of its boundary.
+    Thus all indicators vanish. On success both measures
+    vanish too.
+  \item With a touch, $G_j$ holds. By the range bound
+    the site lies within $H^\beta W_U+8$ of $P_j$.
+    Excluding the edges puts us in the interior case.
+    On success moving the label by at most $w/H^2$ alters
+    at most $2(w/H^2+1)$ window memberships. The last
+    display is bounded by $2(H^{-2}+1/w)$.
+\end{enumerate}
+On $G_j$ charge failures using~\eqref{E:mixture-gate-product}.
+The conditional mean of $\chi_{0,y}-\chi_{w,y}$ is
+$b_y-b_{y+w}$. Taking conditional means and norms, using
+\eqref{E:mixture-window-gate}, \eqref{E:mixture-edges-window}
+and~\eqref{E:mixture-label-error}, gives
+\[
+  \|e\|\le C\mathcal B
+  \left(H^{-N}+H^{-1/2+2\varepsilon}+H^{-2}
+  +H^\varepsilon(H^{-15}+H^{-2}+w^{-1})\right)
+  \le C H^{-1/3}\mathcal B .
+\]
+This completes~\eqref{E:mixture-two-aims}.
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-windows}]
+  The interval $J_s$ was obtained in
+  Section~\ref{S:mixture-charges}. The choices of $\nu,\beta,\delta$
+  preceded $B_0$, then $B$. The finer tests used the resulting
+  powers of $H$, choosing slack before grid size. Increase
+  $C_0$ after the precision requirements on the exterior
+  and on~\eqref{E:mixture-label-error}. Indeed
+  \[
+    U,L\ge w^{3/2}\ge H^{3C_0},\qquad
+    \pi B_L\ge\pi B_U\ge H^{C_0},\qquad
+    T/L\ge H^{C_0-B-3/2}.
+  \]
+  Every shortening used in the tests costs at most a
+  fixed power of $H$.
+
+  In~\eqref{E:mixture-window-square}, for $4L\le t\le T-4L$
+  bound one factor on $P_j$ by $2b_j^*$ and sum the other.
+  By~\eqref{E:mixture-two-aims} the resulting term is at most
+  \[
+    \frac{W_T}{2w}\|b^*\|\|e\|
+    \le C H^{2\varepsilon-1/3}\frac{W_T}{w\lambda_0}\mathcal B^2
+    = C H^{2\varepsilon-1/3} A_w^2 .
+  \]
+  At the two ends use $\sum_y b_y^2\le w$. Their cost is
+  \[
+    C\frac{W_T L}{w T}
+    =C(w^{3/2}/T)^{1/3}H^{B+3/2}\le C H^{-1} A_w^2 ,
+  \]
+  since $A_w^2\ge c$. Indeed the $O(W_T)$ windows meeting
+  $J_s$ have expected masses summing to at least $w/2$,
+  so the expected sum of their squares is at least $cw^2/W_T$.
+  Since $2\varepsilon-1/3<-1/4$, this proves
+  Lemma~\ref{L:mixture-windows}.
+\end{proof}

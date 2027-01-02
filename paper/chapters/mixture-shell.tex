@@ -1,0 +1,306 @@
+\section{Changing a cylinder of clocks}\label{S:mixture-shells}
+
+Put one copy of the pile beside another. Cut out a cylinder
+in each, exchange their contents and trace the winning paths
+again. An important distinction appears even one site from
+a boundary. A piece anchored inside can change a height
+outside. Hence we specify the clocks to be exchanged by
+\emph{anchors}. When we need a path to depend only on the
+inside, we leave an extra margin for its decisions.
+
+We follow the cylinders of the Stephens draft
+\cite[Section~28]{ballistic-kpz:26:draft} and the planar
+argument of Armstrong~\cite[Section~25]{armstrong:26:fluctuations}.
+Figure~\ref{F:tt-shells} still applies in the moving lattice
+of Section~\ref{S:mixture-letters}.
+
+The result is Proposition~\ref{P:mixture-shells}. For most
+radii $r$ it bounds the positions and costs of paths in the
+units $W_r$ and $B_r$, whichever cylinders of radius at most
+$r$ we exchange. We use it first in
+Section~\ref{S:mixture-remember}. Its model is
+Proposition~\ref{P:tt-shells}, where a radius is good on the
+event
+\[
+  E_r=\bigcap_I\{U_I(r)\le V_s\},\qquad
+  V_s=Z\max(s/r,r/s)^\lambda .
+\]
+Here $I$ is a shell of length $s$, and $U_I(r)$ measures how
+large the errors on it can be. We keep this form
+in~\eqref{E:mixture-good-radius}.
+
+One estimate has to hold for every assignment at once. In a
+given window only few radii change a part of it, and all
+larger exchanges together have only two effects. Therefore, we
+need to test only polynomially many assignments. This gives
+$U_I(r)$ in Lemma~\ref{L:mixture-shell}.
+Lemma~\ref{L:mixture-shell-fail} counts the radii that fail,
+and Lemma~\ref{L:mixture-shell-add} adds the costs over the
+shells.
+
+Two things need care in the last step. An option can move a
+path at time zero without the price $q$, and $\phi_*$ can have
+different slopes on its two sides. We therefore follow a path
+again through shorter and shorter intervals around one visit,
+and bound its displacement on each of them. The exponents
+in~\eqref{E:mixture-shell-exponents} are fixed before the
+radii, and $A_0$ after the exponents.
+
+\paragraph*{Copies and choices.}
+Centre time and space at fixed origins. Use two independent
+copies of the record. For $D\ge1$ fixed and each dyadic
+$l\ge1$ exchange \emph{all} types at the anchors with
+\begin{equation}\label{E:mixture-cylinders}
+  |t|\le l,\qquad |i|\le D W_l
+\end{equation}
+in integer moving indices. Below the scale threshold use
+$W_{t_0}$ for these widths. For any deterministic finite
+set of radii this gives two independent copies with the
+original law. Indeed the exchanges commute and act by
+parity on each interval of the resulting partition. We
+call the choice of the set an assignment. The estimates
+will hold for every assignment at once, allowing us to
+choose one after seeing the arrivals.
+
+At time zero allow the following additional choice, called
+an option. We may insert one specified arrival. We may
+then translate the path by one site, with either sign, at
+zero payment. Either operation may be omitted. Keep the
+ordinary layers before, between and after them. A passage
+traverses only the operations between its layers, in the
+indicated order. A translation is not charged the price
+$q$ of a real move.
+
+\subsection{What can be checked on one time interval}\label{S:mixture-shell}
+
+Use the shells $I=[s,2s],[-2s,-s]$ at dyadic $s\ge1$ and
+$[0,1],[-1,0]$ with $s=1$. They share no random letter
+almost surely. Here and below use the unrounded $X$
+coordinate for displacements. Allow two extra sites when
+taking sizes of windows.
+
+\begin{lemma}\label{L:mixture-shell}
+  Fix a small tolerance $\epsilon>0$. In each shell
+  of length $s$ there are integer thresholds $U_I(r)\ge1$
+  for dyadic $r\ge1$. They are nondecreasing in $r$,
+  invariant under all the exchanges of radii at most $r$
+  and measurable on that shell in the two records. They
+  satisfy
+  \begin{equation}\label{E:mixture-shell-threshold}
+    \mathbb P\{\sup_r U_I(r)>y\}\le Ce^{-cy}\quad(y\ge1).
+  \end{equation}
+  For $y\ge U_I(r)$ in both copies after any assignment
+  using radii at most $r$ we have the following estimates.
+  \begin{enumerate}
+    \item Use~\eqref{E:mixture-prices} inside the shell,
+      with its length $s$ in place of $T$, centre zero,
+      $y$ in place of $Y$ and tolerance $\epsilon$.
+    \item On any physical stay of duration $l$ in the shell
+      starting at moving position $x$ the cost is at most
+      \begin{equation}\label{E:mixture-shell-stay}
+        C(l+y+\log(2+s)+\log(2+|x|)).
+      \end{equation}
+  \end{enumerate}
+  All constants are uniform in $D$.
+\end{lemma}
+
+\begin{proof}
+  We use Lemmas~\ref{L:tt-shell-tests} and~\ref{L:mix-shell}
+  as follows. Take dyadic $M\ge1$ and consider the window of
+  radius $M W_s$, enlarged by four on each layer for the
+  supporting anchors. Every exchange meeting the open shell
+  covers it in time. An exchange can take only part of the
+  window at $O(1+\log M)$ radii, by the lower power of
+  \eqref{E:mixture-frame-powers}. All larger exchanges have
+  only two effects together. Thus at most $C(2+M)^C$
+  representative assignments suffice. We can take these
+  representatives deterministic, allowing every finite set
+  of radii.
+
+  On each representative impose~\eqref{E:mixture-prices}
+  at tolerance $\epsilon/4$ and parameter $y+C_1\log(2+M)$.
+  The sum of the exceptions is at most $Ce^{-cy}$ for
+  large $C_1$. To get~\eqref{E:mixture-shell-stay}
+  separately, take windows containing the whole physical
+  stay. Radius $|x|+C(s+1)$ suffices. On each dyadic
+  enlargement use Lemma~\ref{L:mixture-short} at each
+  possible site, increasing the parameter by a large
+  multiple of $\log(2+s)+\log(2+M)$. There are polynomially
+  many sites and representatives. This proves the second
+  estimate, including the centring of all additive payments.
+
+  \paragraph*{Removing the cost of the enlargement.}
+  Let a path in a shell have duration $l$, displacement $z$
+  and one end $x$. Put
+  \[
+    U=y+\log(2+s/(1\vee l))+\log(2+|x|/W_s).
+  \]
+  Take the smallest dyadic $M$ containing the whole path.
+  Its representative gives the lower estimate with
+  error $C B_l(U+\log M)^{p_0}$. We may take $p_0$ to
+  dominate all the fixed error, duration and polynomial
+  growth exponents of Section~\ref{S:mixture-joins}.
+  If $M>8(1+|x|/W_s)$ split at a furthest visit. The
+  two lower bounds give also
+  \[
+    C(\pi)\ge c M B_s-C B_l(U+\log M)^{p_0}.
+  \]
+  Indeed use~\eqref{E:mixture-dual-growth} at duration
+  $s$ on the long displacement and positivity on the
+  other. The smaller duration on each piece is paid for
+  by the lower power, as in Lemma~\ref{L:mixture-tether}.
+  A convex combination giving this estimate weight
+  $\epsilon/2$ absorbs $B_l\log^{p_0} M$. For smaller
+  $M$ we already have $\log M\le C U$.
+
+  For the upper estimate take $z_0=|z|/W_l$ and the
+  first dyadic
+  \[
+    M\ge A(1+|x|/W_s+U+z_0)^{p_0+1}.
+  \]
+  For $|z|\le q_*l$ the duration threshold of this
+  representative is at most $C_A(U+\log(2+l))^{p_0}$,
+  so $l\ge C_A' U^{p_0}$ suffices. If its optimizer
+  left the window, splitting at exit and using the
+  upper bound for the same representative would give
+  \[
+    c M B_s\le C B_l\{(1+z_0)^{p_0}+(U+\log M)^{p_0}\},
+  \]
+  impossible for fixed $A$ sufficiently large.
+  Hence the connection uses the assigned record.
+  Absorb $C_A B_l\log^{p_0}(2+z_0)$ into
+  $\epsilon\Phi(l,z)/2+C_A'B_l$ by~\eqref{E:mixture-dual-growth}.
+  Take $x$ to be the nearer end.
+
+  Now define $U_I(r)$ by the least positive integer for
+  which the two resulting tests hold on the entire shell
+  for both copies and every assignment of radii up to $r$.
+  This last definition makes invariance immediate by
+  permutation of the tests. As in the proof of
+  Proposition~\ref{P:mixture-prices}, the tests are measurable
+  by finite search and exhaustion. The representative
+  argument gives~\eqref{E:mixture-shell-threshold} for their
+  supremum. This proves Lemma~\ref{L:mixture-shell}.
+\end{proof}
+
+\subsection{Passing the cut}\label{S:mixture-across}
+
+Choose $0<\sigma<e_0<P_0$. At large $n$ take dyadic
+$n^\sigma\le r\le n^{e_0}$. For $A_0\ge1$ and
+$\lambda_0>0$ set
+\begin{equation}\label{E:mixture-good-radius}
+  V_s=A_0\max(s/r,r/s)^{\lambda_0},\qquad
+  E_r=\bigcap_I\{U_I(r)\le V_{|I|}\}.
+\end{equation}
+The exponent $\lambda_0$ here governs an allowance for the
+shells. It is unrelated to the reach velocity $\lambda$.
+
+\begin{lemma}\label{L:mixture-shell-fail}
+  Given $\delta>0$ and $J_0>0$ we can take $A_0$ so large
+  that except with probability $C n^{-J_0}$ the fraction of
+  radii failing $E_r$ is at most $\delta$. For one shell of
+  length $s$ the probability of failure of its test at some
+  $r\ge2^j s$ tends uniformly to zero as $j$ tends to infinity.
+\end{lemma}
+
+\begin{proof}
+  As in Lemma~\ref{L:mix-shells}, a shell with
+  $U^*=\sup_rU_I(r)$ can spoil at most
+  \[
+    C\mathbf1_{\{U^*>A_0\}}
+    (1+\lambda_0^{-1}\log_+(U^*/A_0))
+  \]
+  dyadic radii. At every fixed positive parameter its
+  exponential moment tends uniformly to one as $A_0$
+  increases. The vectors on different shells are independent.
+  Take the parameter large in terms of $\delta,J_0$ and
+  apply exponential Markov to the $O(\log n)$ shells through
+  $n^{e_0+1}$. More distant shells have summable exceptional
+  probabilities bounded in total by $Ce^{-c n^{\lambda_0}}$.
+  The last assertion uses $U^*>A_0 2^{j\lambda_0}$. This
+  proves Lemma~\ref{L:mixture-shell-fail}.
+\end{proof}
+
+\paragraph*{Choices made before the radii.}
+Keep the factor $J$ of Lemma~\ref{L:mixture-ordinary}
+and use tolerance $\epsilon$ small enough for its proof.
+Enlarge $p_0$ in Lemma~\ref{L:mixture-shell} if necessary
+before choosing $\lambda_0$. Take $0<\gamma<\alpha_0/4$
+and then $\lambda_0,\omega>0$ so that
+\begin{equation}\label{E:mixture-shell-exponents}
+  \begin{gathered}
+    p_0\lambda_0<\alpha_0/4,\qquad
+    J^{p_0\lambda_0}<3/2,\qquad
+    P_0p_0\lambda_0<\sigma(1-2\beta_0)/2,\\
+    p_0^2\lambda_0<\alpha_0,\qquad
+    (P_0+1)p_0\lambda_0<\omega<\sigma\alpha_0/4 .
+  \end{gathered}
+\end{equation}
+
+\begin{lemma}\label{L:mixture-shell-add}
+  On $E_r$ the following bounds hold in either copy
+  after any assignment of radii at most $r$, with or
+  without an option. Fix $A\ge1$ and take
+  \[
+    n^{\sigma/2}\le T\le A n^{P_0},\qquad
+    I'\subset[-A(T\vee r),A(T\vee r)],\qquad H=|I'|\le AT .
+  \]
+  For a path in $I'$ set $\rho=1+\max |X|/W_T$ on it.
+  Then
+  \begin{equation}\label{E:mixture-shell-add}
+    C(\pi)\ge (1-\epsilon)\Phi(H,Z)-
+    C B_T(V_T+\log(2+\rho))^{p_0}
+    ((H\vee1)/T)^\gamma .
+  \end{equation}
+  When $H\ge T/A$, both ends of size at most $n^F$ for
+  fixed $F$ and $|Z|\le q_*H/2$, the least cost satisfies
+  \begin{equation}\label{E:mixture-shell-upper}
+    C_H(i,j)\le (1+\epsilon)\Phi(H,Z)
+    +C B_T(V_T+\log(2+\rho))^{p_0}
+  \end{equation}
+  with the maximum in $\rho$ taken only at the ends.
+\end{lemma}
+
+\begin{proof}
+  For the lower bound split at all shell boundaries.
+  For a piece of length $l$ in a shell of length $s\le T$
+  put $l'=1\vee l$. In the factor
+  $B_l/B_T\le C(l'/T)^{\alpha_0}$ reserve
+  \[
+    ((H\vee1)/T)^\gamma(s/T)^\gamma .
+  \]
+  The remaining power absorbs both $(T/s)^{p_0\lambda_0}$
+  and every fixed power of $\log(2+T/l')$. This pays
+  for $V_s$, the duration allowance and the change from
+  $W_s$ to $W_T$. Sum $(s/T)^\gamma$ geometrically. There
+  are only boundedly many remaining pieces with $s>T$,
+  since $H\le AT$. For them
+  $V_s+\log(2+s/T)\le C_{A,\lambda_0} V_T$.
+  A common supporting price gives
+  $\sum_i\Phi(l_i,Z_i)\ge\Phi(\sum_i l_i,\sum_i Z_i)$.
+  Crossing either or both operations at zero changes the
+  comparison by a bounded amount, absorbed even for
+  $H=0$ since $\gamma<\alpha_0$.
+
+  For the upper bound stay through the insertion and on
+  pieces of length below $n^\omega$. For these pieces
+  use~\eqref{E:mixture-shell-stay}. There are $O(\log n)$
+  of them. Their total duration, cost from above and
+  absolute relative displacement are $o(B_T)$ by
+  \eqref{E:mixture-shell-exponents}, including the prescribed
+  translation. Subtract their actual displacement. On the
+  remaining pieces interpolate the required displacement
+  at one velocity, rounding cumulative positions to nearest
+  sites. The velocity is within the cone since the original
+  one was at most $q_*/2$ in magnitude and the rounding
+  costs at most $2n^{-\omega}$ per unit time. All used
+  positions at cuts are polynomially bounded. The shell
+  allowances are at most
+  $C n^{(P_0+1)\lambda_0}+C_F\log n$, so the duration
+  thresholds hold. The interpolation stays within the larger
+  endpoint radius up to $O(n^\omega\log n)$ at its nodes.
+  Sum the allowances as before. Lipschitz continuity of
+  $\Phi$ in both variables pays $o(B_T)$ for all the
+  rounding and omitted pieces. This proves
+  Lemma~\ref{L:mixture-shell-add}.
+\end{proof}

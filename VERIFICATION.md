@@ -1,14 +1,14 @@
 # The main results and what has been checked
 
-The book has 25 main results, all stated in Chapter 1. For each one the table gives the number of the review of the Lean statement, the number of the review of the Lean proof, and the name of the Lean theorem. All Lean names begin with `TetrominoDeposition.`.
+Chapter 1 states 29 main results. The first table lists all 29. The second lists seven further propositions with Lean proofs. The two review columns give report numbers where available. The last column is for readers who wish to report a check. All Lean names begin with `TetrominoDeposition.`.
 
 - **Statement review:** a language model compared the Lean statement with the statement in the book.
 - **Proof review:** a language model read the Lean proof and what it rests on. By our rule it was not the author of the proof; some records name no author. Lean's kernel checked the proof. A number that stands in both columns belongs to one report on both.
 - **Read by a person:** nobody has reported a complete check yet. This column is for you; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-For the written proofs, the appendix "Checks by statement" of the book lists the readings up to 21 December 2026, result by result. They vary in scope: some cover a part of a proof or an earlier version, and a blank makes no claim. The written proofs of 1.3, 1.4, 1.5 and 1.19 are outside that list. The numbers R-… name reports of the working record, which is not in this version; [REDACTIONS.md](REDACTIONS.md) says why.
+For the written proofs, the appendix "Checks by statement" of the book lists the readings up to 21 December 2026, result by result. They vary in scope: some cover a part of a proof or an earlier version, and a blank makes no claim. The written proofs of 1.3, 1.4, 1.5 and 1.19 to 1.23 are outside that list. The numbers R-… name reports of the working record, which is not in this version; [REDACTIONS.md](REDACTIONS.md) says why.
 
-| No. | Label | Statement review | Proof review | Lean theorem | Read by a person |
+| No. | Label | Statement review | Proof review | Lean theorem or theorems | Read by a person |
 |---|---|---|---|---|---|
 | 1.1 | `T:tt-order` | R-1309 | R-1317 | `Endgame.lineOrder` | |
 | 1.2 | `T:rc-powers` | R-1310 | R-1324 | `Ring.rcPowers` | |
@@ -28,17 +28,36 @@ For the written proofs, the appendix "Checks by statement" of the book lists the
 | 1.16 | `T:line-variance` | R-1393 | R-1547 | `LineVariance.heightVarianceOnLine` | |
 | 1.18 | `T:ring-sign` | R-1307 | R-1339 | `Ring.ringSign` | |
 | 1.19 | `T:sh-order` | R-721 | R-1858 | `TwoPieces.shOrder` | |
-| 1.20 | `T:power-upper` | R-1285 | R-1292 | `Mix.powerUpperAll` | |
-| 1.21 | `T:uniform-lower` | R-1286 | R-1294 | `Mix.uniformLower` | |
-| 1.22 | `T:fixed-gain` | R-1282 | R-1284 | `FixedLine.fixedGain` | |
-| 1.23 | `T:position` | R-1282 | R-1284 | `FixedLine.positionPower` | |
-| 1.24 | `T:fixed-space` | R-1289 | R-1295 | `Cell.fixedSpace` | |
-| 1.25 | `T:fixed-scale` | R-1293 | R-1297 | `Cell.fixedScale` | |
-| 1.26 | `T:rc-scales` | R-1279 | R-1287, R-1968 | `Ring.rcScales` | |
+| 1.20 | `T:mixture-pair` | R-2370, R-3159, R-3178 | R-3109, R-3160 | `Mixtures.mixtureOrder`, `Mixtures.Surface.geometricReferences` | |
+| 1.21 | `T:mixture-speed` | R-3150, R-3178 | R-3158 | `Mixtures.fasterGrowth` | |
+| 1.22 | `T:mixture-forecast` |  |  | Proved on paper | |
+| 1.23 | `T:mixture-equilibria` |  |  | Proved on paper | |
+| 1.24 | `T:power-upper` | R-1285 | R-1292 | `Mix.powerUpperAll` | |
+| 1.25 | `T:uniform-lower` | R-1286 | R-1294 | `Mix.uniformLower` | |
+| 1.26 | `T:fixed-gain` | R-1282 | R-1284 | `FixedLine.fixedGain` | |
+| 1.27 | `T:position` | R-1282 | R-1284 | `FixedLine.positionPower` | |
+| 1.28 | `T:fixed-space` | R-1289 | R-1295 | `Cell.fixedSpace` | |
+| 1.29 | `T:fixed-scale` | R-1293 | R-1297 | `Cell.fixedScale` | |
+| 1.30 | `T:rc-scales` | R-1279 | R-1287, R-1968 | `Ring.rcScales` | |
 
-Number 1.17 is a remark.
+Number 1.17 is a remark. The book proves Theorems 1.22 and 1.23. This version includes no Lean proof of either theorem.
 
-The names of the Lean theorems are those in the public repository [tetromino-deposition-lean](https://github.com/chenle02/tetromino-deposition-lean), read at the commit `fca71db47bc2831186f4d647433292526400623b`. A script compared all 25 with the [list of claims](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/claims.yaml) there and with the [receipt of the comparator](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/.lean-receipts/fca71db47bc2-comparator.json), which describes this commit and was added in a later one. The [settings of the comparator](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/comparator.json) name the 25 theorems. For the comparator, a program copied the definitions and statements from the library into two files that need only Mathlib, `ChallengeDefs.lean` and `Challenge.lean`, and a separate check compares the copies with the originals. The comparator then checked that our proofs prove the 25 copied statements. It does not compare them with the book.
-The table belongs to the release `v1.0.0` of that repository.
+## Seven further propositions
 
-The reviews are older than that repository. They read the proofs in our private repository.
+| No. | Label | Lean theorem |
+|---|---|---|
+| 17.9.1 | `P:rc-speed-limit` | `Ring.rcSpeedLimit` |
+| 17.10.1 | `P:rc-bridge` | `Limits.RingBridge.ringBridge` |
+| 17.11.1 | `P:rc-profile` | `Limits.RingProfile.ringProfile` |
+| 17.11.2 | `P:rc-diffusion` | `Limits.RingDiffusion.ringDiffusion` |
+| 18.26.1 | `P:goe-small-slopes` | `Goe.smallSlopes` |
+| 18.27.1 | `P:goe-profile-law` | `Goe.profileLaw` |
+| 27.2.1 | `P:mixture-profile` | `Mixtures.Surface.geometricReferences` |
+
+Theorem 1.20 uses two Lean theorems. The first gives the order of the variance. The limit law comes from the second, which also gives Proposition 27.2.1. In all, the two tables use 34 distinct Lean theorems.
+
+The [list of claims](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/claims.yaml) names 39 results. The [comparator settings](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/comparator.json) name the 34 in these tables. The [receipt](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/.lean-receipts/8e5152dd845d-comparator.json) records the check at commit `8e5152dd845dadea53326959c647272cff8f23d8`.
+
+A program copied the definitions and statements into two files that need only Mathlib, `ChallengeDefs.lean` and `Challenge.lean`. A separate check compared the copies with the originals. The comparator checked that the proofs establish the copied statements. It does not compare the statements with the book.
+
+The reports in the two review columns concern the proofs in the private working repository.

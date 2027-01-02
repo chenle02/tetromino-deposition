@@ -1,0 +1,442 @@
+\section{When most pieces only add height}\label{S:mixture-weak}
+
+Go back to the two pieces of Figure~\ref{F:mixture-fourth}.
+Almost every arrival might be an upright bar that adds four
+to its own column. Counting every bar as a separate chance
+to change the winning \emph{column} would give the wrong
+clock. We must count chances to look sideways.
+
+For random and ballistic deposition, Braunstein and
+Lam~\cite[journal version, Sections~I--II, (2)--(3) and
+reference~10]{braunstein.lam:05:exact} credit Horowitz and
+Albano~\cite{horowitz.albano:01:dynamic} with the mixture,
+the scaling form of the width found in simulations and the
+conjecture that the exponents for height and time are $1/2$
+and $1$, respectively. We have read only the abstract of
+the numerical study. Braunstein and Lam derive the units
+$a^{-1/2}$ and $a^{-1}$ by a Gaussian approximation in rounds.
+Here we keep the individual arrival times. For a different
+small sticking limit, with a continuous law of positive
+heights and regularly varying tail of index $-\kappa$,
+$0<\kappa<2$, see Comets, Dalmau and
+Saglietti~\cite[condition (F) and Theorem~3.3]{comets.dalmau.ea:23:scaling}.
+There the unit of height is a high quantile and the sticking
+probability is at least $T^{-\zeta}$ with
+$0<\zeta<\min(1,2-\kappa)$. For weak asymmetry and diffusive
+scaling see Bertini and Giacomin~\cite[Theorem~2.3]{bertini.giacomin:97:stochastic}.
+
+\paragraph*{Two clocks.}
+Start empty on the line. Use the independent rate-one clocks
+at the integer left anchors. The letter $a$ now measures
+how often a piece can consult another column. In the
+preceding section it was the level of a replay. Draw
+afresh at each arrival, independently of the clocks and
+of every other draw.
+\begin{itemize}
+  \item With probability $1-a$, draw $A$ from the law $\mu$
+    on $\{1,4\}$ and add $A$ at the anchor alone. The piece
+    is a supported cell or a supported upright bar.
+    Set $m_j=\E_\mu A^j$.
+  \item With probability $a$ use any law $\nu$ on the
+    remaining thirty-eight marks of~\eqref{E:mixture-jar}.
+    We call such an arrival a spread. It reads $w+2e$
+    sites and writes $w$ sites.
+\end{itemize}
+Here $0\le a\le1$. In both mixtures of~\eqref{E:mixture-pair}
+we have $a=1$. The upright bar there sticks along an edge.
+
+Keep each whole arrival with probability $\rho=1-p$, replace
+the rest by fresh independent marked clocks of rate $p$,
+and write $r$ for the correlation of the heights at zero at
+time $T$. For a fixed enumeration of rational fractions of
+the duration, use the lexicographic choice of
+Section~\ref{S:mixture-offers} in both runs. Write $J_R$
+for the probability that the selected sites at a common
+independent uniform time are within $R$ of each other.
+Thus $\rho$ is still the retained fraction and $J_R=O_R/T$
+in~\eqref{E:mixture-proximity}.
+
+Suppose $a>0$. In physical time $T$ each anchor sees
+$aT$ spreads on average. Use this count to measure time
+and shrink height by $\sqrt a$. Thus
+\[
+  T\ \text{physical time},\qquad
+  s=aT\ \text{interaction time},\qquad
+  h=\sqrt a\ \text{height multiplier}.
+\]
+On the new clock additions come at rate $(1-a)/a$ and
+pay $hA$. In time $s$ their sum at one site has mean
+$(1-a)m_1s/h$ and variance $(1-a)m_2s$, since for a
+Poisson sum the variance uses the second moment of one
+payment. Subtract the mean and write
+\begin{equation}\label{E:mixture-interaction}
+  Y_s(i)=hH_{s/a}(i)-(1-a)m_1s/h .
+\end{equation}
+For $h>0$ the spreads now have rate one. Multiply
+their payments by $h$ too. The common centring and the
+positive multiplier leave the winning sites and the height
+correlation unchanged.
+
+\paragraph*{Two meanings of zero.}
+Set $a=0$ in physical time and there are no spreads at all.
+Let $a$ decrease to zero with $s>0$ fixed and we are
+watching for time $T=s/a$. The spreads remain at rate one
+on the new clock, even as their payments tend to zero.
+The additions still supply variance tending to $m_2s$.
+This suggests a separate experiment at $h=0$.
+
+Use the rate-one spread clocks with zero payment.
+At an arrival write the maximum of the $w+2e$ old heights
+on all $w$ written sites. Between arrivals add independent
+Brownian increments of variance rate $m_2$ at each site,
+independent also of the spreads. For two copies retain the
+same fraction $\rho$ of the spread arrivals as before. At
+each site add common Brownian noise of variance rate $\rho m_2$
+and independent remaining noises of rate $p m_2$ to each
+copy. We shall obtain this experiment from the physical
+one by holding $s$ fixed, after the estimates below.
+
+Let $g_h$ denote the limiting mean speed for $Y$ from a
+line of given slope, with no extra floor. Fix a compact
+set of triples $(h,\mu,\nu)$ satisfying
+\begin{equation}\label{E:mixture-weak-interior}
+  \max_\pm g_h(\pm z)<g_h(0)+\lambda_\nu z
+  \quad\text{for some }z>0,\qquad
+  \lambda_\nu=\E_\nu[w((w-1)/2+e)].
+\end{equation}
+This is the secant test of~\eqref{E:mixture-interior} at
+zero tilt. Both secant slopes must lie strictly between
+$-\lambda_\nu$ and $\lambda_\nu$. Here $\lambda_\nu$ is the
+mean sideways reach per unit of interaction time. For $h>0$
+we divide the physical rate $a\lambda_\nu$ by $a$. At $h=0$
+we have the unit spread clocks directly.
+
+The test includes every choice of $\mu,\nu$ for all
+sufficiently small $h$, and the whole interval $0\le h\le1$
+for left-right invariant $\nu$. We give the small-$h$
+reason with the uniform estimates below. In particular a
+single cell with arbitrary sticking fraction is allowed.
+
+\begin{proposition}\label{P:mixture-weak}
+  For $T>0$, $R\ge0$, $0\le p\le1$ put $b=(1+aT)^{1/3}$.
+  Uniformly on the indicated compact set,
+  \begin{equation}\label{E:mixture-weak}
+    r\asymp\frac{1-p}{1+pb},\qquad
+    1-r\asymp\min(1,pb),\qquad
+    J_R\asymp\min\left(1,\frac{R}{b^2}+\frac1{(1+pb)^2}\right).
+  \end{equation}
+  For $s=aT\le1$,
+  \begin{equation}\label{E:mixture-short}
+    0\le(1-p)-r\le Cp(1-p)s,\qquad 1-J_0\le Cs .
+  \end{equation}
+  In the physical model at $a=0$, $r=1-p$ and $J_0=1$.
+  Along any sequence with $aT\to\infty$,
+  \begin{equation}\label{E:mixture-weak-limits}
+    \begin{aligned}
+      J_0\to1&\quad\Longleftrightarrow\quad pb\to0
+      \quad\Longleftrightarrow\quad r\to1,\\
+      J_0\to0&\quad\Longleftrightarrow\quad pb\to\infty
+      \quad\Longleftrightarrow\quad r\to0.
+    \end{aligned}
+  \end{equation}
+\end{proposition}
+
+For example, take $a=T^{-\delta}$ with $0<\delta<1$.
+Now $b\asymp T^{(1-\delta)/3}$. We can replace a fraction
+much larger than $T^{-1/3}$ and still find both paths
+at the same site with probability tending to one. Take
+$p=T^{-1/3+\delta/6}$. Then $pT^{1/3}\to\infty$ but
+$pb\asymp T^{-\delta/6}\to0$.
+
+\begin{lemma}[Uniformity at long times]\label{L:mixture-weak-long}
+  The speeds $g_h$ exist. The range of
+  \eqref{E:mixture-weak-interior} includes the two families
+  specified after that display. For $h>0$ the estimates
+  \eqref{E:mixture-weak} for $s\ge S_0$ and the limits
+  \eqref{E:mixture-weak-limits} hold with $S_0$ and all constants
+  uniform on each of the specified compact sets.
+\end{lemma}
+
+In particular the conclusion $J_0\to1$ in the example
+is part of Lemma~\ref{L:mixture-weak-long}.
+Section~\ref{S:mixture-sharp} completes its proof.
+For short times we shall
+delete one arrival and compare the loss with the payment
+this arrival would earn on a flat surface.
+
+\begin{proof}[Completion of Proposition~\ref{P:mixture-weak}]
+  It remains to cover $0<s\le S$ with $S\ge\max(1,S_0)$,
+  and then $a=0$ in physical time. Fix $h>0$ and put
+  $F=Y_s(0)$.
+  We now use $N$ for a random depth, the greatest number
+  of spread decisions on a backward path from zero. We
+  count the decisions to stay too. A spread writes a site
+  when the piece covers that column. Spreads writing the
+  current site have rate at most four. Each reads at most six
+  sites. Counting $k$ successive choices at ordered times
+  therefore gives
+  \[
+    \mathbb P(N\ge k)\le 24^k
+    \int_{0<t_1<\cdots<t_k<s} dt_1\cdots dt_k
+    =\frac{(24s)^k}{k!}.
+  \]
+  In particular, for $j=1,2$,
+  $\E[6^N\mathbf1_{\{N\ge j\}}]\le C_Ss^j$. Summing the
+  factorial bound gives this estimate even with an extra
+  fixed power of $N$, with a constant depending on the power.
+
+  List the itineraries using only the spreads. At each
+  spread writing the current site record which input site
+  the path uses, even if it stays. Before seeing a single
+  addition we have a list of at most $6^N$ itineraries.
+  Each collects centred
+  additions of mean zero and variance $(1-h^2)m_2s$,
+  since its successive time intervals partition $(0,s]$.
+  Its spread payments have absolute sum at most $4hN$.
+
+  \paragraph*{Remove a single arrival.}
+  Let $Z_i(I)$ be the centred additions in the new units at
+  $i$ during $I$. The linear approximation
+  \[
+    L=Z_0((0,s])+h\sum_{\text{spreads writing }0}(1+T_i)
+  \]
+  keeps the additions at zero and pays each spread there
+  as if it saw a flat surface. Here $T_i$ is its top offset
+  over zero. On flat input the maximum payment to that
+  column equals $h(1+T_i)$ since some bottom offset is zero.
+
+  For the linear sum $L$ the correlation is $\rho$ exactly.
+  We want the cost of departing from that prediction.
+  Write $C_F(\rho)=\sum_{k\ge1} c_k\rho^k$ as
+  in~\eqref{E:mixture-poisson}. The term of degree one
+  cancels in $\rho C_F(1)-C_F(\rho)$. All higher insertion
+  differences of $L$ vanish. Thus $F-L$ keeps the terms of
+  degree at least two, and its squared deletion losses will
+  bound $\sum_{k\ge2}k c_k$. Write $\Delta_z$ for the value
+  before deletion minus the value after, keeping deterministic
+  subtractions fixed. We claim
+  \begin{equation}\label{E:mixture-short-delete}
+    \E\sum_{z\text{ present}}(\Delta_z(F-L))^2\le C_S s^2 .
+  \end{equation}
+  With no spread in the search, every deletion changes
+  $F$ and $L$ by the same amount. Take $N\ge1$.
+
+  \emph{Delete an addition.}
+  Both losses are in $[0,4h]$. They vanish unless the
+  deleted point is on a listed itinerary or the stay at
+  zero. Conditional on the spreads, the expected sum of
+  squares for these deletions is at most
+  \[
+    (4h)^2(6^N+1)s\frac{1-h^2}{h^2}\le16s(6^N+1).
+  \]
+  The event $N\ge1$ supplies another factor $s$ after
+  averaging, giving $C_Ss^2$.
+
+  \emph{Delete a spread.}
+  For $N=1$ the only spread that can matter covers column
+  zero. Let it arrive at $u$. For each possible input $j$
+  write $d_j$ for the best payment from $j$ into zero less
+  $h(1+T_i)$. Thus $\max_j d_j=0$. Additions at zero after
+  $u$ cancel on deletion, leaving
+  \[
+    \Delta_z(F-L)=
+    \max_j\{Z_j((0,u])+d_j\}-Z_0((0,u]).
+  \]
+  This lies between the smallest and largest of the differences
+  $Z_j((0,u])-Z_0((0,u])$. Given the spreads, bound the
+  square of the largest absolute difference by the sum of
+  at most six squares. Each has conditional mean at most
+  $2(1-h^2)m_2u$. This gives one factor $s$. The probability
+  $\mathbb P(N=1)\le24s$ gives the other.
+
+  For $N\ge2$ a deleted spread can change $F$ only if it
+  meets a chosen winner. Otherwise that path is still
+  available and deletion cannot increase the maximum.
+  It can change $L$ only if it writes zero. Counting the
+  winner and the stay therefore gives at most $2N$ spreads.
+  After deletion the centred additive score at zero is
+  still available. Compare it with the best score before
+  deletion. Bound the squared maximum of the absolute
+  additive scores by the sum of their squares over the
+  listed itineraries. With the bound $4hN$ on spread
+  payments, this bounds the conditional contribution
+  by $C N(1+N^2+6^N s)$. The depth tail on $N\ge2$
+  gives $C_Ss^2$. This proves~\eqref{E:mixture-short-delete}.
+
+  \paragraph*{Why the factor $p(1-p)$ appears.}
+  Use the expansion~\eqref{E:mixture-poisson} above with
+  the intensities in the new units. The first difference
+  integral for $L$ is $O(s)$.
+  By the insertion and deletion identity of Last and
+  Penrose~\cite[arXiv version, (2.11)]{last.penrose:11:poisson} and
+  \eqref{E:mixture-short-delete},
+  \[
+    C_F'(1)\le C_Ss,\qquad \sum_{k\ge2}k c_k\le C_Ss^2 .
+  \]
+  For the lower bound, insert an arrival at the site
+  of a winning path. A stay pays at least $h$ for a spread
+  and $hA$ for an addition. Multiply the two gains in the
+  copies, with the same inserted mark. Their product on a
+  common visit is at least $h^2$ or $h^2 A^2$, respectively.
+  The rates are one and $(1-h^2)/h^2$. The cut is uniform
+  over a duration $s$, so the mean time together is $sJ_0$.
+  Integrating over common visits gives
+  \[
+    C_F'(\rho)\ge (h^2+(1-h^2)m_2)sJ_0\ge s e^{-8s}.
+  \]
+  Indeed, in the two records taken together, spreads
+  covering column zero have rate at most eight. If no such
+  spread occurs, both paths stay at zero. This gives
+  $J_R\ge J_0\ge e^{-8s}$ and $1-J_0\le8s$.
+
+  We have bounded $C_F'(\rho)$ above and below by constant
+  multiples of $s$ on $[0,1]$, with constants depending
+  on $S$. Integrating on $[0,1]$, $[0,\rho]$ and $[\rho,1]$
+  gives $\Var F\asymp s$, $r\asymp\rho$ and $1-r\asymp p$.
+  Since $1\le b\le(1+S)^{1/3}$, these estimates and the
+  bounds on $J_R$ give~\eqref{E:mixture-weak}.
+
+  For the sharper estimate, the linear term cancels in
+  $\rho C_F(1)-C_F(\rho)$. Each remaining term contains
+  $\rho=1-p$ and
+  \[
+    1-\rho^{k-1}=(1-\rho)(1+\rho+\cdots+\rho^{k-2})
+    \le (k-1)p,\qquad k\ge2 .
+  \]
+  Thus $\sum_{k\ge2}k c_k\le C_Ss^2$ gives
+  \[
+    0\le\rho-r
+    =\frac{\sum_{k\ge2}c_k\rho(1-\rho^{k-1})}{\Var F}
+    \le C_S\rho p s .
+  \]
+  For physical $a=0$ the variance and covariance are exactly
+  $m_2 T$ and $\rho m_2 T$, and both paths stay at zero.
+  This proves Proposition~\ref{P:mixture-weak}.
+\end{proof}
+
+What survives as $h$ tends to zero? For the height we
+need to know the variance rate $m_2$ of the noise. For
+the winning site, multiplying all the noises by the same
+positive number will make no difference. In the next
+proposition we expect one spread per anchor per unit of
+interaction time, hence $s$ over the whole experiment.
+
+\begin{proposition}[One spread per anchor on average]\label{P:mixture-brownian}
+  For fixed $s>0$ take $a\downarrow0$, $T=s/a$.
+  The two centred and scaled heights $Y_s(0)$ and the two
+  sites at a common independent uniform cut converge jointly
+  in law to those of the Brownian experiment. All positive
+  absolute moments of the heights and all their joint polynomial
+  moments converge. The law comparison in bounded Lipschitz
+  distance and convergence of $r,J_R$ are uniform in
+  $\mu,\nu,p,R$ and $s$ in compact subintervals of $(0,\infty)$.
+  For $r,J_R$ the absolute errors tend uniformly to zero even
+  on $0<s\le S$ for each fixed $S$.
+
+  In that experiment the laws of the pieces enter only
+  through $m_2$ and the law of $(w,e)$. For $r,J_R$ even
+  $m_2$ drops out. Equations~\eqref{E:mixture-weak}--\eqref{E:mixture-weak-limits}
+  hold for this experiment with $b=(1+s)^{1/3}$, absolute
+  constants and $s\to\infty$ for the equivalences.
+\end{proposition}
+
+\begin{proof}
+  \emph{First keep the interaction time away from zero.}
+  Let $h\downarrow0$ with $\mu,\nu,p$ converging and
+  $s\to s_*>0$. Measure time as a fraction of the entire
+  interval, so every search uses the interval $[0,1]$.
+  The common and two private sets of spreads now have
+  rates $s\rho,sp,sp$ per anchor. On any fixed spatial
+  box generate them from three lists of potential times
+  with independent uniform numbers for acceptance and mark
+  selection. Almost surely the accepted lists eventually
+  coincide with the limiting lists. Include the same independent
+  uniform cut. Almost surely it misses every spread time.
+  Restrict both searches to $[-K,K]$, keeping the stay and
+  reading the anchors up to four further sites. The chance
+  of a discarded path is bounded by two depth tails starting
+  at $K/4$ and tends to zero uniformly.
+
+  \paragraph*{A finite list of increments.}
+  Given the spreads and the cut, divide $[0,1]$ at those
+  times. Use the same division at every site of the box.
+  The two piles read a common stream of additions and
+  one private stream each.
+  For a common or private stream of fraction $f=\rho$ or $p$
+  on an interval of fractional length $\delta$, the log
+  characteristic function of the centred increment is
+  \[
+    \begin{aligned}
+      &f(1-h^2)s\delta\,h^{-2}
+      \sum_{j=1,4}\mu(j)(e^{i\xi h j}-1-i\xi h j)\\
+      &\qquad=-\tfrac12 f(1-h^2)s\delta\,m_2\xi^2
+      +O(s\delta h|\xi|^3).
+    \end{aligned}
+  \]
+  The limiting variance is $f s_*\delta\,m_2$ with the
+  limiting values of $f,\delta,m_2$. Increments from
+  different streams, intervals or sites are independent.
+  Both piles use the same increment from the common
+  stream. Thus the vector converges to the prescribed
+  Gaussian vector even if some variances vanish.
+
+  To see this directly, add independent normals of
+  variance $\eta^2$ to all coordinates. Fourier inversion
+  with the Gaussian multiplier and the uniform second moments
+  give convergence of the smoothed laws. Removing the noise
+  costs at most $\eta$ times the mean length of a standard
+  normal vector in bounded Lipschitz distance.
+
+  \paragraph*{Reading the chosen site.}
+  Each itinerary adds a deterministic payment of absolute
+  value at most $4hN$. In a limiting pile two distinct
+  site trajectories differ on an interval of positive
+  length. On an interval of fractional length $\delta$
+  where they occupy different sites the variance of the
+  difference of their increments is $2m_2s_*\delta>0$.
+  Other intervals use independent noise. Thus even when
+  the two piles share all their noise, almost surely neither
+  pile has a tie between distinct trajectories in its finite list.
+  A maximum is continuous in the increments, and away from
+  the finitely many tie hyperplanes the selected site is
+  locally constant. This proves the joint convergence and
+  convergence for every event of the pair of sites in the
+  box. Average over the spread data and send $K$ to infinity.
+
+  On bounded time intervals each centred sum on a fixed
+  itinerary has uniformly bounded exponential moments at
+  $1$ and $-1$, by the same expansion with real exponent.
+  Sum over at most $6^N$ itineraries and use the factorial
+  depth bound. This justifies all moment limits. The variance
+  lower bound for bounded $s$ passes to the limit. On a
+  fixed box only finitely many distance tests occur even as
+  $R$ varies. If uniform convergence failed away from zero,
+  take a failing sequence and pass to converging parameters
+  by compactness. Both the discrete and the Brownian experiments
+  along this subsequence converge to the Brownian experiment
+  at the limiting parameters by the same finite list argument.
+  This gives a contradiction.
+
+  \paragraph*{Which limit comes first?}
+  At each fixed $s>0$ let $h\downarrow0$ in
+  \eqref{E:mixture-weak}--\eqref{E:mixture-short}, using the
+  common compact neighbourhood in Lemma~\ref{L:mixture-weak-long}.
+  For $0<s\le\delta\le1$ the two correlations are now both
+  within $C\delta$ of $\rho$, and both distance probabilities
+  within $C\delta$ of one. First take $\delta$ small, then
+  use uniform convergence on $[\delta,S]$. This extends
+  the comparison of $r,J_R$ down to zero.
+
+  Finally take any sequence $s_i\to\infty$. For each $i$
+  separately choose $0<h_i<1/i$ making the errors in
+  $r,J_0$ at $s_i$ at most $1/i$. We can now use
+  \eqref{E:mixture-weak-limits} along this sequence and
+  transfer each limit back to the Brownian experiment.
+
+  Its spread payments are zero. Dividing all the Brownian
+  increments in both piles by $\sqrt{m_2}$ divides every
+  path score by that same positive number. It preserves
+  maximizing sites and the correlation of the heights.
+  At a spread only the sets of sites read and written matter.
+  This proves Proposition~\ref{P:mixture-brownian}.
+\end{proof}

@@ -1,0 +1,451 @@
+\section{A fast path that comes back}\label{S:mixture-return-aim}
+
+In the next argument two paths nearly win for a long time.
+We want to offer both of them an exceptionally good route.
+If the offer succeeds, we also want to exclude two disjoint
+routes almost as good. This needs two estimates of the same
+small probability, close on the scale of its logarithm.
+
+Lemma~\ref{L:mixture-fast-price} defines the cost $I(b)$ of a
+path that earns $b$ per unit of time above the tangent. Over a
+time $l$ such a path has probability about $e^{-lI(b)}$. The
+two estimates that we need are Lemmas~\ref{L:mixture-return}
+and~\ref{L:mixture-exclude}. We use all three first in
+Section~\ref{S:mixture-contacts}.
+
+First we show that $I(b)$ is at most a multiple of
+$b^{1+\sigma}$. For this we raise the rates in a strip that we
+have placed before the change. In the next section this makes
+$lI(b)$ of smaller order than the gain $bl$. Next we join many
+short blocks to one path. We choose the payments and
+displacements of the blocks so that the mean displacement is
+exactly the prescribed one. The path then stays in a narrow
+tube, ends at a prescribed site, earns $bl$ and has
+probability at least $e^{-1.1lI(b)}$.
+
+Finally, we bound the probability of two paths with disjoint
+letters, each earning almost $bl$. It is at most
+$e^{-1.75lI(b)}$, by the disjoint occurrence inequality of van
+den Berg and
+Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}.
+Given the good route, two such paths are therefore unlikely.
+The same bound holds for one path that earns $3bl$.
+
+In this section $\theta$ is the price of payment and $\zeta$
+that of displacement. The function $L(\theta,\zeta)$ is not
+the scale $L_t$. We fix $b$ with $I(2b)\le8I(b)$ first. Then
+$l_0$ and $W_*$ are at most a power of $1/b$, and $l$ is
+larger.
+
+One can easily force a large payment by increasing the rates
+in a strip. The path might prefer to collect the extra payment
+on its way out of the strip. Give the path two prices, one for
+payment and one for displacement. For the rate as a function
+of two variables and its behaviour near the shape we follow
+\emph{Ballistic deposition and the directed
+landscape}~\cite[Sections~8 and~11]{ballistic-landscape:26:draft}.
+For the change of measure in a thin region, the finite
+pieces in a tube and the comparison of one fast path with
+two disjoint ones, Section~8 of that draft adapts the
+argument of Armstrong~\cite[Lemmas~4.2--4.4 and
+Proposition~4.5]{armstrong:26:fluctuations} to directed paths.
+For the rate increase see also the proof of
+Proposition~\ref{P:sh-contacts}. We use
+Lemma~\ref{L:mixture-first-part} to place the strip.
+
+Use the compact sets of Section~\ref{S:mixture-frame}. From
+here through the contact argument use positive mesh on the
+interaction clock. All constants are uniform down to arbitrarily
+small positive mesh. We also use physical units directly.
+
+\begin{lemma}\label{L:mixture-fast-price}
+  From one site backwards, allow all paths of length $j$.
+  For $\theta\ge0$, $\zeta\in\mathbb R$ and $b\ge0$ put
+  \begin{equation}\label{E:mixture-log-price}
+    \begin{aligned}
+      L_j(\theta,\zeta)&=j^{-1}\log\E
+      \exp\big\{\max_\pi(\theta R+\zeta Z)\big\},\\
+      L(\theta,\zeta)&=\sup_{j=1,2,\ldots} L_j(\theta,\zeta),
+      & I(b)&=\sup_{\theta,\zeta}\{\theta b-L(\theta,\zeta)\}.
+    \end{aligned}
+  \end{equation}
+  The function $I$ is convex and nondecreasing, with $I(0)=0$.
+  The prices attaining its supremum for $0\le b\le1$ lie in
+  a fixed compact rectangle. There are $c,C,\sigma>0$ such
+  that
+  \begin{equation}\label{E:mixture-fast-price}
+    cb^2\le I(b)\le C b^{1+\sigma}\quad(0<b\le c).
+  \end{equation}
+  For every sufficiently small $y>0$ there is $b\in[y^4,y]$
+  for which $I(2b)\le8I(b)$.
+\end{lemma}
+
+\begin{proof}
+  The quantity $jL_j$ is superadditive. After taking a
+  maximizing path over one interval take a fresh maximizer
+  from the selected site over the next. The exponential
+  moment bound of Lemma~\ref{L:mixture-short} works at
+  every fixed argument by using that argument in the
+  ordered sum there. Thus $L_j\to L<\infty$ along the
+  integers. For $\theta>0$ Jensen gives
+  \begin{equation}\label{E:mixture-tangent-price}
+    L(\theta,\zeta)\ge
+    \theta(g(q+\zeta/\theta)-g(q))-d\zeta\ge0.
+  \end{equation}
+  Testing the two extreme reaches, with the absolute
+  payment estimate, gives $L\ge\rho|\zeta|-C\theta$
+  for a fixed $\rho>0$, also at $\theta=0$.
+  At the original site a stay collects at least $h$
+  at each spread of its own anchor. On the interaction
+  clock this gives
+  \[
+    \begin{aligned}
+      L&\ge e^{h\theta}-1+
+      \frac{1-h^2}{h^2}\E_\mu(e^{h\theta A}-1-h\theta A)
+      -\theta g(q)-d\zeta\\
+      &\ge \theta^2/2-C\theta-d\zeta .
+    \end{aligned}
+  \]
+  In physical units each arrival at that anchor pays
+  at least one and the same lower bound follows.
+  Consequently $\theta b-L$ is below $-1$ on the outer
+  faces and outside a sufficiently large fixed rectangle
+  when $b\le1$. The supremum is attained since $L$ is
+  lower semicontinuous. The same argument works on each
+  bounded $b$-interval. Convexity, monotonicity and the
+  value at zero follow. By~\eqref{E:mixture-uniform-scores}
+  we have $L(\theta,0)\le C\theta^2$ for small $\theta$.
+  Take $\theta=c' b$ for the lower bound.
+
+  \paragraph*{A strip chosen before the change of rates.}
+  Choose a small $\tau>0$. At a large integer $k$ take
+  \[
+    A_k=k^{1-\tau},\qquad n=k^4,\qquad
+    \delta_k=k^{-1+\tau/2}.
+  \]
+  At any price $u$ in a slightly larger neighbourhood
+  we claim
+  \begin{equation}\label{E:mixture-faster-strip}
+    \mathbb P\{F_n^u(0)\ge n(g(u)+\delta_k/4)\}
+    \ge e^{-Cn/k}.
+  \end{equation}
+  At each cut $ik$ a remaining piece of a free winner
+  is a free winner from its site. Use
+  Lemma~\ref{L:mixture-first-part} from every possible site
+  in a box of radius $C_0 n$, allowing the exceptional
+  depth tail. Use $\omega=1/4$, tolerance $k^{-\tau}/8$
+  and integer durations from $A_k/C_1$ to $k$.
+  For $\tau$ small compared with the fixed power in that
+  lemma the sum of the exceptions is $o(1)$. For shorter
+  durations and the unit rounding use
+  Lemma~\ref{L:mixture-short}, taking $C_1$ large.
+  Thus in every block of length $k$ the path is within
+  $A_k$ of the line of velocity $g'(u)$ from its entry.
+  Its total priced score is at least $n g(u)-n^{3/5}$
+  with probability tending to one by
+  \eqref{E:mixture-uniform-scores}.
+
+  Round the successive entries, relative to this velocity,
+  to multiples of $\lfloor A_k\rfloor$. Only a bounded
+  number are possible after each entry. Fix a list with
+  these events of probability at least $e^{-Cn/k}$.
+  Enlarge the resulting deterministic strip by four for
+  the anchors. In that strip multiply all rates by
+  $1+h\delta_k$ on the interaction clock and retain the
+  original centring. On a selected old path collect the
+  additional payments by staying at all extra arrivals.
+  Count just the extra spreads at the anchor of the
+  current site and the extra additive points there.
+  A lower bound for the gain, conditionally on the old
+  path, is a sum with mean and variance
+  \[
+    n\delta_k(h^2+(1-h^2)m_1)\ge n\delta_k,\qquad
+    nh\delta_k(h^2+(1-h^2)m_2)\le16nh\delta_k .
+  \]
+  These formulas use independent Poisson counts, valuing
+  each extra spread at $h$. In physical units use factor
+  $1+\delta_k$ and the extra own-anchor count alone.
+
+  The second moment of the likelihood ratio is at most
+  $\exp(Cn A_k\delta_k^2)=\exp(Cn/k)$, since the total
+  rate at an anchor on the interaction clock is $h^{-2}$.
+  As $n^{3/5}=o(n\delta_k)$, Chebyshev and Cauchy--Schwarz
+  now give~\eqref{E:mixture-faster-strip} in the original law.
+
+  \paragraph*{Choosing the excess.}
+  For $\theta>0$ and $u=q+\zeta/\theta$ in the larger
+  neighbourhood,~\eqref{E:mixture-faster-strip} yields
+  $L\ge\theta\delta_k/4-C/k$, retaining the nonnegative
+  supporting gap in~\eqref{E:mixture-tangent-price}.
+  Outside, that gap divided by $\theta$ is uniformly
+  positive by strict convexity on the margin and convexity
+  beyond. Choose $k$ with $\delta_k/4\ge b$ and
+  $1/k\le C b^{1/(1-\tau/2)}$. This proves the upper
+  bound of~\eqref{E:mixture-fast-price}.
+  If doubling always multiplied $I$ by more than eight
+  between $y^4$ and $y$, iteration would give
+  $I(y^4)\le C y^9 I(2y)$, impossible since
+  $I(y^4)\ge c y^8$. This proves
+  Lemma~\ref{L:mixture-fast-price}.
+\end{proof}
+
+\subsection{Packing finitely many kinds of paths}\label{S:mixture-fast-block}
+
+In a slab of duration $l$ draw the line of backward velocity
+$d$ from a prescribed starting site. A tube of radius $W$
+about the line means all sites within $W$ at each age.
+For a path to be supported there we ask that all sites and
+all anchors needed to verify its lower bound belong to the
+tube. Extra arrivals can be taken as stays. A used letter
+is an arrival at which the path takes an active choice,
+including every paid additive arrival on the path. At a
+spread writing the current site we include a stay there.
+The payments specify these conventions through
+\eqref{E:mixture-jar}.
+
+\begin{lemma}\label{L:mixture-return}
+  Take $b$ small with $I(2b)\le8I(b)$. There are an integer
+  $l_0$ and a radius $W_*$, both at most $C b^{-D}$,
+  with the following properties.
+  \begin{enumerate}
+    \item For $l$ a positive multiple of $l_0$ a path to
+      either prescribed rounding of the predicted end, with
+      $R\ge bl$, exists in the tube of radius $W_*$ with
+      probability at least $e^{-1.1lI(b)}$. We may prescribe
+      any site within two of the prediction.
+    \item For $0\le\delta\le c b^3$ and $l\ge C b^{-D}$
+      a multiple of $l_0$, prescribe an end within $\delta l$
+      of the prediction. We can obtain $R\ge0.999bl$
+      with probability at least $e^{-1.12lI(b)}$ in the
+      tube of radius $W_*+\delta l$.
+  \end{enumerate}
+  All the lower tests can be chosen increasing under insertion
+  of arrivals. The fixed exponent $D$ may be increased in
+  the second assertion.
+\end{lemma}
+
+\begin{proof}
+  Let $m=\lceil b^{-8}\rceil$. On a block of duration $m$
+  restrict the spread depth and the absolute payment on
+  every path to at most $C_2 m$. For displacement $z$ and
+  integer $i$ let $\pi_{i,z}$ be the probability, with this
+  restriction, that $z$ is attainable and the floor of the
+  best payment there is $i$. Round \emph{after} subtracting
+  the deterministic centring for the whole block. Use the
+  nonzero terms in
+  \begin{equation}\label{E:mixture-block-price}
+    \begin{aligned}
+      R_{i,z}&=i+qz-mg(q),\qquad Z_z=z-md,\\
+      H_m(\theta,\zeta)&=\frac1m\log\sum_{i,z}\pi_{i,z}
+      \exp(\theta R_{i,z}+\zeta Z_z).
+    \end{aligned}
+  \end{equation}
+  The terms for different $z$ need not be disjoint.
+
+  \paragraph*{Comparison on one rectangle.}
+  On the compact price rectangle of Lemma~\ref{L:mixture-fast-price},
+  for $C_2$ sufficiently large,
+  \begin{equation}\label{E:mixture-moment-gap}
+    L-C/m\le H_m\le L+C\log(m)/m.
+  \end{equation}
+  Before rounding and truncating, the sum dominates
+  $e^{mL}$. Indeed split a search of duration $Nm$ into
+  $N$ blocks. Replace the maximum over displacement lists
+  by the sum of the exponentials. For each list the sites
+  at the cuts are fixed, so the expectations factor.
+  The unrestricted sum to the power $N$ dominates
+  $e^{NmL_{Nm}}$. Let $N\to\infty$. At depth $j$ there
+  are at most $8j+1$ possible ends. The exponential
+  estimate in the proof of Lemma~\ref{L:mixture-fast-price}
+  at a larger fixed argument bounds the omitted terms by
+  $e^{-m}$ for large $C_2$. Rounding costs a factor at most
+  $e^\theta$. For the upper bound simply multiply
+  $e^{mL_m}$ by $8C_2m+1$.
+
+  \paragraph*{A probability on the pairs.}
+  Maximize $\theta b'-H_m$ on this rectangle at
+  $b'=1.001 b$. The maximum is at least $cb^2$ since
+  $(\log m)/m=o(b^2)$. It is attained in the interior,
+  since the value at $\theta=0$ is at most $C/m$ and
+  the outer faces have negative values. Normalize the
+  summands in~\eqref{E:mixture-block-price} at that point
+  to probabilities $r_{i,z}$. Differentiation gives
+  \[
+    \E_r R_{i,z}=mb',\qquad \E_r Z_z=0.
+  \]
+  Subtracting the entropy $-\sum r_{i,z}\log r_{i,z}$
+  from the average log cost gives $m(\theta b'-H_m)$.
+  There are $O(m^2)$ pairs. By convexity and our choice
+  of $b$,
+  \begin{equation}\label{E:mixture-price-entropy}
+    \E_r\log(1/\pi_{i,z})\le m I(b')+C\log m
+    \le1.007\,m I(b)+C\log m .
+  \end{equation}
+  This is the reason for using the second price. The mean
+  displacement is exactly the one wanted in the moving tube.
+
+  Discard terms with $r_{i,z}<m^{-10}$, of total mass
+  at most $C m^{-8}$, and normalize again. For each retained
+  term $\log(1/\pi_{i,z})\le Cm$ by the defining tilt.
+  Round the probabilities to frequencies in $J=m^6$
+  blocks, each count within one of its target and the
+  total exactly $J$. The change in either mean, divided
+  by $m$, is $O(m^{-4})$. This bounds also the increase
+  in mean log cost divided by $m$, using nonnegativity
+  on discarded terms.
+
+  \paragraph*{Joining the blocks.}
+  Follow a fixed list of these $J$ pairs. In each block
+  ask only for a path with displacement $z$ and payment
+  at least $i$ within $4C_2m+4$ of its starting site.
+  This has probability at least $\pi_{i,z}$ and is
+  increasing, by inserting stays. The actual displacement
+  at the prescribed last cut differs from $Jmd$ by at
+  most $C m^3$. Reserve $m^5$ further time units.
+  The strict velocity margin and Lemma~\ref{L:mixture-short}
+  give any prescribed end within four of prediction at
+  time $l_0=m^7+m^5$, with loss at most $Cm^5$ and
+  probability at least $1/2$. Again keep only the
+  increasing lower test. With~\eqref{E:mixture-price-entropy}
+  the full list has
+  \[
+    R\ge b'l_0-Cm^5\ge bl_0,\qquad
+    -\log\mathbb P(\text{success})\le1.1l_0 I(b).
+  \]
+  A radius $W_*=C l_0$ contains the list, the final
+  connector and all required anchors. Repeat by rounding
+  the intermediate points of the line to nearest integers.
+  We allowed four sites on the last block to cover the
+  prescribed two and the rounding. Increase $C$ once
+  to include the rounding in the radius.
+
+  For the second assertion reserve a final multiple of
+  $l_0$ in $[c_2bl,2c_2bl]$ for a small fixed $c_2$.
+  Use the first assertion until then. Follow the segment
+  from its rounded end to the prescribed site by rounding
+  intermediate sites at intervals $l_0$. Each velocity
+  is within $O(\delta/(c_2b)+1/l_0)$ of $d$, inside the
+  reach margin. At each interval require loss at most
+  $C l_0$ and confinement within $C l_0$ of the segment,
+  with failure at most $e^{-c l_0}$ by
+  Lemma~\ref{L:mixture-short}. Only the increasing
+  existence test is needed. Enlarge $W_*$ by a fixed
+  factor for these connectors. Choose $c_2$ to lose at
+  most $0.001bl$ including the forgone gain. The extra
+  logarithmic cost is at most $C(l/l_0)e^{-cl_0}$,
+  less than $0.02lI(b)$. This proves
+  Lemma~\ref{L:mixture-return}.
+\end{proof}
+
+\subsection{Exclude two paths before lengthening either one}\label{S:mixture-exclude}
+
+A path on a shorter interval can be tested on an interval
+whose ends are on a fixed grid by adding two short stays.
+Even this small change can make two paths use the same letter.
+We therefore separate the two events first, and only then
+round the times. This is the order used for a single cell in
+Lemma~\ref{L:mix-n-f08}.
+
+\begin{lemma}\label{L:mixture-exclude}
+  Take $b,W_*$ as in Lemma~\ref{L:mixture-return},
+  $0\le\delta\le c b^3$ and $l\ge Cb^{-D}$ sufficiently
+  large. In the slab consider paths on any subintervals
+  with both ends in the tube of radius $W_*+10+\delta l$.
+  Each of the following events has probability at most
+  $e^{-1.75lI(b)}$.
+  \begin{enumerate}
+    \item A path has $R\ge3bl$.
+    \item Two paths with disjoint used letters each have
+      $R\ge0.995bl$. Their time intervals may differ.
+  \end{enumerate}
+  For $0<\epsilon\le c_1$, $l\ge C\epsilon^{-D}$,
+  every two sites in the tube of radius $c_1\epsilon^2l$
+  at times a distance $j\in[\epsilon l,l]$ apart can be
+  joined with $R\ge-\epsilon l$, except for an event of
+  probability $Ce^{-c\epsilon^D l}$ common to all the pairs.
+  The failures in these tests can be covered by events in
+  a box of radius $Cl$ with the same bounds.
+\end{lemma}
+
+\begin{proof}
+  Fix a maximizer $(\theta,\zeta)$ at $b$ in
+  \eqref{E:mixture-log-price}. Testing it at $2b$ gives
+  \[
+    I(b)\le\theta b\le7I(b),\qquad 0\le L\le6I(b).
+  \]
+  For integer $j\le l+2$ and one prescribed starting
+  site we have
+  \begin{equation}\label{E:mixture-one-path-price}
+    \mathbb P\{\exists\pi:\ R\ge b_1l,\ |Z|\le\Delta\}
+    \le\exp(-\theta b_1l+|\zeta|\Delta+j L).
+  \end{equation}
+
+  \paragraph*{First separate the certificates.}
+  For the double event fix the two pairs of sites and
+  the unit intervals containing each cut. Begin on a
+  finite box. For each path allow a strict score above
+  $0.994bl$ and enlarge the endpoint tube by $2+2|d|$.
+  We may use rational cuts and the fixed boundaries of
+  the slab. Indeed for fixed positive mesh the finite list
+  of times is almost surely simple. Shift a cut a little to
+  include or exclude its letter as required. The deterministic
+  centring varies continuously. Two disjoint lists remain
+  disjoint. A path on an interval of zero length consisting
+  of a single decision is covered by the same approximation.
+
+  First restrict to finitely many cuts. Subdivide at those
+  times and refine, using independent occupancy bits per
+  anchor, type and cell of time. A certificate consists of
+  strictly ordered occupied cells recording the used letters,
+  including paid additive stays. The payment on that list
+  minus the centring over the chosen interval passes the
+  test regardless of the other bits. Extra letters can be
+  inserted as stays. Conversely every pair of actual disjoint
+  witnesses with strict excess is detected by two disjoint
+  certificates on sufficiently fine grids. Apply the disjoint
+  occurrence inequality of van den Berg and
+  Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}.
+  Refine and then increase the lists of cuts and boxes.
+  The double probability is bounded by the product of
+  the two enlarged single probabilities. This passage
+  needs no uniform bound on the number of additive points.
+
+  \paragraph*{Now lengthen one interval.}
+  For each enlarged single event extend to the outside
+  integer cuts by stays, adding independent time outside
+  the slab if necessary. The two added centred payments
+  together lose at most $0.001bl$ except with probability
+  $Ce^{-cbl}$ by the unit-interval estimate of
+  Lemma~\ref{L:mixture-short}, uniformly over these cuts.
+  Allow another $0.001bl$ for bounded deterministic errors.
+  The displacement test in~\eqref{E:mixture-one-path-price}
+  may use
+  \[
+    \Delta=2(W_*+10+\delta l)+C,\qquad
+    |\zeta|\Delta+2L\le0.01lI(b)
+  \]
+  by increasing $D$, using the bounded prices and
+  $I(b)\ge c b^2$. Thus the log cost of one enlarged
+  event is at least $0.93lI(b)$ since
+  $0.992\theta b-L\ge(1-0.008\cdot7)I(b)$ and
+  $I(b)=o(b)$ uniformly. For the threshold $3bl$ the
+  same test costs at least $2.9lI(b)$, using
+  $\theta b\ge I(b)$. Summing the single bounds and the
+  products over the polynomial number of sites and time
+  cells gives the two claimed exclusions.
+
+  \paragraph*{Joining at ordinary speed.}
+  For the last assertion the velocity differs from $d$
+  by at most $2c_1\epsilon$. Use
+  \eqref{E:mixture-segment-lower} with tolerance a small
+  multiple of $\epsilon$, the Lipschitz bound on $f$
+  and the bounded slope. Choose $c_1$ small first.
+  Sum the simultaneous tests on dyadic lengths between
+  $\epsilon l$ and $l$, increasing $D$. At all stages
+  a search may be stopped on first leaving the box of
+  radius $Cl$, counting exit as a failure. By the spread
+  depth bound this extra probability is at most $e^{-Al}$
+  for any fixed $A$ by choice of $C$. The strict margins
+  above absorb this cost. This proves
+  Lemma~\ref{L:mixture-exclude}.
+\end{proof}

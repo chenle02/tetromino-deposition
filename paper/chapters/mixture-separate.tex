@@ -1,0 +1,443 @@
+\section{When two paths have to separate}\label{S:mixture-separate}
+
+Suppose the report is just the class of a piece in a
+partition. Whether we redraw a piece from its class once
+or a hundred times, the class stays fixed. The conditional
+law after the last draw is the same as after one.
+Thus the trick of taking powers of the
+retained fraction at the end of the proof of
+Proposition~\ref{P:mixture-distance} cannot deal with
+this example.
+
+Instead, take an interval of time and test what a change
+to the left of a cut does when we are free to choose
+a profile to the right. It will suffice to put two high
+peaks on that profile. This will prove part~2 of
+Lemma~\ref{L:mixture-agreement}.
+
+For Brownian last passage under Ornstein--Uhlenbeck
+evolution, \href{https://arxiv.org/abs/2609.35124v1}{Bhatia,
+Theorem~1} proves tightness of the fields at times
+$\tau n^{-1/3}$. Each limit has directed landscape
+marginals. For the unit passage at zero the mean squared
+difference of the limiting values at $\tau$ and $\tau+h$
+lies between $ch$ and $2h$ for small $h>0$. We have
+a change of value in~\eqref{E:mixture-reports}. What
+does it force on the \emph{positions}?
+
+\subsection{Testing a passage in the middle of the pile}\label{S:mixture-test-passage}
+
+Suppose, along a sequence $T\to\infty$ with $q_-\ge\eta>0$,
+that for every $\epsilon>0$,
+\begin{equation}\label{E:mixture-together}
+  \frac1T\E\int_0^T
+  \mathbf1_{\{|\Gamma(s)-\Gamma'(s)|>\epsilon W_T\}}\,ds
+  \longrightarrow0 .
+\end{equation}
+Require both paths to be present in this test. Use joint
+offers throughout.
+
+Pass to a joint subsequential limit $\mathcal L,\mathcal L'$
+of the two fields by marginal tightness in
+Lemma~\ref{L:mixture-field}. Use time divided by $T$,
+position $X=i+d(s-T)$ divided by $\ell W_T$ at physical
+time $s$, and centred score divided by $\sigma B_T$.
+The spatial origin has been translated in both copies.
+An integer rounding costs $o(1)$ in these coordinates.
+The two units $\ell,\sigma$ stay bounded and bounded away
+from zero. Here we use the identification with the
+directed landscape by Dauvergne and
+Vir\'ag~\cite[Theorem~1.7]{dauvergne.virag:21:scaling}
+at the end of Section~\ref{S:mixture-field-proof}.
+
+The \emph{pairs} of kernels on adjacent deterministic
+intervals are independent. Indeed the raw entries at
+rounding sites depend on the paired arrivals of their
+interval alone. Use the raw approximation in
+Lemma~\ref{L:mixture-field} at finite lists and then
+continuity. Also for two copies of the same row or
+column of a kernel, with joint law $\pi$ and common
+marginal $\nu$, we have
+\begin{equation}\label{E:mixture-same-test}
+  \pi(\mathcal B\times\mathcal B)\ge\nu(\mathcal B)^2
+\end{equation}
+for every Borel set $\mathcal B$ of continuous functions with
+local uniform convergence. For bounded continuous
+functions of finitely many evaluations the product
+inequality follows from conditional independence before
+the limit and then weak convergence. Such functions on
+rational evaluations are dense in $L^2(\nu)$ by conditioning
+on increasing finite lists and approximating in Euclidean
+space. Use Cauchy--Schwarz in the two marginals. This
+proves~\eqref{E:mixture-same-test} even if no two entire
+profiles ever agree.
+
+\begin{lemma}\label{L:mixture-shared-peak}
+  Under~\eqref{E:mixture-together}, for each fixed
+  $0<a<b<c<1$ and $x,y\in\mathbb R$, almost surely the
+  following two functions of $z$ have a common maximizer.
+  \begin{equation}\label{E:mixture-shared-peak}
+    \begin{aligned}
+      &\mathcal L(a,x;b,z)+\mathcal L(b,z;c,y),\\
+      &\mathcal L'(a,x;b,z)+\mathcal L'(b,z;c,y).
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+The chosen path in~\eqref{E:mixture-together} was for
+one given list of offers. The lemma tests every fixed
+pair of interior ends. To make that change we will put
+a short interval of high scores just outside each end.
+
+\begin{proof}
+  The maximizing sets are nonempty and compact by the
+  parabolic estimate of Dauvergne, Ortmann and
+  Vir\'ag~\cite[Corollary~10.7]{dauvergne.ortmann.ea:22:directed}.
+  Suppose there is positive probability of disjoint sets.
+
+  \paragraph*{An interval of separation.}
+  Write $x_1=x$, $x_2=y$. We claim that there are fixed
+  $e_0,r_0,\kappa,\zeta>0$ and events $E_T$ of probability
+  at least $e_0$ on the paired arrivals in $(aT,cT]$
+  alone with this property for all large $T$. At times
+  $aT,cT$ take in each pile any pair of sites within
+  $r_0 W_T$ of $\ell W_T x_i$ in moving coordinates.
+  Every optimizer for the first pair and every optimizer
+  for the second are separated by at least $\kappa W_T$
+  throughout $[(b-\zeta)T,(b+\zeta)T]$. The pairs may
+  be different.
+
+  Indeed take a large compact interval of middle sites,
+  in scaled coordinates. We have positive probability
+  of both maximizing sets in its interior and separated.
+  We may use an arbitrarily large interval keeping a
+  fixed positive lower probability. Subtract each
+  function in~\eqref{E:mixture-shared-peak} from its
+  maximum on the interval. No site has both deficits
+  zero. By compactness, two sufficiently close sites
+  cannot both have arbitrarily small deficits, one in
+  each copy. Thus for some $r>0$ the sum
+  of the two deficits at $z,z'$ there has a strictly
+  positive lower bound when $|z-z'|\le r$, with probability
+  bounded below. This follows by compactness, decreasing
+  $r$ and the bound to retain, say, half the probability.
+  By continuity we can include small neighbourhoods of
+  both exterior sites in the test. We may require a
+  strict inequality on the whole compact range, again
+  retaining a fixed fraction of the probability.
+
+  The test is open in the uniform norm. Transfer it by
+  convergence in law and the raw error of
+  Lemma~\ref{L:mixture-field}. Maxima on the middle
+  lattice approximate maxima on the interval uniformly
+  in these ends by tightness and the vanishing mesh.
+  Take the initial interval large enough to pay for
+  feasibility and escape of any optimizer with ends
+  in unit neighbourhoods, at cost below a quarter of
+  the fixed lower probability, by~\eqref{E:mixture-moving-costs}
+  and~\eqref{E:mixture-almost} on the inner slab.
+  By~\eqref{E:mixture-almost} we can also require the
+  range of every such optimizer in time $2\zeta T$
+  about $bT$ to be at most
+  \[
+    C(1+|\log\zeta|)^C\zeta^{2/3}W_T ,
+  \]
+  with another arbitrarily small fixed error. Choose
+  $\zeta$ last. This proves the claim using only the
+  inner slab.
+
+  \paragraph*{Two short intervals outside.}
+  We use again the comparison by exterior tests, after
+  \href{https://hexagonmath.org/2612.10070v1}{Gladden,
+  Sections~5--6}. Take the time intervals
+  \[
+    [(a-\gamma)T,aT],\qquad [cT,(c+\gamma)T]
+  \]
+  where $\gamma<\min(a,1-c,c-a)/10$. In interval $i$
+  take the rectangle of anchors within $r_1 W_T$ of
+  $\ell W_T x_i$ in moving coordinates, $0<r_1<r_0/8$.
+  Omit left time endpoints as usual.
+
+  Fix a window $|X|\le C_0 W_T$ containing both rectangles
+  with margins of $(2+r_0)W_T$, every allowed output and
+  the initial site of the promised pair with offer at least
+  $-K B_T$. Require the following two tests in both piles.
+  \begin{enumerate}
+    \item Erase the two rectangles. For every remaining
+      portion of duration $h$ with one end in the fixed
+      window and relative end difference $z$, require
+      \begin{equation}\label{E:mixture-erased}
+        S\le C_1 B_T-c_1\min(z^2/h,|z|).
+      \end{equation}
+      At duration zero use the linear cost, allowing a
+      bounded step error.
+    \item In the actual arrivals require every two sites
+      in this window separated in time by at least
+      $c_0 T$, $c_0=\min(a,1-c,c-a)/2$, to be connected
+      with score at least $-C_1 B_T$. Include both ordinary
+      layers at every decision.
+  \end{enumerate}
+  Call the tests $U,V$ respectively. Each has probability
+  at least $1-e_0/8$ with $C_1$ large independently of
+  $\gamma$. Indeed restoring the erased arrivals can
+  only raise the best scores. Use~\eqref{E:mixture-moving-costs}
+  with the nearer end in the logarithm, noting that
+  $B_h(1+\log(2+T/(1\vee h)))^C\le C'B_T$. For $V$
+  the relative velocity is $O(T^{-1/3})$. The test $V$
+  is increasing under insertion. At a new decision the
+  old path has the same site on both ordinary layers
+  and can stay.
+
+  In~\eqref{E:mixture-erased}, for a portion from an
+  arbitrary initial site $i$ to the fixed window we may
+  add the full offer and still have upper bound $C_2 B_T$.
+  A distant start can gain at most a linear amount
+  from the offer. The cost of the journey offsets it.
+  Indeed put $\delta_i=|i-dT|/W_T$. The penalty in units
+  of $B_T$ is at least
+  \[
+    c_1\min\big((\delta_i-C_0)_+^2,(\delta_i-C_0)_+ B_T\big),
+  \]
+  which pays for $K(1+\delta_i)$ up to a constant when
+  $T$ is large.
+
+  \paragraph*{A gain of prescribed size.}
+  In both rectangles, in both piles, ask for a crossing
+  between the rounded central sites of score at least
+  $H B_T$, using only arrivals of the rectangle. Call
+  this event $G$. For any fixed $H,\gamma,r_1$ its
+  probability is bounded below by $c_*>0$. Split each
+  interval into $k$ equal panels. Ask for confined gain
+  $B_{\gamma T/k}$ on each with the same moving centre,
+  using Proposition~\ref{P:mixture-force} and the scale
+  comparison in Lemma~\ref{L:mixture-moving-cost}. Take
+  $k$ so large that the gain tubes with supporting
+  anchors fit strictly inside the rectangles and
+  $\gamma^{1/3}k^{2/3}\ge H$. Concatenate at the rounded
+  sites. The events increase by insertion for both
+  members of the Poisson process of pairs of marks,
+  so use association as in Lemma~\ref{L:tt-association}.
+
+  Condition now on the paired exterior. Both $E_T$
+  and $U$ are known there. By association in the
+  interiors, followed by integration,
+  \[
+    \mathbb P(E_T\cap U\cap V\cap G)
+    \ge c_*\,\mathbb P(E_T\cap U\cap V)
+    \ge 3c_* e_0/4 .
+  \]
+  The two errors were paid before multiplication by
+  the possibly very small $c_*$.
+
+  \paragraph*{Keeping the actual gains.}
+  In one pile let $M_i$ be the supremum of the score
+  over all portions of the $i$th time interval with
+  both ordinary ends within $2r_1 W_T$ of its centre.
+  The path may leave this window. The supremum is
+  finite by the depth bound and is at least $H B_T$.
+  Join two such portions approaching their suprema
+  using the promised global pair and three connectors
+  from $V$. All connecting durations exceed $c_0 T$.
+  This gives
+  \begin{equation}\label{E:mixture-two-gains}
+    F\ge M_1+M_2-(3C_1+K)B_T .
+  \end{equation}
+  Thus the cutoff loses for large $H$.
+
+  In every rectangle used by a winner retain the
+  portion from just before the first decision there
+  to just after the last. Both ends fit the doubled
+  window since a step spans at most four sites. Every
+  remaining portion is available after erasure. Adding
+  the upper bounds~\eqref{E:mixture-erased}, counting
+  the offer once, gives
+  \[
+    F\le\sum_{i\ \mathrm{used}}M_i+C_3 B_T.
+  \]
+  This includes a path missing both rectangles. For
+  $H$ sufficiently large both must be used.
+
+  If the site at $aT$ misses the required $r_0 W_T$
+  window, the part from the last use in the first
+  rectangle to $aT$ has displacement at least $r_0 W_T/2$
+  in at most $\gamma T$. Split the erased portion
+  there. Each part still has an end in the fixed
+  window, so
+  \[
+    F\le M_1+M_2+C_4 B_T
+    -c_1 B_T\min(r_0^2/(4\gamma),r_0 B_T/2) .
+  \]
+  The same bound holds for a miss at $cT$ by using
+  the first decision in the second rectangle. All the
+  constants in these score comparisons are independent
+  of $\gamma,H$. Choose $\gamma$ small, then $T$ large.
+  Either miss contradicts~\eqref{E:mixture-two-gains}.
+  We needed no upper bound on the two forced gains.
+
+  Consequently every winner in each pile has the
+  required ends and optimizes between them. On our
+  event this gives separation for time $2\zeta T$,
+  contradicting~\eqref{E:mixture-together} with
+  $\epsilon=\kappa/2$. This proves
+  Lemma~\ref{L:mixture-shared-peak}.
+\end{proof}
+
+\subsection{Two peaks on the same test profile}\label{S:mixture-peaks}
+
+Write the two sums in~\eqref{E:mixture-shared-peak} as
+$A+D$ and $A'+D'$. We have the independence
+$(A,A')\perp(D,D')$. What if the change from $A$ to
+$A'$ favours one site over another? We can put two high
+peaks on $D$ so that this change decides between them.
+We need $D'$ to pass the \emph{same} test.
+
+\begin{lemma}\label{L:mixture-two-peaks}
+  In Lemma~\ref{L:mixture-shared-peak} both $A-A'$ and
+  $D-D'$ are almost surely constant in the middle position.
+\end{lemma}
+
+\begin{proof}
+  By Dauvergne, Ortmann and Vir\'ag
+  \cite[Definitions~8.1 and~10.1, Lemma~10.2 and
+  Theorem~10.9]{dauvergne.ortmann.ea:22:directed}, each
+  of the four profiles has the law of a translated,
+  scaled and possibly reversed top parabolic Airy line.
+  The negative quadratic term dominates at infinity
+  by their Corollary~10.7.
+
+  Use the Brownian resampling of Corwin and Hammond
+  \cite[Definition~2.2 and Theorem~3.1]{corwin.hammond:14:brownian}.
+  Given the lower lines and the outside of a compact
+  interval, the top line inside has the law of a Brownian
+  bridge between its two end values conditioned to stay
+  strictly above the second line. Its variance rate here
+  is two. The factor $2^{-1/2}$ in their normalization
+  gives rate one, and duration scaling preserves the rate
+  since $((c^{1/3})^2)/(c^{2/3})=1$.
+
+  Every uniform neighbourhood of a continuous curve
+  above the second line with the required end values has
+  positive conditional probability if the gap is strictly
+  positive. Shrink the radius below the minimum gap.
+  For the ordinary bridge prescribe small intervals
+  around the curve on a fine mesh using the positive
+  joint density. Between mesh points the independent
+  centred bridges have positive probability of small
+  oscillation by Brownian scaling and continuity. This
+  event survives the conditioning.
+
+  Fix $A,A'$ for which almost surely under the other
+  pair the sums have a common maximizer. This is a set
+  of full measure by Fubini. Suppose for rationals
+  $z_1,z_2$ that
+  \[
+    A(z_1)-A(z_2)>h>A'(z_1)-A'(z_2).
+  \]
+  Take disjoint bounded open intervals $U_i$ about $z_i$
+  on which each oscillation is less than a quarter of
+  either margin. Test a \emph{single} profile $f$ by
+  \begin{equation}\label{E:mixture-peak-test}
+    \begin{aligned}
+      \sup_{U_1}(A+f)&>\sup_{U_1^c}(A+f),\\
+      \sup_{U_2}(A'+f)&>\sup_{U_2^c}(A'+f).
+    \end{aligned}
+  \end{equation}
+  This is a Borel test by countable dense sets.
+
+  It passes with positive probability for $f=D$.
+  Resample on a compact interval containing both closures
+  in its interior. Add to the second line the linear
+  interpolation of the two positive gaps at the ends.
+  Take the maximum of this curve and two narrow tents
+  with peaks $M,M+h$ at $z_1,z_2$, bringing each tent
+  below the curve outside its own $U_i$. Choose $M$
+  so large that neither the original curve nor the fixed
+  tails can compete in either sum. The margins give
+  \eqref{E:mixture-peak-test} on a whole open ball.
+  Apply the support property just proved.
+
+  By~\eqref{E:mixture-same-test} there is positive
+  probability that $D,D'$ both pass. Then all maximizers
+  of $A+D$ lie in $U_1$ and all those of $A'+D'$ in
+  $U_2$, a contradiction. The argument uses a fixed
+  second pair law for each good $A,A'$, so needs no
+  measurable choice of the tents. Interchange $z_1,z_2$
+  and use continuity. Repeating the argument with the
+  two independent pairs interchanged proves
+  Lemma~\ref{L:mixture-two-peaks}.
+\end{proof}
+
+\subsection{The constant left over}\label{S:mixture-constant}
+
+\begin{proof}[Completion of Lemma~\ref{L:mixture-agreement}]
+  Fix $0<t_0<t_1<t_2<t_3<1$. Apply
+  Lemma~\ref{L:mixture-two-peaks} with $t_1,t_2,t_3$
+  and all rational starting sites, then with $t_0,t_1,t_2$
+  and all rational finishing sites. Take zero at the other
+  end. By continuity there is a single random $Z$ with
+  \begin{equation}\label{E:mixture-residue}
+    \mathcal L(t_1,x;t_2,y)-\mathcal L'(t_1,x;t_2,y)=Z
+    \qquad(x,y\in\mathbb R).
+  \end{equation}
+  This still allows two piles to agree on every comparison
+  and differ in height. We can recover $Z$ by averaging
+  far apart on the
+  diagonal. This needs spatial stationarity only in each
+  marginal. The reports may vary from site to site.
+
+  Indeed write $V_j=\mathcal L(t_1,j;t_2,j)$, $j\in\Z$.
+  The sequence is stationary by
+  \cite[Lemma~10.2]{dauvergne.ortmann.ea:22:directed}.
+  We claim that $\operatorname{Cov}(V_0,V_k)\to0$ as $k\to\infty$.
+  In the approximating pile round both ends at moving
+  coordinate $\ell W_T j$ and take duration $l=(t_2-t_1)T$.
+  Use zero offer on this single pair, cutoff $-l$ and
+  divide the centred value by $\sigma B_T$. Its limit
+  is $V_j$ by Lemma~\ref{L:mixture-field}. Translating the
+  output to zero leaves an error of at most two sites
+  in the displacement. By Lemma~\ref{L:mixture-offer-range}
+  we have bounded fourth moments and, with probability
+  tending to one as $D\to\infty$, confinement to distance
+  $D W_T$ of the centre, uniformly for large $T$.
+
+  Truncate also to $[-M,M]$. Restrict the maximization
+  to that tube using clocks within eight sites of it.
+  On confinement to the half tube this gives the same
+  truncated value. For $k$ large the tubes with their
+  margins are disjoint and the two restricted values
+  independent. At fixed $k$ pass to the limit in the
+  covariance of the unrestricted truncated values.
+  Its absolute value is at most $C M^2$ times the bound
+  on the exceptional probability. Choose $M$ large for
+  the fourth moment tails, then $D$ large for this last
+  bound, then $k$ large enough for disjointness. This
+  proves the claim.
+
+  Summing the covariances gives
+  \[
+    \frac1m\sum_{j=1}^m V_j\longrightarrow \E V_0
+    \quad\text{in }L^2.
+  \]
+  The same holds with primes and the same mean. Subtract
+  and use~\eqref{E:mixture-residue} to get $Z=0$.
+
+  At $j=0$ the two values before division must therefore
+  satisfy $\E(F-F')^2=o(B_T^2)$ by uniform integrability.
+  Every test rectangle in this subinterval is also a test
+  rectangle in the full interval. Its average is therefore
+  at least $\omega_-$. Conditional
+  independence and~\eqref{E:mixture-reports},
+  \eqref{E:mixture-refresh} give
+  \[
+    \E(F-F')^2=2(1-r)\Var F
+    \ge c B_l^2\min(1,\omega_- B_l)\ge c_\eta B_T^2 .
+  \]
+  This rules out~\eqref{E:mixture-together} on every
+  subsequence with $q_-\ge\eta$. It proves part~2 and
+  completes Lemma~\ref{L:mixture-agreement}.
+\end{proof}
+
+Only the two tests forcing the positions were needed here.
+They hold for every optimizer, so part~2 also holds with
+any common measurable rule for choosing a path from its
+own arrivals.

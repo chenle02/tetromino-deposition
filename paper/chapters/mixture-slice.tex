@@ -1,0 +1,404 @@
+\section{Replacing one thin interval}\label{S:mixture-joint-slice}
+
+How could an experiment with one input test \emph{several}
+outputs from different inputs? If the sites that matter are
+far apart, we can cut a piece from each input and join the
+pieces into a single profile. The difficulty is a site wanted
+by two profiles with different increments.
+
+Let $J_h$ be a second family of continuous random kernels.
+For both $G$ and $J$ suppose that independent steps compose to
+the law at the sum of their durations, as in
+Lemma~\ref{L:geo-compose}. As before, durations including the
+sum are positive dyadics at most one. Assume that for $K=G,J$
+and each interval of length $h^{2/3}$ at either end we have
+\begin{equation}\label{E:mixture-slice-strip}
+  -C\frac{(x-y)^2}{h}-Ch^{1/3}u^p\le K_h(x,y)
+  \le -c\frac{(x-y)^2}{h}+Ch^{1/3}u^p
+\end{equation}
+simultaneously for all pairs with that end in the interval,
+except with probability $Ce^{-u}$ for $u\ge1$. Here $p\ge1$
+and $0<c<C$ are fixed. Suppose that for every deterministic
+continuous $f$ of at most linear growth
+\begin{equation}\label{E:mixture-slice-one}
+  f\star G_h\ \stackrel{\rm law}{=}\ f\star J_h
+\end{equation}
+as continuous functions, including the height at zero.
+
+\begin{lemma}\label{L:mixture-joint-slice}
+  Take the list $R$ of Lemma~\ref{L:mixture-two-rows}
+  independently of either kernel. For any such duration $H$
+  and fixed sites $y_1,\ldots,y_k$ we have
+  \begin{equation}\label{E:mixture-slice-list}
+    \big(R,((R_i\star G_H)(y_i))_{i=1}^k\big)
+    \ \stackrel{\rm law}{=}\
+    \big(R,((R_i\star J_H)(y_i))_{i=1}^k\big).
+  \end{equation}
+\end{lemma}
+
+We follow the exchange of Dauvergne and
+Zhang~\cite[Sections~3.2--4, Propositions~3.7--3.11]{dauvergne.zhang:24:characterization},
+a version of the replacement method of
+Lindeberg~\cite{lindeberg:22:neue} discussed in their
+Section~1.3. For continuous fields with
+the directed landscape as reference see Groisman, Ram\'irez,
+Saglietti and Zaninovich~\cite[Theorem~47.1 and
+Proposition~48.1]{groisman.ramirez.ea:26:kpz}. Keeping the
+input list itself in the joint test is important for the next
+section. See also their characterization manuscript
+\cite[Proposition~5.1 and Section~5.1]{groisman.ramirez.ea:26:characterization}.
+
+\paragraph*{One column.}
+For each fixed $y$ the column $J_h(\cdot,y)$ has the law
+of $G_h(\cdot,y)$. Indeed take
+$f(x)=\max_i\{b_i-n|x-x_i|\}$ in~\eqref{E:mixture-slice-one}.
+By~\eqref{E:mixture-slice-strip} and continuity the output
+at $y$ tends to $\max_i\{b_i+K_h(x_i,y)\}$ as $n\to\infty$.
+The event that this last variable is nonpositive tests any
+finite list of upper bounds, by choosing the $b_i$. This is
+the argument of~\cite[Lemma~2.2]{groisman.ramirez.ea:26:characterization}.
+We shall use it for one column at a time.
+
+\paragraph*{One replacement.}
+For a dyadic $0<\eta<H$ use a mesh $r=2^{-n}$ dividing
+$H,\eta$. Replace steps of $J$ by steps of $G$, moving from
+the left up to $H-\eta$. At time $s$ already replaced set
+\[
+  f_i=R_i\star G_s,\qquad g_i=J_{H-s-r}(\cdot,y_i),\qquad
+  z_i=\max_x\{f_i(x)+g_i(x)\}.
+\]
+At $s=0$ take $f_i=R_i$. The steps on the two sides are
+independent of each other and of $R$. Condition on these
+outer data. In the middle use one fresh kernel for all $i$,
+giving
+\begin{equation}\label{E:mixture-slice-score}
+  Z_i(K)=\max_{x,y}\{f_i(x)+K_r(x,y)+g_i(y)\},\qquad K=G,J.
+\end{equation}
+The absolute heights $f_i(0)$ stay in this formula. For
+localization we may subtract them. Each pinned left pair
+has the law in~\eqref{E:mixture-two-rows}. Each $g_i$ has
+the law of one geometric column of duration $h=H-s-r\ge\eta$.
+
+Test the vector by a bounded twice continuously differentiable
+function with bounded first and second derivatives, multiplied
+by a bounded measurable function of $R$. Put
+\begin{equation}\label{E:mixture-slice-units}
+  \begin{aligned}
+    \rho&=r^{1/3},& L&=\log(e/\rho),& b&=p+30,\\
+    W&=L^{p+10},& A&=L^{p+20},&
+    d&=\rho^2 L^{2b},\qquad \epsilon=\rho L^{3b}.
+  \end{aligned}
+\end{equation}
+There are at most $H\rho^{-3}$ replacements. To make the
+sum of the errors tend to zero, each should cost $o(\rho^3)$.
+We shall pay at most $C\rho^4 L^C$ per replacement.
+Up to powers of $L$, one factor $\rho^2$ is the chance
+of a conflict and another is the second order error
+when a conflict occurs.
+Constants may depend on the list, $\eta$ and the test. They
+will be uniform in $s$ and all sufficiently small $r$.
+
+\subsection{Bounding the increments of one column}\label{S:mixture-one-column}
+
+For two bounds with independent halves see
+\cite[Lemma~47.2]{groisman.ramirez.ea:26:kpz} and
+\cite[Lemma~3.1]{groisman.ramirez.ea:26:characterization}.
+Represent $g_i(x)=G_h(x,y_i)$ independently of the left step
+and $R$, using just this marginal law. On the terminal line
+take the pair of Lemma~\ref{L:mixture-two-rows} with drifts
+$-A,+A$ and reflect the argument. Denote the resulting
+profiles of drifts $+A,-A$ by $P^+,P^-$ respectively,
+independent of the kernel. Set
+\[
+  T^\pm(x)=\max_y\{G_h(x,y)+P^\pm(y)\}.
+\]
+By~\eqref{E:mixture-queue-reverse} and~\eqref{E:mixture-two-rows},
+the pinned functions at $-x$ have the original pair law in
+the order $T^+,T^-$. Thus the increments of $T^\pm$ are
+Brownian with drift $\pm A$ in increasing $x$. At a fixed
+$z$, the increments of $T^+$ to the left are independent
+of those of $T^-$ to the right. The reflection interchanges
+the two halves in the observation after
+Lemma~\ref{L:mixture-two-rows}.
+
+Write $I=[-W-2,W+2]$. Except with probability $O(\rho^{20})$,
+at every $x\in I$ the maximizing sites for $T^+$ are above
+$y_i$ and those for $T^-$ are below $y_i$. To check this,
+cover $I$ with $O_\eta(W+1)$ intervals in
+\eqref{E:mixture-slice-strip} using $u=40L$. Bound Brownian
+deviations of the terminal profiles from their drift lines by
+$L^2(1+|y|)$ on the whole line, by the Gaussian maximal bound
+on successive intervals. For positive drift, $y\le y_i$
+then gives at most $C_i(A+L^2)+C_\eta L^p$. The choice
+$y=x+\delta Ah$ gives at least
+\[
+  (\delta-C\delta^2)A^2 h-A(W+2)-C_\eta L^p-L^2(3+W+\delta A),
+\]
+which is larger for small fixed $\delta>0$ and large $L$.
+For negative drift use $x-\delta Ah$.
+
+Apply~\eqref{E:mixture-queue-order} with the positive maximizer
+at $x$ and $y_i$ at $z$ for $x\le z$. Use the negative maximizer
+for $x\ge z$. On this event, for all $x,z\in I$,
+\begin{equation}\label{E:mixture-slice-column}
+  \begin{aligned}
+    T^+(x)-T^+(z)&\le g_i(x)-g_i(z) &&(x\le z),\\
+    T^-(x)-T^-(z)&\le g_i(x)-g_i(z) &&(x\ge z).
+  \end{aligned}
+\end{equation}
+Interchanging $x,z$ supplies the upper bounds.
+
+\subsection{Where two inputs could disagree}\label{S:mixture-slice-bounds}
+
+For the two restrictions on space compare
+\cite[Lemma~5.2]{groisman.ramirez.ea:26:characterization}.
+Write $\operatorname{osc}_a(f;I)$ for the supremum of absolute
+differences at distance at most $a$ in $I$. Require of the
+outer data, for every $i$,
+\begin{equation}\label{E:mixture-slice-outer}
+  \begin{aligned}
+    |f_i(x)-f_i(0)|&\le L^2(1+|x|),\\
+    g_i(x)&\le-c_0x^2+C_0L^p,\qquad |g_i(0)|\le C_0L^p,\\
+    \operatorname{osc}_{50d}(f_i;I)+
+    \operatorname{osc}_{50d}(g_i;I)&\le L^b\sqrt d .
+  \end{aligned}
+\end{equation}
+Only the actual $f_i,g_i$ enter the event. For small $c_0$
+and large $C_0$ it fails with probability $O(\rho^{15})$.
+Use~\eqref{E:mixture-slice-strip} at the single terminal and
+the Brownian bound above. For the modulus, cover $I$ by
+$O(1+W/d)$ intervals of length $100d$ with half overlap.
+For the respective Brownian motions of
+\eqref{E:mixture-two-rows} and~\eqref{E:mixture-slice-column}
+use the maximal bound there at level $L^b\sqrt d/10$. Even
+$100Ad=o(\sqrt d)$, so the sum of these failure probabilities
+is $O((1+W/d)\exp(-cL^{2b}))$.
+
+In the fresh interval require, for all $x,y$,
+\begin{equation}\label{E:mixture-slice-inside}
+  \begin{aligned}
+    K_r(x,y)&\le -c(x-y)^2/r+C\rho(L+\log(2+|y|))^p,\\
+    K_r(y,y)&\ge -C\rho(L+\log(2+|y|))^p .
+  \end{aligned}
+\end{equation}
+Either fresh law has conditional failure probability
+$O(\rho^{15})$. Cover each unit interval $[j,j+1]$ by
+$O(\rho^{-2})$ strips and use $u=40L+4\log(2+|j|)$.
+
+\begin{lemma}\label{L:mixture-slice-local}
+  On~\eqref{E:mixture-slice-outer} and~\eqref{E:mixture-slice-inside},
+  for each $i$ we have $|Z_i(K)-z_i|\le\epsilon$ and
+  we may restrict $y$ in~\eqref{E:mixture-slice-score} to
+  \begin{equation}\label{E:mixture-slice-wants}
+    D_i=\{y\in[-W,W]: f_i(y)+g_i(y)\ge z_i-3\epsilon\}.
+  \end{equation}
+  Let $F$ be continuous with increments on increasing intervals
+  between those of $f_1$ and $f_k$. For $|y|\le W$ the maximum
+  in $(F\star K_r)(y)$ is attained only at $|x-y|\le d$ and
+  its value differs from $F(y)$ by at most $\epsilon/2$.
+\end{lemma}
+
+\begin{proof}
+  Every maximizing $y$ in $z_i$ or $Z_i(K)$ lies in $[-W,W]$.
+  Indeed after subtracting $f_i(0)$ and maximizing the linear
+  error against the parabola in $x$, the upper bound for the
+  latter score at $y$ is
+  \[
+    L^2(1+|y|)+CrL^4-c_0y^2+C_0L^p
+    +C\rho(L+\log(2+|y|))^p.
+  \]
+  Compare with $x=y=0$. For $z_i$ omit both terms from the
+  fresh interval.
+
+  Fix $|y|\le W$. At distance $a=|x-y|>1$ the increment of
+  $F$ is bounded above by $CL^2(1+W+a)$, smaller than the
+  cost $ca^2/r$ even after the errors in
+  \eqref{E:mixture-slice-inside}. For $d\le a\le1$ subdivide.
+  The absolute increment is at most $(1+a/d)L^b\sqrt d$.
+  At $a=d$ the ratio of $d^2/r$ to $L^b\sqrt d$ is $L^{2b}$
+  and the quadratic cost thereafter grows faster than this
+  linear bound. Compare with $x=y$. At smaller distances
+  $L^b\sqrt d+C\rho L^p=o(\epsilon)$.
+  Apply this also to each $f_i$ by the ordering of the
+  increments after~\eqref{E:mixture-two-rows}. It gives
+  the restriction to $D_i$ and the claimed error. This
+  proves Lemma~\ref{L:mixture-slice-local}.
+\end{proof}
+
+\subsection{Three paths on one side and two on the other}\label{S:mixture-five-paths}
+
+Use the cells $[jd,(j+1)d]$ meeting $[-W-d,W+d]$. Say the
+requests at a cell of centre $z$ conflict if two sets
+$D_i,D_j$, $i<j$, come within $3d$ of $z$ and $f_j-f_i$
+is nonconstant on $[z-10d,z+10d]$. We shall use the
+near-maximum condition only for the lower profile. This
+is the count of Dauvergne and Zhang~\cite[Lemmas~4.2
+and~4.3]{dauvergne.zhang:24:characterization}, with the two
+comparisons of~\cite[Lemma~47.3]{groisman.ramirez.ea:26:kpz}
+and~\cite[Lemma~4.1]{groisman.ramirez.ea:26:characterization}.
+
+\begin{lemma}\label{L:mixture-slice-conflict}
+  With the units of~\eqref{E:mixture-slice-units},
+  \begin{equation}\label{E:mixture-slice-conflict}
+    \mathbb P\{\text{\eqref{E:mixture-slice-outer} holds
+    and some requests conflict}\}\le C\rho^2 L^C .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Three paths must stay ordered to the left of $z$ and
+  two to the right. Three ordered paths
+  cost the third power of the allowed discrepancy and
+  two cost the first.
+
+  Fix the cell and the two indices. Keep only conditions on
+  the pinned pair and on $g_i$. Use independent Brownian
+  motions $\widetilde B_1,\widetilde B_2$ of drifts $a_i,a_j$
+  and variance rate two. Up to constants, the pair is
+  \[
+    f_i=\widetilde B_1,\qquad
+    f_j=\widetilde B_1+
+    \sup_{v\le\cdot}(\widetilde B_2-\widetilde B_1)(v).
+  \]
+  Independently apply the coupling of
+  \eqref{E:mixture-slice-column} to $g_i$ alone. That comparison
+  and the modulus at distance $50d$ with bound $L^b\sqrt d$
+  for both motions fail with probability $O(\rho^{15})$.
+  In estimating the probability below we do not condition
+  the motions on these tests.
+
+  Since the running supremum changes, within $10d$ of $z$
+  there is a value of $\widetilde B_2-\widetilde B_1$ at least
+  as high as its entire past. It dominates all earlier values
+  to the left of $z$ up to the cost of the modulus, including
+  any intervening points up to $z$. Also the proximity of
+  $D_i$ gives $f_i(z)+g_i(z)\ge z_i-4\epsilon$.
+  Writing $\Delta_\pm X(t)=X(z\pm t)-X(z)$, we deduce for
+  every $0\le t\le A^{-2}$,
+  \begin{equation}\label{E:mixture-slice-order}
+    \begin{aligned}
+      \Delta_-\widetilde B_2(t)&\le\Delta_-\widetilde B_1(t)+C\epsilon,\\
+      \Delta_-\widetilde B_1(t)&\le-\Delta_-T^+(t)+C\epsilon,\\
+      \Delta_+\widetilde B_1(t)&\le-\Delta_+T^-(t)+C\epsilon .
+    \end{aligned}
+  \end{equation}
+  The last two bounds use~\eqref{E:mixture-slice-column}.
+  These are three ordered paths on the left and two on the
+  right, all five independent by the independence of the
+  halves proved there. Multiply by $A$ and use times $t/A^2$,
+  $0\le t\le1$. The drifts are now bounded and the permitted
+  discrepancy is $\delta=CA\epsilon$.
+
+  For $m=2,3$ paths the probability of this order up to
+  time one is at most $C\delta^{m(m-1)/2}$ when $0<\delta\le1$.
+  We derive the Brownian case of the formula of
+  \href{https://msp.org/pjm/1959/9-4/pjm-v9-n4-p13-s.pdf}{Karlin
+  and McGregor, Theorem~1}, used for three paths by Dauvergne
+  and Zhang~\cite[Lemma~4.3]{dauvergne.zhang:24:characterization}.
+  Start at $0,\delta,\ldots,(m-1)\delta$ to absorb the
+  discrepancy. With zero drifts the density at ordered
+  endpoints $w$ without collision is
+  \[
+    \det[p_1(w_j-(i-1)\delta)]_{i,j=1}^m,\qquad
+    p_1(x)=(4\pi)^{-1/2}e^{-x^2/4}.
+  \]
+  In the signed sum over permutations, at the first collision
+  swap the two futures. Colliding terms cancel by exchangeability.
+  A pair touching before time one has probability zero of
+  keeping its weak order thereafter. For bounded drifts $b_i$
+  the density is multiplied by
+  \[
+    \prod_i\exp\{b_i(w_i-(i-1)\delta)/2-b_i^2/4\}
+  \]
+  by the normal density ratio, since conditional bridges
+  are unchanged. Factor the zero-drift density into row
+  factors, column Gaussians and the Vandermonde determinant
+  in $\exp(\delta w_j/2)$. Each difference is at most
+  $C\delta(1+|w|)\exp(C|w|)$. Integration gives the bound.
+
+  Thus~\eqref{E:mixture-slice-order} costs at most $C\delta^4$.
+  Summing over the cells and the fixed number of pairs gives
+  \[
+    C(1+W/d)\big((A\epsilon)^4+\rho^{15}\big)\le C\rho^2L^C .
+  \]
+  This proves Lemma~\ref{L:mixture-slice-conflict}.
+\end{proof}
+
+\subsection{Joining the requests}\label{S:mixture-slice-join}
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-joint-slice}]
+  On~\eqref{E:mixture-slice-outer} with no conflict join
+  increments as in Dauvergne and Zhang~\cite[Section~3]{dauvergne.zhang:24:characterization}.
+  Compare the choice of highest drift in
+  \cite[Section~5.3]{groisman.ramirez.ea:26:characterization}
+  and~\cite[Section~48]{groisman.ramirez.ea:26:kpz}.
+
+  On each cell meeting the closed $d$-neighbourhood of
+  some $D_i$ copy the increments of $f_i$. All requests
+  there agree since the relevant sets come within $3d$
+  of the centre. Use $f_1$ on every other cell of the line.
+  Pin at zero and join at the boundaries. The profile $F$
+  so obtained is continuous, with at most linear growth.
+  Its increments lie between those of $f_1$ and $f_k$.
+  This is a measurable construction. Use the least requesting
+  index, testing a maximum on a fixed compact for each request.
+
+  For $y\in D_i$, $F-f_i$ is constant on $[y-d,y+d]$.
+  The constant can depend on $y$. Thus on the fresh event
+  \eqref{E:mixture-slice-inside}, by
+  Lemma~\ref{L:mixture-slice-local},
+  \begin{equation}\label{E:mixture-slice-copy}
+    Z_i(K)=\max_{y\in D_i}
+    \{(F\star K_r)(y)+f_i(y)-F(y)+g_i(y)\}.
+  \end{equation}
+  The right side is a measurable test of one output. For
+  example take the supremum over a countable dense set in
+  $[-W,W]$, using a strict inequality with the threshold
+  in~\eqref{E:mixture-slice-wants} lowered by $1/m$. Then
+  let $m\to\infty$ and use compactness. Given the outer data,
+  the right sides in~\eqref{E:mixture-slice-copy} have the
+  same joint law by~\eqref{E:mixture-slice-one}. The cost of
+  using them is $O(\rho^{15})$ for our bounded test.
+
+  \paragraph*{If two requests conflict.}
+  We use the cancellation of
+  \cite[Section~5.4]{groisman.ramirez.ea:26:characterization}
+  and~\cite[Section~48]{groisman.ramirez.ea:26:kpz}.
+  Still on~\eqref{E:mixture-slice-outer}, clip each difference
+  $Z_i(K)-z_i$ to $[-\epsilon,\epsilon]$, calling the result
+  $V_i(K)$. Adding these differences back to $z_i$ changes
+  nothing on~\eqref{E:mixture-slice-inside}. Given the outer
+  data, each $V_i(G)$ has the law of $V_i(J)$, by
+  \eqref{E:mixture-slice-one} with input $f_i$ and the
+  same terminal function $g_i$. Thus in
+  \[
+    \psi(z+V(K))=\psi(z)+
+    \sum_i\partial_i\psi(z)V_i(K)+O(\epsilon^2)
+  \]
+  the constant and every linear term cancel in conditional
+  expectation when we subtract. By~\eqref{E:mixture-slice-conflict}
+  the unconditional cost per replacement, including both
+  exceptional events and any bounded multiplier depending
+  on $R$, is at most
+  \[
+    C\rho^{15}+C\epsilon^2\rho^2 L^C\le C\rho^4L^{C'} .
+  \]
+  At most $\rho^{-3}$ replacements are needed. The sum
+  tends to zero. We have reached a single $G_{H-\eta}$
+  followed by an independent $J_\eta$, with the original
+  expectation of the test.
+
+  \paragraph*{The last step.}
+  As $\eta$ decreases to zero, replacing that last step by
+  an independent $G_\eta$ costs $o(1)$. Each incoming pinned
+  profile has a fixed Brownian law. Its increments are
+  continuous at $y_i$ with a tight linear bound on the
+  whole line. Use~\eqref{E:mixture-slice-strip} with
+  $u=\log^2(e/\eta)$ at $y_i$. The parabola excludes every
+  fixed distance with probability tending to one. The choice
+  $x=y_i$ bounds the loss, and the absolute incoming level
+  cancels. Thus either change in height tends to zero in
+  probability. The test is bounded and Lipschitz. Composition
+  and arbitrariness of the tests prove
+  Lemma~\ref{L:mixture-joint-slice}.
+\end{proof}

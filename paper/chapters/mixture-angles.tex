@@ -1,0 +1,410 @@
+\section{How far back must we draw the line?}\label{S:mixture-angle-proof}
+
+Start lines of the same slope
+at two different times on the same record. At the end, what
+keeps their increments close? We shall put both between lines
+of slightly different slopes. The two bounding lines need
+only the shorter of the two histories.
+
+Use either of the two clocks of Section~\ref{S:mixture-frame}.
+Allow zero mesh. In both cases use $u$ as the central slope.
+All the estimates below will be uniform on our compact sets.
+We use the following facts in a neighbourhood of $u$.
+\begin{enumerate}
+  \item The derivative is strictly increasing, satisfies
+    $|g'|<\lambda$ and is H\"older continuous of some
+    exponent $\xi>0$.
+  \item We have the passage bounds~\eqref{E:mixture-uniform-scores}
+    uniformly for slopes in the neighbourhood.
+\end{enumerate}
+These follow from Lemmas~\ref{L:mixture-derivative}
+and~\ref{L:mixture-uniform-scores}.
+The argument with shorter and shorter portions follows
+\emph{Ballistic deposition and the directed
+landscape}~\cite[Section~4]{ballistic-landscape:26:draft}.
+For the comparison of equilibrium gradients see also
+Groisman, Ram\'irez, Saglietti and Zaninovich~\cite[Theorem~A
+and Section~3]{groisman.ramirez.ea:26:kpz}.
+
+We prove Lemma~\ref{L:mixture-lines} at the end of this
+section. The case of an extreme supporting slope was settled
+in Lemma~\ref{L:mixture-no-corner}. For the slopes in the
+interior we follow the winning paths back from a line and
+construct the stationary profile $P^u$.
+Chapter~\ref{S:mixture-equilibria} uses both.
+Sections~\ref{S:mixture-vacancy}, \ref{S:mixture-implicit}
+and~\ref{S:mixture-finite} use the stationary profile, and
+Section~\ref{S:mixture-one} uses the extreme case. On the way
+we obtain Lemma~\ref{L:mixture-first-part} on the first part
+of a long search and Lemma~\ref{L:mixture-line-space} on two
+outputs of one line. We need them for the returns and contacts
+in Sections~\ref{S:mixture-return-aim}
+and~\ref{S:mixture-contacts}.
+
+A winner over time $t$ is chosen with the help of the whole
+record. Knowing where a winning path started at age $t$ does
+not tell us where it was at a much smaller age $l$. We
+therefore pass from $t$ to $l$ by halving the time. At each
+scale we first find good paths between prescribed ends. We
+then test all pieces of a path against lines of slightly
+different slopes. This shows that a piece of half the length
+has almost the velocity of the whole. The errors in these
+steps have a small sum. Once we know the velocity at age $l$,
+a path from a second output can join the first one there, and
+this compares the two heights. Finally, we start at two times
+from slope $u$ and put both gradients between those of the
+lines of slopes $u-\delta$ and $u+\delta$. On each bond the
+mean distance of the two gradients is at most $2\delta$ in the
+limit.
+
+For a velocity $w$ we write $f(w)$ for the best payment per
+unit time at this velocity. In the tests $r$ is an error per
+unit time, $b$ an allowed error in the velocity and $L$ a
+duration. In Lemma~\ref{L:mixture-first-part} the power $D$
+comes first, then $\omega$, and then the constants. At each
+scale we choose the change of slope $\delta$ from the allowed
+angle, and then $r$. In the last proof the time tends to
+infinity at a fixed $\delta$, and only then $\delta$ tends to
+zero.
+
+\subsection{A fixed input and a fixed output}\label{S:mixture-fix-input}
+
+Inside the image of the neighbourhood under $g'$ choose a
+closed interval $V$ with $d=g'(u)$ in its interior. For
+$w\in V$ put $g'(q)=w$ and $f(w)=g(q)-qw$. The supporting
+prices $q$ lie in a smaller compact interval. In particular
+$f$ is Lipschitz here. For $w,w'\in V$ the two minimizing
+prices bound the difference quotient of $f$ between their
+negatives. Hence $f'(w)=-q$ and the derivative is continuous.
+The interval $V$ can have a fixed radius about $d$ by compactness
+and strict increase. The inverse sending $w$ to $q$ is jointly
+continuous in the velocity and parameters, since the supporting
+price lies in a compact set and every subsequential limit gives
+the unique price at the limiting velocity. In particular
+$g(u)-uw-f(w)=o(|w-d|)$ uniformly as $w\to d$.
+
+\begin{lemma}\label{L:mixture-price-pair}
+  There are $C,c,D>0$ such that for $w=z/s\in V$, $z\in\Z$,
+  $0<r\le1$ and $s\ge C r^{-D}$,
+  \begin{equation}\label{E:mixture-price-pair}
+    \mathbb P\{Q_s(z,0)<s f(w)-Crs\}
+    \le C\exp(-c r^D s).
+  \end{equation}
+  A missing input counts as failure.
+\end{lemma}
+
+\begin{proof}
+  We may take $r$ sufficiently small, since decreasing a
+  larger $r$ to a fixed threshold suffices after adjustment
+  of constants. Let $m=\lceil r^{-6}\rceil$. Minimize
+  \[
+    m^{-1}\E F_m^v(0)-vw
+  \]
+  on a closed price interval with all the supporting prices
+  in its interior, still inside our neighbourhood. The
+  corresponding function $g(v)-vw$ is minimized at $q$,
+  with a uniform positive gap at the ends by compactness
+  and strict convexity. The deficit~\eqref{E:mixture-uniform-scores}
+  divided by $m$ is at most $Cr^2$. Thus a minimizing $v$
+  lies inside and the minimum is at least $f(w)-Cr^2$.
+
+  At this $v$ let $X_-$ and $X_+$ be the least and greatest
+  maximizing inputs. The left and right derivatives of
+  $\E F_m^v(0)$ are $\E X_-$ and $\E X_+$, by finite reach
+  and domination by depth. Use an independent coin to mix
+  their paths, with mean input $mw$. The mean payment
+  without price is at least $m(f(w)-Cr^2)$.
+
+  Follow $\lfloor(1-r)s/m\rfloor$ such choices backwards.
+  Their displacements and payments are independent as pairs
+  across intervals by freshness and translation. In units of
+  $m$ their absolute values have uniformly bounded exponential
+  moments at some positive argument, by Lemma~\ref{L:mixture-short}.
+  Take
+  $0<\delta<\tfrac14\min_{w\in V}(\lambda-|w|)$. Except with
+  probability $C\exp(-cr^2s/m)$ both sums differ from their
+  means by at most $\delta rs$. Indeed the centred exponential
+  moments are at most $1+C\theta^2$ for small $|\theta|$,
+  and we use $\theta=\pm c r$.
+
+  The remaining duration $a$ lies in $[rs,2rs]$ when $s$
+  is sufficiently large as in the statement. The remaining
+  displacement has magnitude at most $(\lambda-\delta)a$.
+  By the two reaches and the interval property as in
+  Lemma~\ref{L:mixture-meet} we can complete the path.
+  Indeed only spreads change the possible sites, and every
+  spread leaves a stay. The exponential estimate at
+  \eqref{E:mixture-four-reaches} applies also to the rates
+  of these spreads. Lemma~\ref{L:mixture-short} bounds the
+  loss by $Ca$ and the two tests together fail with probability
+  at most $C\exp(-ca)$. Since $f$ is
+  bounded on $V$, we have the required payment. An available
+  path with this payment remains available when the extra
+  coin tosses are forgotten. This proves
+  Lemma~\ref{L:mixture-price-pair}.
+\end{proof}
+
+\subsection{The beginning of a long search}\label{S:mixture-follow}
+
+Take a fixed output site $y$. At backward age $l$ write $z$
+for the displacement from $y$ and $Q$ for the payment up to
+that age. We need to allow the path to have been selected for
+a much longer search.
+
+\begin{lemma}\label{L:mixture-first-part}
+  Let $0<b\le1$, $0<\omega<1$ and $t\ge l\ge1$. On every
+  maximizing path to $y$ from a line of slope $u$ over
+  duration $t$,
+  \begin{equation}\label{E:mixture-first-part}
+    |z-ld|\le bl,\qquad |Q+uz-lg(u)|\le bl
+  \end{equation}
+  except for the union of events on scales $L=2^jl\le t$,
+  $j=0,1,\ldots$. The event at $L$ reads only the first
+  $\min(2L,t)$ units of the search and anchors within $CL$
+  of $y$. Its probability is at most
+  \begin{equation}\label{E:mixture-angle-error}
+    C(1+L)^C\exp(-cb^D L^{1-\omega}).
+  \end{equation}
+  The power $D$ can be fixed before $\omega$. The constants
+  $c,C$ can depend on $\omega$.
+\end{lemma}
+
+\begin{proof}
+  We first compare all paths in a single time interval with
+  the line at each of a range of prices. We then halve the
+  duration and compare the velocities of parent and child.
+
+  \paragraph*{Tests for one scale.}
+  On any interval $I$ in the time box of length at most
+  $2L$ we use the upper test
+  \begin{equation}\label{E:mixture-segment}
+    Q_I+v z_I\le |I|g(v)+CrL
+  \end{equation}
+  for payments and displacements from outputs within $C_0L$
+  of $y$. Use all $v$ in a compact neighbourhood of the
+  supporting prices, chosen inside the region of our two
+  hypotheses. For $L/2\le |I|\le 2L$ use also the reverse
+  bound with $-CrL$ on the free maximum at that price and
+  \begin{equation}\label{E:mixture-segment-lower}
+    Q_I^{\max}\ge |I| f(z_I/|I|)-CrL
+  \end{equation}
+  for the best payment at prescribed ends of velocity in $V$.
+  The probability of any failure is at most
+  \[
+    C(1+L)^C\exp(-cr^{D_0}L)\qquad(0<r\le1).
+  \]
+
+  Indeed one need only prove this when $L\ge C r^{-D_0}$,
+  by increasing the leading constant. Use integer cuts
+  together with the two ends of the time box. Use a mesh
+  of prices of spacing at most $r$ and size at most $C/r$.
+  The bounds~\eqref{E:mixture-uniform-scores}, with
+  Lemma~\ref{L:mixture-short} for intervals shorter than
+  one, give the free tests at these choices. For the prescribed
+  ends use Lemma~\ref{L:mixture-price-pair}, enlarging $V$
+  slightly first. There are only polynomially many tests.
+  Depth at most $C_1L$ on the full box from all the tested
+  outputs costs a further $C\exp(-cL)$. A shorter path
+  extends by stays. Use depth to interpolate prices and the
+  Lipschitz bounds on $g$ and $f$ to adjust the costs.
+
+  More precisely, round time outwards in the upper test and
+  inwards in the lower tests. Stays on the added time
+  leave displacement unchanged. The additive charge may be
+  negative. On every unit extension allow a loss $rL$,
+  simultaneously on all sites of the box. By the exponential
+  martingale bound of Lemma~\ref{L:mixture-short} this costs
+  at most $C(1+L)^C e^{-c rL}$. One
+  may include a decision in either piece, cutting on its
+  ordinary input or output side. The new duration in the
+  lower test differs by at most two, so the enlarged velocity
+  interval suffices. The depth test can stop on exit from
+  a box of radius $(C_0+4C_1+4)L$, counting an exit as
+  failure. It uses the four extra sites for possible anchors.
+  Choose $C_0$ large enough also to contain the visits of
+  every path from $y$ within the tested time, by a separate
+  depth bound from $y$. Thus all the tests are local.
+
+  \paragraph*{One step down.}
+  For a free winner of duration $s\in[L,2L]$,
+  \eqref{E:mixture-segment} at $u\pm\delta$ and the lower
+  free test at $u$ give
+  \[
+    |z/s-d|\le C(\delta^\xi+r/\delta).
+  \]
+  For a maximizing piece with prescribed ends of velocity
+  $w\in V$ and duration $s\in[L,2L]$, take a subpiece of
+  duration $s'\ge L/2$ and displacement $z'$. The same
+  estimate holds in the form
+  \begin{equation}\label{E:mixture-parent-angle}
+    |z'/s'-w|\le C(\delta^\xi+r/\delta).
+  \end{equation}
+  Indeed choose $q$ with $g'(q)=w$. Test at $q$ on both
+  outside pieces and $q\pm\delta$ on the subpiece.
+  Subtract~\eqref{E:mixture-segment-lower} for the full
+  piece. The full price $q$ cancels and we get
+  \[
+    \pm\delta(z'-s'w)\le
+    s'\big(g(q\pm\delta)-g(q)\mp\delta w\big)+CrL .
+  \]
+  Use the H\"older bound to obtain~\eqref{E:mixture-parent-angle}.
+
+  \paragraph*{All the way down.}
+  Take the nested durations $l,2l,4l,\ldots$ up to $t$ and
+  append $t$ if necessary. Each initial portion in backward
+  order maximizes at its actual ends, since a better route
+  could replace it. First fix $D_1\ge D_0(1+1/\xi)$.
+  Given $\omega$ we choose $c_0$ last. At scale $L=2^jl$ take
+  \[
+    \epsilon_j=c_0 b\,2^{-j\omega/D_1},\qquad
+    \delta=(\epsilon_j/C_2)^{1/\xi},\qquad r=c_2\epsilon_j\delta .
+  \]
+  Choose $C_2$ large and $c_2$ small. Then each angle error
+  is at most $\epsilon_j$. Take $c_0$ so small that twice
+  the sum
+  of these errors keeps the velocities in $V$ and within
+  a sufficiently small multiple of $b$ of $d$. Begin at $t$
+  with the free test. Descend using~\eqref{E:mixture-parent-angle}
+  with parent of duration $\min(2L,t)$ and child of duration
+  $L$. At $l$ the upper test at $u$ and the lower test at the
+  chosen ends also give the payment bound, since $f(d)+ud=g(u)$
+  and $f$ is Lipschitz on $V$. Finally
+  $r^{D_0}L\ge c b^{D_1}L2^{-j\omega}\ge c b^{D_1}L^{1-\omega}$.
+  This proves Lemma~\ref{L:mixture-first-part}.
+\end{proof}
+
+Two versions of this test will be useful. It holds for all
+starting cuts of the backward search in an interval of length
+$C l$ with fixed end time. Enlarge each time box by that
+length, taking all subintervals in the tests above. A new
+first or last decision uses one of the two ordinary cuts.
+It holds also for paths within $H\ge0$ of the free maximum
+if $l\ge C((1+H)/b)^C$. Indeed a replacement of a subpath
+can improve the payment by at most $H$. Add $H$ to the
+parent allowance. The quantity $r L$ at the smallest scale
+can be made at least $H$ and increases on all further
+doublings. For both versions the constants may change.
+
+
+\subsection{A line on the common past}\label{S:mixture-trap-lines}
+
+Write $H_t^u(y)=F_t^u(y)+uy$. We first compare two heights
+on the same line experiment, at the same age.
+
+\begin{lemma}\label{L:mixture-line-space}
+  For any fixed $\epsilon>0$, uniformly in $t\ge0$, $j\in\Z$
+  and $r\ge1$,
+  \begin{equation}\label{E:mixture-line-space}
+    \mathbb P\{|H_t^u(j)-H_t^u(0)-uj|>\epsilon|j|+r\}
+    \le C\exp(-c(|j|+r)^\eta)
+  \end{equation}
+  for some $c,C,\eta>0$.
+\end{lemma}
+
+\begin{proof}
+  Take $a=\min(\epsilon,1)$ and $l=A(|j|+r)$ for a large
+  constant $A$. For $t\le l$ compare both detrended heights
+  to the same mean by~\eqref{E:mixture-uniform-scores},
+  using Lemma~\ref{L:mixture-short} for $t<1$. Otherwise read
+  a winner back from zero up to age $l$. It has displacement
+  $z$ as in~\eqref{E:mixture-first-part}. Join to that site
+  from $j$ over the same interval in backward order.
+  The new displacement divided by $l$ is
+  $w=(z-j)/l$. Choose $A$ large and then $b>0$ small so
+  that $|w-d|\le b+1/A$ ensures
+  \[
+    w\in V,\qquad 0\le g(u)-uw-f(w)\le a/(4A).
+  \]
+  This is possible since $f'(d)=-u$. Choose $b\le a/(4A)$
+  and use~\eqref{E:mixture-price-pair} with payment error at
+  most $al/(4A)$, taking the union over all $O(l)$ possible
+  values of $z$ in the test. On success follow the old path
+  from that cut onwards. The detrended score lost is at
+  most $3al/(4A)$. Interchange the two outputs. The two
+  failure probabilities have the required bound after summing
+  \eqref{E:mixture-angle-error}, for example at $\omega=1/2$.
+  All tests are local as in Lemma~\ref{L:mixture-first-part},
+  starting at scale $l$. For $t\le l$ include a test of depth
+  at most $Cl$.
+
+  For a bound $CR$ on the oscillation within $R$ sites,
+  $R\ge1$, the first test may start at $R$ itself. For
+  $t>R$ divide the spatial interval into a bounded number
+  of pieces of diameter at most $\rho R$, where $\rho>0$
+  is small compared to the velocity margin. Follow the
+  winner back for time $R$ using tolerance $\rho$, join
+  from the other site and charge $CR$ for both payments
+  by Lemma~\ref{L:mixture-short}. For $t\le R$ that lemma
+  suffices directly. Sum over the pieces and the possible
+  sites. The tests at scale $2^jR$ read at most $2^{j+1}R$
+  units of time. We can charge each to this larger scale
+  with the same exponential bound up to constants and a
+  polynomial factor. This proves Lemma~\ref{L:mixture-line-space}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-lines}]
+  The extreme supporting slopes were settled in
+  Lemma~\ref{L:mixture-no-corner}. For the assertions in
+  the interior we prove the same statements on the interaction
+  clock as in physical units.
+  Taking $b$ fixed in Lemma~\ref{L:mixture-first-part} and
+  summing its errors gives~\eqref{E:mixture-line-direction}.
+  It remains to pass from the lines to the stationary profile.
+
+  Start the line of slope $u$ at time $-t$ and read its
+  gradient at bond $(0,1)$ at time zero. Denote this random
+  variable by $G_t$. For $s\ge t$ let $G_s$ refer to the
+  longer run on the same past. Start two more lines at $-t$
+  of slopes $u-\delta,u+\delta$, still in our neighbourhood,
+  with output gradients $B_-,B_+$. For fixed $\delta>0$,
+  \begin{equation}\label{E:mixture-three-lines}
+    \inf_{s\ge t}\mathbb P
+    \{G_t,G_s\in[B_-,B_+]\}\longrightarrow1 .
+  \end{equation}
+
+  To see the upper bound, take a path to zero from the upper
+  line and paths to one in both runs at slope $u$. At age $t$
+  the former is further right than either of the others,
+  except at a cost tending to zero uniformly in $s$, since
+  $g'(u+\delta)>g'(u)$. Use~\eqref{E:mixture-line-direction}
+  also for the initial $t$ units of the longer search.
+  Exchange the output ends on the common interval by
+  Section~\ref{S:mixture-trap}. Each input retains its own
+  earlier history. The two optimal heights for the exchanged
+  assignments sum to at least the original sum. This gives
+  $G_t\le B_+$ and $G_s\le B_+$. Use the lower line to one and the other
+  paths to zero for the reverse comparison.
+
+  Lemma~\ref{L:mixture-line-space} gives uniformly bounded
+  second moments of all four gradients at fixed $\delta$.
+  On the event in~\eqref{E:mixture-three-lines} the difference
+  $|G_t-G_s|$ is at most $B_+-B_-$. By translation of the
+  detrended heights the mean of this last difference is
+  $2\delta$. By Cauchy--Schwarz on the exceptional event,
+  \[
+    \limsup_{t\to\infty}\ \sup_{s\ge t}\E|G_t-G_s|
+    \le 2\delta .
+  \]
+  Let $\delta$ decrease to zero. Thus the gradients converge
+  in first mean on each fixed bond to a field of mean $u$
+  on the common past. This constructs $P^u$ pinned at zero.
+  Equation~\eqref{E:mixture-line-space} passes to this limit
+  on the open event of strict excess and gives
+  \eqref{E:mixture-line-profile}.
+
+  For fixed $s>0$ evolve the limiting gradients on a fresh
+  interval of length $s$. For a pinned input only the sites
+  in a finite random interval matter. Their heights converge
+  in first mean, also for the maximum absolute error on that
+  interval, by summing the bond errors and using independence
+  and the finite mean reach. The update by maxima cannot
+  increase this error. Hence the limit is invariant and the
+  expected gain at zero is the limit of
+  \[
+    m(t+s)-m(t),\qquad m(t)=\E F_t^u(0).
+  \]
+  Averaging over $t\in[0,H]$ and using
+  $m(t)/t\to g(u)$ gives $sg(u)$. Translation gives
+  the same gain at every site. This proves
+  Lemma~\ref{L:mixture-lines}.
+\end{proof}

@@ -1,0 +1,216 @@
+\section{Two measurements of one path}\label{S:mixture-frame}
+
+An experiment with a line as the initial surface lets a path
+choose its starting point. How much of its score must we give
+up to make it start where we want? There is an advantage in
+asking the question for a whole interval of slopes. We can
+rotate the line until the required displacement is typical.
+
+We give the estimates in two sets of units.
+\begin{itemize}
+  \item In physical time, use~\eqref{E:mixture-jar} and take the
+    law and slope in a compact subset of~\eqref{E:mixture-interior}.
+  \item On the interaction clock, use~\eqref{E:mixture-interaction}.
+    Write $g=g_h$ and $\lambda=\lambda_\nu$. Allow a line
+    of slope $q$ in these units. Take a compact subset of
+    \begin{equation}\label{E:mixture-frame-interior}
+      \left\{(h,\mu,\nu,q):0\le h\le1,\quad
+      \max_{\pm}g(q\pm z)<g(q)+\lambda z
+      \text{ for some }z>0\right\}.
+    \end{equation}
+    A bound for positive $h$ on this set has to hold with
+    the same constants all the way down to zero.
+\end{itemize}
+Write $q$ for the price per site in both cases. We may enlarge
+the compact sets a little before starting. A uniform assertion
+at nearby slopes uses this convention.
+
+We prove one lemma here and state another.
+Lemma~\ref{L:mixture-short} bounds the cost and the
+displacement of a path on every short interval, and we use it
+from Section~\ref{S:mixture-power} on.
+Lemma~\ref{L:mixture-free} gives the height scale $B_t$ and
+the bounds for a path that may choose its input. We finish its
+proof in Section~\ref{S:mixture-implicit}. None of the proofs
+before that point use it. From Section~\ref{S:mixture-joins}
+on it is our starting point.
+
+The bound in Lemma~\ref{L:mixture-short} has to hold for all
+paths and all cuts at once, with the same constants at every
+mesh. On the interaction clock the number of additive pieces
+per unit time grows without bound as $h$ decreases, so we
+cannot pay for them one by one. We first bound their centred
+sum at one site over a unit of time. We then count the lists
+of spreads that a path can follow. A spread is an arrival at
+which a path may change its site. An exponential bound summed
+over these lists treats the paths between integer times. For
+any other interval we wait at its two end sites until the
+neighbouring integer times. At the end the two extreme reaches
+of the search show which pairs of sites can be joined.
+
+In the next display $d$ is a velocity, $Z$ a displacement in
+the frame moving at this velocity and $C(\pi)$ a cost. A
+positive cost means that the path, with the price of its input
+included, earns less than the speed $v$ would give. The units
+$B_t$, $W_t$ and $u_t$ measure height, distance and velocity
+for a duration $t$. For an even speed and $q=0$ this $B_t$ is
+the one in~\eqref{E:mixture-inverse}. In
+Lemma~\ref{L:mixture-short} we fix $C_0$, $\eta$ and the
+bounds on prices and rates before we choose $c$ and $C$.
+
+\paragraph*{The cost of an interval.}
+For input $i$ at time $a$, output $j$ at time $a+s$, let
+$Q$ be the payment of a path. Include the additive centring
+when using the interaction clock. When the speed and
+its derivative are available we use
+\begin{equation}\label{E:mixture-frame-cost}
+  \begin{aligned}
+    v&=g(q), & d&=g'(q), & X(i,a)&=i+da,\\
+    Z&=i-j-ds, & R&=Q+q(i-j)-sv, & C(\pi)&=-R .
+  \end{aligned}
+\end{equation}
+Thus $Z$ is initial minus final position in the $X$ coordinate.
+The same definitions apply to a subpath. Each arrival belongs
+to one time interval at a cut. A cut immediately before or
+after a whole arrival will be called an ordinary cut. On
+a deterministic time slice the choice agrees almost surely.
+With the two cuts at a random arrival we can include or
+exclude it. Costs and displacements add under concatenation.
+Write
+\[
+  F_s^q(j)=\max_{i,\pi}\{Q+q(i-j)\}.
+\]
+The interval is understood when omitted. For the dual use
+\begin{equation}\label{E:mixture-frame-scale}
+  \begin{aligned}
+    \kappa_q(p)&=g(q+p)-g(q)-dp,\qquad
+    K_q(p)=\max_\pm\kappa_q(\pm p),\\
+    t K_q(1/B_t)&=B_t,\qquad W_t=B_t^2,\qquad u_t=W_t/t .
+  \end{aligned}
+\end{equation}
+Subscripts on $B,W,u$ denote durations. We write $B_t(q)$
+when changing slope. The first letter of $u_t$ stands for
+a velocity.
+
+\paragraph*{What one must first know about the free input.}
+In the next estimates we separate the two powers of time.
+Only much later will we know that both can be chosen to
+be $1/3$. Denote by $\gamma_q$ the measure of increments
+of the derivative $g'$ near $q$.
+
+\begin{lemma}[Free inputs in both frames]\label{L:mixture-free}
+  The speed exists, is continuously differentiable and strictly
+  convex in slope locally in these ranges. There is a uniform
+  positive gap between $|d|$ and $\lambda$. For large $t$
+  the scale in~\eqref{E:mixture-frame-scale} exists uniquely
+  and grows continuously to infinity. On the interaction
+  clock at every mesh $0\le h\le1$, and in physical time, for
+  $t\ge s\ge t_0$ and some $0<\alpha_0\le\beta_0<1/2$,
+  \begin{equation}\label{E:mixture-frame-powers}
+    c(t/s)^{\alpha_0}\le B_t/B_s\le C(t/s)^{\beta_0},
+    \qquad B_t/B_s\le(t/s)^{1/2}.
+  \end{equation}
+  For small $r>0$, uniformly,
+  \begin{equation}\label{E:mixture-frame-doubling}
+    \begin{gathered}
+      \kappa_q(r)\asymp\kappa_q(-r)\asymp K_q(2r)
+      \asymp r\gamma_q([q-r,q+r]),\\
+      K_q(2r)\ge 2(1+c)K_q(r).
+    \end{gathered}
+  \end{equation}
+  Take a fixed final time, $J$ of length at most $2W_t$,
+  $Y\ge1$ and $0\le l\le t$. Then
+  \begin{equation}\label{E:mixture-frame-free}
+    \begin{aligned}
+      \mathbb P\left\{
+      \sup_{\substack{0\le s\le t,\ j\in J\\i,\pi}}
+      (R+|Z|/(2B_t))>YB_t\right\}&\le Ce^{-cY},\\
+      \mathbb P\{lv-F_l^q(0)>YB_t\}&\le Ce^{-cY}.
+    \end{aligned}
+  \end{equation}
+  For each sign one can choose a path of duration $t$ from a
+  prescribed output backwards, using that interval and an
+  independent uniform variable, with
+  \begin{equation}\label{E:mixture-frame-excursion}
+    \pm\E Z\ge cW_t,\qquad
+    \E\exp\{c(|Z|/W_t+R_-/B_t)\}\le C .
+  \end{equation}
+\end{lemma}
+
+At a scale below $t_0$, in error allowances only, read $B_t$
+and $W_t$ as their values at $t_0$. We first explain how to use
+Lemma~\ref{L:mixture-free}. The estimate of movement on
+short intervals used with it is elementary.
+
+\begin{lemma}[Short intervals]\label{L:mixture-short}
+  In~\eqref{E:mixture-frame-cost} take any bounded prices $q$,
+  any bounded centring rates $v$ and any velocities $d$
+  with $|d|\le\lambda$. In a time interval of length at most $C_0 L$, $L\ge1$,
+  allow either end of a path to be any of at most $C_0L^{C_0}$
+  prescribed sites. Except with probability $Ce^{-Y}$, $Y\ge1$,
+  every subinterval of length $s$ and every such path satisfy
+  \begin{equation}\label{E:mixture-short-price}
+    |C(\pi)|+|Z|\le C(s+Y+\log(2+L)).
+  \end{equation}
+  If $|d|+3\eta\le\lambda$, two fixed ends with
+  $|Z|\le2\eta s$ can be joined except with probability
+  $Ce^{-cs}$. The constants may depend on $C_0,\eta$ and
+  the bounds on $q,v$.
+\end{lemma}
+
+This lets us start before Lemma~\ref{L:mixture-free}.
+The estimate requires neither the secant test nor a
+derivative of $g$.
+
+\begin{proof}
+  By a spread we mean an operation that can change the
+  site. It has rate at most one at each anchor. Given the
+  spreads, along a specified site path the centred additive
+  noise on disjoint time intervals has independent increments.
+  In physical time we can subtract its deterministic mean
+  for this calculation and restore it at cost at most $4s$.
+  On the interaction clock its logarithmic moment generating
+  function per unit time is
+  \[
+    (1-h^2)h^{-2}\E_\mu(e^{\theta h A}-1-\theta h A)
+    \le C\theta^2,\qquad |\theta|\le1.
+  \]
+  The same bound at zero mesh follows from the Brownian
+  variance rate. At a site the positive and negative maxima
+  on a unit interval consequently have tail $Ce^{-cz}$ at
+  level $z$ by the exponential martingale inequality.
+
+  At fixed integer times the expected number of possible
+  records with $k$ spreads from one end, in either direction,
+  is at most $(24s)^k/k!$ by ordered integration. We also
+  count records that ignore some arrivals, so that one count
+  serves every shorter interval. Each
+  displacement and each payment at a spread is bounded by
+  four in absolute value. Exponential Markov on the additive
+  term and summation with a factor $e^{Ck}$ give probability
+  $Ce^{-c(s+z)}$ of any violation of $C(s+z)$ for the
+  absolute cost or displacement. The same argument bounds
+  the depth.
+
+  To handle variable ends, extend to the neighbouring
+  integer times by staying at the two actual sites. For the
+  depth alone the ordered integration on the outer interval
+  works for all cuts at once. The other site is thus within
+  $C(L+Y)$ of one of the prescribed sites, outside the
+  stated exception. On these extra sites use the same depth
+  estimate on unit intervals and the two additive maxima.
+  There are only polynomially many tests in $L+Y$ including
+  the integer time pairs. Taking $z=C'(Y+\log(2+L))$
+  covers the union and permits removal of both stays.
+  This proves~\eqref{E:mixture-short-price}, on both sides
+  of each arrival.
+
+  In the search backwards the possible inputs form an
+  interval by Lemma~\ref{L:mixture-meet}. Its extreme
+  positions relative to the output have respective means
+  $\pm\lambda s$. The same argument works on the interaction
+  clock since additive arrivals leave the interval unchanged.
+  The two compound Poisson bounds at distance $\eta s$ from
+  their means give the last assertion. This proves
+  Lemma~\ref{L:mixture-short}.
+\end{proof}

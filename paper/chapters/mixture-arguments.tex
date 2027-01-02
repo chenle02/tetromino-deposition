@@ -1,0 +1,1566 @@
+\section{Where the exponent comes from}\label{S:mixture-method}
+
+For now let $B_t$ stand for the size of a typical height
+fluctuation. We define it precisely in~\eqref{E:mixture-inverse}.
+We want to see why $B_t^3$ should be of order $t$. The link
+is the response $R_t$ to a tilt. A comparison with a Gaussian
+walk will put $R_t$ on the scale $B_t^3$. Splitting an interval
+of length $2t$ in two will show that $R_{2t}$ is close enough
+to $2R_t$ to put $R_t$ on the scale $t$. We make this argument
+in Section~\ref{S:mixture-cube}.
+
+To reach the walk we need to compare the histories of columns
+at different distances from one another. We shall do this by
+opening a gap between two sets of paths. First we check why,
+under either reflection hypothesis, we can study fluctuations
+about the flat slope without a drift to one side.
+
+\subsection{Turning a path round}\label{S:mixture-reversal}
+
+Penrose~\cite[arXiv version~1, Theorem~2.3 and its proof in
+Section~4]{penrose:08:growth}
+reads deposition backwards, reversing displacements, to
+obtain a duality at a fixed time. Here a single arrival
+can change several columns. We have to choose the points
+of contact again.
+
+\begin{lemma}\label{L:mixture-reversal}
+  For the contact rule common to all the pieces in
+  Proposition~\ref{P:mixture-turn}, reverse a slab of arrivals
+  in time, turning every piece upside down in its own bounding
+  box. Write $Q'_t$ for passage in this new slab. With $e=0$
+  for S and $e=1$ for E,
+  \begin{equation}\label{E:mixture-reversal}
+    Q_t(x,y)\le\max_{|i-x|\le e}\{Q'_t(y,i)-|i-x|\}.
+  \end{equation}
+  On every subinterval between arrivals the reversed path can
+  keep within $e$ of the old path and lose at most $e$ in payment.
+\end{lemma}
+
+\begin{proof}
+  A path may use the edge of a column to enter a piece. On
+  turning the piece over we must pay for an edge again, but
+  the charge may now fall on the adjacent piece in the list.
+  We keep track of which piece pays.
+
+  Take a path from $x$ to $y$. Call an arrival active if it
+  updates the column in which the path leaves the piece. This
+  includes a stay in such a column. Number the active arrivals
+  in chronological order. Write $y_0=x$, $y_j$ for the column
+  on leaving arrival $j$, and $l_j$ for the column of the
+  bottom cell through which it takes support. All these are
+  absolute column indices. By~\eqref{E:mixture-jar} the
+  distance charged and the payment are
+  \[
+    \delta_j=|l_j-y_{j-1}|\le e,\qquad
+    1+T^j_{y_j}-B^j_{l_j}-\delta_j.
+  \]
+  Suppose there are $m$ active arrivals. If $m=0$ the path
+  simply stays. Otherwise put $l_{m+1}=y_m=y$ and
+  $\delta_{m+1}=0$. For $1\le j\le m$ the two ways through piece $j$ are
+  \[
+    \begin{array}{rccc}
+      &\text{enter at}&\text{contact through}&\text{leave at}\\
+      \text{original}&y_{j-1}&l_j&y_j\\
+      \text{reversed}&l_{j+1}&y_j&l_j .
+    \end{array}
+  \]
+  Indeed, in reverse order we arrive from piece $j+1$ at
+  $l_{j+1}$. We can take contact through $y_j$ because
+  $|l_{j+1}-y_j|=\delta_{j+1}\le e$ under the common rule.
+  The old top at $y_j$ is now the bottom there, and the old
+  bottom at $l_j$ is now the top.
+  If the bounding box has height $h_j$, the payment is at least
+  \[
+    1+(h_j-1-B^j_{l_j})-(h_j-1-T^j_{y_j})-\delta_{j+1}
+    =1+T^j_{y_j}-B^j_{l_j}-\delta_{j+1}.
+  \]
+  Between successive active arrivals the old path waits at
+  $y_j$ and the reversed one at $l_{j+1}$, at distance at
+  most $e$. The latter may encounter extra arrivals in its
+  column. It can stay through each for a nonnegative payment.
+  Take any interval with neither endpoint at an arrival.
+  If it contains no active arrival, there is no loss. If its
+  active arrivals are $r,\ldots,s$, the change in payment is
+  at least
+  \[
+    \sum_{j=r}^s(\delta_j-\delta_{j+1})
+    =\delta_r-\delta_{s+1}\ge-e .
+  \]
+  On the whole path the gain is at least
+  $\delta_1=|l_1-x|$, since $\delta_{m+1}=0$. The reversed
+  path ends at $l_1$, within $e$ of $x$. Taking the maximum
+  over the original paths proves Lemma~\ref{L:mixture-reversal}.
+\end{proof}
+
+The reversed record has the original law under the hypotheses
+of Proposition~\ref{P:mixture-turn}. To compare the speeds,
+add $ux$ in~\eqref{E:mixture-reversal} and take $y=0$. Since
+$|i-x|\le1$, we obtain
+\[
+  H_t^u(0)=\max_x\{Q_t(x,0)+ux\}
+  \le |u|+\max_i\{Q'_t(0,i)+ui\}.
+\]
+The last maximum starts at zero. Its $+ui$ is the term
+$-(-u)i$ in the outgoing formula~\eqref{E:velocity-formula}
+at slope $-u$. Dividing by $t$ and passing to the limit gives
+$g(u)\le g(-u)$, and changing the sign of $u$ gives equality.
+In Proposition~\ref{P:mixture-reflect} the anchor change
+$a\mapsto-a-w+1$ for each mark gives equality even in law
+for the two heights at zero.
+
+Why impose a common rule in Lemma~\ref{L:mixture-reversal}?
+If the next contact came from a neighbour, the present
+reversed step must admit contact from a neighbour. A supported
+piece need not do so. The two mixtures of~\eqref{E:mixture-pair}
+use the left-right symmetry.
+
+\subsection{The clock left over}\label{S:mixture-spare}
+
+Return to the two mixtures in~\eqref{E:mixture-pair}.
+First compare the heights of columns zero and one in a flat
+pile at time $t$. What happens to the mean square of their
+difference if we compare zero with two instead? We move
+the second column by one site. To see what this costs we
+will let the two columns compete, giving the second an extra
+$b$ rows. Varying $b$ will recover the square of the difference.
+In the proof of Lemma~\ref{L:mixture-gap} we shall see how,
+for a difference $x$, the corrected gain as a function of the
+price traces a triangle of area $x^2/2$.
+
+Scott Armstrong~\cite[Sections~3--5 and Theorem~22.1]{armstrong:26:fluctuations}
+and the two-source manuscript~\cite[Sections~2, 5 and~7]{fpp-fluctuations:26:two-sources}
+compare two sources by varying one of their prices.
+For a fully sticky cell the draft directed by James
+Stephens~\cite[Sections~25 and~26]{ballistic-kpz:26:draft}
+opens a gap of one site and compares the gain with a first
+meeting. To see what a wide piece changes, we give the
+calculation.
+
+\paragraph*{The two sides of the competition.}
+Read the record backwards from time $t$. Allow the search to
+start from any column in two finite nonempty lists $A,B$ with
+$\max A<\min B$. These starts are the outputs in the notation
+$Q_t(i,j)$, so they specify $j$, leaving $i$ free. Each start
+carries an arbitrary real offer to add to the path payment.
+Let $M_A,M_B$ be the best totals on the respective lists.
+The example uses $A=\{0\}$ and $B=\{1\}$ with both offers
+zero. Moving the right list one place to the right takes all
+its offers with it.
+
+At price $b\in\mathbb R$ add $b$ to all the offers on the
+right. The best total is $\max(M_A,M_B+b)$. Stop the
+backward search at age $r$, after reading $r$ of the $t$
+time units. Write $D_i^A,D_i^B$ for the best totals from
+the two lists to site $i$ so far, including the original
+offers but before adding the price. An unreachable site
+has score $-\infty$. To continue the competition we need
+only the best score
+\[
+  f_i=\max(D_i^A,D_i^B+b)
+\]
+and a label telling us which side won. The left wins a
+finite tie. At the start we label every site at or to the left
+of $\max A$ ``left'' and every other site ``right''.
+A site with no finite score keeps its label until a path
+reaches it.
+
+These labels always have a single boundary. To see why,
+read~\eqref{E:mixture-pair} backwards. An upright bar at
+$z$ sends $f_z+4$ to $z$ and offers $f_z+3$ to each neighbour.
+A neighbour can keep its old score, so only a site immediately
+beside the sender can change to its label. A rectangle takes
+the best finite score on its interval, adds $d$ and gives the
+entire interval the winner's label. If there is no finite
+score nothing changes. In either case the sites taking the winner's
+label form an interval containing a site that already had
+that label. The boundary can move but cannot split.
+
+\paragraph*{Opening one site.}
+Write $k$ for the last left label. Keep every left site fixed
+and move every right site one place to the right. The vacant
+site is always $k+1$. The resulting scores are
+\[
+  \widehat f_{k+1}=-\infty,\qquad
+  \widehat f_{i+\mathbf1_{\{i>k\}}}=f_i.
+\]
+We want to compare an arrival before this move with one
+after it. If the winning input is on the left, keep the
+anchor fixed. If it is on the right, move the anchor one
+place to the right as well. With no finite input we use
+the label of the anchor.
+
+Suppose only sites $0,1$ have finite scores, $f_0=0$ on
+the left and $f_1=b$ on the right, with $0<b<1$. The
+vacancy opens at $1$ and the score $b$ moves to $2$.
+The square at $0$ saw both scores and took $b$, so its
+partner has anchor~$1$. The two
+pictures on the right show different clocks after the move.
+The dashed box marks the vacancy.
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.78cm,ink,font=\small]
+  \node[anchor=east] at (-.78,.47) {Score};
+  \node[anchor=east] at (-.78,-.43) {Site};
+  \foreach \dx/\name/\anchorx in {0/Before/0,4/Partner/1,8/Spare/0}{
+  \begin{scope}[xshift=\dx*.78cm]
+    \node[text height=1.7ex,text depth=.4ex] at (1,3.48) {\name};
+    \foreach \x in {0,1,2}{
+    \node at (\x,-.43) {$\x$};
+    }
+    \draw[ink!60] (-.5,0)--(2.5,0);
+    \node at (0,.47) {$0$};
+    \ifnum\dx=0
+    \node at (1,.47) {$b$};
+    \node at (2,.47) {$-\infty$};
+    \else
+    \draw[ink,densely dashed] (.53,.02) rectangle (1.47,.92);
+    \node at (1,.47) {$-\infty$};
+    \node at (2,.47) {$b$};
+    \fi
+    \ifnum\dx=8 \colorlet{tone}{clay}\else \colorlet{tone}{sea}\fi
+    \draw[tone,thick,fill=tone!13] (\anchorx-.5,1) rectangle (\anchorx+1.5,3);
+    \draw[tone] (\anchorx+.5,1)--(\anchorx+.5,3)
+    (\anchorx-.5,2)--(\anchorx+1.5,2);
+  \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+Compare the destination anchors for each type of clock.
+\[
+  \begin{array}{r|rrrr|c}
+    \text{old anchor}&-1&0&1&2&\text{unpaired anchor}\\ \hline
+    \text{upright bar}&-1&0&2&3&\color{clay}1\\
+    \text{square}&-1&1&2&3&\color{clay}0
+  \end{array}
+\]
+The spare bar at $1$ finds no score to pass on. The spare
+square at $0$ still sees the score zero and can offer
+two rows, more than $b$. The vacant site and the unpaired
+anchor need not coincide.
+
+\paragraph*{Which clock is left over?}
+Write $T=V$ for an upright bar and $T=S$ for a rectangle.
+Let $r_T$ be the first anchor that moves. For a bar only
+the anchor's own label matters. For a rectangle straddling
+the cut, sliding the anchor right loses possible inputs
+on the left and gains them on the right. Once the right
+wins it keeps winning. Since a finite tie goes to the left,
+we get
+\begin{equation}\label{E:mixture-spare}
+  \begin{aligned}
+    r_V&=k+1,\\
+    r_S&=\min\left(\left\{z\in[k-w+2,k]\cap\Z:
+    \max_{\substack{i\in I_z\\i>k}}f_i>
+    \max_{\substack{i\in I_z\\i\le k}}f_i\right\}
+    \cup\{k+1\}\right).
+  \end{aligned}
+\end{equation}
+For each type $T$, the old anchor $z$ is thus paired with
+$z'=z+\mathbf1_{\{z\ge r_T\}}$. Only $r_T$ has no partner.
+
+\paragraph*{Open the gap before or after the arrival?}
+Keep the remaining $t-r$ units of the record fixed. Write
+$K_i$ for the best payment from $i$ through this remainder,
+with the final site free, and $G(f)=\max_i(f_i+K_i)$ for
+the best total. Let $T_z$ denote the backward update of
+type $T$ at $z$. If we open the gap first and then update
+at the paired anchor, we get $G(T_{z'}\widehat f)$. If we
+update first and then open the gap at the \emph{new} boundary,
+we get $G(\widehat{T_zf})$. Both use the same $K_i$.
+
+Take the square at $0$ in the picture. Write the scores at
+$0,1,2$ in that order and put $c=b+2$. In the first row we
+open the gap at $1$. In the second the right wins both sites
+of the square, so the gap now opens at $0$.
+\[
+  \begin{aligned}
+    (0,b,-\infty)&\xrightarrow{\text{open at }1}(0,-\infty,b)
+    \xrightarrow{\text{square at }1}(0,c,c),\\
+    (0,b,-\infty)&\xrightarrow{\text{square at }0}(c,c,-\infty)
+    \xrightarrow{\text{open at }0}(-\infty,c,c).
+  \end{aligned}
+\]
+Only the first row keeps the offer $0$ at site $0$.
+Comparing the values of $G$ on the two rows tells us what
+that offer is worth after the remaining arrivals.
+
+The first line below compares the two totals. The second
+credits the unpaired clock exactly once. Define
+\begin{equation}\label{E:mixture-gain}
+  \begin{aligned}
+    g_{z,T}(b)={}&G(T_{z'}\widehat f)-G(\widehat{T_zf})\\
+    &+\mathbf1_{\{z=r_T\}}\big\{G(T_z\widehat f)-G(\widehat f)\big\}.
+  \end{aligned}
+\end{equation}
+
+We sum these gains at the arrival rates over all sites and
+all ages $r$. This will give the effect of moving the right
+list. Integrating also over the price $b$ then gives half
+the change in the mean square of the difference.
+
+\begin{lemma}\label{L:mixture-gap}
+  Both differences used in~\eqref{E:mixture-gain} are nonnegative.
+  Put $\Delta=M_A-M_B$ and let $\widetilde\Delta$ be the
+  corresponding difference after sliding $B$ one site right.
+  With $\lambda_V=1-\vartheta$, $\lambda_S=\vartheta$, write
+  \[
+    \langle Z\rangle=\int_0^t\sum_{T,z}\lambda_T\E Z_{z,T}\,dr .
+  \]
+  Then
+  \begin{equation}\label{E:mixture-identity}
+    \begin{aligned}
+      \langle g(b)\rangle
+      &=\E[(\widetilde\Delta-b)_+-(\Delta-b)_+],\\
+      \left\langle\int_{\mathbb R}g(b)\,db\right\rangle
+      &=\tfrac12\E[\widetilde\Delta^2-\Delta^2].
+    \end{aligned}
+  \end{equation}
+  The spare bar gives zero. The spare rectangle can contribute
+  strictly to both lines.
+\end{lemma}
+
+\begin{proof}
+  Consider a site that takes the winning offer from the
+  inserted piece. Its new label is the sender's. Thus its
+  image after the update moves by exactly as much as the
+  winning input and the piece itself. The paired piece can
+  make the same offer there. For instance, if a right site
+  accepts a tied offer from the left, its new image is its
+  original column, where the unshifted piece sends the offer.
+  A score that keeps its label can wait at its image or
+  take a paid stay there. This proves the pointwise bounds
+  \[
+    T_{z'}\widehat f\ge\widehat{T_zf},\qquad T_z\widehat f\ge\widehat f .
+  \]
+  The second uses only the option of waiting or staying.
+
+  \paragraph*{When to open the gap.}
+  Let $W(r)=\E G(\widehat f)$, using independent records of
+  lengths $r$ and $t-r$ to compute $f$ and $K$ respectively.
+  At $r=0$ the gap moves the right list at the start. At
+  $r=t$ it merely moves some final scores, with no effect
+  on their maximum. We want $W(0)-W(t)$.
+
+  First keep only anchors in $[-N,N]$, writing $W_N$ for
+  the resulting expectation. Increasing $r$ adds time on
+  the side where the update precedes the gap and removes
+  it on the side where the gap precedes the update. This
+  explains the minus sign below. To compute the derivative,
+  differentiate the two Poisson series.
+  Lengthening the first interval appends an arrival.
+  Shortening the second removes an arrival at its beginning.
+  Conditional on the count, the ordered types and anchors
+  are independent draws with probabilities proportional to
+  their rates. The two terms for no added arrival cancel,
+  leaving
+  \[
+    -W_N'(r)=\E\sum_{T,|z|\le N}\lambda_T
+    \big\{G(T_z\widehat f)-G(\widehat{T_zf})\big\},
+  \]
+  with both expressions computed in the restricted system.
+
+  \paragraph*{Why take the limit before pairing the clocks?}
+  At a finite boundary a shifted anchor can leave the box.
+  We therefore integrate in $r$ and pass to the line before
+  changing any summation index. Here are the bounds for fixed
+  $t,b$. Let $J$ be the greatest number of decisions along
+  a path from the initial lists, allowing skips. Each decision
+  moves at most three sites. Allowing also for the shift,
+  the inserted piece and its possible anchors, all sites
+  reached before insertion, their images and all contributing
+  anchors have absolute value at most
+  \[
+    R=2(10+w+\max_{i\in A\cup B}|i|)+3J.
+  \]
+  Let $J'$ be the greatest depth over the full duration from
+  sites in $[-R,R]$, again allowing skips. On $R\le l$ we
+  can cover all those starts by the $2l+1$ deterministic
+  sites of $[-l,l]$. Thus, with $C=t(w^2\vartheta+3(1-\vartheta))$,
+  \[
+    \mathbb P(J'>l)\le\mathbb P(R>l)+(2l+1)C^l/l!
+    \qquad(l=1,2,\ldots).
+  \]
+  This uses the bound after~\eqref{E:mixture-path} and needs
+  no independence of $R$ and the record. The same factorial
+  bound from the initial lists gives all moments of $J$,
+  hence also of $R$ and $J'$. The restricted searches therefore
+  agree eventually with the full ones, even with the inserted
+  decision. A constant times $(1+R)(1+J+J')$ dominates the
+  integrated sum, justifying the limit.
+
+  Subtract $G(\widehat f)$ from both terms in the braces.
+  Each sum now has finite support. Pairing $z$ with $z'$ in
+  the first sum accounts for every anchor except $r_T$.
+  Its contribution is $G(T_{r_T}\widehat f)-G(\widehat f)$,
+  exactly the second line of~\eqref{E:mixture-gain}. Hence
+  $\langle g(b)\rangle=W(0)-W(t)$.
+
+  \paragraph*{From a price to a square.}
+  At the two endpoints we use
+  \[
+    \max(M_A,M_B+b)=M_B+b+(\Delta-b)_+,
+  \]
+  with the shifted scores at $r=0$ and the original ones at
+  $r=t$. The mean of the right score alone is unchanged by
+  translation. The terms $M_B+b$ therefore cancel in expectation,
+  giving the first line of~\eqref{E:mixture-identity}.
+
+  The two positive parts separately have infinite integrals
+  over $b$. To integrate their difference in expectation,
+  replace $(x-b)_+$ by
+  \[
+    (x-b)_+-(-b)_+-x\mathbf1_{\{b<0\}}.
+  \]
+  As $b$ runs between $0$ and $x$, we get a triangle of
+  area $x^2/2$ whichever side of zero $x$ lies on.
+  At each $b$ the corrections cancel in expectation since
+  $\E\widetilde\Delta=\E\Delta$. Both scores have finite
+  second moments, so integrating the corrected terms gives
+  the second line of~\eqref{E:mixture-identity}.
+
+  \paragraph*{Can the extra clock matter?}
+  The spare bar always sees the vacant site. The spare
+  rectangle can make a strictly positive contribution to both
+  quantities in~\eqref{E:mixture-identity}. Take the earlier
+  example with $A=\{0\}$, $B=\{1\}$, both
+  offers zero and $0<b<1$. Require silence throughout the
+  record at all clocks that could give a first decision from
+  the two starts, their images or the sites of $I_{2-w}$.
+  This restricts only finitely many clocks and has positive
+  probability. Then $k=0$. The leftmost anchor whose rectangle
+  covers both $0$ and $1$ is $2-w$, so $r_S=2-w$. Its partner
+  has anchor $3-w$ and reaches $2$. The \emph{spare} rectangle
+  stays at anchor $2-w$ after we shift the right list. Its
+  interval ends at $1$, so it sees zero but misses the score
+  $b$ now at $2$. It gives $d$ in place of $b$ and no later
+  decision can alter this comparison. Thus its gain is
+  $d-b>0$ on the whole price interval. This proves
+  Lemma~\ref{L:mixture-gap}.
+\end{proof}
+
+\paragraph*{Where do the two paths meet?}
+The change in the mean square is one way to measure the
+effect of separation. Another is to ask whether the two
+best paths meet before time runs out. Giving ties to the left
+settled the joint competition. Here we optimize separately
+for each list, choosing the largest winning start and then
+the largest optimal successor at each decision, including
+the remaining payment in the comparison. Two paths cannot
+reverse order without meeting. They meet either at a column
+or inside a rectangle where they see the same continuations.
+Our tie rule then keeps them together. Thus we can count
+the first meeting by counting arrivals that take the paths
+from two sites to one.
+
+At age $r$ insert an arrival of type $T$ at $z$ and optimize
+both paths anew. Let $y_{z,T}$ be the indicator that these
+paths are apart just before the insertion and together just
+after it. Then
+\begin{equation}\label{E:mixture-merge}
+  \langle y\rangle=\mathbb P\{\text{the two rightmost paths meet}\}.
+\end{equation}
+Indeed the sum of these indicators over actual arrivals is
+one if the paths meet and zero otherwise. To take its mean,
+distinguish one of the $m$ arrivals of type $T$ at a fixed
+anchor. In the Poisson integral over the times this replaces
+$\lambda_T^m/m!$ by
+$m\lambda_T^m/m!=\lambda_T\lambda_T^{m-1}/(m-1)!$.
+The factor $\lambda_T$ weights the inserted arrival and
+the other $m-1$ arrivals have their usual law. Summing
+the nonnegative contributions gives~\eqref{E:mixture-merge}.
+
+\paragraph*{If the top of the piece is uneven.}
+In the backward reading a piece sends the same maximum from
+its covered interval to several sites, with different amounts
+subtracted at the different exits. The input winner for a
+piece at $z$ maximizes $f_{z+i}+1+T_i$. Write $h_z=0$ for
+a left winner and $1$ for a right winner. Use the label of
+the anchor if no score is finite. In place of
+\eqref{E:mixture-gain} we use
+\begin{equation}\label{E:mixture-signed}
+  G(T_{z+h_z}\widehat f)-G(\widehat{T_z f})
+  +(h_z-h_{z-1})\{G(T_z\widehat f)-G(\widehat f)\}.
+\end{equation}
+Why the coefficient $h_z-h_{z-1}$? The clock at $z$ has
+$1-h_z+h_{z-1}$ preimages under $i\mapsto i+h_i$. If a
+right winner at $z-1$ is followed by a left winner at $z$,
+both anchors map to $z$. We must subtract one copy, just
+as we added one at an unpaired anchor. The sum still gives
+the difference of the two sums after reindexing. We keep
+the sign in the identity and estimate absolute values in
+the probability bounds.
+
+For the spatial lower bound we want to prevent two anchors
+from landing at the same site. We move the right list by
+four sites, the full width of the widest piece. A collision
+would require a right winner at $z$ and a left winner at
+$z+4$. The first piece would have to reach past $k$ while
+the second still started at or before $k$, which is
+impossible. Section~\ref{S:mixture-four-gaps} uses this
+separation and integrates over real prices.
+
+\subsection{Two observations of the same encounter}\label{S:mixture-two-tests}
+
+How can a local comparison between two paths tell us the
+size of a fluctuation at time $t$? We shall use the
+comparison to bound a mixed moment of a height on the
+right of the origin and a maximum on the left. This will
+let us replace a stationary profile by a Gaussian walk in
+the calculation of expected maxima.
+
+We prove the orders in Theorem~\ref{T:mixture-pair} and
+Propositions~\ref{P:mixture-reflect} and~\ref{P:mixture-turn} together.
+Fix a law with $p>0$ satisfying either reflection hypothesis.
+We need estimates on the paths before we know which powers
+of time to use. We state these estimates as we need them
+and give their proofs in Chapter~\ref{S:mixture-estimates}.
+
+For the path estimates we follow Sudijono~\cite[Sections~4
+and~5]{sudijono:26:linear} and the disjoint occurrence
+argument of van den Berg and Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}.
+The draft directed by James Stephens~\cite[Sections~6,
+17--19 and~22--33]{ballistic-kpz:26:draft} passes from an
+equilibrium and local comparisons to an exchange of clocks.
+It adapts the planar comparison of Scott
+Armstrong~\cite[Sections~21 and~24--31]{armstrong:26:fluctuations}.
+The pieces here can change both the locations and the number
+of columns involved in the comparison.
+
+\paragraph*{Choosing the units.}
+Write $F_t=H_t^0$ for the pile grown from the flat line,
+$L_t=\E|F_t(0)-\E F_t(0)|$ for its mean absolute fluctuation
+at zero and $\kappa=g-g(0)$ for the gain in speed.
+Try $B$ for the unit of height. A tilt of $1/B$ raises the
+initial line by $B$ over $B^2$ sites. How long does it take
+the gain in speed to pay us the same $B$ rows?
+
+\begin{lemma}[Height and distance]\label{L:mixture-units}
+  The speed is $C^1$ and strictly convex near zero. Define $B_t,W_t$ by
+  \begin{equation}\label{E:mixture-inverse}
+    t\kappa(1/B_t)=B_t,\qquad W_t=B_t^2 .
+  \end{equation}
+  Then $B_t$ increases continuously from zero to infinity. For
+  some $\beta,c>0$ and $t\ge s\ge t_0$,
+  \begin{equation}\label{E:mixture-comparability}
+    c(t/s)^\beta\le B_t/B_s\le(t/s)^{1/2},\qquad
+    B_t\asymp L_t\asymp\sqrt{\Var F_t(0)} .
+  \end{equation}
+  There is a profile $P$ pinned at zero with stationary
+  mean-zero increments, invariant after repinning. Start it
+  independently of the fresh arrivals, with mean gain $tv$ at time $t$.
+  Write $P_t$ for its
+  evolution on the same arrivals as $F_t$. For $j\ge1$,
+  $1\le q<\infty$, $r\ge0$ and $t\ge t_0$,
+  \begin{equation}\label{E:mixture-space}
+    \begin{aligned}
+      \|F_r(j)-F_r(0)\|_q&\le C_q\sqrt j,\\
+      c\sqrt j\le\E|P(j)|&\le\|P(j)\|_q\le C_q\sqrt j,\\
+      \|\nabla P_t(0)-\nabla F_t(0)\|_1&\le C/B_t.
+    \end{aligned}
+  \end{equation}
+\end{lemma}
+
+The proof ends in Section~\ref{S:mixture-sides-tangent}.
+Which stationary profile do we get? By translation the last
+bound in~\eqref{E:mixture-space} holds on every bond.
+Since $B_t\to\infty$, the increments of $F_t$ on each finite
+list of bonds converge in law to those of $P$. Pinning at
+zero identifies its law with that of the profile from the
+empty past in Theorem~\ref{T:mixture-pair}.
+
+We can already check one side of~\eqref{E:mixture-comparability}.
+Convexity, evenness and strict convexity near zero make
+$\kappa$ positive and strictly increasing on the positive
+axis. The time $t(B)=B/\kappa(1/B)$ in~\eqref{E:mixture-inverse}
+therefore increases continuously from zero to infinity.
+Moreover,
+\[
+  \frac{t(B)}{B^2}=\frac{1/B}{\kappa(1/B)} .
+\]
+Since $\kappa(0)=0$, the chord slope $\kappa(z)/z$ is
+nondecreasing for $z>0$. Thus $t(B)/B^2$ is nondecreasing
+in $B$, which gives $B_t/B_s\le\sqrt{t/s}$ for $t\ge s$.
+The power governing $B_t$ remains to be found.
+
+\paragraph*{Two readings of an arrival.}
+Let the finite nonempty left list $A$ carry arbitrary
+real offers $f_i$. On
+the right take a single site $j>\max A$ with offer zero.
+We can move $j$ one step and measure the change in a mean
+square. Or we can leave $j$ in place and look for the first
+meeting. At age $N$ the two observations are $x_j(A)$
+and $y_j(A)$ below.
+\begin{equation}\label{E:mixture-observations}
+  \begin{aligned}
+    M_A&=\max_{i\in A}\{F_N(i)+f_i\},\\
+    x_j(A)&=\tfrac12\E\big[(M_A-F_N(j+1))^2-(M_A-F_N(j))^2\big],\\
+    y_j(A)&=\mathbb P\{\text{the two rightmost paths meet}\}.
+  \end{aligned}
+\end{equation}
+For $y_j(A)$ choose the rightmost optimal path from each
+list separately. In the two mixtures, Lemma~\ref{L:mixture-gap}
+and~\eqref{E:mixture-merge} express $x_j(A)$ and $y_j(A)$
+as integrals over the very same arrivals. For the general
+law the price integral uses~\eqref{E:mixture-signed}.
+
+We want to know how much $x_j(A)$ can change when we replace
+the entire left list by a single site. It helps to keep
+two ages distinct. The time $n$ sets the unit of distance
+$W_n$. The pile grows for a longer time $N$, to give the
+paths time to meet.
+
+\begin{lemma}[Exchange]\label{L:mixture-exchange}
+  There are $a,\zeta,c>0$ with the following property.
+  Take $n$ a large integer, $N=n^{1+\zeta}$. In each of
+  two experiments place the last left site at zero and
+  give the right singleton offer zero. Require
+  \[
+    j-\min A\le4n^aW_n,\qquad j\ge n^{-a}W_n/4 .
+  \]
+  Write $x_i,y_i$ for the observations in experiment $i$.
+  Uniformly over the lists and the real left offers,
+  \begin{equation}\label{E:mixture-exchange}
+    |x_1y_2-y_1x_2|\le Cn^{-c},\qquad
+    1-y_i\le Cn^{-c},\qquad
+    |x_i|\le C_\gamma n^\gamma\quad(\gamma>0).
+  \end{equation}
+\end{lemma}
+
+The subscripts in $x_1,x_2$ now number the two experiments.
+In each, the subscript in $x_j(A)$ was the site on the
+right. Each product in the determinant uses two independent
+records. For $x_1y_2$ we test the selected arrival in the first
+record for a price gain and the one in the second record
+for a meeting. Exchange their surroundings
+so that the tests change places and we have a contribution
+to $y_1x_2$ with the opposite sign. The difficulty is to
+preserve both tests. The meeting singles out one path from
+each list, whereas the gain depends on which other paths
+could have won at a different price. We must therefore keep
+the local alternatives as well. Section~\ref{S:mixture-first}
+completes the proof of Lemma~\ref{L:mixture-exchange}.
+
+\paragraph*{What survives subtraction?}
+The meeting probabilities are close to one. Thus the
+determinant will let us subtract two observations of the
+first kind. What survives is a product of a maximum on the
+left and one increment on the right. By adding the increments
+we can test a height on the right against the whole maximum
+on the left. Take the left list in $[-m,0]$ with largest
+offer zero and the right site $k$ in $[0,m]$. Measure
+both heights from $F_N(0)$. Then $M_A-F_N(0)$ and $F_N(k)-F_N(0)$ each
+have size at most of order $\sqrt m$ in $L^2$. We need to
+save a power of $m$ in the expectation of their product.
+
+\begin{lemma}[A maximum on one side]\label{L:mixture-mixed}
+  For some $\delta>0$, all integers $0\le k\le m$, $m\ge1$,
+  nonempty $A\subset[-m,0]\cap\Z$ and real $f_i$,
+  \begin{equation}\label{E:mixture-mixed}
+    \left|\E\left[P(k)\max_{i\in A}(P(i)+f_i)\right]\right|
+    \le C m^{1-\delta}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  For subtraction against a single start we follow the
+  comparison in the Stephens draft~\cite[Sections~31 and~32]{ballistic-kpz:26:draft},
+  which credits the conditional mean manuscript~\cite[Section~1]{fpp-fluctuations:26:conditional-mean}.
+  We shall do the subtraction on the flat pile at age $N$,
+  then pass to $P$ using the last bound in~\eqref{E:mixture-space}.
+
+  \paragraph*{Putting the lists in range.}
+  Choose $0<\gamma<c$ in~\eqref{E:mixture-exchange}.
+  Replacing $y_1$ or $y_2$ by one in the determinant costs
+  at most $C n^{\gamma-c}$. Thus for some $\sigma_0>0$,
+  \begin{equation}\label{E:mixture-subtract}
+    |x_1-x_2|\le |x_1y_2-y_1x_2|+
+    |x_1|(1-y_2)+|x_2|(1-y_1)\le C n^{-\sigma_0}.
+  \end{equation}
+  Subtract $\max_i f_i$ from each left offer. This leaves
+  \eqref{E:mixture-mixed} unchanged because $\E P(k)=0$.
+  We want a width $W_n$ close to $m$. Invert the scale
+  at height $\sqrt m$ and round the time up, setting
+  \[
+    s=\frac{\sqrt m}{\kappa(1/\sqrt m)},\qquad
+    n=\lceil s\rceil,\quad N=n^{1+\zeta},\quad
+    j_0=\lceil m n^{-a}\rceil .
+  \]
+  For large $m$, Lemma~\ref{L:mixture-units} gives
+  $m=W_s\le W_n\le2m$ and $c n^{2\beta}\le m\le C n$.
+  The exchange requires a gap of at least $n^{-a}W_n/4$.
+  This is why we start at $j_0$, leaving the short interval
+  next to zero for a separate estimate.
+  For $j_0\le j<m$, use the lists $A$ and $\{0\}$ in
+  turn against $j$. Translating by $-\max A$ in the first
+  experiment leaves the observations unchanged. Both gaps
+  are at least $n^{-a}W_n/2$ and both spans are at most $2m$.
+
+  \paragraph*{Summing the increments.}
+  Use the same flat pile to expand both observations. The pure
+  squares cancel and the factor two in the cross term cancels
+  the half in~\eqref{E:mixture-observations}. Thus
+  \[
+    x_j(\{0\})-x_j(A)
+    =\E\big[(M_A-F_N(0))(F_N(j+1)-F_N(j))\big].
+  \]
+  The left side is bounded in absolute value by $C n^{-\sigma_0}$.
+  In the sum from $j_0$ to $k-1$ the first factor on the
+  right stays fixed. Hence for $k>j_0$,
+  \[
+    \left|\E\big[(M_A-F_N(0))(F_N(k)-F_N(j_0))\big]\right|
+    \le C m n^{-\sigma_0}.
+  \]
+  To start at zero instead we must pay for the increment from
+  $0$ to $\min(k,j_0)$. If $k\le j_0$, this is the only
+  increment we need to estimate. In either case its $L^2$
+  norm is at most $C\sqrt{j_0}$
+  by~\eqref{E:mixture-space}.
+
+  The other factor $|M_A-F_N(0)|$ is bounded by the
+  oscillation of $F_N$ on $[-m,m]$, since every offer is
+  nonpositive and one is zero. For either $F_N$ or $P$
+  this oscillation has $L^4$ norm at most $C\sqrt m$.
+  Indeed, cover the interval by one of dyadic length
+  $l<4m+1$. At mesh $l2^{-j}$ there are $2^j$ increments.
+  Summing their fourth moments bounds the $L^4$ norm of
+  the largest absolute increment by
+  \[
+    C2^{j/4}\sqrt{l2^{-j}}=C\sqrt l\,2^{-j/4}.
+  \]
+  Connect each site to the left endpoint along the successive
+  meshes and sum this geometric bound down to the unit mesh.
+  By Cauchy--Schwarz the omitted part costs at most
+  $C\sqrt{m j_0}\le C m(n^{-a/2}+m^{-1/2})$.
+
+  \paragraph*{Passing to the stationary profile.}
+  We have now estimated the mean of the full product
+  \[
+    (M_A-F_N(0))(F_N(k)-F_N(0)).
+  \]
+  Run $P$ and the flat line on the same arrivals and repin
+  both outputs at zero. Put
+  \[
+    D_m=\max_{|i|\le m}
+    |(P_N(i)-P_N(0))-(F_N(i)-F_N(0))|.
+  \]
+  The error in a height is bounded by the sum of the errors
+  on the intervening bonds. Since $B_N\ge cB_n n^{\beta\zeta}$,
+  the last estimate of~\eqref{E:mixture-space} and the
+  oscillation bound give
+  \[
+    \|D_m\|_1\le Cm/B_N\le C\sqrt m\,n^{-\beta\zeta},
+    \qquad \|D_m\|_4\le C\sqrt m .
+  \]
+  Interpolating with weights $1/3$ and $2/3$ gives
+  $\|D_m\|_2\le C\sqrt m\,n^{-\beta\zeta/3}$.
+  Replacing either factor in the product with the increment
+  from zero costs at most $D_m$ pointwise in that factor,
+  and the other has $L^2$ norm at most $C\sqrt m$. By
+  invariance the mixed moment in~\eqref{E:mixture-mixed}
+  is therefore bounded by
+  \[
+    C m\big(n^{-\sigma_0}+n^{-a/2}+m^{-1/2}
+    +n^{-\beta\zeta/3}\big).
+  \]
+  Since $m\le Cn$, every term in parentheses saves a positive
+  power of $m$. For bounded $m$ the oscillation bound suffices.
+  This proves Lemma~\ref{L:mixture-mixed}.
+\end{proof}
+
+\subsection{A walk with the same variance}\label{S:mixture-gaussian}
+
+At a tie an arbitrarily small tilt can change which column
+wins. A Gaussian walk will let us differentiate the mean
+winning score. To add the responses from two consecutive
+intervals, we need the same variance per step for both.
+We first find this variance from $P$, then show how much
+the expected maximum can change if we put the walk in
+place of $P$. The bound must hold for every choice of the
+offers, since later we shall obtain them from the arrivals
+in an independent interval of time.
+
+For the next three calculations we follow
+Proposition~\ref{P:tt-gaussian} and
+Lemmas~\ref{L:tt-local}--\ref{L:tt-double}.
+The argument for the fully sticky cell is in the Stephens
+draft~\cite[Sections~32, 33, 38 and~39]{ballistic-kpz:26:draft},
+which credits the conditional mean manuscript~\cite[Sections~5--7]{fpp-fluctuations:26:conditional-mean}
+for comparing maxima and taking the slope derivative.
+Here a path can jump over the boundary of a search interval
+and a piece anchored outside it can update a column inside.
+
+Here are the two path estimates we shall use. The first
+charges a path for the distance between its ends. The
+second gives two paths whose starting sites lie, on average,
+on opposite sides of the output, with control of what they
+lose in payment. They are proved with Lemma~\ref{L:mixture-units} in
+Section~\ref{S:mixture-sides-tangent}. In a supremum over
+durations $s$ the intervals for $Q_s$ have a common final time.
+
+\begin{lemma}[Two ways to approach a column]\label{L:mixture-approach}
+  Under the hypotheses of Lemma~\ref{L:mixture-units}, for
+  $t\ge t_0$, an interval $J$ of length at most $2W_t$, a
+  fixed $0\le r\le t$ and $z\ge1$,
+  \begin{equation}\label{E:mixture-penalty}
+    \begin{aligned}
+      \mathbb P\left\{\sup_{\substack{s\le t,\ y\in J\\ x\in\Z}}
+      \left(Q_s(x,y)-sv+\frac{|x-y|}{2B_t}\right)>z B_t\right\}
+      &\le C e^{-cz},\\
+      \mathbb P\{rv-F_r(0)>zB_t\}&\le C e^{-cz}.
+    \end{aligned}
+  \end{equation}
+  For each output $y$ and each sign choose a path using the
+  arrivals in the interval of length $t$ and an independent
+  uniform variable. It can be chosen with displacement $X=x-y$
+  towards its input and total payment $Q$ satisfying
+  \begin{equation}\label{E:mixture-two-sides}
+    \pm\E X\ge c W_t,\qquad
+    \E\exp\left(c\frac{|X|}{W_t}+c\frac{(tv-Q)_+}{B_t}\right)
+    \le C.
+  \end{equation}
+\end{lemma}
+
+\begin{lemma}\label{L:mixture-walk}
+  The number $D$ in~\eqref{E:mixture-units} exists in
+  $(0,\infty)$. For the walk $Z$ of variance $D$ per step
+  there are $\nu,\eta>0$ such that, for all large integers
+  $t$, nonempty $I\subset[-t^\nu W_t,t^\nu W_t]\cap\Z$
+  and real offers $f_i$,
+  \begin{equation}\label{E:mixture-walk}
+    \left|\E\max_{i\in I}(P(i)+f_i)
+    -\E\max_{i\in I}(Z_i+f_i)\right|\le C B_t t^{-\eta}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The mixed moment first gives a variance per step. To replace
+  a whole string of increments we shall also need control of
+  their average square. We obtain it by separating the clocks
+  that determine distant increments.
+
+  \paragraph*{The variance per step.}
+  Put $V(j)=\E P(j)^2$. Take $A=\{-i\}$ with offer zero,
+  $k=j$ and $m=i+j$ in Lemma~\ref{L:mixture-mixed}. Stationary
+  increments give
+  \[
+    |V(i+j)-V(i)-V(j)|=2|\E[P(-i)P(j)]|
+    \le C(i+j)^{1-\delta}.
+  \]
+  After $r$ doublings of the length $l$, divide $V(2^r l)$
+  by $2^r$. The last bound gives
+  \[
+    \left|2^{-r-1}V(2^{r+1}l)-2^{-r}V(2^r l)\right|
+    \le C l^{1-\delta}2^{-r\delta}.
+  \]
+  Hence $2^{-r}V(2^r l)$ has a limit within $C l^{1-\delta}$
+  of $V(l)$. Replacing $i,j$ above by $2^r i,2^r j$ and
+  dividing by $2^r$ shows that the limit is additive in the
+  integer $l$. It equals $Dl$ for some $D$, with $0<D<\infty$
+  by both spatial bounds in~\eqref{E:mixture-space}. Thus
+  $|V(l)/l-D|\le C l^{-\delta}$.
+
+  \paragraph*{Averages of squares.}
+  Take the sites of the maximum in $[-n,n]$. Here the
+  integer $n$ measures distance. We shall change the walk
+  one increment at a time. The second order term in each
+  change involves the square of that increment. We want
+  to use nearly the same coefficient for many successive
+  squares, so that we can estimate their average.
+
+  Use two meshes. One increment spans $l$ bonds. A block
+  contains $m$ increments and spans $ml$ bonds. We shall
+  move the sites of the maximum to block boundaries, so
+  that at every change in one block the same sites lie
+  on the left and the same sites on the right. Fix
+  $0<\rho<\min(1/4,\delta/4)$, take $l$ nearest to
+  $n^{1-\rho}$ and put
+  \[
+    h=l/n,\qquad m=\lceil h^{-1/2}\rceil .
+  \]
+  \begin{center}
+  \begin{tikzpicture}[x=.98cm,y=.78cm,font=\small,ink]
+    \draw[thick] (0,0)--(12,0);
+    \foreach \i in {0,...,12}{\draw (\i,-.1)--(\i,.1);}
+    \foreach \i in {0,4,8,12}{
+    \draw[densely dotted] (\i,-.65)--(\i,.67);
+    \fill[sea] (\i,0) circle (2.4pt);
+    }
+    \draw[clay,thick,<->] (5,.46)--(6,.46) node[midway,above,ink] {$l$};
+    \draw[sea,thick,<->] (4,-.53)--(8,-.53) node[midway,below,ink] {$ml$};
+    \node[above] at (2,.28) {Left};
+    \node[above] at (10,.28) {Right};
+  \end{tikzpicture}
+  \end{center}
+  In the drawing $m=4$. As we cross the middle block from
+  right to left, the offer at its left endpoint stays on
+  the left and the one at its right endpoint stays on the
+  right. In the estimate a block contains many increments
+  but occupies only a fraction $mh\asymp\sqrt h$ of a
+  length $n$. Let $U_i$ be the increments of $P$ in such a
+  block, each divided by $\sqrt l$. We claim
+  \begin{equation}\label{E:mixture-squares}
+    \left\|m^{-1}\sum_{i=1}^m(U_i^2-D)\right\|_2\le C m^{-1/56}.
+  \end{equation}
+  The $U_i$ may depend on one another. To separate them,
+  evolve the invariant profile and the flat profile on the
+  same fresh arrivals to the first integer age $s$ with
+  $W_s\ge l m^{1/4}$.
+  Then $W_s\asymp l m^{1/4}$ and $s$ is at most a power of
+  $m$, by~\eqref{E:mixture-comparability}. The first output
+  realizes the $U_i$. For the corresponding flat increments
+  $V_i$, sum the gradient estimate over $l$ bonds to get
+  \[
+    \|U_i-V_i\|_1\le C\sqrt l/B_s\le Cm^{-1/8},\qquad
+    \|U_i\|_8+\|V_i\|_8\le C.
+  \]
+  To interpolate between $L^1$ and $L^8$ for an $L^4$
+  bound we give $L^1$ weight $1/7$, since
+  $1/4=1/7+(6/7)/8$. This gives the exponent
+  in~\eqref{E:mixture-squares},
+  \[
+    \|U_i^2-V_i^2\|_2
+    \le \|U_i-V_i\|_4\|U_i+V_i\|_4
+    \le C (m^{-1/8})^{1/7}=C m^{-1/56}.
+  \]
+
+  \paragraph*{Which increments use disjoint clocks?}
+  Each $V_i$ is obtained by two searches in a flat pile.
+  Confine each search to radius $r=\lfloor l\sqrt m/8\rfloor$
+  about its output $y$. The radius is large compared with
+  $W_s$ but small compared with the length $ml$ of the block.
+  If a winning path exits, then at some forward time $u$
+  between arrivals it occupies a site $x$ with
+  $r\le|x-y|\le r+4$. Extend the incoming part by stays
+  to $\lceil u\rceil$. For the outgoing part use
+  \eqref{E:mixture-penalty} simultaneously over durations.
+  We bound the two parts separately, so it does no harm
+  that their time intervals now overlap for less than
+  one unit. The extra centring costs at most $v$.
+  For some $K$ with an exponential tail we get
+  \[
+    F_s(y)-sv\le F_{\lceil u\rceil}(x)-v\lceil u\rceil+
+    v+K B_s-r/(2B_s).
+  \]
+  Here $r/(2B_s)$ is of order $m^{1/4}B_s$. Thus an exit
+  requires a large upper deviation at $x$, a large value of
+  $K$ or a large lower deviation at $y$. Use both lines
+  of~\eqref{E:mixture-penalty}, the first also for the upper
+  deviation at each fixed integer age. A union bound over
+  boundary sites and integer ages gives an exit probability
+  of at most
+  $C(1+s)\exp(-c m^{1/4})$. The confined maximum is nonnegative
+  by stays and the full height has $L^8$ norm $O(1+s)$.
+  Since $s$ grows at most polynomially in $m$, Cauchy--Schwarz
+  makes the cost of confinement in the $L^2$ norm of the
+  squares smaller than any inverse power of $m$.
+
+  Include the clocks anchored up to four columns beyond each
+  search interval, to allow for pieces reaching into it.
+  For $|i-j|>2+\sqrt m/4$ the two pairs of intervals, even
+  enlarged this way, use disjoint clocks for large $m$.
+  Thus only $O(m\sqrt m)$ of the $m^2$ covariances of
+  the confined squares can be nonzero. Each is bounded by
+  the fourth moment estimate, so the variance of their average
+  is $O(m^{-1/2})$. Its standard deviation is $O(m^{-1/4})$.
+  Remove the confinement and replace $V_i^2$ by $U_i^2$,
+  at cost $O(m^{-1/56})$ in $L^2$. The substitution
+  costs at most as much in the mean, and
+  $|\E U_i^2-D|\le C l^{-\delta}$. This proves
+  \eqref{E:mixture-squares}.
+
+  \paragraph*{One change at a time.}
+  Divide heights and offers by $\sqrt n$. Round each site of
+  the list down to a multiple of $ml$, keeping the largest
+  offer where several sites coincide. This is the coarser
+  of our two meshes. No change inside a block can now
+  move a site from one list to the other. For either
+  profile the error is at most the largest oscillation over the rounding
+  intervals. There are $O(1/(mh))$ of them. The fourth moment
+  bound on each in these units is $C(mh)^2$, so the cost in
+  $L^4$ is $O((mh)^{1/4})$.
+
+  As in Proposition~\ref{P:tt-gaussian}, for the remaining
+  scores $u_i$ use
+  $\tau\log\sum_i\exp(u_i/\tau)$ in place of the maximum,
+  with $\tau=h^\gamma$ and $0<\gamma<1/112$. Factoring out
+  the largest exponential bounds the change by
+  $C\tau\log(2/h)$. We now replace the increments of $P$
+  from right to left by those of an independent Gaussian
+  walk, one interval $[x,x+l]$ at a time. A common shift
+  of all scores shifts the smoothed maximum by the same
+  amount. Subtracting the height at the leftmost retained
+  site from each profile leaves both expectations unchanged,
+  since these two heights have mean zero.
+
+  A single retained site needs no comparison, since its
+  expected height is zero for both profiles. Otherwise,
+  take the intervals between the extreme retained sites.
+  There is no retained site strictly between $x$ and $x+l$.
+  Keep the scores on the left fixed. On the right, continue
+  from $P(x)/\sqrt n$ by an increment $u$ and use the
+  Gaussian increments already in place beyond $x+l$.
+  Write $F_x(u)$ for the resulting smoothed maximum and put
+  $\Delta_x=(P(x+l)-P(x))/\sqrt n$. We compare $F_x(\Delta_x)$
+  with $F_x$ at a fresh normal increment of mean zero and
+  variance $Dh$. The normal increment is independent of
+  $F_x$. The original one need not be.
+
+  As in~\eqref{E:tt-replace}, the terms of the expected
+  difference through second order are
+  \[
+    \E[F_x'(0)\Delta_x]
+    +\tfrac12\E[F_x''(0)(\Delta_x^2-Dh)].
+  \]
+  Indeed $F_x'$ is the fraction of the exponential sum on
+  the right. Thus $0\le F_x'\le1$ and
+  $F_x''=F_x'(1-F_x')/\tau$, so $|F_x^{(3)}|\le1/\tau^2$.
+  Both increments have $L^3$ norm $O(\sqrt h)$, giving a
+  remainder $O(h^{3/2}/\tau^2)$.
+
+  \paragraph*{The linear term.}
+  We need the expectation of an increment times a derivative.
+  Lemma~\ref{L:mixture-mixed} deals with an increment times
+  a maximum. We shall turn the derivative into a winning
+  probability and then integrate by parts to obtain a
+  maximum with one extra offer.
+
+  As in the proof of Proposition~\ref{P:tt-gaussian}, add
+  to each score an independent Gumbel variable of scale
+  $\tau$, with distribution function
+  $\exp(-\exp(-z/\tau))$. For scores $u_i$ the maximum
+  after perturbation has the law of one such variable
+  shifted by $\tau\log\sum_i\exp(u_i/\tau)$. Site $i$
+  wins with probability proportional to $\exp(u_i/\tau)$.
+  Indeed, applying $z\mapsto\exp(-z/\tau)$ turns the
+  perturbed scores into independent exponential variables
+  with these rates, and the smallest one wins.
+
+  Thus $F_x'(0)$ is the chance that the right wins, given
+  the scores. Subtract $P(x)/\sqrt n$ throughout. Given
+  the normal increments already used, the winning score
+  on the right is a constant $c$ plus one Gumbel variable.
+  Fix also the Gumbel variables on the left and write
+  $U$ for the perturbed left maximum. With $r_\tau$ the
+  Gumbel density, the remaining probability given $P$ is
+  \[
+    \int_U^\infty r_\tau(u-c)\,du
+    =-\int_{\mathbb R}\max(U,u)\,r_\tau'(u-c)\,du .
+  \]
+  For each $u$ the extra offer in $\max(U,u)$ is at $x$,
+  whose relative height is zero. If a site is repeated
+  keep the larger offer. Translate $x$ to the origin.
+  All the left sites are now in $[-4n,0]$. Apply
+  \eqref{E:mixture-mixed} with $k=l$ and $m$ there equal
+  to $4n$. The two factors of $1/\sqrt n$ give
+  $|\E_P[\Delta_x\max(U,u)]|\le C n^{-\delta}$ uniformly
+  in the fixed offers. Since $\|r_\tau'\|_1=C/\tau$, the
+  bound after integration is $C n^{-\delta}/\tau$. It
+  holds for every choice of the left noises and the
+  normal increments. Averaging over them now gives this
+  same bound on the linear term per change.
+
+  \paragraph*{The quadratic term.}
+  The two lists of sites stay fixed throughout each block of
+  $m$ changes. From the first step of a block to any other,
+  the right scores at argument zero shift together by the
+  difference of two increments over at most $ml$ bonds.
+  The $L^2$ norm of this shift is at most $C\sqrt{mh}$.
+  Thus using the same second derivative throughout the block
+  costs at most
+  $C h\sqrt{mh}/\tau^2$ per step, by the third derivative
+  bound and $\|\Delta_x^2-Dh\|_2\le Ch$.
+  Now sum the centred squares in this block before multiplying
+  by the common coefficient. Equation~\eqref{E:mixture-squares} gives
+  \[
+    \left\|\sum_{x\text{ in the block}}(\Delta_x^2-Dh)\right\|_2
+    \le C mh\,m^{-1/56},
+    \qquad \Delta_x=\sqrt h\,U_i .
+  \]
+  We only need $|F_x''(0)|\le 1/\tau$, even though this
+  coefficient depends on the increments. The endpoints of
+  the rounded list are multiples of $ml$, so there are no
+  incomplete blocks. Summing over $O(1/h)$ changes, with the
+  rounding and smoothing costs, we obtain a bound of
+  \[
+    C\left((mh)^{1/4}+\tau\log(2/h)+\frac{n^{-\delta}}{h\tau}
+    +\frac{\sqrt h+\sqrt{mh}}{\tau^2}
+    +\frac{m^{-1/56}}{\tau}\right).
+  \]
+  The last term is $O(h^{1/112-\gamma})$ and the third
+  is $O(n^{-\delta+\rho(1+\gamma)})$. Both exponents give
+  decay by our choices of $\gamma$ and $\rho$, and the
+  remaining terms also decay as powers, with a logarithm
+  in the second. Thus the bound is $O(n^{-\beta_1})$ for
+  some $\beta_1>0$. Take $n=\lceil t^\nu W_t\rceil$ with
+  $0<\nu<4\beta\beta_1$. Returning to the original heights
+  multiplies the error by $\sqrt n$. Since
+  $\sqrt n\asymp t^{\nu/2}B_t$ and $n\ge c t^{2\beta}$
+  by~\eqref{E:mixture-comparability}, the error is at most
+  $C B_t t^{\nu/2-2\beta\beta_1}$.
+  This proves Lemma~\ref{L:mixture-walk}.
+\end{proof}
+
+\subsection{Why a cube appears}\label{S:mixture-cube}
+
+Recall that $R_t$ is the second derivative at zero of the
+mean winning score $M_t(u)$ from the walk with tilt $u$.
+The walk moves by order $B_t$ over $W_t=B_t^2$ sites.
+A slope of order $1/B_t$ therefore changes a competitive
+score by order $B_t$. If we measure height in units of $B_t$
+and slope in units of $1/B_t$, one unit of response becomes
+\[
+  \frac{B_t}{(1/B_t)^2}=B_t^3
+\]
+in the original units. We have to show that the response
+really is this large and that two successive intervals
+give almost twice the response of one.
+
+\begin{lemma}\label{L:mixture-response}
+  For some $\xi>0$ and all sufficiently large integers $t$,
+  \begin{equation}\label{E:mixture-double}
+    R_t\asymp B_t^3,\qquad
+    |R_{2t}-2R_t|\le C t^{-\xi} B_t^3 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We use the Gaussian walk twice. Differentiating its density
+  expresses the response as a covariance. For the lower
+  bound we vary the increment of the walk between two
+  well-separated starting sites. To add the responses we then
+  compare the profile after the first interval with a fresh walk.
+
+  Put $W=W_t$, $B=B_t$. For input $X=P$ or $Z$ independent
+  of the arrivals, write
+  \[
+    (T_sX)_y=\max_i\{X_i+Q_s(i,y)\}-sv,\qquad
+    G_s(y;X)=(T_sX)_y-X_y .
+  \]
+  Successive operators use successive intervals. Splitting
+  at their common time counts each payment once. Adding a
+  constant to $X$ has no effect on $G_s$.
+
+  \paragraph*{How much of the walk is read?}
+  A winning path may start far from $y$, or it may start
+  nearby, go far away and return. We first bound the
+  distance of the starting site alone.
+  For a fixed $0\le s\le2t$, $m\ge1$, $J>0$ and $q\ge1$,
+  \begin{equation}\label{E:mixture-local}
+    \begin{aligned}
+      \|G_s(y;X)\|_q&\le C_q B,\\
+      \mathbb P\{\text{some winning input lies beyond }mW
+      \text{ from }y\}&\le C_J m^{-J}.
+    \end{aligned}
+  \end{equation}
+  To see this, compare the cost of reaching a distant input
+  with what the initial profile can offer there. We have
+  $W\le W_{2t}\le2W$. At distances from $mW$ to $2mW$ the
+  penalty in~\eqref{E:mixture-penalty} is at least $cmB$.
+  On the same interval
+  \[
+    \left\|\max_{|x-y|\le2mW}|X_x-X_y|\right\|_q
+    \le C_q\sqrt m\, B .
+  \]
+  This follows from the mesh bound after
+  \eqref{E:mixture-subtract}, taking the moment at least four.
+  Thus the penalty grows faster than the oscillation.
+  On each successive annulus use a higher moment to bound
+  the excess over $cmB$, and sum over $m=1,2,4,\ldots$.
+  Together with the bound inside distance $W$ this gives the
+  required estimate on the positive part.
+
+  For a lower bound, try the winning input for the flat pile.
+  Both lines of~\eqref{E:mixture-penalty} show that its
+  displacement divided by $W$ has an exponential tail. This
+  input is independent of $X$, so the oscillation out to it
+  costs at most $C_q B$ in $L^q$. The flat shortfall has
+  the same bound. This proves the first line of~\eqref{E:mixture-local}.
+  For a winner in a distant annulus, the positive error in
+  the payment bound, the oscillation or the negative part of
+  the gain must reach $cmB/3$. Taking moments of arbitrarily
+  high order and summing outwards gives the second line.
+
+  For $m\ge c_0t^\epsilon$, $c_0,\epsilon>0$ fixed, we may
+  confine even the whole winning path. As for the squares
+  of increments, a departure gives a site $x$ in a strip
+  of at most five sites at either end with
+  \[
+    G_s(y;X)\le X_x-X_y+
+    \max_{0\le j\le\lceil s\rceil,\ j\in\Z}G_j(x;X)
+    +v+K B_{2t}-cmB,
+  \]
+  where $K$ has an exponential tail. By the first line and
+  a union over $j$, departure has probability $O_J(t^{-J})$
+  for every $J$. Staying gives a lower bound $-sv$ on the
+  confined gain. Hence confinement costs $O_J(t^{-J})$ in
+  every fixed norm. A confined gain uses only the initial
+  increments in its interval and clocks within four sites of it.
+
+  \paragraph*{The derivative.}
+  Write $\Gamma=G_t(0;Z)$ and $\Delta_r Z=Z_r-Z_{-r}$.
+  First suppose that only inputs in $[-r,r]$ are allowed.
+  Tilting the walk there adds $u$ to the mean of each of
+  $2r$ independent normal increments of variance $D$.
+  Multiplying the density ratios gives
+  \[
+    \exp\{u\Delta_r Z/D-ru^2/D\}.
+  \]
+  The second derivative of this ratio at zero is
+  $((\Delta_r Z)^2-2rD)/D^2$. Since $\E(\Delta_r Z)^2=2rD$,
+  the second derivative of the mean restricted gain is a
+  covariance divided by $D^2$.
+
+  To pass to the line, increase the radius one site at a
+  time. To differentiate the change from $r$ to $r+1$,
+  use the larger interval for both terms. The difference
+  vanishes unless the search reaches beyond $r$. Even with
+  skips, a displacement $4k$ has probability at most
+  $(24t)^k/k!$ by~\eqref{E:mixture-jar}, since each decision
+  has rate sum at most $\E[w(w+2e)]\le24$ including choices.
+  After shifting back, the differentiated factors through
+  order two are $1,\Delta_{r+1} Z/D$ and
+  $((\Delta_{r+1} Z)^2-2(r+1)D)/D^2$. At fixed $t$ the
+  tilted maxima for $|u|\le1$ have $L^4$ norms at most
+  $C_t(1+r)$ by the flat height and Gaussian oscillation.
+  Thus the differences and their first two derivatives are
+  summable uniformly. We obtain
+  \begin{equation}\label{E:mixture-covariance}
+    D^2R_t=\lim_{r\to\infty}
+    \operatorname{Cov}\big(\Gamma,(\Delta_r Z)^2\big).
+  \end{equation}
+
+  We need the error at a finite radius. For $r\ge W$ keep
+  only inputs in $[-r,r]$ and take the larger of the resulting
+  gain and $-Br/W$. The floor limits the loss if the
+  restriction removes every good start. The new gain is
+  at least $-Br/W$ and at most $\max(\Gamma,-Br/W)$.
+  It differs from $\Gamma$ only if a winning input lies
+  outside or $\Gamma<-Br/W$. By~\eqref{E:mixture-local}
+  and H\"older's inequality the $L^2$ cost is at most
+  $C_J B(r/W)^{-J}$ for each $J$.
+
+  Hold this restricted gain fixed while enlarging the
+  increment from $\Delta_r Z$ to $\Delta_{2r} Z$. The
+  outer increments have mean zero and are independent of
+  the restricted gain and of $\Delta_r Z$. On expanding
+  the square, the cross term has zero covariance with the
+  gain and so does the square of the outer increments.
+  Thus the covariance is the same at $r$ and $2r$.
+
+  To restore $\Gamma$ at both radii, multiply the error by
+  the $L^2$ norms of the squares, of order $r$. Since
+  $Br=B^3(r/W)$, starting with two extra powers and summing
+  over successive doublings gives
+  \begin{equation}\label{E:mixture-cov-error}
+    \left|D^2R_t-\operatorname{Cov}\big(\Gamma,(\Delta_r Z)^2\big)\right|
+    \le C_J B^3(r/W)^{-J}.
+  \end{equation}
+  At $r=\lceil W\rceil$ the covariance itself is bounded by
+  $C B W$ by Cauchy--Schwarz. Thus $R_t\le C B^3$.
+
+  \paragraph*{Two inputs the slope can distinguish.}
+  Make the two choices in~\eqref{E:mixture-two-sides} on
+  the same arrivals, independently of $Z$. With probability
+  bounded away from zero, their starting sites satisfy
+  \[
+    i_2-i_1\ge cW,\qquad |i_j|\le CW,\qquad Q_t(i_j,0)\ge tv-CB .
+  \]
+  Indeed, for $A=\{i_2-i_1\ge c_1 W/2\}$ and $c_1$ from the
+  two mean displacements, Cauchy--Schwarz gives
+  \[
+    c_1 W\le \E(i_2-i_1)
+    \le c_1W/2+\|i_2-i_1\|_2\,\mathbb P(A)^{1/2}.
+  \]
+  The $L^2$ norm is at most $CW$. The exponential tails let
+  us impose the remaining bounds while keeping a positive
+  lower bound on the probability. Given these choices and
+  the arrivals, put
+  \[
+    s=\frac{i_2-i_1}{W},\qquad
+    e_i=\min\{s,((i-i_1)/W)_+\},\qquad
+    U=\frac{Z_{i_2}-Z_{i_1}}{Bs}.
+  \]
+  The variable $U$ is the slope of the walk between the
+  two sites in our new units. It is normal with variance
+  $D/s$. In the walk from zero to $i$ the signed length
+  shared with the interval from $i_1$ to $i_2$ is
+  $W(e_i-e_0)$. Thus
+  $\operatorname{Cov}(Z_i/B,U)=(D/s)(e_i-e_0)$.
+  By Gaussian independence we can vary $U$ while keeping
+  all the residuals fixed. They are
+  \[
+    a_i=(Z_i+Q_t(i,0)-tv)/B-U(e_i-e_0).
+  \]
+  The score at $i$ is $a_i+Ue_i-Ue_0$. We can drop the
+  common term $-Ue_0$ when finding the winner. Only between
+  the two sites does $e_i$ increase. The vertical axis
+  gives the scale of $e_i$. The position of the site
+  $i=0$ is left unspecified.
+  \begin{center}
+  \begin{tikzpicture}[x=.85cm,y=.85cm,ink,font=\small]
+    \draw[->] (-.45,0)--(10.7,0) node[right] {$i$};
+    \draw[->] (0,-.20)--(0,2.7) node[above] {$e_i$};
+    \draw[densely dashed,ink!60] (0,2)--(8,2)--(8,0);
+    \draw[densely dashed,ink!60] (3.5,0)--(3.5,.5)
+    (6.5,0)--(6.5,1.5);
+    \draw[sea,very thick] (.1,0)--(2,0)--(8,2)--(10,2);
+    \fill[sea] (2,0) circle (2pt) (8,2) circle (2pt);
+    \node[left] at (0,2) {$s$};
+    \node[below] at (2,0) {$i_1$};
+    \node[below] at (8,0) {$i_2$};
+    \draw[<->,clay,thick] (3.5,-.45)--(6.5,-.45)
+    node[midway,below,ink] {$(i_2-i_1)/2$};
+    \node[above] at (2.45,.58) {$s/4$};
+    \draw[ink!65] (2.95,.76)--(3.5,.5);
+    \node[below] at (7.25,1.27) {$3s/4$};
+    \draw[ink!65] (7.03,1.31)--(6.5,1.5);
+  \end{tikzpicture}
+  \end{center}
+  With probability bounded below we also have $\max_i a_i\le K_0$
+  and $a_{i_j}\ge-K_0$ for a large fixed $K_0$. Indeed the
+  maximum is at most $\Gamma/B+s|U|$. At the two chosen sites
+  use the payment bounds and the bounded conditional first
+  moments of $|Z_{i_j}|/B$ and $s|U|$. Together with the
+  first moment of $|\Gamma|/B$ this makes the probability
+  lost as small as we please. The test itself depends only
+  on the residuals, so it leaves the normal law of $U$ intact.
+
+  Let $x(z)$ be the rightmost winning site divided by $W$
+  when the scores are $a_i+z(e_i-e_0)$. Increasing $z$ favours
+  the larger coefficients, so $x$ is nondecreasing. Choose
+  $M$ so large that $Ms/4>2K_0$ throughout the allowed range.
+  At $z=-M$ the site $i_1$ beats every site with $e_i\ge s/4$.
+  At $z=M$ the site $i_2$ beats every site with $e_i\le3s/4$.
+  The two winners must therefore be separated by at least the
+  middle half of the interval in the picture. In our units,
+  $x(M)-x(-M)\ge s/2$.
+
+  Raising $U$ by $h$ adds $he_i$ up to a common constant.
+  A tilt of the whole walk adds $hi/W$. The difference
+  $h(i/W-e_i)$ is nondecreasing in $i$ for $0<h<1$,
+  since the ramp rises at most $1/W$ per site. Thus
+  the rightmost winner under the tilt is at least as
+  far right as $x(U+h)$. To average the displacement,
+  shift $z$ by $h$ in the integral of $x(z+h)$. Only two intervals
+  of length $h$ at the ends remain, giving
+  \[
+    \int_{-M-1}^{M+1}(x(z+h)-x(z))\,dz\ge h s/2 .
+  \]
+  On this interval the conditional density of $U$ is bounded
+  below uniformly, since $s$ stays between positive constants.
+  In every other case a tilt to the right still cannot move
+  the winner left. Thus the mean displacement in the new
+  units is at least $ch$.
+
+  Write $m(h)=M_t(hB/W)/B$. The derivative $m'(h)$ is the
+  mean winning site divided by $W$. Indeed distinct sites
+  tie with probability zero at each fixed $h$, and the
+  furthest reachable site bounds the difference quotients
+  in absolute value after division by $W$. Consequently
+  \[
+    m'(h)-m'(0)\ge ch,\qquad
+    c\le m''(0)=\frac{B}{W^2}R_t=\frac{R_t}{B^3}.
+  \]
+  This proves the lower bound.
+
+  \paragraph*{Two consecutive ages.}
+  We follow the test of three coordinates in the Stephens
+  draft~\cite[Section~39]{ballistic-kpz:26:draft}. Divide
+  the record at time $t$. The second interval starts from
+  $Y=T_t Z$, whereas the first started from $Z$. We must
+  change the starting profile in two places in the covariance,
+  in the gain at zero and in the squared increment across the
+  interval. For the latter we shall use the distance between
+  zero and the two ends.
+
+  First put $Y^\circ=Y-Y_0$. We shall pass from this
+  repinned output to the output from $P$ by comparing
+  the two inputs on the same offers. Repinning the latter
+  gives $P$ in law by invariance. One more comparison
+  takes us from $P$ to a fresh walk.
+
+  More precisely, in~\eqref{E:mixture-walk}
+  we may replace $P$ by $Y^\circ$ on lists in
+  $[-t^{\nu_0} W,t^{\nu_0} W]$, $0<\nu_0<\nu$. Indeed,
+  confine the inputs to twice this interval. The sum of the
+  losses over all these outputs is negligible by the confinement
+  estimate. Given the first interval of arrivals, a list
+  of offers $f_j$ at the outputs gives the input at $i$ the offer
+  \[
+    \max_j\{Q_t(i,j)+f_j\}-tv.
+  \]
+  The enlarged interval fits inside the one in
+  \eqref{E:mixture-walk} for large $t$. Compare inputs $Z$
+  and $P$ on this list, omitting impossible entries, and
+  separately for the height at zero to account for repinning.
+  The repinned output from $P$ has law $P$, so one more
+  application of the comparison gives the assertion.
+
+  Fix $0<\epsilon<\nu_0$ with $5\epsilon<\eta$. Use the same
+  $r=\lceil t^\epsilon W\rceil$ at both ages. Put
+  \[
+    G=G_{2t}(0;Z)-G_t(0;Z),\qquad
+    J=G_t(r;Z)-G_t(-r;Z),\qquad \Delta_r Y=\Delta_r Z+J .
+  \]
+  The gain $G$ is earned in the second interval. The correction
+  $J$ to the walk increment is earned at the two ends in the
+  first interval. For the confined gains of radius
+  $\lfloor r/8\rfloor$, $G$ uses only a neighbourhood of zero
+  and $J$ only neighbourhoods of $-r$ and $r$. These three
+  intervals of clocks are disjoint even after enlargement by
+  four sites.
+
+  Write $\Delta_r Z=U_0+V_0$, where $U_0$ is the increment
+  between $-d$ and $d$ for $d=\lfloor r/2\rfloor$, and $V_0$
+  is the sum of the two outer increments.
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=.87cm,font=\small,ink]
+    \draw[thick] (-6.75,0)--(6.75,0);
+    \foreach \x/\lab in {-6/{-r},-3/{-d},0/{0},3/{d},6/{r}}{
+    \draw (\x,.1)--(\x,-.1) node[below] {$\lab$};
+    }
+    \foreach \x in {-6,0,6}{
+    \draw[sea,very thick] (\x-.75,.68)--(\x+.75,.68);
+    \draw[densely dotted] (\x-.75,.68)--(\x-.75,0)
+    (\x+.75,.68)--(\x+.75,0);
+    }
+    \node[above] at (0,.68) {$G$};
+    \node[above] at (-6,.68) {$J$};
+    \node[above] at (6,.68) {$J$};
+    \draw[<->,thick,clay] (-3,-.78)--(3,-.78) node[midway,below,ink] {$U_0$};
+    \draw[<->,thick,densely dashed] (-6,-.78)--(-3,-.78)
+    node[midway,below] {Part of $V_0$};
+    \draw[<->,thick,densely dashed] (3,-.78)--(6,-.78)
+    node[midway,below] {Part of $V_0$};
+  \end{tikzpicture}
+  \end{center}
+  Above the line are the three searches. The two marked
+  $J$ give the gains whose difference is $J$. Below the
+  line are the walk increments. Subtracting the initial height
+  at each output leaves a gain that reads only local walk
+  increments and local clocks. For the confined gains,
+  $G$ is therefore independent of $(V_0,J)$.
+  Indeed the walk increments on the two sides of each
+  cut at $\pm d$ are disjoint, as are the clocks used in
+  the middle and at the two ends. All of $U_0$ lies
+  between the cuts, too.
+
+  Hence the covariance of $G$ with $J^2+2V_0J$ vanishes.
+  We cannot separate $G$ from $U_0$. But $(G,U_0)$ is
+  independent of $J$, and $J$ has mean zero by translation.
+  This disposes of the remaining term $2U_0J$. On restoring
+  the paths we obtain
+  \[
+    \operatorname{Cov}(G,(\Delta_r Y)^2)
+    =\operatorname{Cov}(G,(\Delta_r Z)^2)+O_L(t^{-L})
+  \]
+  for every $L$.
+
+  \paragraph*{The gain and the two ends.}
+  By composition $G$ is the gain from $Y^\circ$ in the
+  second interval. Let $G'$ be the analogous gain from a
+  fresh walk $Z'$. Restrict the inputs at the middle time
+  to $[-r,r]$, giving $G^*,G^{\prime *}$. A loss for $G$
+  requires a winning path over $2t$ to pass outside this
+  interval at the middle time. Both losses are negligible.
+  For the covariance we need just three numbers from each
+  experiment, the gain at zero and the two endpoint heights.
+  In height units of $B$ these are
+  \[
+    X=B^{-1}(G^*,Y^\circ(r),Y^\circ(-r)),\qquad
+    X'=B^{-1}(G^{\prime *},Z'_r,Z'_{-r}).
+  \]
+  Put $M_X(z)=\E\max(0,X_1-z_1,X_2-z_2,X_3-z_3)$. Then
+  $\sup_z|M_X(z)-M_{X'}(z)|\le C t^{-\eta}$. To see why a
+  single list suffices, multiply the maximum by $B$. Given
+  the second interval, make the following offers on $[-r,r]$.
+  \[
+    \begin{array}{c|c}
+      \text{site}&\text{offer}\\ \hline
+      i&Q_t(i,0)-tv-Bz_1\\
+      r&-Bz_2\\
+      -r&-Bz_3\\
+      0&0
+    \end{array}
+  \]
+  In the first row use all reachable inputs. At a repeated
+  site keep the largest offer. The two initial profiles are
+  pinned at zero, so the last row supplies the constant zero
+  in the maximum. The list is independent of both profiles.
+  The comparison for $Y^\circ$ now gives the bound, since
+  $\epsilon<\nu_0$.
+
+  How does the maximum tell us about the product we need?
+  Increase all three prices $z_i$ at unit speed. The sample
+  maximum decreases at unit speed until zero wins, then
+  stays at zero. Thus, in the sense of distributions,
+  \[
+    (\partial_1+\partial_2+\partial_3)M_X(z)
+    =\mathbb P\{X_1\le z_1,X_2\le z_2,X_3\le z_3\}-1 .
+  \]
+  A derivative in each coordinate gives the joint law.
+  Transfer all four derivatives to a smooth, compactly
+  supported test function $\psi$. The absolute difference of its
+  two expectations is at most
+  \[
+    C t^{-\eta}\|\partial_1\partial_2\partial_3
+    (\partial_1+\partial_2+\partial_3)\psi\|_1 .
+  \]
+  A covariance of a gain with a squared increment uses only
+  moments of degree at most three. Cut off a monomial of
+  degree $k\le3$ smoothly between radii $L=t^{2\epsilon}$
+  and $2L$. The four derivatives cost $L^{-4}$, the monomial
+  contributes $L^k$ and the volume $O(L^3)$. Thus the norm
+  is $O(L^{k-1})$.
+  The first coordinate has bounded moments by~\eqref{E:mixture-local}
+  and the other two have $L^p$ norms $O_p(t^{\epsilon/2})$
+  for every fixed $p\ge1$. The tail costs at most
+  $C_p t^{p\epsilon/2}L^{k-p}$ for arbitrarily large $p$.
+  Each moment error is therefore at most
+  $C t^{4\epsilon-\eta}$. When subtracting the product of
+  the means, allow an extra factor $O(t^\epsilon)$ for the
+  second moment multiplying the error in the mean gain. Returning
+  to the original units contributes $B$ for the gain and
+  $B^2$ for the squared increment. We obtain
+  \[
+    \left|\operatorname{Cov}(G,(\Delta_r Y)^2)
+    -\operatorname{Cov}(G',(\Delta_r Z')^2)\right|
+    \le C B^3 t^{5\epsilon-\eta}.
+  \]
+  In the first covariance replace $\Delta_rY$ by
+  $\Delta_rZ$ as proved above. By~\eqref{E:mixture-cov-error}
+  and $W\le W_{2t}\le2W$ we now have $D^2(R_{2t}-R_t)$ in
+  the first place and $D^2 R_t$ in the second, up to errors
+  smaller than any power of $1/t$. Since $5\epsilon<\eta$,
+  this proves Lemma~\ref{L:mixture-response}.
+\end{proof}
+
+\begin{proof}[\proofmark{mixture-pair}Proof of the orders in
+  Theorem~\ref{T:mixture-pair} and
+  Propositions~\ref{P:mixture-reflect} and~\ref{P:mixture-turn}]
+  We now have the two facts we needed. The response to a
+  change in slope is of the order of the cube of the unknown
+  height scale. It nearly doubles when the age doubles.
+  For large $j$ put
+  $b_j=2^{-j}R_{2^j}>0$. Lemma~\ref{L:mixture-response} gives
+  \[
+    |b_{j+1}/b_j-1|\le C2^{-j\xi}.
+  \]
+  Once the bound on the right is less than $1/2$, twice
+  that bound also controls $|\log b_{j+1}-\log b_j|$.
+  These differences sum absolutely. Thus
+  $b_j\to\Lambda\in(0,\infty)$ and $B_{2^j}^3\asymp2^j$.
+  For $2^j\le t<2^{j+1}$ we can now use
+  $B_{2^j}\le B_t\le B_{2^{j+1}}$. This gives $B_t^3\asymp t$
+  for all large real $t$ and~\eqref{E:mixture-comparability}
+  gives $\Var F_t(0)\asymp t^{2/3}$.
+  We still have to show that $\Lambda=g''(0)$, in
+  Lemma~\ref{L:mixture-current}.
+
+  For small nonzero $u$ choose $t$ so that $B_t=1/|u|$.
+  Evenness and
+  \eqref{E:mixture-inverse} give
+  $g(u)-g(0)=B_t/t\asymp B_t^{-2}=u^2$.
+  This proves the orders in Theorem~\ref{T:mixture-pair} and
+  Propositions~\ref{P:mixture-reflect} and~\ref{P:mixture-turn}.
+\end{proof}

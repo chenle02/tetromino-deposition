@@ -1,0 +1,192 @@
+\section{The same price for the two directions}\label{S:mixture-curvature}
+
+The comparison with Brownian motion gives the mean gain per
+unit time at any slope. Short steps show that this function
+of slope is a polynomial of degree at most two. Long steps
+identify it as a convex dual. We need both conclusions. The
+short steps alone would leave a linear term and with it the
+possibility of a different velocity.
+
+\begin{proposition}\label{P:mixture-curvature}
+  On the compact sets of Section~\ref{S:mixture-frame},
+  including zero mesh on the interaction clock, we have
+  $g''(q)=\Lambda_*$ as an ordinary derivative of $g'$.
+  For each subsequential limit of~\eqref{E:mixture-travel-field},
+  with $B$ as in Lemma~\ref{L:mixture-travel-brownian},
+  \begin{equation}\label{E:mixture-current-limit}
+    \begin{aligned}
+      \E\max_x\{B(x)+px+K(0,x;h,0)\}
+      &=h\Lambda_{*,\infty}p^2/2,\\
+      \Psi(z)&=z^2/(2\Lambda_{*,\infty}).
+    \end{aligned}
+  \end{equation}
+  The second equality concerns~\eqref{E:mixture-scaled-price}.
+\end{proposition}
+
+\begin{proof}
+  We first consider the limits constructed with physical
+  time or with positive mesh. Follow the change of drift
+  in the Stephens draft~\cite[Lemmas~33.2--33.4]{ballistic-kpz:26:draft}
+  and in Lemmas~\ref{L:goe-current} and~\ref{L:goe-tilt}.
+  The three hypotheses of Section~\ref{S:goe-drift}
+  hold. For the first use translation invariance and
+  Lemma~\ref{L:mixture-travel-brownian}. For the second
+  take $\epsilon=1/8$ in~\eqref{E:mixture-travel-strip}
+  and use~\eqref{E:mixture-scaled-price}. For the third
+  use Lemma~\ref{L:mixture-travel-agree}. Independent
+  steps compose by Lemma~\ref{L:mixture-travel-limit}.
+  Consequently, with $D=D_\infty$ for the moment,
+  \begin{equation}\label{E:mixture-drift}
+    \E\max_x\{B(x)+px+K(0,x;h,0)\}=h j(p),
+    \qquad j(0)=0 .
+  \end{equation}
+  In particular $j(0)=0$ follows by letting $h\to\infty$
+  in $|h j(0)|\le C h^{1/3}$ as in Lemma~\ref{L:goe-tilt}.
+
+  \paragraph*{Short steps.}
+  As in Lemma~\ref{L:mixture-current}, restrict to
+  $[-l,l]$ with $l=\sqrt h$. By~\eqref{E:goe-drift-3}
+  the mean error is smaller than every power of $h$
+  for bounded $p$. For the drift density on this interval
+  the second norm of the remainder after the quadratic
+  term is $O(l^{3/2})$. The restricted maximum at zero
+  tilt has second norm $O(h^{1/3})$. Thus the error after
+  division by $h$ is $O(h^{1/12})$. Interpolate the
+  quadratics at $-1,0,1$. Again $j$ has degree at most two.
+
+  \paragraph*{Long steps.}
+  As in Proposition~\ref{P:goe-small-slopes}, pass to the
+  convex dual. At output zero the argument of $\Psi$ is
+  $x/h$, with its sign. For small $\epsilon,\eta>0$ put
+  \[
+    \begin{aligned}
+      A_h&=\sup_x
+      \big(\big|K(0,x;h,0)+h\Psi(x/h)\big|
+      -\epsilon h\Psi(x/h)\big)_+,\\
+      J_h&=\sup_x\{|B(x)|-\eta x^2/h\}.
+    \end{aligned}
+  \]
+  The strip estimate gives $\E A_h\le C_\epsilon h^{1/3}$.
+  Brownian scaling gives $\E J_h=C_D(h/\eta)^{1/3}$,
+  with a finite constant by the Gaussian maximal bound
+  on successive unit intervals after scaling. Test
+  \eqref{E:mixture-drift} at $x=hz$ for a lower bound,
+  and use both suprema for an upper bound. As $h\to\infty$,
+  \[
+    \sup_z\{pz-(1+\epsilon)\Psi(z)\}\le j(p)
+    \le\sup_z\{pz-(1-\epsilon)\Psi(z)+\eta z^2\}.
+  \]
+  The optimizing sets stay bounded as the tolerances
+  decrease by the lower bound of~\eqref{E:mixture-scaled-price}.
+  Thus $j=\Psi^*$, the convex dual of $\Psi$. In particular
+  $0\le j(p)\le C p^2$ for both signs. Its linear term
+  vanishes.
+
+  \paragraph*{Measuring the coefficient.}
+  We follow the drift calculation of Lemma~\ref{L:goe-drift},
+  the Stephens draft~\cite[Theorem~39.1]{ballistic-kpz:26:draft}
+  and the conditional mean manuscript~\cite[Propositions~5.1 and~6.2]{fpp-fluctuations:26:conditional-mean}.
+  We know our response with an error bound only at powers
+  of two. Move the observation time to one of these powers.
+  Take
+  \[
+    \begin{aligned}
+      m_N&=2^{\lceil\log_2 N\rceil},& b_N&=m_N/N,\\
+      j_N&=\lfloor-dm_N+1/2\rfloor,&
+      y_N&=(j_N+dm_N)/N^{2/3}.
+    \end{aligned}
+  \]
+  Extract once more with $b_N\to b\in[1,2]$.
+  Let $B_N$ have variance rate $D^{(N)}$ for the actual
+  parameters, multiplying a common standard Brownian
+  motion independent of the clocks. Write
+  \begin{equation}\label{E:mixture-tilt-field}
+    V_N(p)=\max_{x\in N^{-2/3}\Z}
+    \{B_N(x)+p x+K_N(0,x;b_N,y_N)\}.
+  \end{equation}
+  Its limit uses all real $x$, time $b$ and output zero.
+
+  For $|p|\le A$, the absolute value of this maximum
+  and the largest absolute position among its optimizers
+  have uniform stretched exponential tails. Indeed on the
+  event of Lemma~\ref{L:mixture-travel} impose also
+  \[
+    |B_N(x)|\le C(1+z)(1+|x|^{2/3})\quad(x\in\mathbb R)
+  \]
+  at further cost $Ce^{-z}$, by the maximal inequality
+  on dyadic intervals. The input of~\eqref{E:mixture-travel-lower}
+  gives a value at least $-C_A(1+z)^k$. Beyond radius
+  $C_A(1+z)^{k'}$ both branches of the penalty
+  in~\eqref{E:mixture-travel-upper} dominate the tilted
+  Brownian allowance and this lower cost, for $N^{1/3}$
+  above a fixed multiple of $1+A$. Within that radius
+  the upper bound is polynomial in $1+z$. Use
+  \eqref{E:mixture-travel-strip} for the limit.
+
+  Restrict to $[-L,L]$, $L\ge1$, with an additional
+  constant offer $-L$ in the scaled, centred units,
+  even if no input there is reachable. The resulting
+  $V_{N,L}$ differs from $V_N$ only if $V_N<-L$ or a
+  winner lies outside the interval. Its absolute value
+  is bounded by $L+|V_N|$. Thus uniformly, including for
+  the limit,
+  \[
+    \|V_N(p)-V_{N,L}(p)\|_2\le C_A e^{-c_A L^c}.
+  \]
+  At fixed $p$ give the input an extra slope $u$ on
+  $[-2L,2L]$. The density is
+  \[
+    \exp\left(\frac{u}{D^{(N)}}(B_N(2L)-B_N(-2L))
+    -\frac{2Lu^2}{D^{(N)}}\right).
+  \]
+  This follows by completing squares in the Gaussian
+  increments, leaving the bridges unchanged. Use it on
+  the difference of the restrictions at $2L$ and $L$.
+  The floors are unchanged. The $r$th derivative of the
+  density at zero has second norm at most $C_r L^{r/2}$.
+  Hence the $r$th derivative of the expected difference
+  is bounded by $C_{r,A} L^{r/2}e^{-c_A L^c}$.
+  At fixed $L$ the restricted variables converge jointly
+  with the input by Lemma~\ref{L:mixture-travel-limit}.
+  The moment bounds give convergence of these derivatives
+  of the means. Sum over dyadic $L$, using the next
+  derivative bound for local uniformity. We obtain
+  $\E V_N\to b j$ with every fixed number of derivatives.
+
+  Translate the physical endpoints by $-j_N$ and subtract
+  the common walk value there, of mean zero. Because
+  the price $q$ is already charged on the actual displacement,
+  \begin{equation}\label{E:mixture-moving-response}
+    \begin{aligned}
+      \E V_N(p)&=N^{-1/3}\{M_{m_N}(pN^{-1/3})-vm_N
+      +pN^{-1/3}j_N\},\\
+      \left.\frac{d^2}{dp^2}\E V_N(p)\right|_{p=0}
+      &=R_{m_N}/N\longrightarrow b\Lambda_{*,\infty}.
+    \end{aligned}
+  \end{equation}
+  The linear term on the first line can be large. It
+  drops out of the second. Use~\eqref{E:mixture-shift-rate}
+  to obtain $j''(0)=\Lambda_{*,\infty}$. Duality proves
+  \eqref{E:mixture-current-limit}.
+
+  \paragraph*{Differentiating the speed.}
+  Fix the parameters. Take $N=|w|^{-3}$ in
+  \eqref{E:mixture-scaled-price} at argument $\operatorname{sgn}w$.
+  Every subsequence gives $\phi(w)=w^2/(2\Lambda_*)+o(w^2)$
+  for the unextended dual at zero. Put $w=\kappa_q'(z)$.
+  Secants at $0,z,2z$ give $|w|\le C|z|$. Thus
+  \[
+    \kappa_q(z)=zw-\phi(w)
+    =\frac{\Lambda_*z^2}2
+    -\frac{(w-\Lambda_*z)^2}{2\Lambda_*}+o(z^2).
+  \]
+  Testing the dual at $\Lambda_*z$ gives the matching
+  lower bound. Hence $g'(q+z)-g'(q)=\Lambda_*z+o(|z|)$.
+  At zero mesh use convergence of $g'$ and uniform
+  convergence of $\Lambda_*$ on a small closed interval
+  of slopes by Lemmas~\ref{L:mixture-derivative}
+  and~\ref{L:mixture-constants}. Integration there gives
+  the ordinary derivative also on this face.
+
+  This proves Proposition~\ref{P:mixture-curvature}.
+\end{proof}

@@ -1,0 +1,292 @@
+\section{Looking inside a window}\label{S:mixture-window-tests}
+
+Our aim is to move one window through its own width.
+The exterior paths may come in at any pair of sites and
+they may carry very large offers. What can one tell about
+the middle site before seeing the offers? We shall cover
+\emph{all} the possible middle sites, whatever pair of
+ends later wins. The number of intervals needed will grow
+only as a power of a logarithm when we increase the precision
+at fixed range.
+
+Here and in the next estimates we use the comparison in
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Sections~7--8}. For the vertex weights and their use
+on both sides of an independent interval we follow
+Armstrong~\cite[Lemma~20.3, Corollary~20.4 and
+Lemma~21.6]{armstrong:26:fluctuations}, and the draft
+directed by Stephens~\cite[Sections~23--24]{ballistic-kpz:26:draft}.
+We need more precise probabilities than in
+Lemma~\ref{L:mixture-midpoints}.
+
+We prove two results and use both first in
+Section~\ref{S:mixture-window-cost}.
+Lemma~\ref{L:mixture-list-mixing} says that the retained
+record tells us very little about a finite list of scores when
+$\pi B_l$ is large. Lemma~\ref{L:mixture-fine-cover} covers
+the middle sites by few intervals of length $w$. It also gives
+a function $G_I$ of such a list which is one whenever a best
+path has its middle site in $I$. Together they will show that
+the retained record hardly changes the chance of a visit to
+$I$.
+
+For the first result we use that each single score has a
+conditional mean of small variance, and pass from one score to
+a function of many. For the cover we put weights on the
+vertices of two bands, one before and one after the middle
+third, so that every good path collects at least one unit in
+each band. If the total weight were large there would be many
+disjoint good crossings of a band, which is unlikely. A pair
+of weighted vertices then gives prices on the middle third,
+and these do not depend on the clocks there. By
+Lemma~\ref{L:mixture-price-tests} the contenders for one such
+pair have their middle sites close together. Hence, the
+product of the two total weights bounds the number of
+intervals.
+
+Now a loss over a whole band could have very small
+probability. We therefore divide each band into $m$ panels and
+ask for an ordinary loss in each. We fix $N$ first, then $b_1$
+for the slack and $b_2$ for the grid, and take $H$ and $l$
+large at the end.
+
+\subsection{What a finite set of passages discloses}\label{S:mixture-window-list}
+
+Use first whole arrivals on either clock. Put $\pi=p$ and
+condition on the retained record $\mathcal C$. The same
+argument will apply to reports in physical time, with
+$\pi=\omega_-$ and record $\mathcal R$. In the latter
+application we will use Proposition~\ref{P:mixture-reports}
+for scores. The order of the arguments matters. We first
+obtain the window estimate for whole arrivals alone,
+finish Lemma~\ref{L:mixture-refresh}, and then establish
+the estimate for changing a mark in
+Lemma~\ref{L:mixture-plant}. Only then do we use the
+argument of this section for reports.
+
+Write brackets for conditional means given the indicated
+record. Take $H$ large, $a>0$ fixed. In a fresh slab take
+at most $H^a$ prescribed passages of durations $l'$ between
+fixed positive multiples of $l$, ends within $H^a W_l$ of
+a common centre. Take $l\ge H^C$. As before this last
+power can be increased after fixing the other exponents.
+Use scores $P$ in units of $B_l$.
+
+\begin{lemma}\label{L:mixture-list-mixing}
+  There are finite increasing coordinates $Z_i$ agreeing
+  with these scores divided by $B_l$ except with probability
+  $H^{-N}$ for any specified $N$. If $G$ has Lipschitz
+  constant at most $H^a$ in each coordinate, then
+  \begin{equation}\label{E:mixture-list-mixing}
+    \|[G(Z)]-\E G(Z)\|_2\le H^{-N}
+    \qquad(\pi B_l\ge H^{C'})
+  \end{equation}
+  for $C'$ sufficiently large. The estimate holds on
+  projection to the record in any deterministic part of
+  the slab.
+\end{lemma}
+
+\begin{proof}
+  For end sites $x,y$ take $\tilde u$ with
+  $g'(\tilde u)=(x-y)/l'$. The target velocity differs from
+  $d$ by at most $C H^a/B_l$. By the uniform curvature
+  bounds we can use a fixed enlarged compact set. Centre
+  at $\tilde u$, cut the centred score off below at $-l'$,
+  add the deterministic difference of the two tilt and
+  centring terms, and divide by $B_l$. This order is
+  important. Before the deterministic conversion this is a
+  single pair with zero offer and zero relative displacement,
+  after translating the output to zero. It thus uses fixed
+  constants in~\eqref{E:mixture-offers}. For reports translate
+  the prescribed kernels too. Restriction to the interval
+  retains the lower bound on rectangle averages, since
+  $l'$ exceeds the fixed length in the report test. By
+  \eqref{E:mixture-moving-costs} with parameter a large
+  multiple of $\log H$ the cutoffs are inactive with the
+  required probability, also for the entire list.
+
+  By~\eqref{E:mixture-mixing-power} each
+  $\Var([Z_i])\le C(1+\pi B_l)^{-\gamma}$, where the
+  variance here is of the conditional mean. For reports
+  use~\eqref{E:mixture-reports} with exponent one. For
+  $k$ coordinates we have as in~\eqref{E:mixture-test}
+  \[
+    \Var([G(Z)])\le k H^{2a}\sum_{i=1}^k\Var([Z_i]) .
+  \]
+  Indeed a single absolute insertion change is bounded by
+  $H^a$ times the sum of the nonnegative coordinate changes.
+  Apply this to their conditional means and integrate the
+  retention derivative on the union of the slabs. The
+  intensity integral is finite by Lemma~\ref{L:mixture-removal}.
+  For reports the forms in~\eqref{E:mixture-derivatives}
+  are positive semidefinite with nonnegative entries.
+  Thus Cauchy--Schwarz applies also to that calculation.
+  This proves~\eqref{E:mixture-list-mixing}, including
+  overlapping intervals. A further projection can only
+  lower the norm. In particular we can generate the full
+  record on an independent spatial extension and then
+  discard the extension's observations. This proves
+  Lemma~\ref{L:mixture-list-mixing}.
+\end{proof}
+
+\subsection{Possible sites at the middle time}\label{S:mixture-fine-cover}
+
+Use a fresh slab of duration $l$, $1\le D\le H^a$. Take
+all pairs of ends within $D W_l$ of a given centre in
+the moving coordinates. Let $w\ge1$ with $1\le W_l/w\le H^b$,
+where $a,b>0$ are fixed.
+
+\begin{lemma}\label{L:mixture-fine-cover}
+  For any fixed $N>0$ take $\eta=H^{-b_1}$ with $b_1$
+  sufficiently large, then $H$ large and $l\ge H^C$.
+  The following hold.
+  \begin{enumerate}
+    \item Except with probability $H^{-N}$, at most
+      $C(D+\log H)^C$ intervals of length $w$ cover the
+      midpoint sites of all paths within $\eta B_l$ of
+      optimal for their own pair. The exponent in this
+      count is independent of $a,b,N$.
+    \item For any specified interval of length at most
+      $4w$, the probability of such a site in it is at most
+      \begin{equation}\label{E:mixture-fine-cover}
+        C(D+\log H)^C w/W_l+H^{-N}.
+      \end{equation}
+    \item For a specified interval $I$ of length $w$ in
+      a fixed enlargement of the end window there is a
+      function $0\le G_I\le1$ of polynomially many
+      coordinates of Lemma~\ref{L:mixture-list-mixing},
+      with polynomial coordinate Lipschitz constants.
+      In that lemma take a larger power in place of $a$.
+      Its mean satisfies~\eqref{E:mixture-fine-cover}.
+      Outside probability $H^{-N}$, $G_I=1$ whenever
+      some optimizer for its own pair has midpoint in $I$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Take bands at fractions $[1/8,1/4]$ and $[3/4,7/8]$
+  of the slab. By~\eqref{E:mixture-polynomial}, off an
+  event of probability at most $H^{-N-2}$ all the paths in
+  question stay within $D' W_l$ and score at least
+  $-D' B_l$ in each band, $D'=C(D+\log H)^C$. Choose
+  $D'$ large enough that all confined crossings in either
+  band also score at most $D' B_l$ with the same error
+  allowance. The upper bound on score
+  in~\eqref{E:mixture-moving-costs} uses only $\log(2+D')$
+  in addition to the probability parameter.
+
+  \paragraph*{The cost of the two covers.}
+  In each band form the finite graph in the moving tube,
+  checking the tube along waiting edges too, and keep
+  all supporting anchors. Give the vertices weights as
+  in Lemma~\ref{L:mixture-midpoints}, asking for total at
+  least one along every crossing of cost at most $D' B_l$.
+  Use a minimum of total mass, capping the weights at one
+  and taking the first minimizing vertex of the resulting
+  polytope in a fixed order. This choice is measurable
+  from the arrivals in the band alone. If the mass is
+  at least an integer $k$, the flow argument there gives
+  $k$ disjoint crossings with total cost at most $kD' B_l$.
+  Count payments on the half edges and any drift over
+  the entire band. On the score bound at least half of
+  these crossings have $S\ge-3D' B_l$.
+
+  A loss test at level $3D'$ might have very small
+  probability. Instead split each band into
+  \[
+    m=\lceil(C D'+C_N\log H)^2\rceil
+    \quad\text{panels of length}\quad r=l/(8m).
+  \]
+  Then $3D' B_l\le m B_r$. By Lemma~\ref{L:mixture-panel-list}
+  every such crossing earns at least $-C_1 B_r$ on at
+  least half the panels for a fixed $C_1$, outside
+  probability $H^{-N-2}$. For a panel and one output bin
+  of width $W_r$, even one such score in that bin has
+  probability at most $1-c$. Use the loss in
+  Proposition~\ref{P:mixture-force}, read backwards from
+  the output, with a fixed threshold and free input.
+  Thus $k'$ disjoint successes have probability at most
+  $(1-c)^{k'}$. Indeed apply the presence argument of
+  Lemma~\ref{L:mixture-gap-test}, after van den Berg and
+  Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities},
+  to $k'$ paths. At one
+  bit each surviving tuple requires at most one presence.
+  We can drop confinement after splitting, keeping the
+  bin and the score.
+
+  There are at most $C(D'+1)m^{2/3}$ possible bins per
+  panel. Take $k'=\lceil C_{a,N}\log H\rceil$ and use
+  a union bound. Outside probability $H^{-N-2}$, counting
+  the successes in the panels gives
+  \[
+    \frac k2\,\frac m2\le C(D'+1)m^{2/3}m k' .
+  \]
+  We have bounded the two masses and their product by
+  $C(D+\log H)^C$ with the stated uniformity of the power.
+
+  \paragraph*{The independent middle third.}
+  Condition on the exterior of the middle third. For each
+  pair of weighted vertices, one in each band, price the
+  two faces of this third by the best scores between the
+  earlier vertex and the earlier face and between the
+  later face and the later vertex. Add the two scores
+  at each pair, retaining only sites in the tube on those
+  faces. Omit impossible pairs. At a vertex keep the half
+  edge used by each portion on its own side. These prices
+  use the exterior alone.
+
+  A path in the assertion using both vertices gives a
+  contender on this third at slack $\eta B_l$. Indeed
+  a bigger improvement between the vertices would improve
+  the whole path with its ends unchanged. For each such
+  priced problem use the first test of
+  Lemma~\ref{L:mixture-price-tests} at the midpoint with
+  allowance $w/3$. Take failure probability $H^{-N'}$
+  so small that its product with our bound on the product
+  mass is below $H^{-N-2}$. Choose $b_1$ for the slack,
+  then the power required of $l$. By conditional expectation
+  and Markov, on the mass bound the failing vertex pairs
+  have total weight less than $1/2$ except with probability
+  at most $2H^{-N-2}$. We have imposed no condition on
+  the paths through the middle third.
+
+  Each path collects at least a unit of product mass
+  and therefore at least half a unit from good pairs.
+  Choose a maximal set of midpoint sites separated by
+  more than $w/3$. No good pair can serve two members.
+  So twice the product mass bounds the number of intervals
+  of length $w$ required.
+
+  \paragraph*{One prescribed interval.}
+  Average translations by the integers from zero to
+  $\lfloor W_l\rfloor$. The law is translation invariant
+  and the translated windows all fit in the one for $D+1$.
+  On the covering event there, each covering interval meets
+  at most $C(w+1)$ of the translated target intervals.
+  This proves~\eqref{E:mixture-fine-cover}.
+
+  \paragraph*{Reading a finite list.}
+  Fix $b_1$ for the first two assertions with $D+2$
+  and $N+3$. On both faces and at the midpoint take
+  deterministic grids of actual sites spaced at most
+  $H^{-b_2}W_l$ apart, $b_2$ large after $b_1$.
+  Cover the end windows and $I$, enlarging each by
+  one mesh step. For each triple of grid sites take the
+  whole score less the sum of the two half scores, using
+  the cutoffs of Lemma~\ref{L:mixture-list-mixing} and
+  units $B_l$. Take the minimum over triples. Let $G_I$
+  be one up to $\eta/3$, zero from $2\eta/3$ onwards
+  and linear between, as a function of this minimum.
+
+  All three rounding errors are at most $\eta/12$ each by
+  \eqref{E:mixture-shift-both}, using comparable lengths.
+  Thus an optimizer through $I$ gives $G_I=1$ outside
+  the allowed error. Conversely, off the cutoff failures
+  any positive test gives a path through the enlarged
+  interval with slack at most $\eta B_l$ for its grid ends.
+  Use~\eqref{E:mixture-fine-cover} for this last event.
+  In Lemma~\ref{L:mixture-list-mixing} take a power of $H$
+  large enough to bound both the number of coordinates
+  tested and their Lipschitz constants. This proves
+  Lemma~\ref{L:mixture-fine-cover}.
+\end{proof}

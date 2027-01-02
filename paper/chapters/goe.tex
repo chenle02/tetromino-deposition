@@ -6317,7 +6317,7 @@ and~\eqref{E:intro-response}. For real $t>0$ put
   from~\eqref{E:tt-double}.
   \par\nobreak\noindent\hfill
   {\normalfont\footnotesize\sffamily\color{black!55}%
-  proved on paper; Lean proof in progress}
+  Verified in Lean.}
 \end{proposition}
 
 \begin{proof}
@@ -6560,7 +6560,7 @@ plus the reward from the starting site.
   agree, including their levels.
   \par\nobreak\noindent\hfill
   {\normalfont\footnotesize\sffamily\color{black!55}%
-  proved on paper; Lean proof in progress}
+  Verified in Lean.}
 \end{proposition}
 
 With the geometric reference of Section~\ref{S:geo-proof} this
@@ -6722,10 +6722,16 @@ hypotheses.
 Knowing the law for each input separately leaves a question.
 If we grow from two different points using the same arrivals, how
 are the two random profiles coupled? Dauvergne and Zhang
-\cite[arXiv:2412.13032v3, Theorem~1.3 and Eq.~(6)]{dauvergne.zhang:24:characterization}
+\cite[arXiv:2412.13032v4, Theorem~1.3 and Eq.~(7)]{dauvergne.zhang:24:characterization}
 identify the coupling from the KPZ fixed point laws, independence
-on disjoint time intervals, monotonicity and commutation with
-vertical translations. We follow the verification of these conditions
+on time intervals with disjoint interiors, monotonicity and commutation with
+vertical translations.
+For random kernels, a manuscript written with AI agents run by
+Groisman, Ram\'irez, Saglietti and Zaninovich gives a second
+proof~\cite[Theorem~1.1]{groisman.ramirez.ea:26:characterization}.
+It follows the strategy of Dauvergne and Zhang.
+We have not checked it in full.
+We follow the verification of these conditions
 in the proof of~\cite[Theorem~40.1]{ballistic-kpz:26:draft}.
 
 For the fully sticky cell, that theorem and Theorem~C of Groisman,
@@ -6764,9 +6770,9 @@ manuscripts~\cite{ballistic-landscape:26:draft,ballistic-kpz:26:draft,groisman.r
 
 \begin{proposition}[The joint limit, under the landscape hypotheses]\label{P:goe-field-law}
   Assume the inputs from Section~\ref{S:goe-landscape-inputs}
-  used in the second proof, and Theorem~1.3 with equation~(6)
+  used in the second proof, and Theorem~1.3 with equation~(7)
   of Dauvergne and Zhang
-  \cite[arXiv:2412.13032v3]{dauvergne.zhang:24:characterization}.
+  \cite[arXiv:2412.13032v4]{dauvergne.zhang:24:characterization}.
   For every fixed $0<\alpha\le1$ the continuous interpolants
   of~\eqref{E:goe-profile-kernel} converge in law, locally uniformly
   on $s<t$, to the directed landscape $\mathcal L(x,s;y,t)$
@@ -6819,10 +6825,10 @@ manuscripts~\cite{ballistic-landscape:26:draft,ballistic-kpz:26:draft,groisman.r
   $+\infty$ and satisfies
   $\limsup_{|y|\to\infty}H(y)/y^2\le0$.
 
-  By equation~(6) of~\cite{dauvergne.zhang:24:characterization}
+  By equation~(7) of~\cite[arXiv:2412.13032v4]{dauvergne.zhang:24:characterization}
   the displayed laws are the KPZ fixed point marginals.
-  Lemma~\ref{L:goe-compact} gives independence on disjoint time
-  intervals. For $s\le r<t$ and $g\le\mathcal K_{s,r}f$, use
+  Lemma~\ref{L:goe-compact} gives independence on time intervals
+  with disjoint interiors. For $s\le r<t$ and $g\le\mathcal K_{s,r}f$, use
   composition~\eqref{E:goe-compact-2} if $s<r$ and monotonicity
   alone if $s=r$. This gives
   \[

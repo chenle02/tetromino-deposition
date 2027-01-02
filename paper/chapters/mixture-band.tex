@@ -1,0 +1,286 @@
+\section{Counting encounters before the paths meet}\label{S:mixture-count}
+
+Two contenders can stay near each other for a long time.
+We want to count only those places where they can still
+arrive separately. At such a place we add arrivals that
+force them to meet. On the changed record we can recognize
+the place from the last time they could still have been
+apart. This is why we count backwards from the output,
+including the stays at wide pieces.
+
+We follow the count in the Stephens
+draft~\cite[Section~27]{ballistic-kpz:26:draft} and the
+planar count in Armstrong~\cite[Sections~26--27]{armstrong:26:fluctuations}.
+Throughout this section a score means $-C$ on the indicated
+segment. It includes the slope and the full continuous
+charge. We add offers only when specified. Use the integer
+moving coordinates of Section~\ref{S:mixture-letters} with
+one common phase. No option is present.
+
+The result is Lemma~\ref{L:mixture-count}. It bounds every
+moment of the number of encounters, given all the clocks
+outside the rectangles $R_\zeta$. We use it first in
+Section~\ref{S:mixture-remember}. Its model is
+Lemma~\ref{L:sh-a4}, which ends with
+\[
+  \E\left[\left(\sum_\zeta\mathbf1_{E_\zeta(C)\cap G_\zeta}
+  \right)^p\,\middle|\,\mathcal F\right]
+  \le C_{C,D_*,p,\xi}\quad\text{almost surely}.
+\]
+Here $E_\zeta(C)$ is an encounter at $\zeta$, and $G_\zeta$ is
+a test in $R_\zeta$ of probability at least $1-\xi$. At an
+encounter two good paths, one for each problem, are near each
+other and have not met before. The offers may depend on
+$\mathcal F$, and the bound does not depend on them.
+
+Two paths can have encounters at many ages. We cannot bound
+their number by looking at one record. Instead we add arrivals
+near one encounter, with Lemma~\ref{L:mixture-add-route}. They
+give the same large gain in both problems, and any two paths
+that keep most of it use a common letter. On the new record
+the good paths can be apart up to this place and not after it,
+and all of them visit it. Thus, the new record determines its
+age and its position up to a bounded number of choices. The
+new law is at most a constant times the old one, and the mean
+is bounded.
+
+For higher moments we change the record at the last encounter
+in order of age. A wide piece can make two paths meet even if
+both stay put, but an added one acts only after the earlier
+disjoint portions have ended.
+
+\subsection{A segment chosen at both ends}\label{S:mixture-free-times}
+
+\begin{lemma}\label{L:mixture-free-times}
+  In an interval of duration $s$ divide space into successive
+  bins of $\lceil W_s\rceil$ sites. Let $U_{ij}$ be the
+  greatest score in units $B_s$ of a segment from bin $i$
+  to bin $j$ with \emph{both} times free in that interval.
+  Write $-\infty$ for a missing maximum. For some $\theta,c>0$
+  and large $s$,
+  \begin{equation}\label{E:mixture-free-times}
+    \E e^{\theta U_{ij}}\le C e^{-c|i-j|}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We use the stopping argument of Lemma~\ref{L:tt-free-times}
+  and Proposition~\ref{P:sh-count}. We measure time by age,
+  so the prescribed site at $-s$ below is an output.
+  First restrict to
+  finitely many sites and their supporting clocks. On $[0,s]$
+  disclose the record from $s$ towards zero, including
+  the deterministic translations. Stop at the first
+  success for a segment of score at least $xB_s$.
+  We may omit an empty success, which requires $i=j$ and
+  $x\le0$, treating this case by the bound one.
+
+  Trim the two ends of a word only on intervals with
+  no forced decision and no translation. Its score cannot
+  decrease since $v+b\ge0$ by staying. A step of nonpositive
+  payment can be needed to reach a prescribed bin. Keep
+  both extreme steps, counting one step once if they coincide.
+  At the first success a word starts just before the step
+  disclosed at that instant. Otherwise shortening the first
+  passive interval would have given a previous success.
+  Use a fixed order to choose among the finitely many words.
+  The disclosure only reverses the order of looking.
+
+  Given the stopping record, the as yet undisclosed increments
+  are fresh. For the finite superposition this follows by
+  the exponential gaps and independent types and anchors,
+  also when a deterministic translation interrupts a gap.
+  Extend before zero and outside the restriction independently.
+  In an auxiliary copy replace the disclosed record including
+  the selected letter by fresh clocks. This gives a fresh
+  conditional law on $[-s,s]$. From the first site of bin
+  $i$ at $-s$ to the input layer of the selected step the
+  relative distance is at most $W_s+3$ and the duration
+  lies in $[s,2s]$. By Lemma~\ref{L:mixture-window-join}
+  the connection costs at most $CB_s$ with conditional
+  probability at least $1/2$. It uses no replaced letter.
+
+  Concatenate on the original extended record. The first
+  tail in~\eqref{E:mixture-frame-free} from that prescribed
+  start allows all ending times. Its penalty is at least
+  $B_s(c|i-j|-C)$ since $B_{2s}\le\sqrt2 B_s$. Thus,
+  after absorbing the fixed loss,
+  \[
+    \mathbb P\{U_{ij}\ge x\}
+    \le\min(1,C e^{-c_1 x-c_2|i-j|})\qquad(x\in\mathbb R).
+  \]
+  Exhaustion is valid since a bin uses finitely many
+  physical starts on a bounded time interval, and their
+  possible paths have finite depth even when skips are
+  allowed. Integrating $\theta e^{\theta x}$ against this
+  tail on either side of $(\log C-c_2|i-j|)/c_1$ with
+  $0<\theta<c_1$ proves Lemma~\ref{L:mixture-free-times}.
+\end{proof}
+
+\subsection{Adding a route that must be shared}\label{S:mixture-add-route}
+
+For $\zeta=(u,y)$ write
+\begin{equation}\label{E:mixture-count-box}
+  R_\zeta=[u,u+r]\times[y-4W_r,y+4W_r].
+\end{equation}
+We distinguish anchors and sites in this same rectangle.
+A test on the anchors may impose inequalities on paths
+of sites, provided it has all their supporting clocks.
+
+\begin{lemma}\label{L:mixture-add-route}
+  Fix $m\ge1$ and $\xi>0$. For all large $r$ one can choose
+  a band $[u,u+b']$, $0<b'\le r/2$, thresholds
+  $2m B_r\le H\le L_+\asymp B_r$, a test of probability
+  at least $1-\xi$ and a random addition of arrivals. Both
+  test and addition read only the anchors of $R_\zeta$.
+  The output law has bounded density relative to the
+  original law. The bound is uniform in $r,\zeta$.
+
+  In the band write $N_0,N_1$ for the two site intervals
+  of radii $W_r+1,3W_r$ about $y$. Every added decision
+  has all possible departures and exits in $N_0$. On
+  each passing input the following three properties hold
+  together with probability at least $1/2$ after the addition.
+  \begin{enumerate}
+    \item Some segment in $N_0$ scores at least $H$. Every
+      segment in $N_1$ scores at most $L_+$.
+    \item Any two segments in $N_1$ scoring at least
+      $H-mB_r$ use a common letter.
+    \item Every segment in $N_1$ with absolute displacement
+      at least $W_r$ scores at most $-4L_+$.
+  \end{enumerate}
+  Both ordinary layers of every operation are allowed.
+\end{lemma}
+
+\begin{proof}
+  We apply the conditional addition of Lemma~\ref{L:sh-a3}
+  as in Lemma~\ref{L:mix-insert}. First we specify the
+  probability estimates needed to keep its density bounded.
+
+  \paragraph*{A lower bound before choosing the level.}
+  Use only anchors and sites in the central part of the
+  band within $W_r-4$ of $y$. Delete the exterior arrivals
+  for this test, keeping the translations and the continuous
+  charge. Let $p(x)$ be the probability of a segment of score
+  at least $x$ in this restriction. The event is increasing
+  and restoration of other arrivals preserves it by stays.
+  Every site affected by the tested arrivals lies in $N_0$.
+
+  Use the gain of Proposition~\ref{P:mixture-force} with
+  unit radius and gain parameters and probability $p_0>0$.
+  Fix $C_2=\log(1/p_0)$. For $D_1\ge2$ and integer $k$
+  choose $s$ by $W_s=W_r/(D_1 k)$, and take $b'=ks$.
+  For $r$ large after these choices,
+  \[
+    b'\le r/D_1,\qquad k B_s/B_r=\sqrt{k/D_1}.
+  \]
+  On $k$ independent panels of length $s$ use returns
+  from the moving site at $y$ to the same moving site.
+  Rounding at either end is covered by the unit radius.
+  Once $D_1k$ is sufficiently large the confinement windows
+  and their supporting anchors are inside the central part.
+  Thus $p(k B_s)\ge e^{-C_2 k}$, with $C_2$ fixed before
+  $D_1,k$.
+
+  \paragraph*{The cost of travelling far inside the band.}
+  Choose $A>C_2+1$. With failure probability at most
+  $e^{-Ak}$, all segments starting within $3W_r$ of $y$
+  with both times in the band have
+  \begin{equation}\label{E:mixture-far-band}
+    -C(\pi)/B_s\le C_* k-c_* |Z|/W_s .
+  \end{equation}
+  Indeed fix first and last panels and the starting bin.
+  Record the bins visited at intermediate panel cuts and
+  the end. Use~\eqref{E:mixture-free-times} once for each
+  distinct panel, also when the whole word is in one
+  panel. By independence the expectation of the sum over
+  records of
+  \[
+    \exp\left\{\theta\sum U_{ij}
+    +(c/2)\sum|i-j|\right\}
+  \]
+  is at most $C^k$. The score divided by $B_s$ is at most
+  $\sum U_{ij}$ and $|Z|/W_s\le 2(1+\sum|i-j|)$ for
+  large $s$. Set $c_*=c/(4\theta)$, then take $C_*\ge1$
+  with $\theta C_*>\log C+A+1$. Choose $D_1$ so large
+  that $c_*D_1\ge6 C_*$. Exponential Markov absorbs the
+  $O(D_1 k^3)$ choices of panels and first bin for large $k$.
+
+  Put $L_+=C_*kB_s$. This proves the claimed upper and
+  displacement bounds, with room for the two-site rounding.
+  A positive segment in $N_1$ has range below $W_r$ up
+  to two sites. Otherwise cut at two extreme visits and
+  use the upper bound on the two outside pieces. A grid
+  of translates at spacing $\lfloor W_r/2\rfloor$ suffices
+  to cover the possible midpoints of the range. In one
+  of a fixed number $J_0$ of translates every visited
+  site is within $3W_r/4+3$ of its centre. Its supporting
+  anchors then lie within $W_r-4$. Thus the exact word
+  works in that translated test, even with exterior letters
+  deleted.
+
+  \paragraph*{One high score against two lower scores.}
+  Choose $\delta>0$ small. By Lemma~\ref{L:mixture-free-times}
+  at duration $r$, summing over boundedly many bins and
+  restoring the exterior, some $C_3\ge2m$ gives
+  $p(C_3 B_r)\le\delta/(2J_0^2)$. For large $k$ we can find
+  $2m B_r\le H\le k B_s$ with
+  \begin{equation}\label{E:mixture-two-levels}
+    J_0^2 p(H-m B_r)^2\le\delta p(H).
+  \end{equation}
+  Otherwise at levels $(C_3+jm)B_r$ the quantity
+  $J_0^2 p/\delta$ would fall below the square of its
+  previous value, starting at most $1/2$. At least
+  $c'\sqrt k$ steps are available for fixed $D_1,m,C_3$,
+  contradicting $p(kB_s)\ge e^{-C_2 k}$.
+
+  At level $x=H-m B_r>0$, two segments in prescribed
+  translates with no common letter have probability at
+  most $p(x)^2$. Use the positive certificates of
+  Section~\ref{S:mixture-letters} including every forced
+  stay. Even paths briefly at the same site give disjoint
+  bits if they have no common letter. Keep deterministic
+  translations separate, and pass from the mesh first at
+  $x-\epsilon>0$ and then with $\epsilon\downarrow0$.
+  The finite word maximum after trimming is attained.
+
+  \paragraph*{Conditioning by addition.}
+  For clarity, the construction of Lemma~\ref{L:sh-a3}
+  works on finitely many anchor and type streams of any
+  finite rates. On a time partition, order the counts.
+  Given the earlier output counts, the conditional chance
+  $f(j)$ of success given the next count $j$ increases
+  with $j$, by coupling uniform locations by inclusion.
+  For an ordinary next count $X$,
+  \[
+    \E[f(X)\mathbf1_{\{X\ge l\}}]
+    \ge\E f(X)\,\mathbb P(X\ge l).
+  \]
+  Couple the successive ordinary and conditioned counts
+  by common quantiles, then use their respective conditional
+  laws of locations. Both marginal laws are fixed, giving
+  tightness on the compact region in the space of finite
+  point measures allowing multiplicities. Against a continuous
+  nonnegative function the input integral exceeds the output
+  integral by at most the input count times the modulus of
+  continuity at the mesh size. In a weak limit the input is
+  therefore a submeasure, by a countable dense family of
+  tests. Disintegrate given the input on the standard Borel
+  space of finite lists. Use the identity on exceptional
+  inputs. The kernel translates with the test.
+
+  Apply it to central success at $H$. The density is the
+  indicator of success divided by $p(H)$, bounded by
+  $e^{C_2 k}$. Consequently the probability of failure
+  of~\eqref{E:mixture-far-band} on the output is at most
+  $e^{-(A-C_2)k}$. With this estimate in force the probability
+  of a violating pair is at most $\delta$ by
+  \eqref{E:mixture-two-levels} and the translated tests.
+  Choose $\delta$ small and $k$ large to make the sum
+  at most $\xi/2$. As the input test use conditional
+  probability at least $1/2$ of the three conclusions on
+  the output. Its failure probability is at most $\xi$.
+  All three tests read only $R_\zeta$. The unrestricted
+  bound~\eqref{E:mixture-far-band} served only to estimate
+  their probability. This proves Lemma~\ref{L:mixture-add-route}.
+\end{proof}

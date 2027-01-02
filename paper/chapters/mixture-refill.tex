@@ -1,0 +1,443 @@
+\section{Choosing a place to exchange clocks}\label{S:mixture-refill}
+
+There is a difference between a cylinder chosen in advance
+and one that we have found by following two paths until
+they meet. We need information about paths in the latter
+cylinder. We obtain it by asking how often an observer who
+sees only the outside could have predicted an encounter
+inside. The conditional count bounds this frequency. We
+then make the argument a second time, inside a smaller
+cylinder, to estimate the frequency of a failure.
+
+The argument follows the choice of radii in the Stephens
+draft~\cite[Sections~29--30]{ballistic-kpz:26:draft}
+and in Armstrong~\cite[Sections~27 and~29]{armstrong:26:fluctuations}.
+We specify which clocks the observer sees. Removing an
+arrival can change a path that would have stayed in place.
+
+At an encounter two good paths, one for each problem,
+come close without having met before.
+We need to consider only cuts $o$ that carry positive
+weight $\Lambda_o=|X_o|+Y_o$ in~\eqref{E:mixture-masses}.
+
+The result is Proposition~\ref{P:mixture-frequent}, and we use
+it first in Section~\ref{S:mixture-four-records}. Its model is
+Lemma~\ref{L:sh-r4}, which says the following for most radii
+$r$. Any two paths of one class of slack at most $\xi b(r)$
+that stay in $[-D_0,D_0]$ throughout $[-8,8]$ meet in every
+interval of length $1/16$ in $[-4,4]$. At slack at most $\xi'
+b(r)$ their distance at time zero is at most $w_0/10$. We keep
+both conclusions.
+
+At one radius and one fixed cut a failure has a small
+probability, but one that does not tend to zero. This cannot
+pay for a cut that we choose after seeing the record. We use
+instead that a failure must occur at many radii.
+\begin{enumerate}
+  \item For most radii we can draw the clocks in a cylinder
+    $Q_b$ again and still connect the two paths through it.
+    This is Lemma~\ref{L:mixture-regular}.
+  \item After such a change the encounter is still there, by
+    Lemma~\ref{L:mixture-retention}. Hence, the clocks outside
+    $Q_b$ already give it conditional probability at least
+    $1/2$. By Lemma~\ref{L:mixture-count} there are on average
+    only boundedly many such cylinders at each radius.
+  \item A failure at a large radius remains when we change a
+    much smaller cylinder inside. Thus, each further radius in
+    a nested list costs another small factor. Over order $\log
+    n$ radii this gives a negative power of $n$.
+\end{enumerate}
+We choose $D_0$ first, then $\xi$, then $w_0$ and finally
+$\xi'$.
+
+\subsection{Where to look}\label{S:mixture-where}
+
+Use~\eqref{E:mixture-cut-conditions} with $C_0=4,c_0=1/4$.
+Take $c_1$ for both the diameter and its failure probability
+in Proposition~\ref{P:mixture-narrow}, free case at $\kappa_0=1/4$
+with starts of magnitude at most $N^2$. Fix
+\begin{equation}\label{E:mixture-radii}
+  \begin{gathered}
+    0<\rho<\min(1/2,2c_1/3),\qquad
+    0<\zeta\le\rho,\qquad
+    0<a\le\eta\min(\rho/16,\zeta/8),\\
+    N=n^{1+\zeta},\qquad
+    \mathcal D=2^\Z\cap[n^{1-\rho/2},n^{1-\rho/4}],
+    \qquad L=\log^{b_0}(2+n),\\
+    \mathcal B=\{(t,z):n^{1-\rho/8}\le t\le N/2,\ |z|\le n^4\}.
+  \end{gathered}
+\end{equation}
+Choose $b_0$ as in Lemma~\ref{L:mixture-bulk} before any
+tolerances below. Use moving indices. At a cut $o$ use
+units $r,W_r,B_r$ of time, space and cost about that cut,
+$r\in\mathcal D$. We say a cut contributes if $\Lambda_o>0$.
+Measure sets of records and cuts by
+\[
+  \mu_*(U)=\int\E[\Lambda_o\mathbf1_{U(o)}]\,d\nu(o).
+\]
+For an event $F$ of the records, Cauchy--Schwarz gives
+\begin{equation}\label{E:mixture-cut-loss}
+  \mu_*(F)\le C_\gamma n^\gamma\mathbb P(F)^{1/2}
+  \qquad(\gamma>0).
+\end{equation}
+We may extend both records in time, independently off the
+given intervals.
+
+\begin{lemma}\label{L:mixture-where}
+  Except for mass $O(n^{-c})$ for some $c>0$, a contributing
+  cut belongs to $\mathcal B$, has the witnesses of
+  Lemma~\ref{L:mixture-witness} and satisfies the following.
+  On the original record every option path of score at
+  least its ordinary class maximum less $5L$ has position
+  $o(1)$ on all layers at the cut. Its excess over its
+  class maximum is at most $o(1)$ in the stated units,
+  uniformly over the radii.
+
+  Given $e>0$, at a fraction at least $1-e$ of the radii
+  all those paths have bounded range on $[-8,8]$, and for
+  any $w_0>0$ their positions lie in $[-w_0,w_0]$ at
+  $\pm h_1$ for small enough fixed $h_1>0$ and large $n$.
+  The range bound precedes the choice of $w_0$.
+\end{lemma}
+
+\begin{proof}
+  For the restriction to $\mathcal B$ use
+  Lemma~\ref{L:mixture-bulk} with $\epsilon=\rho/8$ and
+  Lemma~\ref{L:mixture-short} for reach. Deterministic
+  translations and arrival times form a null set of
+  cuts. Use~\eqref{E:mixture-cut-loss} to discard failures
+  in Lemma~\ref{L:mixture-witness} and in the free diameter
+  estimates for the two classes. Erasing an option costs at
+  most $R+C$. Both the ordinary replacement and its class
+  witness are within $B_{N^{3/4}}$ of their optimum. Their
+  distance on any ordinary layer in units $W_r$ is at most
+  \[
+    C N^{-c_1}W_N/W_{n^{1-\rho/2}}
+    \le C n^{-c_1+\zeta+\rho/2}=o(1).
+  \]
+  At the cut add at most nine sites in original units.
+  This proves the first assertions.
+
+  Use Lemma~\ref{L:mixture-shell-fail} and
+  Proposition~\ref{P:mixture-shells} with $P_0=6$ about
+  a fixed actual cut. Both time margins exceed $60r$.
+  The visit and slack just proved give the two position
+  bounds, including the motion near time zero. Here
+  and below take the upper limit in $n$ before shrinking
+  a time interval.
+
+  To see that these exceptions can still be discarded after
+  the cut is chosen, take failure probability $O(n^{-20})$
+  at each prescribed cut. By $\nu(\mathcal B)\le Cn^6$
+  and~\eqref{E:mixture-truncated}, the integral of the
+  exceptional truncated mass is $O(n^{-13})$. For a pair
+  of cuts with two independent records the same calculation
+  gives $O(n^{-7})$ for the product, even for a joint
+  failure test with the same probability bound. Restore the
+  full masses one factor at a time by
+  \[
+    \big||X_o^L|+Y_o-\Lambda_o\big|\le |X_o^L-X_o|
+  \]
+  and Lemma~\ref{L:mixture-bulk}, using independence for
+  the integral of the other factor. This proves
+  Lemma~\ref{L:mixture-where}.
+\end{proof}
+
+\subsection{Predicting from outside}\label{S:mixture-outside}
+
+Round $(\lfloor t\rfloor,z)$ to a nearest centre $b=(u,y)$
+on the mesh $r/8,\lceil W_r\rceil$, breaking ties by a
+fixed rule. Thus $|t-u|\le r/8$, $|z-y|\le W_r$. Put
+\begin{equation}\label{E:mixture-outside}
+  \begin{aligned}
+    Q_b&=[u-6r,u+6r]\times[y-D W_r,y+D W_r],\\
+    \mathcal F_b&=\sigma(\text{all marked clocks off }Q_b).
+  \end{aligned}
+\end{equation}
+Mark the two ages $u-15r,u+9r$. In estimates of connections
+and lower bounds include the enlargement of $Q_b$ by four
+sites on each side and both ordinary layers. Change clocks
+only at the anchors of the original $Q_b$.
+
+\begin{lemma}\label{L:mixture-regular}
+  Fix $D_0\ge1$, $0<e<1$, $J>0$. For fixed bounds and
+  $D\ge30$ chosen below, a radius is called regular at a
+  contributing cut with the two witnesses if it passes
+  the following tests.
+  \begin{enumerate}
+    \item Both witnesses have bounded positions and
+      absolute subcosts out to time distance $55$. Ordinary
+      paths of slack at most $B_r$ confined to $[-D_0,D_0]$
+      throughout $[-8,8]$ have uniformly vanishing motion on
+      shrinking intervals in $[-6.5,6.5]$. Each witness's first
+      marked site connects to every point of $Q_b$ and from
+      there to its second marked site with bounded cost and
+      range.
+    \item With probability at least $9/10$ on filling $Q_b$
+      afresh, keeping the original record fixed for specifying
+      the sites, these connections exist with enlarged bounds.
+      All segments between points of $Q_b$ and between the
+      two marked sites of either witness have cost bounded
+      below, even on excursions outside.
+  \end{enumerate}
+  Outside one event of probability $O(n^{-J})$, at every
+  such cut in $\mathcal B$ at least a fraction $1-e$ of
+  the radii are regular.
+\end{lemma}
+
+\begin{proof}
+  At each integer origin $(\lfloor t\rfloor,z)$ use the
+  shell tests with failure power $J+6$ and exceptional
+  fraction $e/2$, as in Lemma~\ref{L:sh-r2}.
+  Proposition~\ref{P:mixture-shells} gives the first
+  bounds with some position bound $D_1$. Take
+  $D\ge\max(30,D_0+4,D_1+4)$. The required connections
+  have durations in $[9,21]$ and $[3,15]$ in the units of
+  $r$. They follow from part 2 of the same proposition.
+  Use bounds on a slightly larger time window to allow
+  for rounding the origin.
+
+  For this origin refill every $Q_b$ with a common second
+  record and pair each filled record with a common third
+  record, all three original records independent. For a
+  time shell $I$ of length $s$ let $U'_{I,r}$ be the
+  threshold of Lemma~\ref{L:mixture-shell} at radius $r$
+  for this filled pair. Write
+  \[
+    V_I=\sup_{r\in\mathcal D}U'_{I,r}
+    \max(s/r,r/s)^{-\lambda_0/2}.
+  \]
+  Each pair has the prescribed law at fixed $r$, so
+  summing over dyadic ratios gives an exponential tail.
+  Distinct shells see disjoint increments of the three
+  records. Count by $K_I$ the radii at which
+  $V_I>A\max(s/r,r/s)^{\lambda_0/2}$. This counts every
+  failure of a filled shell test at threshold $A$.
+  With $d_I$ the distance in dyadic indices from $s$ to
+  the tested range,
+  \[
+    \mathbb P(K_I\ge l)
+    \le C\exp\{-c A 2^{(\lambda_0/2)\max(d_I,(l-1)/2)}\},
+    \qquad l\ge1 .
+  \]
+  Indeed one of $l$ indices is at least this far away.
+  There are $O(1+|\mathcal D|)$ shells at distance zero
+  and boundedly many at every positive distance. For
+  every fixed $a'>0$ it follows that
+  \[
+    \sum_I\log\E e^{a' K_I}
+    \le o_{A\to\infty}(1)(1+|\mathcal D|).
+  \]
+  Choose $a'$ large, then $A$ large. The fraction $F$
+  of filled failures exceeds $e/40$ with probability
+  $O(n^{-J-6})$. On success the second estimates hold
+  for \emph{all} marked sites in the original bounds.
+
+  If more than a fraction $e/2$ pass the first test but
+  lack the conditional guarantee, then
+  \[
+    e/20<\E[F\mid\text{original}]
+    \le e/40+\mathbb P(F>e/40\mid\text{original}).
+  \]
+  Markov's inequality and the union over $O(n^{11/2})$
+  integer origins prove Lemma~\ref{L:mixture-regular}.
+\end{proof}
+
+\subsection{The first and last changes}\label{S:mixture-retention}
+
+\begin{lemma}\label{L:mixture-retention}
+  On a successful filling of a regular radius each class
+  maximum changes by at most $C B_r$. The new record has
+  the encounter of Lemma~\ref{L:mixture-count} at
+  $(u-3r,y)$ and scale $6r$ with fixed allowance.
+  We keep any path that no changed arrival touches.
+  For every other old path we can retain either side
+  outside the time strip of $Q_b$, increasing its slack
+  by at most $C_6 B_r$. The joining piece stays within
+  $C_7 W_r$ of $y$ and uses the opposite outside part of
+  its class witness.
+\end{lemma}
+
+\begin{proof}
+  To apply the comparison of Lemma~\ref{L:sh-r3}, put
+  the old and the new times in one list. On a path in
+  either record mark a changed arrival when its footprint
+  contains the path's current input. Do this even when
+  the arrival is \emph{missing} in the record carrying
+  the path. Include additive arrivals and forced stays.
+  Thus the part through the first marked input and the
+  part from the last marked output have identical payments
+  on both records. These sites are in the enlarged cylinder.
+  Charge all intervening operations to the middle, including
+  both boundary decisions, once only if they coincide.
+  A missing operation has just two identical layers.
+
+  Write $m_J$ for a class maximum less $vN$, and $l_J,r_J$
+  for the two outside scores of its witness cut at
+  $u-15r,u+9r$, including the offer. By regularity
+  $|m_J-l_J-r_J|\le C_1 B_r$. Appending a connection
+  and the witness's opposite part bounds any old prefix
+  to the enlarged cylinder by $m_J-r_J+C_2B_r$, and
+  any old suffix from it by $m_J-l_J+C_2B_r$.
+  At the marked cuts of a new path use these two bounds.
+  The new middle costs at least $-C_3B_r$ even with
+  repeated excursions. Hence
+  \[
+    m'_J\le\max\{m_J,2m_J-l_J-r_J+(2C_2+C_3)B_r\}
+    \le m_J+C_4B_r .
+  \]
+  Conversely join the two old witness sites through
+  $(u,y)$ in the filled record. This gives $m'_J\ge
+  m_J-C_5B_r$ with two paths disjoint through $u-15r$.
+  At scale $6r$ about $(u-3r,y)$ this is precisely the
+  required earlier time, and $u+9r$ the later one.
+  The confinement interval $[u-51r,u+45r]$ lies within
+  the time bounds on the witnesses. The test rectangle
+  lies inside $Q_b$, since $4W_{6r}\le24 W_r$. The second
+  regularity test gives the middle bound and connections.
+
+  On an arbitrary old path keep the prefix through the
+  first marked input. The removed remainder scores at most
+  $m_J-l_J+C_2 B_r\le r_J+(C_1+C_2)B_r$. Connect to the
+  witness suffix at $u+9r$ for combined score at least
+  $r_J-C'_3B_r$. To keep the suffix make the other
+  comparison at the last marked output. With the maximum
+  bounds this proves Lemma~\ref{L:mixture-retention}.
+\end{proof}
+
+\subsection{A meeting near each window}\label{S:mixture-frequent}
+
+\begin{proposition}\label{P:mixture-frequent}
+  Given $D_0\ge1$ and $\varepsilon>0$, there is $\xi>0$.
+  Given also $w_0>0$, there is $0<\xi'\le\xi$ with the
+  following properties. Except for mass $O(n^{-c})$, at
+  a fraction at least $1-\varepsilon$ of the radii at a
+  contributing cut in $\mathcal B$, consider ordinary
+  paths staying within $[-D_0,D_0]$ over $[-8,8]$ in
+  the units of that radius.
+  \begin{enumerate}
+    \item In either class any two such paths of slack
+      at most $\xi B_r$ meet in every interval of length
+      $1/16$ in $[-4,4]$.
+    \item At slack at most $\xi'B_r$ their separation at
+      time zero is at most $w_0/10$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  Failure at one radius has a small fixed probability.
+  To save a power of $n$ we show that a bad outcome
+  requires failures at many nested radii. We must pay
+  for each of them even after the previous tests.
+
+  First use Lemma~\ref{L:mixture-regular} with
+  $e<\varepsilon/8$ and $J=10$. We follow the nested
+  conditional tests of Lemma~\ref{L:sh-r4}.
+
+  \paragraph*{A test with fixed ends and their prices.}
+  Given $\mathcal F_b$, price each pair on the time faces by
+  the best prefix score with offer and the best continuation
+  score added together, both from the temporal exterior.
+  Omit impossible pairs. For the comparison maximum confine
+  paths to the site radius obtained by rounding
+  $(D W_r-4)/W_{12r}$ down to a multiple of $1/48$ in
+  units $W_{12r}$. This leaves all supporting anchors in
+  $Q_b$. For paths staying within $(D-1)W_r$ of $y$ the
+  remaining margin in these units is at least
+  \[
+    1/12-1/48-4/W_{12r}>1/24 .
+  \]
+  Test paths in this inner range within $2\gamma B_r$
+  of the comparison maximum. First ask for meetings in
+  every interval of length $r/100$ in the middle interval
+  $[u-4.5r,u+4.5r]$. Separately test diameter at most
+  $\omega W_r$ on every layer there, $0<\omega<w_0/30$.
+  For either test let $F_b$ mean failure in some class.
+
+  Given $\tau>0$, Proposition~\ref{P:mixture-cylinder}
+  at duration $12r$ gives
+  $\mathbb P(F_b\mid\mathcal F_b)\le\tau$ for sufficiently
+  small $\gamma>0$. Use error $\tau/2$ per class, interval
+  fraction $1/1200$, and diameter parameter $\omega/12$
+  in the second test. Take the minimum tolerance over the
+  finitely many rounded radii. We have $B_{12r}\ge B_r$.
+  For the first test take a fixed diameter parameter, so
+  its tolerance is independent of $w_0$.
+
+  \paragraph*{Moving a failure outside.}
+  Let $I_b$ indicate the encounter of
+  Lemma~\ref{L:mixture-retention} together with the local
+  test of Lemma~\ref{L:mixture-count} at order two and error
+  $1/10$. At a regular radius
+  \[
+    D_b=\mathbf1_{\{\E[I_b\mid\mathcal F_b]\ge1/2\}}=1 ,
+  \]
+  since the filling succeeds with probability at least
+  $9/10$ and the local test reads only the inner rectangle.
+
+  Suppose the desired conclusion at tolerance $\gamma$
+  fails at a regular $r$. Take any smaller regular $r'\le
+  r/H_*$ at that cut. For large fixed $H_*$, rounding and
+  $W_{r'}/W_r\le C H_*^{-2\alpha_0}$ give $Q_{b'}\subset Q_b$.
+  A missed interval of length $r/16$ leaves one of length
+  $r/100$ on one side of the smaller time strip. For a
+  diameter failure use $t-8r'$ on its earlier side.
+  By the motion bound at the larger radius the separation
+  there exceeds $\omega W_r$ if $H_*$ is large enough
+  and then $n$ is large. Both tests remain in the
+  specified middle interval.
+
+  Refill the smaller cylinder and retain this same side of
+  both paths. Take $H_*$ so large that
+  $C_6B_{r'}\le\gamma B_r$ and $C_7W_{r'}\le W_r$.
+  The retained portions are in the original $D_0$ range.
+  The opposite portions use the \emph{same} witnesses at
+  both radii and hence have the larger-scale bound $D_1$.
+  The joins stay within $W_r$ of $y'$. Thus all portions
+  in $Q_b$ stay within $(D-1)W_r$ of $y$. The exterior
+  prices are unchanged and can only improve the scores
+  used on the two faces. The comparison maximum is at most
+  the full new maximum, so both paths pass its $2\gamma B_r$
+  test and $F_b$ occurs. Intersecting with the smaller local
+  test gives
+  \[
+    D_{bb'}=\mathbf1_{\{\E[I_{b'}\mathbf1_{F_b}
+    \mid\mathcal F_{b'}]\ge1/2\}}=1 .
+  \]
+
+  \paragraph*{Paying for the choice of centre.}
+  At each fixed pair of radii sum over the smaller centres
+  with $Q_{b'}\subset Q_b$. Bounded packing and conditional
+  Cauchy--Schwarz give
+  \begin{equation}\label{E:mixture-nested-failures}
+    \begin{aligned}
+      \sum_b \E D_b &\le2\sum_b\E I_b\le C_8,\\
+      \sum_{b'}\E[D_{bb'}\mid\mathcal F_b]
+      &\le 2\sqrt\tau\,\E\left[
+      \left(\sum_{b'} I_{b'}\right)^2
+      \,\middle|\,\mathcal F_b\right]^{1/2}
+      \le C_8\sqrt\tau .
+    \end{aligned}
+  \end{equation}
+  For the second moment condition first off the union of
+  the smaller test rectangles. Apply
+  Lemma~\ref{L:mixture-count} to that subfamily with the
+  same tests, then average. Thus $C_8$ precedes
+  $\tau,\gamma,H_*$. The earlier indicators are measurable
+  off the next cylinder. For $k+1$ prescribed decreasing
+  radii separated by factors at least $H_*$, the expected
+  count of nested sequences passing the first and successive
+  tests is at most $C_8(C_8\sqrt\tau)^k$.
+
+  Take $2(C_8\sqrt\tau)^{\varepsilon/8}<1/2$, then choose
+  $\gamma,H_*$. Split the dyadic indices modulo a fixed $b_1$
+  with $2^{b_1}\ge H_*$. If more than a fraction
+  $\varepsilon/2$ fail, some residue class of size
+  $m\asymp_{b_1}\log n$ has regular failures forcing
+  $k\ge\varepsilon m/8$. Sum over at most $2^m$ subsets
+  and the fixed residue classes. This costs a power of
+  $n$ even for existence of such a cut. Apply
+  \eqref{E:mixture-cut-loss}, first for meetings, then for
+  diameter, reducing the second tolerance if necessary.
+  This proves Proposition~\ref{P:mixture-frequent}.
+\end{proof}

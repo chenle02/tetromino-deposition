@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.49cm,y=.49cm,>=latex,ink]
+    \foreach \dx/\level/\order in
+    {0/2/{Bar, then square},12/6/{Square, then bar}}{
+    \begin{scope}[xshift=\dx*.49cm]
+      \node[font=\small] at (1.47,6.9) {\strut\order};
+      \draw[semithick] (-1,-.07) -- (4.4,-.07);
+      \foreach \i in {0,1,2}{
+      \node[below,font=\small] at (\i+.47,-.14) {$\i$};
+      }
+      \draw[densely dotted] (2,\level-.06) -- (4.25,\level-.06);
+      \draw[<->] (3.86,0) -- node[right,font=\small] {$\level$} (3.86,\level-.06);
+    \end{scope}
+    }
+    \drawpiece{sea}{0/0,0/1,0/2,0/3,13/2,13/3,13/4,13/5}
+    \drawpiece{clay}{1/0,1/1,2/0,2/1,12/0,12/1,13/0,13/1}
+    \foreach \i in {0,1,2,3}{
+    \node[white,font=\small,inner sep=0pt] at (.47,\i+.47) {$\ast$};
+    \node[white,font=\small,inner sep=0pt] at (13.47,\i+2.47) {$\ast$};
+    }
+  \end{tikzpicture}
+  \caption[Two readings of the same clocks]{In both piles clock~$0$
+    rings first and clock~$1$ next. The square needs support from
+    below. The starred bar sticks on contact along an edge. The
+    arrows give the height at~$1$.}
+  \label{F:mixture-forecast}
+\end{figure}

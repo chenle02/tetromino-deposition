@@ -1,0 +1,243 @@
+\section{Seven lines through a suspected corner}\label{S:mixture-secants}
+
+If the preferred velocity changes quickly in a small interval
+of prices, two nearly optimal routes can reach distant outputs
+from one input. Then their common past matters very little for
+the \emph{difference} between the two heights. We shall use the
+cost of opening four extra sites to put a limit on how often
+this can happen.
+
+Lemma~\ref{L:mixture-derivative} gives the derivative of the
+speed, with a power bound for its change. We use it first in
+Section~\ref{S:mixture-angle-proof}.
+
+Suppose that the derivative changes by $m$ over a very short
+interval of slopes. We test seven lines with slopes in and
+near this interval. Winning paths from two outputs at distance
+about $Tm/2$ then arrive in the reversed order. We exchange
+them and find one input that serves both outputs at a small
+loss. Hence, the increments between the two outputs hardly
+depend on the surface before the last $T$ units of time. They
+would then be nearly the same at a much later time. However,
+by~\eqref{E:mixture-pay-four} two columns at a suitable
+distance must differ by more at that time. This is a
+contradiction.
+
+The bound in~\eqref{E:mixture-pay-four} becomes weak when one
+kind of arrival is rare. The argument therefore works only for
+intervals shorter than a power of the least probability
+$\pi_*$. For longer ones we remove a rare kind, or pass to one
+of the two extreme meshes, and compare the two speeds. Since
+there are finitely many kinds, an induction covers all cases.
+
+In this section $D$ is the distance between the two outputs,
+and $\chi$ is the second derivative of $g$ as a measure.
+
+For the restriction on velocities at nearly the same
+nonzero supporting slope, see the count of strips in
+\emph{Ballistic deposition and the directed
+landscape}~\cite[Section~4]{ballistic-landscape:26:draft}.
+
+\begin{lemma}\label{L:mixture-derivative}
+  On each compact set of Section~\ref{S:mixture-frame}
+  the derivative $g'$ exists, is strictly increasing in
+  the slope at fixed law and is jointly H\"older continuous.
+  It stays a positive distance from both extreme velocities.
+  For $\chi$ the second derivative measure of $g$ at fixed
+  law and $\rho>0$ sufficiently small,
+  \begin{equation}\label{E:mixture-mass}
+    \chi([q-r,q+r])\le C r^\rho\qquad(0<r\le r_0).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We follow the secant argument of
+  Proposition~\ref{P:sh-equilibrium}. The issue for the
+  mixtures is that the gain in~\eqref{E:mixture-pay-four}
+  can be arbitrarily small. We begin with a bound independent
+  of this gain on a range of radii that can depend on it.
+
+  \paragraph*{Selecting a cell.}
+  Take $0<\epsilon<\min(\gamma/2,1/8)$ for the $\gamma$
+  of Lemma~\ref{L:mixture-saving}, and $r=T^{-1/2+\epsilon/2}$.
+  Suppose the mass in~\eqref{E:mixture-mass} exceeds
+  $T^{-\epsilon/4}$. Divide the line into half-open cells
+  of length $r$, assigning each endpoint once. Start with
+  a cell meeting our interval and carrying at least a third
+  of this mass. Move at most five cells at a time whenever
+  this more than doubles the mass. Since the total is at
+  most $2\lambda$, there are $O(\log T)$ moves. For the
+  final centre $b$ and cell mass $m$,
+  \[
+    m\ge T^{-\epsilon/4}/3,\qquad |q-b|\le Cr\log T,
+    \qquad\chi([b-4r,b+4r])\le C m .
+  \]
+  All prices to be used remain in our enlarged compact set.
+
+  \paragraph*{One input for distant outputs.}
+  Put $D=\lfloor Tm/2\rfloor$. At outputs $0,D$ test all
+  seven lines of slopes $b+ir$, $-3\le i\le3$, at time $T$.
+  Require each detrended height to be within $Trm/32$ of
+  $Tg(b+ir)$. Since $Trm\ge T^{1/2+\epsilon/4}/3$, failure
+  costs $O(T^{-12})$ by~\eqref{E:mixture-uniform-scores}.
+  From zero take a winner at $b+2r$, from $D$ one at $b-2r$.
+  Write $z_+,z_-$ for their input minus output displacements.
+  Testing them respectively on the two inner lines gives
+  \[
+    z_+\ge T\frac{g(b+2r)-g(b+r)}r-Tm/16,\qquad
+    z_-\le T\frac{g(b-r)-g(b-2r)}r+Tm/16 .
+  \]
+  The two secants differ by at least $m$, so
+  $z_+-z_-\ge7Tm/8>D$. The tests at $b\pm3r$ put both
+  displacements within $CTm$ of $T\xi$ for any
+  $\xi\in\partial g(b)$, by the mass bound at radius $4r$.
+  Since $|g(b\pm2r)-g(b)\mp2r\xi|\le Crm$, the two paths
+  at price $b$ lose at most $CTrm$ against the winners there.
+
+  The input order is reversed. Exchange the output ends
+  as in Section~\ref{S:mixture-trap}. Total loss is preserved
+  and individual losses are nonnegative. Thus there is one
+  input $x$ reaching both outputs with loss at most
+  $d_*=CTrm$. It also reaches every output in between.
+  Follow a route until it passes the desired output, take
+  that site in the crossing operation and stay thereafter.
+  The last construction asserts only reachability.
+
+  \paragraph*{Variation on the intervening bonds.}
+  For slope $b$ write $F,S$ for the detrended outputs
+  of the line and of the line plus $f$. Put $U=S-F$ and
+  $Q_x(y)=Q_T(x,y)+b(x-y)$. We claim
+  \begin{equation}\label{E:mixture-two-wings}
+    \sum_{i=0}^{D-1}|U(i+1)-U(i)|
+    \le U(0)+U(D)-2f(x)+4d_* .
+  \end{equation}
+  Each of $F-Q_x$ and $S-f(x)-Q_x$ is nonnegative.
+  In either experiment the rightmost winning input is
+  nondecreasing in the output by exchange. While two
+  consecutive inputs are both at most $x$, exchange the
+  winner to the larger output with the route from $x$
+  to the smaller one. The excess over the route from $x$
+  is nonincreasing there. For two inputs at least $x$
+  it is nondecreasing by the reverse exchange. At most one
+  step is left, so the variation of each excess is at most
+  the sum of its endpoint values. Subtract the two excesses
+  and use $F-Q_x\le d_*$ at the two ends. This proves
+  \eqref{E:mixture-two-wings}.
+
+  \paragraph*{The loss of memory.}
+  For $f$ take the detrended output from an earlier
+  independent run of duration $z$ at slope $b$, pinned
+  at zero. Let $d_b(t,z)$ be the mean absolute difference
+  at one bond of the gradients from ages $t,t+z$ on the
+  same past. Joint translation invariance and
+  $\E_f f(x)=0$, conditionally on the recent searches,
+  give
+  \begin{equation}\label{E:mixture-mean-wings}
+    Dd_b(T,z)\le 2(m_{T+z}(b)-m_z(b)-m_T(b))+CTrm .
+  \end{equation}
+  Indeed on failure the conditional first norm of $U(i)$
+  is at most $C(D+R_i)$, where $R_i$ is the recent reach
+  from $i$. Sum the first absolute gradient moments in
+  Lemma~\ref{L:mixture-average} on the interval joining
+  zero to the input range. The second norm of $R_i$ is
+  $O(1+T)$. Cauchy--Schwarz and the failure probability
+  give a cost $O(T^{-4})$ even summed over all outputs,
+  allowing removal of the success event at the endpoints.
+
+  Average over $z\in[p,p+N]$ for any fixed $p\ge0$.
+  The average of $m_{T+z}(b)-m_z(b)$ tends to $Tg(b)$
+  by cancellation at the ends as $N\to\infty$.
+  The deficit at $T$ is at most $CTrm$. The contraction
+  in the proof of Lemma~\ref{L:mixture-average} gives
+  \[
+    d_b(T,p)\le d_b(T,p+z)+d_b(T+p,z)
+    \le d_b(T,p+z)+d_b(T,z).
+  \]
+  Averaging in $z$ from zero gives $d_b(T,p)\le Cr$
+  for every $p\ge0$.
+
+  \paragraph*{The obstruction at a much later time.}
+  Set $s=T^{2/\epsilon}$, $n=\lfloor T^{1-3\epsilon/2}\rfloor$
+  and $\eta=\epsilon^2/32$. Assume $T\ge C\pi_*^{-L_0}$
+  for $L_0$ so large that $3/L_0<\epsilon/16$.
+  Since $L_s\le Cs^{1/2-\gamma}$, we can apply
+  \eqref{E:mixture-pay-four} at age $s$ with exponent
+  $\eta$, increasing $L_0$ if necessary. On the other hand
+  sum the comparison of ages $s,T$ over $n$ bonds. Since
+  $\pi_*^3\ge cT^{-\epsilon/16}$ and $\eta/\epsilon=\epsilon/32$,
+  the lower bound for $J_n(1+J_n)$ tends to infinity.
+  Taking a square root, at the selected slope $b$ we get
+  \[
+    c T^{1/2-27\epsilon/32}
+    \le c'\pi_*^3 T^{1/2-3\epsilon/4-\eta/\epsilon}
+    \le J_n(s)\le 2L_T+Cnr\le CT^{1/2-\epsilon}.
+  \]
+  This is impossible for large $T$. Thus for some $L_*\ge1$,
+  \begin{equation}\label{E:mixture-small-r}
+    \chi([q-r,q+r])\le C r^{\epsilon/(2-2\epsilon)}
+    \qquad(0<r\le c\pi_*^{L_*}).
+  \end{equation}
+
+  \paragraph*{Removing the least probability.}
+  We now pass to all radii. At zero mesh induct on the
+  number of types of spread, allowing any law $\mu$ of
+  the additive sizes. Next at positive mesh induct on the
+  size of the physical support, with the whole zero mesh
+  case available. In physical units alone use induction
+  directly on the physical support. At each induction step
+  we may first enlarge the compact set slightly since all
+  the defining inequalities are strict.
+
+  If $\pi_*$ is bounded below there is nothing to do.
+  Otherwise we can pass to a law covered at an earlier
+  stage with
+  \begin{equation}\label{E:mixture-delete-type}
+    \sup_{|q'-q|\le r_0}|g(q')-\widetilde g(q')|
+    \le C\pi_*^\kappa
+  \end{equation}
+  for some fixed $\kappa>0$. Here are the choices.
+  \begin{itemize}
+    \item In physical units delete a least probable type
+      and normalize. The spread rate is bounded below
+      before deletion. At zero mesh do the same in $\nu$.
+    \item At $0<h^2\le\sqrt{\pi_*}$ use zero mesh with
+      the same two conditional laws.
+    \item At $0<1-h^2\le\sqrt{\pi_*}$ use mesh one
+      with the same two laws. We remove the whole additive
+      part, hence at least one type.
+    \item In the remaining case delete one least physical
+      mass and normalize, keeping $\mu$ fixed if $h=1$.
+      Every nonzero group before deletion has total mass
+      at least $\sqrt{\pi_*}$. Thus the two conditional laws
+      change by at most $C\sqrt{\pi_*}$ in first norm and
+      the mesh changes by at most $C\sqrt{\pi_*}$.
+  \end{itemize}
+  The comparison follows from~\eqref{E:mixture-speed-holder}
+  and its physical version, with~\eqref{E:mixture-compare-noise}
+  when we pass to zero mesh.
+
+  Suppose the earlier cases give the exponent $\rho'\le1$.
+  The second difference of $g$ at step $2r$ integrates
+  $\chi$ against $(2r-|x-q|)_+$. Hence
+  \[
+    \chi([q-r,q+r])\le C(r^{\rho'}+\pi_*^\kappa/r).
+  \]
+  This suffices for $r\ge\pi_*^{\kappa/2}$. Down to
+  $c\pi_*^{L_*}$ use the bound at $\pi_*^{\kappa/2}$,
+  which costs at most $Cr^{\rho'\kappa/(2L_*)}$, reducing
+  $\kappa$ to at most one. Below that radius use
+  \eqref{E:mixture-small-r}. The finitely many steps of
+  induction prove~\eqref{E:mixture-mass}.
+
+  In particular there are no atoms of $\chi$ here. The
+  secant inequalities defining our compact sets keep the
+  derivative strictly between the extreme velocities, with
+  a fixed margin by continuity and a finite covering.
+  Lemma~\ref{L:mixture-no-segment} gives strict increase.
+  Finally approximate the two derivatives at parameter
+  distance $\Delta$ by secants of length $\Delta^{1/50}$.
+  By~\eqref{E:mixture-speed-holder} and~\eqref{E:mixture-mass}
+  the difference is at most
+  $C(\Delta^{1/50}+\Delta^{\rho/50})$. This proves
+  Lemma~\ref{L:mixture-derivative}.
+\end{proof}

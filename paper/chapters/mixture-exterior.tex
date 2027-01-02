@@ -1,0 +1,330 @@
+\section{Which windows can the path reach?}\label{S:mixture-window-cost}
+
+Take a cut at time $t$. How likely is a particular site on
+the cut to be on the chosen path? There are two quite different
+scales in the answer. To reach a neighbourhood of the site
+the path has to come from a distance of order $W_T$. Once
+nearby it has many sites to choose from. We shall pay for
+the approach with the arrivals outside a rectangle, leaving
+those inside free for the second calculation. We follow
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Sections~5, 7 and~8}.
+
+In the first experiment we see only the retained
+arrivals, while in the second we see every arrival time
+and anchor but know each mark only through its report.
+
+Recall that $b_y$ is the conditional probability, given the
+record in use, that the path is in the window of width $w$
+starting at $y$. We divide the cut into bins of width $W_L$,
+each with about $\lambda_0=W_L/w$ windows.
+In~\eqref{E:mixture-two-aims} we want to bound the largest
+$b_y$ near a bin, and the change of $b_y$ when we move the
+window by $w$. Here we prove the first bound. The second is
+proved in Section~\ref{S:mixture-translate}, where we use
+both.
+
+We measure the cost of coming near a bin on the scale
+$\mathcal B=\sqrt{W_L/W_T}\,A_w$, where $A_w$ comes
+from the sum of squared window probabilities
+in~\eqref{E:mixture-windows}.
+
+The first bound has to be smaller by nearly the whole factor
+$\lambda_0$ than the cost $\mathcal{B}$ of coming near the
+bin. The approach and the choice of a site depend on the same
+arrivals, and we separate them as follows.
+\begin{enumerate}
+  \item In~\eqref{E:mixture-window-cost} we bound the expected
+    number of rectangles visited by both paths by the sum of
+    squares of the $b_y$.
+  \item In Lemma~\ref{L:mixture-window-gate} we ask only the
+    arrivals outside a rectangle $J^0$ whether a gain of the
+    usual size could bring the path here. If not, a visit is
+    very unlikely.
+  \item The arrivals inside do not depend on the answer. By
+    Lemma~\ref{L:mixture-fine-cover} a given window is then
+    chosen with probability at most
+    $CH^\varepsilon/\lambda_0$, and by
+    Lemma~\ref{L:mixture-list-mixing} the record inside hardly
+    changes this. We multiply the two bounds
+    in~\eqref{E:mixture-gate-product}.
+\end{enumerate}
+The short rectangle $J$ of duration of order $U$ is for the
+second bound. We choose $\nu$, $\beta$ and $\delta$ before
+$B$, then the powers in the tests, then $C_0$, and take $H$
+large at the end.
+
+\subsection{The cost of the approach}\label{S:mixture-reach}
+
+We use the two experiments of
+Section~\ref{S:mixture-window-list}, in the order given
+there. Keep $b_y,A_w$ of~\eqref{E:mixture-windows} and
+the brackets for conditioning on the record in use.
+Define $Z_n$ as in Section~\ref{S:mixture-charges}, with
+these brackets. For $T/n$ integral, $n$ and $T/n$ large,
+\begin{equation}\label{E:mixture-window-cost}
+  \frac nT Z_n\le C\,\frac{W_n}{W_T}A_w^2
+  \qquad(1\le w\le W_n).
+\end{equation}
+
+\paragraph*{The same test for two reports.}
+In using~\eqref{E:mixture-finite-test} we can take the
+alteration to be the identity. Set the common intensity of
+the part to be altered to zero in
+Lemma~\ref{L:mixture-replace}. Each event $E_{Qj}$ there
+now concerns a single pile. To square a conditional
+probability, make two independent completions given the
+record. Before conditioning, their joint law on the
+inside is independent of the two exteriors.
+
+For whole arrivals this is the common and private construction
+in Lemma~\ref{L:mixture-outside-test}. For reports the
+arrivals carry pairs of marks, with probabilities
+$\E[\nu_z(m)\nu_z(m')]$ at $z$. Use the product of
+Poisson processes for these ordered pairs. The two gain
+events still increase under insertion, even if the two
+members of a pair differ. Thus the proof of
+\eqref{E:mixture-outside-test} applies with the same lower
+bound on simultaneous gain. Impose $E_{Qj}$ in the first
+pile. This proves~\eqref{E:mixture-cost-visit} for these
+brackets. The first term of~\eqref{E:mixture-no-visit-cost}
+uses only one pile. Hence we have~\eqref{E:mixture-finite-test}
+for both experiments.
+
+\paragraph*{From a visit to a window.}
+For any of the finitely many indices $k$ in that test,
+$D_{Q,k}$ requires the path to stay within $C W_n$ of
+the centre of the bin throughout the time interval of
+$Q$. At each time $t$ there, all $w$ windows containing
+the site start within $(C+2)W_n$ of the centre, measured
+in the coordinates $X=y+d(t-T)$. Hence
+\[
+  w^2\E\big([D_{Q,k}]\big)^2
+  \le C W_n\sum_{y\ \mathrm{in\ this\ range}}\E b_y^2 .
+\]
+Integrate over the interval and add over $Q$. A window
+appears a bounded number of times. Apply
+\eqref{E:mixture-finite-test} and Cauchy--Schwarz in
+the finite list to obtain~\eqref{E:mixture-window-cost}.
+
+\subsection{Two lengths for one translation}\label{S:mixture-two-lengths}
+
+In the hypotheses of~\eqref{E:mixture-window-translate}
+increase $C_0$ as needed. Fix $B\ge3$, to be chosen below,
+and put
+\begin{equation}\label{E:mixture-two-lengths}
+  U=w^{3/2}H^B,\quad L=UH^{3/2},\quad
+  \lambda_0=\frac{W_L}w=H^{1+2B/3},\quad
+  \mathcal B=\sqrt{W_L/W_T}\,A_w .
+\end{equation}
+Here $L$ is a time length local to this proof. The
+rectangles defining $\omega_-$ keep their fixed size.
+Since $\pi\le1$, both $w$ and $T/L$ can be required
+to exceed any fixed power of $H$.
+For $4L\le t\le T-4L$, divide the moving axis into bins
+$P_j=[j W_L,(j+1)W_L)$ centred at $c_j$. Write
+$y\in P_j$ when $y+d(t-T)\in P_j$. Put
+\[
+  \|f\|^2=\frac1T\int_{4L}^{T-4L}\sum_j\E|f_j(t)|^2\,dt,
+  \quad b_j^*=\max_{|y+d(t-T)-c_j|\le2W_L} b_y,
+  \quad e_j=\frac1w\sum_{y\in P_j}|b_y-b_{y+w}|.
+\]
+Our two aims, with $\varepsilon=1/50$, are
+\begin{equation}\label{E:mixture-two-aims}
+  \|b^*\|\le C H^{2\varepsilon}\mathcal B/\lambda_0,\qquad
+  \|e\|\le C H^{-1/3}\mathcal B .
+\end{equation}
+In the sum of squares in~\eqref{E:mixture-window-square}
+one factor will cost $2b_j^*$ and the other $w e_j$.
+We need to save the entire factor $\lambda_0$ in the
+first estimate. We work at fixed $t,j$. At such cuts
+there is almost surely no arrival. All versions for
+integration can be taken jointly measurable by finite
+searches with the given tie order, exhaustion and integration
+over independent completions.
+
+\paragraph*{The two rectangles.}
+Use anchors $i$ at times $s$, with $X=i+d(s-T)$.
+As usual omit the left endpoint of a time interval for
+arrivals. Set
+\begin{equation}\label{E:mixture-patches}
+  J=\{|s-t|\le U,\ X\in P_j\},\qquad
+  J^0=\{|s-t|\le L/4,\ |X-c_j|\le H^\nu W_L\}.
+\end{equation}
+Call the index relevant if the original selected path
+visits within eight sites of $P_j$ in the time interval
+of $J$, or is within $4W_L$ of $c_j$ at $t$. Count
+ordinary sites, including those at jumps.
+
+Take $0<\nu<\varepsilon/10$. Choose $0<\beta<1/8$ so
+small that the range bound~\eqref{E:mixture-polynomial}
+at $D\le3H^\beta$ in time $2U$ is at most $H^{1/4} W_U$.
+Then choose $0<\delta<\min(\nu,\beta/4)$ so small that
+at $D\le10H^\delta$ in time $L/2$ this bound is at most
+$H^\nu W_L/4$, and the coefficient $C(D+\log H)^C$ in
+\eqref{E:mixture-fine-cover} is at most $H^\varepsilon$.
+The powers in those estimates allow these choices before
+$B$. Take $H$ sufficiently large after the choices.
+
+We ask the exterior whether a gain of the usual size could
+bring the path here. If the answer is yes, a fresh filling
+does so with probability bounded below.
+
+\begin{lemma}\label{L:mixture-window-gate}
+  For any fixed $N$ there are tests $G_j$ of the actual
+  arrivals outside $J^0$ and exceptional events $D_j^-$
+  such that
+  \begin{equation}\label{E:mixture-window-gate}
+    \|[G]\|\le C H^\varepsilon\mathcal B,\qquad
+    \|[D^-]\|\le C H^{-N}\mathcal B .
+  \end{equation}
+  On relevance, except on $D_j^-$, $G_j$ holds. The path
+  stays within $H^\delta W_L$ of $c_j$ throughout the time
+  interval of $J^0$ and its range throughout that of $J$
+  is at most $H^\beta W_U$, on the same event.
+\end{lemma}
+
+\begin{proof}
+  Use two divisions into rectangles $Q$, one with
+  $n=T/\lfloor T/L\rfloor$, one with $n=T/\lfloor T/(8U)\rfloor$.
+  For $t,j$ list the rectangles whose intervals meet
+  $[t-U,t+U]$ and whose bins meet
+  $[c_j-5W_L,c_j+5W_L]$. Relevance forces a visit in each
+  list. Their lengths are at most $C M_*$, with $M_*=1,H$
+  respectively, since $W_L=H W_U$. Conversely a rectangle
+  occurs for at most $C$ indices $j$ and a set of times
+  of length at most $C n$. Thus
+  \begin{equation}\label{E:mixture-window-list}
+    \left\|\left(\sum_{Q\ \mathrm{listed}}a_Q\right)_j\right\|
+    \le C\sqrt{M_* n/T}\left(\sum_Q\E a_Q^2\right)^{1/2}.
+  \end{equation}
+
+  \paragraph*{The indices we keep.}
+  Fix $N_1>N+1$. Given $N_1,\delta$ take $D$ large,
+  then take the enlargement ratio $G_*$ and the threshold
+  $H'$ of Lemma~\ref{L:mixture-replace} for this $D$.
+  Keep $k\le k_*=\lfloor\log_{G_*} H^\delta\rfloor$.
+  We can arrange that
+  \[
+    \sum_Q\E\left([\text{visit but no }D_{Q,k}
+    \text{ for } k\le k_*]\right)^2
+    \le C H^{-2N_1}Z_n .
+  \]
+  Indeed sum the norms in~\eqref{E:mixture-cost-visit}
+  above $k_*$.
+  The ratio to $\sqrt{Z_n}$ is at most
+  $C(1+k_*)^{2P_*}G_*^{-(D-4)k_*/2}$. In squared norm the
+  remaining term in~\eqref{E:mixture-no-visit-cost}, divided
+  by $Z_n$, is at most $C(T/n)^{4/3-D/4}$ by the bin
+  count in Section~\ref{S:mixture-charges}. Increase $C_0$
+  last to have all indices available and this term small
+  enough.
+
+  Let $D_j^-$ be the union of these failures over the two
+  lists. Use~\eqref{E:mixture-window-list}
+  and~\eqref{E:mixture-window-cost} to get the second
+  bound of~\eqref{E:mixture-window-gate}. The centre time
+  of a listed rectangle is within $n/2+U$ of $t$. Thus
+  for any retained index the interval $I_k$ includes
+  the whole interval of $J^0$ on the coarse list, that
+  of $J$ on the fine list. On $D_{Q,k}$ the distance
+  from the bin centre on $I_k$ is at most
+  $H'H^{2\delta/3}W_n$. On the coarse list add $C W_L$
+  for the distance between centres. On the fine list
+  use twice the distance bound for the range. This gives
+  both path estimates.
+
+  \paragraph*{Reading only the exterior.}
+  For each $Q$ on the coarse list and $k\le k_*$ take
+  the exterior question of Lemma~\ref{L:mixture-outside-test}
+  in one pile, with radius $C H^\nu W_{m_k}$. Its
+  rectangle contains $J^0$. The question compares
+  the avoiding value with the exterior score plus offer
+  and $H' B_{m_k}$. Let $G_j$ be a positive answer
+  somewhere on this list. It is necessary on relevance
+  outside $D_j^-$.
+
+  For fixed $k$ the expected squares of the conditional
+  probabilities of positive answers sum over $Q$ to at
+  most $C(H^\nu G_*^k)^4 Z_n$. Indeed on two positive answers
+  a fresh paired filling forces both paths to touch with
+  probability bounded below. This bound uses only the
+  radius for the fixed threshold $H'$. Now apply
+  \eqref{E:mixture-enlarge}. By~\eqref{E:mixture-window-list}
+  with $M_*=1$ and~\eqref{E:mixture-window-cost}, summing
+  the norms over $k$ costs at most
+  \[
+    C(1+\log H)H^{2(\nu+\delta)}\mathcal B
+    \le C H^\varepsilon\mathcal B .
+  \]
+  This proves Lemma~\ref{L:mixture-window-gate}.
+\end{proof}
+
+\subsection{The heaviest window}\label{S:mixture-window-most}
+
+For either $J^0$ or $J$ write $o$ for the actual exterior
+and $x_i,x_o$ for the inside and outside observations.
+Keep the inside arrivals and extend to the full time
+band with independent fresh arrivals elsewhere. Given $o$
+this has the original law of a full band. If $A$ uses
+$o$, the inside arrivals and independent auxiliary randomness,
+\begin{equation}\label{E:mixture-gate-product}
+  \|[\mathbf1_{G_j} A]\|_2\le\|[G_j]\|_2
+  \mathop{\mathrm{ess\,sup}}_o
+  \|\E[A\mid o,x_i]\|_{L^2(x_i)} .
+\end{equation}
+The two records use separate draws. Given $o$, the exterior
+record tells us nothing further about the inside. Also
+$x_i$ is independent of $(o,x_o)$. At fixed $x_o$
+integrate over $o$ given $x_o$, using the triangle inequality
+in $L^2(x_i)$. Now take the norm in $x_o$. Thus a failure
+with probability $H^{-N'}$ given the exterior costs at
+most $H^{-N'/2}$ times the norm of $[G_j]$. This is the
+product estimate of
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Section~8, item~4}. It applies before making any selection
+inside.
+
+On relevance outside $D_j^-$, use the full extension from
+$J^0$. Both ends of the selected crossing lie within
+$H^\delta W_L$ of $c_j$. By~\eqref{E:mixture-polynomial}
+with $D=10H^\delta$ all optimizers for all such ends stay
+strictly inside the spatial interval of $J^0$ in the
+extension, off a failure with probability at most $H^{-N'}$.
+The margin includes every supporting anchor. The actual
+path stays inside too. Hence its crossing is optimal
+for its pair in the extension, by substitution.
+
+Partition the sites at $t$ into aligned intervals of $w$
+sites. Each window in $b_j^*$ meets at most two intervals,
+and at most $C\lambda_0$ intervals are needed for them
+all. For each take the function $G_I$ of
+Lemma~\ref{L:mixture-fine-cover} in time $L/2$. Its mean
+is at most $C H^\varepsilon/\lambda_0$.
+By~\eqref{E:mixture-list-mixing},
+\[
+  \left\|\max_I\big|\E[G_I\mid x_i]-\E G_I\big|\right\|_2
+  \le C\sqrt{\lambda_0}\, H^{-N'} .
+\]
+We can increase all test powers after $B$ to include the
+union of the exceptions. The means given $x_i$ do not
+depend on $o$. Each conditional probability of visiting
+$I$ on the good event is at most $[G_j]\E[G_I\mid x_i]$,
+since $G_I=1$ there. Thus~\eqref{E:mixture-gate-product}
+and~\eqref{E:mixture-window-gate} give
+\[
+  \|b^*\|\le C H^{-N}\mathcal B+
+  C\left(H^\varepsilon/\lambda_0+
+  \sqrt{\lambda_0}\,H^{-N'}+H^{-N'/2}\right)\|[G]\| .
+\]
+Take $N,N'>10+4B$. This proves the first bound
+of~\eqref{E:mixture-two-aims}.
+
+Call the selected site at the cut close to an edge of
+$P_j$ if its moving position is within $10H^{1/2}W_U$
+of either endpoint. These two intervals are covered by
+$C(1+\lambda_0 H^{-1/2})$ of the windows above. Thus
+\begin{equation}\label{E:mixture-edges-window}
+  \|[\text{close to an edge}]\|
+  \le C H^{-1/2+2\varepsilon}\mathcal B .
+\end{equation}

@@ -475,9 +475,9 @@ Figure~\ref{F:width-orders} shows how the two rows of
     $\ringage<t_0$. Both panels use logarithmic axes.
     Panel~(a) follows Family and
     Vicsek~\cite[Fig.~3]{family.vicsek:85:scaling}, whose axes
-    are linear. The bounds leave open whether there is a
-    single limiting curve. In~(b) quantities of the same
-    order share a line.}
+    are linear. For the limiting curve inside the band
+    see~\eqref{E:rc-width-curve}. In~(b) quantities of the
+    same order share a line.}
   \label{F:width-orders}
 \end{figure}
 
@@ -498,9 +498,14 @@ band works for all sufficiently large rings and both clocks.
 The constants and thresholds may depend on $\alpha$. As $L$
 grows, the left endpoint $x_0$ tends to zero. The bounds concern a
 mean square over runs and give no lower bound on the width
-in each run. They leave open whether the rescaled root mean
-square width converges to a single function as $L\to\infty$
-and $x$ tends to a fixed positive number.
+in each run.
+
+Where inside the band does the width settle? For each fixed
+$0<\alpha\le1$ the rescaled root mean square width converges
+as $L\to\infty$ to the same curve on both clocks, uniformly
+for $x\ge0$ (Proposition~\ref{P:rc-profile}). Change the units
+of time and height as in~\eqref{E:rc-curve-units} and even
+the dependence on $\alpha$ disappears.
 
 Let $\roughness$ be the roughness exponent and, for this
 comparison only, let $z$ be the dynamic exponent.
@@ -655,8 +660,7 @@ Gaussian walk. Why should the same two constants govern a ring?
 \newcommand{\limitproof}[1]{%
 \par\nobreak\noindent\hfill
 {\footnotesize\sffamily\color{black!55}\hypersetup{linkcolor=black!55}%
-\mbox{Proposition~#1\quad\textbullet\quad
-proved on paper; Lean proof in progress}}\par\smallskip}
+\mbox{Proposition~#1 has a Lean proof.}}\par\smallskip}
 
 \paragraph*{How much does a tilt gain?}
 At full stickiness the draft directed by
@@ -675,6 +679,8 @@ curvature of the speed from a straight line. In the units of
 \limitproof{\ref{P:goe-small-slopes}}
 Indeed, at slope $1/b(t)$ the gain in speed is asymptotic
 to $\Lambda/(2b(t)^2)$. Over time $t$ the gain is $b(t)$.
+The limit for $\linespan(t)$ follows from $\linespan(t)=b(t)^2$
+in~\eqref{E:line-scales}.
 
 \paragraph*{What do several columns look like together?}
 At full stickiness the draft compares several heights by
@@ -713,8 +719,8 @@ At full stickiness three manuscripts state a joint limit
 \cite[Theorem~40.1]{ballistic-kpz:26:draft},
 \cite[Theorem~C]{groisman.ramirez.ea:26:kpz},
 \cite[Theorem~1.1(2), zero payment and velocity]{ballistic-landscape:26:draft}.
-Dauvergne and Zhang~\cite[arXiv:2412.13032v3, Theorem~1.3 and
-Eq.~(6)]{dauvergne.zhang:24:characterization} characterize
+Dauvergne and Zhang~\cite[arXiv:2412.13032v4, Theorem~1.3 and
+Eq.~(7)]{dauvergne.zhang:24:characterization} characterize
 the coupling through the KPZ fixed point. Assume their
 characterization and the landscape inputs to the second proof
 in Section~\ref{S:goe-landscape-inputs}. Then the interpolated
@@ -1237,7 +1243,7 @@ p.~\proofpage{jar-variance}}
 The rule may depend on the orientation. No invariance under
 reflection is required.
 For a single cell that always sticks,
-Penrose~\cite[Theorem~2.2, (2.13)]{penrose:08:growth}
+Penrose~\cite[arXiv version~1, Theorem~2.2, (2.13)]{penrose:08:growth}
 gave a logarithmic lower bound on the variance.
 Sudijono's preprint~\cite[Theorem~1.1]{sudijono:26:linear}
 gives a linear upper bound. The bounds in~\eqref{E:line-variance}
@@ -1322,7 +1328,7 @@ In the second case three cells rise above that neighbour
 \end{equation}
 Each rule leaves the other columns unchanged.
 In Theorem~\ref{T:sh-order} we use one rule throughout each run.
-We turn to two mixtures after the theorem.
+We mix the pieces in Section~\ref{S:intro-pile}.
 
 \begin{figure}[!ht]
   \centering
@@ -1401,26 +1407,117 @@ For the square, Proposition~12.1 of that manuscript
 bounds the second moment of the difference between scores
 at neighbouring anchors uniformly in time.
 
+Theorem~\ref{T:sh-order} concerns the line. The sign of the speed
+difference on a ring follows from Theorem~\ref{T:ring-sign}
+for the square and for the bar. The order of this difference
+for a general interacting jar is open.
+
+\section{What can one pile tell us?}\label{S:intro-pile}
+
 \paragraph*{Two mixtures.}
+Stand an upright bar on the floor at column one. The next
+piece, shown in the lighter colour, has its left edge at
+column zero. All three choices add four cells. What height
+do we read at zero?
+
+\begin{center}
+\begin{tikzpicture}[x=.32cm,y=.32cm,font=\small]
+  \foreach \offset/\level in {0/5,12/6,24/7}{
+  \begin{scope}[xshift=\offset*.32cm]
+    \draw[ink,semithick] (-.5,-.08) -- (4.5,-.08);
+    \drawpiece{ink}{1/0,1/1,1/2,1/3}
+    \ifnum\level=5
+    \drawpiece{clay}{0/4,1/4,2/4,3/4}
+    \else
+    \ifnum\level=6
+    \drawpiece{clay}{0/4,1/4,0/5,1/5}
+    \else
+    \drawpiece{clay}{0/3,0/4,0/5,0/6}
+    \fi
+    \fi
+    \node[below] at (.47,-.16) {$0$};
+    \node[below] at (1.47,-.16) {$1$};
+    \draw[ink,densely dotted] (0,\level-.05) -- (-1.1,\level-.05)
+    node[left,inner sep=2pt] {$\level$};
+  \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+
+We put the upright bar in the jar with just \emph{one} of
+the other two pieces. We draw afresh at each drop. Does
+the law of the fluctuations depend on which jar we use?
+
+On $\Z$ give each anchor $i$ an independent rate-one Poisson
+clock. Fix $0<\vartheta<1$. At each ring choose afresh,
+independently of the clocks and the other draws, the supported
+rectangle with probability $\vartheta$ or the edge-first upright
+bar of~\eqref{E:sh-bar-rule} otherwise. The rectangle is fixed
+throughout. It is either the square of~\eqref{E:sh-square-rule}
+or a horizontal bar setting $i,\ldots,i+3$ to one above
+their old maximum.
+
+Measure height in cells and use physical time. Write $H_t$
+for the surface from the empty floor and $H_t^u$ for the
+surface from $H_0^u(i)=ui$, using the same updates with no
+added floor. Write $g(u)$ for the limiting speed
+$\lim_{t\to\infty}\E H_t^u(0)/t$ and $v=g(0)$.
+
+To find the scale of the fluctuations we need two numbers.
+How rough is a long stretch of the surface? How does
+the speed respond to a small tilt? Write $P$ for the limit
+in law of $(H_t(i)-H_t(0))_{i\in\Z}$ on finite sets of
+sites as $t\to\infty$, so that $P(0)=0$. Put
+\begin{equation}\label{E:mixture-units}
+  D=\lim_{n\to\infty}\frac{\E P(n)^2}{n},\qquad
+  \Lambda=g''(0),\qquad \sigma=(\Lambda D^2/2)^{1/3}.
+\end{equation}
+
+\Needspace{9\baselineskip}
+\begin{mainresult}{mixture-pair}{Two mixtures}
+  For either jar the speed $g(u)$ exists for every real $u$.
+  The limit $P$ exists and has stationary mean-zero
+  increments. Both $D$ and $\Lambda$ exist in $(0,\infty)$.
+  For some $c,C,t_0,u_0>0$ depending only on the law,
+  \begin{equation}\label{E:mixture-orders}
+    \begin{aligned}
+      ct^{2/3}&\le\Var H_t(0)\le Ct^{2/3} &&(t\ge t_0),\\
+      cu^2&\le g(u)-g(0)\le Cu^2 &&(|u|\le u_0).
+    \end{aligned}
+  \end{equation}
+  From the empty floor, as $t\to\infty$,
+  \begin{equation}\label{E:mixture-flat}
+    \begin{aligned}
+      \frac{H_t(0)-vt}{\sigma t^{1/3}}
+      &\ \Longrightarrow\ 4^{-1/3}X_{\rm GOE},\\
+      \frac{\Var H_t(0)}{t^{2/3}}
+      &\ \longrightarrow\
+      \left(\frac{\Lambda D^2}{8}\right)^{2/3}\Var X_{\rm GOE}.
+    \end{aligned}
+  \end{equation}
+  All positive absolute moments and all nonnegative integer
+  moments in the first line converge.
+\end{mainresult}
+
+\proofnote{}{Chapter~\ref{S:mixture-growth},
+pp.~\proofpage{mixture-pair} and~\proofpage{mixture-profile}}
+
+The heights in the picture were $5$, $6$ and $7$. Yet after
+centring and scaling, the two jars give the same limiting law at
+one column. Under the hypotheses and in the units of
+Proposition~\ref{P:mixture-profile}, the whole moving surface
+has the same limit in law for both jars from the same
+limiting start, one starting profile at a time.
+
+\emph{The two bounds.}
 The method of Chapter~\ref{S:sh-chapter}, which follows the
 draft directed by James Stephens~\cite{ballistic-kpz:26:draft},
 can be adapted to two mixtures.
-Keep the flat start on $\Z$ and the independent rate-one Poisson
-clocks at the anchors. Fix the supported piece, either the
-square or the horizontal bar. At anchor $i$ the latter sets
-columns $i$ through $i+3$ to one above their previous maximum.
-Fix $0<\vartheta<1$. Each arrival independently uses the
-supported piece with probability $\vartheta$ and the edge-first
-upright bar with probability $1-\vartheta$. For either mixture
-we prove on paper that $c t^{2/3}\le\Var H_t(0)\le C t^{2/3}$
-for every physical time $t\ge t_0$, with $c,C,t_0>0$ depending
-only on the law. We claim no limit for the rescaled variance
-and no limit law. The proof is in unpublished notes, each read
-twice by language models. This book neither includes the proof
-nor uses the result.
-We plan to give the proof and its Lean formalization in a later version.
-For the proof we follow the draft directed by James
-Stephens~\cite[Sections~6, 17--19, 22--33, 38 and~39]{ballistic-kpz:26:draft},
+At a square, two paths can exchange sides without visiting
+the same column. We count a meeting at the maximum that
+both paths use (Section~\ref{S:mixture-pair-orders}).
+
+We follow the draft~\cite[Sections~6, 17--19, 22--33, 38 and~39]{ballistic-kpz:26:draft},
 from its equilibrium law, path estimates and vacancies to its
 count of encounters, exchange of clocks and Gaussian comparison.
 The draft adapts the count and the exchange from the planar
@@ -1435,9 +1532,198 @@ Sudijono~\cite[Sections~4 and~5]{sudijono:26:linear} and the
 disjoint occurrence argument of van den Berg and
 Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}.
 
-Theorem~\ref{T:sh-order} concerns the line. The sign of the speed
-difference on a ring follows from Theorem~\ref{T:ring-sign} for each of
-these jars. Its order for a general interacting jar is open.
+\emph{The limit laws.}
+For the fully sticky cell see the draft directed by James
+Stephens~\cite[Theorems~1.1 and~39.1]{ballistic-kpz:26:draft}
+for the flat limit and Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Theorems~C and~D]{groisman.ramirez.ea:26:kpz}
+for joint limits. With a fixed payment on a lateral move see
+\emph{Ballistic deposition and the directed
+landscape}~\cite[Theorem~1.1]{ballistic-landscape:26:draft}.
+
+\paragraph*{Which way may the T point?}
+Return to the T on the title page. Suppose that every piece is
+a T, turned so its foot points to the right. We have broken
+left-right symmetry. But turning the piece upside down leaves
+it unchanged.
+With either rule used throughout we still get the flat
+limit~\eqref{E:mixture-flat}.
+
+More generally, take an interacting jar on the line, so that
+$p>0$ in~\eqref{E:jar-masses}. The conclusions of
+Theorem~\ref{T:mixture-pair} and Proposition~\ref{P:mixture-profile},
+including $g''(0)>0$, hold in the units of that jar if
+reflection from left to right, keeping the rule, preserves
+the joint law. Reflection from top to bottom suffices if all
+pieces use one rule
+(Propositions~\ref{P:mixture-reflect} and~\ref{P:mixture-turn},
+proved on paper).
+
+Penrose~\cite[arXiv version~1, Theorem~2.3 and its proof in
+Section~4]{penrose:08:growth} reads deposition backwards to
+obtain a duality at a fixed time.
+For the second reflection we also turn each piece upside down
+as we read the drops backwards. The path calculation in
+Lemma~\ref{L:mixture-reversal} keeps track of the two ends.
+
+\paragraph*{Less material, faster growth.}
+This time the upright bar needs support from below. It adds
+four cells to its own column. A single sticky cell can catch
+on a taller neighbour. Can we gain height by sending down
+fewer cells, even if we choose without looking at the pile?
+
+Start empty on $\Z$ or on a ring of $L\ge3$ sites. Give the
+columns independent rate-one Poisson clocks. At each arrival choose
+afresh, independently of the clocks and of all other choices,
+a supported upright bar with probability $1-a$ or a single
+edge-first cell with probability $a$, $0\le a\le1$.
+
+\Needspace{8\baselineskip}
+\begin{mainresult}{mixture-speed}{Less material, faster growth}
+  In either domain, for every $0\le a\le1$, the mean speed
+  $v(a)=\lim_{t\to\infty}\E H_t(0)/t$
+  exists and satisfies
+  \begin{equation}\label{E:mixture-speed}
+    v(1)\le e+1<4=v(0)<4.2<v(1/20).
+  \end{equation}
+  For $a=1/20$ the ratio of the expected number of empty cells
+  below the top of column zero to its expected height tends
+  to a limit greater than $1/12$.
+\end{mainresult}
+
+\proofnote{S:mixture-growth}{mixture-speed}
+
+At $a=1/20$ the mean input falls from $4$ to $3.85$ cells per
+column per unit time. Yet the surface rises more than five per
+cent faster than with either piece alone. The extra height
+comes from holes. Try the fourth drop in Figure~\ref{F:mixture-fourth}.
+
+Horowitz and Albano~\cite{horowitz.albano:01:dynamic} simulated
+random and ballistic deposition of single cells together.
+Braunstein and Lam~\cite[Sections~I and~II]{braunstein.lam:05:exact}
+report this study and explain its scaling when ballistic arrivals
+are rare.
+
+\paragraph*{How much must we see?}
+Return to the clocks of Figure~\ref{F:clocks}. If we hide
+the choice of piece, how well can we predict $H_T(0)$?
+
+Start empty on $\Z$ with independent rate-one Poisson
+clocks at the anchors. Fix one supported rectangle, either
+the square or the horizontal bar described before
+Theorem~\ref{T:mixture-pair}, and allow $0\le\vartheta\le1$.
+At each ring choose it with probability $\vartheta$ and
+the edge-first upright bar otherwise, independently of the
+clocks and all other choices.
+Record the times and anchors of every arrival on the whole
+line up to time $T$, hiding the pieces. Call this record
+$\mathcal R$. Put
+\[
+  F=H_T(0),\qquad r=\frac{\Var\E[F\mid\mathcal R]}{\Var F},
+  \qquad q=2\vartheta(1-\vartheta)T^{1/3}.
+\]
+
+\Needspace{9\baselineskip}
+\begin{mainresult}{mixture-forecast}{How much must we see?}
+  The fractions of the variance explained and left unexplained
+  by the clocks satisfy
+  \begin{equation}\label{E:mixture-forecast}
+    r\asymp\frac1{1+q},\qquad 1-r\asymp\min(1,q).
+  \end{equation}
+  Here $\asymp$ means bounds above and below by positive
+  constant multiples. The same two constants work in both
+  bounds for both rectangles, all $0\le\vartheta\le1$ and
+  all $T\ge T_0$, with one $T_0>0$.
+\end{mainresult}
+
+\proofnote*{}{Chapter~\ref{S:mixture-forecast},
+p.~\proofpage{mixture-forecast} (on paper)}
+
+Two independent draws at one ring disagree with probability
+$2\vartheta(1-\vartheta)$. At either endpoint the clocks tell
+us everything. At each fixed $0<\vartheta<1$ their complete
+record eventually explains a vanishing fraction of the variance.
+
+Let the probability $\delta=\min(\vartheta,1-\vartheta)$ of
+the rarer piece tend to zero. At one anchor we wait on average
+$\delta^{-1}$ for the first such piece. When do we lose a
+substantial part of our ability to predict the height? The two bounds put
+the change at $q\asymp1$, or $T\asymp\delta^{-3}$.
+
+Benjamini, Kalai and Schramm~\cite[Other sensitivity
+conjectures]{benjamini.kalai.ea:99:noise} conjectured that a
+Voronoi tessellation with its colours hidden tells us almost
+nothing about a crossing. Ahlberg, Griffiths, Morris and Tassion
+(\href{https://arxiv.org/abs/1501.04075v1}{Theorem~1.1}) prove
+it.
+
+Now keep the pieces in the recording and replace arrivals
+at random. Physical time orders the drops within a recording.
+Refresh time tells us how long we have been changing it.
+If the law of a subsequential limit of this evolution in
+Section~\ref{S:mixture-clock} is known, two full tables of
+passage scores from that limit determine the absolute lag
+in refresh time almost surely (Proposition~\ref{P:mixture-clock},
+proved on paper).
+
+For Brownian last passage with Ornstein--Uhlenbeck updates
+Bhatia (\href{https://arxiv.org/abs/2609.35124v1}{Theorem~1})
+constructs stationary limits along subsequences that have
+directed landscape marginals.
+
+\paragraph*{One pile gives every equilibrium.}
+So far we chose the jar and watched the pile grow. Now we
+can build a pile before the clocks start. Can we choose
+which equilibrium to see just by choosing when to look?
+
+On $\Z$ give each anchor an independent rate-one Poisson
+clock. At every ring draw a fresh mark independently of
+the clocks and of all other draws. Fix any joint law on
+the nineteen orientations of Figure~\ref{F:catalogue} and
+the single cell, each with rule S~or~E. Of these forty
+marks, those of width at least two or with rule E must
+have positive total probability.
+
+Write $U_t h$ for the surface grown from real heights $h$
+with no added floor. On bond $i$ read
+$\nabla h(i)=h(i+1)-h(i)$. An equilibrium is a law of
+these differences on the whole line that growth with fresh
+arrivals preserves for every $t>0$.
+
+\Needspace{9\baselineskip}
+\begin{mainresult}{mixture-equilibria}{One pile gives every equilibrium}
+  For each such mark law there is a deterministic pile
+  $h\colon\Z\to\{0,1,\ldots\}$ for which the subsequential
+  limits of the laws of $\nabla U_t h$ as $t\to\infty$ are
+  exactly all the equilibria. Convergence is in total variation
+  on every fixed finite set of bonds. We may require
+  \begin{equation}\label{E:mixture-sparse}
+    \#\{i: |i|\le R,\ h(i)>0\}\le\log\log(10+R)
+    \qquad(R\ge0).
+  \end{equation}
+\end{mainresult}
+
+\proofnote*{}{Chapter~\ref{S:mixture-equilibria},
+p.~\proofpage{mixture-equilibria} (on paper)}
+
+Even among the $2001$ columns from $-1000$ to $1000$ we
+need raise at most one.
+Build the pile first. Name an equilibrium afterwards. We can
+then choose one sequence of deterministic times tending to
+infinity that works for every fixed window. At each time we
+compare the laws over repeated runs from this same pile.
+
+For the fully sticky cell Chatterjee~\cite[Theorem~1.1 and
+Conjecture~1.4]{chatterjee:21:existence} proves that the surface
+pinned at the origin has a stationary law and conjectures that
+it has more than one. Yanxi Chen~\cite[Theorem~1.1]{chen:26:nonuniqueness}
+states that in every positive dimension the time-averaged
+laws from $0$ and $x\mapsto x_1$
+have disjoint nonempty sets of weak limit points.
+On the line Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Theorem~A and Section~3]{groisman.ramirez.ea:26:kpz}
+describe how to build ordered stationary gradients from past
+arrivals for each fixed countable set of interior slopes.
 
 Section~\ref{S:intro-order} explains why the power is $2/3$
 for the single cell. At the end of that section we give the
@@ -1884,6 +2170,14 @@ link to both proofs.
 {p.~\proofpage{ring-sign}}
 \proofplace{T:sh-order}{The square and the upright bar}
 {p.~\proofpage{sh-order}}
+\proofplace{T:mixture-pair}{What law do two mixtures share?}
+{pp.~\proofpage{mixture-pair}, \proofpage{mixture-profile}}
+\proofplace{T:mixture-speed}{Can fewer cells raise the surface faster?}
+{p.~\proofpage{mixture-speed}}
+\proofplace{T:mixture-forecast}{What if we record all the times but no pieces?}
+{p.~\proofpage{mixture-forecast}}
+\proofplace{T:mixture-equilibria}{Can we choose an equilibrium just by choosing when to look?}
+{p.~\proofpage{mixture-equilibria}}
 
 \medskip
 \proofplace{T:power-upper}{A fourth moment at small slopes}
@@ -1936,6 +2230,20 @@ follow the change of clocks in Section~\ref{S:mix-conclusion}.
 For the two rules of Theorem~\ref{T:sh-order}, follow the
 two path comparisons in Section~\ref{S:sh-statement}.
 
+For the mixtures, read the two choices at a square in
+Section~\ref{S:mixture-pair-orders}. Follow the winning paths
+in Section~\ref{S:mixture-method} for the power of time and
+turn to Section~\ref{S:mixture-law} for the limit law.
+For the speed gain it suffices to count the upright bars
+in three columns (Section~\ref{S:mixture-speed}).
+
+For the forecast, use one clock record twice, drawing the
+pieces afresh. Equation~\eqref{E:mixture-forecast-copy} turns
+the forecast into a comparison of the two piles. For the
+equilibria, keep the starting pile fixed and change the time
+of observation (Figure~\ref{F:mixture-equilibria}).
+Chapter~\ref{S:mixture-estimates} collects the path estimates.
+
 In Figure~\ref{F:intro-dependencies} the arrow from
 Theorem~\ref{T:fixed-scale} to
 Theorem~\ref{T:fixed-comparison} passes through
@@ -1969,7 +2277,7 @@ are independent of these applications.
 \begin{table}[p]
   \centering
   \hypersetup{linkcolor=black}
-  \renewcommand{\arraystretch}{1.27}
+  \renewcommand{\arraystretch}{1.20}
   \begin{tabular}{@{}llp{.585\linewidth}@{}}
     \textcolor{sea}{\bfseries Chapter} & \textcolor{sea}{\bfseries Uses}
     & \textcolor{sea}{\bfseries What passes between chapters}\\
@@ -2017,7 +2325,16 @@ are independent of these applications.
     \ref{S:prediction}--\ref{S:crossover}
     & \ref{S:fluctuations}, \ref{S:speeds}, \ref{S:saturation}, \ref{S:tt-chapter}--\ref{S:sh-chapter}
     & Predictions for the ring tests and comparisons with the line.\\
-    \ref{S:questions} & \ref{S:fluctuations}, \ref{S:rc-chapter}--\ref{S:sh-chapter}
+    \ref{S:mixture-growth} & \ref{S:landing}, \ref{S:speeds}, \ref{S:tt-chapter}, \ref{S:goe-chapter}
+    & Path comparisons and geometric last passage.\\
+    \ref{S:mixture-forecast} & \ref{S:mixture-growth}
+    & Directional estimates for the forecast.\\
+    \ref{S:mixture-equilibria} & \ref{S:mixture-growth}, \ref{S:mixture-forecast}
+    & Interior slopes and changes of clock rate.\\
+    \ref{S:mixture-estimates} & \ref{S:mixture-growth}, \ref{S:mixture-forecast}
+    & Path estimates for one pile and its copies.\\
+    \ref{S:questions} & \ref{S:fluctuations}, \ref{S:rc-chapter}--\ref{S:sh-chapter},
+    \ref{S:mixture-growth}
     & Rates of convergence, the crossover on a ring and
     the dependence on the piece.\\
   \end{tabular}
@@ -2039,12 +2356,13 @@ to Section~\ref{S:intro-measure}.
 \paragraph*{Ballistic deposition.}
 At $\alpha = 1$ our single-cell model is nearest-neighbour
 ballistic deposition.
-For the flat start on the line, Penrose
-\cite[Theorem~2.2, (2.13)]{penrose:08:growth} gave a lower
-bound of order $\log t$ for the variance. Sudijono~\cite[Theorem~1.1]{sudijono:26:linear} gives an upper
+For the flat start on the line, Penrose gave a lower bound of
+order $\log t$ for the variance in \emph{Growth and roughness of
+the interface for ballistic deposition}~\cite[arXiv version~1,
+Theorem~2.2, (2.13)]{penrose:08:growth}.
+Sudijono~\cite[Theorem~1.1]{sudijono:26:linear} gives an upper
 bound of order $t$. We cite Sudijono's preprint in version
-\texttt{2609.24056v1} and use the numbering of arXiv
-\texttt{math/0608540v1} for Penrose.
+\texttt{2609.24056v1}.
 
 The GitHub draft
 \href{https://github.com/jameshstephens/ballistic-kpz/blob/6cb3e62d6407c4e98dd852c9f33c070bc48aac68/kpz.tex}{\emph{KPZ scaling for ballistic deposition}}
@@ -2425,7 +2743,11 @@ the old heights of its neighbours. From a flat start he bounds
 the variance at one site after $n\ge2$ steps by $C n/\log n$.
 For the single cell at a fixed positive fraction and the two
 pieces of Theorem~\ref{T:sh-order}, the variance has order
-$t^{2/3}$ by path comparisons. For a general interacting jar,
+$t^{2/3}$ by path comparisons. Theorem~\ref{T:mixture-pair}
+gives this order for two mixtures.
+Propositions~\ref{P:mixture-reflect} and~\ref{P:mixture-turn}
+give the same order under two reflection hypotheses.
+For an interacting jar without such a hypothesis,
 Chapter~\ref{S:sublinear} asks what bound on the effect of deleting
 a launch would give sublinear variance under Poisson clocks.
 The deletion argument uses Talagrand's inequality
@@ -2666,6 +2988,26 @@ with a random choice of whether to allow such relaxation.
 In our model a cell that needs support from below
 stays in the chosen column.
 
+\paragraph*{Hidden pieces and refreshed arrivals.}
+For an analogue of the forecast in Theorem~\ref{T:mixture-forecast},
+see the conjecture of
+Benjamini, Kalai and Schramm~\cite[Other sensitivity
+conjectures]{benjamini.kalai.ea:99:noise} and the theorem of
+Ahlberg, Griffiths, Morris and Tassion
+(\href{https://arxiv.org/abs/1501.04075v1}{Theorem~1.1}) on
+Voronoi percolation with hidden colours. For planar passage
+times with independent edge redraws see Mark Gladden's
+contribution (\href{https://hexagonmath.org/2612.10070v1}{Theorem~1}).
+Its Section~2 assumes estimates from Scott Armstrong's
+contribution~\cite[Theorem~A, Sections~18--21 and (23.16)--(23.17)]{armstrong:26:fluctuations}.
+Gladden's Section~1 points to Armstrong's Sections~25 and~27
+for a related method. For the
+clock of Section~\ref{S:mixture-clock} compare
+Khoshnevisan~\cite[(1.2) and Section~7,
+(7.2)]{khoshnevisan:04:brownian} on Wiener space and Bhatia
+(\href{https://arxiv.org/abs/2609.35124v1}{Theorem~1}) on
+Brownian last passage.
+
 \subsection*{Exact laws and bounds on fluctuations}
 Put independent exponential weights of mean one on the sites
 of an $n$ by $n$ square. Walk from one corner to the opposite
@@ -2770,6 +3112,7 @@ For the stationary asymmetric simple exclusion process with
 rates summing to one, drift to the right and density strictly
 between zero and one, Bal\'azs and Sepp\"al\"ainen obtain variance
 of order $t^{2/3}$ along the characteristic
+\cite[p.~4, after Theorem~1.1]{balazs.seppalainen:09:fluctuation} and
 \cite[Corollary~2.3]{balazs.seppalainen:10:order}.
 Bal\'azs, Komj\'athy and Sepp\"al\"ainen
 \cite[Assumptions~2.1 and~2.2 and Corollary~2.4]{balazs.komjathy.ea:12:microscopic}
@@ -2839,13 +3182,18 @@ positions, the Airy sheet with the parabola included
 \cite[Definition~1.4 and Remark~1.2]{dauvergne.ortmann.ea:22:directed}.
 See Section~\ref{S:flat-reference} for both starts at time one.
 
-Dauvergne and Zhang~\cite[arXiv:2412.13032v3, Theorem~1.3 and
-Eq.~(6)]{dauvergne.zhang:24:characterization} characterize
+Dauvergne and Zhang~\cite[arXiv:2412.13032v4, Theorem~1.3 and
+Eq.~(7)]{dauvergne.zhang:24:characterization} characterize
 the joint law using the KPZ fixed point on rational time
 intervals. They test initial profiles with rational heights
 at finitely many rational sites and $-\infty$ elsewhere.
-They also require independence on disjoint time intervals,
+They also require independence on time intervals with disjoint interiors,
 monotonicity and commutation with vertical shifts.
+For random kernels, a manuscript written with AI agents run by
+Groisman, Ram\'irez, Saglietti and Zaninovich gives a second
+proof~\cite[Theorem~1.1]{groisman.ramirez.ea:26:characterization}.
+It follows the strategy of Dauvergne and Zhang.
+We have not checked it in full.
 Proposition~\ref{P:goe-field-law} checks these conditions
 for each subsequential limit of the passage field.
 
@@ -2975,12 +3323,20 @@ Chapter~\ref{S:landing} starts with this question.
 
 \section{Verification in Lean}\label{S:lean}
 
-\BookLeanSource{} contains proofs of all twenty-five main results
-of Chapter~\ref{S:fluctuations}, reviewed by language models.
-None of these proofs needs an outside hypothesis.
-The four limits displayed in
-\eqref{E:intro-tilt-limits}--\eqref{E:intro-ring-width} are
-proved on paper and their Lean proofs are in progress.
+\BookLeanSource{} contains proofs of twenty-seven of the
+twenty-nine main results of Chapter~\ref{S:fluctuations},
+reviewed by language models. None of these Lean proofs needs
+an outside hypothesis.
+It also contains proofs of Propositions~\ref{P:goe-small-slopes},
+\ref{P:goe-profile-law}, \ref{P:rc-speed-limit}
+and~\ref{P:rc-bridge}, cited in Section~\ref{S:intro-ring-line}.
+For Propositions~\ref{P:rc-profile} and~\ref{P:rc-diffusion}
+we give outlines in Section~\ref{S:rc-curves}. The Lean
+repository contains the complete proofs and the proof of
+Proposition~\ref{P:mixture-profile} on the moving surface.
+Theorems~\ref{T:mixture-forecast} and~\ref{T:mixture-equilibria}
+are proved on paper in Chapters~\ref{S:mixture-forecast}
+and~\ref{S:mixture-equilibria}.
 We used \texttt{lean-pkg}~\cite{chen:26:lean-pkg} to build and check the Lean development.
 Table~\ref{Tab:lean-status} skips Remark~\ref{R:variance-constants}.
 
@@ -3049,6 +3405,14 @@ Spohn~\cite[Proposition~1]{ferrari.spohn:05:determinantal}.
     & Verified in Lean.\\
     \ref{T:sh-order} & \texttt{T:sh-order}
     & \raggedright Verified in Lean (the supported square and the upright~bar).\tabularnewline
+    \ref{T:mixture-pair} & \texttt{T:mixture-pair}
+    & Verified in Lean.\\
+    \ref{T:mixture-speed} & \texttt{T:mixture-speed}
+    & Verified in Lean.\\
+    \ref{T:mixture-forecast} & \texttt{T:mixture-forecast}
+    & Proved on paper.\\
+    \ref{T:mixture-equilibria} & \texttt{T:mixture-equilibria}
+    & Proved on paper.\\
     \ref{T:power-upper} & \texttt{T:power-upper}
     & Verified in Lean.\\
     \ref{T:uniform-lower} & \texttt{T:uniform-lower}

@@ -1,0 +1,396 @@
+\section{Two slopes on one array}\label{S:mixture-queues}
+
+Here is the difficulty in Lemma~\ref{L:mixture-field}.
+For every starting shape we know the law of the surface at a
+later time. How do we tell whether two shapes have grown in
+the same rain? We can test them together where their initial
+heights differ by a constant. We shall choose random starting
+shapes for which there are enough such intervals.
+
+Lemma~\ref{L:mixture-two-rows} provides these shapes. They are
+Brownian motions with different drifts, built from independent
+ones so that one geometric step preserves the law of every
+pair. We use this in Section~\ref{S:mixture-joint-slice} to
+replace one thin interval of time.
+
+Start with sequences of geometric variables on a horizontal
+row. Lemma~\ref{L:mixture-service} shows that a fresh row of
+weights preserves the law of a pair. The reason is an identity
+without probability. We can interchange two rows of weights if
+we change their entries suitably. We then pass to Brownian
+motion on the row. The geometric kernel, however, runs between
+two diagonals. We compare a diagonal with a row a little below
+it, using the same projection for both shapes. After centring,
+the height changes between them by much less than its unit.
+
+The units $\beta_m,\lambda_m$ are those
+of~\eqref{E:geom-units}. On a row the unit of distance is
+$r_m=3\lambda_m/2$, since a step of $k$ labels on the diagonal
+corresponds to about $3k/2$ labels on the row.
+
+Let $G_h$ denote any geometric limit of Lemma~\ref{L:geo-limit}.
+In this section and the next, durations are positive dyadics
+at most one. For a kernel $K$ put
+\begin{equation}\label{E:mixture-star}
+  (f\star K)(y)=\max_x\{f(x)+K(x,y)\},\qquad [f](x)=f(x)-f(0).
+\end{equation}
+Composition of two kernels takes the maximum of their sum over
+the meeting site. For $G_h$ and continuous inputs of at most
+linear growth,~\eqref{E:geo-limit-strip} confines the maximum
+to a compact interval locally in $y$. Thus the output is
+continuous. Taking suprema on a countable dense set gives
+measurability.
+
+Take independent two-sided Brownian motions $B_1,\ldots,B_k$
+of variance rate two starting at zero, with drifts
+$a_1<\cdots<a_k$. For the larger drift first write
+\begin{equation}\label{E:mixture-horizon}
+  \mathcal D(X,Y)(x)=Y(x)+\sup_{v\le x}\{X(v)-Y(v)\}.
+\end{equation}
+Starting at $B_i$, apply $\mathcal D$ with second arguments
+$B_{i-1},\ldots,B_1$ in that order, then pin at zero to obtain
+$R_i$. In particular $R_1=B_1$.
+
+This is the Brownian construction of the stationary horizon.
+For its invariance under the landscape evolution see Busani,
+Sepp\"al\"ainen and S{\o}rensen~\cite[Theorem~2.1]{busani.seppalainen.ea:22:stationary}.
+For the Brownian description see Dauvergne and
+Zhang~\cite[Theorem~2.9]{dauvergne.zhang:24:characterization}.
+Busani, Sepp\"al\"ainen and
+S{\o}rensen~\cite[Theorem~3.6]{busani.seppalainen.ea:23:scaling}
+prove convergence of stationary profiles for geometric passage.
+We need the following property of \emph{each} geometric limit
+before we identify its law.
+
+\begin{lemma}\label{L:mixture-two-rows}
+  Each $R_i$ has the law of $B_i$. For $i<j$ and $G_h$
+  independent of the list,
+  \begin{equation}\label{E:mixture-two-rows}
+    \begin{aligned}
+      (R_i,R_j)&\ \stackrel{\rm law}{=}\
+      (B_i,[\mathcal D(B_j,B_i)]),\\
+      ([R_i\star G_h],[R_j\star G_h])
+      &\ \stackrel{\rm law}{=}\ (R_i,R_j).
+    \end{aligned}
+  \end{equation}
+  The second equality also holds for one input.
+\end{lemma}
+
+\paragraph*{Two consequences for either list.}
+The next two facts hold for the inputs and, by the second
+line of~\eqref{E:mixture-two-rows}, also for the outputs.
+On every interval the increments are nondecreasing in the index,
+almost surely. Indeed the pair difference is a running supremum
+plus a constant. At a fixed cut $z$, the increments of the higher
+member to the left of $z$ are independent of the increments
+of the lower member to the right. In the first pair formula
+the former depend only on the increments of $B_i,B_j$ up to
+$z$. If $z<0$ we must take differences relative to $z$ to see
+this. The two levels at $z$ cancel. We use this observation
+of Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Section~47.3]{groisman.ramirez.ea:26:kpz},
+also in their characterization manuscript
+\cite[Section~3.1]{groisman.ramirez.ea:26:characterization}.
+
+\subsection{The service left over}\label{S:mixture-service}
+
+Fan and Sepp\"al\"ainen~\cite[Lemma~4.4 and
+Theorem~5.5]{fan.seppalainen:18:joint} give the row interchange
+and the invariant coupling in exponential passage. For geometric
+weights see Groathouse, Janjigian and
+Rassoul-Agha~\cite[Appendix~A, Lemmas~A.5--A.7]{groathouse.janjigian.ea:25:non-existence}.
+We give the calculation because the entrance weight matters
+in the interchange.
+
+Write $A^*$ for the partial sums of a sequence $A$ on $\Z$,
+pinned at zero, so that $\Delta A^*(i)=A_i$ with the backward
+difference. Above the row of increments $A$ put a fresh row
+of weights $W$. Write
+\begin{equation}\label{E:mixture-service}
+  \begin{aligned}
+    T_W A^*(i)&=\sup_{m\le i}\left\{A^*(m)+\sum_{l=m}^i W_l\right\},
+    &D_i&=\Delta T_W A^*(i),\\
+    J_i&=T_W A^*(i)-A^*(i),& C_i&=\min(A_i,J_{i-1}).
+  \end{aligned}
+\end{equation}
+The sum counts both ends. Denote the sequence $D$ by $D(A,W)$.
+A geometric variable of ratio $q$ has mass $(1-q)q^i$ at
+$i=0,1,\ldots$.
+
+\begin{lemma}\label{L:mixture-service}
+  Take independent sequences $B,A,W$ of independent geometric
+  variables with respective ratios $\beta,\alpha,q$, where
+  $0<q<\alpha<\beta<1$. Then
+  \begin{equation}\label{E:mixture-pair-invariant}
+    \big(D(A,W),D(D(B,A),W)\big)
+    \ \stackrel{\rm law}{=}\ \big(A,D(B,A)\big).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The strong law gives attainment of the past suprema for
+  $A,W$. The recursion gives
+  \[
+    D_i=W_i+(A_i-J_{i-1})_+,\qquad
+    J_i=W_i+(J_{i-1}-A_i)_+ .
+  \]
+  If $J_{i-1}$ is independent of $A_i,W_i$ with ratio
+  $q/\alpha$, then $D_i,J_i,C_i$ are independent with ratios
+  $\alpha,q/\alpha,q$. The map on triples is an involution
+  of the nonnegative integers and
+  \[
+    D_i-J_i=A_i-J_{i-1},\qquad J_i+C_i=J_{i-1}+W_i .
+  \]
+  These two quantities determine the product mass.
+
+  Start a finite distance to the left with an independent
+  $J$ of that ratio. Induction gives mutually independent
+  $D_i,C_i$ on the interval and an independent final $J$.
+  The extra term from the left boundary in the maximum for
+  $J_i$ is that initial value plus the sum of $W-A$ since
+  initialization. It tends to $-\infty$ in probability as
+  the boundary recedes. The truncated supremum increases
+  to the whole one. Thus $D,C$ are independent sequences,
+  each with independent entries of the stated law. In
+  particular the successive row operations below exist
+  by the same argument.
+
+  What makes the two profiles invariant together is the
+  deterministic identity
+  \begin{equation}\label{E:mixture-service-swap}
+    D(D(B,A),W)=D(D(B,C),D(A,W)).
+  \end{equation}
+  For two rows between labels $m$ and $n$ set
+  \[
+    p_i=A^*(i)-W^*(i-1),\qquad s_i=\sup_{l\le i}p_l .
+  \]
+  Then $D=W+\Delta s$ and $C=A-\Delta s$. The best switch
+  between the original rows gives
+  \[
+    W^*(n)-A^*(m-1)+\max_{m\le v\le n}p_v .
+  \]
+  For rows $C,D$ the first two terms stay and the maximum
+  is replaced by
+  \[
+    s_n-s_{m-1}+\max_{m\le v\le n}
+    \{p_v-(s_v-s_{m-1})-(s_{v-1}-s_{m-1})\}.
+  \]
+  If $s$ never increases on these steps the equality is
+  immediate. Otherwise the first increase gives
+  $s_{m-1}$ in braces and $p_v\le s_v$ bounds every term
+  by this value. The whole expression is then $s_n$, the
+  original maximum. Maximize also over $m$ with the input
+  at $m$ and take increments. This proves
+  \eqref{E:mixture-service-swap}. Since $D(B,C)$ has the
+  law of $B$ independently of $D(A,W)$, we have proved
+  Lemma~\ref{L:mixture-service}.
+\end{proof}
+
+In a list with increasing ratios, pass each input through the
+lower indexed rows in decreasing order. Before the larger
+input meets row $i$ it has retained its law independently
+of rows $1,\ldots,i$. The remaining common rows preserve
+the pair law by Lemma~\ref{L:mixture-service}. Thus we know
+every pair in the resulting list.
+
+\subsection{From a row to a time level}\label{S:mixture-diagonal}
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-two-rows}]
+  We know the stationary law on a horizontal row. The
+  kernel in Section~\ref{S:geo-row} runs between diagonals.
+  Near the centre we compare each of two diagonals with a
+  row about $n^{3/4}$ steps below it. Over this distance
+  the centred change in height will be small on the scale
+  $n^{1/3}$.
+
+  \paragraph*{On a horizontal row.}
+  Keep the units of~\eqref{E:geom-units}. In particular
+  \[
+    n=3\cdot2^m,\qquad b^3=24,\qquad
+    \beta_m=b n^{1/3},\qquad \lambda_m=b^2n^{2/3}/9 .
+  \]
+  Take independent geometric inputs of means
+  \[
+    u_i=3+\frac{\beta_m}{r_m}a_i,\qquad r_m=3\lambda_m/2 .
+  \]
+  For large $m$ these means exceed the bulk mean one.
+  Horizontal space has unit $r_m$. Subtract three per step
+  and divide by $\beta_m$. The independent partial sums,
+  pinned at zero and linearly interpolated, converge on
+  compacts in law to the independent $B_i$. Indeed
+  $12r_m/\beta_m^2=2$ and the log transforms about the
+  means have uniformly bounded cubic remainders near zero.
+  This gives the Gaussian limits on finite lists. The
+  fourth moment of a centred sum of $j$ terms is at most
+  $Cj^2$. Interpolation gives $C|x-y|^2$ for scaled fourth
+  moments of centred increments, including inside one mesh
+  interval. This proves tightness.
+
+  Sending one input through a row gives the pinned operation
+  \eqref{E:mixture-horizon} in the limit. On a compact
+  interval this follows by taking a maximum on the mesh.
+  Counting the entrance service costs at most the largest
+  service there, $o_{\mathbb P}(\beta_m)$ before scaling by
+  the geometric tail. To dispense with the truncation,
+  consider the input and service at any one stage of the
+  nesting. The two increment sequences are independent,
+  each with independent geometric entries by the preceding
+  calculation. At indices $-j$ their partial sum difference
+  has mean $-j\delta\beta_m/r_m$ with $\delta>0$ the drift
+  gap. For $M=2^lR$ and $Mr_m\le j\le2Mr_m$,
+  \[
+    \begin{aligned}
+      \mathbb P\{\text{a centred difference exceeds }
+      \delta M\beta_m/2\}&\le C/M,\\
+      \mathbb P\{\text{an entrance service exceeds }
+      \delta M\beta_m/4\}
+      &\le C(1+Mr_m)e^{-cM\beta_m}.
+    \end{aligned}
+  \]
+  Use the martingale maximal inequality for the first bound.
+  Sum over $l\ge0$. With probability tending to one as $R$
+  grows, uniformly for large $m$, all terms from indices
+  left of $-Rr_m$ in the running supremum, with the extra
+  entrance service, are at most $-\delta R\beta_m/4$.
+  One competitor just left of the compact has tight scaled
+  value. Brownian linear speeds give the analogous truncation
+  in the limit. Iterate for the finite list. This proves
+  both marginal laws and the first equality
+  of~\eqref{E:mixture-two-rows}.
+
+  \paragraph*{On a diagonal.}
+  Use horizontal and vertical coordinates $(i,j)$ with label
+  $i$ and time level $l=i+j$. Start the nested profiles on
+  $j=0$, pinned at $i=0$. Take fresh common rows of geometric
+  ratio $1/2$ for $j\ge1$. Write $H(i,j)$ for one resulting
+  height with parameter $u=u_\nu$. On every horizontal row
+  the pair laws of increments persist by
+  Lemma~\ref{L:mixture-service}.
+
+  For the single profile, along a path of steps to the right
+  and down, the increments measured to the right and up are
+  independent geometrics of respective means
+  \begin{equation}\label{E:mixture-row-means}
+    u,\qquad v=\frac{u+1}{u-1}
+    =2-\tfrac12(u-3)+O((u-3)^2).
+  \end{equation}
+  Indeed the vertical ratio is $(1/2)/(u/(u+1))$. In a
+  rectangle down to $j=0$ the vertical increments on the
+  left side are independent. Apply the recursion
+  of~\eqref{E:mixture-service} on the half-line up to this
+  side, row by row. The output sequence to that point
+  is independent of the final $J$ there and, by induction,
+  of the earlier such $J$'s. The bottom steps to the right
+  and the interior weights are independent of these data.
+  Extend the path to the boundary and move corners as in
+  Lemma~\ref{L:geo-stairs}. Successive increments on a
+  diagonal $i+j=l$, $i\le l$, are consequently independent
+  differences of mean $u-v$ and variance tending to $18$.
+
+  Take $l=6n$ and $l=6n+hn$, multiples of three eventually
+  by~\eqref{E:geo-levels}. For $i=l/3+k$ the scaled height is
+  \begin{equation}\label{E:mixture-row-cut}
+    \frac{H(i,l-i)-H(l/3,2l/3)-k}{\beta_m}
+    \quad\text{at }x=k/\lambda_m .
+  \end{equation}
+  Since
+  \[
+    u-v=1+a_\nu\beta_m/\lambda_m+O(n^{-2/3}),\qquad
+    18\lambda_m/\beta_m^2=2 ,
+  \]
+  this list is jointly tight on compacts. Moreover the
+  absolute values in~\eqref{E:mixture-row-cut} on the whole
+  available half-line are bounded by $C(z+|x|)$ except with
+  probability $Ce^{-z}$, $z\ge1$. As in
+  Lemma~\ref{L:geo-walk-limit} use either sign of a fixed
+  small tilt divided by $\beta_m$. The log transform of a
+  centred step is then bounded by $C/\beta_m^2$.
+  Stop the exponential martingale on each side of zero at
+  the first crossing of the indicated bound.
+
+  \paragraph*{The same projection for both members.}
+  Put $b_m=2\lfloor n^{3/4}/2\rfloor$. For a fixed $x$ take
+  the nearest label on the diagonal. Project to the row
+  $j'=2l/3-b_m$ by
+  \[
+    \Delta j=b_m-k,\qquad
+    \Delta i=\lfloor\Delta j/2\rfloor,\qquad
+    i'=i-\Delta i .
+  \]
+  The row is below the points under consideration for large
+  $m$. Define
+  \[
+    X=H(i,l-i)-H(i',j')-3\Delta i-2\Delta j .
+  \]
+  By~\eqref{E:mixture-row-means},
+  \[
+    \E X=(u-3)\Delta i+(v-2)\Delta j
+    =O(n^{-1/3}+b_m n^{-2/3})=o(\beta_m).
+  \]
+  The height difference dominates the passage between
+  these points omitting the initial weight. Horizontal
+  steps on row $j'$ are available by its recursion, since
+  $j'>0$. For $L=\Delta i+\Delta j$, $3\Delta i-L$ is
+  bounded. By Lemma~\ref{L:geo-point},
+  \[
+    \E X^-\le C L^{1/3}=o(\beta_m),\qquad
+    \E|X|=\E X+2\E X^-=o(\beta_m).
+  \]
+  Subtract the comparison at $k=0$, denoting the projected
+  label there by $i'_0$. The centring terms give exactly
+  \[
+    3(\Delta i-\Delta i_0)-2k-k=-3(i'-i'_0).
+  \]
+  Thus~\eqref{E:mixture-row-cut} equals the centred horizontal
+  profile relative to $i'_0$ up to an error tending to zero
+  in first mean. The coordinate $(i'-i'_0)/r_m$ tends to $x$.
+  The pair law on the row is invariant under this common
+  integer shift, by the construction from independent rows.
+  On both diagonals we have obtained the first pair law of
+  \eqref{E:mixture-two-rows}, first on finite lists and then
+  on compacts by tightness.
+
+  \paragraph*{The fresh weights between the cuts.}
+  The first diagonal uses only the initial profiles and
+  weights up to that level. A bounded scaled label on the
+  second diagonal has $i<6n$ for large $m$. Every path to
+  this site starts at a label at most $i$ on row zero,
+  so crosses the first level. The recursion between levels
+  therefore uses a fresh array over $hn$ steps. The amount
+  to subtract between the two labels is exactly
+  $2hn+i_{\rm out}-i_{\rm in}$ by~\eqref{E:geom-centres}.
+
+  For outputs in a fixed compact, discard distant inputs
+  using the linear bound after~\eqref{E:mixture-row-cut}
+  and the negative quadratic term in Lemma~\ref{L:geo-strip}
+  on all reachable entries, covering the output compact by
+  finitely many intervals. A competitor near the centre
+  supplies a lower bound. Thus the probability cost tends to
+  zero as the input compact grows. On bounded sets all
+  entries are eventually reachable. Along the subsequence
+  giving $G_h$, independence and convergence on compacts
+  allow the maximum on the mesh to pass to the limit.
+  Pinning at the second cut gives the second equality of
+  \eqref{E:mixture-two-rows}. For one profile we can include
+  a spare drift. This proves Lemma~\ref{L:mixture-two-rows}.
+\end{proof}
+
+\paragraph*{Two more properties of the geometric step.}
+Almost surely for all $x\le x'$ and $y\le y'$,
+\begin{equation}\label{E:mixture-queue-order}
+  G_h(x,y)+G_h(x',y')\ge G_h(x,y')+G_h(x',y).
+\end{equation}
+Indeed crossed paths meet. Exchange their ends as in
+Lemma~\ref{L:geo-cross}, apply Lemma~\ref{L:geo-sites}
+to finite lists and use continuity. Also
+\begin{equation}\label{E:mixture-queue-reverse}
+  G_h(x,y)\ \stackrel{\rm law}{=}\ G_h(-y,-x)
+  \qquad\text{as kernels}.
+\end{equation}
+Reverse a slab of length $L=hn$, sending label and level
+$(i,l)$ to $(L/3-i,L-l)$. The displacement and centring
+are unchanged. Omitting the first weight instead of the last
+changes the sum by a difference of endpoint weights. On any
+fixed finite list this error divided by $\beta_m$ vanishes
+in probability by the geometric tail, even for repeated
+endpoints. Pass to the limit and use continuity.

@@ -1,0 +1,328 @@
+\subsection{Why move by four sites?}\label{S:mixture-four-gaps}
+
+The two-source comparison of
+Armstrong~\cite[Sections~3--5]{armstrong:26:fluctuations}
+and of the two-source manuscript~\cite[Section~2]{fpp-fluctuations:26:two-sources}
+uses the relative price of the two sources. For a spare clock
+in deposition see the draft directed by
+Stephens~\cite[Section~25]{ballistic-kpz:26:draft} and
+Lemmas~\ref{L:jar-cut}--\ref{L:jar-change}. In
+Section~\ref{S:mixture-spare} we could move an entire class
+by one site. For the present question we can afford to move
+it by the full width of the widest piece.
+
+Use the experiment of~\eqref{E:mixture-two-columns}. By
+reflecting the coordinates and the whole law we may take
+$q\ge0$. Reflection preserves $J_j$, by translation in the
+reflected law. Read a record backwards from $0,j$ with initial
+offers $0,b-qj$ respectively. At the end add $qi$ at site
+$i$. If $f_i$ is the current best prefix value, a letter at $z$
+with footprint $I_z=[z,z+w-1]\cap\Z$ computes
+\begin{equation}\label{E:mixture-best-block}
+  A_z=\max_{i\in I_z}(f_i+a_{i-z}),\qquad
+  p_x=A_z+c_{x-z}\quad(x\in J_z),
+\end{equation}
+where $J_z=[z-e,z+w-1+e]\cap\Z$. It offers $p_x$ at $x$,
+which can also keep $f_x$. In the physical experiment
+\[
+  a_i=1+T_i,\qquad c_j=-\min_{0\le l<w,\ |l-j|\le e}
+  (B_l+|l-j|).
+\]
+Inside the footprint the offer improves every finite old value.
+At zero mesh set $a_i=c_j=0$. The offer is then at least the
+old value inside, and between letters each prefix at a site
+takes the same noise. A missing value is $-\infty$.
+
+Represent left and right by colours zero and one. Initially
+colour all sites through zero left and all others right. Use the
+winning colour, left in a tie between sources. Missing sites keep
+their colours until reached. At a nonempty footprint every site
+in it takes the colour $d_z$ of the winning departure in
+\eqref{E:mixture-best-block}. At an exterior site use the better
+of the wait and the offer with the same tie rule. Thus the block
+of sites taking the sender's colour is an interval containing a
+site of that colour. There remains exactly one cut $k$, with
+colour $\ell_i=\mathbf1_{\{i>k\}}$. At an empty footprint take
+$d_z=\ell_z$. The colour at any site with finite value is
+attained by some path from that source.
+
+\begin{lemma}\label{L:mixture-four-gaps}
+  For all $j\ge1$, $t>0$ and real $b$, there is a coupling
+  of the two priced maxima for separations $j$ and $j+4$
+  with a nonnegative gain in the second. Its expectation is
+  $U_{j+4}(b)-U_j(b)$.
+\end{lemma}
+
+\begin{proof}
+  Keep left sites where they are and move right sites four
+  places to the right. For each type move the clock at $z$
+  to $z+4d_z$, using the cut and the candidate departures
+  immediately before that clock. This is injective. A
+  collision would give $d_z=1$, $d_{z+4}=0$, requiring both
+  $z+w-1>k$ and $z+4\le k$. The map is the identity far
+  left and translation by four far right. Thus four anchors
+  are vacant. An anchor $r$ is vacant exactly when $d_r=1$
+  and $d_{r-4}=0$. In particular the following are vacant:
+  \begin{equation}\label{E:mixture-four-vacant}
+    k+1,\ldots,k+5-w,\qquad
+    z\le k\ \text{with }d_z=1 .
+  \end{equation}
+  Fill the four vacancies in increasing order with fresh
+  independent streams of this type at their ordinary rates.
+  At zero mesh transport the Brownian increments from site
+  $i$ to $i+4\ell_i$, filling sites $k+1,\ldots,k+4$ by
+  four more independent motions.
+
+  \paragraph*{Counting the holes.}
+  Could two clocks be sent to the same anchor? Their old
+  anchors would have to be four apart. The two footprints
+  are then disjoint and in order. If the first contains a
+  right site, every site in the second is right.
+
+  Take $M$ large. The $2M+1$ old anchors from $-M$ to $M$
+  have distinct images in $[-M,M+4]$, and no anchor outside
+  maps in. This leaves four holes. We can also find them
+  one at a time. At $r=k+1,\ldots,k+5-w$ the footprint lies
+  wholly on the right and the one at $r-4$ wholly on the
+  left. Neither sends a clock to $r$. If $z\le k$ sends
+  its clock to the right, the footprint at $z-4$ ends
+  strictly before $z$, so it cannot replace that clock.
+
+  If a footprint on both sides of the cut, with anchor
+  $z$, keeps its clock on the left, then $z+4$ is a hole,
+  since the footprint there lies wholly on the right.
+  Thus each of the $w-1$ footprints on both sides gives
+  one hole. With the first $5-w$ we have four.
+
+  \paragraph*{The law of the enlarged record.}
+  For any finite list of output streams, each output anchor
+  has just two possible old suppliers and four possible
+  extra suppliers for its type. At all times the suppliers
+  assigned to different outputs are distinct and preserve
+  rates. For clarity, form the exponential of $\mathrm i$
+  times a linear combination of these counts and motions,
+  with real coefficients $\theta_j$ and $\xi_l$. Divide
+  by the exponential with exponent
+  \[
+    r\left\{\sum_j r_j(e^{\mathrm i\theta_j}-1)
+    -\tfrac12 m_2\sum_l\xi_l^2\right\}
+  \]
+  through backward age $r$, where $r_j$ are the respective
+  rates. The result is a bounded martingale on this finite
+  horizon. Indeed the assignments for counts are predictable,
+  using the left limits of the paths, and Brownian assignments
+  change only at clocks. Conditioning on the past gives
+  exactly the displayed compensator by the Poisson and
+  Gaussian exponential formulas. Equivalently one can
+  first use assignments constant on deterministic half-open
+  intervals and pass to the predictable ones in first norm
+  for counts and second norm for motions. For the latter
+  approximation take permutations determined at the left
+  ends of finer grids. Near a candidate ring the compared
+  Brownian values at distinct finite sites have no tie
+  almost surely, by the independent last increments.
+  At a positive jump mesh use the state before the ring.
+  Finite reach and then exhaustion justify the calculation
+  on the line. Conditional characteristic functions give
+  the required independent-increment law. Given the entire
+  ordinary record, assignments of the extra streams are fixed.
+
+  \paragraph*{The score.}
+  Start the new right source at price $b-q(j+4)$. At every
+  ordinary image the enlarged prefix can attain at least
+  $f_i-4q\ell_i$. Copy the winning departure and its exit
+  with the same offsets when the offer is accepted. For a
+  retained value use its old image, taking a stay if needed.
+  Extra arrivals also permit stays. At zero mesh the noise
+  at each image agrees throughout its use. At the final
+  sites the tilt restores the subtraction. Thus the second
+  maximum dominates. The first has expectation
+  \[
+    \E\max(F_t^q(0),F_t^q(j)+b)=m_t(q)+b+U_j(b).
+  \]
+  The same identity for the enlarged separation proves
+  Lemma~\ref{L:mixture-four-gaps}.
+\end{proof}
+
+\paragraph*{Which side of a change?}
+On $C_{t/2}(j)$ choose $b=X_j+\delta$ with $\delta>0$,
+omitting the finitely many tie prices of the two classes in
+the finite search. Follow the separate optimizing path from
+zero. On that path the right advantage can only increase,
+since the right class may take the same continuation and
+every left prefix there is best in its class. At the common
+site the advantage is $\delta$ by the common suffix. Thus
+there is a first change to right by age $t/2$. At later active
+steps the departure of the left path wins its own class in
+the footprint, and is strictly beaten there by the right
+class. The corresponding operation is therefore copied with
+shift four. All subsequent waits may still stay. We need
+only bring the path across the gap once.
+
+There are two cases for the letter at $z$ making the change.
+\begin{enumerate}
+  \item The path acts at $x\in I_z$ and $d_z=1$. Use a gap
+    \emph{before} the letter. With the old cut $k$ we have
+    $z\le x\le k<z+w-1$. The anchor $z$ is vacant. Use
+    this anchor for steps from $x$ to $k+1$. For steps
+    from $y$ to $y+1$ with $k+1\le y<x+4$, take anchor
+    $\min(y,k+5-w)$. All these steps are inside their
+    footprints. From $x+4$ we can now take the shifted
+    copy of the original letter with the original exit.
+  \item The path waits at an exterior site and a right
+    offer wins, or acts in a left block and a right wait
+    wins at the exit. In the first case the site is
+    $y=z-1$ and in the second $y=z+w$. These are forced
+    by order, since the footprint takes the sender's
+    colour. In either case $y$ is the new first right site
+    and the mark has rule E. The old amount at $y$ without
+    shift survives by waiting or by the unshifted copy.
+    Use a gap \emph{after} the letter. For $0\le i<4$
+    move from $y+i$ to $y+i+1$ at anchor $\min(y+i,y+4-w)$.
+    These anchors are vacant by~\eqref{E:mixture-four-vacant}.
+    A step beyond the footprint leaves its adjacent end.
+\end{enumerate}
+In the physical model every one of the four steps earns at
+least zero. In the Brownian model we shall have to earn the
+gain during the passage through the open space.
+
+\paragraph*{Four steps with a horizontal bar.}
+Read the letters in backward order, using rule E. Start
+each example with just two finite offers, at $0$ and $1$,
+the larger at $1$. The open circles are the vacant anchors
+for this bar. The dashed stroke marks the cut on the
+original record during the gap. The number above each
+step is the anchor of a fresh bar on the enlarged record.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink]
+  \node at (3.9,2.44) {Vacant anchors};
+  \node at (9.65,2.44) {Four steps};
+  \node[anchor=west] at (-.45,1.36) {Before};
+  \node[anchor=west] at (-.45,0) {After};
+  \foreach \x/\a in {2.9/-2,3.9/-1,4.9/0,5.9/1}{
+  \draw[sea,thick] (\x,1.36) circle (.36);
+  \node at (\x,1.36) {$\a$};
+  }
+  \foreach \x/\a in {1.9/-3,2.9/-2,3.9/-1,4.9/0}{
+  \draw[sea,thick] (\x,0) circle (.36);
+  \node at (\x,0) {$\a$};
+  }
+  \draw[dashed,thick] (5.4,.81) -- (5.4,1.91);
+  \draw[dashed,thick] (4.4,-.55) -- (4.4,.55);
+  \foreach \y in {0,1.36}{
+  \foreach \i in {0,...,4}{
+  \node at ({7.05+1.3*\i},\y) {$\i$};
+  }
+  }
+  \foreach \i/\a in {0/0,1/1,2/1,3/1}{
+  \draw[->,thick,clay] ({7.28+1.3*\i},1.36)
+  -- node[above,ink] {$\a$} ({8.12+1.3*\i},1.36);
+  }
+  \foreach \i/\a in {0/0,1/0,2/0,3/0}{
+  \draw[->,thick,clay] ({7.28+1.3*\i},0)
+  -- node[above,ink] {$\a$} ({8.12+1.3*\i},0);
+  }
+\end{tikzpicture}
+\end{center}
+
+In the first row the switching bar has anchor $0$.
+Each bar covering both offers would choose the right
+one. Thus the clocks at $-2,-1,0$ move, as does the
+clock at $1$. We cross from $0$ to $4$ before the
+switching bar arrives at its new anchor $4$.
+
+In the second row the switching bar has anchor $1$.
+The offer from $1$ earns one on entry and pays one to
+reach $0$, so it beats the wait there. Now $0$ is the
+first right site. On the enlarged record we can still
+wait at $0$ and cross afterwards. One vacant anchor
+suffices for all four bars. Each covers $0$ through
+$3$, and the last step can reach $4$ by rule E.
+
+\begin{lemma}[The physical cost of four sites]\label{L:mixture-four-physical}
+  In the physical experiment at any slope, with the notation
+  of~\eqref{E:mixture-two-columns},
+  \begin{equation}\label{E:mixture-four-physical}
+    J_n(1+J_n)\ge\frac{c\pi_*^5 n}{\log^5(2+t)}
+  \end{equation}
+  if $t\ge C\pi_*^{-2}$ and $8\le n\le c\pi_*^2 t/(1+L_t)^2$.
+\end{lemma}
+
+\begin{proof}
+  Take $q\ge0$ as above. At a meeting $X_j-qj$ is an
+  integer, because the terminal site is the same. Thus
+  $0<\delta<1/2$ in the preceding construction avoids all
+  cross-class ties of finite prefixes.
+
+  Add a paid stay to the four steps, at anchor $z$ before
+  them in the first case and at anchor $y$ before them in
+  the second. Every stay on a written site pays at least
+  one. In a gap of duration $s\le1$ on the prescribed side
+  with no ordinary letters within twenty anchors of $z$,
+  we can use five successive equal pieces for the five
+  letters. All require the switching type. The needed
+  vacancies and the local sites of the path stay fixed.
+  Indeed a change of the cut in this neighbourhood requires
+  a change of a boundary site, and each vacancy test reads
+  only two footprints at distance four. Other extra letters
+  permit stays. Given the ordinary record the success
+  probability is at least $(1-e^{-\pi_*/5})^5s^5$.
+  The path gains at least
+  \[
+    1+4q-\delta>1/2
+  \]
+  over the original priced maximum, since the comparison
+  with the left source gains four sites in terminal tilt.
+
+  \paragraph*{A spacing chosen by rank.}
+  Divide $[0,t]$ into $\lceil t\rceil$ equal parts. In each
+  part join occupied anchors of distance at most twenty.
+  For each component keep the ordered list of anchor and
+  type pairs. Different components commute, as in
+  Lemma~\ref{L:jar-local}. Thus the lists determine $X_j$,
+  the two paths with their common parents, the selected
+  rank and which adjacent gap to use. Here we fix $\delta$
+  and choose $b$ relative to $X_j$. The gap ends at the
+  boundary of the time part if no next rank exists on the
+  chosen side.
+
+  Except with probability $C t^{-3}$ all relevant lists
+  have length at most $C\log(2+t)$. To see this, restrict
+  first to a spatial window of radius $C_0t$ by the depth
+  bound, including a margin of the same order. A block of
+  twenty consecutive empty anchors has probability at least
+  $e^{-20}$ independently on disjoint blocks. Exponential
+  tails for the component lengths follow. On a segment of
+  $C_1\log(2+t)$ anchors the total count has Poisson mean
+  at most that length. Increase the count threshold and
+  sum over the polynomially many positions and time parts.
+  The depth restriction can be made on the lists themselves,
+  since every consecutive pair in a path uses nearby anchors.
+  Conditional on the lists, the times in a component are
+  ordered independent uniforms. The selected gap thus has
+  mean at least $c/\log(2+t)$ and fifth moment at least the
+  fifth power of that mean.
+
+  \paragraph*{Returning to fixed prices.}
+  Take $1\le j\le n$ congruent to $n$ modulo four.
+  By Lemma~\ref{L:mixture-four-gaps} at $b=0$ and
+  $\E X_j=0$, $J_j=2U_j(0)\le J_n$. Thus $C_{t/2}(j)$
+  and $|X_j|\le4J_n$ hold together with probability at
+  least $1/2$ by Lemma~\ref{L:mixture-tags}, also if $J_n=0$.
+  For $R=1+4J_n$ integrate the nonnegative gain coupling
+  at deterministic $b\in[-R,R]$. Only inside this integral
+  restrict to the good ordinary records and to prices
+  $b=X_j+\delta$, $0<\delta<1/2$. We get
+  \[
+    \int_{-R}^R (U_{j+4}-U_j)(b)\,db
+    \ge c\pi_*^5/\log^5(2+t).
+  \]
+  Sum from the first positive member of the progression
+  through $n-4$. There are at least $c n$ terms for $n\ge8$.
+  The differences telescope, and
+  $0\le U_j(b)-(-b)_+\le J_j$ by convexity and the
+  Lipschitz bound. The integral of the difference is at
+  most $2R J_n$. Reflect for $q<0$. This proves
+  Lemma~\ref{L:mixture-four-physical}.
+\end{proof}

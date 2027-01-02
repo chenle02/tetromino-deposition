@@ -1,0 +1,155 @@
+\chapter{How much must we see?}\label{S:mixture-forecast}
+
+Watch every clock. Write down where and when it rings, but
+look away each time a piece falls. How high is the pile
+at column~$1$ in Figure~\ref{F:mixture-forecast}? The
+picture shows two rings, first at~$0$ and then at~$1$.
+We even tell you that one square and one upright bar fell.
+What height would you write down if you had to pay the
+square of your error?
+
+\input{figures/mixture-forecast}
+
+We prove Theorem~\ref{T:mixture-forecast} and the other
+results of this chapter on paper.
+
+\section{Knowing all the clocks}\label{S:mixture-knowing}
+
+\paragraph*{First try the two arrivals.}
+The upright bar sticks on contact along an edge. The
+square has to land on top of something or on the floor.
+Read column~$1$.
+\[
+  \begin{array}{lcc}
+    &\text{After the first drop}&\text{After the second}\\
+    \text{Bar, then square}&0&2\\
+    \text{Square, then bar}&2&2+4=6
+  \end{array}
+\]
+In the first pile the square falls beside the bar. In the
+second the bar falls on top of the square. Give the orders
+equal chances. If you forecast $4$, you pay $4$ in either
+case. For a forecast $4+h$ the mean squared error is
+\[
+  \tfrac12(2-h)^2+\tfrac12(-2-h)^2=4+h^2 .
+\]
+So even the best forecast costs $4$.
+
+Here is how to realize the example on the line.
+Independently at each ring, choose a square with probability
+$\vartheta$ and an upright bar otherwise, where $0<\vartheta<1$.
+Start empty. In a fixed interval let anchors $0$ and $1$
+ring once each in that order, with no other arrivals at
+anchors $-2$ through $3$. At $i$ the square reads $i,i+1$
+and the bar reads $i-1,i,i+1$. Thus the two drops read
+only columns $-1$ through $2$. No piece anchored outside
+the stated range can change them. Given these clocks and
+one piece of each
+kind, the two orders have equal probability, since each
+has probability $\vartheta(1-\vartheta)$ before we learn
+the counts.
+
+\paragraph*{What remains hidden after a long time?}
+Now hide the counts as well. We are told only the times
+and anchors. Compare the best forecast from the clocks
+with a guess made before seeing any of them.
+
+Choose once and for all a supported square or a supported
+horizontal bar. Start empty on $\Z$. At each ring of the
+independent rate-one clocks draw afresh as in~\eqref{E:mixture-pair}.
+The chosen piece falls with probability $\vartheta$ and an
+edge-first upright bar otherwise. Record all times
+and anchors up to time $T$ in $\mathcal R$, hiding all the
+pieces. The record extends over the whole line. At a
+fixed output, now column zero, write $F=H_T(0)$ and put
+\begin{equation}\label{E:mixture-explained}
+  r=\frac{\Var \E[F\mid\mathcal R]}{\Var F},\qquad
+  q=2\vartheta(1-\vartheta)T^{1/3}.
+\end{equation}
+The factor $2\vartheta(1-\vartheta)$ is the chance that two
+independent choices for \emph{one} ring disagree.
+
+By Theorem~\ref{T:mixture-forecast}, $r$ has order
+$1/(1+q)$ and $1-r$ has order $\min(1,q)$, uniformly for
+$0\le\vartheta\le1$ and $T\ge T_0$. We prove these two
+bounds~\eqref{E:mixture-forecast} together.
+
+Here and below $A\asymp B$ means $cB\le A\le CB$ for positive
+constants $c,C$. The same $c,C$ and $T_0$ work for both
+rectangles in the theorem.
+
+What can the clocks tell us about the path that earned the
+height? Use the same record twice and draw the pieces afresh
+for each pile. Look backwards from the output and run one
+winning path through each pile. They start this backward
+journey together. For how much of the journey do they occupy
+the same column?
+
+\begin{proposition}\label{P:mixture-same}
+  Under the same assumptions fill in the missing pieces twice,
+  independently given $\mathcal R$. Choose a maximizing path to
+  column zero in each pile, using the same measurable rule on
+  its own completed record. The mean time spent together is
+  \begin{equation}\label{E:mixture-same}
+    \E\int_0^T \mathbf1_{\{\Gamma(s)=\Gamma'(s)\}}\,ds
+    \asymp \frac{T}{(1+q)^2}.
+  \end{equation}
+\end{proposition}
+
+Each path reads the sites of~\eqref{E:mixture-path}
+between arrivals. Choices at the instants of jumps have no effect
+on the integral.
+
+\paragraph*{Three consequences.}
+The best mean-square forecast is $\E[F\mid\mathcal R]$.
+The error $F-\E[F\mid\mathcal R]$ has conditional mean
+zero. Its expected product with any
+square-integrable function of the record is therefore
+zero. For any square-integrable forecast $Y$ based on
+the clocks,
+\[
+  \E(F-Y)^2=(1-r)\Var F+\E(\E[F\mid\mathcal R]-Y)^2 .
+\]
+With no record the best constant guess is $\E F$ and its
+cost is $\Var F$. Thus $1-r$ is the fraction of that cost
+we still have to pay. If $\vartheta$ is zero or one the
+clocks tell us everything. For any fixed $0<\vartheta<1$,
+$q$ has order $T^{1/3}$, so the observer eventually explains
+a vanishing fraction of the variance. The mean time the
+two winning paths spend together is only of order
+$T/(T^{1/3})^2=T^{1/3}$.
+
+Now let the rarer piece have probability
+$\delta=\min(\vartheta,1-\vartheta)$ tending to zero.
+At one anchor we wait on average $\delta^{-1}$ for the
+first such piece. The loss in forecasting height becomes
+substantial at a different age. Indeed
+$q=2\delta(1-\delta)T^{1/3}$, so
+\[
+  q\asymp 1\qquad\Longleftrightarrow\qquad
+  T\asymp\delta^{-3}.
+\]
+At that age the two paths still spend a positive fraction
+of their time together.
+
+\paragraph*{From a forecast to two piles.}
+Write $F'$ for the height in the second pile of
+Proposition~\ref{P:mixture-same}. Both fillings use
+one visible record of times and anchors. Since the pieces
+are drawn independently given this record,
+\[
+  \E[FF'\mid\mathcal R]
+  =\E[F\mid\mathcal R]\E[F'\mid\mathcal R]
+  =(\E[F\mid\mathcal R])^2 .
+\]
+Now take expectations. The heights also have the same
+second moment. Thus
+\begin{equation}\label{E:mixture-forecast-copy}
+  r\Var F=\E[FF']-(\E F)^2,\qquad
+  (1-r)\Var F=\tfrac12\E(F-F')^2.
+\end{equation}
+At each ring the two fillings disagree with probability
+$2\vartheta(1-\vartheta)$. We shall compare this experiment
+with hiding a comparable fraction of whole arrivals, time
+and anchor included. If the two fractions differed by a
+logarithmic factor we could no longer locate the age $\delta^{-3}$ up to constants.

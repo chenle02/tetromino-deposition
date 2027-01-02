@@ -1,0 +1,168 @@
+\subsection{Why count in order of age?}\label{S:mixture-in-order}
+
+\begin{lemma}\label{L:mixture-count}
+  On $[0,N]$ solve two maximization problems on the same
+  record. For each problem allow separate offers at both
+  ends, possibly $-\infty$, with a finite attained maximum
+  almost surely. Include both offers in the slack, the
+  difference from this maximum. Fix a finite deterministic
+  family of centres $\zeta=(u,y)$ with
+  $[u-8r,u+8r]\subset[0,N]$ and at most $D_*$ centres
+  in any rectangle of sides $r,W_r$. Let $\mathcal F$
+  give the clocks off the union of the anchor rectangles
+  $R_\zeta$ of~\eqref{E:mixture-count-box} and auxiliary
+  data independent of all the clocks. The offers may
+  depend on $\mathcal F$.
+
+  For $A\ge10$ an encounter $E_\zeta(A)$ requires a path
+  for each problem as follows, with $b_0=AB_r$.
+  \begin{enumerate}
+    \item Their slacks are at most $b_0$. They are disjoint
+      through age $u-2r$, including the common vertices.
+    \item Both stay within $AW_r$ of $y$ from $u-8r$ to
+      $u+8r$.
+    \item From $u-2r$ to $u+2r$ each scores at most $b_0$.
+      From its site at $u-2r$ to every ordinary point of
+      $R_\zeta$, and from there to its site at $u+2r$,
+      there are connections costing at most $b_0$ each,
+      within $AW_r$ of $y$. Include both ordinary layers
+      at each operation.
+  \end{enumerate}
+  Given an integer $j\ge1$ and $\xi>0$, there are tests
+  $G_\zeta$ on the anchors of $R_\zeta$, each of probability
+  at least $1-\xi$, such that for all large $r$,
+  \begin{equation}\label{E:mixture-count}
+    \E\left[\left(\sum_\zeta
+    \mathbf1_{E_\zeta(A)\cap G_\zeta}\right)^j
+    \,\middle|\,\mathcal F\right]\le K(A,D_*,j,\xi)
+    \quad\text{almost surely}.
+  \end{equation}
+  The test at a centre is the same in every family.
+\end{lemma}
+
+\begin{proof}
+  We use the certificate of Lemma~\ref{L:sh-a4}. Watch
+  the last age up to which paths of slack at most $8b_0$,
+  one for each problem, can be disjoint. In one record
+  certify a centre if such a pair exists through $u-2r$
+  with the confinement in condition 2, none exists through
+  $u+r$, and \emph{all} paths of either problem of this
+  slack visit the rectangle at ordinary sites. Call the
+  event $F_\zeta$. Two certified ages differ by at most
+  $3r$. The confined paths at one centre must visit the
+  other rectangle during their confinement, so the spatial
+  difference is at most $(A+4)W_r$. Consequently
+  \[
+    \sum_\zeta\mathbf1_{F_\zeta}\le K_0(A)D_* .
+  \]
+
+  \paragraph*{The same gain in both problems.}
+  Apply Lemma~\ref{L:mixture-add-route} at $\zeta$ with
+  $m=100A$ and error $\xi/2$. The density bound $K_1$
+  holds for the entire output given $\mathcal F$. Indeed
+  the changed rectangle is independent of its complement
+  and the auxiliary data, and the addition reads only the
+  rectangle. We make this comparison before conditioning on
+  any encounter.
+
+  Suppose there is an encounter and the three conclusions
+  of the addition hold. In one problem let $U$ be the old
+  maximum, $l_0,r_0$ the outside scores of the witness on
+  cutting at $u-2r,u+2r$, including the respective offers.
+  Thus $l_0+r_0\ge U-2b_0$. An old prefix ending in
+  $R_\zeta$ scores at most $U-r_0+b_0$, since we can
+  append a connection and the old suffix. Similarly an old
+  suffix starting there scores at most $U-l_0+b_0$. Their
+  sum, even at different cuts, is at most $U+4b_0$. Joining
+  at both ends shows that any old segment between ordinary
+  points of $R_\zeta$ scores at most $4b_0$, even if it
+  leaves the rectangle.
+
+  In the band take the best new segment in $N_1$ with both
+  ends in $N_0$. Its score $V$, common to both problems,
+  satisfies $200b_0\le H\le V\le L_+$. A segment between
+  such ends that leaves $N_1$ has negative score. Indeed
+  take an excursion away from $N_0$ that leaves $N_1$.
+  Cut just before the first exit from $N_1$ and just after
+  the last return there. Up to four sites for a jump and
+  two for rounding, the first and last pieces travel at
+  least $3W_r-(W_r+1)$ each. Each therefore loses at
+  least $4L_+$ for large $r$. The portion between the cuts
+  uses no added decision and scores at most $4b_0$. With
+  $k\ge1$ such excursions the total is at most
+  \[
+    k(-8L_++4b_0)+(k+1)L_+<0 .
+  \]
+
+  A path missing $N_0$ gains nothing. Otherwise its prefix
+  up to the first visit and suffix from the last are old,
+  as an added decision has both ends in $N_0$. Conversely
+  we can join the two old outside parts to a segment scoring
+  $V$, staying at extra letters on the connections. At a
+  join only the part crossing a letter takes its payment.
+  The new maximum $U'$ therefore satisfies
+  \begin{equation}\label{E:mixture-same-gain}
+    U+V-4b_0\le U'\le U+V+4b_0 .
+  \end{equation}
+  The two lower constructions have the required confinement
+  and disjoint prefixes through $u-2r$. Every path of new
+  slack at most $8b_0$ visits $N_0$, scoring at least
+  $V-16b_0\ge H-mB_r>0$ between its extreme visits. It
+  stays in $N_1$ between them. Any two such segments use a
+  common letter, so they meet by $u+r$. This proves
+  $F_\zeta$ on the output.
+
+  \paragraph*{Preserving earlier encounters.}
+  A new wide piece can make two paths meet even if both
+  stay put. Order centres by increasing age, breaking ties
+  deterministically. For an encounter at $\omega\le\zeta$
+  keep the paths by extra stays. The disjoint prefixes
+  have ended by $u-2r$, before the addition begins. Each
+  path gains at most $L_++5b_0$ by~\eqref{E:mixture-same-gain}.
+  This bounds the gain on \emph{each part}, since stays
+  have nonnegative payment. The new slack is at most
+  $L_++5b_0$, the new middle score at most $L_++6b_0$.
+  To connect at an ordinary layer of an added arrival
+  use the old connection at that time and site, staying
+  on the side that crosses the arrival. Thus the encounter
+  persists with $A'=6A+\sup L_+/B_r$, the supremum
+  taken over the applicable scales and laws.
+
+  \paragraph*{The conditional moment.}
+  In an ordered list of counted centres we change the last
+  one. Earlier encounters outside the changed rectangle
+  survive. The new record limits the choices of the centre
+  we changed.
+  At order zero take the sure test. At order $j$ intersect
+  the input test of the addition with the preceding test for
+  $A',\xi/2$. Put $I_\zeta=\mathbf1_{E_\zeta(A)\cap G_\zeta}$,
+  $Z=\sum I_\zeta$, $Z_{\le\zeta}=\sum_{\omega\le\zeta}I_\omega$.
+  On a successful change at a counted centre,
+  \[
+    Z_{\le\zeta}(\text{input})\le Z^-(\text{output})+K_2D_* ,
+  \]
+  where $Z^-$ counts at the preceding order and enlarged
+  constant. Indeed only $K_2D_*$ rectangles can meet the
+  changed rectangle. All other earlier tests are unchanged.
+
+  Use $Z^j\le j\sum I_\zeta Z_{\le\zeta}^{j-1}$ and make a
+  separate change for each summand. Success on a passing
+  input has conditional probability at least $1/2$.
+  Compare each output density with the same conditional law
+  before summing certificates. Writing $\E_{\mathcal F}$
+  for conditional expectation gives
+  \[
+    \begin{aligned}
+      \E_{\mathcal F}Z^j
+      &\le 2jK_1\sum_\zeta\E_{\mathcal F}
+      [\mathbf1_{F_\zeta}(Z^-+K_2D_*)^{j-1}]\\
+      &\le 2jK_1 K_0(A)D_*
+      \E_{\mathcal F}(Z^-+K_2D_*)^{j-1}.
+    \end{aligned}
+  \]
+  The tests are measurable by countable search over starts
+  and finite search from each start. For connections in the
+  confined box it suffices to inspect both ordinary layers
+  and the endpoint limits of the affine costs between
+  operations. Induction proves Lemma~\ref{L:mixture-count}.
+\end{proof}

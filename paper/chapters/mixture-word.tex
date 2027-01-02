@@ -1,0 +1,322 @@
+\section{Telling two pieces apart}\label{S:mixture-word}
+
+Place a square with support, then an upright bar with
+edge contact, then another square with support, all at
+zero. What would change if the middle piece were a square
+too? The first square levels its two columns. The bar
+gains at least four where a square gains two. The last
+square passes the advantage to both columns. This works
+whatever the pile looked like before the first arrival.
+
+Suppose now that we have just one kind of piece in
+abundance. Can we use it to tell apart any two marks,
+even a supported upright bar and a supported cell?
+
+\subsection{Ten pairs of positions}\label{S:mixture-ten}
+
+Work in physical units without the tilt. Fix any interacting
+mark $W$. In the next formulas $U,V$ are marks. Let
+$k(U,V;d)$ be the best payment at the intermediate site
+when we use $U$ at zero and then $V$ at $d$. The two
+payments at that site in~\eqref{E:mixture-entry-exit} give
+\begin{equation}\label{E:mixture-links}
+  k(U,V;d)=
+  \max_{\substack{(i,j)\in U,\ (r,s)\in V\\
+  |i-r-d|\le e_V}}
+  \{1+j-s-|i-r-d|\}.
+\end{equation}
+In a maximum over cells we use $(i,j)\in U$ for a cell
+of the fixed orientation of $U$. A missing connection
+has value $-\infty$.
+
+Place $W$ at $-x$, then the test mark $a$ at zero,
+then $W$ at $y$. Require both copies of $W$ to be used.
+Between them we can use the test or stay. A free stay
+even at a written site can be allowed in a maximum,
+since the paid stay there is strictly better. Thus the
+part of the score between the two copies is
+\begin{equation}\label{E:mixture-ten}
+  J_W(a;x,y)=\max\{k(W,W;x+y),\
+  k(W,a;x)+k(a,W;y)\}.
+\end{equation}
+For the supported horizontal bar as $W$, take the two
+marks of the single cell. Place the first bar on
+$-4,-3,-2,-1$ and the second on $0,1,2,3$. At
+$(x,y)=(4,0)$ the two values are $-\infty$ under S
+and $1$ under E. Only the sticky cell can pass on what
+it reads at $-1$.
+
+\begin{lemma}\label{L:mixture-ten}
+  For every interacting $W$ the forty vectors of
+  \eqref{E:mixture-ten} are distinct on the following
+  ten pairs, in the order displayed.
+  \[
+    \begin{array}{c|rrrrrrrrrr}
+      x&-2&-1&1&2&3&0&0&0&0&4\\
+      y&0&0&0&0&0&-2&-1&1&2&0
+    \end{array}
+  \]
+\end{lemma}
+
+\begin{proof}
+  The following gives the entire finite calculation.
+  Use the twenty lists of cells of Figure~\ref{F:catalogue},
+  in each case taking $e=0,1$. They can also be generated
+  from a single cell by adding an edge neighbour three
+  times. After each addition subtract the least column
+  and least row, deleting duplicate sets only. This gives
+  all orientations because a spanning tree orders the
+  additions. Use the single cell and the sets after
+  three additions.
+
+  Make one row $(W,a,b)$ for every $W$ with $w_W+e_W>1$
+  and each unordered pair of distinct marks. There are
+  $38\binom{40}{2}=29640$ rows. At each pair $x,y$
+  perform the following operations on the remaining rows.
+  \begin{enumerate}
+    \item For each of the five entries $k$ in the two
+      tests with $a,b$, start at $-100$. Loop over the
+      at most sixteen pairs of cells, replacing the
+      entry by the larger of its value and $1+j-s-|i-r-d|$
+      whenever $|i-r-d|\le e_V$.
+    \item In the sum of two entries use $-100$ if either
+      entry is $-100$. Otherwise add. Compare the larger
+      of this answer and $k(W,W;x+y)$ for $a$ with the
+      corresponding answer for $b$. Delete the row on
+      inequality.
+  \end{enumerate}
+  The successive numbers of rows left are
+  \[
+    8892,\quad3908,\quad1788,\quad1014,\quad570,\quad
+    299,\quad144,\quad44,\quad24,\quad0 .
+  \]
+  The convention for missing entries is exact since a
+  finite $k$ lies between $-4$ and $4$. This proves
+  Lemma~\ref{L:mixture-ten}.
+\end{proof}
+
+\subsection{Making the difference reach every column}\label{S:mixture-stacks}
+
+Call an ordered list of marks with specified anchors
+a word. Regard it as a table of the best payments between
+input and output sites. This lets us keep any exterior
+offer on the two global ends.
+
+\begin{lemma}\label{L:mixture-word}
+  Fix an interacting mark $W$, an integer $P_0\ge8$
+  and $I=[-P_0,P_0]\cap\Z$.
+  Given two distinct marks, we can order them as $a,b$
+  and choose a word using only $W$ except for the test
+  at zero, with all writes in $I$, as follows.
+  For any given input site, every finite entry of the
+  table with test $b$ ending in $I$ is improved by at
+  least one unit with test $a$. Entries ending outside $I$
+  are unchanged. The order and the word are independent
+  of the input heights.
+\end{lemma}
+
+\begin{proof}
+  Sweep with $W$ at all anchors with written interval
+  in $I$, first in decreasing order and then in increasing
+  order. The sweep connects every input in $I$ enlarged
+  by $e_W$ on each side to every output in $I$. In the
+  first pass take each input when it can be read and
+  carry it to the left end. In the return pass this
+  end can reach every output. Consecutive footprints
+  overlap for width at least two, and for width one
+  the next anchor reads its neighbour.
+
+  The entries can favour the same mark at every pair
+  where they differ. We let the table choose the order.
+  Take $x,y$ from Lemma~\ref{L:mixture-ten} and name
+  the marks so that $J_W(a;x,y)>J_W(b;x,y)$.
+  Use the word
+  \[
+    \text{sweep},\quad W^{r_0}\text{ at }-x,\quad
+    \text{test at }0,\quad W^{r_0}\text{ at }y,\quad
+    \text{sweep}.
+  \]
+  All writes fit. These are the only possible inputs to
+  $I$ since the test at zero reads inside $I$. Take
+  $r_0=100(N+4)$ with $N$ the total length of the two
+  sweeps.
+
+  Write $b_W(k),t_W(l)$ for the payments of
+  \eqref{E:mixture-entry-exit} on input $k$ and output
+  $l$, in the coordinates of the stack at zero tilt.
+  For each stack the table is the maximum of the
+  identity and the paid transfer
+  \[
+    b_W(k)+(r_0-1)k(W,W;0)+t_W(l)
+  \]
+  on allowed pairs. Indeed once a paid step is used
+  we may use all steps since $k(W,W;0)\ge1$.
+
+  Fix an input in the enlarged interval and an output
+  in $I$. Expand the maxima. For terms using both paid
+  transfers, maximizing between the two stacks gives
+  precisely~\eqref{E:mixture-ten}. The other terms in
+  the sum are the same for both tests. With $a$ the
+  value of the best such term is at least
+  \[
+    2(r_0-1)k(W,W;0)-4(N+3).
+  \]
+  Indeed after suppressing repetitions we use just
+  one step in each stack and possibly the test between
+  the two sweeps. A term omitting a stack earns at most
+  $(r_0-1)k(W,W;0)+4(N+3)$, strictly smaller. The
+  difference in~\eqref{E:mixture-ten} now suffices
+  even if it is impossible to use both stacks with $b$.
+  This proves Lemma~\ref{L:mixture-word}.
+\end{proof}
+
+\subsection{Placing the test}\label{S:mixture-helpers}
+
+\begin{proof}[Completion of Lemma~\ref{L:mixture-plant}]
+  We have the integral estimate and~\eqref{E:mixture-upper-plant}.
+  It remains to bound $V_\tau$ below. Assume $\rho,\tau\ge1/2$
+  and $\omega_->0$. Use $\|\cdot\|_2$ here for the norm
+  in $dz\,d\mathbb P$, so $\|p\|_2^2=J$.
+
+  \paragraph*{A test beside an old visit.}
+  Set $k_1=3L+6$. Write $p_z^{\rm far}$ for the conditional
+  probability that some old winner through $i$ at $s$ goes
+  farther than $K_1$ sites from $i$ within $k_1$ units of
+  $s$, restricted to the original slab. For $K_1$ fixed
+  large, then $T$ large,
+  \begin{equation}\label{E:mixture-word-far}
+    \|p^{\rm far}\|_2\le\sqrt J/8 .
+  \end{equation}
+  Indeed use Lemma~\ref{L:mixture-tested} with $k_0=k_1$,
+  no extra letters, $U$ certain and $l=1$, choosing a
+  winner on the event in question. All intervals contain
+  this time window. A successful length requires
+  $Mn\ge K_1$. Thus only the tail of the summable series
+  in the proof, starting at $K_1/M$, and the exception
+  of squared norm $O(T^{-6})$ remain. Here $J_*\le J$
+  and $J_*\ge c T/W_T$. None of these constants used
+  the word, which we are about to make long.
+
+  For $z=(i,s)$ take a rectangle $D(z)$ with sites
+  $[i-L,i+L]$ and duration $L$, centred in time at the
+  point of $[1+L/2,T-1-L/2]$ nearest $s$. Take $T>4L+4$.
+  Draw $z'=(j,s')$ in it with density
+  \begin{equation}\label{E:mixture-word-choice}
+    \frac{w_{z'}}{\int_{D(z)}w_\xi\,d\xi}
+    \le \frac{w_{z'}}{\omega_- L(2L+1)} .
+  \end{equation}
+  At $z'$ take distinct marks $a,b$ with
+  $K_{z'}(a,b)\ge w_{z'}/(40\cdot39)$, breaking ties
+  in a fixed order. For $W$ take an interacting mark
+  of largest mass. Its mass is bounded below since
+  $\lambda$ is bounded away from zero and widths are
+  bounded. The marks $a,b$ need no such bound.
+
+  Use the word of Lemma~\ref{L:mixture-word} centred
+  at $j$ with $P_0=K_1+L+8$, taking $K_1$ integral.
+  Order $a,b$ as there. Place the $m$ helpers of mark
+  $W$ on the proper sides of $s'$ in $I'=[s'-h,s'+h]$,
+  $0<h<1/2$. Take their times independently and uniformly
+  in disjoint ordered slots of length $h/m$, all choices
+  independent of the arrivals. Let $I$ denote the translated
+  spatial interval. Use the collar of anchors within
+  ten of $I$. Outside anchors cannot read or write even
+  its one-site enlargement.
+
+  \paragraph*{A private interruption.}
+  Let $D_0$ mean no original shared arrival in the collar
+  during $I'$. We can read $D_0$ from $\mathcal P$.
+  Even then a private arrival could upset the test.
+  We shall charge that interruption to $U$ below. Append
+  all helpers to the record as shared arrivals with
+  exactly disclosed marks, giving $\mathcal P^+$. At
+  a record $\mathcal Q$ put
+  \[
+    D(\mathcal Q)=h_{z'}(a;\mathcal Q)-h_{z'}(b;\mathcal Q).
+  \]
+  The conditional mean difference between the two values
+  with helpers and tests is $D(\mathcal P^+)$. Indeed
+  complete the old record and append the helpers, whose
+  marks are fixed. The value with helpers alone cancels.
+  We can use this identity after integration in the helper
+  times by the insertion formula below.
+
+  Let $U$ mean any original arrival in the collar during
+  $I'$, shared or private, so $\mathbb P(U)\le C_{K_1}h$.
+  Off $U$ the comparison in Lemma~\ref{L:mixture-word}
+  applies with every global pair and its offer unchanged.
+  Ending the word outside $I$ gives only old possibilities.
+  Ending in $I$ gives at least one extra unit with $a$
+  wherever $b$ was feasible. The cutoff is the same.
+  In particular the full difference is nonnegative.
+
+  If in addition there is an old winner through $i$ at
+  $s$ and the far event fails, that winner stays in $I$
+  throughout $I'$. The time window lies within $k_1$ of
+  $s$ and the displacement fits by construction. The
+  same pair with $b$ retains at least the old value by
+  stays. Since going outside gives at most the old
+  value, some winner with $b$ crosses $I$, even in a
+  tie with the cutoff. Thus the full difference is at
+  least one.
+
+  On $U$ a negative difference has absolute value at
+  most the gain from inserting $b$ after adding the
+  helpers. A strict gain forces a new winner to use
+  that test. Bound the gain by the gain from the entire
+  word with $b$ over the original. Call the variable
+  of~\eqref{E:mixture-tested} for this list $Y_z^b$
+  and that for the empty list $Y_z^0$, both using $U$.
+  Take $k_0$ large enough for the word and collar before
+  choosing $h$. We have
+  \begin{equation}\label{E:mixture-word-error}
+    p_z\le p_z^{\rm far}+\mathbf1_{D_0}|D(\mathcal P^+)|
+    +\E[Y_z^0+Y_z^b\mid\mathcal P].
+  \end{equation}
+  Indeed $Y_z^0$ covers a lost visit on $U$ and suffices
+  by itself off $D_0$. On $D_0$ the other error term is
+  essential. A private interruption can cancel a positive
+  difference in the conditional mean.
+
+  Average over the auxiliary choices. By~\eqref{E:mixture-tested}
+  the last term has norm at most $C_{K_1} h^{1/4}\sqrt J$.
+  Take $h$ small enough to make it at most $\sqrt J/8$.
+  The triangle inequality, \eqref{E:mixture-word-far}
+  and Jensen now give
+  \[
+    \tfrac12 J\le\int\E_{\rm aux}\E\left[
+    \mathbf1_{D_0}|D(\mathcal P^+)|^2\right]\,dz .
+  \]
+
+  \paragraph*{Removing the helpers.}
+  Use the multivariate Mecke identity of Last and
+  Penrose~\cite[arXiv version, (2.10)]{last.penrose:11:poisson}
+  at fixed $z,z'$. A fully disclosed $W$ with the exact
+  flag has intensity $\rho\tau\mu(W)$ at its anchor. Thus
+  \[
+    \E_{\rm helpers}\E\left[\mathbf1_{D_0}|D(\mathcal P^+)|^2\right]
+    \le \left(\frac m{h\rho\tau\mu(W)}\right)^m
+    \E|D(\mathcal P)|^2 .
+  \]
+  Indeed after insertion is replaced by a sum over ordered
+  tuples there is at most one tuple. The remaining collar
+  must be empty of shared arrivals on $I'$. This explains
+  the factor $\mathbf1_{D_0}$.
+
+  The cost is uniformly bounded. Each $z'$ occurs for
+  $z$ in a set of measure at most $C_L$. Integrate
+  \eqref{E:mixture-word-choice}, use the chosen pair
+  bound, then sum over ordered pairs to get
+  \[
+    \omega_- J\le C\int\sum_{a,b}K_{z'}(a,b)
+    \E\big(h_{z'}(a)-h_{z'}(b)\big)^2\,dz'
+    =\frac{2C}{\rho}V_\tau .
+  \]
+  This proves Lemma~\ref{L:mixture-plant}.
+\end{proof}
+
+Thus the height comparison of Proposition~\ref{P:mixture-reports}
+is now available for one slab with arbitrary reports. We can
+use it in Lemma~\ref{L:mixture-list-mixing} as promised.
+This completes the proof of the window estimate
+\eqref{E:mixture-window-translate} for those reports.

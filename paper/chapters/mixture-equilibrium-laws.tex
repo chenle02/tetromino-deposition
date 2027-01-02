@@ -1,0 +1,401 @@
+\section{The law in a fixed window}\label{S:mixture-local}
+
+Suppose a distant column wins at zero. The last few drops
+may still decide the height difference between zero and
+one. Can these same drops have decided which direction
+won? We shall replace them by fresh ones.
+
+Let $X_t$ be the rightmost maximizing input to zero from
+the profile $h$ at time $-t$. Write
+\begin{equation}\label{E:mixture-selected}
+  D_t=[X_t/t]_K,\qquad
+  \mu_{t,h}=\mathcal L(D_t),\qquad
+  \nu_d=\pi_{q(d)},\qquad
+  \Pi(\mu)=\int_K \nu_d\,\mu(dd).
+\end{equation}
+The direction $d$ corresponds to the equilibrium of mean
+slope $q(d)$. Its law $\nu_d$ is a law on the whole
+line. When we mix these laws we choose just one direction
+for all the bonds.
+
+There are two ways to use the chosen direction.
+\begin{enumerate}
+  \item Grow from $h$. Find $D_t$ on this past and read
+    the field $G^{q(D_t)}$ on the same past.
+  \item Find $D_t$ as before. Keep this direction and
+    read the field at $q(D_t)$ on a fresh, independent
+    past. This gives the mixture $\Pi(\mu_{t,h})$.
+\end{enumerate}
+The two procedures need not agree just because the direction
+has the same law in both. Why can we use either one to
+predict the law in a fixed window at late times?
+
+\begin{proposition}\label{P:mixture-local}
+  For every finite set of bonds $W$, as $t\to\infty$,
+  \begin{align}
+    \sup_h\mathbb P\{(\nabla U_{-t,0}h)|_W
+    \ne G^{q(D_t)}|_W\}&\longrightarrow0,
+    \label{E:mixture-local-coupling}\\
+    \sup_h\left\|\mathcal L((\nabla U_{-t,0}h)|_W)
+    -\Pi(\mu_{t,h})|_W\right\|_{\rm TV}
+    &\longrightarrow0 .
+    \label{E:mixture-local-law}
+  \end{align}
+  Here $h$ ranges over all deterministic profiles, and
+  total variation is the supremum of the difference in
+  probabilities over events. Both conclusions hold also
+  for random inputs independent of the growth, using the
+  unconditional direction law in~\eqref{E:mixture-local-law}.
+  The map $\mu\mapsto\Pi(\mu)|_W$ is continuous from weak
+  convergence on $K$ to total variation.
+\end{proposition}
+
+In~\eqref{E:mixture-local-coupling} we compare the
+actual readings with those of the first procedure, bond by
+bond. In~\eqref{E:mixture-local-law} we compare probabilities
+with those of the second. The lemma will let us change the
+recent drops without greatly changing the direction. It
+allows the winning \emph{site} to change.
+
+\begin{lemma}\label{L:mixture-recent}
+  Take a finite set of outputs containing zero. In a second
+  record replace the most recent $r$ units of time by
+  independent clocks and marks, for $r\ge0$ fixed. Start
+  both records from the same deterministic $h$ at $-t$,
+  $t>r$. Collect $[x/t]_K$ for every winning input $x$
+  at the chosen outputs in either record. The diameter of
+  this set tends to zero in probability uniformly over $h$.
+\end{lemma}
+
+\begin{proof}
+  At age $r$ the accessible intervals in the two records are
+  finite. Further into the past all their right ends use
+  the same rightward search and all left ends the same
+  leftward search. By~\eqref{E:mixture-meet}, given
+  $\epsilon>0$ we can fix $B>r$ so all right ends agree
+  at $B$, and all left ends agree there too, except with
+  probability at most $\epsilon$. Condition first on the
+  recent records and then average. In detail, given the
+  records up to age $r$, there are only finitely many ends,
+  at fixed finite distances from one another. For each
+  pair of right ends the chance that they have not met
+  after another $B-r$ units tends to zero. The same holds
+  on the left. Thus the conditional probabilities of
+  any failure tend to zero. They are at most one,
+  so their mean also tends to zero. The sets at age
+  $B$ are intervals
+  and hence coincide on success.
+
+  By finite depth up to $B$ choose $C<\infty$ so that,
+  losing probability at most $\epsilon$ more, all scores
+  from each common site there differ by at most $C$ across
+  outputs and records. For $t>B$, maximizing through that
+  interval preserves the common set of available inputs and
+  the bound $C$ on score differences at every such input.
+  Indeed fix an input $x$. For each common site at age $B$
+  the earlier part, including $h(x)$, is the same in both
+  comparisons. Only the score for the last $B$ units
+  changes. Taking the maximum over the common sites
+  cannot increase the bound.
+
+  Every winner in question is therefore within $2C$ of
+  the best value in the original record at output zero.
+  One $C$ pays for reading the winning input there
+  instead. The other pays for the change in the maximum.
+
+  For any $\delta>0$ cover the pairs $d,d'\in K$ with
+  $d'-d\ge\delta$ by finitely many rectangles $I\times J$
+  as in Proposition~\ref{P:mixture-separation}. For
+  instance subdivide $K$ into closed intervals of length
+  less than $\delta/3$ and retain all pairs with a
+  positive gap in this order. If the
+  diameter is that large, read both scores in the
+  original record at zero. In one rectangle both maxima
+  are finite and both are between the overall maximum
+  minus $2C$ and that maximum. They are within $2C$ of
+  each other. Apply~\eqref{E:mixture-separation} with
+  $z=0$, let $t\to\infty$, then $\epsilon\downarrow0$.
+  This proves Lemma~\ref{L:mixture-recent}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{P:mixture-local}]
+  Along any sequence $t\to\infty$ choose arbitrary
+  deterministic inputs $h_t$. By compactness take a
+  subsequence with $\mu_{t,h_t}\Rightarrow\mu$ on $K$.
+
+  \paragraph*{Testing against the past.}
+  For every bounded random variable $V$ on the original
+  past and every continuous $\phi$ on $K$,
+  \begin{equation}\label{E:mixture-independence}
+    \E[V\phi(D_t)]\longrightarrow \E V\int_K\phi\,d\mu .
+  \end{equation}
+  First let $V$ depend only on the most recent $r$ time
+  units. Recompute $D_t$ after replacing them as in
+  Lemma~\ref{L:mixture-recent}. Call the new direction
+  $D'_t$. It has the same law as $D_t$ and is independent
+  of $V$. Hence
+  \[
+    \E[V\phi(D'_t)]=\E V\int_K\phi\,d\mu_{t,h_t}.
+  \]
+  Uniform continuity makes the difference on replacing
+  $D'_t$ by $D_t$ tend to zero, since $|D'_t-D_t|\to0$
+  in probability and both factors are bounded.
+
+  For a general $V$ approximate it in first mean by its
+  conditional expectations given the last $r$ units, as
+  $r\to\infty$. These intervals exhaust the past. The
+  error in either expectation in~\eqref{E:mixture-independence}
+  is at most $\sup_K|\phi|$ times the error in first
+  mean. Thus we can fix $r$ before taking $t$ large.
+  Continuous upper and lower approximation now gives
+  \eqref{E:mixture-independence} also for indicators of
+  intervals whose boundaries \emph{relative to $K$} have
+  $\mu$-measure zero. We allow atoms at either end of $K$.
+  For example the only relative boundary point of
+  $[-\lambda,c)$, with $-\lambda<c<\lambda$, is $c$.
+
+  \paragraph*{A finite set of slopes.}
+  Put $Z(d)=G^{q(d)}|_W$. By Proposition~\ref{P:mixture-past},
+  at any specified $d$ this step function is almost surely
+  locally constant, one-sided at an endpoint. There are
+  only finitely many bonds in $W$. We cannot yet put
+  $d=D_t$ in this observation. A random choice made
+  after seeing the steps could pick a jump.
+
+  First control two deterministic directions, uniformly
+  in their location. We have
+  \begin{equation}\label{E:mixture-continuous}
+    \omega(\delta)=
+    \sup_{\substack{d,d'\in K\\|d-d'|\le\delta}}
+    \mathbb P\{Z(d)\ne Z(d')\}\longrightarrow0
+    \qquad(\delta\downarrow0).
+  \end{equation}
+  Otherwise take deterministic $d_n,d'_n$ in $K$ with
+  $|d_n-d'_n|\to0$ but with the disagreement probabilities
+  bounded away from zero. By compactness pass to a
+  subsequence on which $d_n\to d$. Then $d'_n\to d$
+  as well. Almost surely both readings eventually equal
+  $Z(d)$. Bounded convergence gives a contradiction.
+  This also gives continuity of $\nu_d|_W$ in total variation.
+
+  Partition $K$ into finitely many intervals of length at
+  most $\delta$, with internal cuts avoiding atoms of $\mu$.
+  Enclose each interval $A$ between $l_A,r_A$ in $K$ at
+  distance at most $3\delta$ from each other, with a strict
+  margin on either side of the closure of $A$ unless already
+  at an endpoint of $K$. Use the actual endpoint on any
+  side that reaches it. Make the cells disjoint by
+  assigning each internal cut to the cell on its right.
+
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink]
+    \draw[thick] (0,0)--(10,0);
+    \foreach \i in {0,2,4,6,8,10}{
+    \draw (\i,.1)--(\i,-.1);
+    }
+    \node[below] at (0,-.1) {$-\lambda$};
+    \node[below] at (10,-.1) {$\lambda$};
+    \node[below] at (1,-.1) {$A$};
+    \node[below] at (3,-.1) {$A'$};
+    \draw[sea,very thick] (0,.68)--(0,.52)--(2.6,.52)--(2.6,.68);
+    \draw[clay,very thick,dashed] (1.4,1.4)--(1.4,1.24)--(4.6,1.24)--(4.6,1.4);
+    \draw[dotted] (0,0)--(0,.52) (2.6,0)--(2.6,.52)
+    (1.4,0)--(1.4,1.24) (4.6,0)--(4.6,1.24);
+    \node[above] at (0,.68) {$l_A$};
+    \node[above] at (2.6,.68) {$r_A$};
+    \node[above] at (1.4,1.4) {$l_{A'}$};
+    \node[above] at (4.6,1.4) {$r_{A'}$};
+    \node[align=left] at (7.55,1.08) {The cells are disjoint.\\
+    The brackets overlap.};
+  \end{tikzpicture}
+  \end{center}
+  The first cell $A$ has no room on the left, so
+  $l_A=-\lambda$. Its right bracket reaches into $A'$.
+  We choose all the brackets before seeing $D_t$. We
+  need only the fields at these finitely many directions.
+
+  With probability tending to one we have, for every $A$,
+  \begin{equation}\label{E:mixture-sandwich}
+    D_t\in A\quad\Longrightarrow\quad
+    Z(l_A)\le(\nabla U_{-t,0}h_t)|_W\le Z(r_A).
+  \end{equation}
+  Indeed, for an interior $l_A$, compare with a line of
+  slope $q(l_A)$. Its winning inputs to $y+1$ have velocity
+  close to $l_A$ by~\eqref{E:mixture-line-direction}.
+  On $D_t\in A$, all the winning inputs from $h_t$ to $y$
+  are strictly to the right of those inputs, apart from
+  an event of probability tending to zero. Here we use
+  Lemma~\ref{L:mixture-recent} with $r=0$ and all the
+  outputs adjacent to $W$. Clipping cannot spoil this
+  order against an interior velocity and $(y+1)/t\to0$.
+  We have two paths in the wrong order. The input for
+  $h_t$ is farther right but goes to $y$. The one for
+  the line goes to $y+1$. Exchange their tails.
+  The new pair has the same total payment including
+  the two starting heights, and each new score is at
+  most the maximum for its new output. Thus the sum
+  with $h_t$ going to $y+1$ and the line to $y$ is
+  at least the original sum. Writing $U=U_{-t,0}$
+  and $l(x)=q(l_A)x$, we have
+  \[
+    (U h_t)(y)+(U l)(y+1)
+    \le (U h_t)(y+1)+(U l)(y).
+  \]
+  Rearranging gives
+  \[
+    \nabla U_{-t,0}\big(q(l_A)\,\cdot\big)(y)
+    \le\nabla U_{-t,0}h_t(y).
+  \]
+  The left side eventually equals $G^{q(l_A)}(y)$ by
+  \eqref{E:mixture-eventual}. Reverse the roles for the
+  upper bound. At the left endpoint there may be no
+  finite line of slope $a$. There we use the universal
+  lower bound $Z^-$, which is the field at that endpoint.
+  Similarly use $Z^+$ at the right. These are
+  \eqref{E:mixture-trap} and~\eqref{E:mixture-identify-end}.
+
+  There are finitely many comparisons, one pair per
+  cell and bond. This proves~\eqref{E:mixture-sandwich}.
+  For each cell we have bounded the probability that
+  $D_t\in A$ \emph{and} a comparison fails. We never
+  divide by the probability of $D_t\in A$.
+
+  By order, $Z(D_t)$ lies between the same two bounds.
+  Whenever they agree, both readings are forced. How
+  often do we choose a cell whose bounds differ?
+  For each fixed $A$ use~\eqref{E:mixture-independence}
+  with $V=\mathbf1_{\{Z(l_A)\ne Z(r_A)\}}$. This gives
+  \[
+    \mathbb P\{D_t\in A,\ Z(l_A)\ne Z(r_A)\}
+    \longrightarrow
+    \mu(A)\mathbb P\{Z(l_A)\ne Z(r_A)\}.
+  \]
+  Sum before making the cells smaller. The limiting
+  probability of choosing unequal bounds is at most
+  \[
+    \sum_A\mu(A)\mathbb P\{Z(l_A)\ne Z(r_A)\}
+    \le\omega(3\delta).
+  \]
+  The weights add up to one, so we have lost no factor
+  for the number of cells. Letting $\delta\downarrow0$
+  proves~\eqref{E:mixture-local-coupling}.
+
+  \paragraph*{Resampling the gradient field.}
+  On $D_t\in A$ replace $Z(D_t)$ by $Z(l_A)$ at the same
+  cost. For fixed $A$ the finite measures
+  \[
+    \mathbb P\{D_t\in A,\ Z(l_A)\in\cdot\}
+    \longrightarrow\mu(A)\nu_{l_A}|_W
+  \]
+  converge in total variation. Indeed
+  \eqref{E:mixture-independence} gives convergence on each
+  atom of the countable set $\Z^W$ and of total mass.
+  To see why this suffices, take a finite set carrying
+  all but $\epsilon$ of the limiting mass. On this set
+  sum the absolute errors at its atoms. This sum tends
+  to zero. Since the total masses converge, at most
+  $2\epsilon$ of the approaching mass is left outside
+  the set for all sufficiently large $t$. The error on
+  any event is bounded by the finite sum plus
+  $3\epsilon$.
+
+  Sum over the cells. Compare three probabilities for
+  the same event $H$ in the window, reading the field
+  at the left bracket of the chosen cell.
+  \[
+    \begin{aligned}
+      \text{original past}\quad
+      &\sum_A\mathbb P\{D_t\in A,\ Z(l_A)\in H\},\\
+      \text{fresh past with the weights at $t$}\quad
+      &\sum_A\mu_{t,h_t}(A)\,\nu_{l_A}|_W(H),\\
+      \text{fresh past with the limiting weights}\quad
+      &\sum_A\mu(A)\,\nu_{l_A}|_W(H).
+    \end{aligned}
+  \]
+  The first approaches the third by the convergence on
+  each cell just proved. The second approaches the third
+  because the finitely many weights converge. Both
+  comparisons hold uniformly over $H$. By
+  \eqref{E:mixture-continuous} the second and third
+  sums approximate the probabilities of $H$ under
+  $\Pi(\mu_{t,h_t})|_W$ and $\Pi(\mu)|_W$, respectively,
+  within $\omega(3\delta)$. Indeed inside a cell the
+  true direction and the left bracket differ by at
+  most $3\delta$. Letting $\delta\downarrow0$ proves both
+  \eqref{E:mixture-local-law} and convergence to
+  $\Pi(\mu)|_W$. The finite sums prove continuity for any
+  weakly converging sequence of direction laws.
+
+  If uniformity failed, some sequence of times and
+  profiles would keep one of the two errors bounded
+  away from zero. The subsequence just obtained rules
+  this out. For independent random inputs condition
+  on the input and average. Averaging the mixtures
+  averages their direction laws, which gives precisely
+  the unconditional direction law. This proves
+  Proposition~\ref{P:mixture-local}.
+\end{proof}
+
+For a mixture the law of the gradients determines the law
+of the direction. Imagine being given a law which returns
+to itself after one hour. We shall first see that it must
+be a mixture. Then we shall read the chosen direction
+from one sample by averaging in space.
+
+\begin{proposition}\label{P:mixture-all}
+  Every law of real gradients invariant under a single
+  $P_s$, $s>0$, is a unique mixture $\Pi(\mu)$. It is
+  invariant at every time, invariant in space and supported
+  on integer gradients. More generally, let $(\xi_u)_{u\le0}$
+  be probability laws of gradients with
+  $\xi_u P_{v-u}=\xi_v$ for $u<v\le0$. Then all the
+  $\xi_u$ are the same mixture.
+\end{proposition}
+
+\begin{proof}
+  Start at time $-ns$ with the invariant law, setting
+  the height at site zero to zero. Choose the gradients
+  independently of the subsequent arrivals.
+  The output has the original law for each $n$. Take a
+  weakly convergent subsequence of the unconditional
+  direction laws and use~\eqref{E:mixture-local-law} on
+  every fixed window. The same subsequence gives the
+  asserted mixture on all bonds. Each such mixture has
+  both invariances by Proposition~\ref{P:mixture-past}.
+  Agreement on all finite sets determines the law on
+  the whole line. In particular the original law is
+  supported on integer gradients, even though the
+  starting law was allowed to have real gradients.
+
+  Under $\nu_d$ the spatial average of the gradients tends
+  to $q(d)$ almost surely by mixing and the ergodic theorem.
+  Suppose $b=+\infty$ and $d=\lambda$. Write $X_i$ for
+  the gradient at bond $i$, and $X_i^+,X_i^-$ for its
+  positive and negative parts. The negative part is
+  integrable since $G^b\ge G^q$ for any fixed finite
+  interior $q$, and $G^q$ has finite mean. For every
+  positive integer $m$,
+  \[
+    \liminf_{n\to\infty}\frac1n\sum_{i=1}^n X_i
+    \ge \E(X_1^+\wedge m)-\E X_1^-
+    \quad\text{almost surely}.
+  \]
+  Apply the ergodic theorem to the two integrable terms
+  at each fixed $m$, then send $m$ to infinity. The
+  right side grows without bound. Reverse the roles at
+  $a=-\infty$ for $d=-\lambda$. Thus even in these
+  cases the spatial average recovers $q(d)$. Since
+  different directions have different $q(d)$, this
+  recovers $d$. Its distribution is therefore uniquely
+  determined.
+
+  For the family in the statement fix $s>0$. Start at
+  $u-ns$ with law $\xi_{u-ns}$ to obtain the same
+  conclusion at each fixed $u$. Each $\xi_u$ is
+  therefore a mixture and invariant at every time.
+  For $u<v\le0$ we have
+  \[
+    \xi_v=\xi_u P_{v-u}=\xi_u .
+  \]
+  This proves Proposition~\ref{P:mixture-all}.
+\end{proof}

@@ -1,0 +1,673 @@
+\section{The last time two families can both win}\label{S:mixture-contacts}
+
+Imagine that we know two candidate paths near a cut. We can
+improve the remainder of both paths by offering them one fast
+route. A third path might do better. But after the change two
+opposite labels with very high payments would require two
+disjoint fast routes. By excluding that event we can find
+the old cut again, to within a polynomial number of choices.
+This is what makes the bound independent of the time horizon.
+
+A contact is a pair of nearby sites with opposite labels, both
+on paths within $H$ of the best total.
+Proposition~\ref{P:mixture-contacts} bounds every moment of
+the time of contact, integrated over the price, by the
+exponential of a power of $H$ smaller than one. It also bounds
+the number of sites on good paths at one age.
+Lemma~\ref{L:mixture-price-count} combines the two counts and
+Lemma~\ref{L:mixture-failed-box} treats the exceptional
+records. Outside this section we use both lemmas first in
+Section~\ref{S:mixture-vacancy}, and the proposition in
+Section~\ref{S:mixture-look-earlier}.
+
+The maxima of the two families could stay close for a very
+long time. Given a contact, we therefore redraw one slab in a
+narrow tube further along the winning path. By
+Lemma~\ref{L:mixture-return} the new slab can give both paths
+a large gain. The probability may be small, but its logarithm
+is of smaller order than $H$. By Lemma~\ref{L:mixture-exclude}
+two opposite labels cannot both come near the new best total
+beyond the slab. Thus, the old contact lies near the last
+contact of the new record, and we can find it from there. We
+pay the inverse of the probability and repeat this for each
+factor of the moment.
+
+A slab may fail one of our tests. Then we take the largest box
+in which a test fails, of size $Q$, and redraw that box. The
+probability of the old failure pays for the larger allowance
+$Q$.
+
+Here $t$ is the whole age. We search $K$ slabs of length $l$
+and write $T=Kl$. We choose the degree $P$ in $K=\lceil
+H^P\rceil$ last.
+
+For the occupation of a narrow region and the change near
+its last visit we follow Armstrong~\cite[Sections~3.4,
+4 and~5]{armstrong:26:fluctuations} and the two-source
+manuscript~\cite[Sections~2, 5 and~7]{fpp-fluctuations:26:two-sources}.
+For the bound on path length and the lower-tail rate function
+used by Armstrong see Kesten~\cite[Proposition~5.8 and
+Theorem~5.2]{kesten:86:aspects}.
+For deposition, \emph{Ballistic deposition and the directed
+landscape}~\cite[Section~9]{ballistic-landscape:26:draft}
+adapts Armstrong's count of contacts between two competing
+families to directed paths. For the price between two lists
+of starts and the cut between
+their labels we follow the draft directed by
+Stephens~\cite[Section~26]{ballistic-kpz:26:draft}.
+Compare Section~\ref{S:fixed-redraw} and
+Proposition~\ref{P:sh-contacts}. We have to move the
+region of replacement and pay for short stays on both clocks.
+
+\subsection{A price, a site and an age}\label{S:mixture-contact-price}
+
+Use either clock and the slopes of Section~\ref{S:mixture-return-aim}.
+Read a path backwards from its output, from age zero to age
+$t$, with terminal offer $qx$ at the last site $x$. At the
+beginning give arbitrary real offers on two finite nonempty
+lists of sites, all those on the left strictly before all
+those on the right. Add a real price $p$ to every offer of
+the right list. Use $f_i$ for the best prefix score at
+site $i$ at age $r$, including both initial offers and
+price, and $\phi_r(i)$ for the best remaining payment
+including its terminal offer. Put
+\begin{equation}\label{E:mixture-contact-price}
+  M=\max_i(f_i+\phi_r(i))=\max(M_A,M_B+p),
+\end{equation}
+where $M_A,M_B$ are the two separate maxima at price zero.
+The left expression does not depend on the cut. Every
+interval includes its whole centring.
+
+Label each finite $f_i$ by its winning class, taking the
+left class on ties. Start the cut at the rightmost site of
+the left list. As in~\eqref{E:mixture-best-block}, with
+payments multiplied by $h$ on the interaction clock, use
+one winning departure for the whole footprint. At an
+exterior site compare the wait with the offer and keep
+the winner. Missing sites retain their labels until reached.
+The finite labels and this completion have one cut $k$.
+Additive arrivals do not change a label. At ordinary cuts
+the recorded paths of two opposite finite labels have
+disjoint used letters. Indeed a common ordinary site would
+impose one label, and the same is true of all the receivers
+using one spread. A paid stay is included. These assertions
+concern the recorded paths. For a fixed finite search only
+finitely many prices can tie opposite classes, since all
+prefixes pay the same centring over the same duration.
+Every integral below uses ordinary Lebesgue measure on time
+and price. Measurability follows by finite comparisons on
+finite searches followed by exhaustion.
+
+For $A\ge4$ fixed and $H\ge1$, let $E_r(p,H)$ require two
+finite sites of opposite labels at distance at most $AH$
+with both totals $f_i+\phi_r(i)$ at least $M-H$. Call this
+a contact. The sites lie within $AH$ of $k$, and
+$|p-(M_A-M_B)|\le H$. We shall need both the integrated
+time of contact and a count of possible positions at a
+single age.
+
+\begin{proposition}\label{P:mixture-contacts}
+  For each integer $j\ge1$ there are $C_j,\eta_j>0$ such
+  that, independently of $t$, the lists and the offers,
+  \begin{equation}\label{E:mixture-contact-time}
+    \mathcal J(H)=\int_{\mathbb R}\int_0^t
+    \mathbf1_{E_r(p,H)}\,dr\,dp,\qquad
+    \E\mathcal J(H)^j\le C_j e^{C_j H^{1-\eta_j}} .
+  \end{equation}
+  For one prescribed start with the same linear terminal
+  offer, let $N(H)$ be the number of sites at a given age
+  on paths within $H$ of the best payment. Uniformly in
+  this age,
+  \begin{equation}\label{E:mixture-contact-sites}
+    \E N(H)^j\le C_j e^{C_j H^{1-\eta_j}} .
+  \end{equation}
+\end{proposition}
+
+We first give the estimates for changing one part of a
+record. We then count the possible locations of that change
+in a given new record. When a test fails we shall change a
+larger box. There it is the small probability of the old
+failure that will pay for the count.
+
+\subsection{Where a replacement can be made}\label{S:mixture-slab-list}
+
+\paragraph*{Costs of local tests.}
+Fix $0<\omega<1$. In a region of space and time of any
+fixed polynomial size in $H$ use, with $U$ bounding $|q|$,
+\begin{equation}\label{E:mixture-change-continuation}
+  \begin{aligned}
+    |\phi_r(i)-\phi_r(j)|&\le(U+1)|i-j|+H,\\
+    |\phi_r(i)-\phi_{r'}(i)|&\le C(|r-r'|+H).
+  \end{aligned}
+\end{equation}
+Failure is covered by tests at dyadic sizes $Q\ge cH$,
+each reading a box of duration $Q$ and radius $C_0Q$,
+with probability at most $Ce^{-cQ^{1-\omega}}$. The box
+starts at or after the observation when the tests concern
+only its future in backward age. Its offset, on fixing the
+origin of the region, has at most polynomially many choices
+in $H$ and $Q$. We allow a smaller duration at the end of
+the record.
+
+To see this, at integer ages use
+Lemma~\ref{L:mixture-line-space} at a fixed tolerance $1/2$
+and allowance $H/C_1$. For a distance $n$ the proof there
+starts at scale comparable with $n+H$. The errors at that
+and subsequent scales have exponent $1-\omega/2$ by
+Lemma~\ref{L:mixture-first-part}. For an intervening age
+take a path to the next mesh time, including $t$ as a
+mesh time. By Lemma~\ref{L:mixture-short} its absolute
+charge and displacement are at most $H/C_2$ except with
+exponentially small probability for large $H$ and fixed
+large $C_2$. Stays give the lower estimate. Choose $C_1,C_2$
+large enough to retain~\eqref{E:mixture-change-continuation}.
+For the time bound use the same argument over the full
+difference at threshold $C(|r-r'|+H)$, then the spatial
+bound at the end. Group differences by dyadic size and
+use the simultaneous estimates for real time intervals.
+Polynomial unions fit in the displayed cost. We may round
+the starts of the testing boxes down on a unit grid
+relative to the observation and double their sizes.
+
+\paragraph*{The choices of length and tolerance.}
+Take $H$ large. Choose small $\beta>0$ and use
+Lemma~\ref{L:mixture-fast-price} to take
+\begin{equation}\label{E:mixture-cut-size}
+  H^{-4\beta}\le b\le H^{-\beta},\qquad
+  I(2b)\le8I(b),\qquad A_0 H\le bl\le2A_0H
+\end{equation}
+with $l$ a multiple of $l_0$. The constant $A_0$ will
+pay the costs proportional to $H$ in making two paths meet.
+Take $\epsilon=c_2b$ and $\delta=c_3 b^3$, with $c_2$
+small first, then $c_3$ small. Use
+\[
+  W_*+20+\delta l\le c_1\epsilon^2 l,\qquad
+  W_*+20\le c_3 b^3 l .
+\]
+All the lower thresholds on $l$ in
+Lemmas~\ref{L:mixture-return} and~\ref{L:mixture-exclude}
+and here are polynomial in $b^{-1}$. Choose $\beta$ small
+enough for them and the single slab estimates below.
+Take $K=\lceil H^P\rceil$ and $T=K l$ with the degree $P$
+chosen last. Constants in polynomial counts may depend on $P$.
+
+\paragraph*{A test at a prescribed entry.}
+In a slab of length $l$ from any given site consider
+replacing every stream of arrivals in the tube about
+the line of velocity $d$ there. Use radius $W_*$ for a
+return and $W_*+\delta l$ for a prescribed change of end.
+The stream of additive noise at a site has that site as
+anchor. The tube is a deterministic set once the entry is
+prescribed. Test the original record for all the ordinary
+connections of Lemma~\ref{L:mixture-exclude}, and test
+that after replacement the conditional chance of failure
+of either exclusion is at most $e^{-1.3lI(b)}$ in total.
+Include the following in the tests, increasing $W_*$
+once if necessary for the fixed collars.
+\begin{enumerate}
+  \item Require the original depth and charge bounds $Cl$
+    up to the end of this slab from every possible site
+    on the tube with a collar of four sites, in both time
+    directions. Include the charge bound for stays in
+    the replaced slab in the conditional test.
+  \item Stop on exit from the testing box of radius $Cl$,
+    counting exit as failure.
+\end{enumerate}
+The conditional probability averages to the ordinary one
+at a fixed entry. By Markov, the choice of $W_*$ and
+$I(b)\ge c b^2$, unsuitability costs at most
+$Ce^{-c b^{D_1}l}$ for a fixed $D_1$. Here the extra
+charge and exit failures have probability at most
+$Ce^{-cl}$, and $I(b)\to0$.
+
+\paragraph*{One suitable slab on each good path.}
+We use $K$ consecutive slabs. The starting sites are
+confined to a box of radius $CT$ by a depth test from
+the prescribed start, or by reverse depth from a given
+position at the end. In each prescribed list of entries
+the tests are independent across slabs. Choose $\xi$
+from Lemma~\ref{L:mixture-derivative} and
+$\zeta=c_4\delta^{1/\xi}$ small enough that
+$\kappa_q(\pm\zeta)\le \delta\zeta/100$. For one site let
+$V$ be the maximum of $R+\zeta|Z|$ over its paths in
+the slab. For $0<a<c$, by the two price tests and
+\eqref{E:mixture-uniform-scores},
+\[
+  \E e^{a V_+}\le1+2e^{a\delta\zeta l/100+Ca^2l}.
+\]
+Use $a=c_5\delta\zeta$ and sum the tests along a fixed list.
+A union over the at most $\exp(C_P K\log H)$ lists gives
+\begin{equation}\label{E:mixture-cut-slabs}
+  \sum_{j=1}^K(V_j)_+\le\delta\zeta T/8,\qquad
+  \#\{\text{unsuitable entries}\}<K/2
+\end{equation}
+for all lists, except at cost $Ce^{-c b^{D_2}T}$.
+Indeed for fixed entries the second failure probability
+is at most $2^K(Ce^{-c b^{D_1}l})^{K/2}$. Fix $D_2$
+using just the powers in these tests, then $\beta$ so
+that $\log H=o(b^{D_2}l)$.
+
+Take a free winner or a path losing at most $H$ to a free
+winner from its own start, and use its first $T$ units.
+This also applies to a remaining portion of such a path,
+by splicing. Use the version of
+Lemma~\ref{L:mixture-first-part} for paths within $H$ of
+the free maximum, given after its proof. The length $T$
+dominates the required power. At tolerance $\delta\zeta/32$
+this gives $\sum R_j\ge-\delta\zeta T/16$
+simultaneously on these portions, allowing the $H$ loss.
+Together with~\eqref{E:mixture-cut-slabs} this gives
+\[
+  \sum |Z_j|\le 3\delta T/16,\qquad
+  \sum (R_j)_+\le\delta T/8 .
+\]
+Thus some suitable entry has $|Z_j|\le\delta l$ and
+$R_j\le\delta l$. For local failure probabilities take
+$\omega/4$ in Lemma~\ref{L:mixture-first-part} and choose
+$P$ so large that $T$ dominates the polynomial thresholds
+there and $b^{-D_2}$ and the fixed powers of
+$(\delta\zeta)^{-1}$ cost at most $T^{\omega/2}$.
+With the polynomial unions over sites all long failures
+are covered at sizes $Q\ge cT$ with probability
+$Ce^{-cQ^{1-\omega}}$ per box. This explains why we
+chose the degree last.
+
+\subsection{The change in the maximum}\label{S:mixture-change-maximum}
+
+At a suitable entry take a new independent record in its
+tube. Conditionally on the old field the return event uses
+only this record. The probability of success with both
+exclusions and the stay bound, for either choice of tube, is
+at least
+\begin{equation}\label{E:mixture-cut-chance}
+  e^{-1.12lI(b)}-e^{-1.3lI(b)}\ge e^{-1.2lI(b)},\qquad
+  1.2l I(b)\le C H^{1-\beta\sigma}.
+\end{equation}
+The comparison with the old record has three parts.
+
+\paragraph*{A gain for two paths.}
+At a contact with cut $k$ let
+$r_0=r+\lceil C_A H\rceil$. Steer each witness to $k$ by
+that time. A step of either sign is available for each
+spreading type, by using the appropriate anchor, at total
+rate one on the interaction clock and at a rate bounded
+below in the physical experiment. Seek each successive
+opportunity after the preceding step. A sum of at most
+$AH+1$ exponential waiting times suffices. A union over
+the possible sites gives failure probability $Ce^{-cH}$
+for $C_A$ large. The two routes may use the same letters.
+Staying after arrival at $k$ gives both old totals at least
+$M-C_6H$ using~\eqref{E:mixture-change-continuation}
+and Lemma~\ref{L:mixture-short}.
+
+If $r_0+T\le t$, from $k$ follow a common free winner to
+a suitable entry. Replace the tube there and use the first
+return in Lemma~\ref{L:mixture-return}. The old segment
+had centred score at most $\delta l$. The new end is within
+$\delta l+1$ of its old position, so using the unchanged
+continuation from there costs at most
+$C(\delta l+1)+H$, including the price correction.
+Choose $A_0$ large and $c_3$ small. Each witness at the
+old cut now has total at least $M+0.999bl$.
+
+For one path already within $H$ of its free optimum we
+can instead prescribe its exact end for this slab.
+Lemma~\ref{L:mixture-return} gives $0.999bl$, and the
+gain $(0.999b-\delta)l$ pays the full slack with a
+strict surplus. This change leaves intact the part of
+the old path following the slab.
+
+\paragraph*{What any competitor could gain.}
+On a new path mark the portion from the ordinary input
+of its first new used letter to the ordinary output of
+its last, including both decisions. Those two sites are
+in the enlarged tube of Lemma~\ref{L:mixture-exclude}.
+Elsewhere restore removed letters by stays. They add
+nonnegative raw payments and the compared durations are
+the same. A path using no new letter cannot improve.
+
+For a marked portion of duration $j\ge\epsilon l$ the
+old join has centred cost at most $\epsilon l$. For a
+shorter portion stay on the old record and optimize at
+the later cut. The distance between the ends is at most
+$|d|j+2W_*+2\delta l+20$. By
+\eqref{E:mixture-change-continuation} and
+Lemma~\ref{L:mixture-short}, tested simultaneously on all
+subintervals with allowance $H$, the cost against the
+new continuation after subtracting the centred gain
+on the marked portion is at most
+\[
+  C(1+|d|+|g(q)|)\epsilon l+C(W_*+\delta l+H).
+\]
+Here the record \emph{after} the marked portion can be
+restored up to the slab end by stays, since it uses no
+further new letter. We compare with its old optimal
+continuation at the later cut. Both costs are below
+$0.001bl$ for $c_2,c_3$ small and $A_0$ large.
+The single exclusion therefore bounds the total gain by
+$3.001bl$.
+
+Conversely any old winner can stay in the new field from
+its first removed use to the slab end, then continue
+optimally. It loses at most $Cl$ by the two charge tests
+and~\eqref{E:mixture-change-continuation}. This comparison
+is uniform for all starting sites before the slab. When
+needed for a path entering from an earlier age, first
+follow it to the first changed site. Only the fixed box
+about the tube needs testing.
+
+\paragraph*{The two prefixes must separate.}
+After the slab suppose two opposite finite labels have
+totals at least $M+0.998bl$. Use their recorded maximizing
+prefixes followed by optimal continuations. Each prefix
+must use a new letter, and by the preceding comparison
+each marked portion has centred gain at least $0.997bl$.
+These portions use disjoint letters, since both are inside
+the recorded prefixes. This contradicts the double exclusion
+in Lemma~\ref{L:mixture-exclude}. The argument includes
+the case of paid stays.
+
+\subsection{A test that failed near a winning path}\label{S:mixture-contact-failure}
+
+The old site of a failure can depend on the entire record.
+We cannot charge its small probability after conditioning on
+having selected that site. Instead we use the argument of
+Lemma~\ref{L:fixed-redraw}. We give the details for a possible
+loss on a stay and for the location of a path at a fixed cut.
+
+\begin{lemma}\label{L:mixture-failed-box}
+  Fix a box origin in advance, or from a prefix ending
+  before it. Suppose the bad events are covered by local
+  failures with the bounds in
+  Section~\ref{S:mixture-slab-list}. For each offset use
+  boxes of duration $Q$ and spatial radius $C_0 Q$ about
+  the specified site, truncated at $t$. Enlarge the family
+  by tests with the same bounds. Fix an offset. The failure
+  probabilities are summable over the sizes. Thus if any
+  test fails there is almost surely a largest failed size
+  $Q$, and all larger sizes pass. At $Q$ an independent replacement
+  inside that box has conditional probability at least
+  $1/2$ of satisfying
+  \begin{equation}\label{E:mixture-failed-box}
+    \sup_i|\phi'_{r'}(i)-\phi_{r'}(i)|\le C Q
+  \end{equation}
+  at and before the beginning $r'$ of the box.
+  If a position is observed at $r\ge r'$ with $r-r'\le T$,
+  we can include the following. Every path using a changed
+  letter by $r$ is within $C(T+Q)$ of the centre at $r$
+  in either record. A path changed to obtain the bound
+  in~\eqref{E:mixture-failed-box} can retain its old position
+  if it has used no change by $r$.
+\end{lemma}
+
+\begin{proof}
+  For every possible $Q$ add the following tests at
+  strictly larger dyadic sizes, with the same origin.
+  Take $C_0\ge2048$, enlarging the original boxes.
+  At size $2Q$ require all paths from the box with a
+  four-site collar to have spread depth at most $256Q$
+  through the end of the box. The ordered count with
+  parameter $24Q$ gives cost $Ce^{-cQ}$. Also require
+  absolute charge at most $CQ$ on all such pieces by
+  Lemma~\ref{L:mixture-short}. Stop at the depth threshold.
+  The tests read only the doubled box.
+  Require that given the exterior of the original box the
+  chance of failing either test after replacement be at most
+  $1/4$. This test reads the rest of the doubled box
+  and costs at most four times the ordinary probability.
+
+  At the end of the box both records use the same remaining
+  field. Require its continuation oscillation within
+  $(C_0+1100)Q$ of the centre to be at most $CQ$.
+  Use the final observation in the proof of
+  Lemma~\ref{L:mixture-line-space}, starting at a dyadic
+  multiple of $Q$ larger than $(C_0+1200)Q$. Include the
+  linear part. The tests can be placed at their original
+  offset from the box origin by enlarging their assigned
+  scales by a bounded factor. When the end is $t$ there
+  is only the linear offer. If a position at $r$ is also
+  required, impose the displacement test from the box to
+  $r$ in both records. For a large constant in $C(T+Q)$
+  it fails at cost $Ce^{-c(T+Q)}$ by depth. Charge it
+  to a strictly larger dyadic scale comparable to $T+Q$
+  and again require conditional chance of failure at most
+  $1/4$. The added tests at a given size use only
+  polynomially many smaller scales. These probabilities
+  are summable, so on failure a largest failed size exists
+  almost surely.
+
+  At that size all the larger tests pass. With conditional
+  probability at least $1/2$ both new bounds hold as well.
+  Follow any old path to its first removed use, inserting
+  stays at extra letters. From that site stay to the end
+  of the box and continue optimally. The two charges
+  and the common remaining oscillation cost at most $CQ$.
+  Interchange records and use the same argument. This
+  proves~\eqref{E:mixture-failed-box}, also earlier by
+  taking maxima with the unchanged prefixes. If the first
+  removal is after $r$ the construction retains the site
+  at $r$. If it is earlier, use the two displacement tests.
+  This proves Lemma~\ref{L:mixture-failed-box}.
+\end{proof}
+
+The way we sum this argument is important. First pay two for
+the conditional probability of comparing the scores. For
+a \emph{fixed} offset and size retain just the old local
+failure and the new comparison target. Drop the choice of
+largest size and every other selection condition. Given the
+prefix, the old local failure is independent of the entire
+new record after the prefix and costs $Ce^{-cQ^{1-\omega}}$.
+The record after replacement has the original conditional
+law. This order of operations will also be used for positions.
+
+\subsection{Two counts}\label{S:mixture-contact-count}
+
+\begin{proof}[Proof of Proposition~\ref{P:mixture-contacts}]
+  Write $M_j(H)=\E\mathcal J(H)^j$, $M_0=1$. Let
+  $\mathcal J_r$ denote the same integral restricted to
+  ages less than $r$. Increasing the age of the last
+  observation gives
+  \begin{equation}\label{E:mixture-last-observation}
+    M_j(H)=j\int_0^t\int_{\mathbb R}
+    \E\big[\mathbf1_{E_r(p,H)}\mathcal J_r(H)^{j-1}\big]\,dp\,dr.
+  \end{equation}
+  This is the derivative of an absolutely continuous
+  function of the upper limit. At each record
+  $\mathcal J(H)\le 2Ht$.
+
+  \paragraph*{Reading the old observation.}
+  The last $R_0=\lceil C_AH\rceil+T$ units cost at most
+  $2jH R_0 M_{j-1}(H)$. For an earlier contact with no
+  failure put primes on the new quantities. On success
+  in~\eqref{E:mixture-cut-chance} take the integer
+  \[
+    i=\lceil M'-M-0.999bl\rceil,\qquad 0\le i\le4bl .
+  \]
+  At $r$ the two opposite labels are within $i$ of $M'$.
+  Beyond the changed slab no two opposite labels are
+  within $i$ of $M'$, even with no distance requirement,
+  since $1<0.001bl$. Thus in the new record at this
+  price and $i$ we can locate $r$ in the last $R_0$
+  units up to the supremum of such ages. The possible
+  prices have length at most $2i$ by the difference of
+  the two new separate maxima. The case $i=0$ has zero
+  measure in this count.
+
+  The replacement was after $r$. The uniform cost $Cl$
+  for any continuation gives
+  $\mathcal J_r(H)\le\mathcal J'(H+2Cl)$, with all earlier
+  labels unchanged for \emph{every} price. First pay the
+  inverse probability of success. For a fixed index of
+  the slab and fixed entry offset from $k$ the tube is
+  determined by the prefix at $r$. Drop the selection
+  conditions and restore the ordinary law at that offset.
+  The number of possible offsets and indices is polynomial
+  in $H$ by the depth test. We can now integrate in $p,r$
+  by the preceding last observation count and sum in $i$.
+
+  On failures instead use Lemma~\ref{L:mixture-failed-box}
+  at each allowed offset relative to the prefix. The
+  observation and all earlier contacts persist at allowance
+  $C'Q$ by~\eqref{E:mixture-failed-box}. Retaining the old
+  local failure as explained after that lemma gives the
+  same integrand as~\eqref{E:mixture-last-observation} at
+  the larger allowance. The result is
+  \begin{equation}\label{E:mixture-clock-induction}
+    \begin{aligned}
+      M_j(H)\le{}&
+      C_j(1+H)^{C_j} e^{C_j H^{1-\beta\sigma}}
+      M_{j-1}(C'l)\\
+      &+ C_j\sum_{Q\ge cH}e^{-c_j Q^{1-\omega}}M_j(C'Q).
+    \end{aligned}
+  \end{equation}
+  Here and in the next two counts the sums run over
+  dyadic sizes.
+
+  \paragraph*{Choice of the powers.}
+  Start at $\eta_0=1/2$. At order $j$ decrease $\beta$
+  to have $(1+4\beta)(1-\eta_{j-1})<1$. Choose
+  \begin{equation}\label{E:mixture-absorb}
+    \max\{1-\beta\sigma,(1+4\beta)(1-\eta_{j-1})\}
+    <1-\eta_j<1,\qquad
+    0<\omega<\min(\eta_j,\beta\sigma/4).
+  \end{equation}
+  Choose $P$ last as above. For fixed $t$ the supremum of
+  $M_j(H)e^{-H^{1-\eta_j}}$ is finite. The weighted second
+  term is at most half that supremum above a fixed cutoff
+  by summability with $\omega<\eta_j$. The first is bounded
+  after weighting by induction since $l\le C H^{1+4\beta}$.
+  Take the supremum on the large range, choosing $C'$ large
+  so $C'Q$ stays in it. Monotonicity supplies the smaller
+  range. This proves~\eqref{E:mixture-contact-time}.
+
+  \paragraph*{Positions at a given cut.}
+  For the second count use the $K$ slabs \emph{before} the
+  age $r$ of observation. When $r<T$, depth gives polynomial
+  moments. Otherwise sum $N(H)^{j-1}$ over each candidate
+  site $i$ at $r$. Read its witness from age $r-T$ through
+  $r$, applying the test of the suitable slab. The remaining
+  path from $r-T$ is within $H$ of the corresponding free
+  maximum by splicing. Use reverse depth from $i$ to cover
+  the possible entries, and forward depth from this box to
+  $r$, each at cost $Ce^{-cT}$.
+
+  Prescribe the exact end of the changed piece. Its strict
+  surplus over the old optimum forces any new maximizer to
+  use a new letter. After its last such use we can replay
+  towards $r$ on the old record by restoring stays.
+  Therefore the site of any one chosen new maximizer at
+  $r$ is within $CT$ of $i$. An old witness further than
+  $C'T$ from $i$ uses no removed letter and persists with
+  slack at most $H+4bl\le CH$. Thus
+  \[
+    N(H)\le N'(CH)+C'T .
+  \]
+  At a fixed offset the new record again has its ordinary
+  law. One chosen maximizer leaves $O(T)$ possible $i$.
+
+  On failures use the extra position conclusion of
+  Lemma~\ref{L:mixture-failed-box} if the box starts before
+  $r$. Allow one fixed multiple of $T$ in that conclusion
+  to include the boundary tests. Every old witness has a
+  new one with allowance $C'Q$, keeping its site at $r$
+  or changing within $C(T+Q)$ sites of $i$. All changes
+  concerned here start at offsets within $CT$ of $i$
+  or use a box already at least that large. Hence
+  $N(H)\le N'(C'Q)+C(T+Q)$, and any one new candidate
+  site leaves at most $C(T+Q)$ choices of the old index
+  it represents. Retain the old local failure at the
+  specified offset and pay for the new count in the
+  ordinary law. With $N(C'Q)\ge1$, polynomial factors
+  can be absorbed in the exponential. Thus
+  \[
+    \begin{aligned}
+      \E N(H)^j\le{}&
+      C_j(1+H)^{C_j}e^{C_jH^{1-\beta\sigma}}
+      \big(1+\E N(CH)^{j-1}\big)\\
+      &+C_j\sum_{Q\ge cH}e^{-c_jQ^{1-\omega}}\E N(C'Q)^j .
+    \end{aligned}
+  \]
+  At fixed age the reach bounds $N$ at every allowance,
+  so the weighted supremum is finite. Repeat
+  \eqref{E:mixture-absorb}, decreasing the common exponent
+  if needed. This proves Proposition~\ref{P:mixture-contacts}.
+\end{proof}
+
+\subsection{An observation on a chosen bond}\label{S:mixture-chosen-bond}
+
+We need more than the duration of a contact. A later test
+will look at one bond next to a maximizing site, which can
+be far from both labels witnessing the contact. We count all
+possible choices before using the estimate for a fixed bond.
+
+Give $0,n$ the offers $0,b-qn$, so their difference before
+subtracting $b$ is $X_n$ of~\eqref{E:mixture-two-columns}.
+Write $N_r^b(H)$ for the number of sites at age $r$ with
+joint total at least $M-H$. Put
+\begin{equation}\label{E:mixture-price-count}
+  \begin{aligned}
+    T_j&=\big(\E(1+|X_n|)^{j+2}\big)^{j/(j+2)},\\
+    J_j^*(H)&=\int_{\mathbb R}(1+|b|)^j\int_0^t
+    \E\big[\mathbf1_{E_r(b-qn,H)}N_r^b(H)\big]\,dr\,db .
+  \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{L:mixture-price-count}
+  For every integer $j\ge0$ there is $\rho_j>0$ such that
+  \begin{equation}\label{E:mixture-count-bound}
+    J_j^*(H)\le C_j T_j e^{C_jH^{1-\rho_j}}
+    \qquad(H\ge1).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  First remove $N_r^b(H)$ from the integral, obtaining
+  $J_j^0(H)$. On a contact $|b-X_n|\le H$. Use H\"older
+  with powers $(j+2)/j,(j+2)/2$ and
+  \eqref{E:mixture-contact-time}, with only the second
+  factor needed if $j=0$. This proves the estimate for
+  $J_j^0$. During the last $T$ units, with $T$ as in
+  Section~\ref{S:mixture-slab-list}, each counted site
+  qualifies for its own class within $H$ of that class
+  optimum. Use the two separate counts
+  \eqref{E:mixture-contact-sites}, the price length $2H$
+  and the same H\"older bound. The extra factors in $H$
+  are polynomial.
+
+  Earlier than this, sites within $C_7 T$ of the prefix
+  cut $k$ cost at most $(2C_7T+1)J_j^0(H)$. At any other
+  counted site $i$, use the $K$ slabs after $r$ with no
+  initial wait. Test also reverse depth from the entire
+  possible region of change back to $r$. Except at cost
+  $Ce^{-cT}$, every site reaching it is within $C_7 T/2$
+  of $i$, for large $C_7$. In particular both contact
+  witnesses miss this region. For a best continuation
+  from $i$ use the first return of
+  Lemma~\ref{L:mixture-return}. By the gain and single
+  exclusion of Section~\ref{S:mixture-change-maximum} the
+  total gain is positive and at most $4bl$. The price
+  and prefix are unchanged. The contact thus persists at
+  allowance $CH$. Any chosen new maximizer uses a new
+  letter. Replaying up to the first such letter on the old
+  record locates $i$ within $C_7T$ of its site at $r$.
+
+  Pay the inverse of~\eqref{E:mixture-cut-chance}, then
+  restore the original law at each fixed offset from $i$.
+  Summing over $i$ now costs only $O(T)$ for a given
+  record, age and price. On failure the box begins at or
+  after $r$. Lemma~\ref{L:mixture-failed-box} preserves
+  the contact and the counted site at allowance $C'Q$.
+  The price weight stays unchanged. Thus beyond the bound
+  for the last $T$ units we have at most
+  \[
+    C_j(1+H)^{C_j}e^{C_j H^{1-\beta\sigma}}J_j^0(CH)
+    +C_j\sum_{Q\ge cH}e^{-c_jQ^{1-\omega}}J_j^*(C'Q).
+  \]
+  Choose $\omega$ below all the savings in the first
+  term and in the bound for the last $T$ units, then
+  $\rho_j$ strictly between $\omega$ and their minimum.
+  The weighted supremum for $J_j^*/T_j$ is finite at
+  fixed $t,n$ by the price bound and depth. Absorb the
+  second term as in~\eqref{E:mixture-clock-induction}.
+  This proves Lemma~\ref{L:mixture-price-count}.
+\end{proof}

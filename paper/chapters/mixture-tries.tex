@@ -1,0 +1,327 @@
+\section{How many lengths can fail?}\label{S:mixture-tries}
+
+There are two ways a passage can be exceptional. Its
+velocity can point nearly out of the reachable interval.
+Even at a comfortable velocity it can earn far more
+than the tangent predicts. The second danger is the
+harder one. A gain of ten times the fluctuation can
+have a chance bounded away from zero, however long
+the interval. We will ask how often such gains can
+occur one inside another.
+
+We use the control of angles of
+\emph{Ballistic deposition and the directed
+landscape}~\cite[Section~4]{ballistic-landscape:26:draft}
+and the interval argument in Lemma~\ref{L:mixture-removal}.
+For the passage estimates in Lemma~\ref{L:mixture-moving-cost}
+we have used the methods of Sudijono~\cite[Sections~4
+and~5]{sudijono:26:linear}, the draft directed by
+Stephens~\cite[Sections~17--19 and~22--33]{ballistic-kpz:26:draft}
+and Armstrong~\cite[Sections~3.4, 4--5 and~24--31]{armstrong:26:fluctuations}.
+
+This section proves Lemma~\ref{L:mixture-success}, which we
+used in Section~\ref{S:mixture-visit}. We first collect tests
+at length $n$ that fail with very small probability. One of
+them, the guard, reads only arrivals outside the box $D_n$ and
+keeps every affected path near the box. Next we show that a
+moderate velocity stays moderate at the next shorter length.
+
+It remains to bound the excess $E_n$, the gain over the
+tangent in units of $n^{1/3}$. Suppose that it is above $H$ at
+every length below $n$, down to about $\sqrt n$. When we pass
+to the next longer interval, the old excess shrinks by a fixed
+factor in the new units, and the added third has to make up
+for this. The added thirds are disjoint, so this is unlikely
+for a prescribed list of velocities. The path, however,
+chooses its velocities. We therefore compare each interval
+with the tangent at its own velocity. A change by $D_j$ in
+scaled units then costs a multiple of $D_j^2$, and this pays
+for the number of lists.
+
+We take $\kappa$ small, then $\zeta$, and then $H$ large.
+
+\subsection{A test at a given size}\label{S:mixture-fixed-size}
+
+In this section an exceptional probability is small at
+length $n$ if it is $O_j(n^{-j})$ for every fixed $j>0$.
+
+\paragraph*{How far can a change reach?}
+In an interval of length $n\ge1$ the probability of a
+path making $k$ ordinary decisions from a fixed site in
+either time direction, allowing the prescribed insertions,
+is at most
+\begin{equation}\label{E:mixture-insert-depth}
+  C_{k_0}(1+k)^{k_0}(Cn)^k/k! .
+\end{equation}
+This is the search in Lemma~\ref{L:score-search}. There
+are boundedly many anchors and next sites per ordinary
+decision and the ordered times occupy a simplex. We can
+choose the inserted subsequence and interleave it at
+the stated polynomial cost. Ignore unused free stays.
+One can count from a site at an unknown time in the
+interval as well, by allowing the first decision in the
+chosen direction anywhere in the interval.
+
+Except at exponentially small probability in $n$,
+every path through the $k_0$ neighbourhood stays within
+$Mn$ of $i$ during $I_n$, with at most $Mn$ decisions
+and total distance at most $Mn$. For a search from
+any site within $Mn$ of $i$, the same count confines
+it within $(M+C_1)n$ and bounds its absolute payment
+by $Mn$, increasing $M$ if necessary. The depth threshold
+in~\eqref{E:mixture-insert-depth} can be fixed first,
+since a choice among $O(n)$ sites costs just a prefactor.
+Use these tests both before and after insertion. They
+also give the claimed tail for $N_*$ at $n=T$.
+
+Take $A$ much larger than $M+C_1$. Forbid a crossing
+of the shell between distances
+\[
+  An+10,\qquad 5An/4-10
+\]
+from $i$ during $I_n$, on either side and in either
+direction, using exterior arrivals only. The margins
+allow for jumps and supporting anchors. This test
+has exponentially small probability of failure by
+\eqref{E:mixture-insert-depth}. A path affected by
+the change comes within $An+5$ of $i$. To escape
+beyond $5An/4$ it must cross the shell after a last
+departure, whatever the filling. We call this exterior
+test the guard. The guard for a child lies entirely
+in the parent's box since $(5/4)(2/3)<1$.
+
+\paragraph*{The payment at a specified slope.}
+For fixed $p$ in the enlarged compact set write
+$q_0=g'(p)$. Use sites $x,y$ at cuts $a<b$ in an
+interval of length at most $n$, and write
+\[
+  l=b-a,\qquad X=\frac{x-i+q_0(a-s)}{n^{2/3}},\qquad
+  Y=\frac{y-i+q_0(b-s)}{n^{2/3}}.
+\]
+For each $\zeta>0$ there is a variable $Z\ge0$ of
+that interval alone, with $\E\exp(cZ^\eta)\le C$ for
+some $0<\eta<1$, such that all original payments $Q$
+between such cuts and sites satisfy
+\begin{equation}\label{E:mixture-failed-score}
+  \frac{Q+p(x-y)-lg(p)}{n^{1/3}}
+  \le Z+\zeta\min(|X|,|Y|)^2
+  -c_*|X-Y|\min(|X-Y|,n^{1/3}).
+\end{equation}
+Indeed use the first bound of~\eqref{E:mixture-moving-costs}
+in time $n$, with centre chosen for these coordinates.
+The duration logarithm to a fixed power times
+$B_l/B_n$ is bounded. The spatial logarithm to the same
+power is bounded by $C_\zeta+\zeta\min(|X|,|Y|)^2$
+after adjusting constants. The negative term follows
+from~\eqref{E:mixture-moving-cost} and $l\le n$,
+with $c_*$ independent of $\zeta$. For a shorter
+interval first extend independently, then take for
+$Z$ the positive supremum needed on the shorter
+interval itself. Both ordinary layers are included.
+A single decision at a split costs a bounded amount.
+
+\paragraph*{Two consequences.}
+On $I_n$ the following inequalities hold with small
+exceptional probability. Use endpoints within $Mn$ of
+$i$, allowing also the fixed enlargement for the path
+searches. First, if $q=(x-y)/n$ is within $4\beta$ of
+$d$, the original optimum satisfies
+\begin{equation}\label{E:mixture-funded}
+  Q_{I_n}(x,y)\ge n f_*(q)-C n^{1/2}.
+\end{equation}
+Use~\eqref{E:mixture-moving-costs} at $p(q)$ with
+zero relative displacement and probability parameter
+a sufficiently large multiple of $\log n$. For a
+prescribed inverse power the same displayed error
+suffices for large $n$. There are only $O(n^2)$ pairs.
+
+Second, on the whole interval, on its child and on the
+remaining third, a path with insertions has payment
+\begin{equation}\label{E:mixture-insert-cost}
+  Q^++p(x-y)-lg(p)
+  \le C n^{1/2}-c\,(x-y-lq_0)^2/n .
+\end{equation}
+Split at each of at most $k_0$ inserted decisions.
+Use~\eqref{E:mixture-failed-score} translated to one
+end of each ordinary piece. The displacement is at
+most $C n$, so the quadratic bound applies with a
+smaller constant. Sum and apply Cauchy--Schwarz to the
+displacements. The inserted jumps and payments are
+bounded. To make the estimate simultaneous, take
+integer spatial translates and a grid of spacing
+$1/n$ in $p$. For any cut time one can select an
+integer translate centring that end to within one
+site. The number of translates and grid points is
+polynomial in $n$. Bounded derivatives pay for the
+rounding of $p$, and the tail in~\eqref{E:mixture-failed-score}
+absorbs the polynomial.
+
+The depth tests can be stopped at the first violation,
+allowing a fixed margin. For the upper bound we can
+test only paths in the box. For the lower bound the
+search within the box suffices off the depth exception.
+Thus all these tests can be read within $D_n$, apart
+from the guard.
+
+\subsection{Entering the range of velocities}\label{S:mixture-velocity-band}
+
+For a visiting winner write $q_n$ for its velocity
+on $I_n$. Use the bands
+\begin{equation}\label{E:mixture-good-angle}
+  |q_n-d|\le\beta+C_3 n^{-1/12}.
+\end{equation}
+Choose $C_3$ large as below, then $n_0$ so large
+that the right side is at most $2\beta$.
+If~\eqref{E:mixture-good-angle} and the preceding
+tests hold at $n$, the velocity lies in the band at
+$2n/3$. Indeed the visiting winner is optimal between
+its ends. The unaugmented path
+in~\eqref{E:mixture-funded} remains available, by stays.
+Use~\eqref{E:mixture-insert-cost} on the two parts,
+both at $p(q_n)$. The linear terms cancel, so for
+$\theta=2/3$,
+\[
+  c n(q_{\theta n}-q_n)^2\le C n^{1/2}.
+\]
+In particular the change is at most $C n^{-1/12}$,
+covered by $C_3(\theta^{-1/12}-1)n^{-1/12}$.
+
+At the root use the depth test from all allowed outputs.
+Every site of every such path is within $CT$ of zero,
+apart from a small exception, so the offers used are
+at most $C T^{2/3}$. The one pair with a sufficient
+offer in~\eqref{E:mixture-offers} gives
+$F\ge-C T^{1/2}$ by~\eqref{E:mixture-moving-costs},
+with small exceptional probability. Apply the proof
+of~\eqref{E:mixture-insert-cost} centred at the outputs
+with $p=u$. Uniformly in the inserted list, outside
+a small exception, every winner for $F^+$ has
+$|q_T-d|\le\beta$. Indeed a larger velocity error
+costs at least $c\beta^2 T$.
+
+\subsection{The price of successive gains}\label{S:mixture-insert-radii}
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-success}]
+  Call $n$ successful for the visiting winner if it passes
+  the depth and confinement tests, the guard, the two
+  payment tests and~\eqref{E:mixture-good-angle}, and if
+  its own payment satisfies
+  \begin{equation}\label{E:mixture-insert-excess}
+    E_n=\frac{Q^+_{\rm path}(I_n)-n f_*(q_n)}{n^{1/3}}\le H .
+  \end{equation}
+  The first two assertions follow by construction. We must
+  rule out a whole sequence with $E_n>H$. In doing this
+  we shall allow \emph{any} path making the visit, with the
+  stated confinement and velocities.
+
+  \paragraph*{One changing velocity.}
+  On enlarging an interval we lose a fixed fraction of
+  its scaled excess. To keep the excess above $H$ at every
+  length, the added thirds must repeatedly supply more.
+  These thirds are disjoint.
+
+  For large $n$ use increasing lengths $m_0,\ldots,m_b$,
+  starting in $[\sqrt n,2\sqrt n]$ and ending at $2n/3$,
+  with $m_j=\theta m_{j+1}$. There are order $\log n$
+  lengths. For this calculation write $q_j$ for the
+  velocity on $I_{m_j}$, and $x_j,y_j$ for the sites at
+  its earlier and later ends $a_j,b_j$. Put
+  \[
+    W_j'=\frac{x_j-i+q_j(a_j-s)}{m_j^{2/3}}
+    =\frac{y_j-i+q_j(b_j-s)}{m_j^{2/3}},
+    \qquad D_j=m_j^{1/3}|q_{j+1}-q_j|.
+  \]
+  As one endpoint is unchanged,
+  \begin{equation}\label{E:mixture-offset-contract}
+    |W_{j+1}'|\le\theta^{2/3}|W_j'|+C D_j .
+  \end{equation}
+
+  Round $q_j$ to a grid point $r_j$ of mesh $m_j^{-1/3}$
+  in the enlarged interval of velocities. For a fixed
+  sequence of these grid points use~\eqref{E:mixture-failed-score}
+  on the added third with $p=p(r_{j+1})$, size
+  $m_{j+1}$ and variable $Z_{j+1}$. No insertion lies
+  in that third. At the shared cut the scaled position
+  is at most $C(1+|W_j'|+D_j)$ in absolute value. Discard
+  the negative term there. By~\eqref{E:mixture-pay-velocity},
+  \[
+    -C(q-r)^2\le f_*(q)+p(r)q-g(p(r))\le-c(q-r)^2 .
+  \]
+  Hence at price $p(r_{j+1})$ the inner part loses
+  at least $cD_j^2-C$ in scaled units. At the outer
+  length the rounding costs at most a constant. Thus
+  \[
+    E_{m_{j+1}}\le\theta^{1/3}E_{m_j}-cD_j^2
+    +C\zeta(W_j')^2+C+Z_{j+1} ,
+  \]
+  absorbing $C\zeta D_j^2$ for small $\zeta$.
+
+  Take $\kappa>0$ small, then $\zeta$ smaller. Put
+  $P_j=E_{m_j}+\kappa(W_j')^2$. Squaring
+  \eqref{E:mixture-offset-contract} with
+  $(a+b)^2\le(1+\epsilon)a^2+(1+1/\epsilon)b^2$ for
+  $(1+\epsilon)\theta^{4/3}<1$ gives
+  \begin{equation}\label{E:mixture-angle-contract}
+    P_{j+1}+c_1D_j^2\le\gamma P_j+C+Z_{j+1},
+    \qquad c_1>0,\quad\gamma<1 ,
+  \end{equation}
+  on the failures, where $E_{m_j}>0$.
+
+  \paragraph*{The innermost interval.}
+  We have $P_0\le C+Z_0$ with a variable of the same
+  tail. Split at the inserted decisions used and at
+  a visit within $k_0$ of $z$. If the visit occurs at a
+  decision, keep both sites and pay its bounded reward.
+  Each remaining portion has an endpoint in this fixed
+  neighbourhood. Use~\eqref{E:mixture-failed-score}
+  with $p=p(r_0)$. At an outside endpoint the scaled
+  coordinate is $W_0'+O(1)$, and $|W_0'|\le C m_0^{1/3}$
+  by confinement. On the portion from that end to
+  the neighbourhood the negative term thus costs at least
+  $c(W_0')^2-C$, enough for the chosen $\kappa$ on
+  decreasing it if necessary. Use the more distant
+  of the two time endpoints for this purpose.
+
+  \paragraph*{Paying for the choices of velocity.}
+  For a fixed grid sequence $Z_0,Z_1,\ldots,Z_b$
+  are independent, one for each of the disjoint
+  intervals. With $\eta$ as in~\eqref{E:mixture-failed-score},
+  \[
+    \sum_{j=0}^b P_j^\eta+\sum_{j<b}D_j^{2\eta}
+    \le C\sum_{j=0}^b(1+Z_j^\eta).
+  \]
+  Indeed discard $D_j^2$ first, raise to $\eta$ and
+  sum with ratio $\gamma^\eta$. Then bound the sum
+  of $D_j^{2\eta}$ by the same argument. With
+  $d_j=m_j^{1/3}|r_{j+1}-r_j|$ we have $|d_j-D_j|\le2$.
+  Exponential Markov bounds the probability for this
+  grid sequence by
+  \[
+    C_4^{b+1}\exp\left(-c_2(b+1)H^\eta
+    -c_2\sum_{j<b}d_j^{2\eta}\right).
+  \]
+  There are at most $C n^{1/3}$ first values and
+  $\sum_{r_{j+1}}\exp(-c_2 d_j^{2\eta})\le C_5$
+  for each $r_j$, by the fixed ratio of the meshes.
+  Choose $H$ so large that the sum is $O(n^{-50})$.
+
+  \paragraph*{What is read inside.}
+  If $n$ is the smallest success, all the indicated
+  descendants fail. Their tests, even their guards,
+  lie in $D_n$. Either a depth, confinement, guard
+  or payment test failed, of small probability on
+  these lengths, or the velocity band propagates
+  from $n$ down to $m_0$. In that case the excess
+  test fails throughout. Existence of a confined path
+  through the neighbourhood with these velocities
+  and excesses is determined inside the box. We can
+  drop all requirements of optimality in testing it
+  by the calculation just made. This gives the local
+  event, taking the whole space for lengths bounded
+  in terms of $n_0$.
+
+  For no success use the root estimate followed by
+  the same calculation from $T$ down to $\sqrt T$.
+  The small errors sum to $O(T^{-40})$. This proves
+  Lemma~\ref{L:mixture-success}.
+\end{proof}

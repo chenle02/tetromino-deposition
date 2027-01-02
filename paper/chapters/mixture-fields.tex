@@ -1,0 +1,438 @@
+\section{Playing the same record twice}\label{S:mixture-field}
+
+We have been watching one path through the pile. Now keep
+the whole table of passage scores. Each entry asks how much
+a prescribed site at a prescribed time can contribute to a
+later height. Is there a way of reading this table that still
+uses the information left in the clocks when the best height
+forecast has lost it?
+
+\subsection{A common field for different starts}\label{S:mixture-joint}
+
+Consider two starting profiles. In the same pile a path
+from either one can pick up the same arrivals. If we give
+each profile its own independent limiting field, we lose
+this information. We need one limit for the whole table,
+including entries whose time intervals overlap.
+
+Use clocks on the whole time line and the compact parameter
+set of~\eqref{E:mixture-interior}. At $s<t$ write
+\begin{equation}\label{E:mixture-field}
+  \begin{aligned}
+    x&=\frac{i+dNs}{\ell N^{2/3}},\qquad
+    y=\frac{j+dNt}{\ell N^{2/3}},\\
+    \mathcal K_N(s,x;t,y)&=
+    \frac{Q_{Ns,Nt}(i,j)+u(i-j)-vN(t-s)}{\sigma N^{1/3}} .
+  \end{aligned}
+\end{equation}
+Use the units of~\eqref{E:mixture-moving-units} for the
+law and slope at $N$. We shall test the interpolated table.
+Interpolate linearly in each space coordinate at integer
+physical times, then in the two times at fixed scaled
+positions. For interpolation only, assign zero to a missing
+entry or to a corner of nonpositive duration.
+
+The raw table keeps the actual passage scores. A missing
+passage still has raw value $-\infty$. When we compare the
+two tables, a single missing entry in the box counts as
+failure.
+
+\begin{lemma}[One field]\label{L:mixture-field}
+  As $N\to\infty$ the interpolants converge in law locally
+  uniformly on $s<t$ to a continuous random field $\mathcal K$.
+  On compact subsets their largest discrepancy from the raw
+  entries at actual sites and real times tends to zero in
+  probability, counting a missing entry as infinite discrepancy.
+  The law of $\mathcal K$ is the same on every such sequence.
+  It has independent steps on time intervals of disjoint
+  interiors and the two-variable geometric reference law on
+  dyadic durations at most one. For every deterministic
+  $s<r<t$ it satisfies~\eqref{E:mixture-composition} almost
+  surely at all spatial ends, with an attained maximum.
+  For $c>0$,
+  \[
+    c^{-1/3}\mathcal K(cs,c^{2/3}x;ct,c^{2/3}y)
+    \ \stackrel{\rm law}{=}\ \mathcal K(s,x;t,y)
+  \]
+  as fields.
+
+  At a finite list of deterministic times $s_i$ start from
+  jointly random profiles independent of the arrivals.
+  Subtract $uj$ from the input height at $j$ and divide by
+  $\sigma N^{1/3}$, in the coordinates above. Let the
+  interpolated inputs converge jointly in law locally uniformly
+  to $f_i$ and have a tight finite common linear growth bound.
+  Then the outputs, after subtracting $uj+vN(t-s_i)$ and
+  dividing by $\sigma N^{1/3}$, converge jointly with the field
+  to
+  \begin{equation}\label{E:mixture-several}
+    \max_x\{f_i(x)+\mathcal K(s_i,x;t,y)\},\qquad t>s_i .
+  \end{equation}
+  Convergence is locally uniform in law down to each starting
+  time, with value $f_i$ there. Include the actual starting
+  slice in the interpolation of~\eqref{E:mixture-moving}.
+  The raw errors tend to zero in probability on compact boxes.
+\end{lemma}
+
+Dauvergne and Zhang~\cite[Theorems~1.1 and~1.3, Remark~1.10]{dauvergne.zhang:24:characterization}
+characterize the directed landscape from the KPZ fixed point.
+We use their exchange of short time intervals, their count
+of ordered paths and their Brownian shift
+\cite[Propositions~3.7--3.11, Lemmas~4.2--4.3 and Section~3.4]{dauvergne.zhang:24:characterization}.
+For the passage from individual profile laws to the joint
+field we follow Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Theorem~47.1 and Sections~47--48]{groisman.ramirez.ea:26:kpz}
+and the same project's manuscript \emph{A characterization
+of the directed landscape from single-profile transition
+laws}~\cite[Theorem~1.1]{groisman.ramirez.ea:26:characterization}.
+The latter credits the question and
+strategy to Dauvergne and Zhang. Here the comparison uses
+the geometric reference. One can then identify $\mathcal K$
+with the directed landscape by Dauvergne and
+Vir\'ag~\cite[Theorem~1.7]{dauvergne.virag:21:scaling}.
+
+Sections~\ref{S:mixture-queues}--\ref{S:mixture-point}
+prove Lemma~\ref{L:mixture-field}. In~\eqref{E:mixture-several}
+the inputs may differ, but every maximum uses entries of
+the same random table. It is the output profile that we
+can follow down to its starting time. The table itself
+is defined only for $s<t$.
+
+\subsection{When a record loses its information}\label{S:mixture-forget}
+
+How much can a short stretch of time tell us? In the
+directed landscape consider the passage from $(0,0)$ to
+$(1,0)$. If an interval of length $h$ stays a fixed positive
+distance from both times, the variance explained by seeing
+only this interval is of order $h^{4/3}$. The mean square
+error from seeing only the outside is of order $h^{2/3}$.
+These are Himwich's estimates
+(\href{https://arxiv.org/abs/2612.49129v1}{Theorem~1.3}).
+
+Here is one way to interpret the exponent $4/3$. Split
+the unit interval into dyadic pieces of length $h$. For
+each piece predict the same passage using only that piece.
+Adding $1/h$ terms of order $h^{4/3}$ would give order
+$h^{1/3}$. This suggests that the sum tends to zero, but
+the estimate above leaves out the ends.
+
+In fact the sum tends to zero even with the end pieces,
+for every square-integrable observation of the landscape
+on the unit interval. Write $\mathcal F_I$ for the information
+in a piece $I$. For such an observation $X$, centred to
+have mean zero, independence and then Himwich and
+Parekh~\cite[Theorem~1.10]{himwich.parekh:24:directed}
+with Tsirelson's criterion~\cite[Corollary~7a3(b)--(c)]{tsirelson:04:nonclassical}
+give
+\[
+  \sum_I\Var\E[X\mid\mathcal F_I]
+  =\Big\|\sum_I\E[X\mid\mathcal F_I]\Big\|_2^2
+  \longrightarrow0 .
+\]
+
+What if the observer sees a little in \emph{every} interval?
+We can answer this question before taking the limit.
+Take either the record of whole arrivals retained with
+probability $\rho$ or the full clock record with the same
+report kernel at every place. Write $\mathcal R$ for the
+chosen record. Use
+$q=(1-\rho)N^{1/3}$ in the former case and $q=\omega N^{1/3}$
+in the latter. Given $\mathcal R$ take two independent
+completions with fields $\mathcal K_N,\mathcal K'_N$.
+For instance, the full clock record might give the number
+of cells in each piece. Here $\omega$ is the probability
+that two independent guesses drawn from the conditional
+law given the report disagree, averaged over reports.
+
+\begin{proposition}\label{P:mixture-forget}
+  As $N\to\infty$ the following equivalences hold.
+  \begin{enumerate}
+    \item $q\to\infty$ if and only if for every bounded
+      continuous field test $\psi$,
+      \begin{equation}\label{E:mixture-forget}
+        \E[\psi(\mathcal K_N)\mid\mathcal R]\longrightarrow
+        \E\psi(\mathcal K)\quad\text{in }L^2.
+      \end{equation}
+    \item $q\to0$ if and only if
+      $\mathcal K_N-\mathcal K'_N\to0$ in probability
+      locally uniformly on $s<t$.
+  \end{enumerate}
+  In the first regime any fixed number of independent
+  completions have independent limiting fields. Include in
+  each completion the outputs from finitely many deterministic
+  starts satisfying Lemma~\ref{L:mixture-field} with deterministic
+  limits. Within a completion they use the same field.
+
+  The first equivalence holds also for continuous tests of
+  polynomial growth of the one height
+  \[
+    Z_N=\frac{H_N^u(0)-vN}{\sigma N^{1/3}},
+    \qquad Z=4^{-1/3}X_{\rm GOE}
+  \]
+  in place of the field and its limit.
+\end{proposition}
+
+\begin{proof}
+  \emph{One entry at a time.}
+  In~\eqref{E:mixture-forget} no bounded continuous test of
+  the whole table keeps a lasting advantage from seeing the
+  record. To prove this, fix a list of $k$ entries at positive
+  time separations.
+  For an entry $(s,x;t,y)$ take the nearest sites $i,j$
+  in~\eqref{E:mixture-field}. In physical units
+  \[
+    i-j=dN(t-s)+\ell N^{2/3}(x-y)+O(1).
+  \]
+  To use the estimates for a single maximum, make this
+  entry the only candidate beside the cutoff. Translate
+  its output to zero. Offer zero for the single pair
+  $(i-j,0)$ and $-\infty$ for all other pairs
+  in~\eqref{E:mixture-offers}.
+  With $T=N(t-s)$ we have $|i-j-dT|\le K T^{2/3}$ for
+  some $K$ depending on the list and the compact set.
+
+  Divide each score by $\sigma N^{1/3}$ and write
+  $Z_1,\ldots,Z_k$ for the results. The cutoff in these
+  units tends to $-\infty$. By Lemma~\ref{L:mixture-field}
+  the raw entries are tight and present with probability
+  tending to one. Thus the cutoff matters with probability
+  tending to zero. Interpolation and rounding the sites
+  also make a vanishing error in probability.
+
+  \paragraph*{Two entries can share an arrival.}
+  For a joint test leave all entries in their original
+  locations. An insertion can only increase each score,
+  since a path can stay in its column. A test $G$ of the
+  scores can move either way. If $G$ is one-Lipschitz
+  for the sum distance then
+  $|D_{z,m}G|\le\sum_i D_{z,m}Z_i$. We claim
+  \begin{equation}\label{E:mixture-test}
+    \Var\E[G(Z_1,\ldots,Z_k)\mid\mathcal R]
+    \le k\sum_i\Var\E[Z_i\mid\mathcal R].
+  \end{equation}
+  We compare the derivatives of these explained variances
+  in the retention probability. First take two entries.
+  An insertion in the overlap of their intervals may change
+  both. At $z$, write
+  $h_1,h_2,h_G$ for the three conditional mean gains as
+  functions of the inserted mark, given the current
+  record in the two-coin experiment. Then
+  $|h_G|\le h_1+h_2$, with both summands nonnegative.
+
+  Put $B(f,g)=\sum_{m,n}K_z^\tau(m,n)f(m)g(n)$.
+  The integrand for the joint test in the first line
+  of~\eqref{E:mixture-derivatives} uses $B(h_G,h_G)$.
+  Each entry of $K_z^\tau$ is nonnegative. Thus we can
+  replace each signed gain by its absolute value and then
+  by the bound above,
+  \[
+    B(h_G,h_G)\le B(h_1+h_2,h_1+h_2)
+    \le 2B(h_1,h_1)+2B(h_2,h_2).
+  \]
+  The last step uses a second fact. The quadratic form
+  $B(f,f)$ is nonnegative for every $f$, so Cauchy--Schwarz
+  applies to $B$. With $k$ entries the same argument
+  costs a factor $k$, since $(\sum_i a_i)^2\le k\sum_i a_i^2$
+  for $a_i=B(h_i,h_i)^{1/2}$.
+
+  Lemma~\ref{L:mixture-plant} gives finite insertion integrals
+  for the entries. The insertion bound therefore gives a
+  finite integral for $G$ as well. Integrate in $z$ over
+  the union of the intervals and take expectations. This
+  gives the comparison of derivatives. At zero
+  retention all explained variances vanish. For whole
+  arrivals integrate from zero to $\rho$ with $\tau=1$.
+  For reports integrate from zero to one with $\tau=0$.
+  This proves~\eqref{E:mixture-test}.
+
+  \paragraph*{From the list to the field.}
+  Each $Z_i$ has bounded variance by~\eqref{E:mixture-refresh}.
+  Its parameter for loss of information is $q(t-s)^{1/3}$,
+  with fixed $t-s>0$. Thus for $q\to\infty$ each variance
+  on the right of~\eqref{E:mixture-test} tends to zero
+  by~\eqref{E:mixture-refresh} and~\eqref{E:mixture-reports}.
+  This holds for the left side too. Let $G_1,G_2$ be two
+  bounded Lipschitz tests of a common list. Write a prime
+  for evaluation on the second completion. By conditional
+  independence given the record,
+  \[
+    \operatorname{Cov}(G_1,G_2')
+    =\operatorname{Cov}(\E[G_1\mid\mathcal R],\E[G_2\mid\mathcal R]).
+  \]
+  For different tests use Cauchy--Schwarz on the right.
+  The covariance tends to zero.
+
+  Marginal tightness gives joint tightness. On each
+  finite rational list we have just proved independence
+  in any joint limit. Continuity then gives independent
+  fields. Now take the same bounded continuous field test
+  on both sides. Its covariance across completions again
+  tends to zero. By the identity this is the variance of
+  the forecast in~\eqref{E:mixture-forget}. The means
+  converge by marginal convergence. For more completions,
+  take products of the bounded conditional means. Each
+  limiting output for a deterministic start is a function
+  of its field by~\eqref{E:mixture-several}.
+
+  For $q\to0$ use the bounds on $1-r$ instead. The
+  expected squared difference of two copies of an entry
+  is twice its unexplained variance. This tends to zero.
+  Again use rational lists and continuity, this time to
+  get equality in every joint limit. Joint tightness
+  yields the claimed convergence in probability.
+
+  \paragraph*{One height tests both converses.}
+  Conversely,~\eqref{E:mixture-forget} implies independence
+  in every joint limit by taking products. The second test
+  in the proposition implies equality. Include the two
+  outputs from the line. At scaled time one the origin
+  of the moving picture is at $-dN$ in the pile. Read
+  the nearest site, subtracting the line as
+  in~\eqref{E:mixture-moving}. Translate both copies
+  together to put this site at zero. The joint law is
+  unchanged since the observation rule is homogeneous.
+  In the limit the outputs are functions of their respective
+  fields. Lemma~\ref{L:mixture-interior} gives convergence
+  of higher moments, so the correlation $r$ of the two heights
+  tends to zero or one, respectively.
+  Apply~\eqref{E:mixture-transition}. For
+  $Z_N$ alone, use the same argument and truncate tests
+  in $L^2$ by the higher moments. The identity test gives
+  the converse. This proves Proposition~\ref{P:mixture-forget}.
+\end{proof}
+
+\paragraph*{A record we have seen in full.}
+Give every arrival of a complete recording its own
+independent uniform number in $(0,1)$. A replay at level
+$a$, $0<a\le1$, keeps arrivals whose numbers are at most
+$a$ and multiplies their times by $a$. The replay again
+has rate one. Indeed,
+one unit of replay uses $1/a$ units of the original
+recording and keeps a fraction $a$ on average.
+
+Suppose we see the entire original recording except for
+these numbers. At $a=1/2$ we can list all the candidates
+for the replay. Can we predict its height any better than
+if we had seen nothing? To test this we shall use two
+fresh sets of numbers at one level.
+
+Here is a different question. Number the recording just
+once and play it at two levels. The lower level keeps a
+subset of what we saw at the higher one. How much will
+the two heights have in common?
+
+\begin{proposition}\label{P:mixture-replay}
+  In the setting of Proposition~\ref{P:mixture-forget} fix
+  $a_*<1$. With $\mathcal R$ the original recording without
+  the numbers,~\eqref{E:mixture-forget} holds for the replay
+  at any level $0<a\le a_*$. The assertions on deterministic
+  starts and tests of the height hold too. The same conclusions
+  hold if the record is instead a Poisson process with an
+  arbitrary deterministic measurable fraction of the target
+  intensity in $[0,a_*]$, depending on place, time and mark,
+  completed with the independent complementary process.
+
+  In a single numbered recording take a fixed number of
+  levels $1\ge a_1>\cdots>a_m>0$, $a_{i+1}/a_i\le a_*$.
+  The replay fields tend jointly to independent copies of
+  $\mathcal K$. The same assertion holds for the scaled
+  line heights with independent copies of $Z$. We may use
+  different durations $N_i\to\infty$ and admissible slopes
+  in the different runs, with the same law of marks.
+\end{proposition}
+
+\begin{proof}
+  \emph{One level, two sets of numbers.}
+  Use two independent sets of uniform numbers on the same
+  recording. For each arrival the two decisions have
+  probabilities
+  \[
+    \begin{array}{c|ccc}
+      &\text{Both keep}&\text{Just the first}&\text{Just the second}\\ \hline
+      \text{Before changing time}&a^2&a(1-a)&a(1-a)\\
+      \text{Rate after changing time}&a&1-a&1-a
+    \end{array}
+  \]
+  The omitted probability $(1-a)^2$ belongs to the arrivals
+  that neither keeps. Poisson thinning gives three independent
+  streams. The second row follows from dividing the first
+  by $a$. Thus the pair of replays has the law of the pair
+  of completions with retention $a$.
+
+  Here we see the entire original recording, even arrivals
+  that neither replay keeps. But the two numberings are
+  independent given that recording. The covariance of the
+  same test applied to the two replays therefore equals
+  the variance of the forecast given the recording. We can
+  read that variance from the pair law alone. Apply
+  Proposition~\ref{P:mixture-forget} since
+  $(1-a)N^{1/3}\ge(1-a_*)N^{1/3}\to\infty$.
+
+  \paragraph*{A retention probability that varies.}
+  Start with a record at constant retention $a_*$. Thin it
+  again, keeping each point with probability equal to the
+  required fraction there divided by $a_*$. The case $a_*=0$
+  is immediate. Keep the underlying full process unchanged.
+  First condition on the larger record and the extra coins.
+  The coins tell us nothing more about the full process,
+  so this gives the forecast from the larger record alone.
+  The smaller record is a function of the larger record and
+  the coins. Averaging the forecast again, given just the
+  smaller record, gives the forecast from that record.
+  Taking this mean contracts the centred $L^2$ norm.
+  This proves the second assertion. In either case
+  convergence in~\eqref{E:mixture-forget} implies asymptotic
+  independence of the replay and any statistic of the record
+  with a limiting law in a Polish space. Test products of
+  bounded continuous functions and use marginal tightness.
+
+  \paragraph*{One set of numbers, several levels.}
+  Follow three arrivals, one for each symbol. Above the
+  top row are their hidden numbers. Below each row are
+  the times of the arrivals kept in that run.
+  \begin{center}
+  \begin{tikzpicture}[x=.7cm,y=1.4cm,font=\small,ink]
+    \foreach \y/\lev in {2/{1},1/{1/2},0/{1/4}}{
+    \draw[->] (0,\y)--(13,\y);
+    \node[left] at (-.5,\y) {Level $\lev$};
+    \draw (0,{\y-.04})--(0,{\y+.04});
+    \node[below] at (0,\y) {$0$};
+    }
+    \draw[sea,dashed] (4,2)--(2,1)--(1,0);
+    \draw[clay,dashed] (8,2)--(4,1);
+    \foreach \x/\y in {4/2,2/1,1/0}{
+    \fill[sea] (\x,\y) circle (2.7pt);
+    \node[below right] at (\x,\y) {$\x$};
+    }
+    \foreach \x/\y in {8/2,4/1}{
+    \draw[clay,thick,fill=white]
+    ({\x-.135},{\y-.0675}) rectangle ({\x+.135},{\y+.0675});
+    \node[below right] at (\x,\y) {$\x$};
+    }
+    \draw[thick,fill=white] (12,2.09)--(11.82,1.94)--(12.18,1.94)--cycle;
+    \node[below] at (12,2) {$12$};
+    \node[above] at (4,2.1) {$0.2$};
+    \node[above] at (8,2.1) {$0.4$};
+    \node[above] at (12,2.1) {$0.7$};
+  \end{tikzpicture}
+  \end{center}
+  At level $1/2$ the dot and the square survive. At $1/4$
+  only the dot survives. If we know only which arrivals
+  survived at $1/2$, their numbers remain independent and
+  uniform on $(0,1/2)$. Each surviving arrival therefore
+  has probability $(1/4)/(1/2)$ of surviving at $1/4$.
+
+  In general reveal the successive retained sets through
+  $a_{m-1}$ without the exact numbers. For a survivor the
+  earlier levels imposed weaker tests, so its number is
+  still uniform on $(0,a_{m-1})$. The last replay thus
+  retains points of the preceding one independently with
+  probability $a_m/a_{m-1}$. Its times are multiplied
+  by the same ratio. This ratio is at most $a_*$, so we
+  may apply the first assertion at duration $N_m$.
+  The earlier replays are already known. Multiplication by
+  their bounded tests still leaves an error tending to zero
+  in $L^2$. Taking expectations separates the last test
+  from the product. Induction proves
+  Proposition~\ref{P:mixture-replay}.
+\end{proof}

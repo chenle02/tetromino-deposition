@@ -1,0 +1,439 @@
+\paragraph*{An experiment at a chosen time.}
+How could the same coin settle the readings at ten bonds?
+Trace a winning path back from column zero at time $t$.
+If it starts at column $x$, its direction is $x/t$.
+A positive direction puts the input to the right.
+
+Keep three measurements separate. For a starting line
+of slope $u$ we give site $i$ the initial height $ui$.
+The direction measures distance per unit time. In the
+equilibrium we shall measure the mean height difference
+across one bond. For an interior tilt this mean is $u$
+and the limiting direction is $g'(u)$, where $g$ is
+the growth speed. Two facts explain the choice of times.
+
+\begin{enumerate}
+  \item We shall see how the direction of the winning input
+    specifies a local equilibrium. Consider two separated ranges
+    of directions. Even if each wins about half the time,
+    the chance that both offer paths to zero with their
+    \emph{best} scores within one cell tends to zero.
+  \item We can prescribe the limiting chances of finitely
+    many distinct interior directions. The problem is to
+    choose one height for each column. We shall minimize a
+    convex function of the heights, then round to integers.
+\end{enumerate}
+
+The first fact puts a restriction on the answer.
+Sections~\ref{S:mixture-directions}--\ref{S:mixture-local}
+will show why every limiting law must be an equilibrium.
+The second fact lets us go the other way in
+Section~\ref{S:mixture-pile}. We first find the full range
+of directions, including the two ends.
+
+\section{The last input on each side}\label{S:mixture-reaches}
+
+Fix the law of the marks as in Theorem~\ref{T:mixture-equilibria}.
+Use unpinned heights $U_{s,t}h$ for evolution from time $s$ to time
+$t$. We write $U_t=U_{0,t}$. Adding a constant commutes with each
+operation, so on gradients there is a Markov semigroup $P_t$.
+We take inputs with a finite real value at every site. No rate
+of growth at infinity is required.
+
+Measure age backwards from the output. Let $Q_t(x,y)$ be
+the best payment from input $x$ to output $y$ in the indicated
+time interval of length $t$, with value $-\infty$ if there is
+no path. Thus
+\[
+  (U_t h)(y)=\max_x\{h(x)+Q_t(x,y)\}.
+\]
+First ask which inputs can enter this maximum, however small
+their payments. The answer also tells us why there is no
+condition on $h$ at infinity.
+
+Recall the speed $g$ and the test
+in~\eqref{E:mixture-interior}. We need the extreme
+directions whether or not any finite tilt gives them.
+
+\begin{lemma}\label{L:mixture-meet}
+  The inputs available to $y$ form a finite interval
+  $[L_t(y),R_t(y)]\cap\Z$. The right reach $R_t(y)-y$ and the
+  left reach $y-L_t(y)$ each have the law of a compound Poisson
+  process of mean $\lambda t$ and jumps at most four.
+  On the same record, for $j=1,2,\ldots$,
+  \begin{equation}\label{E:mixture-meet}
+    \mathbb P\{R_t(y+j)\ne R_t(y)\}\le C\min(1,j/\sqrt t).
+  \end{equation}
+  The same bound holds for the two left ends.
+\end{lemma}
+
+\begin{proof}
+  \emph{Read one drop backwards.}
+  Take a supported square at anchor zero. A path ending at
+  either $0$ or $1$ can have come from either site. Thus
+  the rightmost choice at both sites is $1$. Under the
+  edge rule the same square reads $-1,0,1,2$. Now the
+  rightmost choice is $2$, even though column $2$ did
+  not change.
+
+  In general the sites written are $a,\ldots,a+w-1$ and
+  those read are $a-e,\ldots,a+w-1+e$. Send each written
+  site to the rightmost site read and leave other sites
+  in place. The map is nondecreasing. In particular the
+  image of the last written site cannot pass the next
+  unwritten site.
+
+  For the full set of inputs, start from $\{y\}$. Whenever
+  the available interval meets the written sites, take its
+  union with the interval read. The two overlap, and a stay
+  keeps each old site available. Thus we always have an
+  interval. Its right end follows the nondecreasing maps
+  in reverse order of arrival. This search is finite by
+  the ordered paths argument of
+  Lemma~\ref{L:score-search}. From one site the probability
+  of $k$ decisions on some path is at most $(24t)^k/k!$.
+  Each payment has absolute value at most four.
+
+  \paragraph*{One reach and then two.}
+  If the current site is at offset $i$ in a written interval,
+  the right end advances by $w-1-i+e$. For this mark there
+  is one anchor for each $i=0,\ldots,w-1$. Each contributes
+  the probability of the mark to the rate at that offset.
+  Summing the jumps gives
+  \[
+    \sum_{i=0}^{w-1}(w-1-i+e)=w((w-1)/2+e).
+  \]
+  Average over the marks. The sum of the rates times
+  the jumps is $\E[w((w-1)/2+e)]=\lambda$.
+  The older clocks are fresh and the rates are the same at
+  every site. Thus the positive jumps form a compound Poisson
+  process with mean displacement $\lambda t$.
+
+  Two searches use the \emph{same} drops. Each right end
+  has conditional mean advance $\lambda s$ in the next $s$
+  units of age. Subtract to see that their gap $D$ is a
+  martingale. It starts at $j$, stays nonnegative by order
+  and remains zero after a meeting.
+
+  While the gap is positive we need a positive lower
+  bound on the rate at which it changes. Take an interacting
+  mark of positive mass with its leftmost column at the
+  larger site. The larger site moves by $w-1+e\ge1$, while
+  the smaller stays put. Hence the rate of predictable
+  quadratic variation is at least a constant $c>0$.
+
+  Put $m=\lceil\sqrt t\rceil$. For $j<m$ stop when the
+  gap first hits zero or enters $[m,\infty)$, or at age
+  $t$, whichever comes first. At the stopping time $\tau$
+  the gap is at most $m+4$ and its mean is $j$.
+  The expected increase of its square equals the
+  expected accumulated quadratic variation. Thus
+  \[
+    \mathbb P(D_\tau\ge m)\le j/m,\qquad
+    c\,\E\tau\le\E D_\tau^2\le(m+4)j .
+  \]
+  If the searches have not met by age $t$, either the gap
+  reached $m$ or we used the full time. This costs at most
+  \[
+    j/m+\E\tau/t\le j/m+(m+4)j/(ct).
+  \]
+  For $j<m$ we have $t>1$, giving~\eqref{E:mixture-meet}.
+  For $j\ge m$ use the bound of one. For the left end,
+  reflect the law. A mark of width $w$ at $i$ now has anchor
+  $1-w-i$. Independence of the clocks split by mark gives
+  the reflected model.
+  This proves Lemma~\ref{L:mixture-meet}.
+\end{proof}
+
+\subsection{A direction at the very edge}\label{S:mixture-last}
+
+To find the last input on the right we always took the
+rightmost predecessor. We can now forget those choices and
+keep just the input they found. A different path from the
+same input might pay more. Write
+\[
+  J_t(y)=Q_t(R_t(y),y),\qquad
+  \gamma=\sup_{t>0}t^{-1}\E J_t(0).
+\]
+A path starting a little inside the interval may do even
+better. Can the gain be of order $t$? Here is why this
+matters for the speed from a line. Subtract $\lambda u$
+from $g(u)$ to allow for the height $u\lambda t$ of the line
+at the mean right reach. A steep positive tilt penalizes
+a start far to the left of this reach. Close to it we still
+have to compare the payments.
+
+Two searches for the last input can agree even if they
+begin at different sites. We shall give them extra time
+to do so, then compare the payments at that common input.
+
+\begin{lemma}\label{L:mixture-last}
+  For the rightmost input,
+  \begin{equation}\label{E:mixture-last}
+    J_t(0)/t\longrightarrow\gamma\quad\text{in }L^1,\qquad
+    \gamma=\inf_{u\in\mathbb R}\{g(u)-\lambda u\}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  \emph{Joining paths from last inputs.}
+  The depth estimate gives $\E|J_t(0)|\le Ct$. For $t<1$
+  sum the factorial tail from depth one. For $t\ge1$ start
+  the sum at a large constant times $t$, bounding the earlier
+  probabilities by one.
+
+  Break the search at age $s$. To find the last input at
+  age $2s$, continue from $R_s(0)$ through the older interval.
+  This works because the right-end maps preserve order.
+  Concatenating two paths, each best between its own ends,
+  gives
+  \[
+    J_{2s}(0)\ge J_s(0)+J_s^{\rm older}(R_s(0)).
+  \]
+  The last term has the law of $J_s(0)$ even given the
+  recent interval. Indeed the older arrivals are fresh and
+  their law is invariant under integer translations.
+
+  Now use $\lfloor t/s\rfloor$ intervals and a remainder.
+  The sum of the payments from the independent full
+  intervals, divided by $t$, tends to $\E J_s(0)/s$ in
+  first mean. The remainder
+  divided by $t$ tends to zero in the same sense. Since
+  $\E J_s(0)/s\le\gamma$, this gives
+  \[
+    \limsup_{t\to\infty}\E(\gamma-J_t(0)/t)_+
+    \le\gamma-\E J_s(0)/s .
+  \]
+  The positive part inside this expectation is the
+  \emph{negative} part of $J_t(0)/t-\gamma$. Take the
+  infimum in $s$ to see that its expectation tends to
+  zero. Since $J_t(0)/t-\gamma$ has nonpositive mean,
+  its expected positive part is no greater. This proves
+  convergence in first mean.
+
+  Write $H_t^u(0)$ for the height at zero from the line
+  of slope $u$. We may start at $R_t(0)$, so
+  $H_t^u(0)\ge uR_t(0)+J_t(0)$. Taking expectations
+  and dividing by $t$ gives in the limit
+  $g(u)\ge\gamma+\lambda u$. For the reverse bound on
+  the infimum we need to control all starts that a steep
+  line could favour.
+
+  \paragraph*{How wide should a box be?}
+  Put $T=n^2$, $d=\lfloor\lambda T\rfloor$. Here $d$ is
+  a distance. The fluctuations of the right reach have
+  order $n$, by the compound Poisson law. Use that width
+  for a bin of outputs and for each bin of inputs. For
+  $z\in\Z$ write
+  \[
+    B_z=\max_{\substack{0\le y<n\\d+zn\le x<d+(z+1)n}}
+    Q_T(x,y)
+  \]
+  with integer $x,y$. For $z=0$ the input bin begins at
+  $d$. For $z=-1$ it ends at $d-1$. Both sites are free
+  within their bins because later we shall join many
+  boxes, knowing only which bins the path visits at the
+  joins. We take $B_z=-\infty$ when there is no connection.
+  For fixed $z$ and $\epsilon>0$ we claim
+  \begin{equation}\label{E:mixture-box}
+    \mathbb P\{B_z>(\gamma+\epsilon)T\}\longrightarrow0 .
+  \end{equation}
+
+  \paragraph*{Why add time at both ends?}
+  The maximizing pair for $B_z$ can use any output in the
+  first bin. We need a path ending at zero. We also need
+  its input to be the \emph{last} one available. Read
+  Figure~\ref{F:mixture-last-input} from left to right,
+  going backwards from zero. The thick segment gives
+  the payment $B_z$. The dashed line tracks the right
+  end of the whole search.
+  \begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink]
+      \fill[sea!8] (2.6,0) rectangle (7,3.7);
+      \foreach \x in {0,2.6,7,11.35}{
+      \draw[ink!60,thin] (\x,0)--(\x,3.7);
+      }
+      \node at (1.3,4) {Connect};
+      \node at (4.8,4) {Choose $x,y$};
+      \node at (9.175,4.45) {Fresh arrivals};
+      \draw[ink!20,line width=6pt] (2.6,.26)--(2.6,1.48);
+      \draw[ink!20,line width=6pt] (7,1.48)--(7,2.53);
+      \draw[clay,dashed,thick] (0,.26)--(2.6,1.7)--(7,2.9)
+      --(8.8,3.06)--(9.68,3.32);
+      \draw (0,.26)--(2.6,.89);
+      \draw[sea,very thick] (2.6,.89)--node[above] {$B_z$} (7,1.98);
+      \draw (7,1.98)--(8.45,2.31)--(9.68,3.32);
+      \draw[clay,thick,dashed] (9.68,3.32)--(11.35,3.54);
+      \fill (0,.26) circle (1.6pt) node[left] {$0$};
+      \fill (2.6,.89) circle (1.6pt) node[below right] {$y$};
+      \fill (7,1.98) circle (1.6pt) node[below right] {$x$};
+      \fill[clay] (7,2.9) circle (1.6pt) node[above left,ink] {$R$};
+      \fill (9.68,3.32) circle (1.8pt);
+      \fill (11.35,3.54) circle (1.8pt);
+      \node[above] at (9.5,3.4) {Meet};
+      \node[below,align=center] at (10.55,2.86) {Same last\\input};
+      \draw[->,thin] (10.96,2.88)--(11.30,3.43);
+      \draw[->] (0,0)--(11.67,0);
+      \node[below] at (1.3,0) {$Cn$};
+      \node[below] at (4.8,0) {$T$};
+      \node[below] at (9.175,0) {$bT$};
+      \node[below] at (5.68,-.52) {Duration of each interval in backward age};
+    \end{tikzpicture}
+    \caption[Two searches for the last input]{The search
+      from $x$ meets the search from $R$. The thin line
+      from $x$ follows the rightmost predecessor at each
+      step. A best path from the common last input to $x$
+      may take a different route.}
+    \label{F:mixture-last-input}
+  \end{figure}
+
+  \emph{Connect.} Start the backward search at zero with
+  a separate interval of length $Cn$ where $C\lambda>2$.
+  The mean right reach is greater than $2n$ and the variance
+  is $O(n)$. By the interval property, with probability
+  tending to one we reach every site in $[0,n)$. The depth
+  estimate keeps the absolute payments below $C'n$ with the
+  same probability, for $C'$ large.
+
+  \emph{Choose the pair.} Read the next $T$ units of age.
+  Write $R=R_{Cn+T}(0)$. Its mean is $\lambda T+O(n)$
+  and its variance is $O(n^2)$, so the chance of $R>d+An$
+  can be made small by taking $A$ large, uniformly for
+  large $n$. For finite $B_z$ choose a pair $x,y$ attaining
+  the maximum, using only the arrivals seen so far.
+  On connection the search from zero reaches $y$ and
+  from $y$ it reaches $x$. Thus $x$ cannot be farther
+  right than $R$. When also $R\le d+An$,
+  \[
+    0\le R-x\le (A+|z|+1)n .
+  \]
+  If $B_z=-\infty$ put $x=0$ just to define the next search.
+
+  \emph{Use the fresh interval.} Stop at the vertical cut
+  through $x$ and $R$ in Figure~\ref{F:mixture-last-input}.
+  The input $x$ has been chosen.
+  The next $bT$ units of age have yet to be read. Thus
+  conditional on everything up to the cut,
+  $J^{\rm last}_{bT}(x)$ has the law of $J_{bT}(0)$ by
+  translation. We use this law \emph{before} asking whether
+  the searches meet.
+
+  Run the right-end searches from $x$ and $R$ in this
+  fresh interval. Under the bound on their gap the conditional
+  chance of failure to meet is at most
+  $C''(A+|z|+1)/\sqrt b$ by~\eqref{E:mixture-meet}, since
+  $\sqrt{bT}=n\sqrt b$. On meeting they have the same last
+  input. Use a best path from that input to $x$, then the
+  passage paying $B_z$ and the connection to zero. Thus on
+  success for a finite $B_z$,
+  \[
+    J^{\rm whole}_{Cn+(1+b)T}(0)
+    \ge -C'n+B_z+J^{\rm last}_{bT}(x).
+  \]
+  We have made no assertion about the law of the last
+  payment \emph{given} a meeting. For fixed $b$, before
+  this conditioning, the two $J$ terms divided by $T$
+  converge in probability to $(1+b)\gamma$ and $b\gamma$,
+  respectively. Their difference tends to $\gamma$ and
+  $C'n/T\to0$. Thus an excess in~\eqref{E:mixture-box}
+  requires a failure of one of the comparisons, up to a
+  probability tending to zero. Send $n$ to infinity first,
+  then $b$ to remove the meeting error, then $A$ to remove
+  the reach error. This proves~\eqref{E:mixture-box}.
+
+  \paragraph*{From one box to an arbitrary duration.}
+  A positive tilt rewards inputs to the right. Below we
+  pay for a change of bin by $z$ with a weight $e^{z+1}$.
+  The weighted bounds must be summable in both tails.
+  On the left the weight itself is summable. On the right
+  we need the chance of access to fall fast enough even
+  after we take a square root.
+
+  For $z\ge2$ access to bin $z$ requires the right end of
+  the search from $n-1$ to reach at least $d+zn$. Its
+  displacement above the mean must be at least $(z-1)n$.
+  We use the exponential moment of the centred displacement
+  at $4/n$, to gain a factor $e^{-4(z-1)}$. This moment
+  stays bounded. Indeed in the
+  compound Poisson formula the linear term cancels.
+  Each jump $j\le4$ contributes
+  $e^{4j/n}-1-4j/n=O(n^{-2})$ in the exponent per unit
+  rate and time, and $T=n^2$. Thus for all $z$
+  \[
+    \mathbb P\{B_z>-\infty\}\le p_z=\min(1,C e^{-4z}).
+  \]
+  The letter $h$ in the rest of this proof denotes a
+  positive number. For fixed $h$ sum the depth bound over
+  the $n$ outputs. For $k$ greater than a sufficiently
+  large multiple of $T$ the probability of reaching depth
+  $k$ is at most $n2^{-k}$. Since each
+  payment is at most four, $\E\exp(2h\sup_z B_z/T)$ stays
+  bounded as $n\to\infty$.
+
+  For each fixed $z$, on $B_z\le(\gamma+\epsilon)T$,
+  the contribution to $\E\exp(hB_z/T)$ is at most
+  $p_z e^{h(\gamma+\epsilon)}$, since a missing passage
+  contributes zero. By Cauchy--Schwarz and~\eqref{E:mixture-box}
+  the rest tends to zero. Cauchy--Schwarz on the event
+  of access also bounds $e^{z+1}\E\exp(hB_z/T)$ by
+  $C_h e^{z+1}\sqrt{p_z}$. This is summable at both ends.
+  Sum and let $\epsilon$ decrease to zero to get
+  \begin{equation}\label{E:mixture-box-sum}
+    \limsup_{n\to\infty}\sum_z e^{z+1}\E\exp(hB_z/T)
+    \le e^{h\gamma}\sum_z e^{z+1}p_z .
+  \end{equation}
+
+  \paragraph*{Why the sum is raised to a power.}
+  Look back through $m$ intervals of length $T$. At age
+  $jT$ put a site in bin $k$ if it belongs to
+  $jd+kn+[0,n)$. The backward search from the origin
+  begins in bin zero. Let $z_j$ be the change of bin
+  number in interval~$j$.
+
+  For instance the list $0,2,1$ gives changes $2,-1$.
+  Bound the two payments separately, taking the best
+  passage between the prescribed bins in each interval.
+  The maxima are independent and have the same distributions
+  as $B_2$ and $B_{-1}$ respectively. The two maximizing
+  paths may miss each other in bin two. We allow this
+  only to get an upper bound.
+
+  Take tilt $u=n/h$. In one interval let $x$ be the older
+  site and $y$ the more recent site. If the bin number
+  changes by $z$, then $x-y\le d+zn+n-1$ and
+  \[
+    \frac hT u(x-y-\lambda T)
+    =\frac{x-y-\lambda T}{n}\le z+1 .
+  \]
+  For an actual path the displacements add to its starting site.
+  Exponentiate the centred tilted score, bound the maximum
+  by a sum over lists and take expectations. For each fixed
+  list the intervals use independent arrivals. Thus
+  \[
+    \begin{aligned}
+      \E\exp\left(\frac hT
+      (H_{mT}^u(0)-mT\lambda u)\right)
+      &\le\sum_{z_1,\ldots,z_m}
+      \prod_{j=1}^m e^{z_j+1}\E\exp(hB_{z_j}/T)\\
+      &=\left(\sum_z e^{z+1}\E\exp(hB_z/T)\right)^m .
+    \end{aligned}
+  \]
+  No independence between lists was used. Take logarithms.
+  By Jensen's inequality the logarithm on the left is at
+  least $h(\E H_{mT}^u(0)/T-m\lambda u)$. Divide by $mh$
+  and let $m\to\infty$ at fixed $n,h$ to get
+  \[
+    g(n/h)-\lambda n/h
+    \le h^{-1}\log\left(\sum_z e^{z+1}\E\exp(hB_z/T)\right).
+  \]
+  The infimum over tilts is at most the left side for
+  every $n,h$. Send $n$ to infinity in~\eqref{E:mixture-box-sum}
+  to bound this infimum by
+  \[
+    \gamma+h^{-1}\log\left(\sum_z e^{z+1}p_z\right).
+  \]
+  The sum is finite and independent of $h$. Now let
+  $h\to\infty$. This proves Lemma~\ref{L:mixture-last}
+  without deciding whether a finite tilt attains the infimum.
+\end{proof}

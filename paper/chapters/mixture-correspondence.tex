@@ -1,0 +1,458 @@
+\section{The same two windows in four records}\label{S:mixture-four-records}
+
+We have two experiments, each with its own list of starts.
+Put the middle of the first into the second, and the
+middle of the second into the first. A path that wins after
+the exchange need never have won before it. We shall arrange
+that even this path has to pass through the two windows.
+We can then recover the exact prices in the windows by
+meeting paths, although our arrangement of costs is only
+approximate.
+
+This is the matching argument of
+Propositions~\ref{P:tt-match} and~\ref{P:sh-match}.
+We follow the four choices in the draft directed by
+Stephens~\cite[Sections~29--30]{ballistic-kpz:26:draft}
+and the planar comparison of
+Armstrong~\cite[Sections~27--31]{armstrong:26:fluctuations}.
+
+Proposition~\ref{P:mixture-match} says that one addition of
+arrivals can prepare both records for the exchange. With it we
+finish the proof of Lemma~\ref{L:mixture-exchange}, also at a
+moving column.
+
+We add arrivals on two strips before the middle and on two
+after it. Before the middle they offer cheap routes from the
+good paths of the outer record to those of the inner one, and
+after it they lead back. We choose the costs of these routes
+so that the prices outside cancel. We then turn any good path
+after the exchange into an ordinary path through the old
+middle. If its class changes on the way, it pays at least a
+fixed amount $\xi$. Thus, a path of small excess cost keeps
+its class and passes through both windows. At the end we take
+the first radius that passes a test. Every earlier failure has
+to stay a failure, so that we can undo the exchange.
+
+Here $\pi_A,\pi_j$ are paths, while $\pi$ is a probability. We
+choose $D_0$ first and then $\xi$, then $D$, then $w_0$ and
+$\xi'$. We take $h_1$ and $e_0$ small after these, and $n$
+large at the end.
+
+\paragraph*{One lattice at both cuts.}
+Take two independent records for the \emph{same} law,
+clock and slope. The lists and offers may differ. Fix their
+cuts in $\mathcal B$. In each translate the time and the
+anchor of the cut to zero. At relative age $\tau$ from
+the cut use the same integer shift $\lfloor d\tau+1/2\rfloor$
+for both copies. This is a change of coordinates for the
+whole comparison, at every radius. The old moving index
+relative to its value at the cut differs by at most two
+sites. Take the range bound of Proposition~\ref{P:mixture-frequent}
+with an extra unit of margin. That proposition concerns
+ordinary paths and meetings, which are unchanged. The
+central diameter uses the same sites at time zero. All
+shell tests for the exchange are made in the common frame
+at the fixed cuts. In particular every time layer of a
+record exchanged in one experiment has exactly the same
+lattice, tilt and translations in the other.
+
+Use units $r,W_r,B_r$ and write $u,x$ for the two
+coordinates. Fix $0<w_0<1/4$ and dyadic $0<h_1<1/16$.
+Define
+\begin{equation}\label{E:mixture-match-cylinder}
+  \begin{aligned}
+    C_r&=\{|u|\le1,\ |x|\le D\},&
+    I_r&=C_r\cap\{|u|\le h_1\},\\
+    V_-&=\{u=-h_1,\ |x|\le w_0\},&
+    V_+&=\{u=h_1,\ |x|\le w_0\}.
+  \end{aligned}
+\end{equation}
+The first row gives sets of anchors, the second windows
+of sites. In assignment $(k,l)$ take the lists and exterior
+of $C_r$ from $k$, the contents from $l$, for $k,l=1,2$.
+A filling replaces the marked records of the two holes
+$I_r$. Keep the name \emph{original} for the unaltered
+records. Use simple records without ties of event times
+or arrivals at zero and the prescribed faces.
+
+Measure cost now in units $B_r$, including the negative
+offer once. Measure slack from the ordinary minimum, even
+for options. Say that the windows work if every option
+path of either class of slack at most $5L/B_r$ visits
+$V_-,V_+$ and stays in $|x|<D/2$ on every intervening
+layer. The arrays are the two ordinary minimum prefix costs
+to $V_-$, one per class, and the ordinary minimum free
+suffix cost from $V_+$. By agreement of arrays we mean
+finiteness and one constant difference per array.
+
+\subsection{A single choice before the filling}\label{S:mixture-one-choice}
+
+Require the following of the input.
+\begin{enumerate}
+  \item The shell tests $E_r$ of~\eqref{E:mixture-good-radius}
+    hold at a fixed threshold. In particular
+    Proposition~\ref{P:mixture-shells} applies to the
+    original pair and to the pair exchanged at $r$.
+    Admit any filling for which these tests hold before
+    the additions.
+  \item In each original every option has slack at least
+    $-o(1)$. The fixed ordinary witnesses of
+    Lemma~\ref{L:mixture-witness} have slack $o(1)$,
+    prefixes disjoint through zero, and sites within
+    $4/W_r$ of zero there.
+  \item In both originals use the two conclusions of
+    Proposition~\ref{P:mixture-frequent} at this radius.
+    We specify the order of $D_0,\xi,w_0,\xi'$ below.
+\end{enumerate}
+
+We need all three requirements for different reasons.
+The first lets us mend a path after replacing the middle.
+In particular we can return to the same site at small
+cost across the short interval about zero.
+The second gives a price to compare with on each side of
+the replacement. A path using the option cannot already
+have saved a fixed amount on the original record. The two
+witnesses tell us where to attach our routes.
+The third brings a good path back to its witness. The
+diameter bound puts the path in the windows. A meeting
+lets us exchange ends near the windows and compare prices
+\emph{exactly}.
+
+\begin{proposition}\label{P:mixture-match}
+  With the choices below, given $\eta'>0$ there is one
+  more input test of failure probability at most $\eta'$
+  on the original product law and a kernel adding arrivals
+  in $|x|<D-1$ on the strips
+  \begin{equation}\label{E:mixture-four-strips}
+    [-2,-1],\quad [-1,-1/2],\quad [1/2,1],\quad [1,2].
+  \end{equation}
+  The extra test and kernel read only these strips. The
+  kernel uses independent randomness and its output density
+  is bounded by a fixed $C_*$. On each passing input
+  satisfying the three requirements, one event of conditional
+  probability at least $\pi>0$ gives, in all four changed
+  assignments for every admitted filling, working windows
+  and agreement of the three arrays with original $l$.
+\end{proposition}
+
+\begin{proof}
+  In a single original let $y_i(u)$ denote the positions
+  of the witnesses $\pi_i$ for $i=A,j$. Put
+  $m_i=(vN-M_i)/B_r$ and let $c$ be the suffix cost of
+  $\pi_A$ from zero. Use the following normalized costs
+  also on other prefixes and suffixes of the same class.
+  \[
+    p_i(u)=\text{prefix cost of }\pi_i-m_i+c,\qquad
+    q_i(u)=\text{suffix cost of }\pi_i-c.
+  \]
+  Thus $p_i+q_i=o(1)$ and $q_A(0)=0$. Connect the prefix
+  in class $J$ at zero to $\pi_i$ at $1/2$ and follow
+  $\pi_i$ thereafter. Since the two positions at zero
+  are at most $4/W_r$ apart, continuity of minimum costs
+  over this fixed duration gives
+  \[
+    0\le p_J(0)+q_i(0)+o(1)=q_i(0)-q_J(0)+o(1).
+  \]
+  Thus $q_j(0)=o(1)$ too. All these costs and positions
+  on $[-8,8]$ are bounded by the shell estimates.
+
+  \paragraph*{Why there is room for two lines.}
+  At $u=-2,-1/2$ the two positions are strictly ordered.
+  Connect each to the opposite witness at $u+1/8$ and
+  then follow that witness. By continuity the sum of the
+  two new nonnegative slacks is at most
+  \[
+    o(1)+\omega(y_j(u)-y_A(u))
+  \]
+  for a function $\omega$ tending to zero at zero. Both
+  paths visit the central window. Choose $D_0$ large enough
+  for the range bound of Proposition~\ref{P:mixture-shells}
+  on any such ordinary path of slack at most one visiting
+  $[-1,1]$ near time zero. Take $\xi\le1$ from the meeting
+  test at this $D_0$. If the sum were below $\xi$, the
+  new path in class $A$ would meet $\pi_A$ in
+  $[-1/4,-1/8]$ while following the disjoint $\pi_j$.
+  This gives a fixed separation $\delta>0$ at both times.
+
+  \paragraph*{Offsets that cancel the outside prices.}
+  Set $s_A=-1,s_j=1$. In assignment $(k,l)$ interpolate
+  the indicated sites affinely. Use both incoming classes
+  $i=A,j$ in each of the first two rows, with common
+  rounding. Superscripts refer to the original records.
+  \begin{equation}\label{E:mixture-routing}
+    \begin{array}{c|ccc}
+      \text{strip}&\text{from}&\text{to}&\text{offset}\\\hline
+      1&y_i^k(-2)&s_i&-p_i^k(-2)\\
+      2&s_i&y_i^l(-1/2)&p_i^l(-1/2)\\
+      3&y_A^l(1/2)&0&q_A^l(1/2)\\
+      4&0&y_A^k(2)&-q_A^k(2)
+    \end{array}
+  \end{equation}
+  Affinity preserves the separation. Positions, absolute
+  slopes and offsets have a bound $D_c\ge2$ depending only
+  on the shell control. Apply Proposition~\ref{P:mixture-tubes}
+  once for each $k$ in each outer strip and once for each
+  $l$ in each inner strip, with allowance $\eta'/8$.
+  Take $D>\max(D_c+3,2D_0+10)$. For each inner index the assignments share
+  the anchors of radius $D_c+1$ independently of the joint
+  exterior. The eight tests may overlap. The eight kernels
+  read disjoint independent common records and use independent
+  draws. Their density bounds multiply before selecting
+  successes. Given the records the lines are fixed, so the
+  conditional success bounds multiply too. All fillings see
+  the very same strip records. The kernels never need to
+  read the witnesses.
+
+  \paragraph*{Reading the four strips.}
+  Take $(k,l)=(1,2)$. Read from left to right in order
+  of increasing age $u$. Strip 1 takes both classes from
+  record 1 to their separate sites $-1$ and $1$. Strip 2
+  takes them to the two witnesses of record 2. Coming out
+  we need only a free suffix. Strip 3 takes the witness
+  of class $A$ in record 2 to site zero. Strip 4 takes
+  us back to the witness of class $A$ in record 1.
+
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink]
+    \fill[sea!10] (0,0) rectangle (2.1,2.7);
+    \fill[sea!10] (10.3,0) rectangle (12.4,2.7);
+    \fill[clay!10] (2.1,0) rectangle (4.2,2.7);
+    \fill[clay!10] (8.2,0) rectangle (10.3,2.7);
+    \foreach \x/\n/\t in {1.05/1/k,3.15/2/l,9.25/3/l,11.35/4/k}{
+    \node at (\x,3.07) {Strip $\n$};
+    \node at (\x,2.45) {Record $\t$};
+    }
+    \foreach \x/\t in {0/-2,2.1/-1,4.2/{-1/2},5.5/-h_1,
+    6.9/h_1,8.2/{1/2},10.3/1,12.4/2}{
+    \draw[ink!45] (\x,0) -- (\x,-.1);
+    \node[below] at (\x,-.1) {$\t$};
+    }
+    \draw[ink!45] (0,0) -- (12.4,0);
+    \draw[ink!45,dashed] (2.1,0) -- (2.1,2.12);
+    \draw[ink!45,dashed] (10.3,0) -- (10.3,2.12);
+    \draw[sea,thick] (0,1.6) -- (2.1,1.91) -- (4.2,1.52);
+    \draw[clay,thick] (0,.65) -- (2.1,.29) -- (4.2,.68);
+    \node[left] at (0,1.6) {$j$};
+    \node[left] at (0,.65) {$A$};
+    \fill (2.1,1.91) circle (1.5pt) node[below right,inner ysep=5pt] {$1$};
+    \fill (2.1,.29) circle (1.5pt) node[above right,inner ysep=5pt] {$-1$};
+    \foreach \x/\s in {5.5/-,6.9/+}{
+    \draw[line width=2pt] (\x,.9) -- (\x,1.3);
+    \node[above] at (\x,1.35) {$V_{\s}$};
+    }
+    \draw[clay,thick] (8.2,.6) -- (10.3,1.1) -- (12.4,1.46);
+    \node[left] at (8.2,.6) {$A$};
+    \fill (10.3,1.1) circle (1.5pt) node[above right,inner ysep=5pt] {$0$};
+  \end{tikzpicture}
+  \end{center}
+
+  The lines are the targets in~\eqref{E:mixture-routing}.
+  The drawing stretches the short times near zero. It
+  leaves the routes through the two windows open. At
+  $V_-$ we compare a separate list of prices for each
+  incoming class. At $V_+$ one list suffices. Changing
+  $k$ changes just the outer strips in this prescription,
+  changing $l$ just the inner ones. This gives all four
+  assignments from the same choices of lines.
+
+  Write $S_i$ for the common saving in strip $i$, the
+  same in both copies, and $S_*=\sum_{i=1}^4 S_i$.
+  Use threshold $H$ specified below and accuracy
+  $e_0<\delta/20$. In what follows errors tending to zero
+  are uniform, taking $n$ large at fixed $h_1,e_0$ and
+  then $h_1,e_0$ small. We work on the eight successes
+  and with any admitted filling.
+
+  \paragraph*{Reconstructing a path in the old middle.}
+  We turn a good path after the change into an ordinary
+  path in the old middle. The class matters here. Using the
+  wrong one costs $\xi$ in the comparison.
+
+  Take a changed path of class $J$ of cost
+  $V\le m_J^k-S_*+1$, allowing an option. We will obtain
+  in original $l$ an ordinary path of a class $i$, with
+  slack $b$ satisfying
+  \begin{equation}\label{E:mixture-wrong-class}
+    b+\xi\mathbf1_{\{i\ne J\}}
+    \le V-(m_J^k-S_*)+o(1).
+  \end{equation}
+  It agrees with the changed path on $[-3/8,-1/4]$ and
+  $[1/4,3/8]$. Its position at zero differs by $o(1)$
+  from the changed positions at both $-h_1$ and $h_1$.
+  The penalty for the wrong class will prevent us from
+  comparing a left prefix with a right one.
+
+  Compare with original $k$. Mark the two layers of
+  every used addition. Also mark changed operations in
+  $C_r$ as in Lemma~\ref{L:mixture-retention}, including
+  deleted letters. At a coincidence of an old and a
+  replacement time use one input and one output layer,
+  marking when the input belongs to either active set.
+  Keep the hypothetical option separate. Every marked
+  site is within $D+2$. With no mark the path is available
+  in original $k$, contrary to the second input requirement.
+
+  Through the first marked input and from the last marked
+  output the exterior pieces follow original $k$. Normalize
+  the prefix by subtracting $m_J^k-c^k$ and the suffix by
+  subtracting $c^k$. Complete the prefix to its witness
+  at time $3$, and the suffix from its witness at $-3$.
+  Use the option if already present on a retained piece
+  and an ordinary completion. Bounded connection costs,
+  the normalized witness bounds and the second requirement
+  bound both normalized exterior costs below by $-C_D$.
+
+  Let $F$ index the strips with used additions. In each
+  charge the entire piece from first used input to last
+  used output, of cost $b_i$. At most five other interior
+  portions remain. Each is a segment of a filled assignment
+  before additions, with cost at least $-C_D$ by
+  Proposition~\ref{P:mixture-shells}. An option decision
+  contributes at most $4(1+U)/B_r$ in absolute cost and
+  at most $5/W_r$ in motion including the translation.
+  Hence
+  \[
+    \sum_{i\notin F} S_i+\sum_{i\in F}(b_i+S_i)
+    \le 1+7C_D .
+  \]
+  Each used term exceeds $H$ or is at least $-D_c-1$ by
+  Proposition~\ref{P:mixture-tubes}. Take
+  $H>1+7C_D+4(D_c+1)$. Since $S_i\ge10H$, all strips
+  are used and all charged pieces pass the low cost test.
+  Each follows its line within $e_0$, reaches within $e_0$
+  of the time faces and costs at least its offset less
+  $S_i+e_0$.
+
+  \paragraph*{Keeping away from the vertical faces.}
+  The extreme marks are now in the outer strips. Repeat
+  the lower bounds for the exterior pieces and the three
+  joins with endpoint bound $D_c+1$ in place of $D+2$.
+  They are independent of $D,H,S_i$. Subtraction from the
+  total gives upper bounds as well. In particular the
+  middle piece $\tau$ from the last use in strip 2 to
+  the first use in strip 3 has bounded positions, bounded
+  absolute subcosts and vanishing motion on shrinking
+  intervals, independently of $D$. Choose $D$ at the
+  outset larger than four times this position bound plus
+  ten. We also take it large enough for the bounded
+  connections below and their supporting anchors. Their
+  bounds use only the shell control and the bounded ends.
+  The joins about $-1,1$ take time at most $2e_0$ and
+  therefore have vanishing motion and cost at least
+  $-o(1)$. The incoming line indices agree since their
+  positions at $-1$ are two units apart. Call the common
+  index $i$.
+
+  \paragraph*{Paying for the wrong class.}
+  In original $k$ connect the actual prefix to $\pi_i^k$
+  at $-3/2$. The time and position errors at $-2$ are
+  at most $e_0$ and $(1+D_c)e_0$. By continuity the
+  normalized completion costs at most $q_i^k(-2)+o(1)$.
+  For $i\ne J$, slack at most $\xi$ would give the
+  $D_0$ range by the central visit. This would force
+  a meeting with $\pi_J^k$ in $[-5/4,-1]$ while following
+  its disjoint companion. For $i=J$ use nonnegative slack.
+  Thus the normalized prefix costs at least
+  \[
+    p_i^k(-2)+\xi\mathbf1_{\{i\ne J\}}-o(1).
+  \]
+  Starting with witness $A$ at $3/2$ gives the exterior
+  suffix bound $q_A^k(2)-o(1)$, with no penalty.
+
+  In original $l$ use $\pi_i^l$ through $-1/2$ and
+  $\pi_A^l$ from $1/2$. Trim $\tau$ at those faces.
+  The discarded costs are at least $-o(1)$ and the site
+  errors vanish. Outside the hole this trimmed piece sees
+  exactly the clocks of $l$ by the $D/4$ bound. Correct
+  its ends by continuity on $[-1/2,-7/16]$ and $[7/16,1/2]$.
+  Discard the option and make an ordinary return in $l$
+  from the site at $-h_1$ to the same moving site at
+  $h_1$. By Proposition~\ref{P:mixture-shells} this costs
+  $o(1)$ with vanishing excursion. The piece removed had
+  vanishing motion and cost at least $-o(1)$, including any
+  translation. Rejoin the actual site at $1/8$ by continuity
+  on $[h_1,1/8]$. Hence both stated intervals of agreement
+  survive and the positions at the short return have the
+  claimed accuracy. The restored slack is at most
+  \[
+    p_i^l(-1/2)+C(\tau)+q_A^l(1/2)+o(1).
+  \]
+  In the lower estimate on $V-m_J^k+S_*$ the first and
+  last offsets of~\eqref{E:mixture-routing} cancel the
+  exterior prices. The remaining two offsets give exactly
+  the two witness terms above. This proves
+  \eqref{E:mixture-wrong-class}.
+
+  \paragraph*{Comparing the costs through one site.}
+  Prescribe the same moving lattice site $x$ at both
+  $\pm h_1$, $|x|\le w_0$. Use the class $J$ prefix of
+  $k$, its two incoming lines, the $J$ witness of $l$ on
+  the left and the $A$ witness of $l$ on the right. Finish
+  with the outgoing lines and free $A$ suffix of $k$.
+  In original $l$ move the two inner ends to $x$ by
+  continuity on $[-1/2,-h_1]$ and $[h_1,1/2]$. The old
+  ends are $o(1)$ from zero and the removed pieces cost
+  at least $-o(1)$. Join through the filling by a short
+  return. Since $q_J^l(0)=o(1)$ and $q_A^l(0)=0$, the
+  middle cost is at most
+  \[
+    -p_J^l(-1/2)-q_A^l(1/2)+\omega(|x|)+o(1)
+  \]
+  for a uniform modulus vanishing at zero. Cancel the
+  offsets again. The changed ordinary minimum through
+  these sites satisfies
+  \begin{equation}\label{E:mixture-through-site}
+    V_x\le m_J^k-S_*+\omega(|x|)+o(1).
+  \end{equation}
+
+  After the spatial bounds and $\xi$, take $w_0$ so small
+  that $\omega(w_0)<\xi/4$ both here and when moving the
+  class witness in the original record. Then take
+  $\xi'\le\xi$ for the diameter test at $w_0$. Take
+  $h_1,e_0$ small and $n$ large so the errors and $5L/B_r$
+  are small compared with $\xi',w_0$. Use $x=0$ and
+  \eqref{E:mixture-wrong-class} to locate the changed
+  ordinary minimum within $o(1)$ of $m_J^k-S_*$. Every
+  option at slack at most $5L/B_r$ now has right side in
+  \eqref{E:mixture-wrong-class} below $\xi'$. Thus $i=J$.
+  Compare the restored path with its witness at zero by
+  Proposition~\ref{P:mixture-frequent}. Its position is
+  within $w_0/10+4/W_r$ of zero. Consequently the changed
+  path visits both windows and stays inside $D/4$ between
+  them.
+
+  \paragraph*{From approximate costs to exact differences.}
+  Complete a changed minimum prefix to $x$ at $-h_1$
+  by its best continuation. Its cost is at most $V_x$.
+  Thus~\eqref{E:mixture-wrong-class} restores it in class
+  $J$ at slack below $\xi$. In original $l$ complete
+  a minimum prefix to any $x'$ in that window. Moving
+  the witness ends to $x'$ on $[-1/2,-h_1]$ and
+  $[-h_1,1/2]$ gives finiteness and slack below $\xi$.
+  The central visit gives the range bound for both paths.
+  By Proposition~\ref{P:mixture-frequent} they meet in
+  $[-3/8,-1/4]$, where the restored prefix is the actual
+  changed prefix. From the meeting to $-h_1$ both see
+  exactly the same marked clocks along the two paths.
+
+  Write $P_1,P_2$ for the two prefix arrays, changed and
+  original. At an ordinary meeting charge a decision to
+  the side traversing it. At an intermediate vertex keep
+  the entry payments and exchange the two exits with their
+  continuations. In all cases the total is preserved,
+  giving
+  \[
+    P_1(x')+P_2(x)\le P_1(x)+P_2(x').
+  \]
+  Reverse $x,x'$ to get equality. This proves a constant
+  difference in each class. For free suffixes use incoming
+  class $A$ and complete at $h_1$ in both records. A
+  meeting in $[1/4,3/8]$ permits interchange up to that
+  meeting, giving the same two inequalities. All three
+  arrays agree with original $l$, also on the diagonal.
+  The tests are measurable by finite search and exhaustion.
+  For reach after a finite replacement we can split at
+  all new arrivals and restore deleted arrivals by stays
+  for a bound on reach. This proves
+  Proposition~\ref{P:mixture-match}.
+\end{proof}

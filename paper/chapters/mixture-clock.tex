@@ -1,0 +1,647 @@
+\section{Can two snapshots tell the time?}\label{S:mixture-clock}
+
+Take a recording of the morning's drops. Erase a drop at
+nine and play the rest of the morning again. The heights
+at noon can change. Now add a drop at eight. We have to
+go back even further.
+
+Two clocks are running. Physical time orders the drops
+within the recording. Refresh time tells us when a drop
+enters or leaves the recording. At each refresh time the
+whole morning has its own table of passage scores.
+
+Suppose someone hands us two snapshots of the limiting
+table, without their dates. How far apart were they taken?
+One entry is a poor clock. But a table contains passages
+over many disjoint intervals. We shall measure the change
+on each of them and add the squares. The procedure works
+\emph{if the law of the limiting evolution is known}.
+We need the joint law of the tables at different refresh
+times. The law of a single table does not say how fast
+two readings draw apart.
+
+\paragraph*{Other ways to read a clock.}
+L\'evy's quadratic variation gives a model for the calculation.
+In the Wiener space process of
+Khoshnevisan~\cite[(1.2) and Section~7, (7.2)]{khoshnevisan:04:brownian}
+the difference of paths at lag $h$ is Brownian of variance
+rate $2(1-e^{-h/2})$. On $[0,1]$ the sum of squares of the
+increments over $n$ equal intervals has this mean and variance
+twice the square of the mean divided by $n$. Take dyadic $n$
+and invert the limiting value. For a pair of Brownian webs,
+Howitt and Warren (\href{https://arxiv.org/abs/math/0702542v1}{(2)
+and Theorem~9}) relate local time to time spent together
+and add coupling parameters under composition. Newman,
+Ravishankar and Schertzer
+(\href{https://arxiv.org/abs/0806.0158v2}{Theorem~6.2(a),(c)})
+identify the two-web law at a lag by stickiness. For a
+dynamical passage model converging at finitely many times
+to the Brownian web landscape see Ransford, Vet\H{o} and
+Vir\'ag (\href{https://arxiv.org/abs/2611.16599v1}{Theorem~2.12}).
+
+For Brownian last passage with Ornstein--Uhlenbeck updates,
+Bhatia (\href{https://arxiv.org/abs/2609.35124v1}{Theorem~1})
+constructs continuous, stationary, reversible subsequential
+evolutions with directed landscape marginals. We follow his
+argument in Section~2.1 for tightness. His moment estimate
+uses \href{https://arxiv.org/abs/2609.35103v1}{Theorem~5 of
+the companion paper}. In deposition we shall also account
+for single jumps between two readings.
+
+\subsection{Keeping a recording up to date}\label{S:mixture-refresh-time}
+
+Return to the rate-one clocks on the whole physical time
+line, with fresh marks and parameters in a fixed compact
+subset of~\eqref{E:mixture-interior}. Write $\nu(dz)$ here
+for intensity on anchors, physical times and marks.
+Use the thinning and replacement of Last, Peccati and Schulte
+(\href{https://arxiv.org/abs/1401.7568v1}{(3.1), (3.13)}).
+For births and deaths in continuum percolation see
+Bhattacharjee, Peccati and Yogeshwaran
+(\href{https://arxiv.org/abs/2407.13502v1}{Sections~1.2 and~3.1}).
+
+One point $z$ specifies the anchor, the physical time of the
+drop and its mark. Give it a birth time $r$ and a lifetime
+$l$ on the refresh clock. For instance, a drop at nine in
+the morning with $r=2$ and $l=3$ appears at nine in every
+recording read at $2\le\tau<5$. Take a Poisson process of
+triples $(z,r,l)$, $r\in\mathbb R$, $l>0$, of intensity
+\begin{equation}\label{E:mixture-lifetimes}
+  \nu(dz)\,\gamma_N\,dr\,\gamma_N e^{-\gamma_N l}\,dl,
+  \qquad \gamma_N=N^{-1/3}.
+\end{equation}
+At refresh time $\tau$ use the arrivals with $r\le\tau<r+l$.
+Take $h\ge0$. How many survive to $\tau+h$? Integrate first
+over lifetimes greater than $\tau+h-r$, then over births up
+to $\tau$. The factor multiplying $\nu$ is
+\[
+  \int_{-\infty}^\tau
+  \gamma_N e^{-\gamma_N(\tau+h-r)}\,dr=e^{-\gamma_N h}.
+\]
+At $h=0$ we get the full intensity $\nu$. At lag $h\ge0$
+the two recordings have common intensity $\rho\nu$ where
+\begin{equation}\label{E:mixture-lag}
+  \rho=e^{-h/N^{1/3}} .
+\end{equation}
+The two remaining sets have intensity $(1-\rho)\nu$ each.
+All three sets are independent by restriction of a Poisson
+process. Translating $r$ shifts the refresh clock. Reversing
+it takes the life interval with ends $r,r+l$ to one with
+ends $-r-l,-r$. Both operations preserve the intensity.
+The endpoint convention does not matter at deterministic
+times.
+
+This explains the choice of the rate $\gamma_N$. On a
+physical interval of length $N$ the parameter in
+\eqref{E:mixture-refresh} is $q=(1-\rho)N^{1/3}$. For
+every fixed lag $h$ it tends to $h$. Thus a lag of order
+one puts us at the transition scale of
+\eqref{E:mixture-report-scales} in
+Section~\ref{S:mixture-information}.
+
+Write $\mathcal K_N^\tau$ for the entries
+in~\eqref{E:mixture-field} at refresh time $\tau$.
+At $\tau\in N^{-8}\Z$ interpolate as there. Interpolate
+linearly between these refresh times and call the result
+$\widehat{\mathcal K}_N$. The power eight serves a
+different purpose from the third root in the rate.
+With a single change between readings we see every state
+at one end or the other. With two changes we could miss a
+state, for instance if a drop enters and leaves. We make
+the step short enough that two changes in the region of
+interest are unlikely in \emph{any} step.
+
+\begin{lemma}[Five coordinates]\label{L:mixture-refresh-time}
+  The interpolants are tight locally uniformly in
+  $(\tau,s,x,t,y)$ for $s<t$. On each compact subset the
+  largest difference from the actual entries at actual
+  sites and at all real times tends to zero in probability,
+  counting missing entries as infinite discrepancies.
+
+  Every subsequential limit $(K^\tau)_{\tau\in\mathbb R}$ is
+  continuous, stationary and reversible in refresh time,
+  with each marginal of law $\mathcal K$ in
+  Lemma~\ref{L:mixture-field}. The restrictions of this whole
+  process to physical time intervals of disjoint interiors
+  are independent. A restriction uses pairs of physical
+  times both in the interval, endpoints included.
+\end{lemma}
+
+Thus each physical interval gives us a whole process in
+refresh time. In the drawing in Section~\ref{S:mixture-reading}
+we shall read that process twice in each row. This is why
+we shall have independent \emph{pairs}.
+
+We need two estimates on a single entry. First move its
+ends on the same recording. Then keep its ends fixed and
+replace some of the drops. The proofs are in
+Sections~\ref{S:mixture-interval} and~\ref{S:mixture-removal},
+respectively.
+
+\begin{lemma}\label{L:mixture-mesh}
+  On a fixed bounded box of field arguments with durations
+  bounded below by a positive constant, at one refresh time
+  and with $1\le Y\le cN^\epsilon$ for some $\epsilon>0$,
+  except with probability $Ce^{-Y}$, all raw entries exist
+  and have absolute value at most $C(1+Y)^C$. On this event
+  for $N^{-1/2}\le\delta\le c_0$ the difference of entries
+  at arguments within $\delta$ in supremum distance is at most
+  \begin{equation}\label{E:mixture-mesh}
+    C\delta^{1/3}(1+Y+\log(1/\delta))^C .
+  \end{equation}
+  For one fixed pair of sites at physical duration $L\ge1$
+  with $(i-j)/L$ within a sufficiently small fixed distance
+  of $d$, let $F$ be the centred score cut off below at
+  $-b_0L$, before scaling. Under replacement of whole arrivals
+  with probability $p$, for $k\ge2$,
+  \begin{equation}\label{E:mixture-change}
+    \|F-F'\|_k\le C_k(1+\sqrt{pL}).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-refresh-time}]
+  \emph{Which entries have moments?}
+  A passage between different sites can be missing at finite
+  $N$. Its raw score is then $-\infty$. For the discrepancy
+  in the statement this counts as a failure. For moments we
+  need a finite variable. We either put zero at a missing
+  entry as in the interpolation or take the maximum of the
+  centred score and $-b_0 L$ before scaling, where $L$ is
+  the physical duration.
+
+  Enlarge the box slightly, still away from the time diagonal.
+  At any fixed argument both finite versions are bounded
+  in absolute value by $C(N+D_*)$ before division, where
+  $D_*$ is the search depth. Its $k$th norm is $O_k(N)$ by
+  the factorial tail. On the event of Lemma~\ref{L:mixture-mesh}
+  with $Y=cN^\epsilon$ all entries are present. After division
+  the cutoff is negative of order $N^{2/3}$. The absolute
+  value of the scaled score is at most $C(1+cN^\epsilon)^C$.
+  Take $\epsilon$ small enough that this is $o(N^{2/3})$.
+  The cutoff is then inactive. By Cauchy--Schwarz on the
+  exceptional event the difference of the two versions has
+  every fixed norm smaller than any power of $N^{-1}$.
+
+  Up to that level take the smallest positive integer $Y$
+  for which the good event occurs. If $Y=m\ge2$, then
+  the event failed at $m-1$. This has probability at most
+  $Ce^{-(m-1)}$. Thus any fixed power of $1+Y$ has bounded
+  expectation on success. If all the integers fail, use the
+  depth bound and Cauchy--Schwarz as above, with the failure
+  probability at the largest integer. This gives bounded
+  moments of all orders. For the change
+  of endpoints, absorb the logarithm in~\eqref{E:mixture-mesh}
+  using $\delta^{1/12}(1+\log(1/\delta))^C\le C'$.
+  The difference has $k$th norm at most $C_k\delta^{1/4}$
+  in the stated range.
+
+  \paragraph*{Interpolating the two times.}
+  First move both ends on one recording, then change the
+  recording at fixed ends. The estimate~\eqref{E:mixture-mesh}
+  stops at $N^{-1/2}$. The spacings for physical time and
+  space are smaller, $N^{-1}$ and $(\ell N^{2/3})^{-1}$
+  respectively.
+
+  Suppose the four scaled coordinates of the ends change
+  by at most $a$ each. Their interpolation corners are
+  within $a+CN^{-2/3}$. Averaging the bound at the corners
+  gives $C_k(a\vee N^{-1/2})^{1/4}$ for the $k$th norm.
+  For $N^{-1}\le a\le1$ both $a$ and $N^{-1/2}$ are at
+  most $\sqrt a$. This is where the exponent $1/4$
+  becomes $1/8$.
+
+  Below $N^{-1}$ use the slope. Adjacent corners differ
+  by $O_k(N^{-1/8})$ in norm. Dividing by the spacing
+  gives at most $C_k N^{7/8}$ for the norm of each slope.
+  In space take the slopes before averaging in time.
+  The bound holds even where successive meshes are offset.
+  Integrate along the four coordinates and use
+  $aN^{7/8}\le a^{1/8}$ for $a\le N^{-1}$.
+
+  Now keep the four coordinates fixed. Take two readings on
+  the refresh mesh a lag $h$ apart. Apply~\eqref{E:mixture-change}
+  with $L$ comparable to $N$ at each physical corner. The
+  velocity differs from $d$ by $O(N^{-1/3})$. Use the same
+  interpolation weights on both sides. By~\eqref{E:mixture-lag}
+  the erasure probability is $1-\rho\le h N^{-1/3}$.
+  In scaled units the difference has norm at most
+  \[
+    C_kN^{-1/3}(1+\sqrt{(1-\rho)N})
+    \le C'_k(N^{-1/3}+\sqrt h).
+  \]
+  At $h=N^{-8}$ the term $N^{-1/3}$ equals $h^{1/24}$.
+  Thus for mesh lags $N^{-8}\le h\le1$ the bound is
+  $C_k h^{1/24}$. For arbitrary times at least a mesh step
+  apart use the bracketing points, at distance at most $3h$.
+  Below one step integrate the slope, whose norm is at most
+  $C_k(N^{-8})^{1/24-1}$.
+
+  We can now use the smaller exponent $1/24$ in all five
+  coordinates. A dyadic grid of level $j$ in a fixed box
+  has $O(2^{5j})$ edges. Bound the $k$th power of the largest
+  increment by the sum of the $k$th powers. Its $k$th norm
+  is at most $C_k 2^{-j(1/24-5/k)}$. Choose $k>120$.
+  The sum of these bounds with weights $2^{\beta j}$ is
+  finite for $0<\beta<1/24-5/k$. Joining points to their successive
+  dyadic approximations proves a uniform modulus and tightness.
+
+  \paragraph*{A birth between readings.}
+  One search will bound what can happen in \emph{every}
+  recording over a refresh interval of length $A$. Take
+  all arrivals present at its start and all births during
+  the interval. The union has intensity $(1+\gamma_N A)\nu$.
+  Any path in any one recording can skip the extra arrivals
+  in this union.
+
+  All relevant physical times and output sites lie within
+  $[-HN,HN]$ for some fixed $H$. At each output site start
+  at physical time $HN$. By staying at that site back to
+  the desired end time we cover every choice of this time
+  with one search. Thus $O_H(N)$ outputs suffice. Reaching
+  an anchor beyond $[-MN,MN]$ requires at least
+  $(M-H)N/4-O(1)$ decisions. For $M$ large the sum of the
+  depth bounds $(CHN)^k/k!$ over these lengths and outputs
+  is exponentially small.
+
+  Within this box the mean number of arrivals visible at
+  a fixed refresh time is $O(N^2)$. Births and deaths
+  each occur at rate $\gamma_N$ times this mean. One change
+  within a step is harmless. To exclude a hidden intermediate
+  state we count pairs of changes. Take $\Delta=N^{-8}$.
+  In one refresh interval of length $\Delta$ the expected
+  number of changes
+  is $O(N^{5/3}\Delta)$. A pair of changes could come from
+  two different drops or from one short life. Pairs from
+  distinct triples have expected
+  number $O(N^{10/3}\Delta^2)$ by the factorial moment formula.
+  A new point dies within the same interval with conditional
+  probability at most $\gamma_N\Delta$, at additional cost
+  $O(N^{4/3}\Delta^2)$. Summing over $O(1/\Delta)$
+  intervals leaves $O((N^{10/3}+N^{4/3})\Delta)=o(1)$.
+  With probability tending to one each interval sees at
+  most one change in the box. Its two endpoint recordings
+  then cover every intermediate state.
+
+  At all mesh times apply~\eqref{E:mixture-mesh} with
+  $Y=C_1\log N$ and $\delta=N^{-1/2}$. A union bound succeeds
+  for large $C_1$. At actual sites the four-coordinate
+  interpolation error is $O(N^{-1/6}(1+\log N)^C)$.
+  The two bracketing interpolants differ by $o_{\mathbb P}(1)$
+  uniformly by the modulus. This proves the assertion about
+  the raw entries.
+  The suprema are measurable by exhaustion in finite boxes,
+  where only finitely many layers occur.
+
+  \paragraph*{What passes to the limit.}
+  Keep exact times and round sites on a fixed finite list.
+  Use either finite version from the beginning of the proof.
+  Along a convergent subsequence these entries converge
+  jointly, with all polynomial moments by the higher moment
+  bounds. Translation and reversal in refresh time preserve
+  their joint laws. A single snapshot has the limit in
+  Lemma~\ref{L:mixture-field}.
+
+  Use $(s,t]$ for physical time. A drop at a shared cut
+  belongs to the earlier interval. This convention concerns
+  the time of a drop within the recording. Its lifetime on
+  the refresh clock is $[r,r+l)$. However many refresh
+  times we read, passages within one physical interval use
+  only triples with physical time in that interval. Thus
+  intervals with disjoint interiors give independent lists.
+  Independence passes to the limit on finite lists, hence
+  on countable dense lists for the
+  continuous fields. This proves Lemma~\ref{L:mixture-refresh-time}.
+\end{proof}
+
+\subsection{Reading the elapsed time}\label{S:mixture-reading}
+
+Fix a limit from Lemma~\ref{L:mixture-refresh-time}. The
+input is two full tables, at refresh times $a$ and $b$.
+We want the absolute lag $|a-b|$. In each table divide
+the unit interval of physical time into $n=2^k$ equal
+parts. On each part prescribe both ends at scaled position
+zero. Write
+\begin{equation}\label{E:mixture-clock}
+  \begin{aligned}
+    X_j^\tau&=K^\tau(j/n,0;(j+1)/n,0),\qquad 0\le j<n,\\
+    V_n(a,b)&=\sum_{j=0}^{n-1}(X_j^a-X_j^b)^2,
+    &m_n(h)&=\E V_n(0,h).
+  \end{aligned}
+\end{equation}
+Here are the four pairs for $n=4$. Read along a row to
+form one summand. Read up the page to change the physical
+interval. The dots and squares mark the prescribed
+ends of passages. We have drawn no paths.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.06cm,font=\small,ink]
+  \node[above] at (.8,4.15) {Physical time};
+  \node[above] at (3.6,4.15) {Table at $a$};
+  \node[above] at (6.5,4.15) {Table at $b$};
+  \node[above] at (10,4.15) {In the sum};
+  \foreach \j in {0,2}{
+  \fill[sea!10] (1.55,\j) rectangle (11.6,{\j+1});
+  }
+  \draw[->] (1.28,-.12)--(1.28,4.18);
+  \foreach \j/\t in {0/0,1/{1/4},2/{1/2},3/{3/4},4/1}{
+  \draw (1.19,\j)--(1.36,\j);
+  \node[left] at (1.16,\j) {$\t$};
+  }
+  \foreach \j in {0,1,2,3}{
+  \draw[sea,very thick] (2.94,\j)--(2.94,{\j+1});
+  \draw[clay,very thick] (5.84,\j)--(5.84,{\j+1});
+  \node at (3.7,{\j+.5}) {$X_{\j}^{a}$};
+  \node at (6.6,{\j+.5}) {$X_{\j}^{b}$};
+  \draw[thin,densely dashed] (4.22,{\j+.5})--(5.7,{\j+.5});
+  \draw[->] (7.12,{\j+.5})--(8.18,{\j+.5});
+  \node at (10,{\j+.5}) {$(X_{\j}^{a}-X_{\j}^{b})^2$};
+  }
+  \foreach \j in {0,1,2,3,4}{
+  \fill[sea] (2.94,\j) circle (1.6pt);
+  \draw[clay,thick,fill=white] (5.78,{\j-.055}) rectangle (5.90,{\j+.055});
+  }
+\end{tikzpicture}
+\end{center}
+At finite $N$ the two passages in one row can use many
+of the same drops. In the limit different rows give
+independent pairs by
+Lemma~\ref{L:mixture-refresh-time}. Cutting one winning path
+into four would lose this argument. Its position at a cut
+could depend on drops on both sides.
+
+If the law of the limiting evolution is known, it gives
+us a new function $m_n$ for each subdivision. We must
+use the one for the $n$ at which we measured $V_n$.
+To read the clock we need two facts. The mean must
+rise fast enough to tell two lags apart, and
+the sum of squares must be close to its mean. We shall get
+the second fact even if we choose the two refresh times
+after seeing the tables.
+
+\begin{proposition}\label{P:mixture-clock}
+  For this limiting evolution and $0\le h_1<h_2\le n^{1/3}$,
+  \begin{equation}\label{E:mixture-invert}
+    c\le\frac{m_n(h_2)-m_n(h_1)}{h_2-h_1}\le C
+  \end{equation}
+  with constants uniform in $n$ and over the limits in the
+  prescribed compact set. Let $I_n$ invert $m_n$ on this
+  interval, clipping its argument to the range there.
+  Almost surely, for every finite $A>0$,
+  \begin{equation}\label{E:mixture-read}
+    \lim_{k\to\infty}\sup_{|a|,|b|\le A}
+    \left|I_{2^k}(V_{2^k}(a,b))-|a-b|\right|=0.
+  \end{equation}
+  Thus, if the law of the limiting evolution is known, two
+  full snapshots determine the absolute lag. Within one limit
+  the pair laws at distinct absolute lags are mutually singular.
+  Each is singular with respect to the law of two independent
+  snapshots.
+\end{proposition}
+
+\begin{proof}
+  \emph{One row at a time.}
+  Fix a row of duration $r=t-s>0$. We shall let $N$ grow
+  with $L=Nr$ before ever shortening the row. Only later
+  shall we set $r=1/n$ and let $n$ grow. Consider
+  $Z^\tau=K^\tau(s,x;t,y)$ with $|x-y|\le D_0 r^{2/3}$
+  for fixed $D_0$. Our rows have $x=y=0$. For $k\ge2$ we have
+  \begin{equation}\label{E:mixture-signal}
+    \|Z^\tau\|_k\le C_k r^{1/3},\qquad
+    \|Z^a-Z^b\|_k\le C_k\sqrt{r|a-b|}.
+  \end{equation}
+  Translate the output to zero. In~\eqref{E:mixture-offers}
+  take duration $L$, $b_0=1$ and a single offer of zero
+  at $(i-j,0)$, with $-\infty$ elsewhere. Indeed rounding
+  to the nearest sites gives
+  \[
+    |i-j-dL|\le\ell D_0 L^{2/3}+1 .
+  \]
+  This puts the offer within a fixed number of spatial
+  units at duration $L$. The cutoff on the centred score
+  is $-L$. Using $L$ as the large parameter in
+  Lemma~\ref{L:mixture-mesh} bounds the norm of the score
+  in units of $\sigma L^{1/3}$ as in the preceding proof.
+  In the table we divide by $\sigma N^{1/3}$ instead.
+  The ratio $L^{1/3}/N^{1/3}=r^{1/3}$ gives the first
+  bound. For the second use
+  \eqref{E:mixture-change} with $p=1-e^{-|a-b|/N^{1/3}}$.
+  The scaled bound is
+  $C_k(N^{-1/3}+\sqrt{r|a-b|})$. Pass to the limit at fixed
+  arguments, using moment convergence from the proof of
+  Lemma~\ref{L:mixture-refresh-time}.
+
+  \paragraph*{How the mean changes with the lag.}
+  In a single row stationarity gives
+  \[
+    \E(Z^0-Z^h)^2=2(C_Z(0)-C_Z(h)),\qquad
+    C_Z(h)=\operatorname{Cov}(Z^0,Z^h).
+  \]
+  Thus it is the decrease of the covariance that we need.
+  We claim
+  \begin{equation}\label{E:mixture-signal-cov}
+    \begin{aligned}
+      C_Z(h)&\asymp\frac{r^{2/3}}{1+hr^{1/3}},\\
+      C_Z(h_1)-C_Z(h_2)&\asymp
+      r\int_{h_1}^{h_2}\frac{dh}{(1+hr^{1/3})^2}
+      &&(0\le h_1<h_2).
+    \end{aligned}
+  \end{equation}
+  Let $C_N(\rho)$ denote covariance for the cutoff score in
+  physical units. Its argument is the fraction shared.
+  Thus $C_N(0)=0$ by independence. In $C_Z(0)$ the
+  argument is a lag, so zero means simultaneous readings,
+  with $\rho(0)=1$. For the derivative of $C_N$ we use
+  the bounds on $I_F$ in~\eqref{E:mixture-refresh} for the
+  single offer above. They give
+  $C_N'(\rho)\asymp L/(1+(1-\rho)L^{1/3})^2$.
+  The integral of the comparison function from zero to $\rho$
+  equals
+  \[
+    \frac{L\rho}{(1+L^{1/3})(1+(1-\rho)L^{1/3})}.
+  \]
+  Divide by $\sigma^2 N^{2/3}$, take~\eqref{E:mixture-lag}
+  and let $N$ increase. Since $L=Nr$,
+  $(1-\rho)L^{1/3}\to hr^{1/3}$. This gives the first line.
+
+  For two nearby lags the constants in separate bounds
+  could swallow the difference. Subtract \emph{before}
+  applying the estimates. Each derivative in $h$ brings
+  in $\rho'(h)=-\rho(h)N^{-1/3}$. Together with the factor
+  $N^{-2/3}$ from the two scores this gives $N^{-1}$.
+  The scaled covariance at $h_1$ minus that at $h_2$ is
+  \[
+    \int_{h_1}^{h_2}
+    \frac{\rho(h) C_N'(\rho(h))}{\sigma^2 N}\,dh
+    \asymp r\int_{h_1}^{h_2}
+    \frac{\rho(h)}{(1+(1-\rho(h))L^{1/3})^2}\,dh .
+  \]
+  On each fixed interval the integrand on the right converges
+  uniformly, including at zero. The left side converges by
+  the moment bounds. This proves~\eqref{E:mixture-signal-cov}.
+  Now $m_n(h)=2\sum_j(C_{X_j}(0)-C_{X_j}(h))$.
+  Each row has $r=1/n$. Until $h=n^{1/3}$ we have
+  $1\le 1+hr^{1/3}\le2$, so the comparison integrand
+  lies between $1/(4n)$ and $1/n$. Summing over $n$ rows
+  cancels the factor $1/n$. Integrating between the two
+  lags proves~\eqref{E:mixture-invert}.
+
+  \paragraph*{Every pair of observation times.}
+  There are two subdivisions. The $n$ physical intervals
+  give independent summands. For each such $n$ we shall
+  subdivide a square of refresh times to bound the error
+  for \emph{all} pairs at once. Fix an integer $A\ge1$.
+  For $z=(a,b)\in[-A,A]^2$ put
+  \[
+    D_j(z)=X_j^a-X_j^b,\qquad
+    Y_j(z)=D_j(z)^2-\E D_j(z)^2,\qquad
+    Z_n(z)=\sum_{j<n}Y_j(z).
+  \]
+  Thus $Z_n(z)=V_n(a,b)-m_n(|a-b|)$. The $Y_j$ are
+  independent as processes. A change from $z$ to $z'$
+  changes each reading in $D_j$ by at most
+  $C_k n^{-1/2}|z-z'|_\infty^{1/2}$ in $L^{2k}$ norm,
+  by~\eqref{E:mixture-signal}. To get $Y_j(z)-Y_j(z')$
+  take the product
+  \[
+    (D_j(z)-D_j(z'))(D_j(z)+D_j(z'))
+  \]
+  and subtract its expectation. For even $k\ge6$,
+  H\"older's inequality gives
+  \[
+    \begin{aligned}
+      \|D_j(z)\|_{2k}&\le C_{A,k} n^{-1/2},\\
+      \|Y_j(z)-Y_j(z')\|_k&\le C_{A,k} n^{-1}|z-z'|_\infty^{1/2}.
+    \end{aligned}
+  \]
+  Expand the $k$th moment of the sum of the centred
+  differences. An index appearing just once makes the
+  expectation zero by independence and centring. Thus at
+  most $k/2$ different indices occur in any surviving term.
+  There are at most $C_k n^{k/2}$ such terms. Bound each
+  by H\"older and take the $k$th root to get
+  \[
+    \|Z_n(z)-Z_n(z')\|_k\le C_{A,k} n^{-1/2}|z-z'|_\infty^{1/2}.
+  \]
+  At the lower left corner $a=b=-A$ the error is zero.
+  On the $l$th dyadic subdivision of the square there are
+  $O(2^{2l})$ edges. As in the five-coordinate estimate the
+  largest edge difference has $k$th norm at most
+  $C_{A,k}n^{-1/2}2^{-l(1/2-2/k)}$. Sum in $l$ to bound
+  the norm of the supremum by $C_{A,k}n^{-1/2}$. Now let
+  $n$ run through powers of two. The bounds are summable.
+  Thus almost surely the deviation
+  tends uniformly to zero, simultaneously for all integer $A$.
+
+  As soon as $n^{1/3}\ge2A$ the true lag is in range.
+  Clipping $V_n$ cannot increase its distance from the
+  true mean. By the lower bound in~\eqref{E:mixture-invert}
+  the inverse is $1/c$-Lipschitz. Therefore
+  \[
+    \left|I_n(V_n(a,b))-|a-b|\right|\le c^{-1}|Z_n(a,b)|,
+  \]
+  which gives~\eqref{E:mixture-read}.
+
+  \paragraph*{What the clock reads on independent tables.}
+  Take the upper limit of the clipped inverses as a Borel
+  function of the pair. Each finite lag gives full probability
+  to its own level set. For independent fields the mean of $V_n$
+  is twice the sum of the variances, of order $n^{1/3}$
+  by~\eqref{E:mixture-signal-cov}. Each row contributes
+  $O(n^{-4/3})$ to the variance by the fourth moment
+  in~\eqref{E:mixture-signal}. Independence over the physical
+  intervals gives $\Var V_n=O(n^{-1/3})$. The chance of
+  falling below half the mean is $O(1/n)$, summable on
+  dyadic $n$. Thus $V_n$ tends to infinity almost surely
+  along this sequence. Clipping does not put a fixed ceiling
+  on the reading. The upper end of the inverse is $n^{1/3}$.
+  For any fixed lag $h$ we eventually have $h<n^{1/3}$
+  and $V_n>Ch\ge m_n(h)$. Even after clipping the reading
+  then exceeds $h$. Hence the upper limit is infinite.
+  This proves Proposition~\ref{P:mixture-clock}.
+\end{proof}
+
+\subsection{Far apart}\label{S:mixture-far}
+
+For each finite lag the clock distinguishes a pair from
+two independent tables. What if we fix the observations
+first and then let the lag grow?
+
+\begin{proposition}\label{P:mixture-far}
+  Under the same hypotheses,
+  $\operatorname{Cov}(K^0(0,0;1,0),K^h(0,0;1,0))\asymp(1+h)^{-1}$
+  for $h\ge0$. Take finitely many fixed compact intervals of
+  refresh time and translate them so their mutual distances
+  tend to infinity. In their respective window coordinates
+  the restrictions converge jointly in law locally uniformly
+  to independent copies on those windows.
+\end{proposition}
+
+\begin{proof}
+  The first assertion is~\eqref{E:mixture-signal-cov}.
+  For two fixed arguments with readings $Z^a,W^b$ write
+  $h=|a-b|$. At finite $N$ condition on the arrivals common
+  to the two refresh times, keeping the same spatial origin
+  for both. The two remaining processes are independent.
+  Apply Cauchy--Schwarz to the two conditional means of the
+  cutoff readings. As in~\eqref{E:mixture-forecast-copy}, the
+  variance of either conditional mean is the covariance of
+  the same reading in two independent completions given
+  the common drops. Passing to the limit gives
+  \[
+    |\operatorname{Cov}(Z^a,W^b)|
+    \le\sqrt{C_Z(h)C_W(h)}\le C/(1+h).
+  \]
+
+  Small covariances between single entries do not by
+  themselves give independence of two lists. Here an extra
+  triple can only raise the readings. We shall use this
+  order with both choices of sign to bound the covariance
+  of two functions of the lists. To test two lists $X,Y$
+  use Poisson association
+  \cite[Theorem~1.4]{last.penrose:11:poisson} and the
+  argument of Newman~\cite[Remark~(12) after Theorem~1]{newman:80:normal}.
+  For bounded real functions $f,g$ with separate Lipschitz
+  constants $L_i,M_j$, put $U=\sum_i L_i X_i$ and
+  $V=\sum_j M_jY_j$. At finite $N$, inserting a triple
+  in~\eqref{E:mixture-lifetimes} cannot decrease any
+  cutoff reading since paths can stay at an extra arrival.
+  If the readings in $X$ increase by $\Delta_i$, the change
+  of $f$ in either direction is at most $\sum_i L_i\Delta_i$.
+  Hence $U+f(X)$ and $U-f(X)$ are increasing, and likewise
+  for $V\pm g(Y)$. Apply association first in finite boxes
+  and then by exhaustion, using the depth bounds for second
+  moments. With $f=f(X)$ and $g=g(Y)$, add the two inequalities
+  with matching signs to cancel the mixed terms,
+  \[
+    0\le\operatorname{Cov}(U+f,V+g)+\operatorname{Cov}(U-f,V-g)
+    =2\operatorname{Cov}(U,V)+2\operatorname{Cov}(f,g).
+  \]
+  Pairing opposite signs changes the last plus to a minus.
+  Passing to the limit gives
+  \[
+    |\operatorname{Cov}(f(X),g(Y))|
+    \le\sum_{i,j} L_i M_j\operatorname{Cov}(X_i,Y_j).
+  \]
+  Test each window on a fixed finite list by a Lipschitz
+  function bounded in absolute value by one. Separate the
+  last function from the product of the preceding functions.
+  In each coordinate the product keeps the Lipschitz bound
+  of the one factor using it, since the other factors are
+  bounded by one. Every cross covariance costs at most
+  $C/(1+G)$ where $G$ is the smallest gap between windows.
+  Iterate. The marginal laws are fixed by stationarity,
+  hence the joint laws are tight. In every limit the finite
+  lists in different windows are independent. Evaluations
+  on a countable dense set determine each continuous field.
+  This proves
+  Proposition~\ref{P:mixture-far}.
+\end{proof}
+
+How can the two snapshots become independent when we can
+still read the time between them? For a more distant pair
+we can always look at shorter physical intervals.
+The tests in~\eqref{E:mixture-clock} eventually leave every
+fixed compact set of positive durations. A test confined to
+one such compact set cannot follow them to the diagonal.
+We have used one law for the calibration throughout. We leave
+open whether all the limiting evolutions have the same law
+and whether the evolution is Markov.

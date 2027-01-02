@@ -1,0 +1,331 @@
+\section{A surface in moving coordinates}\label{S:mixture-travel}
+
+We know the orders of the two scales, and we can measure a
+second derivative in a finite experiment. The speed still
+has only one derivative. We find the next one by keeping the
+motion of an entire surface. This will also give the limiting
+law of the height. The proof has to allow an asymmetry. A
+preferred direction of travel may remain even after we
+subtract the velocity $d$.
+
+We follow the compactness argument of
+Sections~\ref{S:goe-lattice}--\ref{S:goe-compact}, with
+the two changes of ends in the proof of
+\cite[Lemma~19.5]{ballistic-kpz:26:draft}. For convergence
+in law we use Billingsley~\cite[Theorems~2.1, 2.7, 2.8, 3.1,
+3.2, 3.5 and~5.1]{billingsley:99:convergence} with the
+conventions of Section~\ref{S:goe-statement}.
+
+We scale height by $N^{1/3}$ and space by $N^{2/3}$ and let
+$K_N$ be the best payment between two points. In
+Lemma~\ref{L:mixture-travel-limit} we find a continuous limit
+$K$ along a subsequence, and in
+Lemma~\ref{L:mixture-travel-start} the limit of the surface
+from a given initial profile. We then prove two properties of
+$K$. By Lemma~\ref{L:mixture-travel-brownian} Brownian motion
+of variance rate $D_\infty$ is invariant, up to a constant
+height. By Lemma~\ref{L:mixture-travel-agree} we can replace
+$K$ near separated intervals by independent copies. We use
+these results first in Section~\ref{S:mixture-curvature}, to
+find the second derivative of the speed.
+
+Before the limit the price of a displacement is given by
+$\phi_*$. Its limit $\Psi$ lies between two multiples of
+$z^2$, but it could still be different for the two directions.
+We therefore keep $\Psi$ in~\eqref{E:mixture-travel-strip} and
+identify it later. We also need bounds for very short
+durations, where the scales do not change any more.
+Lemma~\ref{L:mixture-travel} gives them. To compare nearby
+ends we cut a short piece off a best path at each end and join
+again. For the surface we show that the best starting point
+stays in a bounded interval.
+
+In this section $K_N$ and $K$ are random functions and $h$ is
+a duration, not the spacing of heights. In
+Lemma~\ref{L:mixture-travel} the number $z$ gives the
+probability $Ce^{-z}$ of an exception, $E_h$ is the error in
+height and $a_h$ the error in space.
+In~\eqref{E:mixture-scaled-price} $z$ is a velocity.
+
+\subsection{A moving lattice and a cost of travel}\label{S:mixture-lattice}
+
+Let $N\to\infty$ through positive reals, allowing the law
+and $q$ to vary on the compact sets of
+Section~\ref{S:mixture-frame}. Use physical time or the
+interaction clock with positive mesh. In the latter case
+the mesh may tend to zero. Passing to a subsequence, take
+limits of the parameters and of $v,d,D,\Lambda_*$. Use a
+subscript $\infty$ for these limits.
+
+Use clocks extended to the whole time axis. In this section
+$h$ will denote a duration. To begin with, take units
+$N^{1/3},N^{2/3}$ in height and space. For $s<t$ put
+\begin{equation}\label{E:mixture-travel-field}
+  \begin{aligned}
+    x&=(i+dNs)/N^{2/3},\qquad y=(j+dNt)/N^{2/3},\\
+    K_N(s,x;t,y)&=N^{-1/3}
+    \{Q_{Ns,Nt}(i,j)+q(i-j)-vN(t-s)\}.
+  \end{aligned}
+\end{equation}
+Take the best payment in $(Ns,Nt]$, with $-\infty$ on an
+empty search. Thus $N^{2/3}(x-y)=i-j-dN(t-s)$.
+For $s<a<t$ the two copies of the moving lattice at $a$
+are identical. Hence without a rounding term
+\begin{equation}\label{E:mixture-join-same}
+  K_N(s,x;t,y)=\max_z\{K_N(s,x;a,z)+K_N(a,z;t,y)\}.
+\end{equation}
+To obtain continuous functions for extraction, use integer
+times on the original clock at both ends. For interpolation
+alone replace missing entries and entries of nonpositive
+duration by zero. Interpolate linearly in each spatial
+variable, then in each time variable at fixed spatial
+coordinates.
+
+By~\eqref{E:mixture-shift-rate} the dual $\phi_*$ in
+\eqref{E:mixture-affine} is comparable to the square near
+zero. Indeed the maximizer for a sufficiently small velocity
+is in the quadratic range of $\kappa_q$ by the secants at
+the ends of this range. Use the quadratic bounds there and
+the two supporting lines beyond the cutoff. Thus
+$\phi_*(z)\ge c\min(z^2,|z|)$ everywhere. Extract again
+so that locally uniformly
+\begin{equation}\label{E:mixture-scaled-price}
+  N^{2/3}\phi_*(N^{-1/3}z)\longrightarrow\Psi(z),
+  \qquad cz^2\le\Psi(z)\le Cz^2.
+\end{equation}
+On each compact interval secants to the ends of a larger
+one give uniform Lipschitz bounds. At this point $\Psi$
+could still be different on the two sides.
+
+\begin{lemma}\label{L:mixture-travel}
+  Fix a slab of length $T>0$ in the new time and $A\ge1$.
+  For $z\ge1$ and $h=t-s>0$ put
+  \[
+    h_N=h\vee N^{-1},\quad
+    L_h=z+C_{T,A}+\log(2+T/h_N),\quad
+    E_h=C h_N^{1/3}L_h^k,\quad a_h=C N^{-2/3}L_h^k .
+  \]
+  There is $N_0$ depending only on $T,A$ and the compact
+  sets such that for each $N\ge N_0$ and every $z\ge1$,
+  except with probability $Ce^{-z}$, simultaneously on the slab,
+  \begin{equation}\label{E:mixture-travel-upper}
+    K_N(s,x;t,y)\le E_h-c|x-y|\min(|x-y|/h,N^{1/3})
+    \quad\text{if }\min(|x|,|y|)\le A .
+  \end{equation}
+  For $|y|\le A$ there is a mesh input $x_0$ with
+  \begin{equation}\label{E:mixture-travel-lower}
+    |x_0-y|\le a_h,\qquad K_N(s,x_0;t,y)\ge-E_h .
+  \end{equation}
+  For each $x$ with $|x|\le A$ the same bound holds
+  from $x$ to some output. Both ordinary layers at a jump
+  are allowed.
+\end{lemma}
+
+\begin{proof}
+  In Proposition~\ref{P:mixture-prices} take the slab of
+  length $NT$ and centre zero in moving coordinates. Since
+  $B_l\asymp (1\vee l)^{1/3}$, the closer endpoint pays a
+  bounded spatial logarithm, and the cost divided by
+  $N^{1/3}$ has principal term
+  \[
+    hN^{2/3}\phi_*\big(N^{-1/3}(x-y)/h\big).
+  \]
+  The lower cost bound gives~\eqref{E:mixture-travel-upper}.
+  If $Nh\ge C L_h^{k_0}$, take $i$ nearest to $j+dNh$.
+  The displacement in sites is at most one and the upper
+  cost gives~\eqref{E:mixture-travel-lower}.
+
+  For shorter times let the path stay in its column, $i=j$.
+  In the moving frame the displacement is $|d|Nh$ sites.
+  Lemma~\ref{L:mixture-short} bounds
+  the cost by $C(Nh+z+\log(2+N))$ on the whole observation
+  box. Indeed there are $O_{T,A}(1+N)$ possible sites.
+  Since $\log(2+N)\le C_T+L_h+\log(2+Nh)$, we obtain the
+  assertion by increasing $k$. This use of a centred cost
+  keeps the constants bounded even at very high additive
+  rates. To start from a prescribed $i$ take $j$ nearest
+  to $i-dNh$ or stay, in the same two ranges. This proves
+  Lemma~\ref{L:mixture-travel}.
+\end{proof}
+
+\subsection{Replacing the two ends}\label{S:mixture-travel-ends}
+
+\begin{lemma}\label{L:mixture-travel-limit}
+  After further extraction the interpolated $K_N$ converge
+  in law locally uniformly on $s<t$ to a continuous $K$.
+  On every compact box there, the probability of even one
+  missing entry tends to zero and the largest error at actual
+  entries tends to zero in probability. The law of $K$ is
+  invariant under translations of space and time, with
+  independence on slabs with disjoint interiors. The analogue
+  of~\eqref{E:mixture-join-same} holds almost surely for every
+  fixed triple of times and all endpoints, with attained
+  maximum.
+
+  Let $h>0$, $0<\epsilon<1/4$, $z\ge1$. Prescribe an
+  interval of length $h^{2/3}$ at either end. Except with
+  probability $C_\epsilon e^{-z}$, for all pairs with that
+  end in the interval,
+  \begin{equation}\label{E:mixture-travel-strip}
+    \left|K(0,x;h,y)+h\Psi\left(\frac{x-y}h\right)\right|
+    \le\epsilon h\Psi\left(\frac{x-y}h\right)
+    +C_\epsilon h^{1/3}z^{k_\epsilon}.
+  \end{equation}
+  The constants $C_\epsilon,k_\epsilon$ are independent
+  of $h$ and of the prescribed interval.
+\end{lemma}
+
+\begin{proof}
+  Take endpoints in a bounded box, $t-s\ge\eta>0$.
+  Apply Proposition~\ref{P:mixture-prices} to the entire
+  time slab with sufficiently small fixed tolerance.
+  At fixed $z$ for all large $N$ both ends connect
+  simultaneously for all these choices. Their displacement
+  in sites is $O(W_{N(t-s)})$. Thus $|K_N|\le C(1+z)^k$,
+  with constants for the box.
+
+  Change each time by at most $\delta<\eta/12$ and each
+  position by at most $\delta^{2/3}$, using the new lattice
+  at the new times. From a maximizing path before the
+  changes cut off $2N\delta$ at each end. On the same
+  event Lemma~\ref{L:mixture-ordinary} bounds the absolute
+  costs and ranges in moving coordinates on those two pieces by
+  \[
+    C (N\delta)^{1/3}L_\delta^k,\qquad
+    C (N\delta)^{2/3}L_\delta^k .
+  \]
+  Take $N$ large at fixed $z,\eta,\delta$. Each new end
+  joins its cut in time between $N\delta$ and $3N\delta$
+  with the latter displacement bound. Its velocity is
+  therefore small. Pay the spatial logarithm at the new
+  end in~\eqref{E:mixture-budget}. The upper cost
+  in~\eqref{E:mixture-prices} is at most
+  $C(N\delta)^{1/3}L_\delta^{k'}$ since the dual is at
+  most quadratic near zero. Keep the common middle.
+  Reversing the comparison gives modulus
+  $C\delta^{1/3}L_\delta^{k'}$ in scaled height. If a cut
+  is at a jump, charge the jump on exactly one side.
+
+  Every interpolation corner satisfies these allowances
+  on a slightly larger box once $N$ is large. First let
+  $N$ increase, then let $\delta$ decrease to zero. This
+  proves tightness and the assertion on actual entries.
+  Exhaust the domain by compact boxes and extract a limit.
+  For independence first use actual entries on finite
+  lists, then density. To translate the limiting variables
+  by $b$ in time and $c$ in space, translate the record by
+  $Nb$ and by the integer nearest $N^{2/3}c-dNb$,
+  respectively. The integer rounding error tends to zero
+  in the scaled variables.
+
+  Apply Proposition~\ref{P:mixture-prices} on the slab
+  itself of duration $Nh$ with centre at the prescribed
+  interval, now with tolerance $\epsilon$. Test finite lists
+  of rounded pairs. The logarithmic allowance is bounded by
+  $Cz$ independently of $h$ and of the remote endpoint.
+  Both thresholds for the upper cost hold eventually
+  on every fixed list. By~\eqref{E:mixture-scaled-price}
+  and the closed set bound we have
+  \eqref{E:mixture-travel-strip} on the list. Increase the
+  lists to a dense set, then use continuity.
+
+  At three given times use the site nearest zero at the
+  middle time for a lower bound on the best sum. For all
+  outside endpoints in a fixed compact set simultaneously,
+  \eqref{E:mixture-travel-upper} bounds the contributions
+  from distant middle sites. With probability as close to
+  one as desired we can restrict all maxima to the same
+  compact interval. For $K$ use~\eqref{E:mixture-travel-strip}
+  on a finite cover of the outside endpoints. On that
+  interval the meshes become dense. Pass in
+  \eqref{E:mixture-join-same}, using joint convergence on
+  compact boxes. Let the restriction grow, then exhaust
+  the outside endpoints. This proves
+  Lemma~\ref{L:mixture-travel-limit}.
+\end{proof}
+
+\subsection{Starting with a surface}\label{S:mixture-travel-start}
+
+At $s=0$ use a profile $f_N$ on the present mesh. For this
+subsection the units still omit $\sigma,\ell$. Take the
+independence, convergence and growth assumptions of
+Proposition~\ref{P:mixture-profile} in these units. Later we
+can change both units by converging positive factors.
+
+\begin{lemma}\label{L:mixture-travel-start}
+  Along the same subsequence the surfaces
+  \[
+    U_N(h,y)=\max_x\{f_N(x)+K_N(0,x;h,y)\},\qquad U_N(0,y)=f_N(y)
+  \]
+  converge, after interpolation as in~\eqref{E:mixture-moving},
+  in law locally uniformly including time zero to the
+  analogous continuous evolution from $f$ with field $K$
+  independent of $f$. The actual-entry and moment assertions
+  of Proposition~\ref{P:mixture-profile} hold along this
+  subsequence.
+\end{lemma}
+
+\begin{proof}
+  Independence gives joint convergence of the initial
+  surface and the kernel. The limiting surface at time zero
+  has at most linear growth almost surely, by closedness for
+  each fixed growth constant. For the initial bound $A_N$,
+  any winner at distance $w=|x-y|$ with $|y|\le A$
+  satisfies on the event of Lemma~\ref{L:mixture-travel}
+  \begin{equation}\label{E:mixture-travel-distance}
+    cw\min(w/h,N^{1/3})
+    \le 2E_h+A_N\{2(1+A)+w+a_h\}.
+  \end{equation}
+  Compare with $x_0$ in~\eqref{E:mixture-travel-lower}.
+  At bounded $A_N,z$ this confines all winners to a
+  fixed compact set for large $N$. At times separated
+  from zero we can therefore pass under the maximum.
+  The same confinement holds in the limit throughout
+  each such slab. Indeed pass the upper estimate first
+  on finite lists, then by density, and use the continuous
+  value at zero input for the lower bound.
+
+  At fixed $z$ we have
+  \[
+    \sup_{h\le T}a_h\longrightarrow0,\qquad
+    \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+    \sup_{0<h\le\delta}E_h=0 .
+  \]
+  In~\eqref{E:mixture-travel-distance} this excludes every
+  fixed positive lower bound on $w$ near time zero.
+  The departure of $U_N(h,y)$ from $f_N(y)$ is bounded by
+  $E_h$ plus the modulus of $f_N$ on the enlarged compact
+  at distance $\max(w,a_h)$. Tightness of $f_N$ gives
+  continuity at zero in the limit, first through rational
+  times and then through all times. Interpolation corners
+  approach the actual point in both coordinates, including
+  in the first time interval. This proves the asserted
+  convergence and the vanishing interpolation error.
+
+  \paragraph*{Large initial values.}
+  Use the first successful integer $z$ in
+  Lemma~\ref{L:mixture-travel}. Its upper tail is exponential.
+  For the greatest spread depth $J_N$ over the observation
+  box we have
+  \[
+    \mathbb P(J_N\ge k)\le C_{A,T}(1+N)(24NT)^k/k!,
+    \qquad w\le(4J_N+|d|NT)/N^{2/3}.
+  \]
+  Indeed a word counted anywhere in the time interval
+  is counted in the full slab by allowing skips. Thus
+  $J_N/N$ has bounded moments of all orders. For
+  $A_N\le cN^{1/3}/2$, absorb the term $A_N w$ on the
+  linear part of~\eqref{E:mixture-travel-upper} and maximize
+  $A_Nw-cw^2/h$ on the other part. Otherwise use
+  \[
+    A_Nw\le(2/c) A_N^2(4J_N/N+|d|T).
+  \]
+  For a lower bound use~\eqref{E:mixture-travel-lower}
+  with $\sup_{h\le T}a_h\le C(1+z)^k$. This bounds the
+  absolute supremum of the surface on the box in each
+  fixed norm under the moment hypothesis. The same is
+  true for the largest $w$ by~\eqref{E:mixture-travel-distance}.
+  Using a higher order gives uniform integrability also
+  for the interpolation error. This proves
+  Lemma~\ref{L:mixture-travel-start}.
+\end{proof}

@@ -1,0 +1,129 @@
+\stopcontents
+\let\BookChapterContents\relax
+\chapter{Proofs for one pile and its copies}\label{S:mixture-estimates}
+\let\BookChapterContents\BookSectionList
+
+Take a column, trace its height back through the arrivals
+and mark the path on a sheet of paper. Lay a second sheet
+on top. We can start the two paths at different columns,
+change some of the pieces, or use a different starting
+surface. Hold the sheets up to the light. Where do the
+paths coincide?
+
+\readinghead{One pile, two columns}
+A square can cover both paths in one move. Even when they
+have always occupied different columns, this square may have
+given them the same choice of where to go next.
+Sections~\ref{S:mixture-frame}--\ref{S:mixture-implicit}
+give the height and distance estimates of Lemmas~\ref{L:mixture-units}
+and~\ref{L:mixture-approach}. For the line grown from the
+distant past in Lemma~\ref{L:mixture-lines} go to
+Section~\ref{S:mixture-trap-lines}.
+
+At this stage we know how to measure the width of the search.
+We still have to find its power of time. Start at
+Section~\ref{S:mixture-joins} for the price of a detour. Use
+it to bring two paths together in
+Sections~\ref{S:mixture-force}--\ref{S:mixture-four-records}.
+The last of these proves Lemma~\ref{L:mixture-exchange}.
+Return to Section~\ref{S:mixture-cube} for the power. Only then
+specialize the price in Section~\ref{S:mixture-ordinary}
+to get Lemma~\ref{L:mixture-cost}.
+
+\readinghead{One column, two piles}
+First follow the column as it moves.
+Sections~\ref{S:mixture-current}--\ref{S:mixture-one}
+give Lemma~\ref{L:mixture-interior}. To hide whole arrivals,
+read from Section~\ref{S:mixture-both} to
+Section~\ref{S:mixture-sharp}. The costs at the ends and
+inside a path give Lemma~\ref{L:mixture-mesh}. Moving a
+window of sites gives Lemma~\ref{L:mixture-windows},
+then Lemmas~\ref{L:mixture-refresh} and~\ref{L:mixture-weak-long}.
+
+Now keep the times and hide only the pieces.
+Sections~\ref{S:mixture-visit}--\ref{S:mixture-word}
+prove Lemma~\ref{L:mixture-plant}. To see two paths stay
+together in spite of the changes, go to Section~\ref{S:mixture-stable}.
+
+\readinghead{One record, two starting surfaces}
+Sections~\ref{S:mixture-queues}--\ref{S:mixture-point}
+prove Lemma~\ref{L:mixture-field}. Use both surfaces in the
+same record. In Section~\ref{S:mixture-separate} we turn
+this test around. If the two paths almost coincide on the
+scale of the search, how far apart can the two heights be?
+This completes Lemma~\ref{L:mixture-agreement}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink,
+  stage/.style={align=center,minimum width=4.04cm,
+  minimum height=1.12cm,inner sep=2pt}]
+  \node[font=\large\bfseries] at (0,2.96) {How the proofs fit together};
+  \node[text width=13.4cm,align=left] at (0,2.05)
+  {An arrow leads from the proof of a result to a proof that
+  uses it. Follow the first two rows round the corner. We
+  leave the last proof for the return to Section~\ref{S:mixture-joins}.};
+  \node[font=\normalsize\bfseries] at (0,1.03) {Why does the height scale grow as the cube root of time?};
+  \node[stage,fill=sea!10] (units) at (-4.84,0)
+  {\ref{S:mixture-frame}--\ref{S:mixture-implicit}\\Height and distance};
+  \node[stage,fill=sea!10] (price) at (0,0)
+  {\ref{S:mixture-joins}, first visit\\Price of a detour};
+  \node[stage,fill=sea!10] (exchange) at (4.84,0)
+  {\ref{S:mixture-force}--\ref{S:mixture-four-records}\\Exchange of clocks};
+  \node[stage,fill=clay!14] (walk) at (4.84,-1.86)
+  {\ref{S:mixture-two-tests}--\ref{S:mixture-gaussian}\\Gaussian walk};
+  \node[stage,fill=clay!14] (power) at (0,-1.86)
+  {\ref{S:mixture-cube}\\$B_t^3\asymp t$};
+  \node[stage,fill=sea!10] (cost) at (-4.84,-1.86)
+  {Last proof of \ref{S:mixture-ordinary}\\Cost at this scale};
+  \draw[->,thick] (units) -- (price);
+  \draw[->,thick] (price) -- (exchange);
+  \draw[->,thick] (exchange) -- (walk);
+  \draw[->,thick] (walk) -- (power);
+  \draw[->,thick] (power) -- (cost);
+  \node[font=\normalsize\bfseries] at (0,-3.24) {What becomes of one initial profile?};
+  \node[stage,fill=sea!10] (motion) at (-4.84,-4.26)
+  {\ref{S:mixture-current}--\ref{S:mixture-curvature}\\Moving column};
+  \node[stage,fill=sea!10] (profile) at (0,-4.26)
+  {\ref{S:mixture-one}\\Law of the profile};
+  \node[stage,fill=sea!10] (clocks) at (4.84,-4.26)
+  {\ref{S:mixture-both}\\Two clocks};
+  \draw[->,thick] (motion) -- (profile);
+  \draw[->,thick] (profile) -- (clocks);
+  \node[font=\normalsize\bfseries] at (0,-5.64) {How long do two paths spend together?};
+  \node[stage,fill=sea!10] (test) at (-4.84,-6.66)
+  {\ref{S:mixture-interval}--\ref{S:mixture-contenders}\\Tests for two paths};
+  \node[stage,fill=sea!10] (gaps) at (0,-6.66)
+  {\ref{S:mixture-gaps}\\Between meetings};
+  \node[stage,fill=sea!10] (window) at (4.84,-6.66)
+  {\ref{S:mixture-window-tests}--\ref{S:mixture-translate}\\Moving a window};
+  \draw[->,thick] (test) -- (gaps);
+  \draw[->,thick] (gaps) -- (window);
+  \node[font=\normalsize\bfseries] at (0,-8.04) {Where can a change of mark matter?};
+  \node[stage,fill=sea!10] (tries) at (-4.84,-9.06)
+  {\ref{S:mixture-tries}\\A successful length};
+  \node[stage,fill=sea!10] (visit) at (0,-9.06)
+  {\ref{S:mixture-visit}\\A visit to the box};
+  \node[stage,fill=sea!10] (word) at (4.84,-9.06)
+  {\ref{S:mixture-word}\\Telling pieces apart};
+  \draw[->,thick] (tries) -- (visit);
+  \draw[->,thick] (visit) -- (word);
+  \node[font=\normalsize\bfseries] at (0,-10.44) {Which estimates still work when we hide only marks?};
+  \node[stage,fill=sea!10] (ends) at (-4.84,-11.46)
+  {\ref{S:mixture-interval}\\Moving the ends};
+  \node[stage,fill=sea!10] (close) at (0,-11.46)
+  {\ref{S:mixture-contenders}\\Two close paths};
+  \node[stage,fill=sea!10] (stable) at (4.84,-11.46)
+  {\ref{S:mixture-stable}\\Time together};
+  \draw[->,thick] (ends) -- (close);
+  \draw[->,thick] (close) -- (stable);
+  \node[font=\normalsize\bfseries] at (0,-12.84) {What can two starting surfaces tell us?};
+  \node[stage,fill=sea!10] (pair) at (-4.84,-13.86)
+  {\ref{S:mixture-queues}--\ref{S:mixture-joint-slice}\\Several inputs};
+  \node[stage,fill=sea!10] (field) at (0,-13.86)
+  {\ref{S:mixture-point}\\One common field};
+  \node[stage,fill=sea!10] (apart) at (4.84,-13.86)
+  {\ref{S:mixture-separate}\\Separation};
+  \draw[->,thick] (pair) -- (field);
+  \draw[->,thick] (field) -- (apart);
+\end{tikzpicture}
+\end{center}

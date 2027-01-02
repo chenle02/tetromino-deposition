@@ -1,0 +1,190 @@
+\section{A price for each direction}\label{S:mixture-joins}
+
+We start by aiming for a point in the moving frame. A good
+path can miss the point by a whole window of width $W_t$.
+Using up half the time to get closer leaves us the same
+problem on a smaller scale. We have to reduce the miss a
+little faster at each successive attempt, since the number
+of attempts can be arbitrarily large.
+
+We use the two directions in the connection argument of
+Lemmas~\ref{L:tt-join} and~\ref{L:tt-long-join}, following
+the path estimates of the draft directed by
+Stephens~\cite[Sections~17--19]{ballistic-kpz:26:draft}.
+For the dependence on direction see also
+\emph{Ballistic deposition and the directed
+landscape}~\cite[Sections~4, 6, 7, 11 and~13]{ballistic-landscape:26:draft}.
+
+The main result is Proposition~\ref{P:mixture-prices}. It
+bounds the least cost of a path from below for all pairs of
+sites. For velocities up to $q_*$ and trips that are not too
+short it also gives an upper bound. The two differ by a small
+fraction of the price of the direction and a fluctuation term.
+Lemma~\ref{L:mixture-ordinary} turns this into bounds on every
+portion of a nearly optimal path.
+Sections~\ref{S:mixture-force} to~\ref{S:mixture-four-records}
+build on these two results, and we use them again in
+Sections~\ref{S:mixture-travel} and~\ref{S:mixture-interval}.
+At the end we obtain Lemma~\ref{L:mixture-cost} for
+Section~\ref{S:mixture-law}. Only this last proof uses the
+power of time in Lemma~\ref{L:mixture-response}. That lemma
+depends on the exchange of clocks, and the exchange uses
+prices for a general scale $B_t$. Thus, there is no circle.
+
+The estimate has to hold at once for all pairs of sites and
+all cuts, also when the displacement is much larger than
+$W_t$. We first join two sites within one window. We use half
+of the remaining time at each stage and make a few more
+attempts at each new stage. For a larger displacement we
+change the slope until this displacement is typical, and use
+the first step there. We then cover all velocities, times and
+places by windows. The allowance $U$ pays for their number.
+Finally, we look at a short piece of a good path which moves
+much faster than the piece around it. Replacing the larger
+piece shows that the path would have paid too much for this
+change.
+
+We write $C_s(i,j)$ for a least cost, $p_*(w)$ for the change
+of slope that selects the velocity $w$ and $\Phi(s,z)$ for the
+price of a displacement $z$ in time $s$. The number $q_*$
+bounds the velocities for which we use the dual itself. We fix
+$r_0$, and with it $q_*$, before the tolerance $\epsilon$. The
+constant $C_\epsilon$ comes last. In the proof of
+Lemma~\ref{L:mixture-ordinary} we choose $A_0$, then the ratio
+$J$ of two successive lengths and then $\epsilon$.
+
+\subsection{Aiming within one window}\label{S:mixture-window-join}
+
+Write $C_s(i,j)$ for the least cost of a path between given
+ordinary layers, infinite if there is no such path.
+
+\begin{lemma}[One window]\label{L:mixture-window-join}
+  Use Lemma~\ref{L:mixture-free} and fix $D\ge2$. In a time
+  interval of length $Dt$, take any interval of $X$ coordinates
+  of length $D W_t$. For $Y\ge1$, $t\ge C_D Y^k$, except with
+  probability $C_D e^{-Y}$,
+  \begin{equation}\label{E:mixture-window-join}
+    |C_s(i,j)|\le C_D B_t Y^k
+  \end{equation}
+  for all pairs of ends in this box with $t/2\le s\le2t$.
+  The exponent $k$ can be fixed independently of $D$.
+\end{lemma}
+
+\begin{proof}
+  First take two deterministic ends separated by time $t$
+  with $|Z|\le D W_t$. We need only an upper bound for the
+  cost of some connection.
+
+  \paragraph*{A fresh choice at each step.}
+  Take $m$ successive intervals of length $l\ge t_0$
+  running backwards. At each step aim towards a fixed
+  target in the $X$ coordinate. Write $M_{\nu}$ for the
+  absolute miss at step $\nu$ divided by $W_l$. Given the
+  past choices, take the sign in~\eqref{E:mixture-frame-excursion}
+  so that the new signed miss is $M_{\nu}-Z_*$, with
+  $\E(Z_*\mid\text{past})\ge c$ and a uniform exponential
+  moment of $|Z_*|$. For a small $\theta>0$,
+  \[
+    \E(e^{\theta M_{\nu+1}}\mid\text{past})
+    \le e^{\theta M_{\nu}}(1-c\theta/2)+C .
+  \]
+  Indeed bound the exponential of an absolute value by
+  the sum of the two exponentials, expanding the first
+  to order one. Iteration gives
+  \begin{equation}\label{E:mixture-miss}
+    \E e^{\theta M_m}\le C+e^{-c'm+\theta M_0},\qquad
+    \mathbb P\left\{\sum_{\nu=1}^m C(\pi_{\nu})>C m B_l\right\}
+    \le Ce^{-cm}.
+  \end{equation}
+  For the second assertion multiply the conditional
+  moment bounds for the positive costs. Freshness of
+  each interval justifies both calculations, also when
+  the new starting site depends on the old choices.
+
+  \paragraph*{Half the remaining time.}
+  At stage $j\ge0$ put $H=2^{-j}t$ and choose
+  \[
+    m=\lceil A_D(Y+j)^p\rceil,\qquad
+    2\alpha_0 p>1,\qquad l=H/(2m).
+  \]
+  Start within $D W_H$ and aim for the final input. While
+  $l\ge t_0$ use~\eqref{E:mixture-miss} in the first half
+  of the remaining time. The initial miss in the units
+  there is at most $C_D m^{2\beta_0}=o(m)$, and the next
+  allowance $D W_{H/2}/W_l$ is at least $cD m^{2\alpha_0}$.
+  Thus both the miss and cost tests succeed except with
+  probability $C e^{-2(Y+j)}$ for $A_D$ large. The costs
+  up to the last such stage sum to at most
+  \[
+    C_D B_t\sum_{j\ge0}2^{-j\alpha_0}(Y+j)^p
+    \le C_D' B_tY^p .
+  \]
+  At the first failed duration test $H\asymp_D(Y+j)^p$
+  by the preceding test and the bounded ratios of the
+  successive $m$'s. Require the first test to pass by
+  increasing the lower bound on $t$. For large $A_D$ we
+  have $D W_H\le\eta H$ with $\eta$ as in
+  Lemma~\ref{L:mixture-short}. Complete the connection
+  using that lemma, at cost $O(H)$ except with probability
+  $Ce^{-2(Y+j)}$. Since $j\le C\log(2+t)$, this last
+  cost also fits the displayed bound after changing $C_D'$,
+  since $(1+\log(2+t))^p\le C B_t$.
+  Success with the auxiliary coins implies existence on
+  the clock record. This proves the fixed-pair assertion.
+
+  \paragraph*{Making the choices simultaneous.}
+  Use meshes $r_j=(t/32)8^{-j}$ in time and $W_{r_j}$
+  in the $X$ coordinate, up to the last $j$ with
+  $r_j\ge A_D'(Y+j)^{p'}$. Take $p'$ large enough for
+  all the fixed-pair tests below and increase the time
+  threshold accordingly. Round each time inwards by
+  between $r_j$ and $2r_j$ to a mesh time, and take the
+  physical site nearest the rounded position at that time.
+  The middle link has duration in $[3t/8,2t]$ with
+  displacement at most $C_D W_t$. On either side each link
+  between meshes has duration comparable to $r_j$ and
+  displacement bounded by $C W_{r_j}$. By
+  \eqref{E:mixture-frame-powers} there are at most
+  $C_D e^{Cj}$ pairs at level $j$. Apply the fixed-pair
+  assertion at parameter $C'(Y+j)$ and sum the costs as
+  above.
+
+  On a last face of length in $[r_j,2r_j]$ the physical
+  column can move by order $r_j$ even when the moving
+  coordinate barely changes. Move the variable time
+  inwards to a finer grid of spacing $\delta r_j$ by
+  staying at that column. The cost of this stay is bounded
+  by~\eqref{E:mixture-short-price}, including the additive
+  noise on the interaction clock. Choose $\delta<1/4$ with
+  $\delta|d|\le\eta/4$. The remaining displacement in
+  the moving frame is bounded by
+  $C W_{r_j}+\eta r_j/4\le\eta r_j$. For these fixed
+  times test every relevant integer site by
+  Lemma~\ref{L:mixture-short}. The number of tests is
+  polynomial in $t$, and at this last level
+  \[
+    r_j\asymp_D(Y+j)^{p'},\qquad
+    \log(2+t)\le C_D(1+j+\log(Y+j)).
+  \]
+  Thus the last two connections, including the stays on
+  either layer, cost at most $C_D r_j$ except with total
+  probability $C_D e^{-Y}$. This again fits the bound.
+  We have proved the upper estimate in~\eqref{E:mixture-window-join}.
+
+  \paragraph*{A common final time.}
+  Choose a time $t$ beyond the right end of the box and
+  one site there near its moving centre. Every possible
+  output in the box can be joined to this site, at cost
+  at most $C_D B_tY^k$. Indeed cover the durations
+  $[t,(D+1)t]$ by finitely many dyadic ranges and apply
+  the upper estimate to enlarged boxes. Use the free
+  upper test~\eqref{E:mixture-frame-free} from the common
+  output for all earlier inputs. Subtracting the cost of
+  the added piece gives the lower estimate for the original
+  path. If a path violates the lower estimate, then its
+  extension costs too much or the extended path scores too
+  highly. We have used an independent extension of the time
+  record only to bound the failure probability of a test
+  on the original interval. This proves
+  Lemma~\ref{L:mixture-window-join}.
+\end{proof}

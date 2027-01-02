@@ -1,0 +1,36 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.282cm,y=.282cm,>=latex,ink]
+    \foreach \dx/\level/\what/\tip in {0/4/{A supported bar}/3.4,18/12/{One sticky cell}/11.6}{
+    \begin{scope}[xshift=\dx*.282cm]
+      \node[font=\small] at (1,13.9) {\strut\what};
+      \draw[semithick] (-2.2,-.08) -- (\tip+.8,-.08);
+      \drawpiece{ink}{0/0,0/1,0/2,0/3,0/4,0/5,0/6,0/7,0/8,0/9,0/10,0/11}
+      \foreach \h in {4,8}{
+      \draw[white,line width=2pt] (0,\h-.03) -- (.94,\h-.03);
+      }
+      \foreach \h in {0,4,8}{
+      \draw[ink,thin] (-.23,\h+.1) -- (-.6,\h+.1)
+      -- (-.6,\h+3.84) -- (-.23,\h+3.84);
+      }
+      \node[below,font=\small] at (.47,-.14) {$0$};
+      \node[below,font=\small] at (1.47,-.14) {$1$};
+      \draw[densely dotted] (2.06,\level-.06) -- (\tip+.4,\level-.06);
+      \draw[<->] (\tip,0) -- node[right,font=\small] {$\level$} (\tip,\level-.06);
+    \end{scope}
+    }
+    \drawpiece{clay}{1/0,1/1,1/2,1/3}
+    \drawpiece{sea}{19/11}
+    \node[white,font=\footnotesize,inner sep=0pt] at (19.47,11.47) {$\ast$};
+    \foreach \y in {0,...,10}{
+    \draw[sea!50,thin] (19.04,\y+.04) rectangle ++(.86,.86);
+    }
+    \node[sea,right,align=left,font=\small] at (21.5,5.47) {Eleven\\empty cells};
+    \draw[sea,->] (21.38,5.47) -- (19.59,5.47);
+  \end{tikzpicture}
+  \caption[The fourth drop]{Three upright bars stand in column~$0$.
+    The fourth piece lands in column~$1$. A bar needs support from
+    below. A sticky cell catches on the side of the top cell.
+    The vertical arrows give the heights in column~$1$.}
+  \label{F:mixture-fourth}
+\end{figure}

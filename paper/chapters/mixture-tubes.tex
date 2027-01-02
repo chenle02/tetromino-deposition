@@ -1,0 +1,312 @@
+\section{Two paths of prescribed cost}\label{S:mixture-tubes}
+
+We want a path that follows a given line and saves a given
+amount. Suppose we can make a modest saving on a short piece
+of the line or a much larger one. If we are ahead of the
+prescribed saving we use the smaller one on the next piece.
+This keeps the error down to the size of one instalment.
+A path that picks out only the most favourable pieces might
+do still better. We have to rule this out even when it can
+change from one line to another in a single panel.
+
+We use the constructions of Proposition~\ref{P:tt-lines}
+and Lemmas~\ref{L:sh-d2} and~\ref{L:sh-d3}. The comparison
+with prescribed lines follows the Stephens
+draft~\cite[Sections~29--30]{ballistic-kpz:26:draft} and
+Armstrong~\cite[Sections~27 and~29]{armstrong:26:fluctuations}.
+The choice of lines can depend on much more than the clocks
+that we have permission to change.
+
+The result is Proposition~\ref{P:mixture-tubes}, used in
+Section~\ref{S:mixture-four-records}. We add arrivals in a
+strip so that a path can follow each given line at cost close
+to $-S+\omega_i$. Any path that uses an addition and costs at
+most $-S+H$ has to follow one of the lines from beginning to
+end. The law of the additions is chosen before the lines are
+known.
+
+We divide the strip into panels. In each panel we prepare two
+sizes of saving in every box. Along a line we use the smaller
+one when we are ahead of the prescribed saving and the larger
+one when we are behind. This proves the first conclusion.
+Since we do not know the lines, we choose the boxes and their
+levels at random. The number of choices is bounded, so that
+the right one has probability bounded below. For the second
+conclusion take a path that leaves a line between two
+additions. If the gap is long it loses the savings of many
+panels. If it is short the path has to travel far in a short
+time. In both cases the total cost exceeds $-S+H$.
+
+The letters are as follows. There are $K$ panels of duration
+$s$, and $W=W_s$. An ordinary connection inside a panel costs
+at most $L_KB_s$, where $L_K$ is a power of $\log(2K)$. A
+return at level $i=1,2$ saves at least $H_iB_s$ and is made of
+$N_i$ short returns. With one box changed, no path through its
+panel between points of the box saves more than $R_iB_s$,
+except with small probability. We choose $K$ large first, with
+$H_1$, $R_1$, $H_2$ and $R_2$ in this order, and then $r$
+large. The number $H$ without an index is the one in the
+proposition.
+
+\begin{proposition}\label{P:mixture-tubes}
+  Use units $r,W_r,B_r$ on a time strip of length
+  $\alpha=1$ or $1/2$. Take up to four records on the strip,
+  each with the original law, sharing the marked clocks on
+  $|x|\le D+1$ independently of their joint exterior.
+  Fix $D\ge2$, $0<\delta<1$, $H>D+1$, $0<e<\delta/20$
+  and $\eta'>0$. There is a random addition on the common
+  clocks alone with bounded output density on the joint
+  law. There is a test on the records of probability at
+  least $1-\eta'$ and a deterministic $10H\le S\le C$.
+
+  Prescribe one or two affine lines $f_i$, separated by at
+  least $\delta$ throughout if two, and offsets $\omega_i$.
+  Positions, absolute slopes and absolute offsets are bounded
+  by $D$. On every passing input, with conditional probability
+  bounded below, in all records together the following hold.
+  \begin{enumerate}
+    \item Each line admits a crossing between its rounded
+      ends within distance $e$ of it at cost at most
+      $-S+\omega_i+e$.
+    \item Every segment in the strip using an addition and
+      costing at most $-S+H$ starts within $e$ of the initial
+      time and ends within $e$ of the final time. It stays
+      within $e$ of one line $i$ and costs at least
+      $-S+\omega_i-e$.
+  \end{enumerate}
+  The test, kernel and $S$ are chosen before the lines and
+  offsets. The successful outcomes may depend on them. The
+  bounds hold for all large $r$ with constants independent
+  of $r$. The value of $S$ may depend on $r$, the law
+  and the fixed parameters $\alpha,D,\delta,H,e,\eta'$.
+\end{proposition}
+
+\begin{proof}
+  Take a large integer $K$, then take $r$ large. Use
+  $K$ panels of duration $s=\alpha r/K$ in original time.
+  Write $W=W_s$. Let $D_{\rm box}$ be the confinement
+  factor in Proposition~\ref{P:mixture-force} at unit
+  gain and unit endpoint parameter. On the middle quarter
+  of each panel use centres spaced by $\lceil W\rceil$
+  up to distance $D W_r+2W$ and boxes of anchors of radius
+  $(D_{\rm box}+1)W$. Add four sites on either side for
+  tests on positions. These enlarged boxes are inside
+  the common region for large $K$, since
+  \[
+    \alpha/K\le W/W_r\le C K^{-2\alpha_0}.
+  \]
+  There are $O_D(K^2)$ boxes.
+
+  \paragraph*{Before the addition.}
+  With $L_K=C\log^C(2K)$ we require the following with
+  failure probability at most $\eta'/2$ in all records
+  together. In this proof until the final comparison costs
+  and distances in formulas are in original units.
+  \begin{enumerate}
+    \item Each site within $(2D+4)W$ of a centre at
+      panel start connects to every point of the enlarged
+      box, and from there to every such site at panel end.
+      Each part costs at most $L_K B_s$ and stays within
+      $L_K W$ of the centre.
+    \item In every run of $j$ panels, a segment with
+      displacement $x$ and one end within $(D+1)W_r$ costs
+      at least
+      \begin{equation}\label{E:mixture-panel-price}
+        c|x|/B_{js}-L_K B_{js}.
+      \end{equation}
+  \end{enumerate}
+  Apply Proposition~\ref{P:mixture-prices} with relative
+  error below $1/4$ and $Y=C_{\eta'}\log(2K)$.
+  The spatial logarithm is $O_D(\log(2K))$. For length
+  $l\le js$ use the lower power for $B$ to absorb
+  $B_l\log^k(2+js/(1\vee l))$ into $C B_{js}$,
+  taking $B_l$ constant below its threshold. For
+  $|x|\ge W_{js}$ use the linear lower bound of
+  \eqref{E:mixture-dual-growth} at duration $js$ and
+  monotonicity in duration. The error covers smaller
+  displacements and the bounded payment at duration zero.
+  For the connections the distance is $O_D(W)$ over time
+  comparable to $s$. The upper estimate and polynomial
+  dual bound give the cost. Split at a furthest visit
+  and use~\eqref{E:mixture-panel-price} for the range.
+
+  \paragraph*{Two sizes of a return.}
+  At level $i$ require a return at the centre during the
+  middle quarter within radius $D_{\rm box}W$, costing
+  at most $-H_i B_s$. Concatenate $N_i=\lceil4 H_i^2\rceil$
+  independent centre returns, each of duration $l=s/(4N_i)$.
+  In the moving frame the same integer position at the two
+  ends fits the unit windows of Proposition~\ref{P:mixture-force}.
+  Since
+  \[
+    N_i B_l\ge\tfrac12\sqrt{N_i} B_s\ge H_iB_s,
+  \]
+  the event has probability at least $\exp(-C H_i^2)$.
+  It reads only the common box and is increasing. Use
+  the conditioning by addition in the proof of
+  Lemma~\ref{L:mixture-add-route}. Its density bound on the
+  joint field is $\exp(C H_i^2)$ by independence from the
+  joint exterior. With just this box changed, the chance
+  of a segment between points of the enlarged box costing
+  less than $-R_iB_s$ in some record is at most
+  \[
+    C\exp(C H_i^2-c R_i^\gamma)
+  \]
+  for some $\gamma>0$, by Proposition~\ref{P:mixture-prices}
+  on that panel. Include segments leaving the box.
+
+  Take $H_1=(1+L_K)^2$, then $R_1\ge H_1$, $H_2=20R_1$,
+  then $R_2\ge H_2$, choosing $R_i$ bounded by fixed powers
+  of $\log(2K)$ so each failure probability is at most
+  $K^{-20}$. Draw the additions for all boxes and both
+  levels independently given the common clocks. Test each
+  change in the otherwise original records. The union bound
+  and Markov give conditional probability at least $1/2$
+  of joint success except on inputs of probability
+  $O_D(K^{-18})$. This and the first requirements specify
+  our input test.
+
+  \paragraph*{Following one line.}
+  Fix the successful draws and use the box nearest the
+  midpoint of the line in each panel. Round the line sites
+  with fixed ties. Let $U_j$ be the least cost in the tube
+  of scaled radius $\delta/10$ from the initial rounded
+  site to the rounded site after panel $j$ with the
+  additions chosen so far. Set
+  \[
+    U_0=0,\qquad S=4R_1 K B_s/B_r,\qquad
+    T_j=(-S+\omega) B_r j/K .
+  \]
+  In panel $j$ use level one if $U_{j-1}\le T_{j-1}$
+  and level two otherwise. The line moves at most
+  $D\alpha W_r/K\le D W$ per panel. Since $L_K W/W_r$
+  tends to zero, the joins to the chosen return stay
+  in the tube. At the selected level $i$ they give
+  \begin{equation}\label{E:mixture-tube-level}
+    -(R_i+C L_K)B_s\le U_j-U_{j-1}
+    \le -(H_i-2L_K)B_s .
+  \end{equation}
+
+  To check the lower bound, trace a minimizer back to its
+  last use of an addition in an earlier panel $h<j$. From
+  that output complete to the line at the end of panel $h$
+  at cost at most $L_K B_s$. Thus the prefix costs at least
+  $U_h-L_K B_s$. With no such use start at $h=0$.
+  In panel $j$ charge the full piece from the first added
+  input used through the last output used, if any, at cost
+  at least $-R_i B_s$. The remaining one or two portions
+  are ordinary because every active stay counts. For
+  $m=j-1-h$,~\eqref{E:mixture-panel-price} and the upper
+  bound just proved give
+  \[
+    \begin{aligned}
+      U_j&\ge U_h-(L_K+R_i+2L_K\sqrt{m+2})B_s,\\
+      U_h&\ge U_{j-1}+m H_1B_s/2 .
+    \end{aligned}
+  \]
+  Absorb the square root in the second gain and $C L_K B_s$.
+  This proves~\eqref{E:mixture-tube-level}.
+
+  The target saving per panel in units $B_s$ lies between
+  $3R_1$ and $5R_1$, since $B_r/(KB_s)\le1/\sqrt{\alpha K}$.
+  Level one saves between zero and $2R_1$, level two between
+  $10R_1$ and $2R_2$. The rule decreases the error until
+  the sign changes, when the new error is at most $2R_2$.
+  Thus $|U_j-T_j|\le2R_2 B_s$. Both lines can use this
+  prescription. Their tubes are disjoint, all supporting
+  anchors of a tube are common, and neither line's
+  additions affect the other tube.
+
+  \paragraph*{Making the change without knowing the lines.}
+  Draw uniformly a collection with at most two boxes per
+  panel, disjoint enlargements, and a level for each
+  selected box. Include the empty collection. The list
+  size is bounded in terms of $D,K$. For any fixed
+  selection the densities multiply by independence of the
+  disjoint common boxes and of the joint exterior. This
+  bounds the density of the uniform mixture as well, before
+  restricting to successful changes. Given a passing input,
+  for any fixed prescription the chance of obtaining the
+  required collection is at least half the reciprocal of
+  the list bound. All the tests are measurable by finite
+  search in the tubes, checking the affine boundaries at
+  both ends of each constant piece.
+
+  \paragraph*{Why the path cannot change lines.}
+  A long gap between uses of additions forfeits the saving
+  on many panels. A short gap gives little time to cross to
+  another line or even to leave a tube and come back.
+
+  Group successive uses of additions along any segment,
+  starting a new group when the line changes or the path
+  leaves its tube between uses. From the first input in
+  panel $a$ of a group to the last output in panel $b$
+  its cost is at least
+  \begin{equation}\label{E:mixture-group}
+    U_b-U_{a-1}-2L_K B_s
+    \ge (-S+\omega_i)B_r(b-a+1)/K-C R_2 B_s.
+  \end{equation}
+  Indeed join at both ends to compete for $U_b$. The two
+  joins omit the boundary decisions of the group, counting
+  one such decision only once if the two coincide. The same
+  test applies to any consecutive part of a group.
+
+  Between groups set $m=a_{\rm next}-b_{\rm prev}-1$,
+  possibly $-1$. Use $a_1-1$ and $K-b_{\rm last}$ at
+  the two outside gaps. The gap counts and group lengths
+  sum to $K$. Each gap is ordinary, has an end in an
+  enlarged box and fits in at most $\min(K,m+2)$ panels.
+  By~\eqref{E:mixture-panel-price} its adjusted cost satisfies
+  \[
+    G=C(\text{gap})+4R_1 m B_s
+    \ge (4R_1m-C L_K\sqrt{m+2})B_s .
+  \]
+  At the outside gaps this is at least $-C L_KB_s$.
+  If $m+2\ge K^{3/4}$ then $G/B_r$ grows without bound,
+  since $B_s/B_r\ge\sqrt{\alpha/K}$.
+
+  In a shorter internal gap each line moves by at most
+  $D K^{-1/4}$ in scaled units. Changing lines needs
+  displacement at least $\delta W_r/2$. Leaving and
+  returning to the same tube needs excursion at least
+  $\delta W_r/20$. Apply~\eqref{E:mixture-panel-price}
+  from the ends, splitting at the exit if needed. With
+  $l=(m+2)s$ this gives
+  \[
+    G\ge c\delta W_r/B_l-2L_K B_l-4R_1 B_s .
+  \]
+  Dividing by $B_r$ gives a first term at least
+  $c'\delta K^{\alpha_0/4}$ and errors tending to zero.
+  Thus every internal gap has diverging adjusted cost.
+
+  For $J$ groups the total is bounded below by
+  \[
+    -S B_r-J(D B_r+C R_2 B_s)+\sum G .
+  \]
+  The threshold $(-S+H)B_r$ forces just one group and
+  short outside gaps for large $K$, uniformly in $J\ge1$.
+  If those outside counts sum to $m$, the offset now
+  contributes $\omega_i B_r(1-m/K)$, with
+  $m/K=O(K^{-1/4})$. The remaining errors are
+  $O((L_K+R_2)B_s)=o_K(B_r)$. This proves the time and
+  lower cost assertions.
+
+  Split the group at any two consecutive uses and apply
+  \eqref{E:mixture-group} to both parts. With the outside
+  lower bounds this gives $G\le C_{D,H}B_r$ for the
+  intervening gap. The unsplit estimate does the same
+  for each outside gap. All gaps are therefore short
+  with ordinary cost at most $C'_{D,H}B_r$, even for
+  $m=-1$. By~\eqref{E:mixture-panel-price} each has
+  displacement $O((B_r+L_K B_l)B_l)=o_K(W_r)$.
+  Both ends are now within $(D+1)W_r$. Split at an
+  extreme visit for the same excursion bound. Since the
+  enlarged boxes approach the line and each jump is bounded
+  by four sites, the whole segment stays within $e$.
+
+  Finally $S\ge4R_1\sqrt{\alpha K}$. The optimizer for
+  $U_K$ beats the ordinary lower bound and must use an
+  addition. Its ends identify the line. Taking $K$ large
+  enough for all errors and $10H\le S\le4R_1K$, then
+  $r$ large, proves Proposition~\ref{P:mixture-tubes}.
+\end{proof}

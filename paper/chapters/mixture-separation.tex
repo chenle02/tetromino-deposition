@@ -1,0 +1,333 @@
+\section{Two distant columns cannot stay tied}\label{S:mixture-separation}
+
+Put any two large columns in the starting pile, adjusting
+their heights to give them equal chances of winning at zero.
+Could their scores stay within one cell of each other? If
+so a small change near the output might decide between two
+very different directions of growth.
+
+The two columns need not be the only contenders. Group
+the starting sites by direction. We shall separate the
+best score in one group from the best in the other, even
+if the pile has many peaks in each group. A direction
+here is the displacement \emph{back} from zero to the
+input, divided by $t$. We cut it off at the two ends
+of $K=[-\lambda,\lambda]$.
+
+Write $[d]_K$ for the projection of a real number on $K$
+and put
+\begin{equation}\label{E:mixture-sector}
+  M_I=\max_{x:\,[x/t]_K\in I}\{h(x)+Q_t(x,0)\},
+\end{equation}
+with value $-\infty$ if there is no available input.
+For instance the group containing $\lambda$ takes in
+all sites $x\ge\lambda t$. Only the sites from which a
+path reaches zero can contribute a finite score.
+
+\begin{proposition}\label{P:mixture-separation}
+  Fix nonempty closed intervals $I,J\subset K$ with
+  $\max I<\min J$. For the clocks of
+  Theorem~\ref{T:mixture-equilibria}, $t\ge2$ and $u\ge0$,
+  \begin{equation}\label{E:mixture-separation}
+    \sup_{h,z}\mathbb P\{M_I,M_J\text{ finite},\
+    |M_I-M_J-z|\le u\}
+    \le C(I,J)\frac{1+u}{\sqrt{\log t}} .
+  \end{equation}
+  The supremum allows all deterministic real heights at the
+  integer sites and all $z\in\mathbb R$. The constant can
+  depend on the law.
+\end{proposition}
+
+Take $z=0$ and $u=1$. The probability of two finite
+scores within one cell of each other tends to zero.
+The chance that their difference lies near $z$ stays
+small for every offset $z$ chosen before the drops.
+In this bound $u$ measures the tolerance in score.
+The factor $1/\sqrt{\log t}$ in the upper bound decreases
+slowly. At $t=e^{100}$ it is still $1/10$.
+
+For the KPZ equation modulo additive constants, Janjigian,
+Rassoul-Agha and Sepp\"al\"ainen~\cite[Theorem~3.29]{janjigian.rassoul-agha.ea:22:ergodicity}
+identify deterministic slopes at the two ends under an ergodic
+law. The possible exception to a Brownian law with drift has
+opposite nonzero slopes forming a V. Dunlap and
+Sorensen~\cite[Theorem~1.1, Corollary~1.2 and Theorem~1.6]{dunlap.sorensen:24:viscous}
+exclude such an equilibrium. For V-shaped starts in their
+theorem, limits along subsequences of the time averages
+are mixtures of the two Brownian laws.
+
+For the KPZ fixed point recentered at zero, Dunlap and
+Sorensen~\cite[Theorem~1.3]{dunlap.sorensen:25:invariant}
+classify the extremal invariant laws on continuous profiles
+bounded above by $\epsilon x^2+C_\epsilon$ for each
+$\epsilon>0$. They are two-sided Brownian motions of variance
+rate two and arbitrary drift. In excluding the V, they make
+two competing heights separate, using an explicit joint
+law~\cite[Section~4.2, Propositions~4.6 and~4.8]{dunlap.sorensen:25:invariant}.
+Here we can change the clocks on just one side of the pile.
+
+For planar first passage Bates and
+Chatterjee~\cite[Section~4, Part~2]{bates.chatterjee:20:fluctuation}
+use replacement probabilities of order
+$1/((s+1)\sqrt{\log n})$ at distance $s\le n$. They credit
+Chatterjee for the method and Pemantle and Peres for the
+lower bound with exponential weights in their Sections~2--3.
+For deposition on the line with an interval of neighbours,
+Penrose~\cite[arXiv version~1, Theorem~2.2, (2.13)]{penrose:08:growth}
+proves a logarithmic lower bound for the variance at one
+site. Here the estimate concerns a difference of two maxima.
+
+The proof gives a reason for the logarithm. At age $s$ the
+strip in which we add arrivals has order $s$ columns. To
+help a particular path we need to hit only one of them.
+A change in rate of order $1/s$ gives a sum of order $\log t$
+along the path and the same order for the integral of its
+square over the strip. Dividing the change by $\sqrt{\log t}$
+keeps the latter cost bounded.
+This allows about $\sqrt{\log t}$ levels of the rate.
+At each level but the last, if the paths are separated
+and both scores are finite, there is a fixed chance to
+raise the left score by at least one at the next level.
+For fixed $u$ only a
+bounded number of these successes can start with the
+difference within $u$ of $z$.
+
+\begin{proof}
+  Two lines will bound all the competing paths at once.
+  Fix
+  \[
+    \max I<d_-<d_*<d_+<\min J .
+  \]
+  The three directions are interior. We use the outer
+  two to locate paths. The middle one will tell us
+  where to change the rates.
+
+  Use starting lines of slopes $q(d_-)$ and $q(d_+)$ over the whole
+  time $t$. For each, every winning path to zero stays within
+  $\epsilon s$ of $d_\pm s$ at every age $\sqrt t\le s\le t$,
+  except on an event of probability at most $C\exp(-ct^\eta)$
+  with $\eta>0$. Indeed $g'(q(d_\pm))=d_\pm$.
+  Use~\eqref{E:mixture-line-direction}
+  with smaller tolerance at the integers from
+  $\lfloor\sqrt t\rfloor$ to $t$ and at $t$. Recall
+  that depth is the largest number of decisions along a path.
+  The depth of each intervening unit interval from all
+  $O(t)$ possible positions in a fixed linear range is less than
+  $\epsilon\sqrt t/16$ except with the same type of error,
+  by the factorial bound. Increase the range using the
+  depth over the whole duration. This controls the
+  position just before and just after each arrival
+  between two integer ages. The sum of the error bounds
+  still has
+  the stated form. For example each of the integer ages
+  costs at most $C\exp(-c t^{\eta_0/2})$ if $\eta_0$ is
+  the exponent for one age. There are at most $t+1$
+  such ages.
+
+  Take $\epsilon$ smaller than a third of the four gaps.
+  Every accessible input in $I$ lies strictly to the left of
+  the inputs winning for the first line. Indeed, at age
+  $t$ the first line's winners are to the right of
+  $(\max I)t$, and projecting an input velocity into
+  $I$ cannot bring it there from above $\max I$.
+
+  Take an optimal path from such an input in $I$ to
+  zero. Suppose at some age $s$ it lies farther right
+  than every winner of the first line. At age $t$ it
+  lies to the left of them. So it crosses each such
+  winner between ages $s$ and $t$.
+
+  Pick one of the winners and exchange the two parts
+  from a crossing to the common output as in
+  Section~\ref{S:mixture-directions}. Neither path can
+  improve for its own endpoints. Since the sum of the
+  payments is unchanged, the path from the line's input
+  is still a winner. At age $s$ it now occupies the
+  position of the path from $I$, which we supposed
+  farther right than every such winner. This is a
+  contradiction. For $J$ reverse the order and use the
+  other line.
+
+  Thus on a single event $E$ depending only on the record,
+  every pair of optimal paths from the two groups satisfies
+  \begin{equation}\label{E:mixture-separated-paths}
+    -C_1s\le x_I(s)\le(d_*-\delta)s
+    <(d_*+\delta)s\le x_J(s)\le C_1s
+    \qquad(\sqrt t\le s\le t)
+  \end{equation}
+  for some $\delta>0$. For the outer bounds use depth on
+  successive doubled intervals from $\sqrt t$ to $t$. We
+  take $C_1>\lambda+1$ and still have
+  $\mathbb P(E^c)\le C\exp(-ct^\eta)$.
+  No height of the starting pile entered this test.
+  In particular we have not had to count the possible
+  winners of the two maxima.
+
+  \paragraph*{Many possible rates at bounded cost.}
+  We shall vary the arrival rate through a list of levels.
+  The mean number of levels at which both scores are finite
+  and their difference is near $z$ will be small. To see
+  what this tells us about the original rate we compare
+  its law with the average over the list.
+  Let $\Lambda_0$ be the intensity of the marked arrivals.
+  For large $t$ put
+  \begin{equation}\label{E:mixture-rate}
+    A=\{(j,s):\sqrt t\le s\le t,\ -2C_1s\le j\le d_*s\},
+    \qquad f=\frac{\mathbf1_A}{s\sqrt{\log t}},
+    \qquad n=\lfloor\sqrt{\log t}\rfloor .
+  \end{equation}
+  The drawing shows a horizontal slice for each age
+  $s$ from $\sqrt t$ to $t$. The two shaded regions
+  show the allowed positions in~\eqref{E:mixture-separated-paths}.
+  The hatching marks the anchors in $A$.
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink]
+    \fill[sea!14] (-3.2,4)--(-.64,4)--(-.192,1.2)--(-.96,1.2)--cycle;
+    \fill[clay!22] (3.2,4)--(.64,4)--(.192,1.2)--(.96,1.2)--cycle;
+    \begin{scope}
+      \clip (-6.4,4)--(0,4)--(0,1.2)--(-1.92,1.2)--cycle;
+      \foreach \i in {-10.5,-10.29,...,-1.05}{
+      \draw[ink!38,thin] (\i,0)--++(4.3,4.3);
+      }
+    \end{scope}
+    \draw[sea,very thick] (-3.2,4)--(-.64,4)--(-.192,1.2)--(-.96,1.2)--cycle;
+    \draw[clay,very thick] (3.2,4)--(.64,4)--(.192,1.2)--(.96,1.2)--cycle;
+    \draw (-6.4,4)--(-1.92,1.2);
+    \draw[thick,dashed] (0,1.2)--(0,4) node[above] {$d_*s$};
+    \draw[ink!55] (-6.4,4)--(-3.2,4) (-.64,4)--(.64,4)
+    (-1.92,1.2)--(-.96,1.2) (-.192,1.2)--(.192,1.2);
+    \node[above] at (-6.4,4) {$-2C_1s$};
+    \node[above] at (-3.2,4) {$-C_1s$};
+    \node[above] at (3.2,4) {$C_1s$};
+    \node[fill=white,inner sep=1.5pt,align=center] at (-4.12,3.45) {Changed\\rates};
+    \node[fill=sea!14,inner sep=2pt] at (-1.55,3.25) {$x_I(s)$};
+    \node at (1.55,3.25) {$x_J(s)$};
+    \draw[->] (3.84,0)--(3.84,4.35) node[above] {Age};
+    \foreach \a/\b in {0/0,1.2/{\sqrt t},4/t}{
+    \draw (3.76,\a)--(3.92,\a) node[right] {$\b$};
+    }
+    \node at (0,.68) {Rates unchanged};
+    \fill (0,0) circle (1.7pt) node[below] {Output};
+  \end{tikzpicture}
+  \end{center}
+  Here $d_*=0$ for the drawing. Near the output, at
+  ages less than $\sqrt t$, we ask for no separation
+  and change no rate.
+
+  Counting anchors gives $\int f^2\,d\Lambda_0\le C$.
+  Indeed a slice contains at most $Cs$ anchors, each
+  with total rate one over all marks. Thus
+  \[
+    \int f^2\,d\Lambda_0
+    \le C\int_{\sqrt t}^t\frac{s\,ds}{s^2\log t}
+    =\frac C2 .
+  \]
+  Along a path with one anchor in $A$
+  at each such age the integral of $f$ is
+  $\int_{\sqrt t}^t ds/(s\sqrt{\log t})=\sqrt{\log t}/2$.
+  We shall use this second integral below. For a path
+  in the left region, an arrival anchored at its site
+  helps it whatever the mark.
+
+  For $-n\le k\le n$ let $\mathbb P_k$ have intensity
+  $e^{kf/n}\Lambda_0$. The intensity at level zero is
+  the original one. Couple the records increasingly
+  from $-n$ by adding independent Poisson differences.
+  We use levels on both sides of zero to pair $k$ with
+  $-k$. The linear term in the exponent then occurs
+  with opposite signs.
+  For any event $B$ concerning one record,
+  \begin{equation}\label{E:mixture-rate-average}
+    \frac1{2n+1}\sum_{k=-n}^n\mathbb P_k(B)
+    \ge c\,\mathbb P_0(B).
+  \end{equation}
+  Write $\omega$ for the record and also for the
+  counting measure putting one unit of mass at each
+  marked arrival. The Poisson count and conditional
+  density on the finite region $A$ give
+  \[
+    \frac{d\mathbb P_k}{d\mathbb P_0}(\omega)
+    =\exp\left\{\frac{k}{n}\int f\,d(\omega-\Lambda_0)
+    -\int(e^{kf/n}-1-kf/n)\,d\Lambda_0\right\}.
+  \]
+  The second integral is bounded by $C\int f^2\,d\Lambda_0$,
+  since $|kf/n|\le1$ for large $t$. Put
+  $Y=(k/n)\int f\,d(\omega-\Lambda_0)$. At the same
+  record the two likelihood ratios satisfy
+  \[
+    \frac{d\mathbb P_k}{d\mathbb P_0}\ge e^{-C}e^Y,
+    \qquad
+    \frac{d\mathbb P_{-k}}{d\mathbb P_0}\ge e^{-C}e^{-Y}.
+  \]
+  The average of $e^Y$ and $e^{-Y}$ is at least one.
+  Average in pairs and integrate over $B$. This
+  proves~\eqref{E:mixture-rate-average}, even when
+  $\mathbb P_0(B)$ is very small.
+
+  \paragraph*{One score can rise while the other stays fixed.}
+  Here $L_k,R_k$ denote the scores $M_I,M_J$ in the
+  coupled records. Both are nondecreasing since an old path
+  can stay at each insertion. At any level where $E$ holds
+  and $R_k$ is finite we have
+  \[
+    R_k=R_{-n}.
+  \]
+  Indeed an attaining path in $J$ sees none of the added
+  writers by~\eqref{E:mixture-separated-paths} once
+  $\delta\sqrt t>4$. In fact the added anchors lie to
+  the left of the path by at least $\delta s$, and the
+  width of a piece is at most four. The path is available
+  with exactly the same payment in the first record.
+  This gives $R_k\le R_{-n}$, the reverse inequality
+  being monotonicity. We need $E$ at level $k$ alone.
+
+  If also $L_k$ is finite and $k<n$, fix a winning path in
+  $I$ measurably from this record. The anchor at its site
+  is in $A$ throughout the indicated ages. Whatever the
+  mark, a new arrival at that anchor writes the site and
+  a stay pays at least one. Given the records through $k$,
+  the number of such arrivals at the next change of rate
+  is Poisson. Along the chosen path the increment of
+  the rate is
+  \[
+    e^{kf/n}(e^{f/n}-1)\ge e^{-1}f/n .
+  \]
+  The path was fixed before sampling this increment.
+  Thus the Poisson mean is at least
+  \[
+    \frac{e^{-1}}{n\sqrt{\log t}}
+    \int_{\sqrt t}^{t}\frac{ds}{s}\ge\frac1{2e}.
+  \]
+  Thus $L_{k+1}\ge L_k+1$ has conditional probability at
+  least $c_0>0$. We have used no condition on the next
+  record.
+
+  Take $B$ to be $E$ intersected with the event
+  in~\eqref{E:mixture-separation}. For each occurrence
+  at $k<n$ count one success if $L_{k+1}\ge L_k+1$.
+  For each $k$ the chance of an occurrence followed by
+  a success is at least $c_0\mathbb P_k(B)$. We can also
+  count the successes on a single realization of the
+  coupled records. All successes start with $L_k$ in the
+  same interval of length $2u$ about $R_{-n}+z$. After
+  one success at $k$ any later success at $j$ starts at
+  \[
+    L_j\ge L_{k+1}\ge L_k+1 .
+  \]
+  Thus at most $1+\lfloor 2u\rfloor$ successes fit in
+  this interval, even if some intermediate records fail
+  $E$. Taking expectations gives
+  \[
+    c_0\sum_{k=-n}^{n-1}\mathbb P_k(B)\le 1+\lfloor2u\rfloor .
+  \]
+  Charge one more for the last level. Divide by $2n+1$,
+  apply~\eqref{E:mixture-rate-average} and add
+  $\mathbb P_0(E^c)$. Since $n=\lfloor\sqrt{\log t}\rfloor$,
+  the resulting bound is
+  \[
+    \frac{C(1+u)}{2n+1}+C\exp(-ct^\eta)
+    \le C'\frac{1+u}{\sqrt{\log t}} .
+  \]
+  Enlarging the constant for bounded times proves
+  Proposition~\ref{P:mixture-separation}.
+\end{proof}

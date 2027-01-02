@@ -1,0 +1,221 @@
+\section{Two columns and a common ancestor}\label{S:mixture-tags}
+
+Follow two optimal paths backwards from nearby columns.
+If they often meet, a little extra room between their starting
+points can change the preferred path. We shall need this
+even when the original line is steep enough to make a change
+in position much more valuable than an extra piece.
+
+The proof for a fixed law can afford a loss depending on
+its smallest positive probability. To obtain a bound on
+a whole simplex of laws we keep this loss in the calculation.
+It will enter only a lower bound at very small changes of the
+slope. We remove it there by taking away a rare piece.
+
+The aim of this section is
+Lemma~\ref{L:mixture-four-physical}. For columns at distance
+$n$ it bounds the mean size $J_n$ of the difference of their
+scores from below. At a fixed law this is at least of order
+$\sqrt n$ up to a power of a logarithm, in the stated range of
+$n$. In Section~\ref{S:mixture-bend} we combine it with its
+companion at zero mesh, Lemma~\ref{L:mixture-four-brownian},
+to show that the height at one column has to fluctuate.
+Lemma~\ref{L:mixture-tags} on common ancestors and the
+coupling in Lemma~\ref{L:mixture-four-gaps} are used again in
+Section~\ref{S:mixture-look-earlier}.
+
+If we move two starting columns apart, the record in between
+offers new arrivals. They help only if the preferred path can
+reach them at the moment when the preference changes sides. A
+vacant site is not enough for this, since a piece needs an
+anchor and may cover several sites. We proceed in four steps.
+We first show that two nearby columns are likely to have a
+common ancestor by age $t/2$. Otherwise many columns would
+descend from one, and a small change of the record would lift
+them too far. We then open a gap of four sites. No piece is
+wider than four, and this keeps the moved anchors apart. At
+the first change of preference we ask for five extra arrivals
+between two old ones. Four of them lead across the gap and one
+earns a row. At the end we integrate over the price offered on
+the right and add the gains as the distance grows by four at a
+time.
+
+We write $L_t$ for the mean size of the fluctuation at one
+column and $b$ for the price of the right source. The letter
+$X_j$ now denotes a difference of two scores. It is no longer
+the moving coordinate of Section~\ref{S:mixture-frame}. With
+an anchor $z$ as its index, $J_z$ is the set of sites to which
+a piece at $z$ can send a path. In the proof on common
+ancestors we fix $K$ before the constant $c$
+in~\eqref{E:mixture-meet-range}. Neither depends on the
+smallest mass $\pi_*$, which stays visible in the physical
+bounds.
+
+\paragraph*{The two experiments.}
+Use either the physical clock with an interacting law or the
+zero mesh experiment with the interaction clock. Write
+$\pi_*$ for the smallest positive mass in the physical jar
+in the first experiment and in $\nu$ in the second. Use any
+slope $q$, and put
+\begin{equation}\label{E:mixture-two-columns}
+  \begin{aligned}
+    L_t&=\E|F_t^q(0)-\E F_t^q(0)|,\qquad
+    X_j=F_t^q(0)-F_t^q(j),\\
+    J_j&=\E|X_j|,\qquad U_j(b)=\E(X_j-b)_+ .
+  \end{aligned}
+\end{equation}
+At a spread choose the same maximizing parent for all the
+columns written, taking the leftmost in a tie. This defines
+a path from every output. Let $C_r(j)$ be the event that the
+paths from $0,j$ have joined by backward age $r$. After a
+meeting they have a common past.
+
+\begin{lemma}\label{L:mixture-tags}
+  At large $t$, $\mathbb P(C_{t/2}(j))\ge3/4$ for
+  \begin{equation}\label{E:mixture-meet-range}
+    1\le j\le c\pi_*^2 t/(1+L_t)^2 .
+  \end{equation}
+  For the physical experiment take $t\ge C\pi_*^{-2}$.
+  At zero mesh the factor $\pi_*^2$ can be dropped.
+\end{lemma}
+
+For the increase in the rate at sites that matter we follow
+Lemmas~\ref{L:jar-law}--\ref{L:jar-meeting} and the draft
+directed by Stephens~\cite[Section~6]{ballistic-kpz:26:draft}.
+The gain will come from an additional copy of a decision
+in one experiment, and from a small drift during a holding
+interval in the other.
+
+\begin{proof}
+  At the beginning of the last $s=t/2$ units of time give
+  the site zero a tag. A child inherits its parent's tag.
+  Parents are ordered, since the read interval extends the
+  written interval by at most one on either side. The tagged
+  set stays an interval and is finite by the forward reach.
+  Its expected size is one at each fixed time. Indeed sum
+  over possible ancestors of an output and use translation.
+  The same sum restricted to an output property invariant
+  under simultaneous translation, such as a bound on its
+  detrended height, gives the probability of that property
+  at zero. In particular for the final tagged mass $N$,
+  \[
+    \mathbb P(C_s(j)^c)=\E\min(j,N).
+  \]
+  Count the tagged sites whose translates by $j$ are untagged.
+
+  Choose an interval of detrended heights of length
+  $b_0=K(1+L_t)$ missed at a given site with probability
+  $\xi\le2/K$. Give each ordinary final tag weight
+  $\min(1,j/N)$ when $N>0$. The total weight is at most
+  $j$. Raise the tagged heights in a second experiment,
+  stopping at a likelihood of two. If a tagged height
+  rises by more than $b_0$, one of the two experiments
+  misses the interval there.
+
+  \paragraph*{Physical pieces.}
+  Put $\delta=16(1+b_0)/(s\pi_*)$. In the stated range
+  $\delta\le1$ by taking $c$ small and $K$ fixed first.
+  Add rate $\delta$ times the old rate exactly at the
+  anchor and type pairs that would take a tagged parent
+  in the second experiment, until stopping. Let $Z$ be
+  the stopped likelihood on the ordinary record. By
+  the calculation of Lemma~\ref{L:jar-law},
+  \[
+    Z\le4,\qquad \E Z=1,\qquad \E(Z-1)^2\le24\delta^2s .
+  \]
+  In fact the eligible rate is at most six per tagged
+  site. Each likelihood jump multiplies by $1+\delta$.
+  Before the stop the drift of its square is at most
+  $4\delta^2$ times the eligible rate. Use the unit expected
+  tagged mass in the ordinary experiment. Restrict first
+  to finite searches and then exhaust as in that lemma.
+  The stopping probability in the increased experiment is
+  at most $96\delta^2s$.
+
+  Keep every ordinary arrival in both experiments. For
+  each anchor and type run an independent clock of proposals
+  at $\delta$ times its ordinary rate. Just before a proposal,
+  ask which parent it would choose in the second pile. Add
+  the arrival to that pile alone if the parent carries a tag
+  and we have not stopped.
+
+  Couple using additional proposed points. Every untagged
+  site of the second experiment is untagged in the first
+  with identical height. Ordinary tagged sites stay tagged
+  in the second and heights can only rise. At a common point,
+  an untagged parent in the second experiment is unchanged,
+  and its rivals could only have risen. The tie convention
+  gives the same parent in the first. An extra point has
+  a tagged parent and admits paid stays.
+
+  Fix the ordinary record and follow a tagged path. Suppose
+  it waits at a site and then uses a piece. Match this move
+  with proposals of the same type at the same anchor during
+  the wait. The first such piece can take the path across
+  early. How do we know it would take a tagged parent?
+
+  To each decision on an ordinary tagged trajectory assign
+  the time since the preceding decision, starting at the
+  beginning of this last slab. The input stayed fixed in
+  height during that time. Its rivals could only rise.
+  Thus a proposal of the same type and anchor would already
+  have chosen that input in the first experiment, and a
+  tagged input in the second. Use the first such proposal
+  for the ordinary move, then stay at its output on all
+  further copies including the old decision. Other points
+  there permit stays too. Every matching proposal pays
+  at least one extra unit, even for a move of negative
+  payment.
+
+  The expected weight of sites with no decision in the
+  last half of the slab is at most $e^{-s/2}$, by translation
+  and the covering rate. For every other site, conditional
+  on the ordinary record, the unsuppressed matching count
+  is Poisson of mean at least $\delta\pi_*s/2=8(1+b_0)$.
+  Its probability of exceeding $b_0$ is at least $3/4$.
+  On no stop this gives the promised gain. Put
+  $p_j=\E\min(j,N)$. The ordinary missed mass has expectation
+  at most $\xi$ and the second at most $4\xi$. Consequently
+  \begin{equation}\label{E:mixture-tag-sum}
+    p_j\le e^{-s/2}+p_j/4+96j\delta^2s+5\xi .
+  \end{equation}
+  Choose $K$ large and then $c$ small.
+
+  \paragraph*{Brownian additions.}
+  Now give each site tagged in the second experiment a
+  drift $\delta=2 b_0/s$, again until the likelihood reaches
+  two. With $B_i$ the ordinary motions of variance rate
+  $m_2$ and $I_i$ the indicators of ordinary tags just
+  before the indicated time, the log likelihood up to the
+  stop is
+  \[
+    \frac{\delta}{m_2}\sum_i\int I_i\,dB_i
+    -\frac{\delta^2}{2m_2}\int\sum_i I_i\,dr .
+  \]
+  Condition on the spread clocks. The forward reach and the
+  finite searches into the past leave finitely many sites
+  and intervals. Between clock times this is the likelihood
+  of constant drifts, by the normal density. Stop first on
+  a finite grid. Rounding a stop up to these grids converges
+  by continuity and the finite second moment for the finitely
+  many possible drifts on a bounded interval. Use unchanged
+  motions after stopping and condition successively at the
+  spread times. This proves the density formula also for the
+  stopped experiment.
+
+  The continuous likelihood satisfies $Z\le2$ and has
+  expectation one. The second moment identity for the
+  exponential, or the product rule for $Z^2$, gives
+  \[
+    \E(Z-1)^2
+    \le(4\delta^2/m_2)\int_0^s\E\sum_i I_i\,dr
+    \le4\delta^2s .
+  \]
+  Thus the stopping probability under the changed law
+  is at most $8\delta^2s$. In the common noise coupling
+  the same tag inclusion holds. An ordinary tagged path
+  remains on tagged sites in the second experiment, so
+  testing it gives a gain $\delta s$ if there is no stop.
+  We obtain $p_j\le3\xi+8j\delta^2s$. This proves
+  Lemma~\ref{L:mixture-tags}.
+\end{proof}

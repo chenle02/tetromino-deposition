@@ -1,0 +1,162 @@
+\section{Measuring the constants in finite time}\label{S:mixture-finite}
+
+To measure $D$ one might try to compare two equilibria, each
+run from the infinite past. A small change in a probability
+would then affect infinitely many arrivals. We use a finite
+experiment instead. At age $n^3$ look at two columns $n$ sites
+apart. On the scale of the experiment they are close neighbours.
+
+\begin{lemma}\label{L:mixture-constants}
+  On the compact sets of Section~\ref{S:mixture-frame},
+  $D$ and $\Lambda_*$ are H\"older continuous in all the
+  parameters. Use absolute distance for $q,h$ and $\ell^1$
+  distance for probability vectors, adding the distances.
+  The two constants extend to zero mesh, where
+  Proposition~\ref{P:mixture-shift-current} holds with the
+  stationary law constructed in Lemma~\ref{L:mixture-lines}.
+\end{lemma}
+
+\begin{proof}
+  First use positive mesh or physical time. For integers $n$
+  and powers of two $t$ use
+  \begin{equation}\label{E:mixture-finite-read}
+    \begin{aligned}
+      D_n&=\frac1n\E\big(F_{n^3}^q(n)-F_{n^3}^q(0)\big)^2,\\
+      |D-D_n|&\le Cn^{-\epsilon},\qquad
+      |\Lambda_*-R_t/t|\le Ct^{-\epsilon}.
+    \end{aligned}
+  \end{equation}
+  To check the first error, compare the normalized increment
+  with $P(n)/\sqrt n$. Summing~\eqref{E:mixture-close}
+  over the bonds gives a first norm error of order $n^{-1/2}$.
+  The fourth norms are bounded by~\eqref{E:mixture-space-upper},
+  so interpolation gives $O(n^{-1/6})$ in second norm.
+  The first and last bounds of~\eqref{E:mixture-shift-rate}
+  now give the two errors.
+
+  If an approximation at size $n$ costs $C n^{-c}$ and
+  changes by at most $C n^A\Delta^b$ at parameter distance
+  $\Delta\in(0,1)$, use the first size above
+  $\Delta^{-b/(A+c)}$. This gives exponent $bc/(A+c)$,
+  also when only powers of two are available. We give
+  the estimates with $A,b>0$ left unspecified.
+
+  \paragraph*{The whole search before any mark is shown.}
+  At an output of a slab of length $s\ge1$, use all four
+  possible output offsets of a ring of the clock and allow
+  all six possible predecessors. In physical time include
+  all arrivals in this enlarged search. In interaction
+  time use only the rate-one spreading process, and keep
+  the vertical intervals for the additive payments. Its
+  depth $J_s$ has
+  \[
+    \mathbb P(J_s\ge k)\le (24s)^k/k!.
+  \]
+  The number of queried arrivals has expectation at most
+  \[
+    4\int_0^s(1+8\E J_a)\,da\le C(1+s)^2.
+  \]
+  Indeed the possible sites before each new query lie in
+  an interval of radius $4J_a$ about the output. Integrate
+  the rate given the search so far, in increasing age.
+  Match the types as often as possible at each ring. The
+  probability of seeing a difference in this search is at
+  most $C(1+s)^2\Delta$. Otherwise a change of slope costs
+  at most $4J_s\Delta$. This proves the finite comparison
+  in physical time, by Cauchy--Schwarz on the exceptional
+  event and the moment bounds of Lemma~\ref{L:mixture-short}.
+
+  For the interaction clock use the coupling in the proof
+  of~\eqref{E:mixture-speed-holder}. The area to check for
+  additive discrepancies is at most $s(1+8J_s)$, independent
+  of the additive processes. When both meshes exceed
+  $\Delta^{1/10}$, a mismatch there has probability at most
+  $C(1+s)^2\Delta^{7/10}$. On agreement use the count of
+  points in this area for the change in size. The expected
+  error including changes of centres and spread payments
+  is at most $C(1+s)^2\Delta^{4/5}$. In the other case both
+  meshes are at most $2\Delta^{1/10}$. Pass through the
+  Brownian payments of~\eqref{E:mixture-compare-noise}, using
+  the same standard Brownian motions. Given the spreads
+  and these motions one can generate the two sets of counts
+  with their respective conditional laws. The change of
+  Brownian multiplier is $O(\Delta)$ since $m_2\ge1$.
+  Thus the mean cost on agreement of the spreads is at
+  most $C(1+s)\Delta^{1/10}$.
+
+  These estimates apply to the supremum of the changes
+  over the common paths. They apply also to restricted
+  maxima with the vertical input present, or with a common
+  floor on an empty list. On mismatches use the same moment
+  argument as above. One may add an independent input with
+  moments of polynomial growth on the search. The first
+  norm difference of the two maxima is bounded by
+  $C(1+s)^A\Delta^b$ for some $A,b>0$. Interpolate with
+  higher moments for any fixed norm. In particular this
+  proves the required comparison for $D_n$, and hence
+  the H\"older bound for $D$.
+
+  \paragraph*{A finite second derivative.}
+  Take $r=\lceil t^2\rceil$, a common two-sided standard
+  Gaussian walk $U$, and the physical vertical site as origin
+  even in a moving frame. The second derivative divided by
+  $t$ for the restricted experiment is
+  \begin{equation}\label{E:mixture-finite-second}
+    \frac1{Dt}\E\left[
+    \max_{|i|\le r}\{\sqrt D U_i+Q_{0,t}(i,0)+qi\}
+    \big((U_r-U_{-r})^2-2r\big)\right].
+  \end{equation}
+  This follows by translating the $2r$ increments of
+  $\sqrt D U$. To compare radii $l$ and $2l$ translate
+  all $4l$ increments for both. The difference vanishes
+  unless $J_t\ge l/4$. The maxima and the multiplier have
+  fourth norms polynomial in $t+l$, and $D$ is bounded
+  away from zero. Sum over $l=2^j r$, $j\ge0$. The error
+  relative to $R_t/t$ is smaller than every power of $1/t$.
+
+  For a second law change $D$ to $\widetilde D$. Within
+  the maximum this costs at most
+  \[
+    |\sqrt D-\sqrt{\widetilde D}|\max_{|i|\le r}|U_i|.
+  \]
+  Use the finite comparison just proved for the other
+  changes, and the H\"older estimate on $D$ also in the
+  denominator. Thus~\eqref{E:mixture-finite-second} has
+  a power modulus times a polynomial in $t$, proving
+  the H\"older assertion for $\Lambda_*$.
+
+  \paragraph*{Taking the mesh to zero.}
+  Fix the two mark laws and the slope at zero mesh.
+  By openness take positive meshes tending to zero
+  in a compact neighbourhood. Both constants have
+  well-defined positive limits, with their bounds unchanged.
+  For $R_t$ at fixed age first take a fixed restriction
+  in~\eqref{E:mixture-finite-second}, then remove it by
+  the same tail estimate. For $D_n$ use the finite
+  comparison directly. This proves~\eqref{E:mixture-finite-read}
+  at zero mesh with the extended constants.
+
+  To identify the stationary input there, first take a
+  fixed observation time $t$ from the line. Its increment
+  bounds~\eqref{E:mixture-space-upper} pass to zero mesh
+  by the finite comparison. Let $t$ tend to infinity
+  using Lemma~\ref{L:mixture-lines}. This gives the same
+  bounds at stationarity. Conversely, on $n$ fixed bonds
+  the stationary increments at positive mesh can be coupled
+  to the line experiment at total first norm cost
+  $C n t^{-1/3}$ by~\eqref{E:mixture-close}. Take the mesh
+  to zero first at fixed $t$ and then let $t$ increase.
+  This proves convergence of these stationary laws on
+  every finite window. All their fixed moments converge by
+  using the next higher norm. Hence the first estimate
+  of~\eqref{E:mixture-shift-rate} holds for the stated
+  stationary law at zero mesh.
+
+  The same passage on each finite list gives the walk
+  comparison. One can decrease its window exponent to
+  include the endpoints of the window since $B_t^3\asymp t$
+  uniformly. The two bounds on $\kappa_q$ pass by continuity
+  of $g,g'$ from~\eqref{E:mixture-speed-holder} and
+  Lemma~\ref{L:mixture-derivative}. This identifies $B_t$
+  there and proves Lemma~\ref{L:mixture-constants}.
+\end{proof}

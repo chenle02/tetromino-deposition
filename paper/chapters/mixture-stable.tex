@@ -1,0 +1,349 @@
+\section{When the same arrival carries two marks}\label{S:mixture-stable}
+
+If a mark is changed only rarely, can we look along a
+winning path and simply count the changes? A report can
+identify one common mark with a very rare one. Given a path
+and all its marks, we could be almost certain that the rare
+ones on it will change. We must count without first being
+told which path won.
+
+We prove part~1 of Lemma~\ref{L:mixture-agreement}.
+For whole arrivals this is the last assertion of
+Lemma~\ref{L:mixture-mixing-power}. For reports we adapt
+the argument between meetings, after
+\href{https://arxiv.org/abs/2609.35124v1}{Bhatia,
+Sections~3--7} and
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Section~4}. The comparison of heights
+in~\eqref{E:mixture-reports} will let us work with
+the \emph{average} chance of a discrepancy. We need
+the comparison for passages between two given sites,
+even if we are interested only in a flat initial pile.
+
+We use this result in the proof of
+Proposition~\ref{P:mixture-distance}. The plan is that of
+Section~\ref{S:mixture-gaps}. We compare best scores at every
+scale, send the first path through a site of the second, and
+repeat this in the gaps between meetings. Two steps are new.
+
+First, a test on a rectangle now fails with a probability that
+is only a small power of $1/R$. We cannot ask that all
+rectangles pass. The path might prefer the bad ones, so we
+redraw the arrivals around each visit. This compares it with a
+visit that does not know the result of the test, and bounds
+the total time near failed tests. Second, two paths can use
+the same arrival with different marks. They then pass through
+two pieces, and we may not exchange their halves. We call any
+arrival that both paths use, or an ordinary common site, a
+\emph{link}. At a link the two paths are still close enough to
+compare scores.
+
+We let $T$ tend to infinity first and then increase $A$. At
+the end $\epsilon$ tends to zero.
+
+\subsection{A test on one rectangle}\label{S:mixture-report-window}
+
+Use $U,V$ for the two completions. Take $q_+\le1/A$,
+$A$ large and $T$ sufficiently large after $A$. Put
+\[
+  \chi=1/12,\qquad l=T,T/2,T/4,\ldots,\qquad
+  R=AT/l,\qquad \Delta=R^{-1/100},
+\]
+stopping at the first length at most $T^\chi$. Here $R$
+is a ratio. As before $L_R$ denotes a polynomial in
+$\log(2R)$, fixed before its use. We have
+\[
+  l\ge R^{1/24},\qquad \omega_+ B_l\le R^{-1/3}.
+\]
+
+On a prescribed interval of duration at most $32l$
+take all ordinary ends within $L_R W_l$ of a prescribed
+centre in the moving coordinates. For separations in
+$[c_1 l,2l]$ with any fixed $0<c_1\le1/5$, except with
+probability $C R^{-1/5}$, all passages exist and
+\begin{equation}\label{E:mixture-window-noise}
+  |P_U-P_V|\le R^{-1/1000} B_l .
+\end{equation}
+Include both layers of a decision. The same test can be
+made with paths confined to a sufficiently large multiple
+of $W_l$ polynomial in $\log(2R)$, including an eight-site
+margin for anchors. Then the failure is read from the
+paired arrivals in this rectangle alone.
+
+Indeed take spacings at most $\Delta l$ and $\Delta W_l$
+in time and moving position, including time boundaries
+as needed and rounding to actual sites. The trimming
+argument for~\eqref{E:mixture-gap-scores} in a single
+pile gives an error $L_R\Delta^{1/3} B_l$, with failure
+at most $C_D R^{-D}$ for any prescribed $D$. Use
+\eqref{E:mixture-moving-costs} and~\eqref{E:mixture-almost}
+down to length $\Delta l$, which dominates any power of
+$\log(2R)$. These bounds also give the required confinement.
+
+There are at most $C L_R^2 R^{4/100}$ ordered grid pairs
+after increasing the logarithmic powers. For each pair at
+duration $l'\asymp l$ use its own slope and the cutoff
+$-l'$ as in Lemma~\ref{L:mixture-list-mixing}. The two
+cut off scores $Z_U,Z_V$ satisfy
+\begin{equation}\label{E:mixture-window-second}
+  \E|Z_U-Z_V|^2
+  =2\Var Z_U(1-r)\le C\omega_+ B_l^3
+\end{equation}
+by~\eqref{E:mixture-refresh} and~\eqref{E:mixture-reports}.
+Here $r$ is the correlation for this pair. Restricting the
+time interval can only reduce the supremum of rectangle
+averages. The cutoffs lose on the cost event and the
+two deterministic changes of units back to $u$ cancel.
+Use Chebyshev at one quarter of the desired error and
+sum. The cost is
+\[
+  C L_R^2 R^{4/100+2/1000-1/3}\le C'R^{-1/5}.
+\]
+For the confined test extend the rectangle independently
+with the correct pair law and use the same bounds.
+This proves~\eqref{E:mixture-window-noise}.
+
+\subsection{Paying only for visited rectangles}\label{S:mixture-marked-time}
+
+For each $l$ we can require the following of each
+completion separately with failure at most $C_D R^{-D}$
+for a prescribed $D$. Use a large multiple of $\log(2R)$
+in~\eqref{E:mixture-moving-costs}, \eqref{E:mixture-almost}
+and~\eqref{E:mixture-offer-range}.
+\begin{itemize}
+  \item The winners are present, stay within $L_R W_T$
+    of moving zero and have range at most $L_R W_l$ on
+    any interval of length at most $32l$. For shorter
+    intervals one may extend the portion, stopping at
+    the slab boundaries. On portions of length between
+    fixed positive multiples of $l$ the absolute score
+    is at most $L_R B_l$.
+  \item For all the local tests below, confinement to
+    the indicated enlarged rectangles leaves the optima
+    unchanged. The same one-pile estimates hold down to
+    length $lR^{-\xi}/2$ in their own units, $0<\xi<1/100$.
+\end{itemize}
+Indeed the number of required time and space windows is
+polynomial in $R$, and even the smallest duration dominates
+any fixed power of $\log(2R)$.
+
+For $T/l<64$ cover the whole required region by overlapping
+windows for~\eqref{E:mixture-window-noise}, at cost
+$C L_R^C R^{-1/5}$. For $T/l\ge64$ set $n=16l$,
+$M=T/n$, an integer. Use the rectangles $Q$ of
+Section~\ref{S:mixture-charges}. At each centre $(s,x_*)$
+use the interval $I_0=[s-n,s+n]\cap[0,T]$ and the test
+of~\eqref{E:mixture-window-noise} with centre $x_*$.
+Choose its spatial window large after the preceding
+range bounds. Denote its confined failure by $E_Q$.
+
+On every visit of the first selected path to a rectangle
+with $E_Q$, mark the time interval of radius $2n$ about
+$s$. We claim
+\begin{equation}\label{E:mixture-marked-time}
+  \E\left[\mathbf1_{\{\text{one-pile tests pass}\}}
+  \,|\text{time marked at length }l|\right]
+  \le CT R^{-1/10}.
+\end{equation}
+
+\paragraph*{Few rows.}
+On the indicated event at most $C L_R M^{2/3}$ bins per
+time interval are possible. Put $\alpha_0=1/100$. For
+$M<4R^{\alpha_0}$ multiply the bound for one bin by
+this count and $4nM$. This suffices.
+
+\paragraph*{Many rows.}
+Otherwise use Lemma~\ref{L:mixture-replace} in the first
+pile with the alteration equal to the identity. Take
+$D_1>400$ there, fix $G,H$ accordingly, and retain
+indices $k\le k_*=\lfloor\log_G R^{\alpha_0}\rfloor$.
+Here $m_{k_*}\le T/4$. The probability per rectangle of
+a visit without a good retained index is at most
+$C R^{-\alpha_0D_1}$, summing~\eqref{E:mixture-replace}
+for the later indices and no index. This pays for the
+same bin count since $M\le R$.
+
+For a good $k\le k_*$ use the proof of
+Lemma~\ref{L:mixture-outside-test}. Ask the exterior question
+only in the first pile, while $E_Q$ reads both. At $I_k$
+use radius $L'_R W_{m_k}$ containing the support of $E_Q$
+and the tube for confined gain.
+Here $L'_R$ is another fixed logarithmic polynomial.
+Qualification implies a positive answer to the exterior
+question. The first path is forced to touch after fresh
+filling with probability at least $c_H$. Also, given
+the \emph{paired} exterior the probability of $E_Q$
+is at most $C R^{-1/5}$. Therefore
+\[
+  \mathbb P\{\text{visit with good }k,\ E_Q\}
+  \le C R^{-1/5}\,
+  \mathbb P\{\Gamma_U\text{ touches the enlarged rectangle}\}.
+\]
+Only one gain event was needed.
+
+The expected number of visited rectangles is at most
+$C L_R^C M$. On the range event this follows row by
+row. Off that event at most $C(1+M^{2/3}D_*)$ bins per
+row are possible with $D_*=1+\sup|X|/W_T$, using zero
+position for an absent path. Use the second moment
+in Lemma~\ref{L:mixture-offer-range} and Cauchy--Schwarz.
+By covering, one visited rectangle accounts for touches
+of at most $C(1+L'_R)^2G^{2k}$ enlarged ones. Sum over
+$k$ and multiply by $4n$ for the marked length. We obtain
+\[
+  C L_R^C(1+L'_R)^2 T R^{-1/5+2\alpha_0}
+  \le C' T R^{-1/10},
+\]
+proving~\eqref{E:mixture-marked-time}. Summing this over
+all lengths costs $C T A^{-1/10}$.
+
+\subsection{Meetings of two different pieces}\label{S:mixture-links}
+
+\begin{proof}[Proof of part~1 of Lemma~\ref{L:mixture-agreement} for reports]
+  Call an ordinary meeting a link. Also put a link at
+  an arrival where both paths use the piece, including
+  a paid stay, even if the two marks differ. This
+  designates one vertex in each graph. Exchanging
+  half edges between different pieces could be illegal.
+  We use links in two ways.
+
+  \begin{enumerate}
+    \item Compare optima between links or from a link
+      to a prescribed ordinary site. Each vertex end
+      contributes one bounded half payment and a nonempty
+      set of ordinary sites within four of its anchor.
+      Use~\eqref{E:mixture-window-noise} and the one-pile
+      bound on changing a site by at most eight, since
+      $\Delta W_l\to\infty$. The maxima over two different
+      sets differ by at most the largest pairwise difference.
+      A bounded number of these errors, including payments,
+      is at most $R^{-1/2000} B_l$ for $A$ large.
+    \item Lemma~\ref{L:mixture-gap-test} excludes two
+      close paths with sufficient score and no link. The
+      condition needed to separate the uses of one presence
+      bit there is exactly that at most one path uses the
+      pair of marks at that arrival.
+  \end{enumerate}
+
+  \paragraph*{The two links near the ends.}
+  Fix $0<\epsilon<1/4$. At arbitrarily small fixed cost
+  in probability restrict the two ends of both full
+  winners to a fixed large multiple of $W_T$ about moving
+  zero and ignore the cutoff, by~\eqref{E:mixture-offer-range}.
+  Use the original prices on this deterministic list,
+  testing it before imposing the restriction on the
+  winners. In the tests at $l=T$ include separations
+  down to $\epsilon T/100$.
+
+  At each scale place equally spaced cuts at distances
+  comparable to $lR^{-\xi}$ including the ends, taking
+  $0<\xi<\min(b/4,1/100)$ with $b$ of
+  \eqref{E:mixture-scaled-diam}. Test the first pile's
+  diameter there on the full list with slack
+  $R^{-1/2000} B_l$. This is allowed by that estimate.
+  Require every cut good at the largest scale, at cost
+  $C A^{\xi-b}$. At smaller scales mark radius $3l$
+  around failed cuts. The expected marked length per
+  scale is at most $C T R^{\xi-b}$.
+
+  Take $\theta=\epsilon/16$. At a top cut in either
+  interval of distances between $\theta T$ and $2\theta T$
+  from an end, pass through the site of the second path
+  in the first pile. Use the second path's own ends
+  and price. The comparison of its two pieces and the
+  full maxima in~\eqref{E:mixture-window-noise} gives
+  a contender in the first pile. Thus on the central
+  half of each of these intervals the distance between
+  the two paths is at most
+  \[
+    (A^{-b}+C L_A A^{-2\xi/3})W_T .
+  \]
+  We used the range bound between cuts. For
+  $0<\zeta<\min(b,2\xi/3)/2$ this fits the exclusion
+  following Lemma~\ref{L:mixture-gap-test} with
+  $R=A$. There is a link on each of these halves.
+  Discard at most $4\theta T$ beyond them.
+
+  \paragraph*{The long gaps.}
+  Between the two links cut at all further links, ignoring
+  intervals of coincidence. Suppose a gap has duration in
+  $[l,2l]$. The rectangle of time length $16l$ containing
+  its midpoint on the first path, if used at this scale,
+  has its test interval covering the gap. Both paths fit
+  in the spatial test window because of their range bounds
+  and the distance of at most eight between corresponding
+  ordinary positions at a link. If its local test fails,
+  the whole gap is marked. The same is true of a diameter
+  failure at a cut in the middle third of the gap.
+
+  Otherwise, at each such cut compare the best scores
+  between the two links and through the second path's
+  site there. Both original segments are optimal in their
+  own graphs. Keeping the first exterior and price gives
+  a contender in the first pile, using the first property
+  of links. Thus throughout the middle half of that third
+  the distance is at most
+  \[
+    (R^{-b}+C L_R R^{-2\xi/3})W_l .
+  \]
+  There is room for one of the fixed intervals of length
+  $l/100$ on a regular grid. The second property forces
+  a link there, a contradiction. We use the exclusion
+  with the same $\zeta$, since the lengths are comparable.
+  All tests together, including the possible output bins,
+  number at most a polynomial in $R$ per scale. Choose
+  the failure power for exclusion last.
+
+  This covers the gaps of length at least $T^\chi$.
+  By~\eqref{E:mixture-marked-time}, the diameter charges
+  and Markov's inequality their total length costs at
+  most $\epsilon T/3$ outside a probability tending to
+  zero as $A$ grows, for $T$ sufficiently large after $A$.
+  Indeed all the failure and length bounds used here sum
+  over $R=A,2A,\ldots$ with this property.
+
+  \paragraph*{The short gaps.}
+  Divide time into $m$ strips of equal lengths between
+  $s=T^\chi$ and $2s$. With probability tending to one
+  the paths move by at most $Cs$ in each strip, by the
+  factorial count from polynomially many possible sites.
+  Record the sites at strip starts in physical bins of
+  width $\lceil s\rceil$. The bounded change of bin leaves
+  at most $T^C e^{Cm}$ possible lists per path.
+
+  For a fixed list mark the strip if any discrepant letter
+  occurs within $C's$ sites of its indicated bin, covering
+  all possible uses. Discrepancies are a Poisson process
+  of intensity $w_z\,dz$. The tests are independent for
+  this list. Their probabilities are at most
+  $C_L\omega_+s^2\le C_L T^{-1/3+2\chi}$ by covering
+  with the prescribed rectangles, including at either
+  end of time. For any fixed $\eta>0$, the probability
+  of more than $\eta m$ marked strips on any list is
+  therefore at most
+  \[
+    T^C e^{Cm} 2^m(C_L T^{-1/3+2\chi})^{\eta m}=o(1).
+  \]
+  Include each neighbour of a marked strip and use both
+  actual lists. This costs at most $12\eta T$ in time.
+  Take $\eta$ so small that the cost is less than $\epsilon T/3$.
+
+  Every short gap using a discrepant letter, even at an
+  endpoint, lies in this cover. In a remaining gap both
+  graph endpoints agree. In the unmarked strips every
+  relevant arrival, including those that could write
+  either trajectory in the other pile, has the same
+  mark in both. Both segments are available between
+  the same links and each optimizes between them.
+  Hence the scores agree. Exchange the two segments.
+  Each selected list is the least in its own record,
+  so at the rational times of the gap neither segment
+  can precede the other in the common order. They agree
+  at all these times. A difference on a positive time
+  interval would have a rational witness.
+
+  First let $T$ tend to infinity with $q_+\to0$, then
+  increase $A$, then send the initial endpoint error
+  and $\epsilon$ to zero. This proves part~1 of
+  Lemma~\ref{L:mixture-agreement}.
+\end{proof}

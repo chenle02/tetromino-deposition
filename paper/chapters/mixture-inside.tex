@@ -1,0 +1,167 @@
+\subsection{Following a path through a changed box}\label{S:mixture-nested}
+
+On $E_r$ use units $r,W_r,B_r$ for time, position and cost.
+A bounded window in these units is fixed before $n$ increases.
+In an assertion about short intervals first take the upper
+limit as $n\to\infty$, then decrease the length of the
+interval. The same convention applies to continuity in the
+ends of a passage.
+
+\begin{proposition}\label{P:mixture-shells}
+  On $E_r$, in both copies, after all assignments of radii
+  at most $r$ and with all options, the following hold.
+  \begin{enumerate}
+    \item On bounded time intervals any path with one
+      bounded end has cost bounded below, by $-o(1)$ for
+      shrinking duration. An upper bound on cost also gives
+      bounded positions and absolute subcosts, and motion
+      tending uniformly to zero on shrinking intervals.
+    \item Bounded ends with positive lower bound on their
+      time separation admit a connection of bounded cost.
+      The least cost is uniformly continuous in the ends
+      up to a vanishing error. Use ordinary paths, or compare
+      intervals containing zero with the same option.
+      A return to the same bounded moving position between
+      times $-\tau,\tau$ can be made with absolute cost and
+      excursion tending to zero as $\tau\downarrow0$.
+    \item In original units take a duration in $[r,n^{P_0}]$
+      on an interval containing zero. Use any nonempty finite
+      list of starts of magnitude at most $n^{P_0}$, real
+      offers and free ends. Suppose an option path visits a
+      bounded window and its score with offer is at least
+      the ordinary maximum in the same assignment less $B_r$.
+      In every bounded time window on this path its positions
+      and absolute subcosts are bounded in the stated units
+      and its motion on shrinking intervals tends uniformly
+      to zero.
+  \end{enumerate}
+  For fixed time windows and lower bounds on connection
+  times the bounds on position and cost grow at most
+  polynomially in the spatial bounds and cost allowances.
+\end{proposition}
+
+\begin{proof}
+  We follow the descent of Lemma~\ref{L:tt-shell-nest} and
+  Proposition~\ref{P:tt-shells}. We give the estimates because
+  some paths can jump at zero and the two sides of $\phi_*$
+  can have different slopes.
+
+  \paragraph*{Motion at one scale.}
+  In Lemma~\ref{L:mixture-shell-add}, if $x$ is any visit,
+  splitting there and at a furthest site gives
+  \begin{equation}\label{E:mixture-move-far}
+    \frac{C(\pi)}{B_T}\ge c\rho
+    -C V_T^{p_0}((H\vee1)/T)^\gamma
+    \quad\text{if }\rho>C'(1+|x|/W_T).
+  \end{equation}
+  Indeed one piece has displacement at least $\rho W_T/4$.
+  Use~\eqref{E:mixture-dual-growth} at $AT$ on that piece
+  and absorb the logarithm. At $T=r$ this and
+  \eqref{E:mixture-shell-add} give the claimed lower bound
+  and confine paths of bounded cost. Apply the lower estimate
+  to any subpath and its two complements for the absolute
+  subcost. Motion of size at least $\delta W_r$ within
+  $\tau r$, $0<\tau<\delta$, would require a cost in units
+  $B_r$ of at least
+  \[
+    c\,\delta^{1+\alpha_0}\tau^{-\alpha_0}-C .
+  \]
+  For either sign use monotonicity of $\Phi$ in duration
+  and~\eqref{E:mixture-shrink} at $\delta u_r/\tau$.
+  This is in the inner cone for $r$ large at fixed $\tau$.
+  Letting $\tau$ decrease proves the first assertion.
+
+  For bounded ends at fixed positive time separation use
+  \eqref{E:mixture-shell-upper} and~\eqref{E:mixture-dual-growth}.
+  At equal moving positions between $-\tau r$ and $\tau r$
+  use $T=\tau r$. Allow rounding to the nearest site. The
+  upper bound in units $B_r$ is at most
+  $C \tau^{\alpha_0-p_0\lambda_0}$, using
+  $\log(2+W_r/W_T)\le C_{\lambda_0} V_T$. The first
+  assertion gives the small excursion and the other cost
+  bound.
+
+  \paragraph*{Descent to an end or a visit.}
+  Consider nested portions of a path of lengths $T_0,T_0/J,
+  T_0/J^2,\ldots$, allowing a last partial step, all within
+  the size and time conditions of Lemma~\ref{L:mixture-shell-add}.
+  Suppose each portion visits $|x|\le K W_r$ and has
+  polynomially bounded ends in $n$. Set $Y_T=|Z|/W_T$ on
+  the portion of length $T$. Suppose
+  $Y_{T_0}\le K V_{T_0}^{p_0}$. At each replacement keep
+  the ends. Either keep the traversed option or compare
+  with ordinary connections. Suppose that when the velocity
+  $w=Z/T$ is sufficiently small the replacement can save
+  at most $B_T$. We claim
+  \begin{equation}\label{E:mixture-descent}
+    Y_T\le C_K V_T^{p_0},\qquad
+    |C(\pi_T)|\le C_K B_T V_T^{p_0^2}.
+  \end{equation}
+
+  Indeed in the small velocity range, by
+  \eqref{E:mixture-move-far} and~\eqref{E:mixture-shell-upper},
+  \[
+    \rho\le C\{1+K W_r/W_T+(1+Y_T)^{p_0}
+    +(V_T+\log(2+\rho))^{p_0}\}.
+  \]
+  Absorb the logarithm to obtain
+  $\log(2+\rho)\le C_K(V_T+\log(2+Y_T))$. Apply
+  \eqref{E:mixture-shell-add} to the next portion and the
+  two complements. Subtract the tangent at $w$ as in
+  \eqref{E:mixture-tangent}. When the new absolute velocity
+  is at least the factor of~\eqref{E:mixture-dual-support}
+  times $|w|$, the next $Y$ is at most
+  \[
+    C_K(V_T+\log(2+Y_T))^{p_0}.
+  \]
+  Otherwise on a full step it is at most $Y_T/2$ by the
+  choice of $J$. Thus in either case
+  \[
+    Y_{T/J}\le Y_T/2+C'_K V_T^{p_0}.
+  \]
+  Divide by $V_{T/J}^{p_0}$. The multiplier is at most
+  $3/4$ by~\eqref{E:mixture-shell-exponents}, and is bounded
+  on the last partial step. The resulting geometric sum
+  keeps all successive velocities small, since
+  \[
+    u_T V_T^{p_0}\le
+    C n^{-\sigma(1-2\beta_0)/2+P_0 p_0\lambda_0}\to0 .
+  \]
+  This closes the induction. Both cost bounds give the
+  second part of~\eqref{E:mixture-descent}. The absorption
+  uses $\log^{p_0}(2+y)\le C(1+\sqrt y)$, so all constants
+  retain polynomial dependence on $K$.
+
+  \paragraph*{Moving an end.}
+  On a least cost path between the bounded ends descend
+  at the end to be moved to duration $T=\tau r$. The
+  first assertion gives the needed polynomial bound on
+  all ends. Move that end by at most $T/2$ in time and
+  $W_T$ in space. Reconnect to the unchanged path, keeping
+  the option between the indicated layers. The new velocity
+  has size at most $C_K u_T V_T^{p_0}$ and hence tends to
+  zero at fixed $\tau$. By~\eqref{E:mixture-shell-upper},
+  \eqref{E:mixture-dual-growth} and~\eqref{E:mixture-descent}
+  the old absolute cost and new upper cost in units $B_r$
+  are at most $C_K\tau^{\alpha_0-p_0^2\lambda_0}$.
+  Reverse the comparison and move one end at a time.
+  Since $W_{\tau r}/W_r\ge c\tau^{2\beta_0}$ for fixed
+  $\tau$ and large $r$, this gives the stated continuity.
+
+  \paragraph*{An end free to move.}
+  At full duration $N$ compare with the ordinary connection
+  to the site nearest zero displacement from the chosen start.
+  Its offer cancels. By~\eqref{E:mixture-shell-upper}, the
+  logarithm here involves only the starting position and a
+  bounded error. By~\eqref{E:mixture-move-far} at the given
+  visit, $W_N\ge W_r$ and absorption give
+  $\rho+Y_N\le C_K V_N^{p_0}$. This also gives polynomial
+  bounds in $n$ for every position. Nest intervals until the
+  length lies between $r$ and a fixed multiple of $r$, keeping
+  zero with both operations, the given visit and the requested
+  window. Ordinary replacement on each portion produces a
+  full ordinary path with the same offer, so the saving is
+  at most $B_r\le B_T$. Apply~\eqref{E:mixture-descent}
+  and then the motion argument on the final interval.
+  This proves Proposition~\ref{P:mixture-shells}.
+\end{proof}

@@ -1002,8 +1002,8 @@ to $t - S_i$. Only the last block can have length below $b_i$.
   For any witnesses in~\eqref{E:tilt-scales} the three arguments
   approach $a$ from the right and eventually lie in one affine
   piece, even if $a$ is the corner. Their second differences
-  vanish. This example concerns functions only. Whether a jar
-  realizes such a speed is a separate question.
+  vanish. We shall see why this function cannot be the speed
+  of an interacting jar.
 \end{remark}
 
 In the record argument the mean
@@ -1012,25 +1012,62 @@ requires a positive tilt. In the separation argument convexity
 alone allows the lower bound in~\eqref{E:path-separation} to be
 as small as $-4\eta$.
 
+For the actual deposition rules we can use more than convexity.
+The next deduction on paper uses the curvature proved in
+Lemma~\ref{L:mixture-interior}.
+
+\begin{lemma}[Steps under two strict chords]\label{L:chord-step}
+  Suppose $p>0$ and~\eqref{E:initial-chords} holds.
+  Then~\eqref{E:exponential-step} holds from the flat start
+  on the line and all admissible rings. On the line start
+  instead from $H^u_0(j)=uj$. There are $U,c>0$ such that
+  \[
+    \sup_{|u|\le U,\ t\ge0}
+    \E\exp\big(c|H_t^u(1)-H_t^u(0)|\big)<\infty .
+  \]
+\end{lemma}
+
+\begin{proof}
+  Shorten both chords to the smaller length. By convexity
+  both inequalities stay strict. Since~\eqref{E:edge-rate}
+  and~\eqref{E:mixture-reach} give the same $\lambda$,
+  this puts $(\mu,0)$ in the open set~\eqref{E:mixture-interior}.
+  There $g$ is our line speed $v$. By Lemma~\ref{L:mixture-interior},
+  $v''$ is continuous and positive on some $[-b,b]$, $b>0$.
+  Thus~\eqref{E:curve-condition} holds in both directions by
+  Lemma~\ref{L:curve-condition}. Lemma~\ref{L:exponential-step}
+  now gives the flat bound.
+
+  On the line choose $0<U<a<b$. In each direction take the
+  triples in~\eqref{E:tilt-scales} in $[a,b]$ by choosing
+  $\curvepower=2$ and $\tiltstep_*$ small. The same score
+  bounds of Lemma~\ref{L:iteration-scores} work for every
+  initial slope $|u|\le U$, since they test only the clocks
+  and marks. Repeat the proof of Lemma~\ref{L:exponential-step}
+  until the last block. At age zero, \eqref{E:earlier-step}
+  would force a slope greater than $u_i-2\tiltstep_i>a$,
+  whereas the initial slope in directed coordinates is
+  $\varepsilon u\le U$. Hence both directed tails are bounded
+  by $Ce^{-cr}$ as in~\eqref{E:directed-step}. Translate the
+  left step and integrate with a smaller exponent.
+  This proves Lemma~\ref{L:chord-step}.
+\end{proof}
+
 \begin{samepage}
   \readinghead{Which bounds are uniform in time?}
   For a single cell at fixed $\alpha > 0$ on the line,
   Theorem~\ref{T:fixed-space} bounds all finite moments of
-  the step. On the line and all admissible rings, the two
-  chords \eqref{E:initial-chords} give moments of orders
-  $1 < q < 3/2$ uniformly in time and width by
-  Lemma~\ref{L:uniform-fractional}. The chords hold for a
-  single cell with $p > 0$. When the only interacting mark is
-  supported \texttt{sz.03} or \texttt{sz.01},
-  Lemma~\ref{L:supported-step} gives the same bounds for
-  one sign of the step. Under~\eqref{E:curve-condition} in
-  both directions, Lemma~\ref{L:exponential-step} bounds
-  an exponential moment uniformly in time and width.
-  For reflection-invariant jars with $p > 0$ the second moment
-  bound \eqref{E:specified-moment} holds at every age and grows
-  with time on the line. A second moment bound uniform in time
-  and width remains open for general interacting jars, even
-  for an average over ages.
+  the step. On the line and all admissible rings the two
+  chords~\eqref{E:initial-chords} give moments of orders
+  $1<q<3/2$ by Lemma~\ref{L:uniform-fractional}. When the only
+  interacting mark is supported \texttt{sz.03} or \texttt{sz.01},
+  Lemma~\ref{L:supported-step} gives these bounds for one sign.
+  With the later curvature estimate, the two chords give
+  an exponential moment by Lemma~\ref{L:chord-step}. This
+  includes a single cell at fixed $\alpha>0$ and both reflection
+  cases of Lemma~\ref{L:mixture-interior}. For general interacting
+  jars a second moment bound uniform in time and width remains
+  open, even for an average over ages.
   \par
 \end{samepage}
 

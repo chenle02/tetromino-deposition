@@ -97,13 +97,14 @@ pdfdisplaydoctitle=true, bookmarksnumbered=true
 }%
 }
 \makeatletter
+\newcommand*{\BookVersionText}{\ifx\BookVersion\@empty Next version\else Version \BookVersion\fi}
 \newcommand*{\BookLeanSource}{%
 The Lean development%
 \ifx\BookLeanRepository\@empty
 \space for this book%
 \else
 \ifx\BookLeanVersion\@empty
-\space\href{\BookLeanRepository}{\texttt{tetromino-deposition-lean}}%
+\space\href{\BookLeanRepository}{\texttt{tetromino-deposition-lean}} (next version)%
 \else
 \space\href{\BookLeanRepository/tree/\BookLeanVersion}{\texttt{tetromino-deposition-lean}
 (tag \texttt{\BookLeanVersion})}%
@@ -117,11 +118,10 @@ The Lean development%
   {\color{ink}\bfseries\fontsize{31}{38}\selectfont
   \rightskip=0.75in plus 1fil\@title\par}
   \vspace{2em}
-  {\color{sea}\LARGE\@author\par}
-  \ifx\BookVersion\@empty\else
+  {\color{sea}\Large Written by Amy, an AI research system\par}
+  {\color{sea}\Large Built and directed by Le Chen\par}
   \medskip
-  {\large Version \BookVersion\par}
-  \fi
+  {\large\BookVersionText\par}
   \ifx\BookDate\@empty\else
   {\large\@date\par}
   \fi

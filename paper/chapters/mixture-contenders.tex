@@ -1,0 +1,422 @@
+\section{Can two close paths avoid one another?}\label{S:mixture-contenders}
+
+A cut through the two paths shows how far apart they are.
+It cannot show whether they have met. We shall use two
+different probability estimates. At a given cut we can
+afford a small power of the error. To rule out long
+intervals with no meeting we need an error that pays for
+searching the whole region.
+
+We follow the diameter estimate and comparison of two near
+paths of the draft directed by Stephens~\cite[Sections~23
+and~24]{ballistic-kpz:26:draft} and
+Armstrong~\cite[Section~21]{armstrong:26:fluctuations}.
+For the use of the estimates on successive intervals and
+with exterior prices see
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Sections~4, 7 and~8}. We will also need a test at a
+prescribed value of the score. All estimates below allow
+ties.
+
+We prove two results. Lemma~\ref{L:mixture-gap-test} concerns
+two paths that stay very close and never meet. We use it for
+the third test below and then in Section~\ref{S:mixture-gaps}.
+Lemma~\ref{L:mixture-price-tests} gives three tests for
+contenders with arbitrary prices on their ends. We use them
+first in Section~\ref{S:mixture-window-tests}. In
+Proposition~\ref{P:mixture-narrow} and
+Lemma~\ref{L:mixture-midpoints} the exceptional probability
+was a small power or a small constant. Now we want $H^{-N}$
+for every $N$, where $H$ is a large number that measures the
+precision. It is not the gain of
+Proposition~\ref{P:mixture-force}.
+
+For the first test we use a box as in
+Section~\ref{S:mixture-narrow}, in a short strip at the cut.
+For the second we use the whole slab. We divide the strip or
+the slab into $m$ panels, where $m$ is a power of $H$. The
+centred sum of the gain tests is then smaller than $m$ by a
+power of $H$. This pays for the powers of $\log H$ and of $D$
+in the bounds, where the ends lie within $DW_t$ of the centre.
+A best path visits only boundedly many boxes. In the third
+test the contenders are close at many cuts, by the first test,
+and hence close throughout. If they never meet we can compare
+them with paths on two independent records. On each panel two
+such paths have midpoints close together only with a small
+probability. The panels are independent, so that the
+probabilities multiply.
+
+In Lemma~\ref{L:mixture-gap-test} the two paths may see
+different marks at one arrival. Any arrival used by both then
+counts as a meeting. The exponents $a$, $N$ and $A$ are given
+first. We choose the power of $H$ for $m$ next, then $b_*$ for
+the slack, and finally $H$ and $t$ large.
+
+\subsection{Which parts of a path are typical?}\label{S:mixture-typical}
+
+Throughout we can use either clock of
+Section~\ref{S:mixture-both-paths}. The height mesh is
+positive. Keep the notation $B_l,W_l,z,S$ of
+Section~\ref{S:mixture-moving-cost}. For a bin of width
+$W_l$ on the output face of a slab of duration $l\ge1$,
+\begin{equation}\label{E:mixture-one-panel}
+  Y=\sup_{\pi}\left(S(\pi)/B_l+c|z(\pi)|/W_l\right)_+,
+  \qquad \E e^{c'Y}\le C .
+\end{equation}
+Here all paths ending in the bin compete. Use
+\eqref{E:mixture-frame-free} with a bounded number of bins
+by~\eqref{E:mixture-shift-rate}. For bounded $l$ use
+Lemma~\ref{L:mixture-short}. The same change of scales by
+bounded factors applies to Proposition~\ref{P:mixture-force}
+and Lemma~\ref{L:mixture-midpoints}.
+
+\begin{lemma}\label{L:mixture-panel-list}
+  On $m$ successive panels of length $r\ge1$ take all
+  paths with total score at least $-m B_r$ ending in a
+  given bin of width $W_r$. Except with probability
+  $Ce^{-cm}$ all satisfy
+  \begin{equation}\label{E:mixture-panel-list}
+    \sum_{j=1}^m\left(\frac{|S_j|}{B_r}+
+    \frac{|z_j|}{W_r}\right)\le C m ,
+  \end{equation}
+  where the subscript refers to one panel. The possible
+  lists of bins at the cuts then belong to a deterministic
+  family of at most $e^{C_2m}$ lists per final bin.
+\end{lemma}
+
+\begin{proof}
+  In backward order for a fixed list take $Y_j$ as in
+  \eqref{E:mixture-one-panel}. They are independent. If
+  $V$ is the sum of absolute bin increments including the
+  final step back to the input, then
+  \[
+    \sum_jY_j\ge cV-Cm,\qquad
+    \sum_j(S_j)_+/B_r\le\sum_jY_j .
+  \]
+  Bound the probability of $\sum Y_j>C_0m$ together with
+  the first inequality by using half the exponential
+  parameter on each. Summation over signed increments costs
+  at most $(\sum_{k\in\Z}e^{-c''|k|})^m$. Take $C_0$ large.
+  The total score bound now gives the negative parts as
+  well, and $V\le C m$ gives the displacement bound and
+  list count. This proves Lemma~\ref{L:mixture-panel-list}.
+\end{proof}
+
+\paragraph*{Moving two fixed ends.}
+Here is the precision we will need when translating a
+window later. Take duration $t$, $H$ large, $1\le D\le H^a$
+for a fixed $a>0$, with ends within $D W_t$ of a given
+centre. We can require error probability $H^{-N}$ for any
+fixed $N>0$ by taking $t\ge H^C$, choosing this last
+exponent after all requested powers. In a bound of the
+form $C(D+\log H)^C$ the exponent is independent of $a,N$
+and the requested powers. The coefficient may depend on them.
+
+For $r=H^{-b}t$ with fixed $b\ge0$, all end pairs are
+feasible, and on every path within $B_r$ of best for its
+ends we have on every portion of length $l\ge r$,
+\begin{equation}\label{E:mixture-polynomial}
+  |S|/B_l+\operatorname{range}(X)/W_l\le C(D+\log H)^C
+\end{equation}
+except at the stated probability. Apply
+Lemmas~\ref{L:mixture-moving-cost} and~\ref{L:mixture-almost}
+with $Y=(N+2)\log H$, since $\log(t/r)=b\log H$.
+For $\delta=H^{-b}\le1/10$, shifting each end site within
+$\delta W_t$ changes the optimum by at most
+\begin{equation}\label{E:mixture-shift-both}
+  C(D+\log H)^C\delta^{1/3} B_t .
+\end{equation}
+Indeed trim $2\delta t$ at both ends and keep the entire
+middle. The replacements require displacement at most
+$C(D+\log H)^C W_{\delta t}+\delta W_t$.
+Use~\eqref{E:mixture-moving-costs} and then interchange
+the two pairs of ends. This bounds the change in the
+centred scores including both tilt terms. We can repeat
+the tests on polynomially many prescribed translates by
+raising $N$. The number used here is polynomial in $H$
+independently of $t$.
+
+\subsection{A test at one site or one value}\label{S:mixture-test-prices}
+
+On a slab of length $t$ give any deterministic prices to
+pairs of ends in the above window. We may omit pairs.
+Take $P_*$ to be the best price plus score, $-\infty$ if
+there is no path. A contender at slack $\Delta$ is an
+actual path scoring with its price at least $P_*-\Delta$.
+The following probabilities are uniform in the prices.
+They concern one list chosen before seeing the slab.
+
+\begin{lemma}\label{L:mixture-price-tests}
+  Given $a,N,A>0$, take ends within $D W_t$ of the
+  centre, $1\le D\le H^a$. Take $\Delta=H^{-b_*}B_t$ with $b_*$
+  sufficiently large, then $H$ large and $t\ge H^C$.
+  Each of the following events has probability at most
+  $H^{-N}$.
+  \begin{enumerate}
+    \item At a specified deterministic cut the diameter
+      of the contender sites exceeds $H^{-A}W_t$.
+    \item For a given finite real $y$, $|P_*-y|\le\Delta$.
+    \item Some two contenders fail to meet in one of the
+      two intervals $[t/5,2t/5]$, $[3t/5,4t/5]$.
+  \end{enumerate}
+  If the set is empty take its diameter to be zero.
+  A fixed multiple of the slack is allowed upon increasing
+  $b_*$.
+\end{lemma}
+
+We will also use the first test much further down the
+time scale. Let $R\ge2$ and let $L_R$ denote a fixed
+polynomial in $\log(2R)$ with positive coefficients.
+We allow the polynomial to increase in a conclusion.
+For $D\le L_R$, a duration $l\le t$ with
+\begin{equation}\label{E:mixture-resolution}
+  l\ge R^{1/2000},\qquad t/l\le R ,
+\end{equation}
+and slack $R^{-1/200000} B_l$, at a prescribed cut we have
+for some $b>0$
+\begin{equation}\label{E:mixture-scaled-diam}
+  \mathbb P\{\operatorname{diam}>R^{-b}W_l\}\le C R^{-b}.
+\end{equation}
+The diameter still concerns contenders across the full slab
+of length $t$. The polynomial in the hypothesis is fixed
+in advance.
+
+\begin{proof}[Proof of the first two tests and~\eqref{E:mixture-scaled-diam}]
+  Take $m$ panels of length $r$ to be chosen. By
+  Lemma~\ref{L:mixture-panel-list}, for paths passing its
+  score test at least half of the panels have
+  \[
+    |z_j|\le C_1W_r,\qquad S_j\le C_1B_r
+  \]
+  with a fixed $C_1$, off probability $Ce^{-cm}$ per last
+  bin. On a grid in space with spacing $W_r$ test for
+  simultaneous gain $(C_1+4)B_r$ in the panel for all
+  pairs of ends within $(C_1+3)W_r$ of the grid point.
+  Call the event $E$. Its probability is at least $c>0$
+  and it uses only the supporting anchors in a tube of
+  fixed multiple of $W_r$, by Proposition~\ref{P:mixture-force}.
+
+  Over any finite collection of these tests put
+  $Z=\sum_E(\mathbf1_E/\mathbb P(E)-1)$. For $k$ tests
+  \[
+    \E Z^2\le Ck,\qquad
+    \mathbb P\{|Z|>z\}\le C\exp(-cz^2/k)\quad(k>0,\ z>0).
+  \]
+  Indeed a bounded number of colours makes tests of each
+  colour independent. For one centred term bounded in
+  absolute value by $C$, convexity bounds the exponential
+  moment at $u$ by $\cosh(Cu)\le e^{C^2u^2/2}$. Multiply
+  within colours and optimize.
+
+  Compute a proposed value for test $E$ by using the best
+  compatible exterior paths up to and from the two panel
+  ends and the promised panel gain. Keep the prices on
+  the original pairs. As in~\eqref{E:mixture-box-mean},
+  for $0\le Y_0\le1$ increasing on the support of the
+  test and $0\le b_E\le1$ computed off this support, with
+  $Y_0\ge b_E$ on $E$,
+  \begin{equation}\label{E:mixture-contender-correlation}
+    \E[(\mathbf1_E/\mathbb P(E)-1)Y_0]\ge \E(b_E-Y_0)_+ .
+  \end{equation}
+  Apply conditional association to $\max(Y_0,b_E)$,
+  equal to $Y_0$ on $E$. Take $b_E=0$ for an infeasible
+  proposal.
+
+  \paragraph*{A strip at the cut.}
+  For the first test put $l=t$, $m=\lceil H^k\rceil$.
+  For~\eqref{E:mixture-scaled-diam} take
+  $m=\lfloor R^{1/400000}\rfloor$. In both take the strip
+  of duration $l/m$ on an available side of the cut. Thus
+  \[
+    r=l/m^2,\qquad R_0=m^{1/12}W_{l/m}=m^{-7/12}W_l .
+  \]
+  In the first test choose $k$ so large that the bound in
+  \eqref{E:mixture-polynomial} is $o(m^{1/12})$,
+  $6R_0\le H^{-A} W_t$ and $m^{-1/16}=o(H^{-N})$.
+  Next take $\Delta\le B_r/4$. In the other test the slack
+  is $o(B_r)$ and $r$ exceeds every fixed logarithmic power
+  for $R$ large. Lemma~\ref{L:mixture-almost} at parameter
+  $C'\log(2R)$ gives the corresponding bound $L_R$
+  on normalized scores and ranges.
+
+  In either case the contenders have strip range at most
+  $R_0/2$, and strip score at least $-m B_r$, since
+  $B_{l/m}=m^{1/3}B_r$. They lie in a deterministic
+  window with polynomially many possible last bins, in
+  $H$ or $R$ respectively. We can impose these tests and
+  the panel tests above with failure smaller than any
+  required inverse power. Raising the failure exponent
+  changes no power in~\eqref{E:mixture-polynomial}.
+
+  Cover that window by boxes of radius $3R_0$ spaced
+  by $R_0$. For one box use all gain tests with supporting
+  anchors and affected sites inside it. There are at most
+  $C m^{7/4}$, since $R_0/W_r=m^{3/4}$. Thus we can require
+  $|Z|\le m^{15/16}$ simultaneously for all the boxes.
+  The tail bound has exponent at least $c m^{1/8}$.
+
+  Let $G_0$ be the best priced value avoiding the box
+  throughout the strip, on all ordinary layers. Put
+  \[
+    Y_0=\min(1,(P_*-G_0)/B_r),
+  \]
+  zero if $P_*$ is missing, one if only $G_0$ is missing.
+  The value $G_0$ is fixed when a test inside changes.
+  Take $b_E$ by the same rule with the proposal in place
+  of $P_*$ and a positive part. If two contenders are
+  separated by more than $6R_0$, choose a box centred
+  within $R_0$ of the first. The second avoids it, so
+  $Y_0\le1/4$. On each of at least half the panels the
+  first gives $b_E=1$ for a test in this box, since
+  $R_0/W_r\to\infty$ and the improvement is at least $4B_r$.
+
+  Sum~\eqref{E:mixture-contender-correlation} over the
+  tests and boxes. On the good event any optimizer must
+  visit every box with $Y_0>0$. Their number is bounded
+  by a constant by its strip range. On failure use the
+  polynomial bound on box count times $C m^{7/4}$,
+  choosing the failure exponent last. Thus $3m/8$ times
+  the separation probability on the good event is at
+  most $C m^{15/16}+1$. This proves the first test and
+  \eqref{E:mixture-scaled-diam} for $b$ sufficiently small.
+
+  \paragraph*{A value specified from outside.}
+  For the second test take the entire slab, $m=\lceil H^k\rceil$,
+  $r=t/m$ and $Y_0=\mathbf1_{\{P_*>y+\Delta\}}$. Use the
+  same test on the proposal for $b_E$. There are at most
+  $C(D+\log H)^C m^{5/3}$ gain tests covering the window
+  in~\eqref{E:mixture-polynomial}, including a margin for
+  all suitable panels. Choose $k$ large enough for
+  \[
+    C(D+\log H)^C m^{-1/6}=o(H^{-N}),\qquad
+    C(D+\log H)^C=o(m^{2/3}),
+  \]
+  and then take $\Delta\le B_r/4$. An optimizer when
+  present passes the score test because $B_t=m^{1/3}B_r$.
+  When $|P_*-y|\le\Delta$, $Y_0=0$ and at least $m/2$
+  tests give $b_E=1$ on the good event. Thus the probability
+  there is at most
+  \[
+    2\E[ZY_0]/m\le C(D+\log H)^C m^{-1/6}.
+  \]
+  Taking the other failures to have probability $o(H^{-N})$
+  proves the second test of Lemma~\ref{L:mixture-price-tests}.
+\end{proof}
+
+\subsection{A long interval without a meeting}\label{S:mixture-gap-test}
+
+The proof of Lemma~\ref{L:mixture-close-disjoint} starts
+with two paths on one record. We need the same estimate
+if only part of the record is shared. We will also use it
+when a shared place has two marks drawn conditionally on
+one report, as in~\eqref{E:mixture-posterior}.
+
+\begin{lemma}\label{L:mixture-gap-test}
+  On a fixed interval of length $u$ prescribe a bin of
+  width $W_u$ for the output of the first path. Take two
+  paths on one record, on two records with common retention,
+  or in physical time on the two completions of reports.
+  For an integer $m$ large and $r=u/m$ sufficiently large,
+  the probability of finding such paths with
+  \[
+    S_1,S_2\ge-m^{1/4}B_u,\qquad
+    \text{distance at most }W_u/m^2\text{ throughout},
+  \]
+  and with no meeting, is at most $C e^{-cm^{1/4}}$.
+  For this test count as a meeting any use by both paths
+  of the same arrival place, even with different marks.
+  In the latter case the two vertices need not have the
+  same edges or payments.
+\end{lemma}
+
+\begin{proof}
+  Use disjoint occurrence as in van den Berg and
+  Kesten~\cite[Theorem~(3.3)]{berg.kesten:85:inequalities}.
+  Their theorem concerns two events. We need the comparison
+  for a family of pairs, so we repeat the step on one bit.
+
+  We explain the comparison for a report. The common
+  arrivals are a Poisson process of pairs of types, with
+  intensity depending on time and site. On a finite box
+  split each mesh cell into independent occupancy bits
+  by site, stream and pair of types. Keep requirements
+  for two prescribed trajectories using disjoint sets
+  of bits. They ask only for presences, including all
+  stays on the trajectories. Any extra letter permits a
+  stay. The drift is paid for the entire interval. An
+  extra letter can create a meeting, but it does not
+  decrease the score or change the ordinary trajectories.
+
+  Given all other bits, a surviving pair of requirements
+  at one common bit asks for its presence on at most one
+  side. If some pair asks for neither, the union already
+  holds. Otherwise replacing the bit by two independent
+  bits cannot lower the probability of the union. Iterate
+  and forget the disjointness constraint. This bounds
+  the desired probability by the one for independent
+  records without the meeting restriction. For fixed
+  positive mesh in height, first refine the grid in time.
+  The ordered lists on a finite box then agree almost surely
+  with the continuous lists. One may test confinement
+  with a fixed margin for the supporting anchors and
+  exhaust the line by the depth bound. The comparison
+  has factor one for every height mesh.
+
+  In the independent records split the interval into $m$
+  panels. The second output is in the first or an adjacent
+  bin. Replacing the portions by the best for their own
+  ends improves each total score by at most $2m^{1/4} B_u$
+  outside probability $Ce^{-c m^{1/4}}$, by
+  \eqref{E:mixture-one-panel}. Since $B_u=m^{1/3} B_r$,
+  on all but a quarter of the panels both improvements
+  are at most $C m^{-5/12}B_r$. Use
+  Lemma~\ref{L:mixture-panel-list} for the first path,
+  losing at most a further quarter to make its displacements
+  at most $C W_r$. There are $O(1+m^{2/3})$ possible last
+  bins of width $W_r$.
+
+  Thus on at least half the panels all ends lie in a
+  fixed enlargement of the prescribed smaller bin for
+  that panel, and the two midpoints are within $W_r/m$.
+  For each panel of a fixed list this costs probability
+  at most any prescribed $\delta>0$ by
+  Lemma~\ref{L:mixture-midpoints}. Choose $\delta$ with
+  $2e^{C_2}\sqrt\delta<1$, then take $m,r$ large enough
+  to fit the slack and distance. One may first fix the
+  two small tolerances in the midpoint lemma and then use
+  those same tolerances for every larger $m$. Independence
+  across panels and summation over the lists give at most
+  $(2e^{C_2}\sqrt\delta)^m$ per last bin besides the errors
+  already paid. This proves Lemma~\ref{L:mixture-gap-test}.
+\end{proof}
+
+\begin{proof}[Proof of the third test of Lemma~\ref{L:mixture-price-tests}]
+  On either of the two intervals of length $u=t/5$ apply
+  \eqref{E:mixture-polynomial} for score and range.
+  Choose $m=\lceil H^k\rceil$ with $k$ so large that the
+  score bound in units of $B_u$ is $o(m^{1/4})$. First
+  make the mesh $H^{-k'}t$ so small that the range on
+  each mesh interval is below $W_u/(4m^2)$. Use
+  \eqref{E:mixture-polynomial} with minimum length
+  $H^{-k'}t/2$ and $k'$ large after $k$. Take comparable
+  equal spacings. At those cuts apply the first test with
+  the same diameter allowance and failure power paying
+  for all cuts. The slack exponent is chosen last, also
+  making the slack fit the minimum length. All contenders
+  now stay within distance $W_u/m^2$ throughout. There
+  are polynomially many possible output bins. Hence
+  Lemma~\ref{L:mixture-gap-test} bounds the probability
+  of any pair failing to meet by $o(H^{-N})$. The other
+  errors can be made this small too. This completes
+  Lemma~\ref{L:mixture-price-tests}.
+\end{proof}
+
+In particular, under~\eqref{E:mixture-resolution}, on any
+fixed interval of length $u$ comparable with $l$, we can
+exclude disjoint paths within $R^{-\zeta} W_u$ throughout
+with scores at least $-L_R B_u$, for fixed $\zeta>0$.
+The cost per specified output bin is at most $C_D R^{-D}$
+for any prescribed $D$. Take $m=\lfloor R^\nu\rfloor$
+with $0<\nu<\min(\zeta/3,1/10000)$. This is why we can
+test many more intervals for absence of a meeting than for
+the diameter at a cut.

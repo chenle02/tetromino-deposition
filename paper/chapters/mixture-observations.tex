@@ -1,0 +1,363 @@
+\section{What a cut must remember}\label{S:mixture-remember}
+
+At one cut we want two answers. How much does the average
+squared gap change when we give the two classes one more
+site of separation? What is the chance of seeing their
+winners meet here? We shall exchange two pieces of the
+record between independent experiments. For that exchange
+we must be able to read \emph{both} answers from the same
+two windows. A price can change the winning class, so
+keeping just the two winning paths would lose information.
+
+Use the conventions of Section~\ref{S:mixture-letters},
+including positive mesh on the interaction clock. We follow
+the two observations in the Stephens draft~\cite[Sections~25--27]{ballistic-kpz:26:draft}.
+For general pieces we must keep a signed difference as in
+Lemma~\ref{L:mixture-signed-charge}.
+
+At a cut $o$ we define two numbers, $X_o$ and $Y_o$. By
+Lemma~\ref{L:mixture-mass} the means of their integrals over
+all cuts are $x_j(A)$ and $y_j(A)$
+of~\eqref{E:mixture-observations}. We prove two results.
+Lemma~\ref{L:mixture-bulk} bounds each moment of the total
+mass $T_N$ of $|X_o|+Y_o$ by a multiple of $n^\gamma$, for
+every $\gamma>0$, and says that little of it lies at very
+early or very late ages. We use it first in
+Section~\ref{S:mixture-refill}. Lemma~\ref{L:mixture-read}
+says which scores near a cut determine $Y_o$ and the number
+$X_o^L$ that we get from $X_o$ by a cut-off at level $L$. We
+use it in Section~\ref{S:mixture-four-records}.
+
+The integral of $X_o$ does not bound that of $|X_o|$, since
+the signs can cancel. We therefore look for what a
+contributing cut must have. By Lemma~\ref{L:mixture-witness}
+it has two nearly optimal paths, one for each class, which
+reach sites within four of each other and have not met before.
+Lemma~\ref{L:mixture-count} bounds the number of such places
+at one scale. We average over about $\log n$ scales. At late
+ages the two paths would have met already, by
+Proposition~\ref{P:mixture-common}.
+
+For the second result the model is Lemma~\ref{L:sh-b5}. Its
+conclusion is that $X^L$ and $Y$ agree in two systems if the
+option paths of score at least $M_J-5L$ visit the same two
+windows and see the same clocks between them, and if the
+scores up to the first window and from the second one agree up
+to constants. For general pieces we have to insert each type
+at three anchors instead of two, since $X_o$ compares
+neighbouring anchors.
+
+\subsection{The mass assigned to an arrival}\label{S:mixture-mass}
+
+In~\eqref{E:mixture-observations} replace $F_N$ by $F_N^q$,
+the height above the initial line. In all the calculations
+with a list of starts put the tilt on both half edges as
+in~\eqref{E:mixture-entry-exit}. This is equivalent to
+subtracting $qi$ from the offer at start $i$ and leaving
+$qx$ at the other end $x$. In particular a translation
+of the right list by one, with offers unchanged in the new
+convention, subtracts exactly the $q$ of~\eqref{E:mixture-lift}.
+Artificial translations have zero payment.
+
+For a cut $o=(t,z)$, age and anchor, use the measure
+$d\nu=dt$ times counting measure. Write $g_{z,m}$ for
+the charge of~\eqref{E:mixture-local-charge} at price $p$
+and $y_{z,m}$ for the meeting test of~\eqref{E:mixture-merge}
+with the indicated spread inserted. Put
+\begin{equation}\label{E:mixture-masses}
+  \begin{aligned}
+    X_o&=\sum_m\rho_m\int_{\mathbb R}g_{z,m}(p)\,dp,
+    &Y_o&=\sum_m\rho_m y_{z,m},\\
+    \Lambda_o&=|X_o|+Y_o, & T_N&=\int\Lambda_o\,d\nu(o).
+  \end{aligned}
+\end{equation}
+The sums are over spreads. An additive arrival commutes
+with opening the site and cannot be a first meeting. Its
+clock is still present on either side of the cut. We use
+$\nu$ here only for the measure on cuts. The total rate
+in either sum is at most one.
+
+\begin{lemma}\label{L:mixture-mass}
+  Under these conventions
+  \begin{equation}\label{E:mixture-two-integrals}
+    x_j(A)=\int\E X_o\,d\nu(o),\qquad
+    y_j(A)=\int\E Y_o\,d\nu(o).
+  \end{equation}
+  If $A\subset[-m,0]$ and the largest left offer is zero,
+  $\big|\sum_{j=1}^{m-1}x_j(A)\big|\le Cm$.
+\end{lemma}
+
+\begin{proof}
+  Write $\Delta=M_A-M_j$. In integrating the hinge
+  $(x-p)_+$ over prices subtract
+  $(-p)_++x\mathbf1_{\{p<0\}}$. The integral is then
+  $x^2/2$. The subtractions cancel in expectation between
+  $\Delta$ and the gap after translation. Indeed the left
+  score is unchanged, and the right score has the same law
+  because we subtracted $q$ on moving the right site one
+  step along the tilted line. Use
+  Lemma~\ref{L:mixture-signed-charge}. Lemma~\ref{L:mixture-charge-site}
+  bounds the integral of the absolute contributions at an
+  anchor by $C P_z^2$. Only a bounded enlargement of the
+  reached range is needed. It has moments of every order,
+  as do the relevant scores by Lemma~\ref{L:mixture-short}.
+  This justifies the integration. For $y$ distinguish one
+  actual spread in the Poisson series as in~\eqref{E:mixture-merge}.
+  The two rightmost paths have common continuations at a
+  common vertex. They meet first at a spread, including the
+  case of a move to an exterior wait.
+
+  Telescope the squared gaps. Each end gap is bounded in
+  absolute value by the oscillation on $[-m,m]$, which has
+  second norm at most $C\sqrt m$ by
+  Lemma~\ref{L:mixture-space-upper}. This bounds the
+  \emph{signed} sum and proves Lemma~\ref{L:mixture-mass}.
+\end{proof}
+
+\subsection{How often the inputs can come close}\label{S:mixture-cut-count}
+
+Here and in the next two lemmas take $n\le N\le n^{C_0}$
+with $C_0\ge2$. Translate one start to zero and require
+\begin{equation}\label{E:mixture-cut-conditions}
+  \begin{gathered}
+    j-\min A\le C_0 n^a W_n,\qquad
+    j-\max A\ge c_0 n^{-a}W_n,\\
+    0\le a\le\eta/4,\qquad
+    \eta=\min(\alpha_0,1-2\beta_0).
+  \end{gathered}
+\end{equation}
+The powers are from~\eqref{E:mixture-frame-powers}.
+The left offers can be arbitrary and $c_0>0$ is fixed.
+Call a probability negligible if it is at most $C_Jn^{-J}$
+for every $J>0$.
+
+For $D\ge1$ set $h_D=\log^D(2+N)$. Count $(i,x)$ once if
+at some cut in $[i,i+1)\cap(0,N)$ two ordinary paths have
+slack at most $h_D$ in their own classes, are disjoint
+through that layer and have moving indices $x$ and some
+$x'$ within $h_D$ of $x$. Use integer $i,x$ and allow both
+ordinary layers of every step. Call the count $Z_D$.
+
+\begin{lemma}\label{L:mixture-cut-count}
+  For fixed $1\le l<\infty$ and $0<\epsilon<1$,
+  \begin{equation}\label{E:mixture-cut-count}
+    \|Z_D\|_l\le C_{D,l,\epsilon}n^\epsilon.
+  \end{equation}
+  If $a\le\eta\epsilon/2$, the probability of any such
+  pair by $n^{1-\epsilon}$ is negligible.
+\end{lemma}
+
+\begin{proof}
+  We adapt Lemma~\ref{L:sh-b2}. By~\eqref{E:mixture-frame-powers}
+  all starts are within $N$ for large $n$. By
+  Lemma~\ref{L:mixture-short} the moving sites reached are
+  within $C N+Y$ except with probability $Ce^{-cY}$. Thus
+  $\|Z_D\|_l\le C_l N^2$. We may restrict to $|x|\le C_5 N$
+  for large fixed $C_5$.
+
+  Choose $0<d_1<d_2<\min(1/2,\epsilon/8)$. Each counted
+  path is within $h_D$ for its own start. Apply
+  Lemma~\ref{L:mixture-ordinary} at cutoff $n^{d_1}$ with
+  parameter $\log^2(2+N)$. Use an enclosing interval for
+  any shorter piece. The displacement through $n^{1-\epsilon}$
+  divided by the initial separation is at most
+  \[
+    C n^{a-2\eta\min(1-d_1,\epsilon)}\log^k(2+n)
+  \]
+  outside negligible probability, since $W$ has lower
+  power $2\alpha_0$. The drift cancels from the separation.
+  This proves the early assertion, and in all cases excludes
+  the first $\sqrt n$ units by the same calculation.
+
+  For each remaining deterministic pair take the $m_0$
+  dyadic radii $n^{d_1}\le r\le n^{d_2}$, with $m_0\asymp\log n$.
+  Use the origin $(i,x)$ for the shell estimates and put
+  \[
+    u=r\lfloor i/r\rfloor-20r,\qquad
+    y=\lceil W_r\rceil\lfloor x/\lceil W_r\rceil\rfloor .
+  \]
+  We have $[u-8r,u+8r]\subset[0,N]$. Extend the records
+  beyond the time ends and supply a second copy independently.
+  Lemma~\ref{L:mixture-shell-fail} and
+  Proposition~\ref{P:mixture-shells}, with $P_0>C_0+2$,
+  give the following except at a quarter of the radii,
+  with any prescribed polynomial accuracy after a union
+  over the pairs. A visit within one unit in time and
+  $h_D$ sites gives bounded positions and absolute subcosts
+  out to $30r$, in the units of $r$. The prefixes are
+  disjoint through $u-2r$. Connections in part 3 of
+  Lemma~\ref{L:mixture-count} have durations in $[r,3r]$
+  with bounded ends in these units. Thus the encounter
+  holds for fixed $A$.
+
+  Use also the local tests of order $\lceil l\rceil$ in
+  Lemma~\ref{L:mixture-count}. For one pair their time
+  strips lie in $[i-21r,i-19r]$ and are disjoint across
+  radii. Failure at more than a quarter costs at most
+  $2^{m_0}\xi^{m_0/4}$. Choose $\xi$ to cover the same
+  union and power. Each counted pair now contributes at
+  half the radii or more. At each radius the distinct
+  centres have bounded packing, with at most
+  $r\lceil W_r\rceil\le Cn^{2d_2}$ preimages each. Hence
+  \[
+    Z_D\le \frac{C n^{2d_2}}{m_0}
+    \sum_r\sum_\zeta\mathbf1_{E_\zeta(A)\cap G_\zeta}
+  \]
+  on the stated event. Sum the norms and pay for its
+  complement with the crude bound at order $2l$.
+  This proves Lemma~\ref{L:mixture-cut-count}.
+\end{proof}
+
+\subsection{Actual contributions and their truncations}\label{S:mixture-mass-truncation}
+
+To form $X_o^L$ use only $|p-\Delta|\le L$. In each
+difference in~\eqref{E:mixture-local-charge} raise both
+members to at least $M-L$, with $M$ the ordinary priced
+maximum. Cap the nonnegative difference at $L$ before
+restoring its sign. This gives
+\begin{equation}\label{E:mixture-truncated}
+  |X_o^L|+Y_o\le4L^2+1,\qquad
+  |X_o|+|X_o^L|\le C P_z^2 .
+\end{equation}
+Indeed each absolute contribution only decreases. The
+absolute value of their sum can increase.
+
+\begin{lemma}\label{L:mixture-witness}
+  There is a fixed power $P_5$ such that with
+  $R=\log^{P_5}(2+n)$, outside negligible probability,
+  the following hold at all cuts away from operations.
+  \begin{enumerate}
+    \item On the reached range, with a padding of twenty
+      sites, all continuation differences within twelve
+      sites are bounded by $R$, including the cost of a
+      shift in the slope. We may take $D_*,P_z\le R$ in
+      \eqref{E:mixture-charge-radius} wherever relevant.
+      Erasing an option and taking an ordinary continuation
+      from its input loses at most $R+C$.
+    \item At $\Lambda_o>0$ there are two ordinary paths
+      at slack $5R+5$ in their respective classes. They
+      reach two strictly oppositely labelled inputs within
+      four sites of each other and of $z$, and are disjoint
+      up to that cut. They are optimal to their inputs.
+    \item For $L\ge5R+5$, $X_o^L=X_o$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  The cut can be chosen after seeing the clocks. To prove
+  part 1 use the construction of Lemma~\ref{L:sh-b3}.
+  Write $i=\lfloor t\rfloor$ and take $l_0$ a sufficiently
+  high power of $\log(2+n)$ rounded up. For $N-i\ge l_0$
+  apply Lemma~\ref{L:mixture-ordinary} with cutoff $l_0$
+  to the free winner from every site $x$ in the padded
+  deterministic range of Lemma~\ref{L:mixture-cut-count}
+  at age $i$. At $i+l_0$ the winner is at a physical site
+  $x_1$ with
+  \[
+    |x_1-x-dl_0|\le C W_{l_0}\log^{2k_1}(2+n)=o(l_0).
+  \]
+  From each required neighbour at $i+1$ reach every such
+  target by $i+l_0$. Lemma~\ref{L:mixture-short} gives
+  this simultaneously, using the gap to the extreme
+  velocities. On this whole short interval it also bounds
+  absolute costs by $C l_0$. From $x$ at $i$ stay to the
+  cut and use the best continuation. From the neighbour
+  at the cut stay up to $i+1$, connect to $x_1$ and use
+  the old suffix. These comparisons in both directions
+  give part 1 after increasing the power. If $N-i<l_0$,
+  compare directly with stays by the same short estimate.
+  The polynomial union costs negligible probability.
+
+  For $X_o\ne0$ choose a contributing term at a price off
+  the finitely many ties. By Lemma~\ref{L:mixture-charge-site}
+  the two opposite inputs score at least $M-D_*-P_z$ each.
+  Their own unpriced losses are at most $D_*+P_z$, and
+  $|p-\Delta|\le D_*+P_z$. Each smaller member in a nonzero
+  difference is at least $M-D_*$ by the bound on $B$ in
+  the proof of Lemma~\ref{L:mixture-charge-site}.
+  Thus neither floor, cap nor price restriction changes
+  a nonzero term. This proves part 3 also in the case
+  when nonzero terms cancel.
+
+  For $Y_o>0$ take a contributing spread. Just before
+  insertion the rightmost winners use sites $i'<j'$.
+  Both enter the spread or one moves to the other's
+  exterior wait. At each input their best completion in
+  the inserted record is common to the two classes. Thus
+  the left class strictly prefers $i'$ to $j'$, since it
+  takes the rightmost optimum, and the right class weakly
+  prefers $j'$ to $i'$. With $D^A,D^B$ the unpriced
+  prefix scores this gives
+  \[
+    D^A_{j'}-D^B_{j'} < p < D^A_{i'}-D^B_{i'}
+  \]
+  for a nonempty interval of prices, allowing infinite
+  endpoints. Using the ordinary continuation in place of
+  the insertion loses at most $P_z$. The inserted maxima
+  dominate the ordinary ones by stays.
+
+  In both cases the two optimal prefixes cannot have met.
+  Splicing at a meeting would reverse the classes at fixed
+  total score, contradicting the two strict labels. Fix
+  one such pair for all subsequent tests, for instance
+  by enumerating types and rational prices and taking
+  rightmost paths. This proves Lemma~\ref{L:mixture-witness}.
+\end{proof}
+
+\begin{lemma}\label{L:mixture-bulk}
+  For every $1\le l<\infty$, $\gamma,J>0$, and
+  $L\ge\log^{b_0}(2+n)$ with $b_0>P_5$ fixed,
+  \begin{equation}\label{E:mixture-mass-bounds}
+    \begin{aligned}
+      \|T_N\|_l&\le C_{l,\gamma}n^\gamma,\\
+      \left\|\int |X_o-X_o^L|\,d\nu(o)\right\|_l
+      &\le C_{l,J}n^{-J},\\
+      \left\|\int_{t\le n^{1-\epsilon}}\Lambda_o\,d\nu(o)\right\|_l
+      &\le C_{l,\epsilon,J}n^{-J}
+      &&(0<\epsilon<1,\ a\le\eta\epsilon/2).
+    \end{aligned}
+  \end{equation}
+  For $N=n^{1+\zeta}$, $0<\zeta<1/2$, $a\le\eta\zeta/8$,
+  some $\delta_0>0$, which may depend on $\zeta$ but
+  is independent of $a,l$, satisfies
+  \begin{equation}\label{E:mixture-mass-late}
+    \left\|\int_{t\ge N/2}\Lambda_o\,d\nu(o)\right\|_l
+    \le C_l n^{-\delta_0/l},\qquad
+    1-Cn^{-\delta_0}\le y_j(A)\le1 .
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The original and truncated absolute masses have at most
+  polynomial moments of every fixed order, uniformly in
+  $L$. Indeed nonzero terms require reached sites, and
+  for radius $s\ge C(N+1)$ the probability of exceeding
+  that range is at most $C e^{-cs}$. By
+  Lemma~\ref{L:mixture-short} on the padded range, the
+  supremum of the continuation oscillations there has
+  each fixed norm at most $C_l(s+N)$. Apply
+  \eqref{E:mixture-truncated} and sum by Cauchy--Schwarz
+  over doubled radii. Thus exceptions of negligible
+  probability cost any desired power in norm.
+
+  On the event of Lemma~\ref{L:mixture-witness},
+  $T_N\le C R^2 Z_D$ with $D>P_5$ sufficiently large.
+  Each counted pair covers at most nine moving anchors
+  and one unit of age at each. Lemma~\ref{L:mixture-cut-count}
+  at a smaller power and the simultaneous truncation
+  prove~\eqref{E:mixture-mass-bounds}.
+
+  For the late ages take $\kappa_0=\zeta/(2+2\zeta)$.
+  By~\eqref{E:mixture-frame-powers},
+  $W_{N^{1-\kappa_0}}/W_n\ge c n^{\alpha_0\zeta}$.
+  Thus Proposition~\ref{P:mixture-common} applies to all
+  starts. Outside a probability $O(n^{-c})$ the rightmost
+  winners themselves meet. Moreover we can reroute both
+  witnesses through the common site at $0.45N$ without
+  loss, preserving their tails from $0.49N$ on. At any
+  cut after $N/2$ these prefixes are still optimal at
+  their old inputs. The meeting contradicts their strict
+  labels. On the exception use norm $2l$ in the first
+  estimate with $\gamma=c/(4l)$. This proves
+  Lemma~\ref{L:mixture-bulk}.
+\end{proof}

@@ -1,0 +1,254 @@
+\subsection{The first successful radius}\label{S:mixture-first}
+
+If two records pass the test at a fixed radius, exchanging
+the cylinder swaps the two observations. We still have to
+choose the radius. On reversing the exchange we must find
+the same radius again. In particular, every earlier failure
+must stay a failure. This is the reason for requiring one
+change to work for all fillings.
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-exchange} and its tilted version]
+  We prove~\eqref{E:mixture-exchange} in both frames of
+  Section~\ref{S:mixture-frame} for positive mesh, with
+  $F_N^q$ and~\eqref{E:mixture-frame-scale}. Use the
+  choices in~\eqref{E:mixture-radii}. For the choice by
+  trials we follow Propositions~\ref{P:tt-exchange}
+  and~\ref{P:sh-exchange}. At two fixed cuts in $\mathcal B$
+  put $\bar X_i=X^L_{o_i}$, $\bar Y_i=Y_{o_i}$ in the
+  original copies and write
+  \begin{equation}\label{E:mixture-product-mass}
+    \begin{aligned}
+      \Lambda&=(|\bar X_1|+\bar Y_1)(|\bar X_2|+\bar Y_2),\\
+      \mathfrak m(f)&=\int_{\mathcal B^2}\E[\Lambda f]\,
+      d\nu(o_1)\,d\nu(o_2).
+    \end{aligned}
+  \end{equation}
+  By independence and Lemma~\ref{L:mixture-bulk},
+  $\mathfrak m(1)\le C_\gamma n^\gamma$ for every
+  $\gamma>0$.
+
+  \paragraph*{An exchange that can be undone.}
+  Write $\sigma_r$ for the exchange in $C_r$ of
+  \eqref{E:mixture-match-cylinder}. These maps commute,
+  preserve the product law and act on whole marked records
+  by anchor. Denote the individual shell tests of
+  \eqref{E:mixture-good-radius} by $E(I,r)$. Split their
+  intersection $E_r=A_r^\circ\cap E_r^{\rm out}$ at
+  $\pm h_1r$ in original time relative to the cuts.
+  This is a shell boundary for large $n$ since $h_1$
+  is dyadic. In $A_r^\circ$ test the \emph{entire spatial
+  slices} of the inside shells, including the two central
+  unit shells.
+
+  Let $\mathcal F_r$ give the exterior of the two holes
+  $I_r$. Let $J_r$ require working windows in all four
+  assignments and agreement of the three arrays at each
+  fixed inner index. Define
+  \begin{equation}\label{E:mixture-first-test}
+    G_r^0=\{\mathbb P(A_r^\circ\cap J_r^c\mid\mathcal F_r)=0\},
+    \qquad G_r=A_r^\circ\cap G_r^0 .
+  \end{equation}
+  Use the version integrating two fresh independent
+  fillings. Then $\mathbb P(G_r\cap J_r^c)=0$. On $J_r$,
+  Lemma~\ref{L:mixture-read} gives equality of both
+  observations for fixed inner index. Thus $\sigma_r$
+  interchanges the two barred pairs.
+
+  The map $\sigma_r$ acts separately inside and outside
+  the holes. It permutes the inner indices in $J_r$ and
+  preserves $A_r^\circ$ by Lemma~\ref{L:mixture-shell},
+  so preserves this version of $G_r$. For $l\le h_1r$,
+  $\sigma_l$ acts inside $I_r$. It fixes $G_r^0$ and
+  preserves $A_r^\circ$ by the same whole-slice tests.
+  On a fixed decreasing list with successive ratios at
+  most $h_1$, exchange at the first $G_r$ and do nothing
+  if there is none. Each piece of this partition is
+  preserved by its own map. This gives a measure-preserving
+  involution.
+
+  \paragraph*{Many chances to make a success.}
+  Put $m_0=|\mathcal D|\asymp\log n$. Use the shell
+  threshold for exceptional fraction $0.01$ with failure
+  probability $O(n^{-20})$, uniformly in $D$. Take
+  $D/2$ larger than the range bound in
+  Lemma~\ref{L:mixture-where} and choose the parameters
+  of Proposition~\ref{P:mixture-match} with exceptional
+  fraction $0.02$ per copy in
+  Proposition~\ref{P:mixture-frequent}. Decrease $h_1$
+  also for Lemma~\ref{L:mixture-where}. At a cut passing
+  the position test there, $E_r$ gives the working windows
+  in the original records. Indeed it gives the required
+  motion about the central visit. A joint fixed-cut
+  exception of probability $O(n^{-20})$ costs $O(n^{-2})$
+  in $\mathfrak m$ by~\eqref{E:mixture-truncated}. A power
+  loss in $\mu_*$ in either copy costs a power in
+  $\mathfrak m$ by independence and~\eqref{E:mixture-mass-bounds}.
+  Discard also the simultaneous truncation exception, so
+  positive weight supplies the original witnesses.
+
+  Let $\mathcal R_r$ be the four time shells in
+  \eqref{E:mixture-four-strips} in both copies. For tests
+  reading these shells alone and each failing with probability
+  at most $\eta'$, the chance of at least $0.01m_0$ failures
+  is at most
+  \[
+    2^{m_0+1}(\eta')^{0.005m_0}.
+  \]
+  One parity of dyadic indices accounts for half the
+  failures or more, and the shell interiors on that parity
+  are disjoint. Take $\eta'$ small for the stated fixed-cut
+  power. Apply this to the extra tests of
+  Proposition~\ref{P:mixture-match}. This fixes the kernels
+  $\Xi_r$ and constants $C_*,\pi$.
+
+  A trial at $r$ will change these four strips. They
+  lie so close to the centre of a much larger cylinder
+  that even a change invisible outside its hole might
+  alter one of its central tests. We therefore test the
+  same strips again with the allowances for the larger
+  radii, both before and after the change.
+
+  For an integer $b$ with $2^{1-b}\le h_1$ put
+  \[
+    P_r^\circ=\bigcap_{\substack{s\in\mathcal D\\s\ge2^b r}}
+    \ \bigcap_{I\in\mathcal R_r}E(I,s).
+  \]
+  Only the test radius varies. By Lemma~\ref{L:mixture-shell-fail}
+  its failure probability tends uniformly to zero with $b$.
+  Require $P_r^\circ$ on input and conditional probability
+  of failure on output at most $\pi/2$. By the density
+  bound and Markov this costs at most
+  \[
+    (1+2C_*/\pi)\mathbb P((P_r^\circ)^c).
+  \]
+  Enlarge $b$ to put this below $\eta'$ and apply the
+  parity bound again.
+
+  To count missed chances we must preserve earlier failures.
+  We design the trial so that, apart from the central test,
+  it can be read from outside the holes.
+
+  Let $K_r$ require the output of $\Xi_r$ to belong to
+  $G_r^0\cap P_r^\circ$ and each diagonal assignment
+  to have agreement of all three arrays before and after
+  the change. Say a trial passes on
+  \begin{equation}\label{E:mixture-trial-selection}
+    \mathcal T_r=E_r\cap P_r^\circ\cap
+    \{\mathbb P_{\Xi_r}(K_r\mid\text{input})\ge\pi/2\}.
+  \end{equation}
+  Apart from $A_r^\circ$ this test uses only $\mathcal F_r$.
+  Indeed the prefix prices end at $-h_1$ and the free
+  suffix prices begin at $h_1$. The kernel reads only
+  the four strips.
+
+  There are two averages here. In~\eqref{E:mixture-first-test}
+  keep the exterior fixed and draw the two fillings.
+  The tests $E_r^{\rm out}$ and $P_r^\circ$ keep their
+  answers. The central test $A_r^\circ$ may change. We
+  ask whether, except on a null set of fillings, passing
+  that test implies $J_r$.
+
+  In~\eqref{E:mixture-trial-selection} fix the entire
+  input, including the actual fillings. Draw only the
+  additions on the four strips. Now $A_r^\circ$ keeps
+  its answer. To check $G_r^0$ on the output we have
+  to allow fresh fillings there as well. This is why
+  preparing the two actual middles alone would not do.
+
+  Denote by $U$ the remaining positive weight inputs after
+  the two individual exclusions and the three frequency
+  exclusions. Then $\mathfrak m(\mathbf1_{U^c})\le Cn^{-c_0'}$
+  for some $c_0'>0$. At least
+  $(1-2\cdot0.02-3\cdot0.01)m_0$ radii on $U$ pass the
+  individual tests just specified. At each one, the
+  sufficient event of Proposition~\ref{P:mixture-match}
+  works for the actual filling and every admitted filling.
+  A fresh filling passing $A_r^\circ$ on output passes
+  it on input because the changes miss those times. The
+  original outer shell tests persist on input, so such
+  a filling is admitted. Hence $J_r$ holds on output for
+  almost every such filling. Integration gives $G_r^0$
+  there. Null exceptions at faces are harmless by Fubini
+  and the density bound. Imposing $P_r^\circ$ on output
+  costs at most $\pi/2$. Thus on $U$ at least $0.9m_0$
+  trials pass.
+
+  \paragraph*{Which earlier decisions survive?}
+  On $U\cap\mathcal T_r$ a change counted in $K_r$
+  retains $A_r^\circ$, hence gives $G_r$ and almost
+  surely $J_r$. The windows work on input and output,
+  the holes are unchanged, and the diagonal arrays agree.
+  By Lemma~\ref{L:mixture-read} the change preserves the
+  two signed observations and the two meeting observations,
+  hence $\Lambda$. For $s\ge2^b r$ the added anchors
+  are inside $I_s$. The exterior tests there stay fixed.
+  All affected central shell tests pass on both sides
+  by $P_r^\circ$. Thus $G_s$ and $\mathcal T_s$ persist
+  with their old truth values, including failures.
+  We need no condition on membership of the output in $U$.
+
+  For example, an earlier trial at $s$ may have failed
+  its central test. The strips that we touch passed
+  the tests at $s$ already, by $P_r^\circ$ on input.
+  Some untouched part must therefore have failed and
+  still does. A failure in the exterior of $I_s$ is
+  even simpler. We have changed nothing there.
+
+  \paragraph*{Bounding the number of missed chances.}
+  Fix a decreasing list of radii separated by factors at
+  least $2^b$. Let $a_j$ count earlier passed trials and
+  let $j_*$ be the first success, one past the list if
+  necessary. On $U\cap\mathcal T_{r_j}\cap\{j_*>j\}$
+  the counted change makes $j_*=j$ while preserving
+  $a_j,\Lambda$. Its conditional probability is at least
+  $\pi/2$. The output measure with this success indicator
+  is bounded by $C_*$ times the product law before any
+  division by success probability. For $\theta>1$ we obtain
+  \[
+    \mathfrak m\!\left(\theta^{a_j}
+    \mathbf1_{U\cap\mathcal T_{r_j}\cap\{j_*>j\}}\right)
+    \le (2C_*/\pi)
+    \mathfrak m\!\left(\theta^{a_j}\mathbf1_{\{j_*=j\}}\right).
+  \]
+  Sum over $j$. The right events are disjoint. On $U$ the
+  left powers run once through $0,\ldots,a_{j_*}-1$.
+  Hence
+  \[
+    \mathfrak m(\theta^{a_{j_*}})
+    \le\mathfrak m(1)+(\theta-1)(2C_*/\pi)
+    \mathfrak m(\theta^{a_{j_*}})
+    +\theta^{m_0}\mathfrak m(\mathbf1_{U^c}).
+  \]
+  Take $\theta>1$ with middle coefficient below $1/2$
+  and $\theta^{m_0}\le n^{c_0'/2}$. The left side is
+  $O_\gamma(n^\gamma)$ for every $\gamma>0$.
+
+  In each of the $J\ge c_b\log n$ complete blocks of
+  $2b$ consecutive radii choose one of the first $b$
+  independently and uniformly. For a fixed sample in
+  $U$ the number $H$ of missed trials on this list has
+  mean at most $0.1m_0/b\le J/4$ for large $n$. Thus
+  $\E_{\rm list}2^H\le e^{J/4}$, so $H>J/2$ has
+  exponentially small probability in $J$. Otherwise no
+  success forces $a_{j_*}\ge J/2$. Taking $\gamma$
+  small after $\theta,b$ shows that the average mass
+  of no success is at most $Cn^{-c}$, including $U^c$.
+  Some fixed list has this bound.
+
+  At success its involution reverses the sign of
+  \[
+    \bar X_1\bar Y_2-\bar Y_1\bar X_2 ,
+  \]
+  whose absolute value is at most $\Lambda$. Integrate
+  over the records at fixed cuts, then over the cuts.
+  Independence factors the two products. Remove the
+  truncation and restore the omitted cuts by
+  Lemmas~\ref{L:mixture-bulk} and~\ref{L:mixture-where}.
+  The error still saves a power, since the absolute
+  integral in the other copy is $O_\gamma(n^\gamma)$
+  for every $\gamma>0$. By~\eqref{E:mixture-two-integrals}
+  this gives the determinant bound. The other two
+  estimates follow from Lemma~\ref{L:mixture-bulk}.
+  This proves Lemma~\ref{L:mixture-exchange} also for
+  the tilted, centred heights in the two frames.
+\end{proof}

@@ -1,0 +1,314 @@
+\section{Look a little before the change}\label{S:mixture-look-earlier}
+
+The four vacant sites in Section~\ref{S:mixture-four-gaps}
+let us force a gain. The proof there loses a logarithm and a
+power of the least mass. At small mesh it would also lose
+the size of one payment. To avoid all three losses we must
+find a change made by a fairly frequent type and with space
+on the time axis on both sides of it.
+
+A change selected by a winning path is far from a typical
+arrival. Deleting that arrival can destroy the change itself.
+What survives deletion is a contact \emph{before} it. We
+shall count these earlier contacts and let their total time
+pay for the selection. For the change at the first meeting
+see the argument of the draft directed by
+Stephens~\cite[Sections~25--26]{ballistic-kpz:26:draft}
+and for contact counts see Section~\ref{S:mixture-contacts}.
+
+Lemma~\ref{L:mixture-space-lower} says that the stationary
+profile, after we subtract the slope, changes on average by at
+least order $\sqrt n$ over a distance $n$. Its constant does
+not depend on the mesh. We use it first in
+Section~\ref{S:mixture-implicit}.
+
+We write $X_n$ for the difference of the heights at $0$ and
+$n$, as before. It is enough to show that $\E X_n^2$ grows by
+at least a fixed amount when we open four sites. We look at
+the first change of colour on the winning path. We show that,
+in at least half of the cases, it is made by a frequent type,
+no other spread occurs near it for a time $\delta$ on either
+side, and the noise there is bounded. To bound the bad cases
+we delete the change. There is then a contact at time $\delta$
+before it, and we sum over such contacts with
+Proposition~\ref{P:mixture-contacts}.
+
+In a good case one of the two gaps around the change leaves us
+room. If it is the gap before the change,
+Lemma~\ref{L:mixture-middle} keeps the anchor that we need
+vacant throughout the middle third. In this third the extra
+arrivals move the left path by four sites. We use the gap
+after the change in the same way. At small mesh the path gains
+a fixed amount from the extra noise, also in an outer third,
+and otherwise from a few extra stays.
+
+The order of the constants is this. We take the allowance $H$
+large, then $\epsilon$ and $\delta$ small, and $C_*$ large.
+The age $t$ is large for each law and each $n$ separately.
+
+\begin{lemma}\label{L:mixture-space-lower}
+  In the setting of Lemma~\ref{L:mixture-space-upper}
+  we have
+  \begin{equation}\label{E:mixture-space-lower}
+    \E|P^q(n)-qn|\ge c\sqrt n\qquad(n\ge1).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  It suffices to work on the interaction clock with $h>0$.
+  In physical units the detrended profile is obtained by
+  division by $h$ at slope $hu$, by
+  \eqref{E:mixture-back-clock}. The image of the physical
+  compact set stays in a compact set of
+  \eqref{E:mixture-frame-interior}, allowing all additive
+  laws when $h=1$. We may reflect the law and use $q\ge0$.
+
+  \paragraph*{The measure to be estimated.}
+  Fix $n$ and the law with its mesh. At sufficiently large
+  $t$ the meeting event $C_{t/2}(n)$ has probability at
+  least $3/4$ by Lemma~\ref{L:mixture-tags} in physical
+  units. Indeed the corresponding slope is $q/h$ and
+  $L_t=o(\sqrt t)$ by Lemma~\ref{L:mixture-saving}.
+  Here the threshold may depend on all the parameters.
+  At fixed price $b$ use the four-site coupling of
+  Lemma~\ref{L:mixture-four-gaps}, including additive
+  arrivals as independent streams at their own sites.
+  Transport each site stream from $i$ to $i+4\ell_i$
+  and fill its four vacancies independently. The predictable
+  assignment preserves the joint law by exactly the
+  exponential martingale calculation there. The right offer
+  in the enlarged record is $b-q(n+4)$. Copying paths
+  gives a nonnegative gain whose expectation is
+  $U_{n+4}(b)-U_n(b)$. The centring is paid for the same
+  duration on the two paths.
+
+  Restrict original probability times $db$ to
+  \begin{equation}\label{E:mixture-switch-window}
+    C_{t/2}(n),\qquad X_n<b<X_n+1 .
+  \end{equation}
+  The mass lies between $3/4$ and one. As in
+  Section~\ref{S:mixture-four-gaps}, the path from zero
+  first changes from left to right at a spread of age
+  $r\le t/2$. Ignore the finitely many prices of ties
+  between the two classes. A site increment cannot change
+  a colour. All the subsequent active choices are copied
+  with shift four.
+
+  We claim that there are \emph{uniform} constants
+  $0<\delta\le1/4$, $\epsilon>0$ and $C_*<\infty$ for
+  which at least $1/2$ of the original unit of mass
+  satisfies~\eqref{E:mixture-switch-window} and all of
+  the following.
+  \begin{enumerate}
+    \item The change at anchor $z$ has $r\ge\delta$
+      and its type has probability at least $\epsilon$
+      in $\nu$.
+    \item Within twenty anchors of $z$ there is no other
+      spread during $[r-\delta,r+\delta]$.
+    \item On each side of $r$ in this interval the absolute
+      total of centred additive noise at every site within
+      twenty is at most $C_*$. Only the totals are tested.
+  \end{enumerate}
+
+  \paragraph*{Delete the selected point.}
+  Changes in the first $\delta$ units have mass $O(\delta)$.
+  By then there must have been a spread within four of
+  zero and the price interval has length one.
+  For all others insert a point of type $m$ at $z,r$
+  with weight $\nu(m)\,dr$. This is the one-point formula
+  of Last and Penrose~\cite[arXiv version,
+  (2.11)]{last.penrose:11:poisson}, also obtained by
+  singling out one point of the finite Poisson series.
+  Count only the first change for each price. Read the
+  record without this point through $r_0=r-\delta$.
+  Its cut $k$ is fixed by the prefix and the price.
+
+  Just before the point two opposite prefixes reach one
+  site through the change. Take the incoming site on
+  the left path and the attaining right departure or the
+  right wait at the destination. For a right move against
+  a left wait use the active right sender. If a right
+  exterior wait beats a right offer take the wait.
+  Both incoming sites are within four of $z$. Both
+  totals with the common continuation in the inserted
+  record are within one of $M$, by
+  \eqref{E:mixture-switch-window}. At $r_0$ the two
+  histories have opposite colours. Indeed strict preference
+  at a later site propagates back along an attaining prefix
+  by splicing. For the left path this holds up to its
+  first change.
+
+  Test depth at most $Q$ from $k,k+1$ during the next
+  $2\delta$ units. These two sites bound the inward
+  reaches of their respective half-lines by order.
+  Thus $|z-k|\le4Q+4$ on this test. Also require the
+  depth and absolute charge bounds $CQ$ in both directions
+  from every site within $32Q$ over this short interval.
+  The earlier two sites are then within $CQ$ of $k$.
+  In the deleted record each can still follow its own
+  path up to the point and optimize there. Deleting
+  the point costs at most four plus the oscillation of
+  the continuation on its incident sites, and cannot
+  increase the maximum, since an inserted spread allows
+  a stay. With continuation oscillation at most $CQ$
+  on the interval of radius $32Q$ after the point,
+  the deleted record therefore has
+  \[
+    E_{r_0}(b-qn,C'Q).
+  \]
+  We do not need to recover the two colours at $r$
+  after deletion.
+
+  \paragraph*{Integrate at the earlier age.}
+  Begin at a large dyadic $H$. Use the boxes of
+  Lemma~\ref{L:mixture-failed-box} starting at $r_0$ about
+  $k$, with the preceding short tests at every dyadic
+  $Q\ge H$. Assign depth failure from $k,k+1$ at
+  threshold $Q$ to size $2Q$. Localize the other failures
+  by Lemmas~\ref{L:mixture-short}
+  and~\ref{L:mixture-line-space}, assigning them to
+  containing boxes of strictly larger dyadic size.
+  Their conditional costs at size $S$ are
+  $Ce^{-cS^{1-\omega}}$, for any fixed $\omega>0$, with
+  polynomial factors absorbed by starting at smaller
+  exponent loss. Include the redraw tests of
+  Lemma~\ref{L:mixture-failed-box} even at the base size.
+
+  Let $Q$ be the largest failing size, or $H$ when
+  there is no failure. The larger tests then give the
+  preceding contact and the bound $|z-k|\le4Q+4$.
+  The box contains $z$ with its twenty-site neighbourhood.
+  On a successful replacement the contact persists at
+  allowance $C''Q$. For each fixed offset and size pay
+  the factor two before dropping the selection conditions.
+  When there is a failure retain only the old local
+  failure. When there is none retain in the old deleted
+  box the offending short event. Given the prefix a
+  second spread nearby costs at most $C\delta$, and
+  excessive totals at most $Ce^{-cC_*}$ by
+  Lemma~\ref{L:mixture-short}. The total insertion rate
+  of types of mass below $\epsilon$ is at most
+  $40\epsilon$.
+
+  At a fixed offset the retained old event is independent
+  of the new contact given the prefix. Sum first at fixed
+  size over the $O(Q)$ offsets, then in $b$ and $r$ with
+  $dr=dr_0$. By~\eqref{E:mixture-contact-time} the mass
+  excluded is at most
+  \begin{equation}\label{E:mixture-switch-loss}
+    \begin{aligned}
+      &C\delta+C H(\epsilon+\delta+e^{-c C_*})
+      e^{C H^{1-\eta_1}}\\
+      &\qquad{}+C\sum_{Q\ge H}Q
+      \exp\{-c Q^{1-\omega}+C Q^{1-\eta_1}\}.
+    \end{aligned}
+  \end{equation}
+  Take $\omega<\eta_1$, then $H$ large, then
+  $\epsilon,\delta$ small and $C_*$ large. This proves
+  the claimed lower mass.
+
+  \paragraph*{The middle third of one gap.}
+  Keep just the three listed conditions and
+  \eqref{E:mixture-switch-window}. Discard the auxiliary
+  tests. If the left departure was beaten in its footprint,
+  use the interval just before the spread. For a competition
+  with an exterior wait use the interval just after it,
+  as in Section~\ref{S:mixture-four-gaps}.
+
+  Here is why we can still move the additive arrival times.
+  Work at each fixed price and inserted candidate before
+  summing. Keep the spreads and all additive data except
+  times in the two gaps within twelve sites of $z$. There
+  retain the counts of each size on each site in each gap.
+  No spread touches these sites inside either gap.
+  Every path there must stay and take the full increment.
+  Consequently the comparisons at all spreads, the
+  selected change, its case and the meeting are fixed.
+  For a meeting by $t/2$ the site histories are fixed
+  even if this time lies inside a gap. Use fixed tie orders
+  at spreads and endpoints. Reveal the unused gap.
+  The times still hidden have their original conditional
+  distribution.
+
+  In the preceding gap include the departure charges in
+  the scores entering the gap. The right winner at its
+  end strictly beats all finite left competitors in
+  that footprint. Use Lemma~\ref{L:mixture-middle} with
+  parameter at least $\max(25,C_*/\sqrt\delta)$. With
+  probability at least $c>0$ this preference holds
+  throughout the middle third and all tested oscillations
+  are bounded by $C_{**}$. In the following gap we need
+  only the oscillation assertion. The restricted mass is
+  therefore at least $c/2$ \emph{before} exposing any
+  spare streams.
+
+  \paragraph*{Spare clocks and spare sites.}
+  In the preceding case the site cut stays fixed inside
+  the gap and the switching anchor is vacant throughout
+  its middle third. Use the four steps of
+  Section~\ref{S:mixture-four-gaps} there. The last site
+  $x+4$ is vacant for the site assignment since
+  $x\le k<x+4\le k+4$. In the following case use the
+  second construction there. Its first site $y$ is
+  vacant for the site assignment since it is the first
+  new right site. The motion uses nonnegative payments,
+  including any step to an exterior neighbour.
+
+  Split the middle third into nine equal intervals and
+  ask for the four steps in the even ones. Each requested
+  anchor receives the full rate of this type throughout
+  its interval even if the index of the spare clock changes.
+  Given the ordinary record the chance of these requests
+  is bounded below in terms of $\epsilon,\delta$.
+  Other spreads permit stays. The time at sites receiving
+  spare noises, including the outer thirds, is at least
+  $\delta/3$. Given the ordinary record and spare spread
+  times the increments used from the spare site streams
+  sum to a centred additive increment over some duration
+  $l\in[\delta/3,\delta]$. The other at most five pieces
+  and the old wait cost at most $6C_{**}$ in total.
+  Their preimages are all within the twelve sites, and
+  the site cut is fixed there during the gap.
+
+  For $h\le1/2$ raise the spare noise rates on these
+  times by a factor $1+ch$. The gain in mean is
+  $c l(1-h^2)m_1\ge c\delta/12$ and the variance is at
+  most $16\delta(1+c/2)$. Choose $c$ large enough that
+  the chance of more than $6C_{**}+2$ is at least $1/2$
+  by Chebyshev. The squared density costs at most
+  $e^{\delta c^2}$, giving a uniform positive lower
+  probability under the original law.
+
+  For $h>1/2$ all spare waits together lose at most
+  $8\delta$ by the deterministic centring. In the first
+  of the nine intervals require $N_*>2(8\delta+6C_{**}+2)$
+  additional stays, using the switching anchor at $x$
+  in the preceding case and anchor $y$ in the following
+  case. Each pays at least $1/2$. The finite list of
+  requirements again has uniformly positive probability.
+
+  The resulting path gains at least two over the left
+  path plus $4q$ at the terminal offer. From the change
+  onwards every active choice of the left path is copied
+  with shift four, as are its subsequent site increments.
+  Thus the gain over the priced maximum is at least one.
+  The four-site coupling is nonnegative on the entire
+  unselected space. Integrating the gains at fixed price
+  and only then restricting to our good records gives
+  \begin{equation}\label{E:mixture-four-sites}
+    \tfrac12\E(X_{n+4}^2-X_n^2)
+    =\int_{\mathbb R}(U_{n+4}(b)-U_n(b))\,db\ge c>0.
+  \end{equation}
+  The identity follows by subtracting the affine part
+  of each hinge as in Lemma~\ref{L:mixture-gap}.
+
+  Let $t\to\infty$ separately for each law and $n$, using
+  the higher moments of Lemma~\ref{L:mixture-space-upper}.
+  Sum along each progression modulo four to obtain the
+  linear second moment lower bound for $n\ge8$. For
+  smaller $n$ sum a bounded number of stationary increments
+  of length $n$ to reach length at least eight and use the
+  triangle inequality. Interpolate the second moment
+  between the first and fourth. This proves
+  Lemma~\ref{L:mixture-space-lower}.
+\end{proof}

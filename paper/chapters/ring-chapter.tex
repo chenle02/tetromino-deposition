@@ -26,10 +26,8 @@ in Figure~\ref{F:rc-apart}. To pass from Poisson time to a
 fixed number of launches use Lemma~\ref{L:rc-word}. For the
 first few launches see Proposition~\ref{P:rc-short}.
 
-Sections~\ref{S:rc-speed-limit} and~\ref{S:rc-bridge} go
-beyond orders. The first asks how much tilt compensates for
-closing the line into a ring. The second identifies the random
-profile after the width has saturated.
+For the speed loss, saturated profile and width curve see
+Sections~\ref{S:rc-speed-limit}, \ref{S:rc-bridge} and~\ref{S:rc-curves}.
 
 \section{Two scales}\label{S:rc-scales}
 
@@ -102,8 +100,9 @@ $0<{a_*}<1/3<{b_*}<1/2$.
 Theorem~\ref{T:rc-powers} compares orders on the ring. It
 does not estimate how fast the relative profile converges
 in law to equilibrium. For the three quantities
-in~\eqref{E:rc-three} it gives orders without limiting
-coefficients or distributions. Proposition~\ref{P:rc-speed-limit}
+in~\eqref{E:rc-three} it gives orders. For the limiting curves
+and the late variance rate see Section~\ref{S:rc-curves}.
+Proposition~\ref{P:rc-speed-limit}
 gives the coefficient of the speed loss. For the law of the
 saturated width and its moments, Proposition~\ref{P:rc-bridge}
 allows a plane start as soon as $t/L^{3/2}\to\infty$ or
@@ -1722,7 +1721,7 @@ of~\eqref{E:intro-response} by Proposition~\ref{P:goe-small-slopes}.
   \end{equation}
   \par\nobreak\noindent\hfill
   {\normalfont\footnotesize\sffamily\color{black!55}%
-  proved on paper; Lean proof in progress}
+  Verified in Lean.}
 \end{proposition}
 
 Thus either slope $\pm\sqrt{D/L}$ makes up for the loss to first
@@ -2312,7 +2311,7 @@ $\bar\beta=\int_0^1\beta(x)\,dx$.
   \end{equation}
   \par\nobreak\noindent\hfill
   {\normalfont\footnotesize\sffamily\color{black!55}%
-  proved on paper; Lean proof in progress}
+  Verified in Lean.}
 \end{proposition}
 
 Thus the squared width still has fluctuations of the order of
@@ -2653,6 +2652,414 @@ its mean when the surface has reached stationarity.
   Dividing by $(D/12)^2$ gives $2/5$. This proves
   Proposition~\ref{P:rc-bridge}.
 \end{proof}
+
+\section{One curve for the width}\label{S:rc-curves}
+
+Draw a vertical line through the band in
+Figure~\ref{F:width-orders}(a). Where on that line do the
+rescaled root mean square widths of larger and larger rings
+gather? Once the width has settled, how fast does the whole
+pile wander?
+
+Family and Vicsek~\cite[Eq.~(3) and Fig.~3]{family.vicsek:85:scaling}
+plot rescaled widths for several sizes on a common curve.
+Krug, Meakin and Halpin-Healy~\cite[Eqs.~(3), (4), (11),
+(13), (15), (17) and~(22)]{krug.meakin.ea:92:amplitude}
+describe the two ends. Their scaling argument gives a height
+variance proportional to $(|\lambda|A^2t)^{2/3}$ during growth
+from a flat start. For the periodic KPZ equation they obtain
+stationary mean squared width $AL/12$ to leading order.
+Here the variance per unit distance $A$ and the curvature
+$\lambda$ are $D$ and $\Lambda$ of
+\eqref{E:intro-step-variance} and~\eqref{E:intro-response}.
+
+Keep the single cell, $L\ge3$ and a fixed $0<\alpha\le1$.
+Write $H_t$ for $H_{L,t}$ in Poisson time or for
+$H_L^{[\lfloor Lt\rfloor]}$ at fixed count. Use the units
+of the line in~\eqref{E:goe-new-units}. Choose $n_L$ so that
+one spatial unit is one turn of the ring,
+\begin{equation}\label{E:rc-curve-units}
+  \ell_{\rm GOE} n_L^{2/3}=L,\qquad
+  n_L=\frac{L^{3/2}}{\sqrt2\,\Lambda\sqrt D},\qquad
+  a_L=\sigma n_L^{1/3}=\sqrt{DL/2}.
+\end{equation}
+For a deterministic continuous $f$ of period one, start at the real
+heights $a_L f(i/L)$, without a floor. Centre at the speed
+$v=v(0)$ of the line and put
+\begin{equation}\label{E:rc-curve-field}
+  X_L(s,i/L)=\frac{H_{n_Ls}(i)-v n_Ls}{a_L}.
+\end{equation}
+Interpolate linearly between sites around the circle and between
+successive integers in $t=n_Ls$. This gives a spacing
+$1/n_L$ in $s$, or $L$ launches at fixed count.
+
+\begin{proposition}[The profile through saturation]\label{P:rc-profile}
+  For each $f$ the interpolated fields converge in law as
+  $L\to\infty$ to a continuous field $X^f$ on
+  $[0,\infty)\times(\mathbb R/\Z)$ starting at $f$.
+  Its law is the same for every fixed $0<\alpha\le1$ and both clocks.
+  On each time interval $[0,S]$ we use the uniform norm over
+  time and space. All positive moments of this norm converge.
+  The supremum of the absolute interpolation error over the
+  original sites and all times in the interval tends to zero
+  in probability.
+
+  Start flat at zero. Write $X=X^0$ and
+  $\bar X(s)=\int_0^1 X(s,y)\,dy$. Put
+  \[
+    U(s)=\E\int_0^1(X(s,y)-\bar X(s))^2\,dy,\qquad
+    V(s)=\Var X(s,0),\qquad M(s)=\Var\bar X(s).
+  \]
+  The three curves are continuous, zero at zero and positive
+  thereafter, with $V=U+M$. At time $t=n_Ls$, for the actual
+  heights on either clock,
+  \begin{equation}\label{E:rc-three-curves}
+    \frac1{a_L^2}
+    \bigl(\E W^2(H_t),\Var H_t(0),\Var\bar H_t\bigr)
+    \longrightarrow \bigl(U(s),V(s),M(s)\bigr).
+  \end{equation}
+  Convergence is uniform on bounded time intervals, and for
+  the first coordinate on the whole half-line. As $s\to\infty$,
+  $U(s)\to1/6$.
+
+  \Needspace{9\baselineskip}
+  Let $Z$ be the flat profile on the line at time one
+  in~\eqref{E:intro-profile-law}. As $s\downarrow0$,
+  \begin{equation}\label{E:rc-start-curves}
+    \begin{aligned}
+      U(s)&\sim V(s)\sim c_*s^{2/3},&
+      c_*&=\Var Z(0)=4^{-2/3}\Var X_{\rm GOE},\\
+      M(s)&\sim c_{\rm av}s^{4/3},&
+      c_{\rm av}&=\int_{\mathbb R}\operatorname{Cov}(Z(0),Z(x))\,dx .
+    \end{aligned}
+  \end{equation}
+  The integral is absolutely convergent and positive.
+  \par\nobreak\noindent\hfill
+  {\normalfont\footnotesize\sffamily\color{black!55}%
+  Verified in Lean.}
+\end{proposition}
+
+Thus the curve in the coordinates of Figure~\ref{F:width-orders}(a)
+is given by
+\begin{equation}\label{E:rc-width-curve}
+  \frac{\sqrt{\E W^2(H_{L^{3/2}x})}}{\sqrt L}
+  \longrightarrow
+  \sqrt{\frac D2\,U(\sqrt2\,\Lambda\sqrt D\,x)}
+  \qquad\text{uniformly for }x\ge0 .
+\end{equation}
+Its limiting height at the right is $\sqrt{D/12}$.
+At the left we take $L\to\infty$ before $x\downarrow0$.
+
+\paragraph*{How can we cut the ring without losing a correlation?}
+We outline the proof of Proposition~\ref{P:rc-profile}.
+The complete proof is in the Lean repository under
+\nolinkurl{TetrominoDeposition.Limits.RingProfile.ringProfile}.
+
+Work first in Poisson time. The estimates behind
+\eqref{E:rc-arc-cost}, \eqref{E:rc-arc-action}
+and~\eqref{E:rc-unit-profile} control the oscillation in space
+and time and give tightness with moment bounds.
+Take a subsequential limit. On a dyadic grid of small
+spacing $h$, take limits also of the independent steps
+in~\eqref{E:rc-tilted-step}, now at zero tilt in the units
+of~\eqref{E:rc-curve-units}. First clip the score of each pair
+of sites from below at $-R$, where $R=h^{-7/8}$. The clipped
+steps reproduce all grid values from $f$ on a fixed bounded
+time interval except with probability $O(h^\infty)$.
+
+Divide the circle into $m=\lceil\log^2(1/h)\rceil$ equal open
+arcs and their endpoints. Omit any one open arc and cut the
+ring in its middle. To reach a remaining site from the cut
+costs at least $c/(m^2h)$, much more than $R$. Except on an
+event of probability $O(h^\infty)$ all such long paths score
+below $-R$. We can read the remaining scores on a line.
+
+Repeat a continuous input $g$ periodically on the line.
+For this one input, Proposition~\ref{P:goe-profile-law} says
+that the deposition limit on the line and the geometric reference
+$K_h$ of Section~\ref{S:geo-proof} give the same output law.
+Thus on the closed complement of the arc the clipped output
+has, up to $O(h^\infty)$ in total variation, the law of
+\[
+  y\longmapsto
+  \max\left\{\max g-R,\ \sup_{x\in\mathbb R}\{g(x)+K_h(x,y)\}\right\}.
+\]
+The displayed law is independent of $\alpha$ and of the
+subsequence. The term $\max g-R$ keeps the highest offer even
+if it lies in the omitted arc. The exceptional event concerns only
+the scores, so the error bound is uniform in $g$.
+
+Compare two limits one step at a time. Fix the steps before and
+after the one we change. This fixes the input.
+Upper bounds at finitely many sites and grid times become
+a test on the output of this step. Each later height is a maximum
+of offers, so \emph{every} offer must pass its bound. Group these
+tests by arc and keep the endpoints apart.
+Apply~\eqref{E:rc-signed-arcs}. Only the term
+with all $m$ arcs escapes the comparison. For $k$ steps the
+difference of the two probabilities is bounded by
+\[
+  2\eta+k(4\varepsilon+2^{1-m}),\qquad
+  k=O(1/h),\qquad \eta,\varepsilon=O(h^\infty),
+\]
+where $\eta$ bounds the probability of a change by clipping
+and $\varepsilon$ the error on a complement. This bound tends to zero.
+Dyadic observations determine the continuous law. Using the
+successive launch times of the Poisson process gives the count
+clock. Up to any fixed multiple of $L n_L$ launches the largest
+time error is
+$O(\sqrt{n_L/L})=o(a_L)$ in second norm, small enough even
+for the drift.
+
+\paragraph*{The two ends of the curve.}
+Moment bounds give~\eqref{E:rc-three-curves} on compact intervals.
+The identity $V=U+M$ and positivity follow from
+Proposition~\ref{P:ring-variance} and Theorem~\ref{T:rc-powers}.
+For short times write $C(x)=\operatorname{Cov}(Z(0),Z(x))$.
+The same cut, now away from two sites, compares their covariance
+with $s^{2/3}C(y/s^{2/3})$ at separation $|y|\le1/2$, up to
+$O(s^\infty)$. At $y=0$ use Theorem~\ref{T:goe-flat}. For the
+spatial mean integrate in $y$,
+\[
+  M(s)=s^{4/3}\int_{-1/(2s^{2/3})}^{1/(2s^{2/3})}C(x)\,dx
+  +O(s^\infty).
+\]
+Distant sites can be read in disjoint intervals with a rapidly
+decreasing error. This gives integrability. Association
+(Lemma~\ref{L:tt-association}) gives $C\ge0$, and $C$ is
+continuous with $C(0)>0$.
+
+Finally, along \emph{every} sequence $L\to\infty$, $s_L\to\infty$,
+Proposition~\ref{P:rc-bridge} gives
+$\E W^2(H_{n_Ls_L})/a_L^2\to(D/12)/(D/2)=1/6$.
+Together with convergence on compact intervals this gives both
+the limit of $U$ and uniform convergence up to infinity in
+Proposition~\ref{P:rc-profile}.
+
+\paragraph*{What moves after saturation?}
+Watch two columns half a turn apart. The difference of their
+heights still has scale $\sqrt L$. Each height, measured from
+its mean, can move much farther. At this larger scale all
+columns make the same random motion.
+
+For continuous-time totally asymmetric exclusion on a ring,
+Derrida, Evans and Mukamel~\cite[pp.~4912--4913, Eqs.~(4),
+(5) and~(8)]{derrida.evans.ea:93:exact*1} compute the diffusion
+constant of a tagged particle. At fixed density between zero
+and one it has order $L^{-1/2}$.
+Krug~\cite[Eqs.~(4.28)--(4.34)]{krug:97:origins} translates this
+calculation to the single-step growth model and obtains the
+factor $\sqrt\pi/4$ in the scaling prediction for the variance
+of the spatial mean.
+
+\Needspace{13\baselineskip}
+Start flat at zero. Take time to infinity at each $L$ first.
+Write $d_L$ for the limiting variance per unit of Poisson time
+and $e_L=\sigma^2(L)$ for that per launch at fixed count,
+as in~\eqref{E:rc-rates}. Let $r_L^2$ be the stationary mean
+squared width at zero tilt.
+
+\begin{proposition}[One Brownian motion for the ring]\label{P:rc-diffusion}
+  The rates are the same for a column and for the spatial mean.
+  For $L\ge3$ we have $d_L=Le_L+v_L^2/L$. As $L\to\infty$,
+  for either $b_L=d_L$ or $b_L=Le_L$,
+  \begin{equation}\label{E:rc-diffusion}
+    \begin{gathered}
+      \sqrt L\,b_L\longrightarrow
+      c_{\rm d}=\frac{\sqrt\pi}{4}\Lambda D^{3/2},\\
+      \frac{b_L}{(v_{2L}-v_L)r_L}\longrightarrow\sqrt{12\pi},
+      \qquad
+      \frac{b_L}{(v-v_L)r_L}\longrightarrow\sqrt{3\pi}.
+    \end{gathered}
+  \end{equation}
+  The curves of~\eqref{E:rc-three-curves} satisfy
+  \[
+    \lim_{s\to\infty}\frac{V(s)}s
+    =\lim_{s\to\infty}\frac{M(s)}s=\sqrt{\pi/8}.
+  \]
+
+  Now let $L\to\infty$ and $t_L/L^{3/2}\to\infty$ together.
+  On either clock, with the interpolation of~\eqref{E:rc-curve-field}
+  at integer physical times,
+  \begin{equation}\label{E:rc-motion}
+    \left(\frac{H_{t_Ls}(i)-v_Lt_Ls}{\sqrt{t_L/\sqrt L}}\right)_{s,i/L}
+    \ \Longrightarrow\
+    \left(\sqrt{c_{\rm d}}\,B(s)\right)_{s,y},
+  \end{equation}
+  with one standard Brownian motion $B$ for all sites. We have
+  the same uniform topology and moment convergence as in
+  Proposition~\ref{P:rc-profile}. The uniform interpolation error
+  at the sites now tends to zero in every positive moment.
+
+  At any finite list of distinct positive times $s$ also keep
+  the profiles
+  \[
+    i/L\longmapsto\frac{H_{t_Ls}(i)-H_{t_Ls}(0)}{\sqrt L},
+  \]
+  interpolated in space. Jointly with~\eqref{E:rc-motion} these
+  converge in law to independent Brownian bridges of variance
+  parameter $D$, independent also of $B$.
+  \par\nobreak\noindent\hfill
+  {\normalfont\footnotesize\sffamily\color{black!55}%
+  Verified in Lean.}
+\end{proposition}
+
+In~\eqref{E:rc-motion} we must subtract the ring speed $v_L$.
+By~\eqref{E:rc-speed-limit}, subtracting $v$ instead would move
+the height at $s=1$ down by order $\sqrt{t_L/L^{3/2}}$ in
+the displayed units.
+
+\paragraph*{How can a finite window give the rate at infinite time?}
+We outline the proof of Proposition~\ref{P:rc-diffusion}.
+The complete proof is in the Lean repository under
+\nolinkurl{TetrominoDeposition.Limits.RingDiffusion.ringDiffusion}.
+
+Conditioning on the number of launches gives the term $v_L^2/L$
+by~\eqref{E:clock-rates}. For the large rings the issue is
+whether we can exchange the limits in time and circumference.
+
+At time $t$ level the pile to the height of column zero.
+The new increment over the next $t$ units of time is an
+independent copy of the first increment. At all later times
+the change at any site is bounded by the oscillation at the cut.
+Its second norm is at most $Ca_L$, by comparison with a
+stationary start as in Proposition~\ref{P:rc-bridge}. Take $Lt$
+integral on the count clock. For $\zeta_L(t)=\sqrt{\Var H_t(0)}$
+we obtain
+\[
+  |\zeta_L(2t)-\sqrt2\,\zeta_L(t)|\le Ca_L,\qquad
+  |\zeta_L(t)-\sqrt{t b_L}|\le C'a_L .
+\]
+For the second inequality sum the first at $2^jt$ with weights
+$2^{-(j+1)/2}$ and use~\eqref{E:rc-rates}. In particular, at
+$t=n_Ls$, rounding down on the count clock,
+\begin{equation}\label{E:rc-rate-transfer}
+  \limsup_{L\to\infty}
+  \left|\sqrt{\frac{n_L b_L}{a_L^2}}-\sqrt{\frac{V(s)}s}\right|
+  \le\frac{C'}{\sqrt s},\qquad s>0 .
+\end{equation}
+Taking $s=1$ bounds $n_Lb_L/a_L^2$. Letting $s\to\infty$
+shows that all its subsequential limits agree. Since $V-M=U$
+stays bounded, $V(s)/s$ and $M(s)/s$ tend to this same rate.
+We can now compute it in any model with the same $V$ and the
+same bound on the cost of starting afresh.
+
+\paragraph*{A ring where we can compute.}
+Use geometric weights of ratio $1/2$ as in~\eqref{E:geom-centres}.
+Take them independent over $N$ sites at each level and across
+levels. Repeat each row with period $N$.
+Start with $A_0(j)=j$ and set
+\[
+  A_{k+1}(j)=\max\{A_k(j-1),A_k(j)\}+\xi_{j,k+1}.
+\]
+Use the geometric units $b,\ell$ of~\eqref{E:geo-units} and
+take $N$ nearest to $\ell n^{2/3}$. In the moving coordinates
+there, the profile $(A_k(j)-j-2k)/(b n^{1/3})$ starts flat.
+
+We need path and moment bounds for the repeated weights.
+Take arcs of radius $1/3$ about the sixteen equally spaced
+points $j/16$ in moving coordinates. In each arc the weights
+extend to independent weights on a line. Apply
+Lemma~\ref{L:geo-strip} on dyadic time intervals on each line.
+Cut a path backwards whenever it moves $1/16$ of a turn from
+the last cut. For large $N$ each piece fits in one arc. Each
+complete piece pays the quadratic cost in~\eqref{E:geo-point}.
+This bounds the score from above. For a lower bound, join
+successive sites obtained by rounding a fixed moving coordinate
+to the lattice. Together the bounds control all fixed moments
+of the rescaled height.
+Subdivide a step finely.
+The first and last pieces control the variation in the two
+endpoints as in Lemma~\ref{L:geo-limit}, giving tightness of
+the step matrices.
+
+Now the comparison on arc complements applies again, with the
+geometric line itself. At $k=ns$ for each positive integer $s$
+the variance of the rescaled profile at a site converges to
+$V(s)$. For the stationary increments condition the $N$
+differences of independent geometric variables of ratios $3/4$
+and $2/3$ to sum to $N$. The calculation of
+Section~\ref{S:geo-row} on one period shows that the row update
+preserves this sum and the law. As before, restarting from
+$A_0$ plus a constant costs $O(\sqrt N)$ in second norm.
+
+Derbyshev, Povolotsky and Priezzhev give the exact diffusion
+coefficient of a particle on a finite ring in their generalized
+exclusion process
+(\href{https://arxiv.org/abs/1410.2874v3}{arXiv:1410.2874v3},
+Sections~II and~IV.A, (52)--(53) and the formula for $\Delta$
+on p.~12). For the two series they use the method of Derrida and
+Lebowitz~\cite[Eqs.~(2)--(3) in arXiv:cond-mat/9809044]{derrida.lebowitz:98:exact}.
+In Section~V, (69)--(71), Derbyshev, Povolotsky and Priezzhev
+compare their large-ring expression~(58) with the prediction
+for the variance of the spatial mean.
+
+For particles on the line, Derbyshev, Poghosyan, Povolotsky
+and Priezzhev impose a condition at coincident coordinates
+to write the eigenvalue equation in free form
+(\href{https://arxiv.org/abs/1203.0902v1}{arXiv:1203.0902v1},
+(13), (16)--(17) and Appendix~A for an isolated cluster).
+
+Take $p=\mu=1/2$ and $\nu=0$ in the ring model. Put $N$ particles
+on alternate sites of a ring of size $2N$. At each tick update
+each occupied block from front to rear. Each particle with room
+to move tosses a fresh fair coin to decide whether to advance.
+The speed $u_N$ and variance rate $\Delta_N$ of one particle
+are
+\[
+  c_j=\binom{2j-1}{j-1},\quad
+  u_N=\frac1{c_N}[z^{N-1}]\frac{(1-z)^{-N}}{2-z},\quad
+  \Delta_N=\frac{c_{2N}}{c_N^2}(u_N-u_{2N}).
+\]
+We adapt the condition at coincident coordinates to the ring,
+using periodicity when a block crosses the cut. For the total
+number $J_t$ of jumps the calculation gives two martingales
+\[
+  S_t=J_t/N-u_Nt+\phi_t,\qquad S_t^2-\Delta_Nt+\psi_t ,
+\]
+with corrections $\phi_t,\psi_t$ bounded at fixed $N$.
+The calculation of Lemma~\ref{L:geo-jumps} on one period gives
+the time $\tau=A_k(0)+k$ of the $k$th jump of particle zero.
+The geometric weights count failures before each success.
+At the stop $J_\tau/N=k+O(N)$ since particles keep their
+order. Stopping gives
+$\E\tau=k/u_N+O_N(1)$ and $\E S_\tau^2=\Delta_N\E\tau+O_N(1)$.
+Hence the variance rate per level is
+$\delta_N=\lim_{k\to\infty}\Var A_k(0)/k=\Delta_N/u_N^3$.
+
+Expanding the coefficient gives $u_N=1/3+4/(27N)+O(N^{-2})$.
+Thus by Stirling's formula
+\[
+  \sqrt N\,\delta_N\to2\sqrt{2\pi},\qquad
+  \frac{n\delta_N}{b^2n^{2/3}}
+  \longrightarrow\frac{2\sqrt{2\pi}}{b^2\sqrt\ell}
+  =\sqrt{\pi/8}.
+\]
+This is the common rate by~\eqref{E:rc-rate-transfer}. Since
+$a_L^2\sqrt L/n_L=\Lambda D^{3/2}/\sqrt2$, we obtain $c_{\rm d}$.
+The two ratios follow from~\eqref{E:rc-speed-limit}
+and~\eqref{E:rc-width-moments}.
+
+\paragraph*{Two scales in one run.}
+Write $Q=t_L/n_L$. For each increment on a fixed list of times
+use about $Q^{1/3}$ independent flat restarts. In units
+$a_L\sqrt Q$ their total error in second norm is $O(Q^{-1/6})$.
+The same doubling bounds the error in the mean. The variance
+estimate and fourth moment bounds give the normal limit.
+Higher moment bounds on increments give tightness and
+convergence of moments. At any fixed time the oscillation
+is $O(a_L)$ in second norm, hence $O(Q^{-1/2})$ in the new
+units. This is why all sites share one Brownian motion.
+
+For the shape, reserve the last $n_L\sqrt Q$ units of time
+before each observation. In each reserved interval the coupling
+of Proposition~\ref{P:rc-bridge} lets us replace the incoming pile
+by a fresh stationary one for the pinned profile. Yet the
+centred height increment there costs only $O(Q^{-1/4})$ in
+second norm on the larger scale. Restart at the cuts and discard
+these increments when computing the motion. The bridges and the
+motion now use disjoint intervals. This explains the independence
+in Proposition~\ref{P:rc-diffusion}.
 
 Return to the line and keep the sticky fraction fixed. After
 subtracting $v(0)t$, what distribution do we see at a single

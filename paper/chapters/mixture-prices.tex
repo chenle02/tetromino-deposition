@@ -1,0 +1,235 @@
+\subsection{Making a displacement typical}\label{S:mixture-price-change}
+
+Here is the benefit of having both the upper and the lower
+bound in~\eqref{E:mixture-window-join} at nearby slopes.
+The price change $q\mapsto q+p$ gives the exact identities
+\begin{equation}\label{E:mixture-price-change}
+  Z_{q+p}=Z_q-s\kappa_q'(p),\qquad
+  C_q(\pi)=C_{q+p}(\pi)+pZ_q-s\kappa_q(p).
+\end{equation}
+The second identity holds also for the minima at fixed
+ends. We want to use the first identity to make $Z_{q+p}$
+small, without making $B_s(q+p)$ too large. For the
+one-cell dual and its powers see~\eqref{E:tt-dual}
+and~\eqref{E:tt-dual-power}.
+
+\begin{lemma}\label{L:mixture-turn-price}
+  In the setting of Lemma~\ref{L:mixture-free} write
+  $\phi(w)=\sup_p\{pw-\kappa_q(p)\}$. For $|w|$ small the
+  maximum is attained at the solution $p_*(w)$ of
+  $\kappa_q'(p)=w$. For a fixed $A\ge1$ and $r$ large,
+  \begin{equation}\label{E:mixture-local-scales}
+    \begin{aligned}
+      |w|\le A u_r
+      &\quad\Longrightarrow\quad
+      |p_*(w)|\le C_A/B_r,\qquad
+      B_r(q+p_*(w))\asymp_A B_r(q),\\
+      \phi(\pm u_r)&\asymp B_r/r .
+    \end{aligned}
+  \end{equation}
+  Also for $0<|w|\le w_0$ and $0<\xi\le1$,
+  \begin{equation}\label{E:mixture-shrink}
+    \phi(3w)\le C\phi(w),\qquad
+    \phi(\xi w)\le C\xi^{1+\alpha_0}\phi(w).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Existence and uniqueness near zero follow from continuity
+  and strict increase of $g'$, uniformly by compactness.
+  Suppress $q$ on $B_r$. We have
+  \[
+    B_r K_q(1/B_r)=u_r .
+  \]
+  By~\eqref{E:mixture-frame-doubling}, on each side and
+  for $A'\ge1$ with $A'/B_r$ small,
+  \[
+    \kappa_q(\pm A'/B_r)\ge
+    c (A')^{1+\delta} K_q(1/B_r)
+  \]
+  with some $\delta>0$. Thus the price for $|w|\le A u_r$
+  lies within $C_A/B_r$ by convexity. This gives the upper
+  bound for $\phi(\pm u_r)$. For the lower bound use
+  $\pm\epsilon/B_r$ with small fixed $\epsilon$. Iterating
+  the same doubling inequality bounds the subtracted term
+  by $C\epsilon^{1+\delta}B_r/r$ against $\epsilon B_r/r$.
+
+  The measure $dg'$ is doubling by
+  \eqref{E:mixture-frame-doubling}. Two intervals of radius
+  $1/B_r$ whose centres differ by at most $C_A/B_r$ thus
+  have comparable mass by a bounded number of doublings
+  at either centre. Consequently
+  $rK_{q+p_*(w)}(1/B_r)\asymp_A B_r$. The left side decreases
+  when $B_r$ in the argument increases, giving the scale
+  comparison.
+
+  The function $u_r$ decreases continuously to zero, by
+  convexity and~\eqref{E:mixture-frame-powers}. Match
+  $|w|=u_r$. The price bound with $A=3$ and the lower
+  bound at $u_r$ give the first inequality in
+  \eqref{E:mixture-shrink}. If $\xi u_r=u_{r'}$, $r'\ge r$,
+  then
+  \[
+    \frac{\phi(\xi w)}{\phi(w)}
+    \le C\frac{B_{r'}/r'}{B_r/r}
+    = C\xi\frac{B_r}{B_{r'}}
+    \le C'\xi^{1+\alpha_0},
+  \]
+  since $r'/r\ge1/\xi$. This proves
+  Lemma~\ref{L:mixture-turn-price}.
+\end{proof}
+
+Fix a large $r_0$ and put $q_*=u_{r_0}$. We can also use
+any smaller positive $q_*$ sufficiently separated from zero,
+by moving $r_0$ into a bounded interval. Use the indicated
+restriction of the dual,
+\begin{equation}\label{E:mixture-affine}
+  \Phi(s,z)=\max_{p_*(-q_*)\le p\le p_*(q_*)}\{pz-s\kappa_q(p)\},
+  \qquad \phi_*(w)=\Phi(1,w).
+\end{equation}
+This is nonnegative, nonincreasing in $s$ and Lipschitz in
+both arguments. It is $s\phi(z/s)$ for $|z|\le sq_*$,
+$s>0$, and continues by the two supporting lines. At $s=0$
+it is given by the two extreme prices. The two supports
+can have different absolute slopes.
+
+\begin{proposition}[All ordinary cuts]\label{P:mixture-prices}
+  Use Lemma~\ref{L:mixture-free}. Fix $0<\epsilon<1/4$.
+  On an interval of length $T\ge1$ choose a centre $X_*$
+  in moving coordinates and $Y\ge1$. At ends $X_1,X_2$
+  separated by time $s>0$ put
+  \begin{equation}\label{E:mixture-budget}
+    U=Y+\log(2+T/(1\vee s))
+    +\log(2+\min(|X_1-X_*|,|X_2-X_*|)/W_T).
+  \end{equation}
+  We can take $r_0$ sufficiently large independently of
+  $\epsilon$, then $C_\epsilon$ depending also on $r_0$.
+  Except with probability $C_\epsilon e^{-Y}$, simultaneously
+  over all ordinary cuts and all pairs of sites,
+  \begin{equation}\label{E:mixture-prices}
+    \begin{aligned}
+      C_s(i,j)&\ge (1-\epsilon)\Phi(s,Z)-C_\epsilon B_s U^k,\\
+      C_s(i,j)&\le (1+\epsilon)\Phi(s,Z)+C_\epsilon B_s U^k
+      &&\text{if }|Z|\le q_*s,\quad s\ge C_\epsilon U^k .
+    \end{aligned}
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Following the division into scales in the proof of
+  Proposition~\ref{P:tt-cost}, fix $L\ge1$ and consider
+  $L\le s\le2L$ in a time box of length $3L$ with either
+  end in a specified interval of length $W_L$. Denote the
+  local probability parameter by $y\ge1$.
+
+  \paragraph*{One band.}
+  Suppose first $L\ge C y^k$ for a sufficiently large
+  power to be chosen. Take $r=L,L/2,L/4,\ldots$ down to
+  $r_0$, including $r_0$ as the last value. At $r=L$
+  include $|Z|/s\le u_L$. Cover the rest up to $q_*$
+  by the bands
+  \[
+    u_r\le |Z|/s\le\min(2u_r,q_*).
+  \]
+  There is no gap because $u_{r/2}\le2u_r$. Put $M=L/r$.
+  The idea is to choose the price $p_*(w)$ at a nearby
+  velocity $w$ so that the displacement becomes typical.
+  Apart from the probability factor the window estimate
+  then costs $M^{\beta_0}B_r$, against a price of order
+  $M B_r$ outside the central band.
+  In either sign choose a grid of velocities $w$ with
+  spacing at most $W_r/L$, including the endpoints of
+  the band. At most $C(1+M)$ choices suffice. For the
+  central band include zero. Use $p=p_*(w)$ at a nearest
+  grid point. In the frame for $q+p$ we have
+  \begin{equation}\label{E:mixture-price-bin}
+    |Z_{q+p}|\le2W_r,\qquad
+    c B_r\le B_L(q+p)\le C M^{\beta_0}B_r .
+  \end{equation}
+  This follows from~\eqref{E:mixture-local-scales}
+  and~\eqref{E:mixture-frame-powers}.
+
+  View the two frames as coinciding at the start of
+  the time box. Throughout that box the chosen interval
+  sweeps out a length at most
+  \[
+    W_L+3L|w|\le C(1+M)W_r
+  \]
+  in the new frame. By~\eqref{E:mixture-price-bin} a
+  cover with overlapping intervals of length
+  $D W_L(q+p)$, for a fixed $D$, needs only $C(1+M)$
+  windows to contain all the pairs in question. Apply
+  Lemma~\ref{L:mixture-window-join} at each window and
+  price, with parameter $A(y+\log(2+M))$. A single
+  condition $L\ge C y^k$ suffices for every $M\le L$,
+  since $A$ is fixed and any fixed power of $\log(2+L)$
+  is $o(L)$. The errors in probability after summation
+  over the grids and all bands are at most $Ce^{-y}$
+  for large $A$.
+
+  The difference between the price at $Z/s$ and that at
+  $w$ is at most $C/B_r$ in absolute value. Thus
+  \[
+    0\le\Phi(s,Z)-(pZ-s\kappa_q(p))
+    \le |p_*(Z/s)-p|\,|Z-sw|\le C B_r ,
+  \]
+  where $p_*(Z/s)$ denotes the maximizing price. By
+  \eqref{E:mixture-price-change}, uniformly on the band,
+  \begin{equation}\label{E:mixture-price-band}
+    |C_s(i,j)-\Phi(s,Z)|
+    \le C B_r M^{\beta_0}(y+\log(2+M))^{k_1}.
+  \end{equation}
+  Apart from the central band the price $\Phi$ is at least
+  $cM B_r$ by~\eqref{E:mixture-local-scales}. As
+  $\beta_0<1$, the right side is at most $\epsilon\Phi$
+  for $M\ge C_\epsilon y^{k_2}$. In all remaining bands,
+  including the central one, it is at most $C_\epsilon B_s y^k$
+  on increasing $k$.
+
+  \paragraph*{Outside the cone.}
+  For $|Z|/s>q_*$ use the corresponding extreme price.
+  There is no approximation of the dual to pay for.
+  Lemma~\ref{L:mixture-short} bounds all displacements
+  by $CL$ except with probability $Ce^{-y}$, as the
+  specified interval allows only polynomially many
+  physical sites. Thus in either changed frame every
+  possible output belongs to one of $C(1+L)$ windows.
+  From a fixed time beyond the box use the lower-bound
+  argument of Lemma~\ref{L:mixture-window-join}, extending
+  from each output to a single site per window. That
+  argument needs no restriction on the input. This gives
+  the lower half of~\eqref{E:mixture-price-band} with
+  $r=r_0$, since $\log(2+L)\le C_{r_0}\log(2+M)$.
+  Indeed on either ray the affine continuation is
+  increasing in $|Z|$, so $\Phi(s,Z)\ge c(L/r_0)B_{r_0}$.
+  The preceding absorption applies here too. If $L<C y^k$,
+  including durations below one at $L=1$, use
+  Lemma~\ref{L:mixture-short} alone. It bounds the absolute
+  cost and displacement of any available path by a power of
+  $y$. So $\Phi(s,Z)\le C|Z|$ also costs at most a power
+  of $y$, and $B_s$ is bounded below by the convention
+  after Lemma~\ref{L:mixture-free}. Increase the duration
+  threshold for the upper bound to exclude this case.
+
+  \paragraph*{All windows.}
+  At dyadic scale $L$ take time bins of length $L$ and
+  intervals indexed by $j\in\Z$ of width $W_L$ from $X_*$.
+  Use
+  \[
+    y=A'\{Y+\log(2+T/L)+\log(2+|j|W_L/W_T)\}.
+  \]
+  A bin containing the nearer end gives $y\le C U$.
+  The number of time bins is at most $C T/L$ and
+  $W_T/W_L\le C T/L$. Summing first over $j$, then the
+  time bins and finally the scales gives $Ce^{-Y}$.
+  At positive mesh these tests are measurable by finite
+  search and exhaustion. Between consecutive letters on
+  each finite search, test the continuous inequalities in
+  the times on their allowed intervals, including eligible
+  boundary points and both layers of each letter. The same
+  reasoning at zero mesh uses continuity of each Brownian
+  path between spreads. Every test is over finitely many
+  compact intervals on each finite search, with strict
+  constraints obtained by exhaustion.
+  This proves Proposition~\ref{P:mixture-prices}.
+\end{proof}

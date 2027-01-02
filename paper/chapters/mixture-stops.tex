@@ -1,0 +1,258 @@
+\section{How to centre two tilted searches}\label{S:mixture-stops}
+
+We use a stopping argument twice. The first time we try to
+rule out a straight segment of the speed curve. The second
+time we already know that the speed is strictly convex, and
+we want the scale of the fluctuations. A distinction matters
+here. Even when the centre of the speed curve is known, the
+upper quantiles at two opposite tilts need not be equally
+far from it. We shall first let the two quantiles choose a
+velocity and then compare it with the speed curve.
+
+The result is Lemma~\ref{L:mixture-stops}. It compares the
+slope $q$ with the two slopes $q\pm l$. Suppose that the
+central search fluctuates by at most $H$ on average, and that
+the sum of the two tilted maxima exceeds $H$ only rarely. Then
+a path rarely gains much more than $H$, even if we add
+$l|Z|/2$ for its displacement $Z$. At the slopes $q\pm l/4$
+the speed lies above its tangent by at most a multiple of
+$H/T$. We use this first in Section~\ref{S:mixture-bend}.
+
+The hypothesis controls only the sum of the two maxima. One of
+them could run ahead by $s\Delta$ at age $s$, and the other
+fall behind by the same amount. We first allow such a
+correction and assume that the corrected maxima rarely cross a
+level of order $H$. We stop a path at each crossing and start
+again. Repeated stops give the exponential tails. Over many
+intervals we compare this with the speed curve and find that
+$T|\Delta|$ is at most a multiple of $H$. It remains to find
+$\Delta$. We read it from a high quantile at age $T$ and use
+positive association to show that the quantiles are almost
+additive in the age.
+
+We choose the probability $p$ of the quantile small, with
+$\eta<p^6$, and then the length $M$ of the intervals large.
+
+At slope $q$ let $d$ be any supporting slope of $g$ and
+$v=g(q)$. Use $R,Z$ of~\eqref{E:mixture-frame-cost}.
+Write $Z$ only for displacement in this section. For fixed
+final time and backward age $s$, put
+\begin{equation}\label{E:mixture-test-slopes}
+  X_s^\pm(y)=\max_{i,\pi}(R\pm lZ),\qquad
+  X_s^0(y)=F_s^q(y)-sv .
+\end{equation}
+Here $0<l\le1$. The two signs add a tilt to the line and
+charge it at the supporting slope.
+
+\begin{lemma}[A test at three prices]\label{L:mixture-stops}
+  Take $T,H\ge1$, $a=H/l$ and a sufficiently small absolute
+  $\eta>0$. Suppose
+  \begin{equation}\label{E:mixture-three-prices}
+    \begin{gathered}
+      \sup_{s\le T}\E|X_s^0(0)|\le H,\qquad
+      \|\max_{|y|\le a}(X_T^0(y))_+\|_2\le H,\\
+      \mathbb P\{X_T^+(0)+X_T^-(0)>H\}\le\eta.
+    \end{gathered}
+  \end{equation}
+  Uniformly for bounded $q$,
+  \begin{equation}\label{E:mixture-stops}
+    \begin{aligned}
+      \mathbb P\left\{\sup_{\substack{s\le T,\ y\in J\\i,\pi}}
+      (R+\tfrac l2|Z|)>zH\right\}&\le Ce^{-cz},\\
+      \mathbb P\{X_s^0(0)<-zH\}&\le Ce^{-cz}
+      &&(s\le T),\\
+      T K_q(l/4)&\le CH,
+    \end{aligned}
+  \end{equation}
+  for $z\ge1$ and any interval $J$ of length $a$. The
+  definition~\eqref{E:mixture-frame-scale} here uses the
+  given support in place of a derivative.
+\end{lemma}
+
+\begin{proof}
+  We first prove the two tail bounds given a single stopping
+  test. We then obtain that test from~\eqref{E:mixture-three-prices}.
+  The successive stops follow Lemma~\ref{L:power-affine-stops}
+  and the penalty argument of Lemma~\ref{L:fixed-penalty}.
+
+  \paragraph*{The stopping test.}
+  Allow a deterministic correction $\Delta$ and a large
+  fixed $M\ge1$. Assume that in each prescribed interval of
+  sites of length $Ma$ the probability that either
+  $X_s^\pm(y)\mp s\Delta$ crosses $C_0 M H$ for some
+  $s\le T$ is at most $p_0$. Take $p_0$ sufficiently
+  small in terms of $C_0$ alone. Take $M$ at least the
+  bound on $|q|$, so the overshoot costs at most a fixed
+  multiple of $MH$. A stop includes the completing letter.
+  At the first excess the overshoot is bounded by
+  $4+4(|q|+1)$, since appending an earlier letter to the
+  path only tests one payment and displacement against a
+  line. Continuous crossings have no overshoot. At every
+  stop the older clocks and noises are fresh. To verify this
+  for any finite set of sites, round the stop up on deterministic
+  time grids and pass to the limit using independent increments,
+  the two ordinary layers and continuity of Brownian paths.
+  Then exhaust the finite searches.
+
+  Partition space into intervals of width $Ma$ moving with
+  velocity $d+\Delta/l$ in backward age. From a given bin
+  at a cut use its sites at that cut as fixed outputs for
+  the test. After the stop start a new test from the bin
+  containing the path site in the moving grid there. For
+  every completed piece or last incomplete piece, of length
+  $s'$ and physical displacement $i'-j'$,
+  \[
+    R\le C_1 M H-l|i'-j'-(d+\Delta/l)s'|.
+  \]
+  The constant $C_1$ does not depend on $M$. No witnessed
+  path accumulates completions in finite time. The tested
+  bins lie within their width plus rounding of a finite
+  reachable set. Each piece containing a ring in this
+  enlargement with a collar of four sites can charge a
+  distinct ring. On pieces without one, a fixed positive
+  threshold takes a positive time by uniform continuity of
+  the finitely many Brownian motions, or by the finite drift
+  at the given mesh. We require no uniform lower bound on
+  that time.
+
+  If a path with $k$ completions has positive total after
+  adding back half the absolute displacement penalty in
+  this new frame, the sum of absolute displacements in that
+  frame is at most $2C_1(k+1)Ma$. Hence the total variation
+  of the bin indices is at most $(2C_1+2)(k+1)$. From a
+  fixed initial bin there are at most $C_2^{k+1}$ lists:
+  sum the exponential of minus the index variation over
+  all lists and restore the displayed allowance. A fixed
+  list costs at most $p_0^k$ by successive conditioning.
+  Take $C_2p_0<1/2$. A total above $zH$ requires
+  $k+1\ge z/(C_1 M)$. Summation gives the first tail
+  in~\eqref{E:mixture-stops} with displacement
+  $Z-s\Delta/l$.
+
+  \paragraph*{The price of a systematic shift.}
+  On $k$ intervals of length $T$ use the last tail at
+  fixed outputs in successive bins of width $a$ in the
+  changed frame. Retain only a quarter penalty. For a
+  change of bin index by $j$ the unused quarter charges
+  at least $H(|j|-1)_+/4$. In units $H$, the exponential
+  moment at a fixed small positive argument $\theta$ of
+  the penalized supremum for each prescribed bin is bounded
+  by $C$. The intervals are independent at fixed indices.
+  Summing over the indices from one output gives
+  \[
+    \E\exp\left\{\frac\theta H
+    \max_{\pi}\sum_{\nu=1}^k
+    \left(R_\nu+\frac l4|Z_\nu-T\Delta/l|\right)\right\}
+    \le\left(C\sum_{j\in\Z}e^{-\theta(|j|-1)_+/4}\right)^k .
+  \]
+  Jensen and the two fixed tilt tests $\pm l/4$, followed
+  by $k\to\infty$, give
+  $T(\kappa_q(\pm l/4)\mp\Delta/4)\le C H$.
+  Both remainders are nonnegative. Thus $T|\Delta|\le4CH$
+  and $TK_q(l/4)\le C'H$. Returning to displacement $Z$
+  over one interval changes the allowance by at most $2CH$.
+
+  \paragraph*{The lower tail.}
+  From one site stop on the first shortfall $AH$ of the
+  central maximum over a given horizon $s\le T$. There
+  are no downward jumps, so at a stop the maximum equals
+  $-AH$. Except with probability $Ce^{-cA}$, every path
+  there scores at most
+  $\min(-AH,AH-l|Z|/2)$. On the fresh remainder test bins
+  of width $a$ about the predicted input of the first
+  piece. Allow $AH/4+l|Z|/8$ for the remaining score, using
+  the least $|Z|$ in each bin. The failure probabilities
+  sum to $Ce^{-c'A}$. The two bounds add to at most
+  $-AH/4$ for every $Z$. By the first moment hypothesis
+  the probability at the full horizon is at most $4/A$.
+  The stop thus costs at most $1/2$ for large fixed $A$.
+  Restart at a maximizing site at each such stop.
+  Concatenating these choices loses at most $AH$ per
+  piece, including the last. The geometric sum proves
+  the lower tail.
+
+  \paragraph*{The two quantiles.}
+  Choose a small $p>0$, with $\eta<p^6$. At age $s$
+  take an upper $p$-quantile $b_\pm(s)$ of $X_s^\pm(0)$.
+  The chance of exceeding it is at most $p$ and the chance
+  of reaching it is at least $p$. For any partition $P$
+  of $T$ into at most three durations write
+  $b_\pm(P)=\sum_{s\in P}b_\pm(s)$, counting multiplicities.
+  From a fixed output, choose the winning path backwards
+  on each piece before revealing the next. At the selected
+  site the next piece has the same success probability by
+  translation. Thus each of $X_T^\pm(0)\ge b_\pm(P)$
+  has probability at least $p^3$.
+
+  These upper events are positively associated, even for
+  different partitions. Inserting a spread lets us stay
+  and gain a nonnegative amount. The same holds on inserting
+  an additive point at positive mesh. In a finite box split
+  into independent occupancy bits by type, anchor and short
+  time interval, taking the times in fixed order. Condition
+  on one bit and use the independent-copy covariance identity,
+  then iterate and refine. At zero mesh first condition on
+  the spreads. The scores increase in the independent Brownian
+  increments cut at all their times. Apply the same covariance
+  identity to those increments, then to the spread fields
+  since both conditional probabilities increase on insertion
+  with the Brownian paths held fixed. In passing to the limit
+  use bounded continuous increasing tests, exhaust the finite
+  searches and approximate the weak inequalities from above.
+  This proves association also for the increasing transforms
+  used below, by truncation.
+
+  Consequently $b_+(P)+b_-(P')\le H$ for any two partitions,
+  by~\eqref{E:mixture-three-prices}. On the other hand,
+  with positive probability both tests are at most their
+  quantiles at age $s$, and $X_s^0(0)\ge-4H$. Testing the
+  central winner twice gives $b_+(s)+b_-(s)\ge-8H$.
+  Pair a partition with itself, then change one side at a
+  time. It follows that
+  \[
+    |b_+(P)-b_+(P')|\le25H,\qquad
+    |b_+(s)+b_+(t)-b_+(s+t)|\le25H\quad(s+t\le T).
+  \]
+  In the second inequality use the same remaining time.
+  Take $\Delta=b_+(T)/T$, $D(s)=b_+(s)-s\Delta$.
+  For $2s>T$ split at $T$ using the two additions
+  $s+(T-s)$ and $(T-s)+(2s-T)$. Thus
+  \[
+    |2D(s)-D(2s\bmod T)|\le50H.
+  \]
+  The quantiles are bounded over this finite horizon by
+  Lemma~\ref{L:mixture-short}. Taking suprema, and then
+  using the paired partition at $s,T-s$, gives
+  \begin{equation}\label{E:mixture-quantiles}
+    |b_+(s)-s\Delta|+|b_-(s)+s\Delta|\le C H .
+  \end{equation}
+  In particular the constant is independent of $p$.
+
+  \paragraph*{From the ends to the whole interval.}
+  Each corrected maximum exceeds $CH$ with probability
+  at most $p$. It reaches $-C'H$ with probability at least
+  $3/4$, by the upper test of the other sign and the central
+  first moment. At fixed age $T$ cover a bin of length $Ma$
+  by $O(M)$ translates of the central upper test. The second
+  moment bounds the chance of a central value above $MH$
+  by $C/M$. The first moment costs at most $2/M$ for a loss
+  exceeding $MH$ at either endpoint.
+
+  The difference between the heights from the tilted and
+  central lines, before removing the slopes, is nondecreasing
+  in the output site for the plus sign and nonincreasing for
+  the minus sign, by Section~\ref{S:mixture-trap}. Additive
+  noises cancel in this comparison. Use the plus quantile at
+  the rightmost site and the minus quantile at the leftmost.
+  Restoring the centring costs at most $lMa=MH$ across the
+  bin. Thus a corrected maximum above $C_3MH$ at age $T$
+  costs at most $C/M+2p$.
+
+  Stop on first reaching $(C_3+C'+1)MH$ at any age.
+  Extend the selected path through the fresh remainder
+  with the \emph{same} sign. Given the stop the loss is
+  at most $C'H$ with probability at least $3/4$. Hence
+  the required stop costs at most $C(1/M+p)$. Choose $p$
+  small, then $M$ large. This supplies the stopping test
+  and proves Lemma~\ref{L:mixture-stops}.
+\end{proof}

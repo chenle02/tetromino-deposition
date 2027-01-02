@@ -1,0 +1,225 @@
+\section{Starting from one point}\label{S:mixture-point}
+
+We have used a family of Brownian inputs to test one step.
+Now press down on each of the input lines except at one chosen
+point. If the pressure is high enough we shall see a column of
+the array. We can choose a different point on each line.
+
+\begin{lemma}\label{L:mixture-identify}
+  Under the hypotheses of Lemma~\ref{L:mixture-joint-slice},
+  $J_H$ and $G_H$ have the same law in $C(\mathbb R^2)$.
+\end{lemma}
+
+\begin{proof}
+  Fix $x_1<\cdots<x_k$ and any $y_1,\ldots,y_k$. Following
+  Dauvergne and Zhang~\cite[Section~3.4]{dauvergne.zhang:24:characterization}
+  we shift the independent Brownian motions before constructing
+  the list. Use the distance truncated in space as in
+  \cite[Section~6]{groisman.ramirez.ea:26:characterization}.
+  For another piecewise linear choice see
+  \cite[Section~48]{groisman.ramirez.ea:26:kpz}.
+
+  Fix $M>2+\max_i|x_i|$. For $n\ge1$ put
+  \[
+    x^{(M)}=\max(-M,\min(x,M)),\qquad h_i(x)=-n|x^{(M)}-x_i|.
+  \]
+  For $i>j$, $h_i-h_j$ is nondecreasing. Add
+  $h_i-h_i(0)$ to $B_i$ in~\eqref{E:mixture-horizon}.
+  The joint law of the motions after the changes is absolutely
+  continuous with respect to the old one. Indeed partition
+  $[-M,M]$ at the vertices and the origin. Finitely many
+  independent Gaussian increments change their means, while
+  the conditional bridges and exterior increments keep their
+  laws. The image law of the pinned list is therefore also
+  absolutely continuous. Since~\eqref{E:mixture-slice-list}
+  retains the list, we may weight by the density of its
+  shifted law, truncating the density first if necessary.
+
+  Before pinning write $S_i$ for the nesting in
+  \eqref{E:mixture-horizon} and $S_i^n$ for the one made
+  with $B_i+h_i$. We have
+  \begin{equation}\label{E:mixture-press}
+    B_i(x)+h_i(x)\le S_i^n(x)\le S_i(x)+h_i(x).
+  \end{equation}
+  For the lower bound put every switch at $x$. For the
+  upper bound, in passing through $B_j+h_j$ the change
+  contributed by a switch at $v\le x$ is at most
+  \[
+    h_i(v)-h_j(v)+h_j(x)\le h_i(x)
+  \]
+  by induction. Pinning removes all the constant shifts.
+
+  From each final value in~\eqref{E:mixture-slice-list}
+  subtract the maximum of its own input on $[-M,M]$.
+  For $K=G,J$ the resulting coordinates are
+  \[
+    (S_i^n\star K_H)(y_i)-\max_{[-M,M]} S_i^n .
+  \]
+  On the same motions and kernel both maximizing positions
+  tend almost surely to $x_i$. Indeed the lower bound in
+  \eqref{E:mixture-press} there is fixed. The upper bound
+  without $h_i$ is bounded on the compact and bounded above
+  globally after adding the column, by~\eqref{E:mixture-slice-strip}
+  and the at most linear growth of $S_i$. Outside any
+  neighbourhood of $x_i$ the shift tends uniformly to
+  $-\infty$. Eventually both positions lie inside the compact.
+  Evaluating the column at them bounds the difference between
+  two values tending to $K_H(x_i,y_i)$. This identifies the
+  joint law on the list. Perturb repeated $x_i$ to distinct
+  positions and use continuity. This proves
+  Lemma~\ref{L:mixture-identify}.
+\end{proof}
+
+\subsection{Putting all times on the same record}\label{S:mixture-field-proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-field}]
+  From any sequence extract one on which the laws and slopes
+  converge in the given compact set. Use the varying units
+  in~\eqref{E:mixture-moving-units}, which stay bounded above
+  and away from zero for the two scale factors. We need only
+  the fixed-record bound~\eqref{E:mixture-mesh} of
+  Lemma~\ref{L:mixture-mesh}. Its proof uses path costs,
+  independently of the law of a limiting field.
+
+  On every compact box away from the time diagonal, all the
+  interpolation corners are within $CN^{-2/3}$ of the desired
+  coordinates. Take $\delta=N^{-1/2}$ in~\eqref{E:mixture-mesh}
+  to see that rounding costs $o_{\mathbb P}(1)$, including at
+  the actual sites and real times. Apply the same bound at
+  fixed small $\delta$ and then decrease $\delta$ to zero.
+  This gives tightness. Pass to a limit $\mathcal K$. Spatial
+  and time translations preserve its law. For a common time
+  shift $\tau$ use a simultaneous shift of the lattice sites
+  by an integer nearest $-dN\tau$, adding the rounded spatial
+  shift if needed. The error vanishes by the modulus.
+  Independence on intervals with disjoint interiors passes
+  by product convergence for finite lists of actual entries
+  and then by countable dense evaluations.
+
+  \paragraph*{Keeping distant competitors out.}
+  For $h=t-s$ the physical displacement in moving coordinates
+  is $\ell N^{2/3}(x-y)$. Fix a bounded interval of times,
+  $h\ge h_0>0$ and $\min(|x|,|y|)\le M$. By
+  Lemma~\ref{L:mixture-moving-cost}, with probability at least
+  $1-Ce^{-z}$, $z\ge1$, uniformly at actual sites,
+  \begin{equation}\label{E:mixture-distant}
+    \mathcal K_N(s,x;t,y)\le C_z
+    -c\min\{|x-y|^2,N^{1/3}|x-y|\}.
+  \end{equation}
+  Indeed the nearer endpoint keeps the spatial logarithm
+  bounded. For fixed $z$ and all large $N$ a bounded pair
+  has a bounded lower estimate as well. In the limit the
+  quadratic upper bound holds simultaneously for all such
+  pairs with the same probability allowance. First pass on
+  each finite list to the closed inequalities, then exhaust
+  a countable dense set and use continuity.
+
+  At a cut $s<v<t$ the intermediate lattice is the same for
+  both pieces. In the exact composition the maximum at bounded
+  ends can be restricted to a compact interval at arbitrarily
+  small probability cost, by~\eqref{E:mixture-distant} on
+  both pieces and the lower bound through a site near zero.
+  Taking a maximum on the mesh and then removing the compact
+  restriction gives composition in the limit, with attainment.
+  For any fixed step of length $h$ the sharper
+  \eqref{E:mixture-slice-strip} follows by applying
+  \eqref{E:mixture-moving-costs} on the interval of length
+  $Nh$ with centre at the midpoint of the specified window
+  in physical moving coordinates. The nearer endpoint pays
+  only a bounded logarithm. On a finite list all velocities
+  are eventually in the quadratic region, with scaled cost
+  comparable to $(x-y)^2/h$. Pass again to a dense set with
+  the same probability bound.
+
+  \paragraph*{Determining the kernel.}
+  Write $J_h(x,y)=\mathcal K(0,x;h,y)$. Take any deterministic
+  continuous $f$ of at most linear growth, sampled at the
+  input sites after rescaling. Formula~\eqref{E:mixture-distant}
+  permits a compact restriction in the lattice evolution from
+  $f$, with probability cost tending to zero as the restriction
+  grows. Hence the output law on this subsequence is that
+  of $f\star J_h$. For dyadic $0<h\le1$ it is also that of
+  $f\star G_h$ by Lemma~\ref{L:mixture-interior} and
+  \eqref{E:mixture-step}. Lemma~\ref{L:mixture-identify}
+  now gives equality of the kernel laws for every geometric
+  limit. One deposition sequence, for example the fully
+  sticky cell at zero slope, suffices to see that all these
+  geometric choices agree.
+
+  For a finite list of dyadic times use a common dyadic mesh
+  of spacing at most one. The kernels over successive mesh
+  intervals are independent. Composition gives the entire
+  list of kernels including overlaps. Continuity in time now
+  identifies the field law and proves convergence on the
+  original sequence. For fixed law and slope compare $N$
+  and $cN$ on the same record. Their values at corresponding
+  sites differ exactly by the change of units
+  \[
+    \mathcal K_{cN}(s,x;t,y)
+    =c^{-1/3}\mathcal K_N(cs,c^{2/3}x;ct,c^{2/3}y).
+  \]
+  Round a finite list to actual sites and use the vanishing
+  interpolation error to obtain the stated scaling.
+
+  \paragraph*{Several starts.}
+  Apply Lemma~\ref{L:mixture-interior} separately at each
+  $Ns_i$. Translate the origin to the integer nearest
+  $-dNs_i$. The discrepancy in scaled position is
+  $O(N^{-2/3})$. We can also interpolate at the absolute
+  integer times with the starting slice included. Indeed
+  each new grid value differs from the old interpolation by
+  $o_{\mathbb P}(1)$ uniformly on compacts, by the estimate
+  there for the raw errors. For the intervals between new
+  grid points use the modulus of the old tight sequence.
+  This argument works down to the first slice, even when the
+  new first interval is shorter than one unit. The list of
+  outputs is thus tight jointly with the field and inputs.
+
+  At a fixed later time use the exact maximum over the input
+  lattice. The tight bound on linear growth and
+  \eqref{E:mixture-distant} allow us to restrict to $|x|\le M$
+  with error in probability tending to zero as $M\to\infty$.
+  The limiting inputs inherit the linear bound by restriction
+  to nested compact intervals. On a fixed compact the mesh
+  maximum passes to the limit jointly with all the coordinates.
+  This gives~\eqref{E:mixture-several} on a countable dense
+  set in every joint limit. The inputs are independent of
+  the field there. On a compact set strictly after $s_i$
+  the limiting quadratic bound keeps all the optimizers
+  in a common random compact set. The maximum is therefore
+  continuous, and the formula holds everywhere there.
+  At $s_i$ we already have continuity with value $f_i$ by
+  tightness. This proves Lemma~\ref{L:mixture-field}.
+\end{proof}
+
+\paragraph*{The name of the limit.}
+To identify $\mathcal K$ with the directed landscape we can
+now use Dauvergne and Vir\'ag~\cite[Theorem~1.7, (1.3) and
+the preceding table]{dauvergne.virag:21:scaling}. Here are
+the units. Take their geometric law on $\{0,1,\ldots\}$
+of mean $\gamma=1$, $\bar\gamma=\sqrt2$ and direction
+$\rho=1/2$. In their lattice coordinates $(i,l)$ of
+\eqref{E:geo-units} becomes $(i,i-l)$. A step goes east
+or north and earns the weight at its head. Their table gives
+\[
+  \alpha=7/2,\qquad\beta=3,\qquad\chi^3=36,\qquad\tau^3=6.
+\]
+Take $S^3=2n/3$, with time vector $(1/2,-1)$ and space
+vector $(\tau,0)$. For~\eqref{E:geom-units} we obtain
+\[
+  \begin{gathered}
+    \chi S=\beta_m,\qquad \tau S^2=3\lambda_m/2,\\
+    \frac{l-i}{S^3}=\frac ln+O(n^{-1/3}),\qquad
+    \frac{i-(l-i)/2}{\tau S^2}=\frac{i-l/3}{\lambda_m},\\
+    \alpha\Delta(l-i)+\beta\Delta\{i-(l-i)/2\}
+    =2\Delta l+\Delta i .
+  \end{gathered}
+\]
+The last line, with final minus initial differences, is
+the centring in~\eqref{E:geom-centres}. The time error is
+uniform on compact sets. On any fixed interval of positive
+length, locally uniform convergence in their coupling and
+continuity give the landscape step law at our coordinates.
+Apply this to independent adjacent steps, using composition
+as in Dauvergne, Ortmann and Vir\'ag~\cite[Definition~10.1]{dauvergne.ortmann.ea:22:directed}.
+A common dyadic mesh again gives the whole field.

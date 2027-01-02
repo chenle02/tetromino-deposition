@@ -1,0 +1,164 @@
+\subsection{A cost bound inside a path}\label{S:mixture-ordinary}
+
+Imagine finding an interval over which the path travels much
+faster than the scale $u_t$ for that interval. In the smallest
+larger interval in which this happens, the path has paid for
+a change of velocity. We compare that payment with what it
+would have cost to keep the old velocity. This is the test
+in Lemma~\ref{L:tt-ordinary}, now allowing an error in
+optimality and different prices to the left and right.
+For the comparison of velocities on nested intervals we
+follow the draft directed by Stephens~\cite[Section~28]{ballistic-kpz:26:draft},
+which adapts Armstrong~\cite[Section~25]{armstrong:26:fluctuations}.
+
+\begin{lemma}\label{L:mixture-ordinary}
+  Take the event of Proposition~\ref{P:mixture-prices} with
+  sufficiently small fixed tolerance. Write $K,D\ge1$,
+  $1\le l\le s\le T$ and
+  \[
+    A=Y+K+\log(2+T/l)+\log(2+D).
+  \]
+  On a subinterval of length $s$ prescribe the output
+  within $D W_T$ of the centre. Either leave the input free,
+  with offer $qi$ at $i$, or prescribe it within $K W_s$ of that output in the moving
+  frame. If $l\ge C A^k$ a path exists. On every path within
+  $K B_l$ of the optimum and every portion $\pi'$ of length
+  $r\in[l,s]$, including both sides of a jump,
+  \begin{equation}\label{E:mixture-ordinary}
+    |C(\pi')|\le C B_r A^{k_1},\qquad
+    \operatorname{range}_{\pi'} X\le C W_r A^{k_1}.
+  \end{equation}
+  We can take $k(1-2\beta_0)>k_1$. At fixed ends on a
+  portion, any offer on the original input cancels in a
+  comparison with a replacement.
+\end{lemma}
+
+\begin{proof}
+  We first record three consequences of
+  Lemma~\ref{L:mixture-turn-price}. For $r$ large,
+  \begin{equation}\label{E:mixture-dual-growth}
+    \begin{aligned}
+      \Phi(r,z)&\ge c B_r|z|/W_r &&(|z|\ge W_r),\\
+      \Phi(r,z)&\le C B_r(1+|z|/W_r)^m &&(|z|/r\le\delta).
+    \end{aligned}
+  \end{equation}
+  For the first bound start at $\pm u_r$ and use the
+  increasing quotient $\phi_*(w)/|w|$ on either ray.
+  For the second iterate tripling. Choose $\delta$ small
+  enough for these tests on the unextended part of the dual.
+
+  Next there is a constant $A_0$, chosen before the
+  continuation, such that if $|w'|\ge A_0|w|$ and $w$
+  is sufficiently small, then
+  \begin{equation}\label{E:mixture-dual-support}
+    \phi_*(w)\le\phi_*(w'),\qquad
+    \phi_*(w)+p_*(w)(w'-w)\le\tfrac12\phi_*(w').
+  \end{equation}
+  Indeed on the ray of $w\ne0$,
+  \[
+    |p_*(w)|\le\frac{\phi(3w)-\phi(w)}{2|w|}
+    \le C A_0^{-\alpha_0}\frac{\phi(A_0 w)}{A_0|w|}.
+  \]
+  Use~\eqref{E:mixture-shrink} and $A_0|w|\le q_*$.
+  The tangent has nonpositive intercept. On the other ray
+  its value is nonpositive, and the first comparison follows
+  from $\phi(w)\asymp\phi(-w)$ by matching $|w|=u_r$.
+  The assertion at zero follows from $p_*(0)=0$.
+
+  \paragraph*{The first interval.}
+  Throughout, an error in the lower estimate on a piece of
+  length $h\le r$, $r\ge l$, with one end within
+  $(D+C_1 A^m)W_T$ of the centre is at most $C B_r A^n$
+  for a fixed $n$. Indeed
+  \[
+    B_h(1+\log(2+r/(1\vee h)))^j\le C_j B_r
+  \]
+  for every fixed $j$, by the lower power. At zero duration
+  use a bounded allowance for one operation. This also covers
+  an interval reduced to a single jump in the displacement
+  bound since $\Phi(0,z)$ is bounded for $|z|\le4$. The exponent
+  of the spatial allowance may be any fixed number, since
+  it enters through a logarithm.
+
+  Apply the upper bound at the prescribed ends or, for a
+  free input, at the site nearest zero relative displacement.
+  The full velocity is at most $(K+1)u_s$ for this test,
+  hence is sufficiently small when $l\ge C A^k$ with $k$
+  large, since $u_s\le C s^{2\beta_0-1}$. Existence and cost
+  at most $C B_s A^n$ follow by~\eqref{E:mixture-dual-growth}
+  after increasing $n$. Finite reach gives attainment.
+  The lower bound, now for the selected ends, yields
+  $|Z|\le C W_s A^n$, also for a free input. Split at any
+  visit and apply the two lower bounds using the two outer
+  ends. By $\Phi(h,z)\ge\Phi(s,z)$ for $h\le s$ the same
+  displacement bound holds to every visit. Taking the largest
+  and smallest sites in the moving frame gives the range.
+  This fixes the spatial allowance for all subsequent cuts.
+
+  \paragraph*{Passing to a shorter interval.}
+  Take $J$ so large that $A_0 C J^{2\beta_0-1}<1/2$
+  in~\eqref{E:mixture-frame-powers}, and then
+  $\epsilon<1/(20J)$ in Proposition~\ref{P:mixture-prices}.
+  On a parent of length $r$ with small velocity $w$ take
+  a child of length $h\ge\max(l,r/J)$ with velocity $w'$.
+  Replacement of the parent at fixed ends costs at most
+  $K B_l$ in optimality. Compare each piece with the tangent
+  at the old velocity. Tangent costs add exactly, leaving only
+  the excesses. Put
+  \[
+    \mathcal T(h,z)=p_*(w)z-h\kappa_q(p_*(w)).
+  \]
+  This function adds over the child and its two complements.
+  It equals $r\phi_*(w)$ on the parent and lies below $\Phi$
+  on each piece. Add the three lower estimates and compare
+  with the upper estimate for the parent. Subtracting the
+  common tangent leaves two nonnegative excesses on the
+  complements. Thus
+  \begin{equation}\label{E:mixture-tangent}
+    (1-\epsilon)h
+    \{\phi_*(w')-\phi_*(w)-p_*(w)(w'-w)\}
+    \le 2\epsilon r\phi_*(w)+C B_r A^n.
+  \end{equation}
+  For a complement of zero duration the support bound uses
+  $\Phi(0,z)\ge p_*(w)z$.
+
+  If $|w'|\ge A_0|w|$, use~\eqref{E:mixture-dual-support}
+  to absorb the first term on the right. By
+  \eqref{E:mixture-dual-growth}, $|w'|/u_h\le C A^n$.
+  Otherwise
+  \[
+    |w'|/u_h\le A_0(u_r/u_h)|w|/u_r .
+  \]
+  At $h=r/J$ the coefficient is less than $1/2$. On
+  the last partial step it is at most $A_0$. Nest intervals
+  down to any desired portion, with all but the last ratio
+  equal to $1/J$. The initial displacement bound now gives
+  $|w'|/u_h\le C A^n$ throughout. Increasing $k$ in the
+  hypothesis keeps each velocity small enough for the next
+  comparison. At the target length apply both cost bounds,
+  with the same replacement error, and split once more at
+  any visit. This gives~\eqref{E:mixture-ordinary} with a
+  fixed $k_1$ and proves Lemma~\ref{L:mixture-ordinary}.
+\end{proof}
+
+\paragraph*{Returning to the physical pile.}
+We record how the results with explicit powers are used.
+First take one of the laws in Proposition~\ref{P:mixture-reflect}
+or Proposition~\ref{P:mixture-turn}.
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-cost}]
+  Zero lies in~\eqref{E:mixture-interior}. Otherwise by
+  evenness both $\lambda$ and $-\lambda$ would support $g$
+  at zero, contrary to Lemma~\ref{L:mixture-no-corner}.
+  Thus $d=0$ and~\eqref{E:mixture-affine} is even. Use
+  $B_t^3\asymp t$ for all large $t$. This follows from
+  Lemma~\ref{L:mixture-response} at the end of
+  Section~\ref{S:mixture-cube}, before we take any limit
+  of the passage scores. Thus $B_s\asymp(1\vee s)^{1/3}$
+  in the error terms by the convention below $t_0$.
+  Proposition~\ref{P:mixture-prices} gives
+  \eqref{E:mixture-cost} and Lemma~\ref{L:mixture-ordinary}
+  with a fixed allowance gives~\eqref{E:mixture-piece}.
+  We can impose the smaller tolerance for both on the
+  same event. This proves Lemma~\ref{L:mixture-cost}.
+\end{proof}

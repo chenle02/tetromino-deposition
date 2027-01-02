@@ -37,7 +37,9 @@ Section~\ref{S:exclusion-check} verifies them for a different
 growth rule.
 
 For one cell under E, the two strips give another upper bound
-under \bookcond{R3} and \bookcond{H3}. Both remain open on an interval of tilts.
+under \bookcond{R3} and \bookcond{H3}. We verify both on paper
+near zero in Lemma~\ref{L:strip-inputs} and the paragraph
+after Hypothesis~\ref{H:third-increment}.
 Read Lemma~\ref{L:strip-upper} and Remark~\ref{R:strip-tilts}
 first, then turn to the proposed tests for their inputs.
 Compare Proposition~\ref{P:unit-increments} with
@@ -585,7 +587,7 @@ that such a sampling rule would have to recover.
 %
 \paragraph*{Stationary exclusion (imported for comparison).}
 In the asymmetric simple exclusion example of Bal\'azs and
-Sepp\"al\"ainen \cite[Theorem~2.1 and Corollary~2.4]{balazs.seppalainen:07:exact}
+Sepp\"al\"ainen
 we can start with independent Bernoulli occupations of density
 $\rho\in(0,1)$. In their notation $[Vt]$ rounds towards zero,
 $J^{(V)}(t)$ is the current through the moving observation point
@@ -595,9 +597,12 @@ and $Q(t)$ tracks one extra particle in a coupling. For $t > 0$,
   \widehat{\E}|Q(t)-[Vt]|.
 \]
 Under the hat the lower configuration has a hole at zero and the
-other sites retain their product law. The numbering is that of
-\texttt{math/0608437v2}. The product law is invariant in this
-example. We will see exactly what survives for deposition.
+other sites retain their product law. We use the numbering in
+arXiv version~2 of \emph{Exact connections between current
+fluctuations and the second class particle in a class of
+deposition models}~\cite[Theorem~2.1 and Corollary~2.4]{balazs.seppalainen:07:exact}.
+The product law is invariant in this example. We will see
+exactly what survives for deposition.
 
 On the line with spatially stationary initial gradients, set
 \[
@@ -1083,6 +1088,9 @@ No jar is known here to meet these hypotheses together.
 For one-cell E, see Proposition~\ref{P:fixed-laws} for the
 fourth moment at $n = 1$ on a small interval and
 Proposition~\ref{P:fixed-zero} for \bookcond{H1} at zero.
+Lemma~\ref{L:strip-inputs} below gives \bookcond{H1},
+\bookcond{H3} and \bookcond{H4} on a small interval.
+Only \bookcond{H2} remains open there.
 The coupling in \bookcond{H2} concerns only initial configurations.
 The speed conditions concern limits of means.
 None of the four hypotheses assumes a bound on the motion of a
@@ -1467,6 +1475,53 @@ crossing inside one footprint.
   This proves Lemma~\ref{L:conditional-lower}.
 \end{proof}
 
+Which of the four hypotheses can we now verify? For the next
+deduction on paper we use the later results on slopes.
+For one cell under E on the line, compare the draft contributed
+by Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Theorems~A and~B, Lemma~5.1 and Theorem~13.1]{groisman.ramirez.ea:26:kpz}.
+Their price is $-u$. They state the exponential moment of a
+gradient and the bound on the spatial maximum both from a line
+and in equilibrium. For the spatial bound from a line see also
+\emph{Ballistic deposition and the directed landscape}%
+~\cite[Proposition~12.1, with zero reward for a lateral move]{ballistic-landscape:26:draft}.
+
+\begin{lemma}[An interval of tilts for one-cell E]\label{L:strip-inputs}
+  For one cell under E there are $0<U<1$ and laws $\pi_u$
+  as in~\eqref{E:pinned-start} satisfying \bookcond{H1},
+  \bookcond{H3} and \bookcond{H4} on $I=(-U,U)$. The bonds
+  have a common exponential moment and for every $r\ge1$,
+  \[
+    \sup_{u\in I}\Big\|\max_{|j|\le n}|h(j)-uj|\Big\|_r
+    \le C_r\sqrt n\qquad(n\ge1).
+  \]
+\end{lemma}
+
+\begin{proof}
+  By Lemma~\ref{L:mixture-interior} take $[-U,U]$ inside
+  the range~\eqref{E:mixture-interior} at this law. Shrink
+  $U$ to use Lemma~\ref{L:chord-step}. Here $g=v$ and
+  $0<c\le v''\le C$ on the closed interval by continuity.
+  This gives \bookcond{H3} and the speed part of \bookcond{H4}.
+
+  Take the gradients of $P^u$ from the past, independently of
+  future clocks. Lemma~\ref{L:mixture-lines} and
+  Proposition~\ref{P:mixture-past} give the same field, by
+  convergence from the line of slope $u$ on each bond.
+  Its law $\pi_u$ is spatially stationary, mixing and invariant,
+  with integer gradients of mean $u$. The exponential moment
+  passes to the limit by truncation.
+
+  Lemma~\ref{L:mixture-space-upper} at $q=u$ gives the stated
+  bound on $[0,n]$. For $[-n,0]$ subtract the value at $-n$
+  first. By translation this costs at most twice the same
+  bound, including the return to zero. Take $r=4$ for
+  \bookcond{H1}. Finally~\eqref{E:mixture-shift-rate} gives
+  $\Var_{\pi_u}h(n)/n=D(u)+O(n^{-\eta})$ uniformly, with
+  $\inf_{|u|\le U}D(u)>0$. This gives the spatial part of
+  \bookcond{H4} and proves Lemma~\ref{L:strip-inputs}.
+\end{proof}
+
 \section{Two strips of independent clocks}\label{S:two-strips}
 
 For the one-cell E rule there is a second way to get the upper
@@ -1494,9 +1549,9 @@ random start as in~\eqref{E:pinned-start}. Fix $0<U\le1$.
   \end{equation}
 \end{hypothesis}
 
-We use \bookcond{R3} together with \bookcond{H3} from Section~\ref{S:two-thirds},
-the Lipschitz bound on $v'$ on the same interval. Both are open
-here. The characteristic ends at $x_u(t)$, a nearest integer to
+Taking $r=3$ in Lemma~\ref{L:strip-inputs} gives \bookcond{R3}
+on the same interval as \bookcond{H3}, the Lipschitz bound
+on $v'$. The characteristic ends at $x_u(t)$, a nearest integer to
 $-tv'(u)$ with a fixed rule for ties. Write
 \begin{equation}\label{E:strip-distance}
   \delta=U-|u|,\qquad r_t=(t/\delta)^{2/3},\qquad
@@ -1904,7 +1959,7 @@ Remark~\ref{R:strip-tilts} holds for one cell under E.
 Indeed, Theorems~\ref{T:fixed-comparison} and~\ref{T:tt-order}
 give $v(h)-v(0)\asymp h^2$ at zero. For the invariant law at zero,
 Proposition~\ref{P:fixed-zero} gives \eqref{E:third-increment}.
-The hypotheses \bookcond{H3} and \bookcond{R3} on a whole interval remain open.
+For a whole interval about zero see Lemma~\ref{L:strip-inputs}.
 
 \subsection*{A test on spatial increments}
 
@@ -2145,7 +2200,7 @@ the existence of these laws.
   a spatially stationary invariant law of integer gradients
   of mean $u$ meets the hypotheses of Lemma~\ref{L:spatial-clip}, including \eqref{E:spatial-F}, with
   the same $\lambda, M, K, k_0$ and $D_*(\lambda,M)$. Pin at zero and sample independently
-  of future clocks. Existence remains open.
+  of future clocks.
 
   Then $v$ is strictly convex on $I$. Both estimates in
   Remark~\ref{R:strip-tilts} hold with $C=C(\lambda,M,K,k_0,U)$.
@@ -2158,6 +2213,13 @@ the existence of these laws.
   Lemma~\ref{L:strict-tilts} then gives strict convexity.
   Apply Remark~\ref{R:strip-tilts} for the two bounds and
   Lemma~\ref{L:strip-upper} for the assertion under \bookcond{H3}.
+
+  On the interval of Lemma~\ref{L:strip-inputs} its laws pass
+  this test on paper. Use its sixth moment bound. For either
+  sign, $p_z\le C/(2z)^6<z^{-4}$ for all $z\ge K$ once
+  $K$ is large enough. Thus the condition requiring the bound
+  on $B$ never arises. This gives no estimate of $B$ at
+  levels where the test would apply.
 \end{remark}
 
 \subsection*{Can a difference of two heights bound the variance of one?}
@@ -3383,7 +3445,9 @@ cited below concerns the path.
 
   The stationary current variance on the line along the
   characteristic has order $t^{2/3}$ at fixed density in $(0,1)$
-  by Balázs and Seppäläinen~\cite[Corollary~2.3]{balazs.seppalainen:10:order}.
+  by Balázs and Seppäläinen
+  \cite[p.~4, after Theorem~1.1]{balazs.seppalainen:09:fluctuation} and
+  \cite[Corollary~2.3]{balazs.seppalainen:10:order}.
   This concerns only the path law. Given the grouping comparison,
   such information cannot yield \eqref{E:past-one-sided}.
 
@@ -3544,12 +3608,14 @@ after (3.10)]{ferrari.fontes:94:current}.
   moment of a centred sum, and $v(u)=(u^2-1)/2$ gives \bookcond{H3}.
   The stationary upper bound applies along $-tu$.
   Its sharpness at fixed $u$ follows from Balázs and Seppäläinen
+  \cite[p.~4, after Theorem~1.1]{balazs.seppalainen:09:fluctuation} and
   \cite[Corollary~2.3]{balazs.seppalainen:10:order}.
   Indeed, their density is $(1+u)/2$ and their speed is $-u$.
 
   Shift their site labels down by one to align the initial
   cut. With $k$ the truncation of $-tu$ toward zero, our height
-  at $k$ is $-2J^{(-u)}(t)-k$ in their current convention.
+  at $k$ is $-2J^{(-u)}(t)-k$ in the current convention
+  of~\cite[Section~2]{balazs.seppalainen:10:order}.
   This follows by counting the particles between the two cuts.
   Rounding to a nearest site changes the height by at most one.
 \end{remark}
@@ -3949,9 +4015,10 @@ $V_\alpha(t)/t$ tends to zero uniformly by~\eqref{E:power-upper}.
 For $\alpha t\ge1$, Theorem~\ref{T:mix-order} gives
 $V_\alpha(t)\asymp\alpha^{-1/3}t^{2/3}$ even as
 $\alpha\downarrow0$. At each fixed $\alpha > 0$ this is the
-order in Theorem~\ref{T:tt-order} for the flat start. How fast can $\alpha t$ grow
-if the relative error in the Brownian approximation to the
-variance is to tend to zero? See Section~\ref{S:questions-rare}.
+order in Theorem~\ref{T:tt-order} for the flat start.
+As $\alpha\downarrow0$ the relative error in the Brownian
+approximation to the variance tends to zero uniformly over
+$\alpha t>0$ (Proposition~\ref{P:sticky-relative}, proved on paper).
 
 For $\alpha > 0$, Chapter~\ref{S:power} measures time by the
 expected number $s=\alpha t$ of sticky arrivals per site.

@@ -1,0 +1,139 @@
+\section{Which time should we measure?}\label{S:mixture-both}
+
+A comparison of two piles should be insensitive to a change
+of units. Yet charging one unit at each visit would give
+different answers on our two clocks. An additive arrival
+can have arbitrarily small size and the number of such
+arrivals can be arbitrarily large. The price we shall need
+is the \emph{square} of what the two paths can earn at
+the same site.
+
+We first settle the range of uniformity asked for in
+Lemma~\ref{L:mixture-weak-long}. Then we list the conventions
+which let us use one argument for the two clocks.
+
+\subsection{The limit of frequent small additions}\label{S:mixture-both-limit}
+
+\begin{lemma}\label{L:mixture-small-mesh}
+  There is a common neighbourhood of $h=q=0$ in
+  \eqref{E:mixture-frame-interior} for all the probability
+  vectors $\mu,\nu$ of Section~\ref{S:mixture-weak}.
+  If $\nu$ is invariant under left-right reflection,
+  the same is true near $\{0\le h\le1,q=0\}$, uniformly
+  over such laws. On every compact set of
+  \eqref{E:mixture-frame-interior}, as $s\to\infty$,
+  \begin{equation}\label{E:mixture-absolute-limit}
+    \frac{\Var Y_s^q(0)}{s^{2/3}}
+    =4^{-2/3}\sigma^2\Var X_{\rm GOE}+o(1)
+  \end{equation}
+  uniformly, with $\sigma$ calculated for this clock.
+\end{lemma}
+
+\begin{proof}
+  Lemma~\ref{L:mixture-time} gives existence of the speed.
+  At zero mesh divide heights by $\sqrt{m_2}$. The resulting
+  law sees only the width $w$ and the indicator $e$ of
+  edge contact, since the spread just writes the maximum.
+  Hence it is invariant under reflection. For a reflected
+  law at positive mesh use the original reflection of the
+  pieces. The speed is even in either case. If $\lambda$
+  supported it at zero, so would $-\lambda$, giving a corner.
+  Lemma~\ref{L:mixture-no-corner} rules this out. For a
+  positive mesh apply that lemma on the physical clock
+  using~\eqref{E:mixture-back-clock}, since the maximal
+  velocity there is $a\lambda$. Thus both strict inequalities
+  in~\eqref{E:mixture-frame-interior} hold for some $z>0$.
+
+  By Lemma~\ref{L:mixture-uniform-scores} the speed is
+  continuous in the slope, the laws and $h$, also at $h=0$.
+  Thus the secant condition at fixed $z$ is open, and
+  compactness gives the two neighbourhoods.
+  Proposition~\ref{P:mixture-one} gives
+  \eqref{E:mixture-absolute-limit} along every sequence.
+  This proves Lemma~\ref{L:mixture-small-mesh}.
+\end{proof}
+
+For later use note the exact change of units at $a>0$.
+At physical slope $u$ take $q=\sqrt a\,u$ on the other
+clock. Denote the constants on that clock by unmarked
+letters. Differentiating~\eqref{E:mixture-back-clock} and
+pinning heights at the same site give
+\begin{equation}\label{E:mixture-clock-units}
+  \begin{aligned}
+    d_{\rm phys}&=ad,&
+    \Lambda_{\rm phys}&=a^{3/2}\Lambda,&
+    D_{\rm phys}&=D/a,\\
+    \sigma_{\rm phys}&=a^{-1/6}\sigma,&
+    \ell_{\rm phys}&=a^{2/3}\ell .
+  \end{aligned}
+\end{equation}
+Indeed pinning cancels the vertical centring, and the last
+two identities follow by substitution. A small relative
+error in these last two units disappears in the limit.
+Using a limiting speed in place of the actual one can
+give a large error after multiplication by the duration.
+
+\subsection{The two experiments for the comparison}\label{S:mixture-both-paths}
+
+Hereafter use the following choices. In each experiment
+$T$ is duration on the clock in use. We write $\xi$ for
+the whole marked record and $\tau_0$ for its intensity
+measure including the mark. Work on compact sets as in
+Section~\ref{S:mixture-frame}, enlarged slightly in slope
+whenever required.
+\begin{enumerate}
+  \item In physical time take the observations of
+    Section~\ref{S:mixture-offers}, using the offers
+    of~\eqref{E:mixture-offers} also for the perturbed
+    line up to its deterministic shift, at large $T$.
+    Count every arrival as a decision when it writes the
+    path site. Set the unit of payment $h=1$.
+  \item In interaction time take $0<h\le1$. Count only
+    spreads as decisions. Between them collect, at the
+    site occupied for the interval $I$, the amount
+    \[
+      Z(I)=h\sum_{s\in I} A_s-(1-h^2)m_1|I|/h .
+    \]
+    Here $s$ runs over additive arrivals. Use the same
+    offers, slopes and cutoff in the units of this clock,
+    writing $u$ for $q$. For the flat start put $u=0$,
+    $y=0$, give every input offer zero and take $b_0=1$.
+    The value before the cutoff is
+    $F^\circ=Y_T(0)-vT$. We shall have to remove the
+    cutoff at the end.
+\end{enumerate}
+In both experiments the counted clocks have rate one per
+anchor. Only in the physical experiment do we consider
+reports with hidden marks. For the simultaneous redraw
+of whole arrivals we include every stream, with the same
+retention $\rho=1-p$.
+
+\paragraph*{Meetings.}
+In backward order at a counted arrival at anchor $j$,
+a path at $j+i$ in the written interval visits the common
+vertex and then chooses an allowed predecessor $j+k$.
+The two payments with tilt are
+\[
+  h(1+T_i)-ui,\qquad
+  uk-h\min_{\substack{0\le l<w\\|l-k|\le e}}(B_l+|l-k|).
+\]
+Every entry has every permitted exit. A stay pays at
+least $h$. Outside the written interval the site stays
+unchanged. Two paths can meet at an ordinary site on the
+same layer or at the vertex of a common arrival. A private
+arrival gives the identity at that layer in the other
+record. The vertex convention includes a meeting even
+when all four ordinary positions differ. At a vertex cut
+give each payment to its own edge. Moving the cut to an
+ordinary layer changes a position by at most four and a
+spread payment with its tilt by a bounded amount.
+
+Use the fixed common rational order of
+Section~\ref{S:mixture-offers} unless a statement permits
+any choice. A portion between two cuts of the selected
+path is itself selected for its ends by the induced order.
+Otherwise a better portion improves the full value, or
+an earlier tied portion improves the first differing
+site. For vertex cuts keep the exterior half edges fixed.
+Depth and finite searches on bounded output windows justify
+measurability, testing both layers at every arrival.

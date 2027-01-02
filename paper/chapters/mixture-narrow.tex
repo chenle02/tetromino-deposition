@@ -1,0 +1,228 @@
+\section{Near winners in one strip}\label{S:mixture-narrow}
+
+At a cut place many narrow boxes side by side. If two paths
+nearly win and are far apart there, we can try to improve one
+of them in a box the other avoids. To count the trials we
+compare the maximum with the best score obtained by avoiding
+that box. The second score stays fixed throughout the trial.
+
+This is the comparison in Sections~23 and~24 of the draft
+directed by Stephens~\cite{ballistic-kpz:26:draft}, following
+Armstrong~\cite[Section~21]{armstrong:26:fluctuations}. We
+use Proposition~\ref{P:tt-diameter} and
+Lemma~\ref{L:mix-diameter} as models.
+
+We prove three results about contenders.
+Proposition~\ref{P:mixture-narrow} bounds their distance from
+one another. Proposition~\ref{P:mixture-common} gives one site
+through which the contenders for all offers can pass, and we
+use it in Section~\ref{S:mixture-remember}. By
+Proposition~\ref{P:mixture-cylinder} any two contenders that
+stay away from the sides of a cylinder are likely to meet in
+every interval of a given length, whatever the prices on its
+faces. We use this in Section~\ref{S:mixture-refill}.
+
+Suppose that two contenders are far apart. We put a box around
+one of them that the other avoids. Thus, the maximum $F$ lies
+just above the best score $G$ of a path avoiding the box. When
+we change the clocks inside, $G$ stays the same, and many
+independent tests in the box could each have raised $F$. The
+number of these tests that succeed is close to its mean, and
+this makes the event unlikely.
+
+On the good event a box around one of two distant
+contenders misses the other, yet a successful test at
+any of many suitable places in the box would break this
+near tie. Conditioning outside one test at a time gives
+a lower bound on a covariance in terms of the chance of
+this near tie, while concentration of the weighted count
+of successes gives an upper bound.
+
+Two contenders can be close and still not meet. With free ends
+we observe an extreme winner. This can only make a disjoint
+competitor less likely. With prices at both ends we first
+cover all possible middle sites by $M$ intervals, where $M$
+does not depend on their length. In two independent records
+such sites are then rarely close. Two disjoint paths on one
+record are no more likely to stay close than two paths on
+independent records.
+
+In the first part of Proposition~\ref{P:mixture-narrow} $N$ is
+a power of $T$. In the second part we fix $N$ first and then
+let $T$ grow.
+
+Use the clocks of Section~\ref{S:mixture-letters} without
+an option. Give real offers either to a nonempty finite
+list of starts, with free end, or to a nonempty finite
+list of pairs. Use a fixed duration $T$. Add each offer
+to $-C(\pi)$ for the corresponding path. Write $F$ for
+the maximum, $-\infty$ if no pair connects. At tolerance
+$w$ a contender has finite score at least $F-w$. All
+offers and lists are deterministic. Independent data
+specifying them may be fixed first.
+
+\begin{proposition}\label{P:mixture-narrow}
+  For fixed $P_0,K\ge1$ take the starts within $T^{P_0}$
+  of zero in the free case and the pairs within $K W_T$
+  at each end in the pair case, in moving coordinates.
+  Let $s=T/N$.
+  \begin{enumerate}
+    \item For $N=T^{\kappa_0}$ with $0<\kappa_0<1/2$ and
+      all sufficiently large $T$, for some $c>0$,
+      \begin{equation}\label{E:mixture-narrow}
+        \sup_{y\in\mathbb R}\mathbb P\{y\le F\le y+B_s\}
+        \le C T^{-c}.
+      \end{equation}
+      Except with probability $C T^{-c}$, on every ordinary
+      layer the contenders at tolerance $B_s$ have diameter
+      at most $T^{-c}W_T$.
+    \item In the pair case we may instead fix $N$ large
+      first, then take $T\ge T_*(N)$. Choose
+      \begin{equation}\label{E:mixture-narrow-exp}
+        \begin{gathered}
+          0<d_1<\min(\alpha_0,1/4),\qquad
+          \xi=(1-2\beta_0)d_1/60,\\
+          2c_1=(1-2\beta_0)d_1/12-\xi/2 .
+        \end{gathered}
+      \end{equation}
+      At any one deterministic cut the probability of
+      diameter above $N^{d_1}W_s$ at tolerance $B_s$ is
+      at most $CN^{-c_1}$. For every $\rho,\delta>0$,
+      for all sufficiently large $N$ and then $T\ge T_*(N)$,
+      the diameter on all layers at tolerance $B_T/\sqrt N$
+      is at most $\rho W_T$ except with probability $\delta$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  Use the parameters of~\eqref{E:mixture-narrow-exp}
+  in both cases. Fix a deterministic cut. On an available
+  side of it take $m$ panels of length $l$, where
+  \[
+    m=\lfloor N^{d_1/6}\rfloor,\quad l=sN^{d_1/6},\quad
+    S=ml,\quad R_0=\lceil N^\xi W_S\rceil .
+  \]
+  The strip has duration $S$ and abuts the cut. Use boxes
+  of radius $3R_0$ on a grid of spacing $R_0$ across the
+  strip. We measure radius in moving indices, allowing
+  rounding at the boundary.
+
+  \paragraph*{How many trials fit?}
+  Each contender has range at most $R_0/2$ and cost at
+  most $mB_l$ on the strip, except at probability $O(N^{-J})$
+  for any fixed $J$. Indeed use Lemma~\ref{L:mixture-ordinary}
+  with shortest length $s$ and parameter $C_J\log(2N)$.
+  A contender for a joint offer is near optimal for its
+  given pair. For a free end use the comparison for its own
+  start. The spatial allowance is logarithmic in $N$ in
+  both cases. Now $B_S/B_l\le\sqrt m$. The same lemma
+  applied to the whole duration bounds all relevant
+  positions. Thus a deterministic set of at most $CN^{Q_0}$
+  boxes, and as many possible initial bins of width $W_l$,
+  suffices for both regimes. Fix $Q_0$ with room for the
+  logarithms and take $J=4Q_0+12$.
+
+  Apply~\eqref{E:mixture-panels} on the strip with
+  parameter $m$. The sum of the absolute displacements
+  at panel cuts is at most $C m W_l$. As in the proof of
+  Lemma~\ref{L:mixture-central} this gives at most
+  $e^{C'm}$ bin records per initial bin. For a given record,
+  \eqref{E:mixture-frame-free} on its successive bins
+  bounds the sum of negative parts of panel costs by
+  $C'' mB_l$ with failure at most $e^{-(C'+1)m}$, taking
+  $C''$ large. Thus on at least half the panels of each
+  contender we have, with $C_1$ fixed sufficiently large,
+  \begin{equation}\label{E:mixture-trial}
+    |Z_j|\le C_1 W_l,\qquad C(\pi_j)\ge-C_1B_l .
+  \end{equation}
+
+  Inside each box $\mathcal B$ place the gain tests $E$
+  of Proposition~\ref{P:mixture-force} in each panel, at
+  spacing $\lceil W_l\rceil$, with endpoint radius
+  $(C_1+4)W_l$ and gain $(C_1+5)B_l$. Include a test only
+  if the supporting anchors and \emph{every site affected}
+  by those anchors are inside $\mathcal B$. For a path
+  within $R_0$ of the centre at the cut, the panels
+  satisfying~\eqref{E:mixture-trial} then have such a test
+  covering both ends, since $R_0/W_l\to\infty$.
+
+  A bounded number of colours makes the tests of each
+  colour independent. There are at most
+  $C m^{1+2\beta_0}N^\xi$ tests per box, and their
+  probabilities are bounded below. Exponential Markov
+  applied to each colour therefore gives
+  \begin{equation}\label{E:mixture-narrow-sum}
+    \left|Z_{\mathcal B}\right|
+    =\left|\sum_{E}\big(\mathbf1_E/\mathbb P(E)-1\big)\right|
+    \le C_J\log(2N)\sqrt{m^{1+2\beta_0}N^\xi}
+    \le mN^{-c_1}
+  \end{equation}
+  except with probability $O(N^{-J})$ for all boxes
+  together. Always $|Z_{\mathcal B}|\le CN^2$.
+
+  \paragraph*{The score that stays fixed.}
+  Let $G$ be the best score among paths avoiding
+  $\mathcal B$ throughout the strip. A gain in the box can
+  raise the best score $F$ by several units of $B_l$ while
+  leaving $G$ fixed. We use these trials to bound the chance
+  that $F$ lies just above $G$. Fix $y$ real or
+  $-\infty$, put $L=\max(y,G)$ and use
+  \[
+    Y=\min(1,(F-L)_+/B_l),
+  \]
+  zero for missing $F$, one if only $L$ is missing.
+  Given the exterior of the supporting anchors and times
+  of a test $E$, $G$ is fixed and $Y$ is increasing.
+  For a lower bound on $F$ on $E$, join the two outer
+  pieces through that test, retaining the same original
+  offer for the pair, and count the tested part at gain
+  $(C_1+5)B_l$. Maximize over the eligible ends. Write
+  $b_E$ for the same function of this lower bound as $Y$
+  is of $F$, keeping $L$ fixed. Thus $b_E$ is measurable
+  on the exterior and $Y\ge b_E$ on $E$. Conditional
+  association for $\mathbf1_E$ and $\max(Y,b_E)$ gives,
+  after integration,
+  \begin{equation}\label{E:mixture-box-mean}
+    \E[(\mathbf1_E/\mathbb P(E)-1)Y]\ge\E(b_E-Y)_+ .
+  \end{equation}
+  We have conditioned on the outside of one test only.
+
+  Suppose a contender is within $R_0$ of the centre at
+  the cut and $y\le F\le L+B_s$. Then $Y\le1/4$ for
+  large $N$, since $B_l/B_s\to\infty$. On the good event
+  at each of its suitable panels $b_E=1$ for a covering
+  test, by~\eqref{E:mixture-trial} and the allowed loss
+  $B_s$. Hence $3m/8$ times the probability of this event
+  in the box is at most
+  \[
+    \E[Z_{\mathcal B}Y]\le
+    m N^{-c_1}\mathbb P\{F>G\}+C N^{2-J}.
+  \]
+  This uses~\eqref{E:mixture-narrow-sum} and $Y=0$ on $F=G$.
+  On the good event any one optimizer must visit every
+  box with $F>G$. Its strip range allows at most eight
+  such boxes. Sum over the deterministic family, including
+  the cost of exceptions.
+
+  For finite $y$ this gives $C N^{-c_1}$ for the interval
+  $[y,y+B_s]$. For $y=-\infty$, if two contenders are
+  further than $N^{d_1}W_s$ apart, choose a box centred
+  near one of them. The other avoids it throughout the
+  strip, since $R_0=o(N^{d_1}W_s)$. Thus $F\le G+B_s$
+  and the same bound applies.
+
+  \paragraph*{Between the cuts.}
+  Divide time into $\lceil N^\chi\rceil$ equal intervals,
+  $0<\chi<\min(1/2,c_1/2)$. Apply the fixed-cut bound
+  and~\eqref{E:mixture-ordinary} for the intermediate
+  motions. With failure probability
+  $C(N^{\chi-c_1}+N^{-J})$ the diameter in units $W_T$
+  is at most
+  \[
+    C\big\{N^{d_1-2\alpha_0}
+    +\log^{k_1}(2N) N^{-2\alpha_0\chi}\big\}.
+  \]
+  This gives a power in $T$ in the first regime. In the
+  second use $B_T/\sqrt N\le B_s$. This proves
+  Proposition~\ref{P:mixture-narrow}.
+\end{proof}

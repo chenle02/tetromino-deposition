@@ -1,0 +1,249 @@
+\section{The law from a given initial profile}\label{S:mixture-one}
+
+Our kernel can now move a Brownian surface by exactly the
+right average amount at every slope. We can test it on an
+arbitrary surface by the argument of
+Proposition~\ref{P:goe-profile-law}. In Lemma~\ref{L:goe-drift}
+reflection removed the linear term of the current. Here
+the long steps have already done so. Which evolution has
+to run backwards? Only the geometric one does.
+
+We work on each clock separately. For the conversion of
+the constants between clocks see~\eqref{E:mixture-clock-units}.
+
+Proposition~\ref{P:mixture-one} gives the limit from one
+initial profile at every slope of our compact sets. It
+completes the proof of Lemma~\ref{L:mixture-interior} at the
+end of the section.
+
+We transfer Proposition~\ref{P:goe-profile-law}. It compares
+the limit $G$ of one particular pile with reference steps.
+Both preserve the increments of Brownian motion and have the
+same mean current. They then send a given profile to surfaces
+of the same law, including the height at zero. We keep the
+geometric reference and put a limit of our present piles in
+the place of $G$. In three places the proof needs a property
+of the pile, and we verify each of them. We then pass from one
+step to many by conditioning on the present surface.
+
+For zero mesh we choose a small positive mesh in each
+experiment of the sequence, so that the two surfaces nearly
+agree. It may depend on everything else in that experiment. We
+write $h_j$ for this mesh, while $h$ is the duration of a step
+in the first part.
+
+\begin{proposition}\label{P:mixture-one}
+  Use either clock on the compact sets of
+  Section~\ref{S:mixture-frame}, including zero mesh.
+  In the units of~\eqref{E:mixture-moving-units} at $q$,
+  use~\eqref{E:mixture-moving} with slope $q$ and with
+  the heights and integer time slices on the indicated
+  clock. The assertions on limits, interpolation and
+  moments in Lemma~\ref{L:mixture-interior} hold on that
+  clock.
+\end{proposition}
+
+\begin{proof}
+  We first use positive mesh or physical time. Along the
+  subsequence of Lemma~\ref{L:mixture-travel-limit} write
+  $\sigma,\ell$ for the limiting units, now identified by
+  Proposition~\ref{P:mixture-curvature}. Put
+  \[
+    \widehat K(s,x;t,y)=K(s,\ell x;t,\ell y)/\sigma .
+  \]
+  Then
+  \begin{equation}\label{E:mixture-rescale}
+    \frac{D_\infty\ell}{\sigma^2}=2,\qquad
+    \frac1\sigma j(\sigma p/\ell)=\frac{p^2}4,\qquad
+    \frac h\sigma \Psi\left(\frac{\ell(x-y)}h\right)
+    =\frac{(x-y)^2}h .
+  \end{equation}
+  Cover an interval in the new units by a bounded number
+  in the old units in~\eqref{E:mixture-travel-strip}.
+  In~\eqref{E:mixture-travel-agree} use
+  $\max(1,\ell M),\ell R$ for large $R$. Since
+  $\ell R^{1/4}\le(\ell R)^{1/2}$ eventually, the agreement
+  holds in the new units with exponent $1/4$ in place of
+  $1/2$. Increase the error constant for bounded $R$.
+
+  Fix one continuous input $f$ with $f(x)/(1+x^2)\to0$ as
+  $|x|\to\infty$. For dyadic $0<h\le1$ the comparison we
+  need, in the notation of~\eqref{E:mixture-step}, is
+  \[
+    \left(\max_x\{f(x)+\widehat K(0,x;h,y)\}\right)_y
+    \ \stackrel{\rm law}{=}\
+    \left(\max_x\{f(x)+G_h(x,y)\}\right)_y .
+  \]
+  This compares the whole output as a continuous function,
+  including its level at zero. We may change $f$ and make
+  the comparison again. Comparing several inputs run on
+  the same record would ask for their joint law.
+
+  \paragraph*{Which comparison can we reuse?}
+  Use the proof in Section~\ref{S:mixture-process}, following
+  the Stephens draft~\cite[Lemmas~34.1, 35.1 and~35.3,
+  Propositions~35.2 and~36.1 and the proof of Theorem~40.1]{ballistic-kpz:26:draft}.
+  That comparison is entirely in the limit. We check the
+  three places in which the input from the pile occurs.
+  \begin{enumerate}
+    \item The forward action preserves the measure
+      in~\eqref{E:profile-space}, Lebesgue measure on the level
+      times pinned Brownian motion of variance rate two.
+      Use Lemmas~\ref{L:mixture-travel-brownian}
+      and~\ref{L:goe-tilt}. Independent steps compose by
+      Lemma~\ref{L:mixture-travel-limit}. The strip bounds
+      on successive unit intervals with logarithmic
+      allowances confine maxima locally for inputs in
+      $\mathcal X$. Thus the first two parts of
+      Lemma~\ref{L:goe-adjoint} apply. The relative level
+      of the reversed pair in~\eqref{E:goe-reference-pair}
+      is needed only for the reference. We keep the very
+      same geometric family as in Section~\ref{S:geo-proof}.
+    \item By~\eqref{E:mixture-rescale} the mean current
+      matches~\eqref{E:geo-time-mean} at every drift.
+      For $|p|\le1$ both second norms are $O(h^{1/3})$
+      by Lemma~\ref{L:goe-current}, also on windows containing
+      the interval of radius $h^{2/3}$ about the output.
+      On the separated intervals of Lemma~\ref{L:goe-gap}
+      keep all maximizers within $R^{1/4}h^{2/3}$ by
+      \eqref{E:goe-drift-3}. The independent replacements
+      agree as functions at cost $C(M+1)e^{-cR^c}$ by
+      the agreement above, covering by $O(M+1)$ intervals.
+    \item For the outer test take
+      $U(x)=\max_j\{\widehat K(0,x;t,y_j)-a_j\}$ from
+      one kernel at all the sites. The interval removal
+      in~\eqref{E:goe-profile-step} then counts just one
+      rightmost maximizer. Its power $11/10$, the sum over
+      dyadic steps and the support argument passing from
+      Brownian inputs to each $f\in\mathcal X$ are unchanged.
+  \end{enumerate}
+  This proves equality of the output laws at every positive
+  dyadic duration at most one, including the level.
+
+  The same argument allows finitely many offers $d_i$
+  at given sites $x_i$ and value $-\infty$ elsewhere.
+  Decrease the continuous inputs
+  $\max_i(d_i-m|x-x_i|)$ as $m$ increases. The first
+  confines maxima to a compact interval locally in the
+  output, and all limiting maximizers are offered sites.
+  In particular, at \emph{one} given output the whole
+  function of the input site has the same law as for
+  the reference, by testing the offers $-a_i$ at threshold
+  zero.
+
+  \paragraph*{Iteration.}
+  Conditional on the present profile, the next step
+  has an independent kernel by the slab law. The attained
+  composition holds simultaneously for all endpoints,
+  so we can interchange the two suprema at any profile.
+  Apply the deterministic equality conditionally, keeping
+  the level. Iteration proves~\eqref{E:mixture-step} at
+  all the observed times of one evolution. The limiting
+  initial profile is supported on $\mathcal X$ by its growth
+  bound. Continuity and the dyadic time grid determine
+  the whole law, common to all subsequences. The changing
+  spatial and height factors tend to the fixed ones on
+  each subsequence. Lemma~\ref{L:mixture-travel-start}
+  now gives the convergence, including moments and the
+  interpolation assertion.
+
+  For a line, the maximum at time one and output zero
+  has the law of Proposition~\ref{P:geo-flat-law}. Its
+  calculation uses Borodin, Ferrari and Pr\"ahofer%
+  ~\cite[Theorem~2.2]{borodin.ferrari.ea:07:fluctuations}
+  and Ferrari and Spohn~\cite[Proposition~1, (16)]{ferrari.spohn:05:determinantal}.
+  At each fixed time the detrended finite field from
+  the line is stationary in space. Its value at column
+  zero thus has the law at the column nearest the moving
+  origin. This gives~\eqref{E:mixture-flat}, since
+  $\sigma^2 4^{-2/3}=(\Lambda D^2/8)^{2/3}$.
+  This use of translation concerns a single time.
+
+  Why make a separate choice of mesh at each scale?
+  An approximation on a fixed set of columns for a fixed
+  time gives no error bound on the next, larger box.
+  We can choose the boxes first. In experiment $j$ we
+  approximate on enough of them to include any given
+  observation box for all large $j$. We can then use
+  the result for positive meshes along this single
+  sequence.
+
+  \paragraph*{Sequences containing zero meshes.}
+  In the $j$th zero-mesh experiment keep its initial array
+  in interaction units, its two laws, slope and scale
+  $N_j$. Approximate it by a sufficiently small positive
+  mesh $h_j$. To justify a choice depending on the whole
+  experiment, first fix $j$. Through time $jN_j+2$ and
+  on the first $j$ observation boxes, use the spread depth
+  bound to confine every search to a deterministic finite
+  set with error probability below $1/(4j)$. The union
+  is finite even if we allow all the bounded shears in
+  this choice. Bound also the number of spreads on the
+  set, losing at most another $1/(4j)$. Use the identical
+  spread record in both experiments.
+
+  Couple the additive noises on a fixed deterministic
+  time grid of spacing at most $\delta$ by the construction
+  of Lemma~\ref{L:mixture-time} on the grid intervals.
+  At the finitely many nodes the noises converge in
+  probability. On one interval their expected fourth
+  powers of maximum oscillation are bounded respectively
+  by
+  \[
+    C(\delta^2+h_j^2\delta),\qquad C\delta^2 ,
+  \]
+  by the fourth cumulant and the martingale maximal
+  inequality. Sum over a regular grid and the finite
+  sites. Take $\delta$ small and then $h_j$ small. This
+  bounds the noise error uniformly in time in probability,
+  including at every random spread. Between successive
+  spreads a height difference increases by at most twice
+  the uniform noise error. Each common spread increases
+  the maximum difference by at most $4h_j$, independently
+  of the initial levels.
+
+  Choose $h_j$ so that the errors at actual sites and
+  in the centring are at most $1/j$ on these boxes with
+  probability at least $1-1/j$. Require also the changes
+  of scaled coordinates and the two units there to tend
+  to zero, using Lemmas~\ref{L:mixture-derivative}
+  and~\ref{L:mixture-constants}. The common input arrays
+  keep the growth and convergence hypotheses after this
+  small change of units. The modulus and actual-entry
+  estimate for the resulting positive-mesh sequence
+  control all coordinate changes, hence the interpolation
+  error for the original sequence too. For moments at
+  each fixed $N_j$ one may pass from positive mesh to
+  zero using the spread depth, Lemma~\ref{L:mixture-short}
+  and the input growth moments for uniform integrability
+  on that finite experiment. The bounds just proved at
+  any higher order are uniform over $N_j$ and the positive
+  mesh. They therefore hold at zero as well.
+  For the stationary assertion apply the offered-site
+  test and growth estimate of Lemma~\ref{L:mixture-travel-brownian}
+  to the zero-mesh stationary input, using
+  Lemma~\ref{L:mixture-constants}. This proves
+  Proposition~\ref{P:mixture-one}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-interior}]
+  In physical time the two reflection tests each give an
+  even speed. With $\lambda>0$, a supporting slope $\lambda$
+  at zero would give also $-\lambda$, contrary to
+  Lemma~\ref{L:mixture-lines}. Thus both one-sided derivatives
+  are strictly between the two extremes. This puts zero in
+  the interior range in both cases. In particular the
+  whole closed simplex on the two supported rectangles
+  and the edge-first upright bar is covered by left-right
+  reflection. So is the cell at each positive sticking
+  fraction.
+
+  Lemmas~\ref{L:mixture-uniform-scores} and
+  \ref{L:mixture-derivative} give the regularity of $v,d$.
+  That of $D,\Lambda$ follows from Lemma~\ref{L:mixture-constants}
+  and Proposition~\ref{P:mixture-curvature}. The formulas
+  for the two units preserve this regularity by the positive
+  lower bounds. Proposition~\ref{P:mixture-one} now proves
+  the limit assertions. This proves
+  Lemma~\ref{L:mixture-interior}.
+\end{proof}

@@ -1,0 +1,112 @@
+\subsection{From sites back to height}\label{S:mixture-sharp}
+
+We can now match the two powers in
+Lemma~\ref{L:mixture-mixing-power}. Here is where the
+choice of width pays off. In a time of order $p^{-3}$
+the redraw is just large enough to matter. The width
+in this time is of order $p^{-2}$, precisely the
+smallest width at which we can sum the window bounds.
+We follow the passage to the covariance in
+\href{https://hexagonmath.org/2612.10070v1}{Gladden,
+Section~9}.
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-refresh}]
+  Use whole arrivals, on either clock, with the cutoff
+  still in place. Put $p=1-\rho$ and $q=pB_T$.
+  Since $\pi=p$, the doubling calculation in the proof
+  of Proposition~\ref{P:mixture-distance} gives
+  \[
+    A_w^2\le C\qquad (w\ge p^{-2},\ p>0).
+  \]
+  That calculation uses only~\eqref{E:mixture-windows},
+  \eqref{E:mixture-window-square} and
+  \eqref{E:mixture-window-translate}.
+
+  First suppose $q\ge q_0$ large and $p\le p_0$ small,
+  with both thresholds fixed. Choose
+  \[
+    w=\lceil p^{-2}\rceil,\qquad
+    M=\lfloor T/w^{3/2}\rfloor,\qquad n=T/M .
+  \]
+  Then $M,n$ are sufficiently large, $n\asymp p^{-3}$
+  and $w\le W_n$. By~\eqref{E:mixture-cost-sum}
+  and~\eqref{E:mixture-window-cost},
+  \[
+    C_F(1-p)\le C B_n^2 Z_n
+    \le C' B_n^2\,\frac Tn\,\frac{W_n}{W_T}
+    \le C'' B_T/p .
+  \]
+  For $q<q_0$ use the variance bound of
+  Lemma~\ref{L:mixture-mixing-power}, taking $T$ large
+  enough that $q_0/B_T\le p_0$. For $p\ge p_0$ use the
+  series~\eqref{E:mixture-insertion} to get
+  $C_F(1-p)\le(1-p)C_F(1-p_0)/(1-p_0)$. Thus
+  \[
+    C_F(1-p)\le C B_T^2\frac{1-p}{1+q}.
+  \]
+  The derivative $I_F$ increases weakly with retention.
+  For $q\ge1$,
+  \[
+    I_F(1-p)\le\frac2p(C_F(1-p/2)-C_F(1-p))
+    \le \frac{CT}{(1+q)^2}.
+  \]
+  For $q\le1$ use $I_F(1)\le CT$. All other bounds
+  are in~\eqref{E:mixture-mixing-power}. In physical time
+  the line with a perturbation differs from its offered
+  version by a deterministic constant for large $T$,
+  as in Section~\ref{S:mixture-offers}. This proves
+  Lemma~\ref{L:mixture-refresh}.
+\end{proof}
+
+\begin{proof}[Completion of Lemma~\ref{L:mixture-weak-long}]
+  The assertion on speeds and on the range of
+  \eqref{E:mixture-weak-interior} follows from
+  Lemmas~\ref{L:mixture-time} and~\ref{L:mixture-small-mesh}.
+  For $h>0$ still use $T$ for duration on the interaction
+  clock. By the argument just given and
+  \eqref{E:mixture-mixing-power} we have all bounds
+  in~\eqref{E:mixture-refresh} for the cut off value $F$.
+  The proof of Proposition~\ref{P:mixture-distance} for
+  whole arrivals now applies on this clock as well.
+  Indeed the two window counts give the bounds on $O_R$,
+  the last assertion of Lemma~\ref{L:mixture-mixing-power}
+  gives $O_0/T\to1$ for $q\to0$, and the nonnegative
+  series for the site indicators gives the converse.
+
+  \paragraph*{Near zero retention.}
+  For the flat start remove the cutoff. By~\eqref{E:mixture-unclip}
+  on both copies the change to any probability $O_R/T$
+  is $O_j(T^{-j})$ for every fixed $j$. The chosen paths
+  agree before and after removal whenever the values agree,
+  since an actual path wins a tie with the cutoff. This
+  error is smaller than the lowest order $c/W_T$.
+  Also $\Var F^\circ\asymp B_T^2$.
+
+  For a centred observable $Z$ the series
+  in~\eqref{E:mixture-insertion} gives
+  $\|\E[Z\mid\mathcal C]\|_2\le\sqrt\rho\|Z\|_2$.
+  Apply this to the centred sum and difference of $F^\circ,F$.
+  By Cauchy--Schwarz and~\eqref{E:mixture-unclip},
+  \[
+    |C_{F^\circ}(\rho)-C_F(\rho)|\le C_j\rho T^{-j}.
+  \]
+  The factor $\rho$ keeps the comparison valid down to
+  zero retention.
+
+  \paragraph*{Near full retention.}
+  For the loss of correlation we need accuracy on the
+  scale of $p$. The derivative for $F^\circ$ is bounded
+  above by $C T$ by~\eqref{E:mixture-insertion}, and below
+  by the actual overlap. The latter is at least $c T$
+  throughout $0\le p\le1/B_T$ by~\eqref{E:mixture-mixing-power}
+  and~\eqref{E:mixture-unclip}. Integrate the lower bound
+  to $\min(p,1/B_T)$ and the upper bound to $p$, using
+  also that the loss is at most one after normalization.
+
+  Finally this $T$ is $s=aT_{\rm phys}$ of
+  \eqref{E:mixture-interaction}. The time change carries
+  a uniform cut to a uniform cut. The deterministic shift
+  and positive multiplier preserve correlation, and
+  $(1+s)^{1/3}\asymp B_s$ for $s\ge1$. This proves
+  Lemma~\ref{L:mixture-weak-long}.
+\end{proof}

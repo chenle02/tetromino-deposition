@@ -1,0 +1,275 @@
+\section{Changing a mark where it can matter}\label{S:mixture-visit}
+
+We return to the second formula in~\eqref{E:mixture-derivatives},
+the derivative with respect to the fraction of marks
+disclosed. We want a place where a path goes in both
+completions. There we shall arrange a few arrivals so
+that the same mark, even one of very small probability,
+makes a definite difference. There is a danger in this
+argument. A small change that helps one route can help
+a quite different route more. We start by making the
+passage through a box win \emph{strictly}.
+
+In this section and the next two we use physical time
+and~\eqref{E:mixture-offers}, with the reduction in
+Section~\ref{S:mixture-offers} for a line with a perturbation.
+We follow the change in a box of van den Berg and
+Kesten~\cite[Section~5, after (5.20)]{berg.kesten:93:inequalities}
+and the comparison of derivatives described in
+Section~\ref{S:mixture-plant}. Keep $J,J_*,p_z,b_z,\mathcal P$
+of that section. A square of a conditional probability
+will always use two independent completions of $\mathcal P$.
+
+Lemma~\ref{L:mixture-tested} bounds what a few inserted
+arrivals can gain near a visit by the mean time $J_*$ that two
+paths spend together. It gives the upper bounds on $V_\rho$
+and $V_\tau$ in Lemma~\ref{L:mixture-plant}. We prove the
+lower bound in Section~\ref{S:mixture-word}.
+
+The gain can come from a path that was far from winning
+before. We look for a length $n$ at which the new path is
+ordinary. Its velocity is moderate there, and it earns at most
+a fixed multiple of $n^{1/3}$ above the expected payment. This
+is Lemma~\ref{L:mixture-success}, which we use here and prove
+in Section~\ref{S:mixture-tries}. At the smallest such $n$ we
+redraw the arrivals in the box $D_n$ for both completions.
+With positive probability each new passage beats the old one,
+and then both paths visit the box. The arrivals inside $D_n$
+show that a large $n$ is very unlikely. This pays for the gain
+and for the size of the box.
+
+We write $F^+$ for the value after the insertion. We choose
+$M$ before $A$, and $n_0$ last.
+
+\subsection{The two copies need different crossings}\label{S:mixture-gain-visit}
+
+Fix an integer $k_0\ge1$. At $z=(i,s)$ insert at most $k_0$
+letters at distinct times in $(0,T]$, each within $k_0$ of
+$z$ in space and time. The list is fixed before the rain
+and may depend measurably on $z$. Allow the empty list.
+Write $F^+$ for the new value. Let $G$ be the event that
+some winning path for $F^+$ visits the same neighbourhood,
+counting both sites at a jump.
+
+In that neighbourhood take any event $U$ of the original
+arrivals and their disclosures, of probability at most
+$\delta\le1$. This includes the flags of shared points.
+For deterministic $0\le l(z)\le1$ let $\bar l$ be the
+supremum of its averages over the rectangles defining
+$\omega_+$ in Section~\ref{S:mixture-one-report}.
+
+\begin{lemma}\label{L:mixture-tested}
+  For $T$ large enough, uniformly in the choices above,
+  \begin{equation}\label{E:mixture-tested}
+    Y_z=\mathbf1_{U\cap G}(1+F^+-F),\qquad
+    \int l(z)\E\left(\E[Y_z\mid\mathcal P]\right)^2\,dz
+    \le C_{k_0}\sqrt\delta\,\bar l J_* .
+  \end{equation}
+  The constant and the threshold depend only on $k_0$,
+  $L$, $K$, $b_0$ and the compact set of laws and slopes.
+  One may average $Y_z$ over auxiliary choices made
+  independently of the experiment, with a distribution
+  depending measurably on $z$, subject to the same bounds.
+\end{lemma}
+
+The square is taken \emph{after} averaging. In particular
+take $U$ certain and insert one letter $m$ at $z$. A
+strict increase requires a real winner using this letter,
+even when the old value was just the cutoff. Thus
+$0\le D_{z,m}F\le Y_z$. By~\eqref{E:mixture-tested} at
+$l=1$ and $l=w_z$, summing over all forty marks,
+\begin{equation}\label{E:mixture-upper-plant}
+  V_\rho\le C J_*,\qquad V_\tau\le C\rho\omega_+ J_* .
+\end{equation}
+Indeed $K_z^\tau$ has total mass one and the off-diagonal
+part of $K_z$ has mass $w_z$. Use
+$(h_z(m)-h_z(m'))^2\le2h_z(m)^2+2h_z(m')^2$
+in~\eqref{E:mixture-derivatives}. The needed integrability
+is Lemma~\ref{L:mixture-removal}.
+
+\subsection{Where to change the arrivals}\label{S:mixture-success}
+
+The next lemma supplies the length for the change of
+arrivals. We use it here, check its three assertions in
+Section~\ref{S:mixture-tries} and finish
+Lemma~\ref{L:mixture-plant} in Section~\ref{S:mixture-word}.
+
+Use lengths $n=T,2T/3,(2/3)^2T,\ldots$ down to the
+last length at least $n_0$. Take nested time intervals
+$I_n$ containing $s$, starting with the full slab.
+Keep the left two thirds if $s$ is in the left half,
+and otherwise the right two thirds. Each new interior
+boundary is at least one quarter of the new length
+from $s$. Take $n_0>8k_0$ so that every interval contains
+the insertions and the whole time window of $U$.
+Include the later boundary for arrivals. Let $D_n$ be
+the anchors within $An$ of $i$ during $I_n$.
+
+Think of $D_n$ as the box we can empty and fill again.
+It specifies where we may change an anchor. A piece at
+one of these anchors can reach past the side of the box.
+The \emph{guard} is a test outside $D_n$. It keeps a path
+that visits the affected region inside the wider strip
+of radius $5An/4$ during $I_n$, however we fill the box.
+
+Write $d=g'(u)$. For $|q-d|\le4\beta$ take $p(q)$
+such that $g'(p(q))=q$, setting
+\begin{equation}\label{E:mixture-pay-velocity}
+  f_*(q)=g(p(q))-p(q)q,\qquad f_*'(q)=-p(q),\quad
+  c\le -f_*''(q)=1/g''(p(q))\le C .
+\end{equation}
+By Lemma~\ref{L:mixture-interior} we may choose $\beta>0$
+uniformly and stay within a slightly larger compact set.
+The velocity here is earlier site minus later site divided
+by the duration.
+
+\begin{lemma}\label{L:mixture-success}
+  Take a winning path for $F^+$ on $G$ making the
+  indicated visit. We can choose $M,A,H,n_0$ with the same
+  dependence as in Lemma~\ref{L:mixture-tested}, uniformly
+  in $z$, the inserted list and $T$, and tests of success
+  at length $n$ with the following properties.
+  \begin{enumerate}
+    \item On success the path stays within $Mn$ of $i$
+      during $I_n$. Its ends $x,y$ on that interval
+      have $q=(x-y)/n$ within $2\beta$ of $d$, and
+      its payment there is at most
+      \[
+        n f_*(q)+Hn^{1/3}.
+      \]
+      In the original arrivals those ends can be joined
+      with payment of absolute value at most $Mn$.
+    \item On success the arrivals outside $D_n$ ensure
+      that, whatever its filling, a path meeting the region
+      affected by the change stays within $5An/4$ of $i$
+      throughout $I_n$.
+    \item For $n$ to be the smallest successful length
+      requires an event in the original arrivals in $D_n$
+      of probability at most $C n^{-40}$. The probability
+      that any such visiting winner has no successful
+      length is at most $C T^{-40}$.
+  \end{enumerate}
+\end{lemma}
+
+We prove the lemma in Section~\ref{S:mixture-tries}.
+The last assertion lets us charge the search for a good
+length to the inside of the box. We can therefore keep
+the exterior on which a visit depends.
+
+\begin{proof}[Proof of Lemma~\ref{L:mixture-tested}]
+  Choose a visiting winner in a fixed measurable order.
+  Split $Y_z$ into contributions $Y_{z,n}$ by the smallest
+  success and a term for no success. At length $n$
+  we have $F^+-F\le Cn$ by replacing just the portion
+  on $I_n$. Both outside portions and the original global
+  offer stay fixed. This includes the cases where a cut
+  is at time zero or $T$.
+
+  \paragraph*{Filling both boxes.}
+  Freeze the exterior of $D_n$ in the pair of completions,
+  including the exterior disclosures. On any exterior
+  allowing a positive contribution in both completions,
+  there is a pair of old successful crossings, possibly
+  with different ends. Keep the two pairs of ends,
+  forget the rest of the interior and draw the two new
+  interiors jointly with no extra letters.
+  For each pair of ends the new
+  crossing can, with probability at least $c_H>0$, earn
+  strictly more than $n f_*(q)+Hn^{1/3}$. Indeed use
+  Proposition~\ref{P:mixture-force} at slope $p(q)$.
+  In that frame the ends coincide in space, the centred
+  score is the payment less $n f_*(q)$, and the scale
+  in~\eqref{E:mixture-frame-scale} is comparable with
+  $n^{1/3}$. Take a strictly larger gain. The moving tube
+  and its anchors lie in $D_n$ since the straight segment
+  is within $Mn$ of $i$ and the extra width is $O_H(n^{2/3})$.
+  Take $A>2M$ and increase $n_0$ last.
+
+  The events increase by insertion in each marginal.
+  Apply association as in Lemma~\ref{L:tt-association}
+  to the joint Poisson process of pairs of marks and
+  the two private processes. In each time interval of
+  positive intensity, draw the times independently from
+  the normalized intensity for that type. Increasing a
+  count by one still adds one independent time. Both
+  events hold with probability at least $c_H^2$, uniformly
+  in the two old pairs of ends. We could first draw old interiors conditioned
+  on both contributions being positive, then draw fresh
+  interiors independently of these choices.
+
+  Each new value now beats the corresponding old maximum
+  even with its insertions. Every new winner must meet
+  the changed region. A path avoiding it was available
+  at its old value. By the second assertion of
+  Lemma~\ref{L:mixture-success} both new selected paths
+  stay within $5An/4$ of $i$ throughout $I_n$.
+
+  The two bounds on position do different jobs. The
+  bound $Mn$ on the old path gives us room to improve
+  its payment inside the box. The guard still holds
+  after the change. It gives the wider bound on the new
+  winner even if that winner uses neither of the two
+  ends we chose for the improvement.
+
+  \paragraph*{The probability charge.}
+  Let $Q_n(z)$ be the unconditional probability of this
+  last pair of stays, requiring both paths present. The
+  exteriors just considered have probability at most
+  $c_H^{-2}Q_n(z)$. In the old first interior we also
+  need $U$ and the necessary event in the third assertion
+  of Lemma~\ref{L:mixture-success}. Given the exterior
+  their joint probability is at most $\min(\delta,Cn^{-40})$.
+  Therefore
+  \begin{equation}\label{E:mixture-old-pair}
+    \E\left(\E[Y_{z,n}\mid\mathcal P]\right)^2
+    \le C n^2\sqrt\delta\,n^{-20}Q_n(z) .
+  \end{equation}
+  We split into lengths before squaring, so the proof
+  never requires two paths to find a success at the same
+  length in the original arrivals.
+
+  At each fixed cut $r$ in $I_n$ conditional independence
+  and Cauchy--Schwarz give
+  \[
+    Q_n(z)\le \E\left(\sum_{|j-i|\le2An}b_{(j,r)}\right)^2
+    \le C n\sum_{|j-i|\le2An}\E b_{(j,r)}^2 .
+  \]
+  Average over $r$ and integrate against $l(z)\,dz$.
+  For fixed $(j,r)$ the possible $z$ lie within $n$ in
+  time and $2An$ in space. We can cover these places
+  by $C_L n^2$ rectangles of the prescribed size, shifting
+  the extreme ones inwards if needed. Thus
+  \[
+    \int l(z)Q_n(z)\,dz\le C n^2\bar l J_* .
+  \]
+  The square roots of the resulting bounds
+  in~\eqref{E:mixture-old-pair} sum over the geometric
+  list of lengths.
+
+  \paragraph*{No successful length.}
+  Let $N_*$ be the greatest depth from the allowed outputs
+  with the prescribed insertions. As detailed below,
+  $\mathbb P(N_*>CT+x)\le C e^{-cx}$ for $x\ge0$.
+  By the cutoff and the offer bound,
+  \[
+    Y_z\le C(1+T+N_*),\qquad
+    |i|\le k_0+K W_T+4N_*\quad\text{on }G .
+  \]
+  Inside $|i|\le C'T$, Jensen and the eighth moment
+  bound the expected square of the exceptional conditional
+  mean by
+  \[
+    C T^2\mathbb P(U\cap\{\text{no success on the chosen path}\})^{3/4}
+    \le C T^2\sqrt\delta\, T^{-10}.
+  \]
+  Outside, replace $T^{-10}$ by $C e^{-c|i|}$ using
+  the depth tail and $C'$ large. The rectangle count
+  gives integrated cost at most $C T^{-6}\sqrt\delta\,\bar l$
+  since the inner region has measure $O(T^2)$.
+  Finally $J_*\ge cT/W_T$ by the interval $J_s$ in
+  Lemma~\ref{L:mixture-windows}, using only the one-pile
+  bound~\eqref{E:mixture-offer-range} and summing squared
+  probabilities at each cut. This absorbs the exception.
+  Jensen gives the assertion on averaging over choices.
+  This proves Lemma~\ref{L:mixture-tested}.
+\end{proof}

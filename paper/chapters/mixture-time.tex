@@ -1,0 +1,322 @@
+\section{Centring when a spread is rare}\label{S:mixture-mean}
+
+On the interaction clock a single column can receive thousands
+of additive pieces between two spreads. Its mean height changes
+rapidly. Its variance per unit time from those pieces alone
+stays between zero and sixteen. We need the same distinction
+even after taking a maximum over paths.
+
+We use the conditional means of the passage argument of
+Aldous~\cite[Lemma~1.1]{aldous:16:weak} and
+Sudijono~\cite[Proposition~4.1 and Lemma~5.1]{sudijono:26:linear}.
+We vary the remaining time as in
+Lemma~\ref{L:power-ring-score}. For the speed of the fully
+sticky cell see also the draft directed by
+Stephens~\cite[Section~4]{ballistic-kpz:26:draft}.
+
+Lemma~\ref{L:mixture-time} gives the mean speed at every mesh
+and compares a positive mesh with zero mesh.
+Lemma~\ref{L:mixture-uniform-scores} bounds the fluctuations
+of the best score about its mean and the distance from this
+mean to the speed. Both bounds keep their constants as the
+mesh decreases to zero. We use them to show that the speed
+bends in Section~\ref{S:mixture-bend} and to follow a line
+back in Section~\ref{S:mixture-angle-proof}. We return to them
+in Sections~\ref{S:mixture-one} and~\ref{S:mixture-both}. The
+continuity in the law enters in
+Sections~\ref{S:mixture-secants} and~\ref{S:mixture-finite}.
+
+On the interaction clock an additive arrival pays at most
+$4h$, but such arrivals come at a rate of order $h^{-2}$.
+Their number has no uniform bound. The sum of their squares
+per unit time does. We have to bring this sum into play
+although the best path chooses its sites after seeing the
+arrivals. First we cut the time at a column whenever a spread
+reads that column. A path then uses the noise between two cuts
+as a whole, and we can count the paths. Next we couple the
+additive noise on each of these pieces with a Brownian
+increment. To bound the fluctuations we reveal the record
+little by little and follow the expected score still to come.
+The squares of its changes, weighted by the rates, add up to
+at most the second moment $m_2$ plus a multiple of the
+derivative in the time still to run. To cancel the derivative
+we let this remaining time run a little faster when $\theta>0$
+and a little slower when $\theta<0$. At the end we compare an
+interval with its two halves, and two nearby laws on a common
+box.
+
+Here $m_s(q)$, or $m_s$ for short, is the mean of the best
+score over time $s$. The numbers $m_1$ and $m_2$ are always
+the moments of $\mu$ from Section~\ref{S:mixture-weak}. In the
+second proof $b$ is the mean additive gain per unit time. We
+fix the bound $D$ there before we restrict $\theta$. For two
+laws at distance $\Delta$ we choose the duration last.
+
+\subsection{A finite list of intervals at one column}\label{S:mixture-mean-list}
+
+Take any bounded set of slopes. For the moment take the
+interaction clock and use the marks $\mu,\nu$ of
+Section~\ref{S:mixture-weak}. No condition on the slopes
+relative to the two extreme speeds is needed yet. Keep the
+notation~\eqref{E:mixture-frame-cost} for $Q$ and $F$, without
+using $d$. Set $m_s(q)=\E F_s^q(0)$.
+
+\begin{lemma}\label{L:mixture-time}
+  The mean speed $g_h(q)$ exists and is convex in $q$, with
+  \begin{equation}\label{E:mixture-reach-speed}
+    g_h(q)\ge\lambda|q|-4,\qquad
+    |g_h(q)-g_h(q')|\le\lambda|q-q'|.
+  \end{equation}
+  In the same units as~\eqref{E:mixture-interaction} we can
+  couple a search from one output at mesh $h>0$ with a search
+  at zero mesh. They have the same paths between the spreads
+  and, for $1\le p<\infty$,
+  \begin{equation}\label{E:mixture-compare-noise}
+    \left\|\max_\pi|Q_h(\pi)-Q_0(\pi)|\right\|_p
+    \le C_p h(1+s).
+  \end{equation}
+  The coupling may depend on $s$. The maximum includes every
+  possible input in the search.
+\end{lemma}
+
+\begin{proof}
+  At each site cut the time interval whenever a spread
+  \emph{reads} it. All writes are cuts. Reading a path
+  backwards, pause at every such cut on the current site,
+  even if the only choice is to stay. When we change sites
+  we land at a cut of the new site. The intervals between
+  consecutive cuts are therefore used whole. We follow
+  Lemma~\ref{L:power-noise}, now with a random number of
+  possible movements and two sizes of additive jumps.
+
+  Put $k=w+2e$ and
+  \[
+    b_0=\E_\nu k,\qquad b_1=\E_\nu(wk+k-w)\le26 .
+  \]
+  From one output the expected number of paths with $n$
+  pauses in duration $s$ is
+  \begin{equation}\label{E:mixture-pauses}
+    e^{-b_0s}(b_1s)^n/n!.
+  \end{equation}
+  At the current site a mark has $w$ writing anchors with
+  $k$ choices and $k-w$ other reading anchors with one choice.
+  The rate of cuts is $b_0$. Integrate over the $n$ ordered
+  times, requiring a void of cuts at the current site on each
+  of the $n+1$ intervening intervals. The intervals are disjoint
+  in time, also on a return to a site.
+
+  For every prescribed path given the spreads, the noise has
+  log moment generating function bounded by $Cs$ at either
+  argument $\pm1$. The other terms in the score are bounded
+  by $4(1+|q|)n$. A sum of exponentials
+  using~\eqref{E:mixture-pauses} gives $m_s(q)\le C s$.
+  Staying gives $m_s(q)\ge0$. The same estimates hold on
+  a ring of length at least twelve with the tilt on its lift.
+  Maximizing first on a final interval and using the independent
+  earlier one at the site selected gives superadditivity of
+  $m_s$. Thus $g_h(q)=\sup_{s>0}m_s(q)/s$ by taking as many
+  copies of a fixed interval as fit. The maximum of affine
+  functions gives convexity. Each extreme backward path has
+  mean displacement $\pm\lambda s$ and zero mean additive
+  noise. Spreads cover the current site at rate
+  $\E_\nu w\le4$, so at most $4s$ such decisions are expected.
+  On a right
+  extreme move the payment is at least $-1$. Indeed
+  $B_{w-1}\le T_i+1$ for a move from offset $i$.
+  Neighbouring columns have overlapping rows by connectivity.
+  With three or more columns there is at most one extra cell
+  beyond one per column. With two columns use the overlap
+  directly. The same bounds hold on the left. This gives
+  the first bound in~\eqref{E:mixture-reach-speed}. For the
+  second, the difference quotient of any maximum is between
+  the two extreme displacements. Take expectations and limits.
+
+  \paragraph*{Two Poisson counts.}
+  Given the cuts, take independent standard Brownian motions
+  at each site for $j=1,4$. On a time piece of length $l$
+  write $Z_j$ for the corresponding standardized increment.
+  Couple the counts to these increments using
+  Lemma~\ref{L:power-count} at means
+  $\lambda_j=(1-h^2)\mu(j)l/h^2$. Place the points uniformly
+  and independently given the counts. The Poisson noises
+  have their required conditional law. The Brownian combination
+  with coefficients $j\sqrt{\mu(j)}$ has variance rate $m_2$.
+  Comparing first with $\sqrt{1-h^2}$ times this combination,
+  the error on a time piece is at most $hU$, where
+  \[
+    U=\sum_{j=1,4}j|N_j-\lambda_j-\sqrt{\lambda_j}Z_j|,
+    \qquad \E e^{U/20}\le K=e^{1/4}\sqrt2 .
+  \]
+  Use the bound $1+Z_j^2$ in~\eqref{E:power-count} and
+  convexity with weights $1/5,4/5$. For any one path the
+  $n+1$ errors are independent given the spreads. Allow $4h$
+  at each pause. By~\eqref{E:mixture-pauses} the largest
+  payment discrepancy $D_*$ then satisfies
+  \[
+    \E e^{D_*/(20h)}
+    \le K\exp\{s(b_1 K e^{1/5}-b_0)\}.
+  \]
+  Changing the Brownian multiplier to one costs at most
+  $h^2$ times the largest absolute Brownian path sum, of
+  $p$th norm at most $C_p(1+s)$ by the same path count and
+  the Gaussian bound. This proves Lemma~\ref{L:mixture-time}.
+\end{proof}
+
+\subsection{Changing the time still to run}\label{S:mixture-time-change}
+
+\begin{lemma}\label{L:mixture-uniform-scores}
+  In both sets of units, uniformly for bounded slopes and
+  all $s\ge1$,
+  \begin{equation}\label{E:mixture-uniform-scores}
+    \begin{aligned}
+      \log\E e^{\theta(F_s^q(0)-m_s(q))}
+      &\le C\theta^2 s &&(|\theta|\le c),\\
+      0\le s g(q)-m_s(q)&\le C\sqrt{s\log(2+s)} .
+    \end{aligned}
+  \end{equation}
+  On the physical clock take the probability of a spread
+  bounded below. The speeds are locally H\"older continuous
+  in slopes and laws, including in $h$ on the interaction
+  clock, with first norm on finite laws.
+\end{lemma}
+
+\begin{proof}
+  First take $h>0$ on the interaction clock. Use a ring of
+  length at least twelve, with the affine part removed from
+  the heights on its lift. This makes the remaining profile
+  periodic. The exponential path bounds from
+  Lemma~\ref{L:mixture-time} hold without a cost for winding.
+
+  \paragraph*{One bond.}
+  For a current profile $H$ on the lift with its affine
+  part restored, the mean rate of gain from spreads at the
+  origin dominates $(H(1)-H(0))_+$ and $(H(-1)-H(0))_+$
+  separately. Each type has an anchor sending the indicated
+  neighbour to zero with nonnegative payment. Use the
+  overlap of adjacent columns, or the exterior read for a
+  width-one spread. The additive drift cancels. By the
+  upper bound for $m_s$ the time average of
+  $\E|\nabla H_r(0)|$ from the line is therefore bounded
+  by $2C$.
+
+  Run two profiles with jointly translation-invariant
+  gradients and the same tilt on the same clocks. A spread
+  makes their height difference constant on the written
+  interval, with a value between old differences on the
+  read interval. Total variation of this difference cannot
+  increase. Indeed between the two exterior neighbours the
+  old values visit both extremes of the read interval.
+  The new variation is the sum of the distances to a single
+  intermediate value. Additive arrivals leave all differences
+  fixed. Thus the expected absolute difference of the two
+  gradients at a bond cannot increase. By starting a fresh
+  line at a split we see that
+  $a(s)=\E|\nabla H_s(0)-q|$ is subadditive. Integrate
+  $a(s)\le a(r)+a(s-r)$ to bound $a(s)$ uniformly.
+
+  \paragraph*{One change in the remaining mean.}
+  Write $h_w$ for the periodic profile from zero with the
+  slope removed but before subtracting $bw$,
+  $b=(1-h^2)m_1/h$. For offers $f$, some possibly $-\infty$
+  and at least one finite, put
+  \[
+    P_w(f)=\E\max_i\{f(i)+h_w(i)\}-bw,\qquad
+    a_j=P_w(T_j^* f)-P_w(f).
+  \]
+  Here $T_j$ is an update at rate $r_j$, including its site,
+  and $T_j^*$ is its transpose under the maximum as in
+  Lemma~\ref{L:transpose}. An extra update permits a stay.
+  Its gain is bounded by the largest gain at the affected
+  sites. Thus $0\le a_j\le D$ with $D\ge4$ by the first
+  moment bound on bonds and the bounded range of each mark.
+  For an additive arrival of size $i$ use $a_j\le hi$.
+  Appending one update gives
+  \begin{equation}\label{E:mixture-remaining}
+    \partial_w P_w=\sum_j r_j a_j-b\ge0,\qquad
+    \sum_j r_j a_j^2\le m_2+D\partial_w P_w .
+  \end{equation}
+  In fact the sum of the $a_j$ over sites for size $i$
+  is at least $hi$ by testing an additive update at a
+  maximizing site. Charge $hi$ of this sum at coefficient
+  $hi$, and the excess at $D$. After multiplication by
+  $(1-h^2)\mu(i)/h^2$ and summation the first terms cost
+  at most $m_2$. For the seed $f_0$ supported at zero
+  with value zero, the derivative is at most $D$ after
+  enlarging $D$, as the additive mean cancels and only
+  boundedly many spreading rates affect the origin.
+
+  Reveal the transposes from this seed in time $z$, with
+  state $f_z$, and use $w=(1+D\theta)(s-z)$ for
+  $|\theta|\le1/(2D)$. The relative drift of
+  $\exp\{\theta(P_w(f_z)-bz)\}$ is at most
+  \[
+    -\theta(1+D\theta)\partial_wP_w-\theta b+
+    \theta\sum_j r_j a_j+\theta^2\sum_j r_j a_j^2
+    \le16\theta^2 .
+  \]
+  At fixed positive mesh on the ring the exponential moments
+  of the count justify integration. At $z=0$ the difference
+  from $\theta P_s(f_0)$ costs at most $D^2\theta^2 s$ in
+  the exponent. At $z=s$ the transposed record, in reverse
+  order, gives the required one-point score. This proves the
+  first estimate in~\eqref{E:mixture-uniform-scores} on the
+  ring. Let the ring grow, using depth and the exponential
+  bound for fixed duration, then apply
+  \eqref{E:mixture-compare-noise} and Fatou at $h=0$.
+
+  \paragraph*{Centring at the speed.}
+  In $m_{2s}-2m_s$ the excess is at most the expected
+  maximum of the first interval's centred scores over the
+  independent reachable interval of the second. Within
+  $C_0s$ sites the exponential estimate and a union give
+  $C\sqrt{s\log(2+s)}$. For the rest, sum the first absolute
+  moments against the reach probabilities, exponentially
+  small in distance for $C_0$ large. Sum the resulting
+  inequalities for $m_{2s}/(2s)-m_s/s$ over doublings.
+
+  \paragraph*{Changing the law.}
+  Take $\Delta$ to be the sum of the distances between the
+  parameters, including the two laws, slope and mesh. Assume
+  $\Delta$ small. If $h,h'\ge\Delta^{1/10}$, couple the
+  point sets by common rates separately for every type,
+  keeping the same additive size on shared points. The
+  unmatched rate per site is at most $C\Delta^{7/10}$ by
+  differentiating $h^{-2}$. The difference of the two
+  subtractions per time is at most $C\Delta^{4/5}$.
+  In a box of radius $C_0s$ about the output the probability
+  of any discrepancy of point sets is at most
+  $Cs^2\Delta^{7/10}$. On agreement the payment error,
+  apart from centring, is bounded by $4\Delta$ times the
+  total count in the box, of expected cost at most
+  $C s^2\Delta^{4/5}$. A slope error has mean cost
+  $Cs\Delta$ by reach. On exceptions use Cauchy--Schwarz
+  and the second moment bound $C s^2$, also allowing the
+  exponentially small probability of leaving the box.
+
+  If the smaller mesh is below $\Delta^{1/10}$, first take
+  both meshes to zero by~\eqref{E:mixture-compare-noise}
+  at mean cost $C s\Delta^{1/10}$. Couple the spread clocks
+  as before. At zero mesh use common standard Brownian
+  motions, with change of multiplier $O(\Delta)$ since
+  $1\le m_2\le16$. The largest absolute path sum of this
+  change has mean at most $C s\Delta$ by~\eqref{E:mixture-pauses}.
+  Take $s=\Delta^{-1/10}$ and use the second bound of
+  \eqref{E:mixture-uniform-scores}. This gives, for example,
+  \begin{equation}\label{E:mixture-speed-holder}
+    |g_h(q)-\widetilde g_{h'}(q')|\le C\Delta^{1/25}.
+  \end{equation}
+
+  Finally, if the physical spread probability $a$ is
+  bounded below, use $s=at$ and the identity
+  \begin{equation}\label{E:mixture-back-clock}
+    g_{\rm phys}(u)=(1-a)m_1+h\,g_h(hu),\qquad h=\sqrt a .
+  \end{equation}
+  The first two estimates transform directly, with
+  bounded durations covered by the path count. At $a=1$
+  the conditional additive law need not vary continuously.
+  For continuity on the physical clock couple the original
+  forty rates directly. The discrepancy probability in
+  the same box is $Cs^2\Delta$ for time $s$ and the height
+  units are unchanged. The same choice of $s$ works.
+  This proves Lemma~\ref{L:mixture-uniform-scores}.
+\end{proof}

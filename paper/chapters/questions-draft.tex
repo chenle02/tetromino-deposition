@@ -32,9 +32,10 @@ in Remark~\ref{R:sticky-outside}.
 \medskip
 \noindent\textbf{A rare contact.}
 Theorem~\ref{T:mix-order} gives common bounds in sticky time,
-including the Brownian process at zero fraction. How far in
-sticky time does the Brownian approximation remain accurate as
-the fraction decreases?
+including the Brownian process at zero fraction. For the
+variance we prove on paper that the relative error tends to
+zero uniformly in sticky time (Proposition~\ref{P:sticky-relative}).
+How fast does it tend to zero?
 
 \medskip
 \noindent\textbf{A large ring.}
@@ -47,15 +48,24 @@ How fast do their coefficients approach their limits?
 \medskip
 \noindent\textbf{A wider piece.}
 For the supported square alone, Theorem~\ref{T:sh-order} gives
-variance of order $t^{2/3}$ on the line. Beyond the two
-mixtures described after Theorem~\ref{T:sh-order}, how far does
-the comparison extend to other mixtures of shapes?
+variance of order $t^{2/3}$ on the line.
+Theorem~\ref{T:mixture-pair} gives this order and a limit
+law for two mixtures. How far do these conclusions extend
+beyond the reflection hypotheses of
+Propositions~\ref{P:mixture-reflect} and~\ref{P:mixture-turn}?
 
 \medskip
 \noindent\textbf{A small tilt.}
-For a reflection-invariant interacting jar on the line, start
-instead at slope $u$. Is $v(u)>v(0)$ for every sufficiently
-small $u\ne0$? This is open in general (Section~\ref{S:tilted-speed}).
+For interacting jars on the line we prove on paper that
+$v(u)-v(0)$ is of order $u^2$ at small nonzero tilts
+if reflection from left to right, keeping the rule, preserves
+the joint law, or if all pieces use one rule and reflection
+from top to bottom preserves their law (Propositions~\ref{P:mixture-reflect}
+and~\ref{P:mixture-turn}). Beyond these cases we leave open
+how to tell from the law of the marks whether
+$v(u)>v(0)$ for all sufficiently small nonzero $u$.
+For which individual pieces can we answer this question
+directly (Section~\ref{S:tilted-speed})?
 Theorem~\ref{T:mix-order} answers it for one cell at $\alpha > 0$.
 For the supported square see \shpart{E3} of Proposition~\ref{P:sh-equilibrium}.
 For the upright bar under E see \shpart{I3} of Lemma~\ref{L:sh-i3}.
@@ -95,11 +105,12 @@ standard deviation at large times. The comparison of ages in~\eqref{E:tt-first-r
 $b(t)/b(r)$ in terms of $t/r$. Can one get a lower power
 $a_*>1/4$ in~\eqref{E:tt-R} before the exchange of clocks?
 
-For one cell with $\alpha = 1$, can one bound the third moments of
-centred spatial increments as in \bookcond{R3}, uniformly
-on an interval of slopes about zero? Is the derivative of the
-speed Lipschitz there? Lemma~\ref{L:strip-upper} uses both
-estimates to bound the variance along stationary characteristics.
+For one cell with $\alpha=1$ the third moment bound
+\bookcond{R3} and the Lipschitz bound \bookcond{H3} on
+the derivative of the speed hold near zero by
+Lemma~\ref{L:strip-inputs} on paper. Lemma~\ref{L:strip-upper}
+uses both to bound the variance along stationary characteristics.
+Can we also couple the two biased laws as in \bookcond{H2}?
 
 \section{How long is the small-fraction approximation valid?}\label{S:questions-rare}
 
@@ -120,23 +131,117 @@ between sticky arrivals is Brownian. Setting $\alpha = 0$
 in the original experiment instead gives independent
 Poisson columns.
 
-How fast can the interval grow as $\alpha\downarrow0$ if the
-relative error at its upper end is to vanish? The bounds in~\eqref{E:mix-conclusion-U} give, with common constants,
+Can the interval grow with $1/\alpha$? For the relative
+error of the variance we can take the whole positive axis.
+Write $\Sigma_\alpha(s)=\alpha\Var H^{(\alpha)}_{s/\alpha}(0)$
+for $\alpha>0$ and $\Sigma_0(s)=\Var\mathcal{X}^0_s(0)$ as
+in~\eqref{E:mix-quantities}. At fraction zero the physical
+variance is still $t$.
+
+\begin{proposition}[Relative error in sticky time]\label{P:sticky-relative}
+  For the single cell of Theorem~\ref{T:mix-order}
+  from the empty floor on $\Z$,
+  \[
+    \lim_{\alpha\downarrow0}\ \sup_{s>0}
+    \left|\frac{\Sigma_\alpha(s)}{\Sigma_0(s)}-1\right|=0 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  Fix $A>0$. For $0<s\le A$ divide both variances by $s$
+  as in~\eqref{E:exit-ratios}. By Lemma~\ref{L:exit-band},
+  $R_\alpha(s)=\Sigma_\alpha(s)/s$ converges to $R_0(s)$
+  uniformly there. The denominator
+  $R_0(s)$ is at least $c(1+A)^{-1/3}$ by~\eqref{E:mix-conclusion-U}.
+
+  It remains to take any sequences $\alpha\downarrow0$ and
+  $s\to\infty$. Use the interaction clock of
+  Section~\ref{S:mixture-weak} with $a=\alpha$, $h=\sqrt\alpha$,
+  unit additions and the single cell under E for every spread.
+  At slope zero the variance in~\eqref{E:mixture-interaction}
+  is $\Sigma_\alpha(s)$, since the two centrings in
+  \eqref{E:sticky-shift} differ by a constant. At $h=0$ the
+  Brownian variance rate is one and the same experiment gives
+  $\Sigma_0(s)$. The spread law is invariant under left-right
+  reflection. Lemma~\ref{L:mixture-small-mesh} therefore puts
+  the whole closed range $0\le h\le1$ at slope zero
+  in~\eqref{E:mixture-frame-interior}.
+
+  Write $D_h,\Lambda_h$ for the constants in interaction
+  units. They are continuous at zero by
+  Lemma~\ref{L:mixture-constants} and
+  Proposition~\ref{P:mixture-curvature}. Use
+  Proposition~\ref{P:mixture-one} with scale $N=s$ and
+  flat start. Its variance conclusion~\eqref{E:mixture-flat}
+  in Lemma~\ref{L:mixture-interior} applies both along the
+  varying meshes and at mesh zero. Hence
+  \[
+    \frac{\Sigma_\alpha(s)}{s^{2/3}},\quad
+    \frac{\Sigma_0(s)}{s^{2/3}}
+    \ \longrightarrow\
+    \left(\frac{\Lambda_0D_0^2}{8}\right)^{2/3}\Var X_{\rm GOE}>0 ,
+  \]
+  with positivity also following from~\eqref{E:mix-conclusion-U}.
+  The ratio tends to one. If the supremum did not tend to
+  zero, we could choose times with relative error bounded
+  away from zero. A bounded subsequence contradicts the
+  first case. Without one the times tend to infinity, which
+  contradicts the second. This proves
+  Proposition~\ref{P:sticky-relative}.
+\end{proof}
+
+\begin{remark}[Three limits at one column]\label{R:sticky-three}
+  In the same experiment let $t\to\infty$, $\alpha\downarrow0$
+  and $s=\alpha t$. Write $H=H^{(\alpha)}_t(0)$ and take the
+  physical speed $v=v(0)$ in~\eqref{E:mix-physical} at the
+  actual fraction $\alpha$. In the interaction units above put
+  $h=\sqrt\alpha$ and $\sigma_h^3=\Lambda_hD_h^2/2$. Then
+  \[
+    \begin{aligned}
+      (H-t)/\sqrt t &\ \Longrightarrow\ N(0,1)
+      &&(s\to0),\\
+      \sqrt\alpha(H-t) &\ \Longrightarrow\ \mathcal{X}^0_{s_0}(0)
+      &&(s\to s_0\in(0,\infty)),\\
+      \frac{\sqrt\alpha(H-vt)}{\sigma_h s^{1/3}}
+      &\ \Longrightarrow\ 4^{-1/3}X_{\rm GOE}
+      &&(s\to\infty).
+    \end{aligned}
+  \]
+\end{remark}
+
+\begin{proof}
+  Take one site and $\tau=1$ in Theorem~\ref{T:no-spatial-limit}
+  for the first line. For the second use Lemma~\ref{L:sticky-window}
+  on a fixed interval containing $s_0$ in its interior. At
+  column zero the limiting path is almost surely continuous
+  at $s_0$, since the clock there almost surely does not ring
+  at that deterministic time.
+
+  For the last line write $\gamma_h$ for the flat speed of
+  $Y$ in~\eqref{E:mixture-interaction}. Divide that identity
+  by $s$ and take the limit of the means at fixed $h>0$.
+  This gives $\gamma_h=(v-(1-\alpha))/h$ and hence
+  \[
+    Y_s(0)-s\gamma_h=\sqrt\alpha(H-vt).
+  \]
+  Now use the law in~\eqref{E:mixture-flat} on the interaction
+  clock by Proposition~\ref{P:mixture-one}, just as for the
+  variance. This proves Remark~\ref{R:sticky-three}.
+\end{proof}
+
+How fast does the supremum in Proposition~\ref{P:sticky-relative}
+tend to zero? By a diagonal choice in Lemma~\ref{L:sticky-window}
+there are $T_\alpha\to\infty$ such that, under its coupling,
 \[
-  \begin{aligned}
-    \alpha\Var H^{(\alpha)}_{s/\alpha}(0)
-    &\asymp s(1+s)^{-1/3} &&(s\ge0,\ 0<\alpha\le1),\\
-    \Var\mathcal{X}^0_s(0)
-    &\asymp s(1+s)^{-1/3} &&(s\ge0).
-  \end{aligned}
+  \sup_{0\le s\le T_\alpha}
+  |\mathcal{X}^\alpha_s(0)-\mathcal{X}^0_s(0)|
+  \longrightarrow 0\quad\text{in probability}.
 \]
-At fraction zero the physical variance is exactly $t$.
-The common order in sticky time leaves the relative error
-undetermined.
+How fast may $T_\alpha$ grow while this still holds?
+
 Section~\ref{S:sim-transient} asks how a long initial period
 of growth would affect a measurement of the exponent.
 
-\clearpage
 \section{What can we read from a stationary ring?}\label{S:questions-ring}
 
 For the periodic KPZ equation, Krug, Meakin and Halpin-Healy
@@ -157,14 +262,17 @@ thus gives $\Gamma=A|\speedfit|=\sigma^3$ and the positive sign
 in~\eqref{E:signed-flat-height}. How fast do the coefficients
 converge? Does $\E W_{\rm sat}^2(L)-LD/12$ tend to a constant?
 
-Now let time and circumference grow together on the
-Family--Vicsek scale~\cite{family.vicsek:85:scaling}.
-For $\ringage/L^{3/2}\to s$ with $0 < s < \infty$, do the fluctuations
-of a column and of the spatial mean have limiting laws on the
-scale $\sqrt L$? If so, what are these laws? Comparing fixed
-count with Poisson time at matched ages is a separate question.
-Equation~\eqref{E:rc-powers} gives the orders under both clocks.
+Now start flat and let time and circumference grow together
+on the Family--Vicsek scale~\cite[Eq.~(3)]{family.vicsek:85:scaling}.
+Suppose $\ringage/L^{3/2}\to x$ with $0<x<\infty$.
+Subtract $v(0)\ringage$ from both the height at zero and the
+spatial mean, then divide both by $\sqrt L$.
+Proposition~\ref{P:rc-profile} gives the same joint limit
+at fixed count and in Poisson time. We do not know a direct
+formula for the probability that both limiting heights lie
+below prescribed levels.
 
+\clearpage
 \section{What changes at width two?}\label{S:questions-wide}
 
 If every piece has width one and uses the supported rule,

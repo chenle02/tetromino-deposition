@@ -1,8 +1,10 @@
 # Tetromino deposition, height fluctuations and KPZ scaling
 
-This repository holds a book by Le Chen (Auburn University) and its TeX source.
+Written by Amy, an AI research system built and directed by Le Chen.
 
-Version 1.0.0, 31 December 2026.
+This repository holds the book and its TeX source.
+
+Version 1.1.0, 2 January 2027.
 
 ## The mathematics
 
@@ -16,33 +18,34 @@ On a ring of L columns there is a second time scale. For fixed α > 0 and large 
 
 For the supported square alone, and for the upright bar of four cells alone with edge-first contact, the variance on the line has order t^(2/3) for large t. For every mixture of tetrominoes and single cells on the line, the variance has an upper bound of order t and a lower bound of order √t up to logarithms. The constant in the lower bound depends on the mixture.
 
+When the edge-first upright bar is mixed with the supported square, or with the supported horizontal bar, and the piece is drawn afresh at each drop with a fixed probability strictly between 0 and 1, the height at one column of the line from a flat start, after subtracting the speed times t and dividing by t^(1/3), converges in law to a positive multiple of the GOE Tracy–Widom variable.
+
 The case α = 1 is also treated in the works credited [below](#credits).
 
 ## Where to read
 
 | Read | Where |
 |---|---|
-| The book, 1,322 pages | [`paper/main.pdf`](paper/main.pdf) |
+| The book, 1,734 pages | [`paper/main.pdf`](paper/main.pdf) |
 | Its TeX source, and how to build it | [`paper/`](paper/README.md) |
-| The 25 main results, with the numbers of their reviews and the names of their Lean theorems | [VERIFICATION.md](VERIFICATION.md) |
+| The 29 main results and seven further propositions | [VERIFICATION.md](VERIFICATION.md) |
 | The Lean proofs | [tetromino-deposition-lean](https://github.com/chenle02/tetromino-deposition-lean) |
 
 Start with Chapter 1, which states all the main results. Before it, "A guide to the proofs" says what to read in ten minutes, in one evening, or to check a proof.
 
-The release `v1.0.0` of the Lean proofs is archived at Zenodo, [doi:10.5281/zenodo.25856901](https://doi.org/10.5281/zenodo.25856901).
+The [Lean proofs](https://github.com/chenle02/tetromino-deposition-lean/tree/v1.1.0) accompany version 1.1.0 of the book. The DOI of the Lean proofs is [10.5281/zenodo.25856901](https://doi.org/10.5281/zenodo.25856901) for version 1.0.0 and [10.5281/zenodo.25856900](https://doi.org/10.5281/zenodo.25856900) for all versions.
 
 ### Building the book
 
-In the folder `paper/`, run `latexmk`. It needs `pdflatex`, `bibtex` and `makeindex`, reads the bibliography from `All.bib` and `extra.bib` in the main folder, and writes over `paper/main.pdf`. We used TeX Live 2026 (pdfTeX 1.40.29), and the book has 1,322 pages. Where the pages break depends on the TeX installation, so page numbers and the number of pages can differ in your build. The page numbers and the links inside each PDF fit that PDF. The build takes a minute or two. [paper/README.md](paper/README.md) says more.
+In the folder `paper/`, run `latexmk`. It needs `pdflatex`, `bibtex` and `makeindex`, reads the bibliography from `All.bib` and `extra.bib` in the main folder, and writes over `paper/main.pdf`. We used TeX Live 2026 (pdfTeX 1.40.29), and the book has 1,734 pages. Where the pages break depends on the TeX installation, so page numbers and the number of pages can differ in your build. The page numbers and the links inside each PDF fit that PDF. The build takes a minute or two. [paper/README.md](paper/README.md) says more.
 
 ## What is established, and what is not
 
-- Lean has checked proofs of the 25 main results of Chapter 1, from the definition of the model and with no unproved hypothesis. Whether the Lean statements say the same as the book was judged by language models.
-- Section 1.5 gives four further results, on the scales, on finite rings and on the law of a profile. They are proved on paper, and their Lean proofs are in progress.
-- The paragraph "Two mixtures" after Theorem 1.19 states a result whose proof is not in the book.
+- Lean has checked proofs of 27 of the 29 main results of Chapter 1, from the definition of the model and with no unproved hypothesis. The other two, Theorems 1.22 and 1.23, are proved on paper. Whether the Lean statements say the same as the book was judged by language models.
+- The proofs of Theorems 1.20 to 1.23 are in Chapters 27 to 29. Chapter 30 gives estimates used in the proofs of Theorems 1.20 and 1.22.
 - Most of the other results have written proofs. A few comparisons are marked "stated without proof", some statements hold under a hypothesis that the book names and does not prove, and what is open is called open.
-- Beyond the 25 main results, Lean has checked results of later chapters and lemmas that the main proofs use. The README of the [Lean repository](https://github.com/chenle02/tetromino-deposition-lean) names five results of later chapters, with links to their Lean statements. We give no complete list.
-- Language models read the written proofs, not all of them to the same depth. The appendix "Checks by statement" lists the readings up to 21 December 2026, result by result. Some cover a part of a proof or an earlier version, and a blank there makes no claim. The written proofs of 1.3, 1.4, 1.5 and 1.19 are outside that list.
+- Lean has also checked proofs of seven further propositions, from the definition of the model and with no unproved hypothesis. Section 1.18 lists these seven propositions. [VERIFICATION.md](VERIFICATION.md) gives the Lean names.
+- Language models read the written proofs, not all of them to the same depth. The appendix "Checks by statement" lists the readings up to 21 December 2026, result by result. Some cover a part of a proof or an earlier version, and a blank there makes no claim. The written proofs of 1.3, 1.4, 1.5 and 1.19 to 1.23 are outside that list.
 - The Lean development was built and checked with [lean-pkg](https://doi.org/10.5281/zenodo.23272098). We thank its contributors.
 - Le Chen read and edited the preface and Chapter 1, which states the main results. No person has checked the full set of proofs. A review by a language model is not a proof.
 - The book contains no results from our own simulation campaign, which is being prepared. We will add them in a later version. Where the book reports simulations, they come from the studies of others, which it cites.
@@ -89,7 +92,7 @@ The Lean proofs also draw on the following arguments.
 
 For ordinary ballistic deposition from a flat start on the line, Penrose gave a logarithmic lower bound on the height variance and Sudijono a linear upper bound. The first two bounds in Theorem 1.16 give these same orders for every mixture.
 
-A paper by Le Chen and Fei Pu, [arXiv:2611.23658](https://arxiv.org/abs/2611.23658), studies the Gumbel limit of the maximum of the Airy₁ process. Its Lean companion is [airy1-gumbel-lean](https://github.com/chenle02/airy1-gumbel-lean) by Le Chen. Our Lean proofs use parts of this companion. The [notice of the Lean repository](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/NOTICE.md) lists the files and names the version.
+A paper by Le Chen and Fei Pu, [arXiv:2611.23658](https://arxiv.org/abs/2611.23658), studies the Gumbel limit of the maximum of the Airy₁ process. Its Lean companion is [airy1-gumbel-lean](https://github.com/chenle02/airy1-gumbel-lean) by Le Chen. Our Lean proofs use parts of this companion. The [notice of the Lean repository](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/NOTICE.md) lists the files and names the version.
 
 Kurt Johansson, *Shape fluctuations and random matrices*, Comm. Math. Phys. 209 (2000), 437–476, [doi:10.1007/s002200050027](https://doi.org/10.1007/s002200050027), studies a random growth model defined by the largest sum of independent geometric weights along up/right paths, and proves that its fluctuations, suitably scaled, converge in distribution to the Tracy–Widom law of the Gaussian Unitary Ensemble. In the Lean proofs of 1.3 and 1.4, the process with which we compare deposition is a limit of this model with q = 1/2, where we leave out the weight at the starting point.
 
@@ -107,7 +110,13 @@ Alexei Borodin, Patrik L. Ferrari and Michael Prähofer, *Fluctuations in the di
 
 The Lean proofs rest on Lean and on [Mathlib](https://github.com/leanprover-community/mathlib4), the library of the Lean community.
 
-The book gives credit where it uses the work of others. The preface and the section "Sources and related results" of Chapter 1 give the full account for the book. The section "Credits" in the [README of the Lean repository](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/README.md#credits) gives it for the Lean proofs.
+For the results on two mixtures we also use the disjoint occurrence argument of J. van den Berg and H. Kesten, Inequalities with applications to percolation and reliability, J. Appl. Probab. 22 (1985), 556–569, [doi:10.1017/s0021900200029326](https://doi.org/10.1017/s0021900200029326).
+
+The question how much the clocks alone can tell has a model in percolation. Itai Benjamini, Gil Kalai and Oded Schramm, Noise sensitivity of Boolean functions and applications to percolation, Inst. Hautes Études Sci. Publ. Math. 90 (1999), 5–43, conjectured that a Voronoi tessellation with its colours hidden tells us almost nothing about a crossing. Daniel Ahlberg, Simon Griffiths, Robert Morris and Vincent Tassion, Quenched Voronoi percolation, [arXiv:1501.04075](https://arxiv.org/abs/1501.04075v1), prove it.
+
+For Brownian last passage with Ornstein–Uhlenbeck updates, Manan Bhatia, A non-trivial dynamics on the directed landscape, [arXiv:2609.35124](https://arxiv.org/abs/2609.35124v1), constructs stationary limits along subsequences that have directed landscape marginals.
+
+The book gives credit where it uses the work of others. The preface and the section "Sources and related results" of Chapter 1 give the full account for the book. The section "Credits" in the [DETAILS.md of the Lean repository](https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/DETAILS.md#credits) gives it for the Lean proofs.
 
 Our search of the literature ended on 31 December 2026. If we have overlooked your work, or described it inaccurately or less generously than it deserves, please open an [issue](https://github.com/chenle02/tetromino-deposition/issues) or write to Le Chen at <le.chen@auburn.edu>. We will gladly correct the account in the next version.
 
@@ -123,13 +132,13 @@ The book refers to it. Numbers such as R-172 or B05, above all in the appendices
 
 ## Use of AI
 
-Language models wrote the proofs, the draft of the book and the Lean code under the direction of Le Chen, who is the only author and is responsible for what this book reports. See the [statement on the use of AI](AI-USE-STATEMENT.md).
+Amy wrote the text. Le Chen directed the work and answers for it. See the [statement on the use of AI](AI-USE-STATEMENT.md).
 
 ## Citing and licence
 
 Please cite the book, with the version you used:
 
-> Le Chen, *Tetromino deposition, height fluctuations and KPZ scaling*, version 1.0.0, 2026, <https://github.com/chenle02/tetromino-deposition>.
+> Le Chen, *Tetromino deposition, height fluctuations and KPZ scaling*, version 1.1.0, 2027, <https://github.com/chenle02/tetromino-deposition>.
 
 [CITATION.cff](CITATION.cff) has the same data for programs.
 

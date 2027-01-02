@@ -1,0 +1,618 @@
+\section{The slopes seen from a bond}\label{S:mixture-directions}
+
+Put a finger on one bond. Keep all the past drops fixed
+and increase the slope of the line started in the distant
+past. The equilibrium height difference at our bond goes
+up in integer steps. Even if we try the whole range of
+slopes, we see only finitely many changes there.
+
+Now watch every bond. Between any two distinct interior
+slopes \emph{some} bond will register a change. Which one
+depends on the drops. How can we see all these equilibria
+on the same past?
+
+For exponential corner growth Fan and
+Sepp\"al\"ainen~\cite[Theorem~3.4]{fan.seppalainen:18:joint}
+give the jump law on a fixed edge for the Busemann process.
+For planar last passage Janjigian, Rassoul-Agha and
+Sepp\"al\"ainen~\cite[Theorem~3.8(b)]{janjigian.rassoul-agha.ea:19:geometry}
+obtain density of the exceptional directions in their set
+$\mathcal H$. For the KPZ equation the same
+authors~\cite[Theorem~3.5(b)--(c)]{janjigian.rassoul-agha.ea:22:ergodicity}
+exclude every specified parameter from the exceptional set
+almost surely and give the alternatives of an empty set and
+a countable dense set. We shall need to distinguish a
+specified direction from a direction chosen by the pile.
+
+\subsection{What we need from a tilted line}\label{S:mixture-line-input}
+
+There are two slopes to keep apart. We start the pile at
+height $ui$ in column $i$. Its growth speed is $g(u)$.
+The slope $d=g'(u)$ of the speed curve tells us where
+a winning path runs. Looking back a time $l$ from $y$,
+expect to be near $y+ld$.
+
+Here $u$ is interior if every supporting line of $g$ at
+$u$ has slope strictly between $-\lambda$ and $\lambda$.
+The lemma gives us a height profile $P^u$. We shall use
+its gradient as an equilibrium field of mean $u$. The
+paths will serve as boundaries for paths from an arbitrary
+pile. Section~\ref{S:mixture-angle-proof} gives the proof.
+
+\begin{lemma}\label{L:mixture-lines}
+  Let $\lambda>0$. If a supporting slope of $g$ at $u$ equals
+  $\lambda$ or $-\lambda$, it is the only supporting slope there.
+  If $(\mu,u)\in\mathcal O$ of~\eqref{E:mixture-interior}, the
+  profile $P^u$ of Lemma~\ref{L:mixture-interior} is obtained
+  on the common past as the limit in first mean on each bond
+  from the line $ui$. Its expected unpinned gain at each site
+  in time $s$ is $s g(u)$.
+
+  For any such interior $u$ and $\epsilon>0$ there are
+  $c,C,\eta>0$ with the following properties.
+  \begin{enumerate}
+    \item From $ui$ over any duration $t\ge l\ge1$, read
+      all maximizing paths back from a given output $y$.
+      With probability at least $1-C\exp(-c l^\eta)$, every
+      such path at age $l$ has position $x(l)$ satisfying
+      \begin{equation}\label{E:mixture-line-direction}
+        |x(l)-y-lg'(u)|\le\epsilon l .
+      \end{equation}
+    \item For $j\in\Z$ and $r\ge1$,
+      \begin{equation}\label{E:mixture-line-profile}
+        \mathbb P\{|P^u(j)-uj|>\epsilon |j|+r\}
+        \le C\exp(-c(|j|+r)^\eta).
+      \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+The statement about an extreme supporting slope concerns
+the edge of an affine part of the
+speed. For a related question in planar first-passage percolation
+see Auffinger and Damron~\cite[Theorem~2.1]{auffinger.damron:13:differentiability}
+on differentiability at the edge of the percolation cone. For
+the estimates on a line we follow the comparison of directions in
+\emph{Ballistic deposition and the directed landscape}%
+~\cite[Section~4]{ballistic-landscape:26:draft} and use the
+passage argument of Sudijono~\cite[Sections~4--5]{sudijono:26:linear}
+with the martingale of Aldous~\cite[proof of
+Lemma~1.1]{aldous:16:weak}, as in Lemma~\ref{L:velocity-comparison}.
+
+A direction $d$ must lie between the speeds of the two
+ends of our search. Given $d$ strictly between those ends,
+which starting slope should we use? Call it $q(d)$. For
+the rest of the chapter set
+\begin{equation}\label{E:mixture-parameters}
+  \begin{aligned}
+    K&=[-\lambda,\lambda],&
+    (a,b)&=\{u:|g'(u)|<\lambda\},\\
+    q(d)&=(g')^{-1}(d)\quad (|d|<\lambda),&
+    q(-\lambda)&=a,\qquad q(\lambda)=b .
+  \end{aligned}
+\end{equation}
+We allow $a=-\infty$ and $b=+\infty$.
+We check that the inverse makes sense. At any finite time
+the height at zero from a line is a maximum of affine
+functions of $u$. The coefficients are the input sites,
+between $L_t(0)$ and $R_t(0)$. For example, raising $u$
+by $z>0$ gives a change between $zL_t(0)$ and $zR_t(0)$.
+Take expectations, divide by $t$ and pass to the limit.
+By Lemma~\ref{L:mixture-meet}, $g$ is convex and
+$\lambda$-Lipschitz.
+
+For $u>0$ take the path always choosing the rightmost
+predecessor, for $u<0$ the leftmost. The expected starting
+height is $\lambda t|u|$. At most four anchors per mark
+can write the current site. Thus the rate of decisions is
+at most four. Each payment is at least $-4$, so the mean
+loss along this path is at most $16t$. Hence
+\begin{equation}\label{E:mixture-speed-below}
+  g(u)\ge\lambda|u|-16 .
+\end{equation}
+The Lipschitz bound and~\eqref{E:mixture-speed-below}
+force the limiting slopes at the two infinities to be
+$-\lambda$ and $\lambda$. For instance, a common upper
+bound strictly below $\lambda$ for all slopes would
+contradict the lower bound far to the right.
+
+Could there be a corner in between? If one supporting slope
+is extreme, Lemma~\ref{L:mixture-lines} rules out a second.
+Otherwise the left and right derivatives both lie strictly
+between $-\lambda$ and $\lambda$. Short secants then pass
+the test in~\eqref{E:mixture-interior}, so
+Lemma~\ref{L:mixture-interior} gives $g''>0$ there.
+Thus $g'$ is continuous and nondecreasing, and strictly
+increasing on the nonempty interval $(a,b)$. The inverse
+extends continuously in the order topology as
+in~\eqref{E:mixture-parameters}. For example, as $d$
+increases to $\lambda$, $q(d)$ increases to $b$, which
+could mean that it grows without bound.
+
+We leave open whether an extreme direction occurs at a
+finite tilt. Nor do we assume that zero is between $a$
+and $b$. We now use $q$ also for the mean slope in an
+equilibrium. It ranges over $[a,b]$. The starting slope
+$u$ may lie outside this interval. In that case we use
+the nearer endpoint for the equilibrium.
+
+\begin{proposition}\label{P:mixture-past}
+  On the clocks and marks of a common past there are gradient
+  fields $G^q$, $a\le q\le b$, whose laws $\pi_q$ are invariant
+  for every $P_s$ and mixing under spatial shifts. Their means
+  are $q$, including the two possible infinite means in the
+  extended sense. At each bond the field as a function of $q$
+  is a nondecreasing, right-continuous integer step function
+  with finitely many changes and no jump at any specified
+  parameter almost surely. Across the line the points of
+  change are countable and dense in $(a,b)$.
+
+  For each fixed $u\in\mathbb R$, on one event of probability
+  one, let $h_t$ be any family satisfying
+  \begin{equation}\label{E:mixture-two-ends}
+    \sup_{|i|\le Ct}|h_t(i)-h_t(0)-ui|=o(t)
+    \qquad\text{for every }0<C<\infty .
+  \end{equation}
+  Write $[u]=\min(b,\max(a,u))$. For every fixed finite set
+  of bonds $W$,
+  \begin{equation}\label{E:mixture-eventual}
+    (\nabla U_{-t,0}h_t)|_W=G^{[u]}|_W
+    \qquad\text{for all sufficiently large real }t .
+  \end{equation}
+\end{proposition}
+
+Bakhtin, Cator and Khanin~\cite[Theorems~3.1 and~3.3]{bakhtin.cator.ea:14:space-time}
+obtain exact eventual agreement on a window for Burgers flow
+with Poisson forcing under their conditions at infinity.
+For the fully sticky cell on the line, Groisman, Ram\'irez,
+Saglietti and Zaninovich~\cite[Theorem~A and Corollary~3.2]{groisman.ramirez.ea:26:kpz}
+state order and convergence in mean from translation invariant
+inputs with integrable increments of a specified interior
+density. Their price has the opposite sign to our slope.
+
+\subsection{Bounding every input at once}\label{S:mixture-trap}
+
+We want upper and lower bounds on the reading at a bond
+that will work even if someone chooses the entire starting
+pile after seeing the clocks. First compare two profiles
+$H$ and $\widetilde H$. Write $D(i)=H(i)-\widetilde H(i)$.
+Then
+\[
+  \nabla H\ge\nabla\widetilde H
+  \quad\Longleftrightarrow\quad D\text{ is nondecreasing}.
+\]
+An arrival gives the same new difference at every site it
+writes. Indeed the exit term $1+T_i$ in~\eqref{E:mixture-jar}
+cancels. Using the winner for $H$ in both maxima bounds
+the new difference from above by $D$ at that input.
+Using the winner for $\widetilde H$ bounds it from below.
+
+If $D$ was nondecreasing, these bounds lie between the
+old values at the two neighbouring sites just outside
+the written interval. The drop reads no farther. Thus $D$
+remains nondecreasing. This proves preservation of gradient
+order.
+
+The corresponding fact for paths will be useful. If two
+paths change order, they can exchange tails while preserving
+the sum of their payments. For a meeting at a site this is
+concatenation.
+At a strict crossing in one update both sites must be written.
+A path cannot jump past an unwritten site since the read
+interval extends by at most one site. Now both new choices
+are legal, and~\eqref{E:mixture-jar} splits the payment into
+an entry term and an exit term.
+
+For example, let a supported square write columns zero and
+one. Read each panel from the two inputs on the left to
+the two outputs on the right. The crossing is within one
+update. There is no intermediate site at the intersection
+of the arrows.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink]
+  \foreach \x/\titletext in {0/Crossing,6/After the exchange}{
+  \begin{scope}[shift={(\x,0)}]
+    \node at (1.65,1.78) {\titletext};
+    \node at (0,1.46) {In};
+    \node at (3.3,1.46) {Out};
+    \foreach \i in {0,1}{
+    \fill (0,\i) circle (1.7pt) node[left] {$\i$};
+    \fill (3.3,\i) circle (1.7pt) node[right] {$\i$};
+    }
+  \end{scope}
+  }
+  \draw[sea,very thick,->] (0,0)--(3.3,1);
+  \draw[clay,very thick,dashed,->] (0,1)--(3.3,0);
+  \draw[sea,very thick,->] (6,0)--(9.3,0);
+  \draw[clay,very thick,dashed,->] (6,1)--(9.3,1);
+\end{tikzpicture}
+\end{center}
+Either input can lead to either output. For this square each
+arrow pays two, so each panel pays four in all. For a general
+piece it is the sum that the exchange preserves.
+
+Exchanging the part between
+two crossings of optimal paths leaves each optimal for its
+endpoints. Indeed the sum is unchanged and neither can
+improve. The same argument works with one common end.
+
+\begin{lemma}\label{L:mixture-extrema}
+  On each fixed finite window and almost surely for all
+  sufficiently large $t$, there are simultaneous bounds
+  \begin{equation}\label{E:mixture-trap}
+    Z^-\le \nabla U_{-t,0}h\le Z^+
+    \qquad\text{for every real input }h.
+  \end{equation}
+  Both bounds are finite integer fields on the past.
+  Their joint law is invariant in time under the same
+  arrivals and invariant under spatial shifts.
+\end{lemma}
+
+\begin{proof}
+  Recall that $R_t(y)$ is the rightmost input available
+  to $y$ and $J_t(y)$ the best payment from it. This input
+  wins for every sufficiently steep line. There are only finitely
+  many competitors. For the two outputs $i,i+1$ the
+  difference from a line of large slope $u$ is therefore
+  \[
+    u(R_t(i+1)-R_t(i))+J_t(i+1)-J_t(i).
+  \]
+  The coefficient of $u$ is nonnegative. The two searches
+  have either stayed apart or met. Accordingly the supremum
+  of the gradient over all profiles is
+  \begin{equation}\label{E:mixture-finite-end}
+    G^{+,t}(i)=
+    \begin{cases}
+      +\infty,&R_t(i+1)>R_t(i),\\
+      J_t(i+1)-J_t(i),&R_t(i+1)=R_t(i).
+    \end{cases}
+  \end{equation}
+  Why does varying just one slope suffice? On the finite
+  interval needed by this bond we can choose a line steeper
+  than every increment of a given profile. Outside this
+  interval extend the difference monotonically. The gradient
+  order gives the upper bound, and the lines approach it
+  or attain it.
+
+  \emph{Start farther back.}
+  An input started earlier must pass through time $-t$.
+  It gives one of the profiles already allowed there, so
+  the supremum $G^{+,t}(i)$ can only decrease as $t$
+  increases. The infimum, obtained using slopes tending
+  to $-\infty$, can only increase. By~\eqref{E:mixture-meet}
+  the probability that either bound is still infinite at
+  age $t$ tends to zero. By monotonicity both are eventually
+  finite almost surely. From then on each integer can move only
+  towards the other, so each must stop. Call the final
+  values $Z^+(i)$ and $Z^-(i)$ and take the countable
+  intersection over bonds.
+
+  \emph{Run the two bounds forward.}
+  Fix a recent time interval and a bond at the end. Only
+  finitely many bonds are needed at the beginning, since
+  adding a common height has no effect. For a long enough
+  earlier history the extrema have stabilized on all these
+  bonds. A \emph{single} steep line from the start of that
+  history attains all the upper bounds there. Make it
+  steeper still so that it attains the stabilized bound at
+  the end as well. Thus the upper field evolves under
+  the recent arrivals. Use a sufficiently large negative
+  slope for the lower field. Both constructions commute
+  with shifts in time and space.
+  This proves
+  Lemma~\ref{L:mixture-extrema}.
+\end{proof}
+
+\subsection{Will the steep lines fill the gap?}\label{S:mixture-residual}
+
+Could there be a gap between the limit of the interior
+fields and the upper bound $Z^+$? We have two orders of
+limits. For $Z^+$ we first let the slope tend to infinity
+and then moved the starting time back. For an equilibrium
+we first move the starting time back at a fixed interior
+slope. Then we let that slope increase to $b$.
+
+The mean of a bond at the endpoint might be infinite.
+We shall compare two payments over a finite time and use
+the fact that the last inputs of neighbours usually agree.
+
+Chen~\cite[Sections~1.1 and~2.2]{chen:26:nonuniqueness}
+uses the height at a farthest available site in the first
+coordinate and credits the speed argument and higher dimensional
+estimates to \texttt{dzako}. Here, for a profile $H$ with
+gradient $G$, set
+\begin{equation}\label{E:mixture-residual}
+  W_s(G)=(U_{0,s}H)(0)-H(R_s(0)).
+\end{equation}
+The search runs backwards from time $s$. Call $W_s(G)$ the
+residual. Changing the pin adds the same constant to both
+heights, so the residual uses only the gradient.
+
+Suppose the only available sites are $0,1$. Then
+\[
+  W_s(G)=\max\{Q_s(0,0)-G(0),\,Q_s(1,0)\}.
+\]
+Raising $G(0)$ can only lower the first offer. The second
+stays fixed. This is why we subtract the height at the
+\emph{last} input. We do it before taking any expectation.
+
+In general, put $R=R_s(0)$. The offer from $x\le R$ after
+the subtraction is
+\[
+  Q_s(x,0)-\sum_{i=x}^{R-1}G(i).
+\]
+Thus increasing the gradient can only decrease $W_s(G)$.
+The empty sum at $R$ gives the lower bound $J_s(0)$.
+
+Suppose the law of $G$ is invariant in space and time,
+the future is independent and $W_s(G)$ is integrable.
+To see why the residuals add, run for time $2s$. Write
+$H_v=U_{0,v}H$ and let $y$ be the last input at time $s$
+for the output zero at time $2s$. Its own last input at
+time zero is $R_{2s}(0)$. Split the difference at $y$,
+\[
+  W_{2s}(G)=
+  \big(H_{2s}(0)-H_s(y)\big)
+  +\big(H_s(y)-H(R_{2s}(0))\big).
+\]
+Each bracket has the law of $W_s(G)$. For the first,
+the gradient at time $s$ has its original law. For the
+second, $y$ was chosen by later clocks, independently of
+the first interval and its input. Spatial invariance lets
+us use this random site. We add expectations and need no
+independence between brackets. For $m$ intervals this gives
+\[
+  m\,\E W_s(G)=\E W_{ms}(G)\ge \E J_{ms}(0),
+  \qquad \E W_s(G)\ge s\gamma
+\]
+by~\eqref{E:mixture-last} as $m\to\infty$.
+
+\begin{proof}[Proof of Proposition~\ref{P:mixture-past}]
+  For each rational $q\in(a,b)$ put $G^q=\nabla P^q$.
+  Take any countable list of deterministic times. We want
+  one record of the past on which growth carries the field
+  at each of these times to the field at every later one
+  on the list. Fix two such times. Start a line far before
+  both. At the earlier
+  time pin at zero. Only finitely many heights are needed
+  there for one bond at the later time. On a given record
+  the update is continuous in those heights, being built
+  from finite maxima and sums. Thus the limit from the remote
+  line passes through the intervening interval. One can first
+  restrict the search to a fixed large box and then let the
+  box grow.
+
+  Order for lines gives order for the fields. They lie between
+  $Z^-$ and $Z^+$ by Lemma~\ref{L:mixture-extrema}. The
+  construction commutes with spatial shifts. To see mixing,
+  approximate two events by events using only finitely many
+  anchors. A large enough shift makes those sets of anchors
+  disjoint, so the approximating events are independent.
+  This works for the fields jointly.
+
+  \paragraph*{Taking the last slope.}
+  Let $V=\lim_{q\uparrow b}G^q$ along the interior
+  rationals. At every bond the upper bound $Z^+$ makes
+  the limit finite. The negative part of $V$ is bounded by
+  the negative part of any one interior gradient and so is
+  integrable. By the same finite search $V$ evolves
+  consistently. We must
+  show that $V=Z^+$.
+
+  \emph{What we can integrate.}
+  Start with a rational interior $q$ and pin at zero.
+  For input $G^q$ the expected height at site $j$ is
+  $qj$. The right reach is independent of this profile,
+  so the expected starting height there is $q\lambda s$.
+  Indeed the sum of the absolute increments up to the
+  reach has expectation $\lambda s\,\E|G^q(0)|$.
+  Thus the height gain and the
+  mean right reach in Lemmas~\ref{L:mixture-lines}
+  and~\ref{L:mixture-meet} give
+  \[
+    \E W_s(G^q)=s\big(g(q)-\lambda q\big).
+  \]
+  Fix one such $q_0$. For rational $q_0\le q<b$ we have
+  \[
+    J_s(0)\le W_s(Z^+)\le W_s(V)\le W_s(G^q)\le W_s(G^{q_0}).
+  \]
+  Both outside variables are integrable. In particular
+  we can use the lower bound $s\gamma$ on the expected
+  residual for $Z^+$. Also $W_s(G^q)$ decreases to
+  $W_s(V)$ by the formula with the finite sum. We can
+  pass to expectations.
+
+  The function $g(q)-\lambda q$ is nonincreasing and
+  constant beyond $b$ if $b$ is finite. Thus we approach
+  its infimum in~\eqref{E:mixture-last} as $q\uparrow b$
+  in either case. Recall that $\gamma$ in
+  \eqref{E:mixture-last} is both this infimum and the
+  limiting rate of the last payment. The interior
+  expectations therefore give $\E W_s(V)=s\gamma$.
+  The lower bound for an integrable residual applies
+  to $Z^+$. Together with the order this gives
+  \begin{equation}\label{E:mixture-no-gap}
+    s\gamma=\E W_s(V)\ge \E W_s(Z^+)\ge s\gamma .
+  \end{equation}
+  \emph{What a meeting cancels.}
+  Two ordered integrable variables of equal mean agree
+  almost surely. Take this equality of residuals at every
+  integer $s\ge1$ and every integer output, using spatial
+  invariance. Pin the two profiles for $Z^+$ and $V$ at
+  zero. Write $D$ for the first height minus the second
+  at the start, $D_s$ for the difference at the end,
+  without repinning.
+
+  At output $y$ the two residuals agree, so
+  $D_s(y)=D(R_s(y))$. The same holds at $y+1$.
+  In Figure~\ref{F:mixture-last-input} age increased to
+  the right. Here \emph{physical time} increases to the
+  right. Follow the searches backwards, from right to
+  left. They can only rise or stay level, since each
+  step takes the rightmost available site. The drawing
+  shows the order of the sites and a meeting.
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,ink]
+    \node at (0,2.6) {Time $0$};
+    \node at (6.6,2.6) {Time $s$};
+    \draw[ink!45] (0,-.2)--(0,2.23);
+    \draw[ink!45] (6.6,-.2)--(6.6,2.23);
+    \draw[sea,very thick,->] (6.6,1)--(5.1,1)--(4.35,1.3)--(3.3,1.3);
+    \draw[clay,very thick,dashed,->] (6.6,.12)--(5.75,.12)--(4.8,.56)--(4,.56)--(3.3,1.3);
+    \draw[very thick,->] (3.3,1.3)--(1.7,1.3)--(.98,1.8)--(0,1.8);
+    \fill (3.3,1.3) circle (2pt);
+    \fill (0,1.8) circle (2pt);
+    \fill[sea] (6.6,1) circle (2pt);
+    \draw[clay,fill=white,thick] (6.54,.06) rectangle (6.66,.18);
+    \node[above] at (3.3,1.38) {Meeting};
+    \node[left] at (-.1,1.8) {$D(x)$};
+    \node[right] at (6.73,1) {$D_s(y+1)=D(x)$};
+    \node[right] at (6.73,.12) {$D_s(y)=D(x)$};
+    \node at (3.3,-.22) {$x=R_s(y)=R_s(y+1)$};
+  \end{tikzpicture}
+  \end{center}
+  The difference between the two output gradients is
+  \[
+    D_s(y+1)-D_s(y)=D(R_s(y+1))-D(R_s(y)).
+  \]
+  When the searches meet, this difference is zero, whatever
+  the size of $D(x)$.
+  By~\eqref{E:mixture-meet} the probability of disagreement
+  is at most $C/\sqrt s$. But the two fields on the same
+  past have the same joint law at time $s$ as at time
+  zero. Their probability of disagreement at a fixed bond
+  is independent of $s$, so it must vanish. Reflecting the
+  law for the other end we obtain
+  \begin{equation}\label{E:mixture-identify-end}
+    G^b:=\lim_{q\uparrow b}G^q=Z^+,\qquad
+    G^a:=\lim_{q\downarrow a}G^q=Z^- .
+  \end{equation}
+  To compute the upper mean apply monotone convergence
+  to $G^q(i)-G^{q_0}(i)$ as $q\uparrow b$, starting from
+  $q_0$. Its mean increases to $b-q_0$. Add back the
+  integrable gradient. At the lower end subtract in the
+  other order. This gives both means, finite or infinite.
+
+  \paragraph*{Where the paths start.}
+  Fix $u$. The input $h_t$ may even depend on the drops.
+  We shall first locate its winners and then compare the
+  gradients by crossing paths. All the probability estimates
+  will be for lines, the equilibrium profiles and the
+  clocks themselves.
+
+  Start with integer durations $n$. At each output use
+  Lemma~\ref{L:velocity-comparison} with the rational slopes
+  and $u$. The summable tails at linear scale and the
+  sublinear mean deficit give almost sure convergence to
+  each speed after division by $n$. By the depth bound,
+  all accessible inputs eventually lie in $[-Cn,Cn]$
+  for a deterministic $C$. At time $-n$ pin
+  an interior rational equilibrium $G^q$ at zero. Its heights
+  differ from $qi$ by $o(n)$ on this interval almost surely,
+  by~\eqref{E:mixture-line-profile} summed over these sites
+  and $n$, first at each fixed rational tolerance.
+
+  By~\eqref{E:mixture-two-ends} the input $h_n-h_n(0)$
+  differs from the line of slope $u$ by $o(n)$ throughout
+  the search interval. The two maxima therefore differ
+  by $o(n)$. If $x$ wins at $y$ for this input, keep its
+  path and change to a line of slope $u_+>u$. This adds
+  $(u_+-u)x+o(n)$ to its score. The new maximum is at
+  least this new score. For $u_-<u$ the coefficient
+  of $x$ changes sign. Together, for rational $u_-,u_+$
+  and fixed $y$, these tests give
+  \[
+    \frac{g(u)-g(u_-)}{u-u_-}-o(1)
+    \le\frac{x-y}{n}
+    \le\frac{g(u_+)-g(u)}{u_+-u}+o(1).
+  \]
+  Bring the two slopes in to $u$. The secants squeeze
+  every winner to $ng'(u)+o(n)$. With $G^q$ as input
+  the same argument gives $ng'(q)+o(n)$.
+
+  \emph{Fill in the times between integers.}
+  For $n\le t\le n+1$ evolve $h_t$ up to time $-n$.
+  Use the factorial bound for the whole extra unit of time.
+  Even after summing over the sites in $[-Cn,Cn]$ and over
+  $n$, the probabilities of a depth above
+  $\lceil\sqrt n\rceil$ are summable. Eventually each
+  search in the extra interval has at most this depth.
+  Each decision moves at most four sites and changes the
+  payment by at most four. Thus for the comparison with
+  the line we add at most $4(1+|u|)\lceil\sqrt n\rceil$
+  to the original error on $[-(C+1)n,(C+1)n]$. The depth
+  bound also keeps every new input in this larger interval
+  for large $n$. The error is still $o(n)$.
+
+  Thus the same tests at $-n$ work for every real $t$.
+  Their event of probability one uses only the countable
+  comparisons above. Once on that event we can take
+  \emph{any} family satisfying~\eqref{E:mixture-two-ends}
+  for this $u$.
+
+  \paragraph*{When inequalities give equality.}
+  Let $A$ be the unpinned output from equilibrium input
+  $G^q$ at time $-n$, and $B$ the output from the given pile
+  brought forward to $-n$. Use an interior rational $q<u$.
+  Then $g'(q)<g'(u)$ even when $u\ge b$. Eventually the
+  path giving $A(y+1)$ starts strictly to the left of the
+  path giving $B(y)$. Since it ends to the right, we can
+  exchange tails. Keep each starting height with its path.
+  The two new paths compete for $A(y)$ and $B(y+1)$, so
+  \[
+    A(y+1)+B(y)\le A(y)+B(y+1).
+  \]
+  Subtract $A(y)+B(y)$. The equilibrium evolves consistently,
+  so this says
+  \[
+    G^q(y)\le \nabla U_{-t,0}h_t(y)
+    \qquad\text{eventually}.
+  \]
+  For interior rational $q>u$ reverse the inequality. Use
+  \eqref{E:mixture-trap} on a side with no such parameter.
+
+  \emph{Fix a slope before reading the clocks.}
+  At a specified interior $u$, let rational $q_1$ increase
+  to $u$ and rational $q_2$ decrease to $u$. At any given
+  bond the gap between the bounds is nonnegative with mean
+  $q_2-q_1$. Thus the two limits agree almost surely. Call
+  the common limit $G^u$. It has mean $u$ and evolves
+  consistently by the same finite search. At the ends
+  use~\eqref{E:mixture-identify-end}. The comparisons give
+  convergence to $G^{[u]}$ on every fixed window.
+
+  \emph{Why the comparisons eventually tie.}
+  The given heights may be real. To show that the limiting
+  gradients are integers, first apply the convergence to
+  the rounded lines $h_t(i)=\lfloor ui\rfloor$.
+  This input satisfies~\eqref{E:mixture-two-ends} with error at
+  most one. All its output gradients are integers, so the
+  limiting gradients are integers. Do this simultaneously
+  for all rational slopes. At one bond the rational values
+  are ordered integers between the finite bounds
+  in~\eqref{E:mixture-trap}.
+  Hence they change only finitely often. Extend from the
+  right in the interior and keep the two endpoint values.
+
+  Return to our specified $u$. The rational bounds at an
+  interior $u$ converge to the same integer, so they are
+  already equal when close enough. On a finite window
+  choose them close enough for every bond at once.
+  At or beyond an endpoint use the extreme bound on one
+  side and approach it from the interior on the other.
+  This proves~\eqref{E:mixture-eventual} even for real
+  initial heights. It also shows why a specified parameter
+  is almost surely not a jump.
+
+  \emph{Find a jump after reading the clocks.}
+  For finite $q_1<q_2$ in $[a,b]$ the sum of the jump
+  sizes at one bond in $(q_1,q_2]$ is the difference
+  of its two readings. Its expectation is $q_2-q_1$.
+  In particular, for any two interior rationals there is
+  a positive probability of a change between them on this bond.
+  The event of a change \emph{somewhere} between them
+  is invariant under spatial shifts of the mixing past,
+  so it has probability one. Intersect over rational pairs
+  to get density. Countability follows by taking the union
+  over bonds.
+  This proves Proposition~\ref{P:mixture-past}.
+\end{proof}

@@ -1,0 +1,321 @@
+\section{When the next piece changes the path}\label{S:mixture-pairs}
+
+Put away the single cells. Now each arrival adds four cells,
+but it can raise one column or level as many as four at once.
+Does this change the power of time in the variance of the
+height? To find out, we shall follow two paths back through
+the pile. Even the question of where they meet needs a little
+care when a single piece covers both paths.
+
+For the rest of this chapter use the line. The anchor of a
+piece is its leftmost column. At each integer we run an
+independent rate-one Poisson clock for that anchor. At each
+arrival draw a fresh mark, independently of the clocks and of all
+other draws. Time is physical and height is in cells. We start
+empty unless an initial profile is given. From real initial
+heights we apply the same updates with no additional floor.
+
+\subsection{Two mixtures}\label{S:mixture-pair-orders}
+
+An upright bar will now stick at first contact along an edge.
+For its partner choose, once and for all, either a supported
+square or a supported horizontal bar. Write $(w,d)=(2,2)$ or
+$(4,1)$ for the width and height of this partner. Each arrival
+at $a$ independently selects the supported piece $S_a$ with
+probability $\vartheta$ or the upright bar $V_a$ with
+probability $1-\vartheta$. With $I_a=\{a,\ldots,a+w-1\}$
+the updates are
+\begin{equation}\label{E:mixture-pair}
+  \begin{aligned}
+    S_a\colon\quad H(i)&\gets d+\max_{j\in I_a}H(j)
+    \qquad(i\in I_a),\\
+    V_a\colon\quad H(a)&\gets\max\{H(a)+4,H(a-1)+3,H(a+1)+3\}.
+  \end{aligned}
+\end{equation}
+All entries on the right are old heights. For $S_a$ the
+highest column in $I_a$ supports the whole rectangle.
+For $V_a$ consider first the bottom row of the bar. It
+would be $H(a)$ if the bar landed on its own column. To
+catch on the side of a neighbour it must instead start at
+$H(a\pm1)-1$. The first contact on the way down selects
+the largest of the three candidates. Adding four gives
+the new height, as in Lemma~\ref{L:landing}.
+
+We now keep the mixture fixed and vary the initial slope $u$.
+Write $H_t^u$ for the height from the line $i\mapsto ui$,
+$g(u)$ for its speed and $v$ for the flat speed alone,
+\[
+  g(u)=\lim_{t\to\infty}t^{-1}\E H_t^u(0),\qquad v=g(0).
+\]
+The limit exists for every real $u$ by
+Lemma~\ref{L:velocity-comparison}. An omitted slope means zero.
+
+For a fixed $0<\vartheta<1$, the first bounds in
+Theorem~\ref{T:mixture-pair} are~\eqref{E:mixture-orders}.
+The variance at one column grows as $t^{2/3}$ and the gain
+in speed from a small tilt is of order $u^2$. We prove
+both bounds in Section~\ref{S:mixture-method}.
+
+\paragraph*{What meets at a square?}
+Follow two paths back through the same square, one from each
+of the two columns. Each can choose either earlier column.
+They can exchange sides without ever occupying the same column.
+They have nevertheless met. Each used the very same maximum.
+Put a vertex at that maximum, pay two on the way in and zero
+on the way out. Either continuation is available to both paths.
+The same construction works with four exits for a horizontal bar.
+
+At an upright bar the path at the anchor earns four for a stay
+or three for a move by one. All unaffected sites wait for zero.
+The arguments $i,j$ of $Q_{s,t}(i,j)$ are in chronological
+order. We define $Q_{s,t}(i,j)$ to be the largest payment
+from column $i$ at time $s$ to
+column $j$ at time $t$, using arrivals in $(s,t]$, or $-\infty$
+if there is no path. To compute the height at $j$ we search
+in the opposite direction. A path that finds its way back to
+$i$ collects the initial height $ui$ there. Subtracting the
+initial height $uj$ at the output gives, with $Q_t=Q_{0,t}$,
+\begin{equation}\label{E:mixture-path}
+  H_t^u(j)-uj=\max_i\{Q_t(i,j)+u(i-j)\}.
+\end{equation}
+To see that the search ends, fix the column we are tracing.
+There are $w$ possible anchors for a rectangle covering it,
+each with $w$ exits, and one anchor for an upright bar with
+three exits. The two kinds of clock have rates $\vartheta$
+and $1-\vartheta$. Integrating over ordered times as in the
+proof of Theorem~\ref{T:mixture-speed} bounds the expected
+number of strings of $k$ decisions, even allowing skips, by
+\[
+  \frac{[t(w^2\vartheta+3(1-\vartheta))]^k}{k!}.
+\]
+This tends to zero as $k$ tends to infinity. Each move has
+length at most three and payment at most four. Splitting
+at an intermediate time
+counts each arrival once, since only the earlier interval
+includes its right endpoint at the split. The output in
+\eqref{E:mixture-path} is already the height of column $j$,
+even if the last piece covering it was anchored elsewhere.
+
+\subsection{The law seen at one column}\label{S:mixture-profile}
+
+Theorem~\ref{T:mixture-pair} gives the order of a
+fluctuation. What fixes its size? Imagine starting the pile
+empty far in the past and subtracting the height at zero
+from every height at the time of observation. It is these
+differences that have a limiting profile $P$. Over $n$ sites
+the variance of $P(n)-P(0)$ grows like $Dn$. The other
+number, $\Lambda$, measures how the speed bends as we tilt
+the floor. The two quadratic bounds in~\eqref{E:mixture-orders}
+alone would not tell us that $g''(0)$ exists.
+
+For the fully sticky cell the draft directed by James
+Stephens~\cite[Theorems~1.1, 39.1 and~40.1 and
+Corollary~40.2]{ballistic-kpz:26:draft} gives statements for
+the flat height with moments and for the joint field.
+Groisman, Ram\'irez, Saglietti and
+Zaninovich~\cite[Theorems~C and~D]{groisman.ramirez.ea:26:kpz}
+state joint convergence including the evolution of profiles.
+For a fixed payment on a lateral move see also
+\emph{Ballistic deposition and the directed landscape}%
+~\cite[Theorem~1.1]{ballistic-landscape:26:draft}.
+Here even the number of columns updated by an arrival varies.
+
+There are two questions. How do $D$ and $\Lambda$ set the size
+of a fluctuation at one site? What can we read at several
+sites and times in the same pile?
+
+From a flat start the one-site limit in~\eqref{E:mixture-flat}
+of Theorem~\ref{T:mixture-pair} is $4^{-1/3}$ times a GOE
+Tracy--Widom variable, with convergence of moments.
+To follow the surface we also need the unit of distance.
+Choose it so that the limiting variance per unit distance
+of the rescaled $P$ is two, that is, $\ell D/\sigma^2=2$.
+
+\begin{proposition}[One evolving profile]\label{P:mixture-profile}
+  Use either jar of Theorem~\ref{T:mixture-pair} at fixed
+  $0<\vartheta<1$. Take $v$, $P$, $D$ and $\sigma$ as
+  there and put $\ell=2\sigma^2/D$.
+  Let $N\to\infty$ through positive reals. For each $N$ take
+  initial heights independent of future arrivals.
+  At $y=j/(\ell N^{2/3})$ for $j\in\Z$ and $r\ge0$, put
+  \[
+    f_N(y)=\frac{H_0(j)}{\sigma N^{1/3}},\qquad
+    U_N(r,y)=\frac{H_{Nr}(j)-vNr}{\sigma N^{1/3}}.
+  \]
+  Interpolate $f_N$ linearly and suppose that it converges in
+  law locally uniformly to $f$. Suppose also that
+  $A_N=\sup_y |f_N(y)|/(1+|y|)$ is finite almost surely and
+  tight. Interpolate $U_N$ affinely in each variable on the
+  grid of integer physical times and sites. Then the interpolants
+  converge in law locally uniformly on $[0,\infty)\times\mathbb R$
+  to a continuous process $\mathcal U^f$. On each compact box
+  the supremum of the interpolation error at actual sites and
+  real times tends to zero in probability.
+
+  The process starts at $f$. On any finite grid of nonnegative
+  dyadic times starting at zero, subdivide gaps longer than one.
+  From profile $F$ a step of length $0<h\le1$ gives
+  \begin{equation}\label{E:mixture-step}
+    y\longmapsto \max_{x\in\mathbb R}\{F(x)+G_h(x,y)\},
+  \end{equation}
+  where $G_h$ is the table of passage scores denoted by $K_h$
+  in~\eqref{E:intro-profile-law}, from any geometric limit
+  in~\eqref{E:geo-convergence}. Draw a fresh independent
+  table at each step, the same table for all $y$. This specifies
+  the law, which is the same for every such limit.
+
+  If $\sup_N\E A_N^q<\infty$ for every $q>0$, the suprema of
+  the absolute values of the interpolants on $[0,T]\times[-a,a]$
+  converge in every positive moment for all $T,a>0$. Finite
+  lists of observations converge in all joint moments, also at
+  fixed scaled times on sites tending in scaled coordinates
+  to the specified positions.
+
+  This applies to the flat start and to $H_0=P$ independent
+  of future arrivals. In the latter case $f$ is two-sided
+  Brownian motion of variance rate two pinned at zero.
+  At any fixed time the limiting profile pinned again at zero
+  has this same law.
+\end{proposition}
+
+\paragraph*{How to read the limit.}
+At site $j$ compare the height at time $Nr$ with the height
+interpolated between the neighbouring integer times. Their
+difference, divided by $\sigma N^{1/3}$, tends to zero in
+probability, uniformly on compact boxes.
+
+For the evolution in~\eqref{E:mixture-step}, imagine that we
+have seen the whole profile $F$ at the first observation
+time. A geometric
+limit supplies a random table $G_h(x,y)$ of payments from
+every $x$ to every $y$ over the next interval of length $h$
+(see Lemma~\ref{L:geo-limit}). We draw one table for the
+whole interval. Every output $y$ uses that same table.
+At the next step we draw a fresh one. What is determined
+here is the law of the evolution of one initial profile.
+
+\paragraph*{How to measure the curvature.}
+Why leave the profile $P$ for a Gaussian walk? We can
+calculate the response to tilt for the walk and compare
+the two profiles later, in~\eqref{E:mixture-walk}. For fixed
+arrivals the maximizing column can jump as $u$ varies.
+Averaging over Gaussian increments lets us differentiate
+the expected maximum. Take a two-sided Gaussian walk $Z$
+with increment variance $D$, pinned at zero and independent
+of the arrivals. With
+$M_t(u)=\E\max_i\{Z_i+ui+Q_t(i,0)\}$ and $R_t=M_t''(0)$
+we prove
+\begin{equation}\label{E:mixture-response-limit}
+  \lim_{t\to\infty}\frac{M_t(p t^{-1/3})-vt}{t^{1/3}}
+  =\frac{\Lambda p^2}{2}.
+\end{equation}
+Convergence is locally uniform in $p$ with each fixed number
+of derivatives. Differentiating the left side twice at $p=0$
+gives $t^{-1/3}(t^{-1/3})^2 M_t''(0)=R_t/t$. In particular
+$R_t/t\to\Lambda$, with error $O(t^{-\xi})$ at positive
+integer times for some $\xi>0$. The convex dual of $g-v$
+is $q^2/(2\Lambda)+o(q^2)$ at zero.
+
+\subsection{Two ways to turn a piece over}\label{S:mixture-reflections}
+
+In Figure~\ref{F:catalogue} reflect \texttt{t.01} from left
+to right. It becomes \texttt{t.03}. Now return to
+\texttt{t.01} and exchange top and bottom while keeping
+left and right fixed. We get \texttt{t.01} again. Can this
+second symmetry alone give the same limits?
+
+The nineteen orientations in the figure and the single cell
+give twenty choices of piece. Each may fall until supported
+(S) or stop at the first contact along an edge (E). This
+gives forty marks. Fix a law $\mu$ on these marks.
+For one mark write $w$ for the width and $e$ for the indicator
+of E. If the piece is anchored at $a$, let $B_l$ and $T_i$
+be its bottom and top row offsets in columns $a+l$ and
+$a+i$. The old column $a+j$ supplies the support. The bottom
+cell of the piece in column $a+l$ receives it. Under S we
+need $j=l$. Under E we also allow $j=l\pm1$, so that the
+supporting column can lie outside the piece. The update is
+\begin{equation}\label{E:mixture-jar}
+  H(a+i)\gets 1+T_i+\max_{0\le l<w}
+  \left\{-B_l+\max_{|j-l|\le e}\big(H(a+j)-|j-l|\big)\right\}
+  \quad(0\le i<w).
+\end{equation}
+Only these columns change, simultaneously, from the old heights.
+A mark \emph{interacts} if $w\ge2$ or $e=1$. Write
+\begin{equation}\label{E:mixture-reach}
+  p=\mathbb P_\mu\{w\ge2\text{ or }e=1\},
+  \qquad \lambda=\E_\mu[w((w-1)/2+e)].
+\end{equation}
+Here $\lambda$ is the mean distance to the rightmost available
+input after one unit of backward time. If the column we are tracing
+has offset $i$, the rightmost available column lies
+$w-1-i+e$ sites further right. Summing over the $w$ possible
+anchors and averaging over marks gives the rate $\lambda$
+in~\eqref{E:mixture-reach}. Follow that rightmost input at
+each decision. The clocks further back are fresh, so the
+same rate applies at each new position. Over time $t$ the
+mean displacement is $\lambda t$ (Lemma~\ref{L:mixture-meet}).
+The two numbers $p$ and $\lambda$ vanish together.
+
+\begin{proposition}[Reflection from left to right]\label{P:mixture-reflect}
+  Use the independent marked clocks on the line with law $\mu$.
+  Suppose $p>0$ and reflecting a piece from left to right,
+  keeping its rule, preserves the joint law. Then $g$ is even.
+  All the conclusions of Theorem~\ref{T:mixture-pair} and
+  Proposition~\ref{P:mixture-profile} hold, with the constants
+  and units of this law.
+\end{proposition}
+
+This includes a uniform draw among all nineteen orientations
+at each arrival, with an independent coin for the rule. The
+rule may even depend on the orientation provided the joint law
+has the stated symmetry. For $p=0$ only a supported cell and
+a supported upright bar are possible. With $A$ the area of a
+fresh piece, conditioning on the Poisson count at zero gives
+\[
+  \Var H_t(0)=t\E A^2,\qquad g(u)=\E A\quad(u\in\mathbb R).
+\]
+
+\begin{proposition}[Reflection from top to bottom]\label{P:mixture-turn}
+  Use the independent marked clocks on the line with law $\mu$.
+  Suppose $p>0$, every mark uses the same contact rule, and
+  turning a piece upside down and translating its bounding box
+  back to the origin preserves its law. Then $g$ is even.
+  All the conclusions of Theorem~\ref{T:mixture-pair} and
+  Proposition~\ref{P:mixture-profile} hold in the units of this law.
+\end{proposition}
+
+In particular every T can point to the right. The two sideways
+orientations may have arbitrary relative frequencies. Under S
+we may also put supported squares and supported upright bars
+in this jar as long as $p>0$. Under either common rule an
+equal mixture of \texttt{lj.02} and \texttt{lj.05} qualifies.
+
+\paragraph*{Why the second reflection works.}
+Reflecting from left to right simply relabels the anchors,
+sending $a$ to $-a-w+1$. To use the other reflection we must
+also reverse the order of the arrivals. Under S in~\eqref{E:mixture-jar} we can enter
+each overturned piece where we left the original one and
+leave where we entered. Under E the old column supplying
+the height can be one step away from the bottom cell that
+takes it. The next piece then has to account for this step.
+We shall see why only the two ends of a path matter.
+
+\paragraph*{How the pieces enter the proof.}
+Imagine tracing the heights of two adjacent columns back
+through the pile. A square covering both can give them
+the same history. Move the right column one place farther
+away. Now the square can cover the left column and the
+empty place between them, but it cannot cover both columns.
+How much does the extra site increase the mean square of
+the difference in heights? How often do the two best paths
+meet? We can answer both questions by inspecting a single
+arrival at a time. Comparing the two answers lets us replace
+the rough equilibrium profile by a Gaussian walk in the
+calculation of the response to a tilt.
+
+We first do the count for the two mixtures. With an uneven
+top the winning column also depends on which part of the
+piece covers it. This changes a sign in the count. The two
+reflection assumptions give us the symmetry of the speed
+needed for the same calculation at slope zero.

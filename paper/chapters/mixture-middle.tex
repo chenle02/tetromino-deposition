@@ -1,0 +1,357 @@
+\section{A short interval on the right side of a change}\label{S:mixture-middle}
+
+A gap in the spread clocks has one useful feature and one
+danger. Throughout the gap every prefix at a given site takes
+the same additive noise. Thus the site keeps its colour. The
+best departure from a block, however, may change colour many
+times as the sites compete. For an extra clock we need a
+vacant \emph{anchor}. A vacant site alone will not do.
+
+Lemma~\ref{L:mixture-four-brownian} plays the role of
+Lemma~\ref{L:mixture-four-physical} at zero mesh. We use it in
+Section~\ref{S:mixture-bend}. Lemma~\ref{L:mixture-middle}
+prepares it and says that a preference at the end of a gap
+holds, with positive probability, throughout the middle third.
+
+We want to open four sites near the first change of colour on
+the winning path. This needs a free interval of time,
+sometimes before the change. We cannot assume that the winning
+path leaves one. Among finitely many lengths $l$ we find one
+for which the time just before and just after a short interval
+around the change contains no spread nearby. Inside the short
+interval we draw the clock times and the noise again. In the
+two quiet intervals we shift the noise so that the old winning
+passage and its best competitor keep their payments and no
+other passage gains. The first change then stays in the short
+interval, and with positive probability the new times leave a
+gap of order $l$ next to it. The new law is at most a constant
+times the old one. In the middle third of the gap the extra
+clocks can now move the path by four sites. The extra noise,
+above all in an outer third, can then earn $\sqrt l$.
+
+In the second proof $L=(\log t)^4$ is a number and not the
+scale $L_t$, and $T_{ij}$ is the best payment from $i$ to $j$.
+
+\subsection{Keeping an anchor vacant}\label{S:mixture-middle-test}
+
+\begin{lemma}[The middle third]\label{L:mixture-middle}
+  Take $K\ge4$, $0<T\le1$ and at most $K$ sites on the
+  interaction clock. Let $Z_i$ be their independent additive
+  noises starting at zero. Condition on their totals and,
+  at positive mesh, on the counts of both sizes separately
+  at every site. Suppose $|Z_i(T)|\le K\sqrt T$ at every
+  site. With these data and independent outside information
+  choose finite scores $A_i$ at a subset of the sites,
+  a site $v$ there and opponents $i\in I$, with
+  \[
+    A_v+Z_v(T)> A_i+Z_i(T)\qquad(i\in I).
+  \]
+  With conditional probability at least $c_K>0$,
+  \begin{equation}\label{E:mixture-middle-third}
+    \begin{aligned}
+      A_v+Z_v(t)&> A_i+Z_i(t)
+      &&(i\in I,\ T/3\le t\le2T/3),\\
+      \operatorname{osc}_{[0,T]} Z_j&\le C_K\sqrt T
+      &&\text{at every tested site }j.
+    \end{aligned}
+  \end{equation}
+  Include left limits in the middle third. The oscillation
+  conclusion holds also with no comparison.
+\end{lemma}
+
+\begin{proof}
+  Scale time to one and divide heights by $\sqrt T$.
+  At zero mesh the conditional paths are chords plus
+  independent Brownian bridges. Keep the bridge at $v$
+  within $1/4$ of the polygon with values $0,2K+2,2K+2,0$
+  at the endpoints and the thirds in order. Keep all others
+  within $1/4$ of zero. The chord difference can lose at
+  most $2K$ relative to its final value. The probability
+  is bounded below uniformly over variance rates in $[1,16]$.
+  Indeed require the values on a sufficiently fine fixed
+  subdivision containing the thirds to lie within $1/8$ of
+  the polygon values, using the positive joint normal
+  density. On each shorter interval a bridge is a motion
+  minus its chord. The maximal inequality gives positive
+  probability of an error at most $1/8$ there.
+
+  At positive mesh put $r=\sqrt T/h$,
+  $\kappa=(1-h^2)m_1$. The scaled motion at $j$ is
+  \[
+    \sum_a b_{ja}\mathbf1_{\{U_{ja}\le t\}}-\kappa r t,\qquad
+    b_{ja}\in\{1/r,4/r\},\qquad
+    L_j=\sum_a b_{ja},\qquad |L_j-\kappa r|\le K .
+  \]
+  The unsorted times $U_{ja}$ are independent uniforms.
+  For $r\le R_K$ the count per site is at most $r(4r+K)$.
+  Put all jumps at $v$ in the first third and all others
+  in the last. The common drift cancels. The advantage in
+  the middle is at least the final one. This has uniformly
+  positive probability and gives the oscillation bound,
+  including the case of no jumps.
+
+  Since $T\le1$, $h=\sqrt T/r\le1/r$. For $r>R_K\ge4(K+1)$
+  we obtain
+  \[
+    r/2\le L_j\le5r,\qquad \sum_a b_{ja}^2\le20 .
+  \]
+  Consider independent times with a common continuous
+  strictly increasing distribution function $G_j$ at
+  each site. With probability at least $3/4$,
+  \begin{equation}\label{E:mixture-empirical}
+    \sup_t\left|\sum_a b_{ja}
+    (\mathbf1_{\{U_{ja}\le t\}}-G_j(t))\right|\le D_K
+    \qquad\text{at all the sites}.
+  \end{equation}
+  Transform first to uniforms. The centred sum divided by
+  $1-t$ is a martingale on the first half by the conditional
+  uniform law of the remaining times. Its second moment
+  at $1/2$ is at most twenty. Use the second moment maximal
+  inequality, reverse the times for the other half and sum
+  the bounds over the sites.
+
+  Choose $\theta/6>2D_K+2K+1$ and require $R_K\ge2\theta$.
+  At $v$ only, use densities $1+\theta/r,1,1-\theta/r$ on
+  the three successive thirds. The other means follow their
+  chords. The mean at $v$ exceeds its chord on the middle
+  third by $L_v\theta/(3r)\ge\theta/6$. The excess everywhere
+  is at most $5\theta/3$. Thus~\eqref{E:mixture-empirical}
+  suffices. The change of density has second moment at most
+  \[
+    (1+2\theta^2/(3r^2))^{5r^2}\le e^{10\theta^2/3}
+  \]
+  since there are at most $5r^2$ jumps at $v$. Cauchy--Schwarz
+  gives a positive lower bound under the old law. This proves
+  Lemma~\ref{L:mixture-middle}.
+\end{proof}
+
+For example, take an anchor $z\le k$ with a footprint crossing
+the cut. Include the fixed departure payments in the scores.
+If a right departure beats all finite left ones at the end,
+use it as $v$ in Lemma~\ref{L:mixture-middle}. Throughout
+the middle third the departure colour is then right. At
+$z-4$ the colour is left, since every possible departure
+there lies on the left. Thus $z$ is vacant throughout this
+third. We must still justify the conditioning on the totals
+when we select a change by watching a winning path.
+
+\subsection{Moving several clock times together}\label{S:mixture-buffer}
+
+\begin{lemma}[The Brownian cost of four sites]\label{L:mixture-four-brownian}
+  For the zero mesh experiment in~\eqref{E:mixture-two-columns},
+  $0<\epsilon<1$ and $t\ge C_\epsilon$,
+  \begin{equation}\label{E:mixture-four-brownian}
+    J_n(1+J_n)\ge c_\epsilon\pi_*^4 t^{-\epsilon}n
+    \qquad(8\le n\le c t/(1+L_t)^2).
+  \end{equation}
+\end{lemma}
+
+The argument for two prices in Lemma~\ref{L:power-price-cost}
+uses time following a single arrival. In the first case of
+Section~\ref{S:mixture-four-gaps} a change needs time
+\emph{before} the arrival. The best path may have picked out
+a very short spacing. The idea is to keep just two entries
+of a small matrix unchanged as we move the clocks.
+
+\begin{proof}
+  Reflect to take $q\ge0$. Write
+  \[
+    \delta=\epsilon/12,\quad r=t^{-\delta/2},\quad
+    K=\lceil100/\delta\rceil,\quad L=(\log t)^4.
+  \]
+  Use the lengths $l_i=t^{-\delta}(100L)^i$, $0\le i\le K$.
+  Fix $j$ in the range of Lemma~\ref{L:mixture-tags} and
+  a price $b$. Write $X=F_t^q(0)$, $Y=F_t^q(j)$. Work
+  on a meeting by age $t/2$ with
+  \begin{equation}\label{E:mixture-margin}
+    0<Y+b-X<r .
+  \end{equation}
+  At a fixed price almost surely there is no tie between
+  different finite source prefixes at an arrival. Given the
+  clocks two distinct site paths from unlike sites differ
+  on an interval of positive length, hence their Gaussian
+  sums have a difference with a density. Finite search
+  suffices. Let $\tau$ be the first change on the left
+  path, at anchor $z$.
+
+  \paragraph*{Choosing a small interval.}
+  For $t$ large all $10Ll_i<r$. Impose the following tests,
+  with total failure probability $o(1)$ uniformly.
+  \begin{enumerate}
+    \item The path from zero stays within $C t$ by depth.
+      Exclude a spread within ten sites of zero by age $2r$.
+      Thus $\tau>2r$.
+    \item Within $R_0=1000(K+1)$ of every candidate anchor
+      any interval of duration $4r$ contains at most $K$
+      rings. Cover by a grid of intervals of twice that
+      length. There are $O_K(t^{2+\delta/2})$ tests and
+      each fails with probability $O_K(r^{K+1})$.
+    \item At each length $l=l_i$ use centres $c$ on the
+      grid of spacing $l/4$. About $[c-l,c+l]$ take a
+      buffer of length $Ll$ on each side. For every such
+      triple within the horizon, on each of the three
+      intervals of length $a$ require the oscillation at
+      each relevant site to be at most $C\sqrt{a\log t}$.
+      The Gaussian maximal inequality covers this polynomial
+      list.
+  \end{enumerate}
+  At least one of the disjoint sets of times
+  \[
+    l_i/2\le |u-\tau|\le4Ll_i
+  \]
+  contains no spread within $R_0$ of $z$. Choose the first
+  such index and the nearest grid centre to $\tau$. The
+  middle interval contains the change and both buffers
+  are silent there. Choose a finite integer interval $I$
+  containing all sites within $20(K+1)$ of $z$, with ends
+  at distance at most $R_0-10$. Keep each boundary at least
+  eight sites away from every anchor in the triple.
+  There are at most $K$ to avoid. Use a fixed choice.
+  No operation in the triple crosses either boundary.
+
+  Let $x$ be the site of the left path entering the first
+  buffer, $z_*$ its site leaving the last. At $x$ the left
+  prefix wins strictly and at $z_*$ the right wins strictly.
+  Let $y$ be the entrance used by the best right prefix to
+  $z_*$. All three sites lie in $I$, and $y\ne x$, since
+  the left prefix at $x$ could copy the entire continuation.
+
+  \paragraph*{Two entries of the matrix.}
+  Fix the discrete choices $z,i,c,I,x,y,z_*$. In $I$
+  retain the ordered list of marks and anchors on
+  $[c-l,c+l]$. Replace its $k$ times by ordered independent
+  uniforms there, and supply fresh Brownian motions on this
+  middle interval. Ask that all $k+1$ spacings including the
+  two end ones have length at least $c_K l$, and that all
+  \emph{total increments} over each spacing at every site
+  of $I$ have absolute value at most $C_K\sqrt l$. The
+  probability is at least $c_K$ since $1\le k\le K$ and
+  $|I|$ is bounded in terms of $K$. Leave the bridges on
+  the spacings untested.
+
+  Let $T_{ij}$ be the best transfer in the direction of the
+  search from $i$ to $j$ on the middle interval. Write $T'$
+  for the replacement. The finite entries are the same in
+  number and position by the order of the letters. Their
+  changes have magnitude at most $H=C_K\sqrt{l\log t}$
+  since every path takes one increment on each spacing.
+  Translate the total Brownian increments in the first
+  buffer at $i=x,y$ by
+  \begin{equation}\label{E:mixture-two-entries}
+    T_{i z_*}-T'_{i z_*}.
+  \end{equation}
+  In the last buffer leave the increment at $z_*$ unchanged.
+  Translate every other buffer total in $I$ by $-3H$.
+  Retain the conditional bridges.
+
+  Across all three intervals the two distinguished transfers
+  are unchanged. Every other finite transfer in $I$ has
+  decreased, since it pays at least one penalty and can
+  gain at most $H$ in the middle and $H$ on the other
+  buffer. All exterior transfers agree. Thus $X$ is unchanged
+  with the same entrance and exit. The old prefix and
+  suffix on that path can be kept. The right maximum cannot
+  increase and the two prefix maxima at $z_*$ are unchanged.
+  In particular the right one wins there. Following the
+  left suffix shows that~\eqref{E:mixture-margin} persists.
+  The first change now lies inside $[c-l,c+l]$. Indeed the
+  prefix colour cannot change in a silent buffer. The new
+  anchor is within $8K+8$ of $z$, by the old and new numbers
+  of operations from $x$. This leaves room for every test
+  within twenty sites of it.
+
+  \paragraph*{The law after the change.}
+  For each fixed choice of the discrete data, the measure of
+  the retained images is bounded by $C_K$ times the ordinary
+  law. Condition on the exterior, the ordered list and the
+  silence of the buffers, retaining their probabilities.
+  Before selection the two middle records have the same
+  conditional law. For fixed records the buffer translations
+  are constants. The absolute log density ratio for each
+  translated normal, on the old buffer test, is bounded by
+  \[
+    C_K\left(\frac{H\sqrt{Ll\log t}}{Ll}
+    +\frac{H^2}{Ll}\right)\le C'_K .
+  \]
+  We may keep any image event, use this density bound,
+  drop all old restrictions and integrate out the old middle
+  record. In particular ordinary null tie events have zero
+  image mass. In this calculation we fixed candidate sites
+  before testing that the maximizing paths use them.
+
+  For the sum over the choices, a retained image has a
+  unique first change at this price. At each of $K+1$
+  lengths there are at most ten candidate centres, as their
+  middle interval contains that change. There are at most
+  $C_K$ choices of the old anchor and hence of the remaining
+  discrete data. The ordered list is already in the image.
+  Thus the sum of image measures is still bounded by $C_K$
+  times ordinary law.
+
+  \paragraph*{The free bridges.}
+  For each fixed choice of data, condition now on the old
+  record, the fresh times and the fresh totals on all the
+  spacings. This determines~\eqref{E:mixture-two-entries},
+  all scores at the new clock times, the changed path and
+  its new first change. In the first case of
+  Section~\ref{S:mixture-four-gaps} use the preceding
+  spacing, in the other case the following one. Denote it
+  by $J$ so that $c_K l\le |J|\le2l$. In the first case
+  the winning right departure at the ring beats all the
+  finite left departures there. Use them as opponents in
+  Lemma~\ref{L:mixture-middle}. Its hypotheses hold on $J$
+  after increasing the parameter by a function of $K$.
+  The paths inside the spacing still have independent
+  conditional bridges.
+
+  With probability at least $c'_K$ the required crossing
+  anchor is vacant throughout the middle third. In both
+  cases we can impose oscillations at most $C'_K\sqrt l$
+  on $J$ at all the sites. Include these tests before
+  dropping the old restrictions in the density calculation.
+  Thus if the original event, including the meeting,
+  \eqref{E:mixture-margin} and regularity, had probability
+  $p$, ordinary records admitting this construction and
+  satisfying~\eqref{E:mixture-margin} have probability
+  at least $c_K p$.
+
+  \paragraph*{Crossing and earning.}
+  On such a record choose one qualifying interval. Divide
+  the middle third of $J$ into nine equal pieces and
+  require the four steps of Section~\ref{S:mixture-four-gaps}
+  on pieces $2,4,6,8$. Given the record the probability is
+  at least $c_K\pi_*^4 l^4$. A required anchor stays vacant
+  on its piece even if the index of the stream filling it
+  varies. Other extra arrivals allow stays. For a crossing
+  before the change the final shifted site is vacant on the
+  last third of $J$. For a crossing after the change the
+  initial site is vacant on the first third.
+
+  Given also the spare arrival times, the sum of the fresh
+  Brownian increments on this route is centred Gaussian of
+  variance between $c_K l$ and $C_K l$ because of that full
+  third. The ordinary increments on the new route and on
+  the old stay are bounded in total by $C_K\sqrt l$. Thus
+  with probability at least $c_K$ the gain over the old
+  stay is at least $2\sqrt l$. We gain $4q\ge0$ at the
+  endpoint. Since $\sqrt l\ge r$, the priced maximum
+  increases by at least $r$.
+
+  \paragraph*{Summing the prices.}
+  Take $R=2+8J_n$ and $1\le j<n$ congruent to $n$ modulo
+  four. As in the physical comparison, $J_j\le J_n$.
+  Therefore $\mathbb P(|X-Y|>R-r)\le1/8$. The integral
+  of the original event probability over $[-R,R]$ is at
+  least $r/2$, since each regular record meeting by $t/2$
+  with $|X-Y|\le R-r$ supplies an interval of length $r$.
+  Use the image comparison at each deterministic price.
+  Since $l\ge t^{-\delta}$ and the gain is nonnegative
+  everywhere under the coupling,
+  \[
+    \int_{-R}^R (U_{j+4}-U_j)(b)\,db
+    \ge c_K\pi_*^4 r^2 t^{-4\delta}
+    \ge c_\epsilon\pi_*^4 t^{-\epsilon}.
+  \]
+  The sum over the progression is at most $2R J_n$ by
+  telescoping. This proves Lemma~\ref{L:mixture-four-brownian}.
+\end{proof}

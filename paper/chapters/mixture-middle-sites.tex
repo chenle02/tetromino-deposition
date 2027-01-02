@@ -1,0 +1,267 @@
+\subsection{When both ends carry prices}\label{S:mixture-midpoints}
+
+For joint offers we cannot simply continue with an extreme
+winner after a meeting. We might return to the wrong end
+and lose the offer. Instead we shall find a bounded list
+of intervals containing all possible middle sites. How
+short can we make these intervals? The key is that we can
+specify their \emph{number} before deciding their length.
+
+Here we follow the pair argument of the Stephens
+draft~\cite[Sections~23 and~24]{ballistic-kpz:26:draft}
+and Armstrong~\cite[Section~21]{armstrong:26:fluctuations}.
+Take the moving frame of Section~\ref{S:mixture-letters}
+and any centre. Consider paths with both ends within
+$K W_t$ of the centre and cost at most $\eta B_t$ above
+the least for their own ends. Between the ends the paths
+may go anywhere. Let $Y_t(K,\eta)$ be the set of sites
+they occupy at time $t/2$.
+
+\begin{lemma}\label{L:mixture-midpoints}
+  Fix $K\ge1$ and $\delta>0$.
+  \begin{enumerate}
+    \item There is an integer $M$ such that for any $a>0$,
+      all sufficiently small $\eta>0$ and all sufficiently
+      large $t$, with probability at least $1-\delta$,
+      $M$ intervals of length $a W_t$ cover $Y_t(K,\eta)$.
+    \item In two independent copies the probability of
+      finding sites of these two sets within $a W_t$ of
+      each other is below $\delta$ for $a$ small, then
+      $\eta$ small and $t$ large.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Use $\eta\le1$. By Proposition~\ref{P:mixture-prices}
+  and Lemma~\ref{L:mixture-tether}, all these paths stay
+  within $D_0 W_t$ and have cost at most $D_0 B_t$ on each
+  of the bands
+  \[
+    [t/8,t/4],\qquad [3t/4,7t/8]
+  \]
+  except at arbitrarily small probability for $D_0$ large.
+  For the cost bound on the bands use the lower bounds
+  on the two complementary pieces.
+
+  \paragraph*{Two lists of weights.}
+  In each band use the resulting finite graph inside the
+  window. Include ordinary sites and the common vertices
+  of the individual decisions. Give nonnegative weights
+  to the vertices, of sum at least one along every crossing
+  of the band costing at most $D_0 B_t$. Minimize the total
+  weight. This is the construction of Lemma~\ref{L:tt-cover}.
+  We verify how the common vertices enter it.
+
+  If the minimum is at least an integer $k$, the convex
+  hull of the eligible incidence vectors contains a vector
+  with each coordinate at most $1/k$. Otherwise separate
+  from the downward closed box with that upper bound.
+  The separating functional is nonnegative, and normalizing
+  by its minimum on the hull gives a weight of total mass
+  less than $k$. Thus multiplying the convex combination
+  by $k$ gives a flow of value $k$ and cost at most
+  $kD_0 B_t$. Use unit capacity on the edge splitting
+  each vertex and capacity $k$ elsewhere, with a common
+  source and sink. Use charge for elapsed time and the
+  negatives of the individual payments of~\eqref{E:mixture-entry-exit}
+  on their own edges.
+
+  At each vertex incident to a fractional edge there must
+  be another such edge by integer divergence. Along an
+  undirected cycle of fractional edges choose the direction
+  of circulation of nonpositive cost change. Stop with the
+  first newly integral edge. The capacities remain respected.
+  Repeating this and decomposing the resulting integral flow
+  in layer order gives $k$ disjoint crossings. Only the
+  capacities and the flow values had to be integral. The
+  edge costs may be real.
+
+  With arbitrarily high probability all crossing costs
+  are at least $-R B_t$ for $R$ large by
+  \eqref{E:mixture-frame-free} on boundedly many bins.
+  Then at least $\lceil k/2\rceil$ of these disjoint
+  crossings cost at most $(2D_0+R) B_t$. A single such
+  test has probability at most $1-p$ by the loss of
+  Proposition~\ref{P:mixture-force} at $t/8$, with constants
+  enlarged by~\eqref{E:mixture-frame-powers}. Use the
+  separation rule of Section~\ref{S:mixture-letters}.
+  The common vertex prevents two paths from using the
+  same bit. Allow a unit of slack in the mesh limit,
+  enlarging the loss threshold accordingly. Thus the
+  probability of total weight at least $k$ is at most
+  \[
+    \mathbb P\{\text{a cost below }-R B_t\}
+    +(1-p)^{\lceil k/2\rceil}.
+  \]
+  Choose $R$ first and $k$ second. In each finite graph
+  a minimizing list can be chosen measurably by enumerating
+  the finitely many basic feasible solutions after bounding
+  each weight by one. On an event of sufficiently high
+  probability the two lists have product mass at most
+  a fixed $M_0$. Both lists are known outside the middle
+  third.
+
+  \paragraph*{Prices on the middle third.}
+  Condition on this temporal exterior. For each pair of
+  weighted vertices give the sites on the two faces of the
+  middle third the best total outer score from the first
+  vertex to the entering face and from the leaving face to
+  the second vertex. Use face sites in the window and omit
+  impossible pairs. At a common vertex allow all its exits
+  with their exit payments when starting there. On ending
+  there retain the entry payment only. Any better connection
+  between the two vertices would improve the original path
+  by the same amount. Thus a path counted by $Y_t(K,\eta)$
+  through both vertices has central slack at most $\eta B_t$.
+
+  Use the second part of Proposition~\ref{P:mixture-narrow}
+  on this third. Choose its integer ratio large, then
+  $\eta$ small with $B_t/B_{t/3}\le\sqrt3$. The probability
+  that a given pair permits midpoint diameter above $aW_t/3$
+  is below $\delta/(8M_0)$ for large $t$. By conditional
+  expectation and Markov the bad product mass on the mass
+  bound is less than $1/2$ except with probability $\delta/4$.
+  Each site of a maximal set of middle sites separated by
+  more than $aW_t/3$ collects at least $1/2$ of good product
+  mass from its path, since each band contributes at least
+  one before excluding bad pairs. No good pair is counted
+  twice. This proves the cover with $\lceil2M_0\rceil$
+  intervals after allowing for the earlier exceptions.
+
+  \paragraph*{Two independent records.}
+  For a given interval of length $3aW_t$ average integer
+  translations by $j=0,\ldots,\lfloor W_t\rfloor$. The
+  translated midpoint set is contained in the problem for
+  $K+1$ on the translated clocks. By translation invariance
+  the hitting probability is at most the enlarged cover's
+  failure probability plus $C M'(a+1/W_t)$ for cover size
+  $M'$. Indeed each covering interval in one record meets
+  at most $4aW_t+2$ translated intervals. Choose the first
+  cover size and the second with error divided by the first
+  size, then $a,\eta$ and finally $t$. Condition on the
+  first record, taking intervals greedily from the least
+  site still uncovered. Apply the hitting estimate to
+  each enlarged interval. This proves
+  Lemma~\ref{L:mixture-midpoints}.
+\end{proof}
+
+\begin{lemma}\label{L:mixture-close-disjoint}
+  For $K\ge1$ fixed the probability of two disjoint paths
+  of duration $t$ from within $K W_t$ of the centre, each
+  of cost at most $K B_t$, staying within $a W_t$ of each
+  other throughout, tends to zero as first $t\to\infty$
+  in upper limit and then $a\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+  As in Lemma~\ref{L:tt-close}, separate the occupied
+  certificates indexed by the two paths in a finite mesh.
+  Keep the positions on both sides of each jump. Adding a
+  forced stay preserves these positions and can only reduce
+  the cost. It may create a meeting at the common vertex,
+  so impose disjointness only on the original paths. Pass
+  to the limit and exhaust by depth, allowing a larger fixed
+  $K$. It suffices to bound the event on independent records
+  with disjointness dropped.
+
+  Use $m$ panels of length $l=t/m$. Replace the pieces
+  at their own ends by optimizers. For either path, the
+  sum of the amounts saved is at most $(K+m^{1/4})B_t$
+  outside a probability tending to zero with $m$, by
+  \eqref{E:mixture-frame-free} on its possible starting bins.
+  By~\eqref{E:mixture-panels} with $Y=m$, summed movement
+  at the panel cuts of the first path is at most $C_K mW_l$
+  except with probability $Ce^{-cm}$, allowing for
+  $O_K(m)$ initial bins. There are at most $e^{C_K'm}$
+  records of its bins. On at least half the panels both
+  slacks are at most $C_K m^{-1/4} B_l$ and the bin shift
+  is bounded by $C_K$, since $B_t/B_l\le\sqrt m$.
+
+  For $a\le m^{-2}$ the cut positions of the second path
+  are within $W_l/m$ of those of the first. The same holds
+  at the midpoints. Thus on the selected panels all ends
+  lie within a fixed multiple of $W_l$ about a centre
+  specified by the first record. Fix $p$ so small that
+  $2e^{C_K'}\sqrt p<1$. By Lemma~\ref{L:mixture-midpoints}
+  take $m$ large and then $t$ large for midpoint probability
+  below $p$. For each fixed record and subset of panels the
+  tests are independent. The sum is at most
+  $(2e^{C_K'}\sqrt p)^m$. This proves
+  Lemma~\ref{L:mixture-close-disjoint}.
+\end{proof}
+
+\begin{proposition}[Meetings in a cylinder]\label{P:mixture-cylinder}
+  Fix $0<d_0<D$, $0<\beta<1$ and $a_0,\delta>0$. Use
+  a cylinder of duration $t$ and radius $DW_t$ with
+  arbitrary deterministic joint offers on its face pairs.
+  Use paths confined to it with all supporting clocks, or
+  use its anchors alone with exterior arrivals deleted.
+  There is $\epsilon>0$ such that for large $t$, except
+  with probability $\delta$, the contenders at tolerance
+  $\epsilon B_t$ staying within $(D-d_0)W_t$ have diameter
+  at most $a_0 W_t$ on every layer and any two meet in
+  every interval of length $\beta t$. This holds also
+  conditional on independent data specifying the offers.
+\end{proposition}
+
+\begin{proof}
+  Complete the clocks independently outside. As in
+  Proposition~\ref{P:tt-inside} divide time into $k$ equal
+  pieces of length $l=t/k$. We check the price of an exit
+  with the actual sign of the displacement.
+
+  On one piece with two inner ends and displacement $z$,
+  leaving radius $(D-d_0/2)W_t$ requires total absolute
+  displacement to and from the exit at least
+  $|z|+d_0 W_t-O(1)$. Retain the legs with the sign of $z$,
+  choosing either sign at zero. Together their magnitude
+  is at least $|z|+d_0 W_t/3$. Apply
+  Proposition~\ref{P:mixture-prices} over the whole duration
+  with small relative tolerance. Both lower tests have
+  an inner end. Their additive errors are $O(B_t)$
+  independently of $k$, by the lower power. A single
+  supporting price on the retained legs gives a lower
+  shape bound
+  \[
+    \Phi(l,\operatorname{sgn}_*(z)(|z|+d_0 W_t/3)).
+  \]
+  Here $\operatorname{sgn}_*$ is the sign just chosen.
+  The other legs have nonnegative shape cost and we may
+  add their durations at zero displacement. The ratio
+  of $\Phi(l,z)$ to this bound is at most
+  \[
+    (2D+1)/(2D+1+d_0/3)
+  \]
+  by convexity on that ray. The larger shape cost in units
+  $B_t$ grows at least as $c_{d_0}k^{\alpha_0}$ by
+  \eqref{E:mixture-shrink}, for fixed large $k$ and then
+  large $t$. Choose tolerance, then tail parameter, then
+  $k$ with $2/k<\beta$, then $t$ large enough for the cone.
+  With failure at most $\delta/4$ on all pieces together,
+  each inner pair thus has an unrestricted optimizer
+  staying inside the intermediate radius. It sees no
+  exterior anchors.
+
+  Condition only on the temporal exterior of each piece
+  and on any independent data. Price its inner faces by
+  the best sum of the original offer and the two outer
+  scores for the same offered pair in the specified problem.
+  On the confinement event the unrestricted priced
+  maximum on the piece cannot exceed the original maximum.
+  The contenders under consideration therefore have
+  slack at most $\epsilon B_t$ on the piece. For
+  $\epsilon\le1$ their starting radius and cost are at most
+  $K W_l,K B_l$, with a further failure at most $\delta/4$,
+  by the simultaneous joins at fixed $k$ and comparison at
+  their own ends.
+
+  Take a closeness threshold $a\le a_0$ in
+  Lemma~\ref{L:mixture-close-disjoint} at error $\delta/(4k)$.
+  Take the fixed ratio $N$ in Proposition~\ref{P:mixture-narrow}
+  for diameter $aW_l$ at the same error. Choose
+  $\epsilon\le\min(1,1/\sqrt{kN})$. Both tests are under the
+  completed law, without conditioning on confinement. The
+  remaining exceptions sum to at most $\delta/2$. Every
+  retained pair meets in each piece. This proves
+  Proposition~\ref{P:mixture-cylinder}.
+\end{proof}

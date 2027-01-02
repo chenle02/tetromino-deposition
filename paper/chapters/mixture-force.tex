@@ -1,0 +1,244 @@
+\subsection{Bringing a gain back to the centre}\label{S:mixture-gain}
+
+We first record two ways of keeping a path within reach.
+All distances in the next two estimates are in the moving
+frame.
+
+\begin{lemma}\label{L:mixture-tether}
+  Fix a time interval of length $t$ and a centre. For a
+  path in this interval with one end within $D W_t$ of the
+  centre let $V$ be its largest distance from the centre,
+  divided by $W_t$. Except with probability $Ce^{-Y}$,
+  simultaneously for all these paths and all $D\ge1$,
+  \begin{equation}\label{E:mixture-tether}
+    V\le C\{D+Y^m+C(\pi)_+/B_t\}.
+  \end{equation}
+  Also, in $n$ successive panels of length $s\ge t_0$, for
+  paths starting at the common first age in any one given bin
+  of width $W_s$, except with probability $Ce^{-Y}$,
+  \begin{equation}\label{E:mixture-panels}
+    \sum_{j=1}^n |Z_j|/(4W_s)-C(\pi)/B_s\le C(n+Y)
+  \end{equation}
+  where $Z_j$ is the displacement in panel $j$.
+\end{lemma}
+
+\begin{proof}
+  Split at a furthest visit. The lower cost bounds of
+  Proposition~\ref{P:mixture-prices} on the two portions
+  have total additive allowance at most
+  $C B_t(Y+\log(2+V))^m$, since the positive lower power
+  in~\eqref{E:mixture-frame-powers} absorbs the duration
+  logarithm. The piece from the prescribed end has
+  $\Phi$ at least $c B_t(V-D)$ if $V>D+1$, by
+  \eqref{E:mixture-dual-growth} at duration $t$. The
+  logarithm is absorbed on taking $V$ large. Short
+  horizons follow from Lemma~\ref{L:mixture-short} on
+  successive bins with a logarithmic allowance.
+
+  For~\eqref{E:mixture-panels} record just the bins of
+  the successive positions. For each prescribed record,
+  the bounds on $R/B_s+|Z|/(2W_s)$ from
+  \eqref{E:mixture-frame-free} have independent exponentially
+  bounded upper tails in the different panels. A change of
+  bin by $j$ costs at least $(|j|-1)_+/4$ out of the
+  penalty we can spare. At a fixed small exponential
+  parameter $\theta$, summing over records therefore
+  adds at most a factor
+  \[
+    \left(\sum_{j\in\Z}e^{-\theta(|j|-1)_+/4}\right)^n
+  \]
+  to the moment estimate. Exponential Markov proves
+  Lemma~\ref{L:mixture-tether}.
+\end{proof}
+
+\begin{lemma}\label{L:mixture-central}
+  For every fixed $H>0$ there is $p_H>0$ such that
+  for all sufficiently large $t$, from zero backwards
+  to the nearest integer to $dt$, the probability of a
+  path with cost at most $-HB_t$ is at least $p_H$.
+\end{lemma}
+
+\begin{proof}
+  Suppose the assertion fails. Take a sequence of laws,
+  slopes and times $t_i$ with these probabilities at most
+  $e^{-i^2}$ and $s=t_i/i\to\infty$. All the scales in
+  a comparison at $i$ refer to its one law and slope.
+  We proceed in three steps. A gain between prescribed
+  sites would suffice. Its absence would give two bins
+  that can be joined at arbitrarily small cost. Repeating
+  the test for these two bins contradicts a shortfall.
+
+  \paragraph*{The price of coming back.}
+  For $0<c_0<K$ fixed and each $\eta>0$ we claim that
+  the probability of a path of cost at most $-\eta B_s$
+  between a prescribed pair of sites at duration
+  $l\in[c_0s,Ks]$ tends to zero uniformly. Otherwise, on
+  a subsequence, let the probability be at least $p>0$.
+  By~\eqref{E:mixture-frame-free}, the displacement has
+  magnitude at most $D W_s$ for some fixed $D$.
+
+  We slow the return by a factor of order $A$. Its cost
+  per repetition is at most $C A^{-\alpha_0}B_s$, while
+  each repetition still saves at least $\eta B_s$.
+  Choose a large fixed $A>2K+2$. Repeat the connection by
+  translation on $n=\lfloor i/A\rfloor$ independent slabs.
+  The remaining time $T$ lies between $Ans/2$ and $2Ans$.
+  We have to pay for a displacement of at most $(D+1)nW_s$.
+  Choose $r\ge s$ with $u_r=u_s/A$ and put $M=T/r$. Then
+  \[
+    A\le r/s\le C A^{1/(1-2\beta_0)},\qquad
+    (D+1)nW_s\le 2(D+1)M W_r .
+  \]
+  In particular $M\to\infty$ at fixed $A$. The prescribed
+  velocity in the moving frame is at most $2(D+1)u_r$ in
+  magnitude. By~\eqref{E:mixture-local-scales} and
+  Proposition~\ref{P:mixture-prices}, with probability
+  at least $1/2$ the return piece costs at most
+  \[
+    C_D M B_r+C B_T\le C_D' M B_r,\qquad
+    M B_r=\frac{T u_r}{B_r}
+    \le 2 n B_s\,\frac{B_s}{B_r}\le C n B_s A^{-\alpha_0}.
+  \]
+  Centre the estimate at the starting end of this last
+  piece. The constants are independent of $A$. First take
+  $A$ to make the cost at most $\eta nB_s/2$, then $i$
+  large so that the remaining gain exceeds $H B_{t_i}$.
+  The probability $p^n/2>e^{-i^2}$ is a contradiction.
+
+  The same exclusion holds simultaneously for paths
+  in a fixed box in units $s,W_s$, with arbitrary durations
+  inside it. Indeed first choose a high probability parameter
+  $Y$. For durations at most $\tau s$, the lower cost estimate
+  permits gains, in units $B_s$, of at most
+  \[
+    C\sup_{0<x\le\tau}x^{\alpha_0}
+    (Y+\log(2/x))^k+o(1).
+  \]
+  For longer intervals round the two times outwards to
+  grid times with extensions in $[\tau s,2\tau s]$. Round
+  positions in the moving frame at spacing $W_{\tau s}$,
+  taking the nearest site. By Lemma~\ref{L:mixture-window-join}
+  on the resulting polynomial number of boxes in $1/\tau$,
+  the extensions together cost at most
+  $C B_{\tau s}(Y+\log(2/\tau))^k$ except at probability
+  $Ce^{-Y}$. Use extra fresh slabs at the boundaries.
+  Take $\tau$ small after $Y$ so that these errors are
+  less than $\eta B_s/2$. Only boundedly many fixed ends
+  remain, to which the exclusion applies. Now let $Y$
+  increase.
+
+  \paragraph*{Two bins.}
+  We choose $\epsilon,\rho$ first, then $\delta$, which fixes
+  $p_\delta$ below. Next come $k$, then $\eta$, then $N$,
+  and only then $i$.
+  Take $N$ panels of length $s$. With probability at
+  least $1/2$, for $i$ large at fixed $N$, a free winner
+  from zero has cost at most $C N^{\beta_0}B_s$, summed
+  absolute panel displacement at most $CNW_s$ and no
+  portion of cost less than $-\eta B_s/10$. Indeed apply
+  \eqref{E:mixture-frame-free} and~\eqref{E:mixture-panels},
+  then~\eqref{E:mixture-tether} to fix a box before using
+  the simultaneous exclusion. For $0<\eta\le1$ and
+  $N$ sufficiently large in terms of $\eta$ its panel
+  barriers then satisfy
+  \[
+    \sum_{j=1}^N b(\pi_j)
+    \le (C N^{\beta_0}+N\eta/5)B_s\le N\eta B_s/4 .
+  \]
+  This follows by removing the two complementary pieces
+  in each panel. At least half the panels have both
+  barrier at most $\eta B_s$ and endpoint displacement
+  at most $C'W_s$.
+
+  Fix $0<\delta<1/4$. Use bins of $\lfloor\delta^2 W_s\rfloor$
+  sites at the panel cuts. Their indices have total
+  variation at most $C_\delta N$, so there are at most
+  $e^{C_\delta' N}$ records, by summing the exponential
+  of minus that variation. Let $p'$ be the largest
+  probability for a pair of such close bins in the
+  records to admit a crossing of barrier at most $\eta B_s$.
+  For a fixed record and choice of good panels the tests
+  use independent slabs. Therefore
+  \[
+    1/2\le e^{C_\delta' N}2^N(p')^{N/2}.
+  \]
+  Translate a successful choice of bins. By
+  \eqref{E:mixture-tether} we can confine the path to
+  a fixed enlargement about the first bin, retaining
+  a lower bound $p_\delta>0$ independent of $\eta$ and $N$.
+
+  \paragraph*{Back to one free end.}
+  Start with a short slab of duration $\delta s$ from
+  zero and place the first bin of this pair at its far
+  end, centred within one site of $d\delta s$. Translate
+  the second bin with it. In moving indices this can
+  change the centre by at most two extra sites. For
+  given small $\epsilon,\rho>0$ make $\delta$ so small
+  that with failure at most $\rho/2$ every site of the
+  first bin is reached at cost at most $\epsilon B_s/2$.
+  Use Lemma~\ref{L:mixture-window-join} at a fixed high
+  parameter, $W_{\delta s}\ge\delta W_s$ and the lower
+  power in~\eqref{E:mixture-frame-powers}. Next choose
+  $k$ with $(1-p_\delta)^k<\rho/4$, then $\eta$ such that
+  $C_k\eta<\epsilon/2$. Lemma~\ref{L:mixture-repeat}
+  on the next slab gives, for large $i$, a free path of
+  duration $(1+\delta)s$ with cost at most $\epsilon B_s$
+  except with probability $\rho$. Taking $\epsilon,\rho$
+  small contradicts the first assertion of
+  Lemma~\ref{L:mixture-longer} at this duration. This proves Lemma~\ref{L:mixture-central}.
+\end{proof}
+
+For the two changes we follow the argument of the Stephens
+draft~\cite[Section~19, forcing a local gain or loss]{ballistic-kpz:26:draft}.
+It uses the middle half to make the gain and divides the
+whole interval into panels to make the loss.
+
+\begin{proposition}[Two changes in score]\label{P:mixture-force}
+  Fix $A,H>0$. For large $t$ use the interval of radius
+  $A W_t$ about a prescribed centre in the moving frame.
+  Each of the following events has probability bounded
+  away from zero.
+  \begin{enumerate}
+    \item Every pair of ends in this interval can be
+      joined in duration $t$ at cost at most $-H B_t$,
+      keeping all sites within $D W_t$ of the centre,
+      for a fixed $D>A$.
+    \item Every path from the interval in duration $t$
+      has cost greater than $H B_t$, with free end and
+      unrestricted motion.
+  \end{enumerate}
+  The gain is increasing, determined by the clocks in
+  the enlarged interval with its supporting anchors.
+  The loss is decreasing.
+\end{proposition}
+
+\begin{proof}
+  As in Proposition~\ref{P:tt-force}, on the first and
+  last quarters join to and from one common passage in
+  the middle half. Take its start to be the nearest site
+  to the moving centre there, and its displacement to be
+  the nearest integer to $dt/2$ in physical coordinates.
+  Allow costs $C_A B_t$ on each quarter by
+  Lemma~\ref{L:mixture-window-join}. By independence we
+  may impose the gain $(H+2C_A)B_t$ on the middle half
+  using Lemma~\ref{L:mixture-central} and
+  \eqref{E:mixture-frame-powers}. Apply
+  \eqref{E:mixture-tether} at high probability to the
+  resulting paths. This proves the first assertion.
+
+  Take $m$ fixed so that $\delta\sqrt m>H$ for the
+  constant in~\eqref{E:mixture-shortfall}. With probability
+  at least $1/2$ no path of cost at most $H B_t$ from
+  the interval leaves a fixed enlargement, by
+  \eqref{E:mixture-tether}. This event is decreasing
+  under insertion. On $m$ successive panels require
+  \eqref{E:mixture-shortfall} throughout the enlargement.
+  Its width in units $W_{t/m}$ is bounded. By association
+  these decreasing events have joint probability bounded
+  below. A path of cost at most $H B_t$ would now cost
+  at least $\delta m B_{t/m}\ge\delta\sqrt m B_t$.
+  Staying through insertions also proves the monotonicity
+  for the gain. We use only the confined gain as a test on
+  the clocks inside a box. This proves
+  Proposition~\ref{P:mixture-force}.
+\end{proof}

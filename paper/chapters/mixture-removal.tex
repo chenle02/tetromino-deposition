@@ -1,0 +1,304 @@
+\section{What can one missing arrival cost?}\label{S:mixture-removal}
+
+A cell can stick to the side of a high column. Erasing it
+can make the height at its own site fall by an arbitrarily
+large amount. Even the connection between two specified
+sites can disappear. We need a bound that lets us add such
+losses over the arrivals on a winning path.
+
+Use the experiments of Section~\ref{S:mixture-both-paths}.
+For a point $e$ of the record $\xi$ write
+\[
+  L_e=F(\xi)-F(\xi-\delta_e),\qquad
+  D_eF=F(\xi+\delta_e)-F(\xi).
+\]
+In either difference keep the centring unchanged. Every
+old path remains available, possibly with an extra stay
+of positive payment. Thus both differences are nonnegative.
+
+\begin{lemma}\label{L:mixture-removal}
+  For $T\ge1$ and each $r>0$ in physical time, or $r\ge2$
+  on the interaction clock,
+  \begin{equation}\label{E:mixture-removal}
+    \E\sum_{e\in\xi} L_e^r
+    =\int\E(D_eF)^r\,d\tau_0(e)\le C_r T .
+  \end{equation}
+  Include also $F^\circ$ on the interaction clock. The same
+  bound holds for a single prescribed pair in
+  \eqref{E:mixture-offers} with offer zero, any output $y$
+  and $|(x-y)/T-d|\le\beta$ for a sufficiently small fixed
+  $\beta>0$. The constants are uniform on the compact set of
+  Section~\ref{S:mixture-both-paths}, for fixed $K,b_0$.
+\end{lemma}
+
+In particular this gives the integral bound in
+Lemma~\ref{L:mixture-plant}. The last assertion allows a
+displacement from $dT$ of order $T$, even though the offers
+in~\eqref{E:mixture-offers} require one competitive pair
+within order $T^{2/3}$.
+
+\begin{proof}
+  The identity is Mecke's formula, in the form
+  of Last and Penrose~\cite[arXiv version, (2.11)]{last.penrose:11:poisson}.
+  We prove the inequality by finding two sites on a winner
+  between which it is possible to go round the missing
+  arrival. We look first on long intervals and stop at the
+  last successful length. The stopping rule matters because
+  the path itself can pick out the worst intervals.
+
+  \paragraph*{The additive arrivals on the interaction clock.}
+  A positive loss requires use on every winner, and deleting
+  an additive arrival costs at most $4h$. Let $N_v$ count
+  the largest number of these arrivals used by a path into
+  the allowed window of outputs. Given the spreads a fixed
+  itinerary has Poisson count of mean $(1-h^2)T/h^2$.
+  Its exponential moment at $h^2$ is at most $e^{2T}$.
+  Sum over itineraries and average by the path count
+  preceding~\eqref{E:mixture-short-price}. The polynomial
+  number of outputs is absorbed in $CT$. Thus
+  \begin{equation}\label{E:mixture-extra-stream}
+    \mathbb P\{h^2 N_v>CT+z\}\le C e^{-z},\qquad z\ge0 .
+  \end{equation}
+  This proves the additive bound for $r\ge2$ and controls
+  the sum of squared additive losses in every fixed norm by
+  $C_r T$. Absolute first powers along one stay could already
+  have mean of order $T/h$.
+
+  \paragraph*{Three tests for the counted arrivals.}
+  Call an error small at length $l\ge1$ if its probability
+  is at most $C_j l^{-j}$ for every fixed $j\ge1$. Work on
+  a deterministic interval of duration $l$. Write $Q_l$ for
+  its payments including any additive centring. Choose a spatial block $[ml,(m+1)l)$ of
+  outputs, $m\in\Z$. The following tests hold together with
+  small error for large $l$.
+  \begin{enumerate}
+    \item Every path into the block has at most $C_0 l$
+      decisions and absolute score at most $C_0 l$.
+    \item For every output $y$ in the block and every
+      $x$ such that $|(x-y)/l-d|\le2\beta$, there is a
+      path of score at least $-C_0l$ from $x$ to $y$
+      before and after any single counted deletion.
+    \item Every maximizing path between these sites, with
+      midpoint $z$ before any deletion, satisfies
+      \begin{equation}\label{E:mixture-middle}
+        \left|z-\frac{x+y}{2}\right|\le C l^{11/12}.
+      \end{equation}
+  \end{enumerate}
+
+  For the first test use Lemma~\ref{L:mixture-short}.
+  For the other two we follow the subdivision by direction
+  in \emph{Ballistic deposition and the directed landscape}%
+  ~\cite[Section~4]{ballistic-landscape:26:draft}. Enlarge
+  the compact set slightly in slope. Proposition~\ref{P:mixture-curvature}
+  gives uniform bounds above and below by positive constants
+  for $g''$. Take $\beta$ such that $[d-3\beta,d+3\beta]$
+  lies in the image under $g'$ of that enlarged slope interval.
+  For any one of the $O(l^2)$ pairs choose $q$ with
+  $g'(q)=(x-y)/l$.
+
+  Use~\eqref{E:mixture-moving-costs} at $q$ with the centre
+  at the output in these new moving coordinates. With
+  $Y$ a sufficiently large multiple of $\log l$, the total
+  cost in these coordinates is at most $C B_l(1+\log l)^C$.
+  This gives the second score test before deletion since
+  the changes of price and centring cost at most $Cl$.
+  For a midpoint $z$ each half has displacement of magnitude
+  $|z-(x+y)/2|$. In each logarithm we can use the known
+  outer end. The lower cost on both halves forces
+  \[
+    \min\big\{|z-(x+y)/2|^2/l,|z-(x+y)/2|\big\}
+    \le C B_l(1+\log l)^C .
+  \]
+  In particular~\eqref{E:mixture-middle} holds. All powers
+  in the failure probability concern the same tests since
+  the extra logarithms fit the displayed allowances for
+  sufficiently large $l$.
+
+  For a deletion inside the deterministic enlargement by
+  $4C_0l+4$ of the spatial block, Mecke's formula gives
+  \[
+    \E\#\{\text{deletions spoiling the score test}\}
+    \le C l^2 C_j l^{-j}.
+  \]
+  Indeed after removal the integral tests the original law
+  and integrates only a rate-one stream. Outside this box
+  no deletion can spoil the test on the first event.
+  Sum over the pairs. All three tests use only the given
+  time interval.
+
+  \paragraph*{Starting and stopping.}
+  Translate a single prescribed output to zero. Let $N_*$
+  be the largest decision depth into the output window.
+  With a fixed large $C_1$ we have
+  \[
+    \mathbb P\{N_*>C_1T\}\le Ce^{-cT},\qquad
+    \|N_*\|_k\le C_k T\quad(k\ge1).
+  \]
+  On the offers the selected pair has
+  $|(x-y)/T-d|\le\beta$ with small error by
+  Lemma~\ref{L:mixture-offer-range}. This applies also
+  to the height observations as explained there. For the
+  separate prescribed pair the condition holds by hypothesis.
+  If the cutoff attains the maximum all losses vanish.
+
+  Bisect from length $T$ until the lengths are in
+  $[l_0,2l_0)$. On each interval make the tests in the
+  block of the later site of one fixed winning path.
+  By substitution it maximizes between the two sites on
+  that interval. If the parent passes the tests, the
+  velocity of a child differs from that of the parent
+  by at most $2C l^{-1/12}$ for parent length $l$.
+  Increase $l_0$ so the sum of these bounds along a chain
+  is less than $\beta$. The three tests therefore apply
+  down to and including the first interval on each chain
+  that fails. If this is a proper subinterval, we make
+  the detour in its parent. The parent passed and is only
+  twice as long.
+
+  \paragraph*{Counting without knowing the path.}
+  For the related question of weights collected on connected
+  lattice sets see Martin~\cite[Theorem~2.3]{martin:02:linear}
+  as cited by Ahlberg, Deijfen and Sfragara
+  (\href{https://arxiv.org/abs/2302.11379v2}{before (1.2)})
+  and the account of Baslingker, Spivak and
+  Vir\'ag~\cite[Introduction, the bound of Martin]{baslingker.spivak.ea:26:sharp}.
+  Here we can count using only independence in time.
+
+  At length $l$ let $m=T/l$. Bound by $\pi_l$ the
+  probability of failure on one specified interval and
+  one specified block. Read the list of spatial block
+  numbers backwards in time. On $N_*\le C_1T$ their total
+  variation, including the displacement from block zero
+  to the first one, is at most $C_2m$. Indeed the total
+  absolute distance moved is at most $4C_1 T$, the output
+  is within $K W_T$ of zero and each rounding costs at
+  most one. The same bound holds for any sublist.
+
+  To have at least $k$ failures somewhere along such a list,
+  specify their $k$ time intervals and the signed displacements
+  between the corresponding blocks, starting from block zero.
+  Once the intervals are chosen the sublist is determined
+  by $k$ signed integers whose absolute values sum to at
+  most $C_2m$. The number of choices is at most
+  \[
+    \binom{m}{k}2^k\binom{\lfloor C_2m\rfloor+k}{k}
+    \le (Cm/k)^{2k}.
+  \]
+  Each costs at most $\pi_l^k$ by independence of time
+  intervals. The mean of the largest number of failures
+  along any such list is therefore at most
+  \begin{equation}\label{E:mixture-failures}
+    \sum_{k=1}^m \min\{1,(Cm\sqrt{\pi_l}/k)^{2k}\}
+    \le C'm\sqrt{\pi_l}.
+  \end{equation}
+  When $Cm\sqrt{\pi_l}\le1/2$, sum a geometric series.
+  Otherwise split at twice that quantity.
+
+  \paragraph*{Paying for the detour.}
+  Only a decision on the chosen winner can cost anything.
+  On a successful interval of length $l$, deletion of one
+  counted arrival costs at most $2C_0 l$. Indeed the first
+  test bounds the old score and the second supplies a
+  replacement at the same ends.
+
+  When an interval fails for the first time at length $l$,
+  use the detour in its parent of length $2l$. At most
+  $2C_0l$ decisions have to be considered there, each on
+  its own. On chains with no failure use the last interval.
+  Thus when the starting tests succeed, the expected sum
+  of the $r$th powers, restricted to this event, is at most
+  \[
+    C_r T+C_r\sum_{l}\frac{T}{l}\sqrt{\pi_l}\,l^{r+1}
+    \le C'_r T
+  \]
+  by~\eqref{E:mixture-failures} and the small failure
+  probabilities. This includes the depth and velocity tests
+  at the start. Only a bounded number of spatial blocks are
+  possible at length $T$. On the exceptional event use at
+  most $N_*$ losses. For each use $F+b_0T$ in the
+  presence of a cutoff. For $F^\circ$ or an uncut
+  perturbed line use the difference from the all-stay
+  path with the chosen decision removed. Its score changes
+  by at most four. All these bounds have norms $O_k(T)$
+  by Lemma~\ref{L:mixture-short} and the linear allowance
+  for the offers, subtracting the initial level at zero
+  in the line case. Cauchy--Schwarz gives a bounded
+  contribution. The same bounds cover $1\le T<l_0$.
+  This proves Lemma~\ref{L:mixture-removal}.
+\end{proof}
+
+\subsection{Many independent deletions}\label{S:mixture-private}
+
+For the change of a score in two copies, adding the single
+losses in absolute value would cost order $pT$. We can use
+a square root because, given the common arrivals, either
+copy is as likely as the other to win.
+
+\begin{proof}[Proof of~\eqref{E:mixture-change}]
+  On either clock, with $T=L$, write $X=F-F'$ and $\mathcal D$ for
+  the sum of squared losses over the private arrivals in the two copies. In
+  each copy compute the loss in that copy alone, before
+  removing any other arrival. We claim for integers $k\ge1$
+  \begin{equation}\label{E:mixture-private}
+    \E \mathcal D^k\le C_k(1+pT)^k .
+  \end{equation}
+  Work in one copy at a time, first on the counted arrivals.
+  Given all arrivals of that copy their private indicators
+  are independent with mean $p$. A product with $j$ distinct
+  indices contributes a factor $p^j$. Bound the product of
+  losses by the weighted mean of the individual $2k$th
+  powers. Every counted arrival with positive loss lies on
+  one chosen winner. Once one such arrival is fixed, there
+  are at most $N_*$ choices for each of the others. Thus
+  the sum is at most
+  \[
+    C_k p^j\E\Big[N_*^{j-1}\sum_e L_e^{2k}\Big]
+    \le C'_k(pT)^j .
+  \]
+  Indeed on $N_*\le C_1T$ apply~\eqref{E:mixture-removal}
+  and outside use the depth tail and Cauchy--Schwarz
+  as above. For the additional stream on the interaction
+  clock use $L_e\le4h$ and~\eqref{E:mixture-extra-stream}.
+  The contribution of $j$ distinct indices is at most
+  \[
+    C_k p^j h^{2(k-j)}
+    \E\left(\sum_{e\ \mathrm{additive}}L_e^2\right)^j
+    \le C'_k(pT)^j .
+  \]
+  Sum in $j$ and combine the sums by convexity.
+
+  Condition on the common arrivals $\mathcal C$. For a
+  function $U$ of both copies, write $U^{-e}$ for the result
+  of one private deletion. The Poisson variance bound is
+  \[
+    \Var(U\mid\mathcal C)
+    \le \E\bigg[\sum_{e\ {\rm private}}
+    (U-U^{-e})^2\,\bigg|\,\mathcal C\bigg].
+  \]
+  Apply the expansion of Lemma~\ref{L:mixture-derivatives}
+  on the disjoint union of the two private spaces with
+  full marks. In the retention derivative at one the term
+  of order $j\ge1$ has weight $j$ instead of one. Mecke's
+  formula changes insertion to removal. All moments needed
+  here are finite by depth and the cutoff.
+
+  Since $\E[X\mid\mathcal C]=0$,
+  $\E[X^2\mid\mathcal C]\le\E[\mathcal D\mid\mathcal C]$.
+  For $k\ge2$ the same inequality for $U=|X|^k$ gives
+  \[
+    \E\Var(|X|^k\mid\mathcal C)
+    \le C_k\E[|X|^{2k-2}\mathcal D+\mathcal D^k].
+  \]
+  By interpolation between powers $2$ and $2k$,
+  \[
+    \E[|X|^k\mid\mathcal C]^2
+    \le \E[\mathcal D\mid\mathcal C]^{k/(k-1)}
+    \E[|X|^{2k}\mid\mathcal C]^{(k-2)/(k-1)} .
+  \]
+  For $k=2$ the right side is just $\E[\mathcal D\mid\mathcal C]^2$.
+  Add expectations, using Young's inequality to absorb at
+  most half of $\E|X|^{2k}$. This yields
+  $\E|X|^{2k}\le C_k\E \mathcal D^k$. Now~\eqref{E:mixture-private}
+  and monotonicity of norms prove~\eqref{E:mixture-change}
+  for either clock and complete Lemma~\ref{L:mixture-mesh}.
+\end{proof}

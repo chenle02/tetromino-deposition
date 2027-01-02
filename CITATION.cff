@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "Please cite the book, with the version you used."
 title: "Tetromino deposition, height fluctuations and KPZ scaling"
 type: dataset
-abstract: "The parts have three licences, and the licence field below names only that of the book. The file LICENSE says which licence applies to which part."
+abstract: "A book on the height fluctuations of random deposition models, with its TeX source. Lean has checked proofs of 27 of the 29 main results of Chapter 1, from the definition of the model and with no unproved hypothesis. The other two, Theorems 1.22 and 1.23, are proved on paper. See https://github.com/chenle02/tetromino-deposition-lean.\n\nUnit cells fall on the columns of a surface that starts flat. Each site of the integer line has an independent Poisson clock of rate one, and each time the clock rings one cell falls there. With probability α the cell sticks as soon as its side touches a higher neighbouring column; otherwise it lands on top of its own column. These choices are independent of each other and of the clocks. The variance of the height at one column at time t lies between constant multiples of t(1+αt)^(-1/3), with the same constants for all t ≥ 0 and all 0 ≤ α ≤ 1. For each fixed α > 0 the height, centred at the flat speed times t and divided by t^(1/3), converges in law to a positive multiple of the GOE Tracy–Widom variable, and the variance divided by t^(2/3) has a positive limit. The case α = 1 is also treated in the works that the README credits.\n\nWhen the edge-first upright bar is mixed with the supported square, or with the supported horizontal bar, and the piece is drawn afresh at each drop with a fixed probability strictly between 0 and 1, the height at one column of the line from a flat start, after subtracting the speed times t and dividing by t^(1/3), converges in law to a positive multiple of the GOE Tracy–Widom variable.\n\nThe parts have three licences, and the licence field below names only that of the book. The file LICENSE says which licence applies to which part.\n\nUse of AI. Le Chen built Amy, an AI research system, and used it to produce this work. He chose the problem, set the goals and directed the work. As it progressed, he read some of the results, made suggestions and gave further instructions. The language models working within Amy (Anthropic's Claude models, OpenAI's GPT-6.3 Astra and GPT-6.2 Sol, and Moonshot AI's Kimi K3.2 Flash and Kimi K3.1 Pro) wrote the draft of the book, checked the proofs to varying depths and did all the work in Lean. Le Chen read and edited the preface and Chapter 1. He has not read every line, and no person has checked the proofs in the book from beginning to end. Le Chen directed the work and answers for it."
 authors:
   - family-names: Chen
     given-names: Le
     affiliation: "Auburn University"
     orcid: "https://orcid.org/0000-0001-8010-136X"
 repository-code: "https://github.com/chenle02/tetromino-deposition"
-version: 1.0.0
-date-released: 2026-12-31
+version: 1.1.0
+date-released: 2027-01-02
 license: CC-BY-NC-ND-4.0
 keywords:
   - ballistic deposition
@@ -22,10 +22,11 @@ keywords:
 preferred-citation:
   type: book
   title: "Tetromino deposition, height fluctuations and KPZ scaling"
-  version: 1.0.0
+  version: 1.1.0
   authors:
     - family-names: Chen
       given-names: Le
       affiliation: "Auburn University"
-  year: 2026
+      orcid: "https://orcid.org/0000-0001-8010-136X"
+  year: 2027
   url: "https://github.com/chenle02/tetromino-deposition"
