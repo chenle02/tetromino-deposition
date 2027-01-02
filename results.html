@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tetromino deposition, height fluctuations and KPZ scaling, a book by Le Chen (Auburn University) and its TeX source.">
+<meta name="description" content="Tetromino deposition, height fluctuations and KPZ scaling, a book written by Amy, an AI research system built and directed by Le Chen, and its TeX source.">
 <title>Main results: Tetromino deposition, height fluctuations and KPZ scaling</title>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <meta property="og:title" content="Main results: Tetromino deposition, height fluctuations and KPZ scaling">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chenle02.github.io/tetromino-deposition/results.html">
-<meta property="og:description" content="Tetromino deposition, height fluctuations and KPZ scaling, a book by Le Chen (Auburn University) and its TeX source.">
+<meta property="og:description" content="Tetromino deposition, height fluctuations and KPZ scaling, a book written by Amy, an AI research system built and directed by Le Chen, and its TeX source.">
 <meta property="og:image" content="https://chenle02.github.io/tetromino-deposition/assets/preview.png">
 <meta property="og:image:alt" content="The letters KPZ built from tetrominoes, sticky and nonsticky pieces mixed, standing on one floor.">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,13 +21,13 @@
 <header><div class="wide"><a class="home" href="./" aria-label="Tetromino deposition, height fluctuations and KPZ scaling"><img src="assets/logo.svg" width="109" height="46" alt="">Home</a><nav aria-label="Site"><a href="results.html" aria-current=page>Main results</a><a href="credits.html">Credits</a><a href="abstract.html">Abstract</a><a href="book.html">About the book</a><a href="https://github.com/chenle02/tetromino-deposition">Repository</a><a href="https://chenle02.github.io/tetromino-deposition-lean/">Lean proofs</a></nav></div></header>
 <main id="content">
 <section><div class="wide"><h1>The main results and what has been checked</h1>
-<p>The book has 25 main results, all stated in Chapter 1. For each one the table gives the number of the review of the Lean statement, the number of the review of the Lean proof, and the name of the Lean theorem. All Lean names begin with <code>TetrominoDeposition.</code>.</p>
+<p>The book has 29 main results, all stated in Chapter 1. Lean has checked proofs of 27 of them. Theorems 1.22 and 1.23 are proved on paper. For each of the 27 the table gives the number of the review of the Lean statement, the number of the review of the Lean proof, and the name of the Lean theorem or theorems. All Lean names begin with <code>TetrominoDeposition.</code>.</p>
 <ul>
 <li><strong>Statement review:</strong> a language model compared the Lean statement with the statement in the book.</li>
 <li><strong>Proof review:</strong> a language model read the Lean proof and what it rests on. By our rule it was not the author of the proof; some records name no author. Lean's kernel checked the proof. A number that stands in both columns belongs to one report on both.</li>
-<li><strong>Read by a person:</strong> nobody has reported a complete check yet. This column is for you; see <a href="https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
+<li><strong>Read by a person:</strong> nobody has reported a complete check yet. This column is for you; see <a href="https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
 </ul>
-<p>For the written proofs, the appendix "Checks by statement" of the book lists the readings up to 21 December 2026, result by result. They vary in scope: some cover a part of a proof or an earlier version, and a blank makes no claim. The written proofs of 1.3, 1.4, 1.5 and 1.19 are outside that list. The numbers R-… name reports of the working record, which is not in this version; <a href="https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/REDACTIONS.md">REDACTIONS.md</a> says why.</p>
+<p>For the written proofs, the appendix "Checks by statement" of the book lists the readings up to 21 December 2026, result by result. They vary in scope: some cover a part of a proof or an earlier version, and a blank makes no claim. The written proofs of 1.3, 1.4, 1.5 and 1.19 to 1.23 are outside that list. The numbers R-… name reports of the working record, which is not in this version; <a href="https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/REDACTIONS.md">REDACTIONS.md</a> says why.</p>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
@@ -186,6 +186,38 @@
 </tr>
 <tr class="odd">
 <td>1.20</td>
+<td><code>T:mixture-pair</code></td>
+<td>R-2370, R-3159, R-3178</td>
+<td>R-3109, R-3160</td>
+<td><code>Mixtures.mixtureOrder</code>, <code>Mixtures.Surface.geometricReferences</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.21</td>
+<td><code>T:mixture-speed</code></td>
+<td>R-3150, R-3178</td>
+<td>R-3158</td>
+<td><code>Mixtures.fasterGrowth</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.22</td>
+<td><code>T:mixture-forecast</code></td>
+<td></td>
+<td></td>
+<td>proved on paper</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.23</td>
+<td><code>T:mixture-equilibria</code></td>
+<td></td>
+<td></td>
+<td>proved on paper</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1.24</td>
 <td><code>T:power-upper</code></td>
 <td>R-1285</td>
 <td>R-1292</td>
@@ -193,7 +225,7 @@
 <td></td>
 </tr>
 <tr class="even">
-<td>1.21</td>
+<td>1.25</td>
 <td><code>T:uniform-lower</code></td>
 <td>R-1286</td>
 <td>R-1294</td>
@@ -201,7 +233,7 @@
 <td></td>
 </tr>
 <tr class="odd">
-<td>1.22</td>
+<td>1.26</td>
 <td><code>T:fixed-gain</code></td>
 <td>R-1282</td>
 <td>R-1284</td>
@@ -209,7 +241,7 @@
 <td></td>
 </tr>
 <tr class="even">
-<td>1.23</td>
+<td>1.27</td>
 <td><code>T:position</code></td>
 <td>R-1282</td>
 <td>R-1284</td>
@@ -217,7 +249,7 @@
 <td></td>
 </tr>
 <tr class="odd">
-<td>1.24</td>
+<td>1.28</td>
 <td><code>T:fixed-space</code></td>
 <td>R-1289</td>
 <td>R-1295</td>
@@ -225,7 +257,7 @@
 <td></td>
 </tr>
 <tr class="even">
-<td>1.25</td>
+<td>1.29</td>
 <td><code>T:fixed-scale</code></td>
 <td>R-1293</td>
 <td>R-1297</td>
@@ -233,7 +265,7 @@
 <td></td>
 </tr>
 <tr class="odd">
-<td>1.26</td>
+<td>1.30</td>
 <td><code>T:rc-scales</code></td>
 <td>R-1279</td>
 <td>R-1287, R-1968</td>
@@ -243,11 +275,11 @@
 </tbody>
 </table></div>
 <p>Number 1.17 is a remark.</p>
-<p>The names of the Lean theorems are those in the public repository <a href="https://github.com/chenle02/tetromino-deposition-lean">tetromino-deposition-lean</a>, read at the commit <code>fca71db47bc2831186f4d647433292526400623b</code>. A script compared all 25 with the <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/claims.yaml">list of claims</a> there and with the <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/.lean-receipts/fca71db47bc2-comparator.json">receipt of the comparator</a>, which describes this commit and was added in a later one. The <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.0.0/comparator.json">settings of the comparator</a> name the 25 theorems. For the comparator, a program copied the definitions and statements from the library into two files that need only Mathlib, <code>ChallengeDefs.lean</code> and <code>Challenge.lean</code>, and a separate check compares the copies with the originals. The comparator then checked that our proofs prove the 25 copied statements. It does not compare them with the book. The table belongs to the release <code>v1.0.0</code> of that repository.</p>
-<p>The reviews are older than that repository. They read the proofs in our private repository.</p>
+<p>The table gives the Lean names at tag <code>v1.1.0</code> of <a href="https://github.com/chenle02/tetromino-deposition-lean/tree/v1.1.0">tetromino-deposition-lean</a>. Theorem 1.20 uses two Lean theorems. The first gives the order of the variance. The limit law comes from the second, which also gives Proposition 27.2.1. The comparator checked these 27 results and seven propositions of Chapters 17, 18 and 27 at commit <code>8e5152dd845dadea53326959c647272cff8f23d8</code>. Together they use 34 Lean theorems. The <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/comparator.json">comparator settings</a> name them, and the <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/.lean-receipts/8e5152dd845d-comparator.json">receipt</a> records the check. The <a href="https://github.com/chenle02/tetromino-deposition-lean/blob/v1.1.0/claims.yaml">list of claims</a> has five more results, which the comparator did not check. A program copied the definitions and statements into two files that need only Mathlib, <code>ChallengeDefs.lean</code> and <code>Challenge.lean</code>. A separate check compared the copies with the originals. The comparator checked that the proofs establish the copied statements. It does not compare the statements with the book.</p>
+<p>The reviews read the statements and proofs in our private repository.</p>
 </div></section>
 
 </main>
-<footer><div class="wide"><p>Le Chen, Auburn University</p><a href="https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/LICENSE">Licences</a> <a href="https://github.com/chenle02/tetromino-deposition/issues">Report an error</a> <a href="llms.txt">llms.txt</a></div></footer>
+<footer><div class="wide"><p>Copyright 2026 Le Chen</p><a href="https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/LICENSE">Licences</a> <a href="https://github.com/chenle02/tetromino-deposition/issues">Report an error</a> <a href="llms.txt">llms.txt</a></div></footer>
 </body>
 </html>

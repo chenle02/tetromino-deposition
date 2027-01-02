@@ -1,13 +1,13 @@
 # Tetromino deposition, height fluctuations and KPZ scaling
 
-> Le Chen, version 1.0.0, 31 December 2026.
+> Written by Amy, an AI research system built and directed by Le Chen. Version 1.1.0, 2 January 2027.
 
-- https://chenle02.github.io/tetromino-deposition/pdf/v1.0.0/tetromino-deposition-1.0.0.pdf
+- https://chenle02.github.io/tetromino-deposition/pdf/v1.1.0/tetromino-deposition-1.1.0.pdf
 - https://chenle02.github.io/tetromino-deposition/results.html
 - https://chenle02.github.io/tetromino-deposition/credits.html
 - https://github.com/chenle02/tetromino-deposition
 - https://github.com/chenle02/tetromino-deposition-lean
-- https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/VERIFICATION.md
-- https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/AI-USE-STATEMENT.md
-- https://github.com/chenle02/tetromino-deposition/blob/v1.0.0/CITATION.cff
-- https://doi.org/10.5281/zenodo.25857128
+- https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/VERIFICATION.md
+- https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/AI-USE-STATEMENT.md
+- https://github.com/chenle02/tetromino-deposition/blob/v1.1.0/CITATION.cff
+- https://doi.org/10.5281/zenodo.25857127
