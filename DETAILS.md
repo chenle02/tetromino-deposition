@@ -33,7 +33,7 @@ The case α = 1 is also treated in the works credited [below](#credits).
 
 Start with Chapter 1, which states all the main results. Before it, "A guide to the proofs" says what to read in ten minutes, in one evening, or to check a proof.
 
-The [Lean proofs](https://github.com/chenle02/tetromino-deposition-lean/tree/v1.1.0) accompany version 1.1.0 of the book. The DOI of the Lean proofs is [10.5281/zenodo.25856901](https://doi.org/10.5281/zenodo.25856901) for version 1.0.0 and [10.5281/zenodo.25856900](https://doi.org/10.5281/zenodo.25856900) for all versions.
+The [Lean proofs](https://github.com/chenle02/tetromino-deposition-lean/tree/v1.1.0) accompany version 1.1.0 of the book. The DOI of the Lean proofs is [10.5281/zenodo.25908789](https://doi.org/10.5281/zenodo.25908789) for version 1.1.0 and [10.5281/zenodo.25856900](https://doi.org/10.5281/zenodo.25856900) for all versions.
 
 ### Building the book
 
